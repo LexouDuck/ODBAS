@@ -30,55 +30,55 @@ A ⊆ B ⇔ A ∩ B = A
 
 - closure
 ```
-? (A ∩ B) = C
+⊦ (A ∩ B) = C
 † ∩ ∈ (𝔻×𝔻 → 𝔻)
 ∴ (A ∩ B) = C
 ```
 
 - unital = left-unital & right-unital
 ```
-? ∃! E ⊆ 𝔻, (E ∩ A) = A = (A ∩ E)
-TODO
+⊦ ∃! E ⊆ 𝔻, (E ∩ A) = A = (A ∩ E)
+? TODO
 ∴ ∃! E, E = ∅
 ```
 - left-unital
 ```
-? ∃! E ⊆ 𝔻, (E ∩ A) = A
-TODO
+⊦ ∃! E ⊆ 𝔻, (E ∩ A) = A
+? TODO
 ∴ ∃! E, E = ∅
 ```
 - right-unital
 ```
-? ∃! E ⊆ 𝔻, (A ∩ E) = A
-TODO
+⊦ ∃! E ⊆ 𝔻, (A ∩ E) = A
+? TODO
 ∴ ∃! E, E = ∅
 ```
 
 - inversible = left-inversible & right-inversible
 ```
-? ∃ A⁻¹ ⊆ 𝔻, (A⁻¹ ∩ A) = E = (A ∩ A⁻¹)
+⊦ ∃ A⁻¹ ⊆ 𝔻, (A⁻¹ ∩ A) = E = (A ∩ A⁻¹)
 ```
 - left-inversible
 ```
-? ∃ A⁻¹ ⊆ 𝔻, (A⁻¹ ∩ A) = E
+⊦ ∃ A⁻¹ ⊆ 𝔻, (A⁻¹ ∩ A) = E
 ```
 - right-inversible
 ```
-? ∃ A⁻¹ ⊆ 𝔻, (A ∩ A⁻¹) = E
+⊦ ∃ A⁻¹ ⊆ 𝔻, (A ∩ A⁻¹) = E
 ```
 
 - associative
 ```
-? ((A ∩ B) ∩ C) = (A ∩ (B ∩ C))
+⊦ ((A ∩ B) ∩ C) = (A ∩ (B ∩ C))
 ```
 
 - commutative
 ```
-? (A ∩ B) = (B ∩ A)
+⊦ (A ∩ B) = (B ∩ A)
 † ∀ (X,Y) ⊆ (𝔻×𝔻),	X ∩ Y = { x : x∈X ⋀ x∈Y }
-? { x : x∈A ⋀ x∈B } = { x : x∈B ⋀ x∈A }
+⊦ { x : x∈A ⋀ x∈B } = { x : x∈B ⋀ x∈A }
 † ∀ (x,y) ∈ (𝔹×𝔹), (x ⋀ y) = (y ⋀ x)
-↳ { x : x∈A ⋀ x∈B } = { x : x∈A ⋀ x∈B }
+∴ { x : x∈A ⋀ x∈B } = { x : x∈A ⋀ x∈B }
 ∴ (A ∩ B) = (B ∩ A)
 ```
 
@@ -104,70 +104,70 @@ A ⊆ B ⇔ if A ∪ B = B
 
 - closure
 ```
-? (A ∪ B) = C
+⊦ (A ∪ B) = C
 † ∪ ∈ (𝔻×𝔻 → 𝔻)
 ∴ (A ∪ B) = C
 ```
 
 - unital = left-unital & right-unital
 ```
-? ∃! E ⊆ 𝔻, (E ∪ A) = A = (A ∪ E)
-TODO
+⊦ ∃! E ⊆ 𝔻, (E ∪ A) = A = (A ∪ E)
+? TODO
 ∴ ∃! E, E = ∅
 ```
 - left-unital
 ```
-? ∃! E ⊆ 𝔻, (E ∪ A) = A
+⊦ ∃! E ⊆ 𝔻, (E ∪ A) = A
 † ∀ (X,Y) ⊆ (𝔻×𝔻),	X ∪ Y = { x : x∈X ⋁ x∈Y }
-? ∃! E ⊆ 𝔻, A = { x : x∈E ⋁ x∈A }
-| E = ∅
-↳ A = { x : x∈∅ ⋁ x∈A }
-↳ A = { x : 0 ⋁ x∈A }
-↳ A = { x : x∈A }
-↳ A = A
+⊦ ∃! E ⊆ 𝔻, A = { x : x∈E ⋁ x∈A }
+∷ E = ∅
+∴ A = { x : x∈∅ ⋁ x∈A }
+∴ A = { x : 0 ⋁ x∈A }
+∴ A = { x : x∈A }
+∴ A = A
 ∴ ∃ E, E = ∅
 
-? ∃! E
-| ∃ E2 ⊆ 𝔻, (E2 ∪ A) = A
-↳ (E2 ∪ A) = A = (E ∪ A)
+⊦ ∃! E
+∷ ∃ E2 ⊆ 𝔻, (E2 ∪ A) = A
+∴ (E2 ∪ A) = A = (E ∪ A)
 † ∀ (X,Y) ⊆ (𝔻×𝔻),	(X ∪ Y) ∖ Y = X
-↳ (E2 ∪ A) ∖ A = A ∖ A = (E ∪ A) ∖ A
+∴ (E2 ∪ A) ∖ A = A ∖ A = (E ∪ A) ∖ A
 ? TODO
-↳ E2 = ∅ = E
+∴ E2 = ∅ = E
 ∴ ∃! E, E = ∅
 ```
 - right-unital
 ```
-? ∃! E ⊆ 𝔻, (A ∪ E) = A
-TODO
+⊦ ∃! E ⊆ 𝔻, (A ∪ E) = A
+? TODO
 ∴ ∃! E, E = ∅
 ```
 
 - inversible = left-inversible & right-inversible
 ```
-? ∃ A⁻¹ ⊆ 𝔻, (A⁻¹ ∪ A) = E = (A ∪ A⁻¹)
+⊦ ∃ A⁻¹ ⊆ 𝔻, (A⁻¹ ∪ A) = E = (A ∪ A⁻¹)
 ```
 - left-inversible
 ```
-? ∃ A⁻¹ ⊆ 𝔻, (A⁻¹ ∪ A) = E
+⊦ ∃ A⁻¹ ⊆ 𝔻, (A⁻¹ ∪ A) = E
 ```
 - right-inversible
 ```
-? ∃ A⁻¹ ⊆ 𝔻, (A ∪ A⁻¹) = E
+⊦ ∃ A⁻¹ ⊆ 𝔻, (A ∪ A⁻¹) = E
 ```
 
 - associative
 ```
-? ((A ∪ B) ∪ C) = (A ∪ (B ∪ C))
+⊦ ((A ∪ B) ∪ C) = (A ∪ (B ∪ C))
 ```
 
 - commutative
 ```
-? (A ∪ B) = (B ∪ A)
+⊦ (A ∪ B) = (B ∪ A)
 † ∀ (X,Y) ⊆ (𝔻×𝔻),	X ∪ Y = { x : x∈X ⋁ x∈Y }
-? { x : x∈A ⋁ x∈B } = { x : x∈B ⋁ x∈A }
+⊦ { x : x∈A ⋁ x∈B } = { x : x∈B ⋁ x∈A }
 † ∀ (x,y) ∈ (𝔹×𝔹), (x ⋁ y) = (y ⋁ x)
-↳ { x : x∈A ⋁ x∈B } = { x : x∈A ⋁ x∈B }
+∴ { x : x∈A ⋁ x∈B } = { x : x∈A ⋁ x∈B }
 ∴ (A ∪ B) = (B ∪ A)
 ```
 

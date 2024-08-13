@@ -1,0 +1,65 @@
+∀(S in Set) ∀(a,b,c,d ∈ S) ∀(○ ⊆ S×S)	Algebraic structures ->	∅		{∗}	{∗}		𝔻	𝔻	𝔻	𝔻	𝔻	𝔻	𝔻	𝔻		𝔹	𝔹	𝔹	𝔹	𝔹	𝔹	𝔹	𝔹	𝔹	𝔹	𝔹	𝔹		ℕ	ℕ	ℕ	ℕ	ℕ	ℕ		ℝ²	ℝ²	ℝ²	ℝ²	ℝ²		Oℝ²	Oℝ²	Oℝ²	Oℝ²		Hℝ²	Hℝ²	Hℝ²	Hℝ²	Hℝ²	Hℝ²		R	R	R	R	R	R	R	R	R	R
+Property	Formal definition			=	≠		⊂	⊃	⊄	⊅	⊆	⊇	⊈	⊉		⊤	⊥	∧	⊼	∨	⊽	⊻	⇔	⇒	⇐	⊣	⊢		=	≠	<	>	≤	≥		∠	∟	∥	∦	≏		∠	∟	∥	∦		∠	∟	∣	∤	∥	∦		⋈	⋉	⋊	⋋	⋌	⟗	⟖	⟕	⊳	⊲
+empty	¬(a ○ b)	o		x	o																																																										
+universal	(a ○ b)	x		o	x																																																										
+identity	(a ○ b) ⇔ (a = b)	x		o	x																																																										
+reflexive	(a ○ a)	x		o	x																																																										
+irreflexive | antireflexive | strict	¬(a ○ a)	o		x	o																																																										
+coreflexive	(a ○ b) ⇒ (a = b)	x		o	x																																																										
+quasi-reflexive	(a ○ b) ⇒ (a ○ a) ∧ (b ○ b)	x		o	x																																																										
+left quasi-reflexive	(a ○ b) ⇒ (a ○ a)	x		o	x																																																										
+right quasi-reflexive	(a ○ b) ⇒ (b ○ b)	x		o	x																																																										
+symmetric	(a ○ b) ⇒ (b ○ a)			o	o																																																										
+asymmetric	(a ○ b) ⇒ ¬(b ○ a)			x	x																																																										
+antisymmetric	(a ○ b) ∧ (b ○ a) ⇒ a = b			o	x																																																										
+transitive	(a ○ b) ∧ (b ○ c) ⇒ (a ○ c)			o	x																																																										
+antitransitive	(a ○ b) ∧ (b ○ c) ⇒ ¬(a ○ c)			x	x																																																										
+co-transitive	(a ○ c) ⇒ (a ○ b) ∨ (b ○ c)																																																														
+quasitransitive	((a ○ b) ∧ (b ○ c)) ∧ (¬(b ○ a) ∧ ¬(c ○ b)) ⇒ ((a ○ c) ∧ ¬(c ○ a))																																																														
+transitivity of incomparability	¬(a ○ b) ∧ ¬(b ○ c) ⇒ ¬(a ○ c)																																																														
+well-founded	∀(Z ⊆ S | Z ≠ ∅), ∃(m ∈ Z | ∀(n ∈ Z) (m ○ n))																																																														
+left-total | total | serial	∃(x ∈ S) (a ○ x)																																																														
+right-total | surjective | inverse serial	∃(x ∈ S) (x ○ a)																																																														
+left-euclidean	(b ○ a) ∧ (c ○ a) ⇒ (b ○ c)																																																														
+right-euclidean | euclidean	(a ○ b) ∧ (a ○ c) ⇒ (b ○ c)																																																														
+left-unique | injective	(a ○ b) ∧ (c ○ b) ⇒ (a = c)																																																														
+right-unique | univalent | functional	(a ○ b) ∧ (a ○ c) ⇒ (b = c)																																																														
+one-to-one	left-unique ∧ right-unique																																																														
+one-to-many	left-unique ∧ ¬right-unique																																																														
+many-to-one	¬left-unique ∧ right-unique																																																														
+many-to-many	¬left-unique ∧ ¬right-unique																																																														
+function	right-unique ∧ left-total																																																														
+injection	function ∧ injective																																																														
+surjection	function ∧ surjective																																																														
+bijection	function ∧ injective ∧ surjective																																																														
+downward directed	∃(x ∈ S) | x ○ a ∧ x ○ b																																																														
+upward closure	∀(p ∈ P), (a ○ p) ⇒ (p ∈ S)																																																														
+dense	(a ○ b) ⇒ ∃(x ∈ S) | ((a ○ x) ∧ (x ○ b))																																																														
+complete | connected	(a ≠ b) ⇒ (a ○ b) ∨ (b ○ a)																																																														
+comparable | strongly connected	(a ○ b) ∨ (b ○ a)																																																														
+incomparable	¬((a ○ b) ∨ (b ○ a))																																																														
+trichotomous	(a ○ b) ⊻ (b ○ a) ⊻ (a = b)																																																														
+compatible	∀(n ∈ ℕ) ∀(μ ∈ Sⁿ→?), (a₁ ○ a'₁) ∧ … ∧ (aₙ ○ a'ₙ) ⇒ μ(a₁,…,aₙ) ○ μ(a'₁,…,a'ₙ)																																																														
+set-like | local	the class of all x | (x ○ a) in obj(Set)																																																														
+orderable ?	¬(a ○ b ∧ b ○ a)																																																														
+pseudo-antisymmetry ?	¬(a ○ b ∨ b ○ a) ⇒ a = b																																																														
+semi-relatable 1 ?	(a ○ b) ∧ (c ○ d) ⇒ (a ○ c) ∨ (a ○ d) ∨ (b ○ c) ∨ (b ○ d)																																																														
+semi-relatable 2 ?	(a ○ b ○ c) ⇒ (a ○ d) ∨ (b ○ d) ∨ (c ○ d)																																																														
+has increasing pair ?	∀(x₀,x₁,x₂,… ∈ S) ∀(i,j ∈ ℕ) (i < j) ⇒ (xᵢ < xⱼ)																																																														
+preorder | quasi-order | dependency	reflexive ∧ transitive																																																														
+has least | lower bound	preorder ∧ right-total																																																														
+has greatest | upper bound	preorder ∧ left-total																																																														
+bounded	has least ∧ has greatest																																																														
+equivalence	reflexive ∧ symmetric ∧ transitive																																																														
+tolerance	reflexive ∧ symmetric ∧ compatible																																																														
+congruence	reflexive ∧ symmetric ∧ transitive ∧ compatible																																																														
+partial order	reflexive ∧ antisymmetric ∧ transitive																																																														
+strict partial order	irreflexive ∧ asymmetric ∧ transitive																																																														
+strict weak order	irreflexive ∧ asymmetric ∧ transitive ∧ transitivity of incomparability																																																														
+weak order | total preorder	reflexive ∧ transitive ∧ strongly connected																																																														
+total order | linear order	reflexive ∧ antisymmetric ∧ transitive ∧ strongly connected																																																														
+semiorder	reflexive ∧ antisymmetric ∧ transitive ∧ semi-relatable																																																														
+well-order	total order ∧ has least																																																														
+well-quasi-order	reflexive ∧ transitive ∧ has increasing pair																																																														
+well-partial-order	partial order ∧ has increasing pair																																																														
+prewellordering	reflexive ∧ transitive ∧ strongly connected																																																														
