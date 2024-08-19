@@ -18,9 +18,7 @@ infix ` ○ `:50 := max_op
 -- 1. a ○ b = b⁻¹ ○ a
 example (a b : Fp p) : a ○ b = b⁻¹ ○ a :=
 begin
-  -- This is not generally true, so we do not have a proof here.
-  sorry
-end
+
 
 -- 2. ∃ z ∈ S, a ○ z = z = z ○ a
 example (a : Fp p) : ∃ z, a ○ z = z ∧ z ○ a = z :=
