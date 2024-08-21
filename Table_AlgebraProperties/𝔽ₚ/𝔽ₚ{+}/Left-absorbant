@@ -1,0 +1,22 @@
+import data.nat
+
+namespace my_f_p
+
+variables p : ℕ
+variables (a z : ℕ)
+
+def F_p {m} : Type := ℤ/((p+1)*m)%ℤ
+
+local notation `∘` := (+) [mod (p+1)]
+
+lemma exists_z (p : ℕ) (z : ℕ) (h_le : z < (p+1)*2) :
+  ∃(a ∈ F_p), a ○ z = z :=
+begin
+  intros,
+  let k := nat.floor ((p+1)*2 / (p+1)),
+  let a := -z + k * (p+1)*2,
+  use [a, by simp [F_p]],
+  simp [F_p, *, h_le],
+end
+
+end my_f_p
