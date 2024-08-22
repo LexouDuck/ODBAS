@@ -20,3 +20,12 @@ begin
   have h2 : ∀ x, x * x = x, by intros; ring,
   rw [← h1, ← h2], simp only [F_n_gcd],
 end
+
+lemma idempotence_mod_p_comm :
+  ∀ a b, ((a ∘ a) = (b ∘ b)) :=
+begin
+  intros,
+  simp only [F_n_gcd],
+  have h1 : (a * a) ≡ (b * b) mod n, by apply @idempotence_mod_p a; apply @idempotence_mod_p b,
+  simp only [h1], refl,
+end
