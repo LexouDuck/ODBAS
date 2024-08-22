@@ -39,6 +39,6 @@ left-semimedial	(a ○ a) ○ (b ○ c) = (a ○ b) ○ (a ○ c)	x		o
 right-semimedial	(b ○ c) ○ (a ○ a) = (b ○ a) ○ (c ○ a)	x		o																																																																																																																																		
 medial	(a ○ b) ○ (c ○ d) = (a ○ c) ○ (b ○ d)	x		o																																																																																																																																		
 jordan identity	(a ○ b) ○ (a ○ a) = a ○ (b ○ (a ○ a))	x		o																																																																																																																																		
-divisible	∃! x, x ○ a = b ∧ ∃! y, a ○ y = b	x		o																																																																																																																																		
-left-divisible	∃! x, x ○ a = b	x		o																																																																																																																																		
-right-divisible	∃! y, a ○ y = b	x		o																																																																																																																																		
+divisible	∃!(x ∈ S), x ○ a = b ∧ ∃!(y ∈ S), a ○ y = b	x		o																																																																																																																																		
+left-divisible	∃!(x ∈ S), x ○ a = b	x		o																																																																																																																																		
+right-divisible	∃!(y ∈ S), a ○ y = b	x		o																																																																																																																																		
