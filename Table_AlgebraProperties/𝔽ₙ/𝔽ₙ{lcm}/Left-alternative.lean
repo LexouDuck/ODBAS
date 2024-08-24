@@ -1,4 +1,4 @@
-import data.nat.lcm -- Import the lcm definitions and properties
+import data.nat.lcm
 
 -- Prove that (lcm b a) lcm a = lcm b (lcm a a)
 theorem lcm_lcm_eq_lcm_lcm (b a : ℕ) : 
