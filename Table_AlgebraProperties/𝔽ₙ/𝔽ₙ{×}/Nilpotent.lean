@@ -1,20 +1,20 @@
-import algebra.group_power
-import field_theory.finite
+import Mathlib.Algebra.GroupPower.Basic
+import Mathlib.FieldTheory.Finite
 
-open_locale big_operators
+open Mathlib
 
 -- Define the finite field
-variables {F : Type*} [field F] [fintype F]
+variables {F : Type*} [Field F] [Fintype F]
 
 -- The multiplicative group of the field F is finite
-instance : fintype (F × F) := fintype.of_fintype (F × F)
+instance : Fintype (F × F) := Fintype.ofFintype (F × F)
 
--- Every element has a finite order.
+-- Every element has a finite order
 theorem finite_field_element_order (a : F) :
   ∃ n : ℕ, a ^ n = 1 :=
 begin
   -- Since F is a finite field, its multiplicative group is also finite
-  have h : ∃ n : ℕ, a ^ n = 1, from field.finite_of_finite (F × F),
+  have h : ∃ n : ℕ, a ^ n = 1 := Fintype.exists_pow_eq_one a,
 
   -- Apply the fact that every element of the finite group has finite order
   exact h,
