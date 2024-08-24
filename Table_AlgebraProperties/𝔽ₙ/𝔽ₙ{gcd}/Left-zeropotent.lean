@@ -1,8 +1,13 @@
-import data.nat.gcd -- Import GCD operations
+import Mathlib.Data.Nat.Gcd
 
-example (a b : ℕ) : gcd b (gcd a a) = gcd a a :=
+example (a b : ℕ) : Nat.gcd b (Nat.gcd a a) = Nat.gcd a a :=
 begin
-  -- This simplifies to showing that gcd(b, a) = a if a divides b
-  have h : gcd a a = a := nat.gcd_self a,
+  -- Simplify the expression by using the fact that gcd(a, a) = a
+  have h : Nat.gcd a a = a := Nat.gcd_self a,
+  
+  -- Substitute the simplified value
   rw h,
-  exact nat.gcd_e
+  
+  -- Use the fact that gcd(b, a) = a if a divides b
+  exact Nat.gcd_eq_left_of_dvd (Nat.dvd_gcd_left a b) (Nat.dvd_gcd_right a b),
+end
