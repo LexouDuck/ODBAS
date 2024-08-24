@@ -1,19 +1,19 @@
-import data.nat.lcm
-import data.nat.basic
+import Mathlib.Data.Nat.Lcm
+import Mathlib.Data.Nat.Basic
 
--- Define F_n as the integers modulo n
-def F_n (n : ℕ) := ℕ -- Here, we are using integers, as Lean does not directly support modular LCM operations
+-- Define F_n as ℕ; modular LCM operations are handled through `Nat`
+def F_n (n : ℕ) := ℕ
 
 -- The problem statement: checking if there's a z such that lcm(a, z) = z = lcm(z, a)
-example (n : ℕ) (a : ℕ) : ∃ z, (nat.lcm a z = z) ∧ (nat.lcm z a = z) :=
+example (n : ℕ) (a : ℕ) : ∃ z, (Nat.lcm a z = z) ∧ (Nat.lcm z a = z) :=
 begin
   -- We can choose z = a to satisfy the condition
   use a,
   split,
-  { -- Proving nat.lcm a a = a
-    exact nat.lcm_self_left a a,
+  { -- Proving Nat.lcm a a = a
+    exact Nat.lcm_self_left a a,
   },
-  { -- Proving nat.lcm a a = a
-    exact nat.lcm_self_right a a,
+  { -- Proving Nat.lcm a a = a
+    exact Nat.lcm_self_right a a,
   }
 end
