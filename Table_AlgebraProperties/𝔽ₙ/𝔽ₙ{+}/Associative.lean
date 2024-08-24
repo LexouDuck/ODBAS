@@ -1,7 +1,6 @@
-import algebra.field -- Import the field library
-
+import Mathlib.Algebra.Field
 -- Assume `α` is a type with the field structure
-variables {α : Type*} [field α]
+variables {α : Type*} [Field α]
 
 -- Prove the associativity of addition
 theorem add_associative (a b c : α) : (a + b) + c = a + (b + c) :=
