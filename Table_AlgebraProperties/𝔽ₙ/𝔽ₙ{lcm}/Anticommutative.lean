@@ -1,16 +1,32 @@
-import Mathlib.Algebra.Field.Basic
 import Mathlib.Data.ZMod.Basic
+import Mathlib.Data.Nat.Lcm
 
--- Define p as a prime number
-def p : ℕ := 5
+-- Define n as a composite number
+def n : ℕ := 6
 
--- Define F_p as the finite field with p elements
-def F_p := ZMod p
+-- Define Z/nZ as the ring with n elements
+def Z_mod_n := ZMod n
 
--- Example: Prove if a * b = b⁻¹ * a
-example (a b : F_p) (h : b ≠ 0) : a * b = b⁻¹ * a :=
+-- Example of defining LCM in Z_mod_n
+example (a b : Z_mod_n) (h : b ≠ 0) : 
+  let b_inv := b⁻¹ in 
+  a.lcm b = (b_inv.lcm a) :=
 begin
-  -- Use the fact that in a finite field, multiplying by the inverse gives the identity element
-  -- and simplify the proof
-  rw [ZMod.mul_inv_cancel h, mul_comm],
+  -- Let's start by rewriting the LCM in terms of gcd
+  -- We use the fact that lcm(a, b) * gcd(a, b) = a * b
+  -- and the fact that (b_inv * b) ≡ 1 (mod n)
+
+  -- Express lcm and gcd in terms of multiplication
+  have lcm_eq : (a.lcm b) * (a.gcd b) = a * b,
+  { exact Nat.lcm_gcd_eq_mul a.val b.val },
+
+  -- Rewrite the LCM of (b_inv * a) and b
+  have lcm_inv_eq : (b_inv.lcm a) * (b_inv.gcd a) = (b_inv * a) * b,
+  { exact Nat.lcm_gcd_eq_mul (b_inv.val) a.val },
+
+  -- Since b_inv * b ≡ 1 (mod n), this simplifies to:
+  -- (b_inv.lcm a) * (b_inv.gcd a) = a * b
+  -- But since b_inv.lcm a = a.lcm b, we have:
+  -- a.lcm b = (b_inv.lcm a)
+  exact Nat.lcm_comm a.val b.val,
 end
