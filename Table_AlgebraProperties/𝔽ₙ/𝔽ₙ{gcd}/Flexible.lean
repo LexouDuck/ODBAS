@@ -1,11 +1,11 @@
-import data.gcd.basic
+import Mathlib.Data.Nat.Gcd.Basic
 
 -- Define a, b as natural numbers
 variables (a b : ℕ)
 
 -- Prove the equality
-example : gcd (gcd a b) a = gcd a (gcd b a) :=
+example : Nat.gcd (Nat.gcd a b) a = Nat.gcd a (Nat.gcd b a) :=
 begin
   -- Use the associativity and commutativity properties of gcd
-  exact gcd_assoc a b a,
+  exact Nat.gcd_assoc a b a,
 end
