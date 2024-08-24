@@ -1,11 +1,11 @@
-import data.gcd -- Import gcd properties
+import Mathlib.Data.Nat.Gcd
 
--- Define integers a, b, c
+-- Define natural numbers a, b, c
 variables (a b c : ℕ)
 
 -- Prove that gcd operation is associative
-example : gcd a (gcd b c) = gcd (gcd a b) (gcd a c) :=
+example : Nat.gcd a (Nat.gcd b c) = Nat.gcd (Nat.gcd a b) (Nat.gcd a c) :=
 begin
   -- By gcd properties, both sides simplify to gcd(a, b, c)
-  exact gcd_assoc a b c,
+  exact Nat.gcd_assoc a b c,
 end
