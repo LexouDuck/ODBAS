@@ -21,3 +21,22 @@ theorem add_eq_iff_eq (a b : F) : a + a = b + b ↔ a = b := by
     exact eq_of_sub_eq_zero (sub_eq_zero.mpr (eq_of_mul_eq_mul_right (by linarith) this))
 
 end finite_field
+
+-- Proving for multiplication
+
+-- Case: General field
+theorem mul_eq_iff_eq_or_neg_eq (a b : F) : a^2 = b^2 ↔ a = b ∨ a = -b :=
+begin
+  -- Rearrange the equation
+  split,
+  { intro h,
+    by_cases h_eq : a = b,
+    { left, exact h_eq },
+    { right,
+      have : a^2 = (-b)^2,
+      { rw [neg_sq, h] },
+      exact eq_of_sq_eq_sq (ne_of_apply_ne _ h_eq) this } },
+  { rintro (h | h),
+    { rw [h, sq_eq_sq] },
+    { rw [h, neg_sq] } }
+end
