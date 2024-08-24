@@ -1,24 +1,29 @@
-import algebra.field
-import data.fintype.basic
+import Mathlib.Algebra.Field.Basic
+import Mathlib.Data.Fintype.Basic
 
 -- Define the finite field
-variables {n : ℕ} [fact (nat.prime n)] -- Assume n is a prime
+variables {n : ℕ} [Fact (Nat.Prime n)] -- Assume n is a prime
 
--- The finite field
+-- Define a finite field of characteristic p
 def F : Type := ℕ
-instance : field F :=
-{ -- Define field properties here
-  -- ...
 
-  -- Define the multiplicative group of non-zero elements
-  mul_inv : Π (a : F) (h : a ≠ 0), a * (a⁻¹) = 1,  -- for non-zero a
+-- Define the field structure for F
+instance : Field F :=
+{ -- Define field properties
+  inv := λ a, if a = 0 then 0 else (a : ℤ)⁻¹ % n, -- Example: modular inversion
+  mul_inv_cancel := λ a ha, by
+    { -- Proof of multiplication inverse
+      have : (a : ℤ) ≠ 0 := mt (congr_arg (λ x, x % n)) ha,
+      exact (Nat.ModInv.inv_eq_of_ne_zero this).symm
+    },
+  ..nat.field -- Include the rest of the field structure from the natural numbers
 }
 
 -- Prove that for any non-zero element, the inverse exists and satisfies a * a⁻¹ = 1
 theorem exists_inverse {a : F} (h : a ≠ 0) : ∃ (a_inv : F), a * a_inv = 1 :=
 begin
   -- Use the field structure to get the inverse
-  exact ⟨a⁻¹, mul_inv a h⟩,
+  exact ⟨a⁻¹, mul_inv_cancel h⟩,
 end
 
 -- Example usage
@@ -28,5 +33,4 @@ begin
   use λ a : F, a⁻¹,  -- Define a_inv as the inverse
   intros a h,
   -- Use the field property that a * a⁻¹ = 1
-  exact mul_inv a h,
-end
+  exact mul_inv
