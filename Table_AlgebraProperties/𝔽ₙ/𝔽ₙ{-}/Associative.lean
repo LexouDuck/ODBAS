@@ -1,9 +1,11 @@
--- Define the subtraction operation
+import Mathlib.Data.Nat.Basic
+import Mathlib.Tactic
+
+
 def subtract (a b : ℕ) : ℕ := a - b
 
--- Check if subtraction is associative
 theorem subtraction_not_associative (a b c : ℕ) :
-  (subtract (subtract a b) c) ≠ subtract (subtract a b) c :=
+  subtract (subtract a b) c ≠ subtract a (subtract b c) :=
 begin
   -- Simplify the expressions
   have left_side : subtract (subtract a b) c = a - b - c,
