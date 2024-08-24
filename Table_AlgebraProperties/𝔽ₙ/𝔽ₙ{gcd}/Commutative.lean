@@ -1,8 +1,6 @@
 import Mathlib.Data.Nat.Basic
 import Mathlib.Data.ZMod.Basic
 
-namespace my_f_n
-
 variables (n : ℕ)
 variables (a b : ℤ)
 
