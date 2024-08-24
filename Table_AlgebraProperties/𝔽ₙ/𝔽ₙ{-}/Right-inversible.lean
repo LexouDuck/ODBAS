@@ -1,16 +1,16 @@
-import group_theory.group_definitions
-import algebra.group
+import Mathlib.GroupTheory.GroupBasic
+import Mathlib.Algebra.Group.Defs
 
-open_locale classical
-open set
+open Classical
+open Set
 
-variables {G : Type*} [group G] (a : G)
+variables {G : Type*} [Group G] (a : G)
 
 -- Define the identity element
-lemma exists_inverse (a : G) : ∃ a⁻¹ : G, a * a⁻¹ = 1 :=
+lemma exists_inverse (a : G) : ∃ (a_inv : G), a * a_inv = 1 :=
 begin
   -- By the definition of a group, every element has an inverse
-  exact ⟨a⁻¹, group.inv_mul_eq_one a⟩,
+  exact ⟨a⁻¹, Group.inv_mul_eq_one a⟩,
 end
 
 -- Use the lemma to prove that a * a⁻¹ = e
