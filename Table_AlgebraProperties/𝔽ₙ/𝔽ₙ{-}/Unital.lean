@@ -1,4 +1,6 @@
--- Define the type for our set
+import Mathlib.Data.Set.Basic
+
+-- Define the type for our set and the binary operation
 variables {S : Type} (circ : S → S → S)
 
 -- Define what it means for an element `e` to be an identity element
@@ -19,5 +21,5 @@ begin
   -- But since e1 is also an identity, we have:
   -- circ e2 e1 = e1
   -- Hence, e1 = e2
-  exact (and.elim_right h1).symm.trans (and.elim_right (h2 e1)),
+  exact (h1.2.symm.trans (h2 e1).2),
 end
