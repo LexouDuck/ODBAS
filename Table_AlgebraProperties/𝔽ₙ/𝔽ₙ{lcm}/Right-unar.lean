@@ -1,4 +1,5 @@
-import Mathlib.Data.Nat.Lemmas
+import Mathlib.Data.Nat.Lcm
+import Mathlib.Data.Nat.Basic
 
 -- Define a function for LCM in the integers
 def lcm (a b : ℕ) : ℕ := Nat.lcm a b
