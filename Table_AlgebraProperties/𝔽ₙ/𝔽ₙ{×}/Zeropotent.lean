@@ -1,7 +1,7 @@
-import algebra.field
-import algebra.ring.basic
+import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Ring.Basic
 
-variables {F : Type*} [field F] -- General field `F`
+variables {F : Type*} [Field F] -- General field `F`
 
 -- Define the property we want to prove
 theorem multiplication_property (a b : F) :
