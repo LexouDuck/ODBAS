@@ -1,9 +1,9 @@
-import data.finset
-import data.fintype.basic
-import field_theory.finite.basic
+import Mathlib.Data.Finset.Basic
+import Mathlib.Data.Fintype.Basic
+import Mathlib.FieldTheory.Finite.Basic
 
 -- Assume that `n` is a prime number, and `F` is the finite field `𝔽_n`.
-variables {F : Type*} [field F] [fintype F] [decidable_eq F]
+variables {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
 -- Define the non-zero elements in the field.
 def non_zero (x : F) : Prop := x ≠ 0
