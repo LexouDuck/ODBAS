@@ -1,9 +1,11 @@
-import Mathlib.Data.Nat.Lemmas
-import Mathlib.Data.Nat.Basic
+import data.nat.lcm
 
--- Prove that lcm is associative
-example (a b : ℕ) : Nat.lcm (Nat.lcm a b) a = Nat.lcm a (Nat.lcm b a) :=
+-- We are working with natural numbers and lcm
+open nat
+
+-- The lemma to prove
+lemma lcm_associative (a b : ℕ) : lcm (lcm a b) a = lcm a (lcm b a) :=
 begin
-  -- Use the associativity property of lcm
-  exact Nat.lcm_assoc a b a,
+  -- Use the associative property of lcm
+  exact lcm_assoc a b a,
 end
