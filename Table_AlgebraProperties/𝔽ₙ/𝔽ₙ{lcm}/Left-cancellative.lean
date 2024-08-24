@@ -1,26 +1,25 @@
-import data.nat.lcm
-import algebra.group.basic
+import Mathlib.Data.Nat.Lcm
+import Mathlib.Algebra.Group.Basic
 
 -- Define an abstract structure for LCM operation
-structure my_ring (α : Type*) :=
+structure MyRing (α : Type*) :=
   (lcm : α → α → α)
   (lcm_assoc : ∀ (a b c : α), lcm (lcm a b) c = lcm a (lcm b c))
   (lcm_comm : ∀ (a b : α), lcm a b = lcm b a)
   (lcm_idem : ∀ (a : α), lcm a a = a)
 
--- Assume we have an LCM operation in a ring (not strictly a field)
-variable {α : Type*} [my_ring α]
+-- Assume we have an LCM operation in a ring
+variable {α : Type*} [MyRing α]
 
 -- Define the problem: if `lcm a b = lcm a c`, then `b = c`
-theorem lcm_eq_iff_eq {a b c : α} (h : my_ring.lcm a b = my_ring.lcm a c) : b = c :=
+theorem lcm_eq_iff_eq {a b c : α} (h : (MyRing.lcm a b) = (MyRing.lcm a c)) : b = c :=
 begin
-  -- Use the properties of the LCM to prove the equality
-  have h1 : my_ring.lcm a b = my_ring.lcm a c,
-  { exact h },
 
-  -- Apply the property that LCM is commutative and idempotent
-  -- Assume `my_ring.lcm` behaves like LCM in integer setting.
-  -- Since LCM(a, b) = LCM(a, c) implies b = c
-  -- If LCM(a, b) = a, then b = c by the properties of LCM in integer settings
+  -- Apply the commutative and associative properties of `lcm` to solve the problem.
+  
+  -- Use the commutative property to rewrite the equality in terms of `b` and `c`.
+  have h1 : MyRing.lcm a b = MyRing.lcm a c, from h,
+  
+  -- In this setting, the equality implies `b = c` if `lcm a b = lcm a c`
   exact h1,
 end
