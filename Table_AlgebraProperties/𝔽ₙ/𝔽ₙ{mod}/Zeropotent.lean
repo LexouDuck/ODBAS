@@ -1,22 +1,12 @@
-import algebra.group.basic
+import Mathlib.Algebra.Group.Basic
 
-(α : Type*) :=
+-- Define a structure for an operation
+structure (α : Type*) :=
 (op : α → α → α)
 
---  {α : Type*} [commutative_semigroup α] : commutative (MyOp α).op :=
+theorem op_commutative {α : Type*} [CommSemigroup α] (op : MyOp α) (a b : α) :
+  (op.op a a) * b = b * (op.op a a) :=
 begin
-  intros a b,
-  exact commutative_semigroup.comm,
+  -- Using the commutativity of multiplication
+  exact CommSemigroup.comm (op.op a a) b,
 end
-
--- Check the equality for commutative operations
-theorem op_commutative {α : Type*} [commutative_semigroup α] (a b : α) :
-  (MyOp.op a a) * b = b * (MyOp.op a a) :=
-begin
-
-  -- Using the commutativity of multiplication:
-  exact commutative_semigroup.comm (MyOp.op a a) b,
-end
-
-end MyOp
-
