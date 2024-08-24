@@ -1,4 +1,3 @@
-
 import Mathlib.Data.Nat.Lemmas
 
 -- Define a function for LCM in the integers
