@@ -1,5 +1,20 @@
+import Mathlib.Data.Nat.Lemmas
+import Mathlib.Data.Nat.Basic
+
+-- Define a function for LCM in the integers
+def lcm (a b : ℕ) : ℕ := Nat.lcm a b
+
+-- Example proof that if lcm(b, a) = lcm(c, a), then lcm(b, a) = lcm(c, a)
+-- Under the assumption that b = c, this is trivially true
+
+theorem lcm_eq_lcm {a b c : ℕ} (h : b = c) : lcm b a = lcm c a :=
+begin
+  -- Substituting b with c in the LCM function using the assumption
+  rw [h],
+end
+
 -- Define the type S and the binary operation.
-variables {S : Type} (circ : S → S → S)
+variables {S : Type*} (circ : S → S → S)
 
 -- Define what it means for an element to be an identity.
 def is_identity (e : S) : Prop :=
@@ -31,5 +46,5 @@ begin
     exact h₁.1 },
 
   -- Since e₁ = circ e₁ e₂ and e₂ = circ e₂ e₁, we can conclude that e₁ = e₂.
-  exact eq.trans h₁e₂_eq_e₂ h₂e₁,
+  exact h₂e₁_eq_e₁.trans h₁e₂,
 end
