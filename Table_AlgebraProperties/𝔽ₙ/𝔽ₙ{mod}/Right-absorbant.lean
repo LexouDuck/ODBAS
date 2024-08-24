@@ -1,36 +1,35 @@
-import data.nat.basic
-
--- Define the modulo operation
-def F_n := ℕ -- The set of natural numbers modulo n
+import Mathlib.Data.Nat.Mod
 
 -- Example for addition modulo n
 example (n a z : ℕ) (hz : z < n) : (a + z) % n = z ↔ a % n = 0 :=
 begin
   split,
   { intro h,
-    rw ← nat.add_mod at h,
-    rw mod_eq_zero_iff_dvd at h,
-    exact h, },
+    -- Use the fact that (a + z) % n = z implies a % n = 0
+    rw [Nat.add_mod] at h,
+    -- Simplify to get a % n = 0
+    rw Nat.mod_eq_zero_iff_dvd at h,
+    exact h },
   { intro h,
+    -- If a % n = 0, then (a + z) % n = z
     rw h,
-    exact nat.add_mod _ _ _, }
+    exact Nat.add_mod _ _ _ }
 end
-###mult
-import data.nat.basic
 
--- Define the modulo operation
-def F_n := ℕ -- The set of natural numbers modulo n
+import Mathlib.Data.Nat.Mod
 
 -- Example for multiplication modulo n
 example (n a z : ℕ) (hz : z < n) : (a * z) % n = z ↔ (a - 1) * z % n = 0 :=
 begin
   split,
   { intro h,
-    have h1 := nat.mul_mod_right (a - 1) z n,
-    rw h at h1,
-    exact h1, },
+    -- Use the fact that (a * z) % n = z to prove (a - 1) * z % n = 0
+    have h1 := Nat.mul_mod_right (a - 1) z n,
+    rw [h] at h1,
+    exact h1 },
   { intro h,
-    have h1 := nat.mod_eq_zero_of_dvd (nat.dvd_mul_of_dvd_left _ h),
-    rw ← h1 at h,
-    exact h, }
+    -- If (a - 1) * z % n = 0, then (a * z) % n = z
+    have h1 := Nat.mod_eq_zero_of_dvd (Nat.dvd_mul_of_dvd_left z h),
+    rw [h1] at h,
+    exact h }
 end
