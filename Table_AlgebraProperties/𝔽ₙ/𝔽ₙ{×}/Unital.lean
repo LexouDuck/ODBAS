@@ -1,10 +1,10 @@
-import algebra.field
-import algebra.group.defs
+import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Group.Defs
 
 -- Assume `F` is a field and `F*` is the multiplicative group of non-zero elements.
-variables {F : Type*} [field F]
+variables {F : Type*} [Field F]
 
--- Define the multiplicative group of nonzero elements in `F`
+-- Define the multiplicative identity
 def multiplicative_identity : F :=
 1
 
@@ -21,7 +21,8 @@ end
 theorem identity_unique (e : F) (h : ∀ (a : F), a * e = a ∧ e * a = a) : e = 1 :=
 begin
   -- Use the fact that `1` satisfies the identity property
-  apply eq_of_mul_eq_one,
-  apply h,
-  exact one_is_identity,
+  apply funext,
+  intro a,
+  apply h a,
+  exact one_is_identity a,
 end
