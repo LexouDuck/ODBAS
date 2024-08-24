@@ -1,9 +1,8 @@
-import algebra.ring -- Import necessary ring theory libraries
+import Mathlib.Algebra.Ring.Basic -- Import necessary ring theory libraries
 
 -- Define a ring (or use an existing ring structure)
-variables {R : Type} [ring R]
+variables {R : Type*} [Ring R]
 
--- Define subtraction operation
 def sub (a b : R) : R := a - b
 
 -- Now prove that a - a = 0
@@ -20,5 +19,5 @@ begin
   -- Show a = 0
   have h_eq_zero : sub a a = 0 := sub_self_eq_zero a,
   -- Compare the given condition with our knowledge that a - a = 0
-  exact (h.trans h_eq_zero.symm),
+  exact h.trans h_eq_zero.symm,
 end
