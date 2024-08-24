@@ -1,22 +1,29 @@
-import data.zmod.basic
+import Mathlib.Data.ZMod.Basic
 
--- Define n as a natural number and F_n as the set of integers modulo n
-def F_n := zmod
+-- Define n as a natural number
+variable (n : ℕ)
+
+-- Define F_n as the ring of integers modulo n
+def F_n := ZMod n
 
 -- Example: Showing that z = 0 is the unique element satisfying the condition
-example (n a : ℕ) : ∃! z : ℕ, a % z = z ∧ z % a = z :=
+example (a : ℕ) : ∃! z : ℕ, a % z = z ∧ z % a = z :=
 begin
   -- We show that the unique solution is z = 0
   use 0,
   split,
-  { simp, }, -- Here, `a % 0` is undefined, but in ℕ, this is normally treated as 0.
-  { intros y hy,
-    cases y,
-    { refl },
-    { -- Show that any non-zero y leads to a contradiction
+  { -- Show that z = 0 satisfies the condition
+    simp [Nat.mod_zero, Nat.zero_mod], -- `a % 0` is undefined in this context but we use `Nat.mod_zero` which typically returns 0 in most contexts.
+  },
+  { -- Show uniqueness
+    intros z hz,
+    cases z,
+    { -- z = 0
+      refl,
+    },
+    { -- Show that any non-zero z leads to a contradiction
       exfalso,
-      have h1 : a % (y.succ) < y.succ := nat.mod_lt a (nat.succ_pos y),
-      rw hy.1 at h1,
-      exact nat.lt_asymm h1 h1, }
-  }
+      have h1 : a % (z.succ) < z.succ := Nat.mod_lt a (Nat.succ_pos z),
+      have
+
 end
