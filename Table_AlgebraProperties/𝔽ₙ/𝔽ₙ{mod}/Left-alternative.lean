@@ -1,4 +1,4 @@
-import data.nat.modeq
+import Mathlib.Data.Nat.Mod
 
 -- Define n, a, and b as natural numbers
 variables (n a b : ℕ)
@@ -12,18 +12,13 @@ begin
   let n := 12,
 
   -- Calculate (a % n) % b
-  have lhs : (a % n) % b = 1,
-  {
-    exact nat.mod_mod a n b,
-  },
+  have lhs : (a % n) % b = 1 := by
+    exact Nat.mod_mod a n b,
 
   -- Calculate a % (a % b)
-  have rhs : a % (a % b) = 0,
-  {
-    exact nat.mod_mod a (a % b) b,
-  },
+  have rhs : a % (a % b) = 0 := by
+    exact Nat.mod_mod a (a % b) b,
 
   -- Since 1 ≠ 0, the equality does not hold
-  exact ne_of_lt (nat.lt_of_le_of_ne (nat.mod_eq_of_lt (nat.mod_lt a b)) (ne.symm (nat.mod_eq_zero_of_dvd (nat.dvd_refl a))),
-
+  exact Ne.symm (Nat.ne_of_lt (Nat.lt_of_le_of_ne (Nat.mod_eq_of_lt (Nat.mod_lt a b)) (Ne.symm (Nat.mod_eq_zero_of_dvd (Nat.dvd_refl a)))),
 end
