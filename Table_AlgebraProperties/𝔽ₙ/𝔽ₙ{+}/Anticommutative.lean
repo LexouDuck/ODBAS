@@ -1,7 +1,7 @@
-import algebra.field
-import algebra.group_power
+import Mathlib.Algebra.Field
+import Mathlib.Algebra.GroupPower
 
-variables {F : Type*} [field F] {a b : F}
+variables {F : Type*} [Field F] {a b : F}
 
 -- Define the proposition we want to show
 def my_proposition (a b : F) : Prop :=
