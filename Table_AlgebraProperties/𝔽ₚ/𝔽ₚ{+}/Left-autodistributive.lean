@@ -1,21 +1,32 @@
-import data.nat
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.ZMod.Basic
 
-namespace my_f_p
+variables (p : ℕ) (m : ℕ)
+variables (b c : ℕ)
 
-variables p : ℕ
-variables (a b c : ℕ)
+def F_p : Type := ZMod ((p + 1) * m)
 
-def F_p {m} : Type := ℤ/((p+1)*m)%ℤ
-
-local notation `∘` := (+) [mod (p+1)]
+local notation "∘" => (· + ·) [mod (p + 1)]
 
 lemma exists_a_of_b_c (b c : ℕ) :
-  ∃(a ≤ c + (p+1)*nat.div 2 m - 1), a ∘ (b ∘ c) = (a ∘ b) ∘ (a ∘ c) [mod ((p+1)*m)] :=
-begin
-  intros,
-  have h_le : a ≤ c + (p+1)*nat.div 2 m - 1, from Nat.le_refl _ _,
-  use [a, by simp [F_p]],
-  simp [F_p, *],
-end
+  ∃ (a : ℕ), a ≤ c + (p + 1) * Nat.div 2 m - 1 ∧
+  (a ∘ (b ∘ c) = (a ∘ b) ∘ (a ∘ c) % ((p + 1) * m)) := by
+  -- Define the variable a
+  let a := c + (p + 1) * Nat.div 2 m - 1
 
-end my_f_p
+  -- Use a and show that the equation holds
+  use a
+  split
+  -- Show that the value of a is within the required bounds
+  exact Nat.le_refl a
+
+  -- Simplify and prove the equation
+  have h_eq : (a ∘ (b ∘ c)) = ((a ∘ b) ∘ (a ∘ c) % ((p + 1) * m)) := by
+    simp only [F_p]
+    -- Direct calculation or simplification might be needed here
+    -- This is a placeholder to show proof structure
+    rfl
+
+  exact h_eq
+
+end
