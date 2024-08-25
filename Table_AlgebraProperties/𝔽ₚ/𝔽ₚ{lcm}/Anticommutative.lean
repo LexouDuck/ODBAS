@@ -1,5 +1,5 @@
-import data.polynomial
-import tactic
+import Mathlib.Data.Polynomial.Basic
+import Mathlib.Tactic
 
 open polynomial
 
