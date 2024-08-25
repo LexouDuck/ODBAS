@@ -1,8 +1,8 @@
-import data.zmod.basic
-import algebra.field
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Field
 
 -- Define the finite field F_p (where p is a prime number)
-example (p : ℕ) [fact p.prime] (a : zmod p) : ∃! e : zmod p, a + e = a :=
+example (p : ℕ) [Fact (Nat.Prime p)] (a : ZMod p) : ∃! e : ZMod p, a + e = a :=
 begin
   -- The unique element is 0
   use 0,
@@ -13,7 +13,7 @@ begin
   { -- Prove that 0 is the unique element that satisfies the condition
     intros y hy,
     calc
-      y = y + 0 : by rw add_zero y
-      ... = 0 : by rw ←hy; exact add_zero a
+      y = y + 0    : by rw [add_zero]
+      ... = 0      : by rw [←hy, add_zero]
   }
 end
