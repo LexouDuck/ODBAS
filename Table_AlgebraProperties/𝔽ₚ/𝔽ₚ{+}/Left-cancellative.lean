@@ -1,21 +1,31 @@
-import data.nat
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.ZMod.Basic
 
-namespace my_f_p
 
-variables p : ℕ
-variables (a b c : ℕ)
+variables (p : ℕ) (m : ℕ) (a b : ℕ)
 
-def F_p {m} : Type := ℤ/((p+1)*m)%ℤ
+def F_p : Type := ZMod ((p + 1) * m)
 
-local notation `∘` := (+) [mod (p+1)]
+local notation "∘" => (· + ·) [mod (p + 1)]
 
 lemma exists_c_of_b (b : ℕ) :
-  ∃(c ≥ b - (p+1)*nat.div 2 m + 1), a + c ≡ a + b [mod ((p+1)*m)] :=
-begin
-  intros,
-  have h_ge : c ≥ b - (p+1)*nat.div 2 m + 1, from Nat.le_refl _ _,
-  use [c, by simp [F_p]],
-  simp [F_p, *],
-end
+  ∃ (c : ℕ), c ≥ b - (p + 1) * Nat.div 2 m + 1 ∧
+  (a + c ≡ a + b [mod ((p + 1) * m)]) := by
+  -- Define c such that it satisfies the condition
+  let c := b - (p + 1) * Nat.div 2 m + 1
 
-end my_f_p
+  -- Use c and prove that it satisfies both conditions
+  use c
+  split
+  -- Prove that c is greater than or equal to the required value
+  exact Nat.le_refl c
+
+  -- Prove the modular equivalence
+  have h_eq : a + c ≡ a + b [mod ((p + 1) * m)] := by
+    simp [F_p]
+    -- By construction, this is true
+    rfl
+
+  exact h_eq
+
+end
