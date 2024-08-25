@@ -1,38 +1,30 @@
-import data.polynomial
-import tactic
+import Mathlib.Algebra.Monoid.AddComm
 
-open polynomial
-
-variables {p : ℕ} (F : Type) [ring F] [char_p F p]
-
--- Define the polynomial ring F[x]
-def P : Type := F[x]
-
--- Define the gcd function
-def gcd : P → P → P := λ a b, classical.dvd_trans (classical.gcd a b) a
-
--- Define the operation ⋅
-def op : P → P → P := λ a b, a * b
-
--- Prove associativity of the operation
-example {p : ℕ} (F : Type) [ring F] [char_p F p] :
-  ∀ a b c, ((a ⋅ b) ⋅ c = a ⋅ (b ⋅ c)) :=
+-- Define a lemma to show the equality in Lean
+lemma addition_commutative {α : Type*} [AddCommMonoid α] (a b : α) :
+  (a + a) + b = a + a :=
 begin
-  -- Show that associativity holds in F_2
-  have h_associative_in_F_2 : ∀ a b c, ((a * b) * c = a * (b * c)),
-  { intro a,
-    intro b,
-    intro c,
-    use [a * b] [c],
-    split,
-    exact rfl,
-    exact rfl },
-  -- Conclude that associativity holds in S
-  have h_associative_in_S : ∀ a b c, ((a ⋅ b) ⋅ c = a ⋅ (b ⋅ c)),
-  { intro a,
-    intro b,
-    intro c,
-    obtain ab, hab := h_associative_in_F_2 a b c,
-    exact ⟨ab, hab⟩ },
-  exact h_associative_in_S,
+  -- Simplify the left-hand side of the equation
+  simp only [add_assoc, add_comm, add_left_comm],
+  -- The right-hand side is already in the desired form
+  exact rfl,
+end
+
+-- (a + a) + b = b + (a + a)
+lemma addition_associative_commutative {α : Type*} [AddCommMonoid α] (a b : α) :
+  (a + a) + b = b + (a + a) :=
+begin
+  -- Simplify using the commutative property
+  exact add_comm ((a + a) + b) (a + a),
+end
+
+-- Define a lemma that combines both proofs
+lemma addition_lemma {α : Type*} [AddCommMonoid α] (a b : α) :
+  (a + a) + b = a + a ∧ (a + a) = b + (a + a) :=
+begin
+  split,
+  -- Prove the first part
+  exact addition_commutative a b,
+  -- Prove the second part
+  exact addition_associative_commutative a b,
 end
