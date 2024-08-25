@@ -1,11 +1,11 @@
-import data.zmod.basic
-import tactic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic
 
 -- Define a finite field with p elements, where p is a prime
-variables (p : ℕ) [fact p.prime]
+variables (p : ℕ) [hp : Fact (Nat.Prime p)]
 
 -- Define a variable 'a' in the finite field ℤ/pℤ
-variables (a : zmod p)
+variables (a : ZMod p)
 
 -- Prove that the element '1' acts as a right identity under division
 example : a / 1 = a :=
@@ -21,11 +21,11 @@ begin
   { -- Assume 1 / a = a, and show a = 1
     intro h,
     -- Multiply both sides by 'a'
-    have h1 : a * (1 / a) = a * a, from congr_arg (λ x, a * x) h,
+    have h1 : a * (1 / a) = a * a := by congr_arg (λ x, a * x) h,
     -- Simplify the multiplication
-    simp [mul_div_cancel_left] at h1,
+    simp [div_eq_mul_inv, mul_div_cancel_left] at h1,
     -- Since a * a = 1 * a, and a ≠ 0, we conclude a = 1
-    exact eq_of_mul_eq_mul_right (zmod.cast_ne_zero.mpr (fact.out p.prime).ne_zero) h1,
+    exact eq_of_mul_eq_mul_right (ZMod.cast_ne_zero.mpr hp.1.ne_zero) h1,
   },
   { -- Assume a = 1, and show 1 / a = a
     intro h,
