@@ -1,19 +1,20 @@
-import data.nat
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.Int.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Group.Defs
 
-namespace my_f_p
+variables (p : ℕ) (a b c : ℕ)
 
-variables p : ℕ
-variables (a b : ℕ)
+-- Define a type `F_p_gcd` which represents ℤ / pℤ as a type
+def F_p_gcd {m : ℕ} : Type := ZMod p
 
-def F_p_gcd {m} : Type := ℤ/pℤ*
+-- Define a notation for modular multiplication
+local infixl:70 " ∘ " := (· * ·) -- Note: `·` is used to specify arguments in infix notation
 
-local notation `∘` := (*) [mod p]
-
-lemma assoc_mul_mod_p (abc : ℕ) :
-  ((a ∘ b) ∘ a) = (a ∘ (b ∘ a)) :=
+-- Lemma to prove associative property of modular multiplication
+lemma assoc_mul_mod_p (a b c : F_p_gcd p) :
+  (a ∘ b) ∘ c = a ∘ (b ∘ c) :=
 begin
-  simp only [F_p_gcd, *],
+  -- Simplify using ring properties
   ring,
 end
-
-end my_f_p
