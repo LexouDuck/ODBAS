@@ -1,20 +1,26 @@
-import data.nat
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic.Simp
 
-namespace my_f_p
+variables (p : ℕ) (a b c : ℕ)
 
-variables p : ℕ
-variables (a b c : ℕ)
+def Fp {m : ℕ} : Type := ℤ / ((p + 1) * m)
 
-def F_p {m} : Type := ℤ/((p+1)*m)%ℤ
-
-local notation `∘` := (+) [mod (p+1)]
+local infixl:70 " ∘ " => (· + ·) % (p + 1)
 
 lemma exists_a_of_b_c (b c : ℕ) :
-  ∃(a = 0), (b ∘ c) ∘ a = (b ∘ a) ∘ (c ∘ a) [mod ((p+1)*m)] :=
+  ∃ (a : Fp p), a = 0 ∧ (b ∘ c) ∘ a = (b ∘ a) ∘ (c ∘ a) :=
 begin
-  intros,
-  use [0, by simp [F_p]],
-  simp [F_p, *],
-end
+  -- Introduce variables b and c
+  intros b c,
 
-end my_f_p
+  -- Use a = 0
+  use 0,
+  split,
+
+  -- Prove that a = 0
+  simp only [Fp],
+
+  -- Simplify the given expression
+  simp only [Fp, ← local_notation, zero_add, add_zero],
+end
