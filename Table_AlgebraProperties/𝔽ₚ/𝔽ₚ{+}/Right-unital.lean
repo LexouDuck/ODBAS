@@ -1,12 +1,12 @@
-import data.zmod.basic
+import Mathlib.Data.ZMod.Basic
 
 -- Define the finite field 𝔽_p using ℤ/pℤ (zmod p in Lean)
-def F_p (p : ℕ) [fact (nat.prime p)] := zmod p
+def Fp (p : ℕ) [Fact (Nat.Prime p)] := ZMod p
 
-variables {p : ℕ} [fact (nat.prime p)]
+variable {p : ℕ} [Fact (Nat.Prime p)]
 
 -- Define the property to be proved
-theorem unique_additive_identity (a : F_p p) : ∃! e : F_p p, a + e = a :=
+theorem unique_additive_identity (a : Fp p) : ∃! e : Fp p, a + e = a :=
 begin
   -- We need to show that there exists a unique element e such that a + e = a
   use 0, -- We propose that e = 0
@@ -15,12 +15,13 @@ begin
     exact add_zero a,
   },
   { -- Second, show that if a + e = a, then e must be 0 (uniqueness)
-    intros e h,
-    calc
-      e = 0 + e   : by rw zero_add e
-      ... = (a + e) - a : by rw add_zero
-      ... = (a + e) - a : by rw h
-      ... = e + 0   : by rw add_zero
-      ... = e       : by rw add_zero e,
+    intro e,
+    intro h,
+    have h₁ : a + e = a := h,
+    have h₂ : e = 0 := by
+    { rw [←add_zero e] at h₁,
+      rw [zero_add, ←h₁, add_zero],
+    },
+    exact h₂,
   }
 end
