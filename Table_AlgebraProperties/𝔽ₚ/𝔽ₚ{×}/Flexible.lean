@@ -1,5 +1,5 @@
-import data.zmod.basic -- Import the ZMod module for finite fields
-import algebra.field -- Import field theory
+import data.zmod.basic
+import algebra.field
 
 -- Define the finite field `𝔽_p` as `zmod p`
 variables {p : ℕ} [fact p.prime]
