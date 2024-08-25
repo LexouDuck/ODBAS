@@ -1,22 +1,20 @@
-import data.zmod.basic
-import field_theory.finite
+import Mathlib.Data.ZMod.Basic
+import Mathlib.FieldTheory.Finite
 
-
--- This assumes p is a prime number and the field of order p is represented by Zmod p.
-variables (p : ℕ) [hp : fact (nat.prime p)]
+-- This assumes p is a prime number and the field of order p is represented by ZMod p.
+variables (p : ℕ) [Fact (Nat.Prime p)]
 
 -- Import zmod which provides the finite field structure.
-open_locale classical
-open zmod
+open Classical
+open ZMod
 
--- Define the field of order p
-def Fp : Type := zmod p
+def Fp : Type := ZMod p
 
 -- Now we prove that every element has an additive inverse.
 lemma additive_inverse_exists (a : Fp p) : ∃ b : Fp p, a + b = 0 :=
 begin
-  -- The additive inverse in Zmod p is -a, and we need to show that this works
+  -- The additive inverse in ZMod p is -a, and we need to show that this works
   use -a,
-  -- By definition of additive inverse in Zmod, -a is indeed the element we need
-  exact zmod.add_neg_eq_zero a,
+  -- By definition of additive inverse in ZMod, -a is indeed the element we need
+  exact ZMod.add_neg_eq_zero a,
 end
