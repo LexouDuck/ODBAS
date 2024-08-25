@@ -1,9 +1,9 @@
-import data.polynomial
-import tactic
+import Mathlib.Data.Polynomial
+import Mathlib.Tactic
 
 open polynomial
 
-variables {p : ℕ} (F : Type) [ring F] [char_p F p]
+variable {p : ℕ} (F : Type) [ring F] [char_p F p]
 
 -- Define the polynomial ring F[x]
 def P : Type := F[x]
