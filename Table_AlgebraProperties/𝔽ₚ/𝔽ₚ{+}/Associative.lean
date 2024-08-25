@@ -1,19 +1,17 @@
-import data.zmod.basic
+import Mathlib.Data.ZMod.Basic
 
 -- Define the finite field F_p where p is a prime number
-def F_p (p : ℕ) [fact (nat.prime p)] := zmod p
+def F_p (p : ℕ) [Fact (Nat.Prime p)] := ZMod p
 
--- Open the zmod namespace to use its properties
-open zmod
+-- Open the ZMod namespace to use its properties
+open ZMod
 
 -- Let p be a prime number
-variables {p : ℕ} [fact (nat.prime p)]
+variables {p : ℕ} [Fact (Nat.Prime p)]
 
 -- Define three elements a, b, c in F_p
 variables (a b c : F_p p)
 
 -- Prove that addition in F_p is associative
-example : (a + b) + c = a + (b + c) :=
-begin
-  exact add_assoc a b c,
-end
+example : (a + b) + c = a + (b + c) := by
+  exact add_assoc a b c
