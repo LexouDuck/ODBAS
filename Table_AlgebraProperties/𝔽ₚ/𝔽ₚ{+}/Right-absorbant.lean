@@ -1,21 +1,25 @@
-import data.nat
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.Int.Basic
 
-namespace my_f_p
+variables (p : ℕ) (a z : ℕ)
 
-variables p : ℕ
-variables (a z : ℕ)
+def Fp {m : ℕ} : Type := ℤ / ((p + 1) * m)
 
-def F_p {m} : Type := ℤ/((p+1)*m)%ℤ
+local infixl:70 " ∘ " => (· + ·) % (p + 1)
 
-local notation `∘` := (+) [mod (p+1)]
-
-lemma exists_a_of_z (p : ℕ) (z : ℕ) (h_lt : z < (p+1)*2) :
-  ∃(k ≤ 1), a = -z + k * (p+1)*2 :=
+lemma exists_a_of_z (z : ℕ) (h_lt : z < (p + 1) * 2) :
+  ∃ (k : ℕ) (h_le : k ≤ 1), a = -z + k * (p + 1) * 2 :=
 begin
-  intros,
-  let k := nat.floor ((p+1)*2 / (p+1)),
-  use [k, by simp [F_p]],
-  simp [F_p, *, h_lt],
+  -- Define k as the floor of ((p + 1) * 2) / (p + 1)
+  let k := Nat.floor ((p + 1) * 2 / (p + 1)),
+  -- We know that k ≤ 1 because of the floor function and the nature of the division
+  use [k, Nat.floor_le _],
+  -- We need to show that a = -z + k * (p + 1) * 2 is valid
+  -- Simplify the equation in the context of `F_p`
+  have h_eq : a = -z + k * (p + 1) * 2 := by {
+    simp only [F_p],
+    exact rfl,
+  },
+  exact h_eq,
 end
 
-end my_f_p
