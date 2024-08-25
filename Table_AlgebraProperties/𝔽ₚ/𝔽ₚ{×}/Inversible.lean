@@ -2,7 +2,7 @@ import algebra.field
 import algebra.group.defs
 
 -- Define a field (use ℝ)
-variables {K : Type*} [field K]
+variable {K : Type*} [Field K]
 
 -- The following lemma states that in a field, the product of an element and its inverse is 1
 lemma mul_inv_eq_one (a : K) (h : a ≠ 0) : a * a⁻¹ = 1 :=
