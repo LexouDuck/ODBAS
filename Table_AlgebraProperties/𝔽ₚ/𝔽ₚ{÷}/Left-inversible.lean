@@ -1,17 +1,17 @@
-import algebra.field
-import data.finset
-import data.zmod.basic
+import Mathlib.Algebra.Field
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic
 
 -- Define a finite field with `p` elements
--- We will use Zmod (integers mod p) as our finite field
-variables (p : ℕ) [hp : fact (nat.prime p)]
+-- We will use ZMod (integers mod p) as our finite field
+variables (p : ℕ) [hp : Fact (Nat.Prime p)]
 
--- Define the field as Zmod p
-def Fp : Type := zmod p
+-- Define the field as ZMod p
+def Fp : Type := ZMod p
 
 -- The field instance
-instance : field (Fp p) :=
-{ ..zmod.field p hp.1 }
+instance : Field (Fp p) :=
+{ ..ZMod.field p hp.1 }
 
 -- Let a be an arbitrary non-zero element of Fp
 variables {a : Fp p}
@@ -19,13 +19,13 @@ variables {a : Fp p}
 -- Theorem: In a finite field, every non-zero element has a multiplicative inverse
 theorem exists_inverse (a : Fp p) (h : a ≠ 0) : ∃ a_inv : Fp p, a * a_inv = 1 :=
 begin
- 
-  exact field.exists_inv a,
+  -- Use the field's property to find the inverse
+  exact ⟨a⁻¹, ZMod.mul_inv_cancel h⟩,
 end
 
--- a * a⁻¹ = 1
+-- Theorem: Show that the multiplicative inverse satisfies a * a⁻¹ = 1
 theorem inverse_property (a : Fp p) (h : a ≠ 0) : (exists_inverse a h).some * a = 1 :=
 begin
-  -- Using the result from the previous theorem
-  exact field.mul_inv_cancel a h,
+  -- Extract the inverse from the `exists_inverse` theorem and show that it satisfies the property
+  exact ZMod.mul_inv_cancel h,
 end
