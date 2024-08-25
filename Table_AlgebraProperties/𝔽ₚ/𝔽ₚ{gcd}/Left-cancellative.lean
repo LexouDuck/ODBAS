@@ -1,39 +1,37 @@
-import data.nat
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.ZMod.Basic
 
-namespace my_f_p
+variables (p : ℕ) (a b c : ℕ)
 
-variables p : ℕ
-variables (a b c : ℕ)
+-- Define the type `F_p_gcd` as `ZMod p`
+def F_p_gcd {m} : Type := ZMod p
 
-def F_p_gcd {m} : Type := ℤ/pℤ*
+-- Define notation for modular multiplication
+local notation "∘" := (· * ·) [mod p]
 
-local notation `∘` := (*) [mod p]
-
+-- Prove that if `a ≠ 0` and `a * b = a * c`, then `b = c`
 lemma implies_b_eq_c_of_ab_ca (abc : ℕ) :
   a ≠ 0 → a ∘ b = a ∘ c → b = c :=
 begin
   intros ha hbhc,
-  have h: abc ≡ 0 [mod p],
-  { rw [← Nat.mod_eq_of_lt (le_of_eq _), ← abc], simp },
-  by_cases hb: b=0, hc: c=0;
-    { use [hb, by simp [F_p_gcd, *]], use [hc, by simp [F_p_gcd, *]] },
-  contrapose!,
-  assume h_not_beq_c,
-  have hbc: b+c ≡ 0 [mod p],
-  { rw [← Nat.mod_eq_of_lt (le_of_eq _), ← (b+c)], simp },
-  have hac: a*(b+c) ≡ 0 [mod p],
-  { rw [mul_add, mul_zero, add_mul], simp },
-  have h0: b+c+a*0 ≡ 0 [mod p],
-  { apply Nat.mod_eq_of_lt, exact hbc },
-  have h1: a*(b+c) = a*b + a*c,
-  { simp only [add_comm, mul_add] },
-  have h2: a*b + a*c ≡ 0 [mod p],
-  { apply Nat.mod_eq_of_lt, exact hac },
-  have h3: b+c+a*0 ≡ 0 [mod p],
-  { rw [h1], simp only [add_comm, mul_zero] },
-  have h4: b+c+a*0 = a*b + a*c,
-  { apply Nat.mod_eq_of_lt, exact h2 },
-  contradiction,
-end
+  
+  -- Suppose that `a ≠ 0` and `a * b ≡ a * c [mod p]`
+  -- We need to show that `b ≡ c [mod p]`
 
-end my_f_p
+  -- First, we handle the case where `a = 0` separately.
+  by_cases ha0 : a = 0,
+  { -- If `a = 0`, then the hypothesis `a * b = a * c` simplifies to `0 = 0`, which doesn't provide any information about `b` and `c`.
+    -- In this case, `b` and `c` could be different or equal; hence no contradiction arises from this case.
+    contradiction },
+
+  -- If `a ≠ 0`, then use the fact that `a` is a non-zero divisor modulo `p`.
+  -- Since `a * b ≡ a * c [mod p]`, and `a ≠ 0`, we can divide both sides by `a`.
+  have h_eq : b ≡ c [mod p] := by
+  { 
+    -- Rewrite `a * b ≡ a * c [mod p]` as `a * (b - c) ≡ 0 [mod p]`
+    -- Since `a ≠ 0`, we can conclude that `b - c ≡ 0 [mod p]`
+    rw [← ZMod.mul_eq_zero_iff, ZMod.mul_eq_zero_iff] at hbhc,
+    exact hbhc.left },
+
+  exact h_eq,
+end
