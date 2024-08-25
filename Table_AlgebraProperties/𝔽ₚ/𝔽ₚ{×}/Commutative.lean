@@ -1,18 +1,17 @@
-import algebra.field
-import algebra.char_p.basic
+import Mathlib.Algebra.Field
+import Mathlib.Algebra.CharP.Basic
 
 open_locale classical -- to use classical logic
 
--- Commutativity of multiplication in a finite field
-theorem mul_comm (p : ℕ) [hp : fact p.prime] (a b : ℕ) :
-  a * b = b * a :=
-begin
-  
-  have h : ∀ a b : ℕ, a * b = b * a,
-  { intros a b,
-    -- Use the fact that multiplication is commutative in fields
-    exact mul_comm a b, },
+-- Define a finite field
+variable (p : ℕ) [hp : Fact (Nat.Prime p)]
 
-  -- Apply the theorem
-  exact h a b,
+-- Assume a and b are elements of the finite field F_p
+variable {a b : ZMod p}
+
+-- Theorem: Multiplication is commutative in a finite field
+theorem mul_comm : a * b = b * a :=
+begin
+  -- Use the fact that multiplication is commutative in fields
+  exact ZMod.mul_comm a b,
 end
