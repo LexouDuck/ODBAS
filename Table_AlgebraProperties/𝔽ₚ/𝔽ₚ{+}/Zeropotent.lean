@@ -1,6 +1,6 @@
 import Mathlib.Algebra.Monoid.AddComm
 
--- Define a lemma to show the equality in Lean
+
 lemma addition_commutative {α : Type*} [AddCommMonoid α] (a b : α) :
   (a + a) + b = a + a :=
 begin
