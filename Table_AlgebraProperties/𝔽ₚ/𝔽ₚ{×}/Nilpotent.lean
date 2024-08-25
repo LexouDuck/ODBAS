@@ -1,16 +1,15 @@
-import algebra.field
-import number_theory.padic
+import Mathlib.Algebra.Field
+import Mathlib.NumberTheory.Padic
 
 -- Define a specific finite field F_p
-open_locale classical
+open Classical
 
-example (p : ℕ) [fact p.prime] (a : ℕ) (h : a ≠ 0) : ∃ b : ℕ, a * b = 1 :=
+example (p : ℕ) [Fact (Nat.Prime p)] (a : ℕ) (h : a ≠ 0) : ∃ b : ℕ, a * b = 1 :=
 begin
   -- Assume p is a prime number
-  let F := fin p,
-  let a : F := fin.mk a (nat.mod_lt a (nat.prime.pos (fact.out p.prime))),
-  let b := fin.inv a,
+  let F := Fin p,
+  let a : F := Fin.mk a (Nat.ModLt a (Nat.Prime.pos (Fact.out (Nat.Prime p)))),
+  let b := Fin.inv a,
   use b,
-  exact fin.inv_eq_one_iff.2 (h),
+  exact Fin.inv_eq_one_iff.2 h,
 end
-(a ○ b) ○ a = a ○ (b ○ a)
