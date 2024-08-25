@@ -1,10 +1,11 @@
-import data.zmod.basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Field
 
 -- Let `p` be a prime number
-variables {p : ℕ} [fact p.prime]
+variables {p : ℕ} [hp : Fact (Nat.Prime p)]
 
--- Define the finite field `𝔽_p` as `zmod p`
-def F_p := zmod p
+-- Define the finite field `𝔽_p` as `ZMod p`
+def F_p := ZMod p
 
 -- Define the operation `circ` as division
 def circ (e a : F_p) : F_p := e / a
@@ -16,15 +17,15 @@ begin
   use a * a,
   split,
   -- Prove existence: `circ (a * a) a = a`
-  {
-    rw circ,
+  { 
+    rw [circ, ← ZMod.div_eq_mul_inv],
     field_simp [h], -- Simplify and use the fact that `a` is non-zero, hence invertible
     ring,           -- Simplify the expression
   },
   -- Prove uniqueness: Assume `circ e a = a` and show `e = a * a`
-  {
+  { 
     intros e he,
-    rw circ at he,
+    rw [circ, ← ZMod.div_eq_mul_inv] at he,
     field_simp [h] at he,
     exact eq_of_mul_eq_mul_right h he, -- Use the fact that the multiplication is cancellative
   },
