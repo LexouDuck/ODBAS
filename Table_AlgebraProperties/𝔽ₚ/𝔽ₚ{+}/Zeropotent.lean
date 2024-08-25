@@ -1,7 +1,7 @@
-import algebra.ring
+import Mathlib.Algebra.Monoid.AddComm
 
 -- Define a lemma to show the equality in Lean
-lemma addition_commutative {α : Type*} [add_comm_monoid α] (a b : α) :
+lemma addition_commutative {α : Type*} [AddCommMonoid α] (a b : α) :
   (a + a) + b = a + a :=
 begin
   -- Simplify the left-hand side of the equation
@@ -11,14 +11,14 @@ begin
 end
 
 -- (a + a) + b = b + (a + a)
-lemma addition_associative_commutative {α : Type*} [add_comm_monoid α] (a b : α) :
+lemma addition_associative_commutative {α : Type*} [AddCommMonoid α] (a b : α) :
   (a + a) + b = b + (a + a) :=
 begin
   exact add_comm ((a + a) + b) (a + a),
 end
 
 -- Define a lemma that combines both proofs
-lemma addition_lemma {α : Type*} [add_comm_monoid α] (a b : α) :
+lemma addition_lemma {α : Type*} [AddCommMonoid α] (a b : α) :
   (a + a) + b = a + a ∧ (a + a) = b + (a + a) :=
 begin
   split,
