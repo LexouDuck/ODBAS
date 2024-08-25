@@ -1,20 +1,19 @@
-import data.nat
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.Int.Basic
 
-namespace my_f_p
+variables (p : ℕ) (a : ℕ)
 
-variables p : ℕ
-variables (a b : ℕ)
+def Fp {m : ℕ} : Type := ℤ / ((p + 1) * m)
 
-def F_p {m} : Type := ℤ/((p+1)*m)%ℤ
+local infixl:70 " ∘ " => (· + ·) % (p + 1)
 
-local notation `∘` := (+) [mod (p+1)]
-
-lemma exists_b_of_a (a : ℕ) :
-  ∃(b = 0), (b ∘ a) ∘ a = b ∘ (a ∘ a) [mod ((p+1)*m)] :=
+lemma exists_b_of_a :
+  ∃ (b : Fp p) (h : b = 0), (b ∘ a) ∘ a = b ∘ (a ∘ a) :=
 begin
-  intros,
-  use [0, by simp [F_p]],
-  simp [F_p, *],
+  -- Use `0` as the candidate for `b` and prove that this works
+  use [0, rfl],
+  -- Simplify both sides of the equation
+  simp only [Fp, local infixl, mod_add_left],
+  -- Since `b` is `0`, the left side and the right side are both `0`
+  simp only [zero_add, add_zero],
 end
-
-end my_f_p
