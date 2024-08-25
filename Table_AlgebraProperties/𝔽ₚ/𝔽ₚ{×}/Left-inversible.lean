@@ -1,8 +1,8 @@
-import algebra.field
-import data.fintype.basic
+import Mathlib.Algebra.Field
+import Mathlib.Data.Fintype.Basic
 
 -- Define the field F_p
-variables (F : Type*) [field F] (a : F)
+variables (F : Type*) [Field F] (a : F)
 
 -- Assumption: a is a non-zero element of the field
 variables (h : a ≠ 0)
