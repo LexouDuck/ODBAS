@@ -1,10 +1,11 @@
-import data.zmod.basic
-import order.basic -- For max operation
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Order.Basic -- For max operation
+
 def p : ℕ := 5
-def F_p := zmod p
+def F_p := ZMod p
 
 example (a b : F_p) : max (max a b) a = max a (max b a) :=
 begin
-  -- Since max(a, b) = max(b, a), and max(max(a, b), a) = max(a, max(b, a))
+  -- Use the associative property of the max function
   exact max_assoc a b a,
 end
