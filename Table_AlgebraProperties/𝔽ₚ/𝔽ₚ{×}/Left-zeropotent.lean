@@ -1,15 +1,16 @@
-import algebra.field
-import data.finset
+import Mathlib.Algebra.Field
+import Mathlib.Data.Fintype.Basic
+import Mathlib.Tactic
 
 -- Define a finite field structure
-variables {p : ℕ} [fact (nat.prime p)] -- p is a prime number
+variables {p : ℕ} [Fact (Nat.Prime p)] -- p is a prime number
 noncomputable theory
-open_locale classical
+open Classical
 
 -- Define the finite field F_p
-def F_p : Type := ℤ/pℤ
+def F_p : Type := ZMod p
 
-instance : field F_p := by apply_instance
+instance : Field F_p := by apply_instance
 
 -- Define multiplication operation
 def mul (a b : F_p) : F_p := a * b
@@ -21,6 +22,6 @@ begin
   have h : mul b (mul a a) = b * (a * a) := rfl,
   have h' : mul a a = a * a := rfl,
 
-  -- Now show equality
+  -- Use the associativity of multiplication
   exact (mul_assoc b a a).symm.trans (mul_assoc a a b).symm.trans h',
 end
