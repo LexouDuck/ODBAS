@@ -1,7 +1,7 @@
-import algebra.field
+import Mathlib.Algebra.Field
 
 -- Assume we are working in a field (which includes finite fields as a special case)
-variables {F : Type*} [field F] -- General field F
+variables {F : Type*} [Field F] -- General field F
 
 -- Define variables a and b in the field
 variables (a b : F)
