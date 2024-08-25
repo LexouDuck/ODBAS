@@ -1,10 +1,11 @@
-import algebra.field
-import data.fintype.basic
+import Mathlib.Algebra.Field
+import Mathlib.Data.Fintype.Basic
+import Mathlib.Tactic
 
-variables (p : ℕ) [hp : fact (nat.prime p)]
+variables (p : ℕ) [hp : Fact (Nat.Prime p)]
 
 -- Define the field Fp
-def Fp : Type := finite_field p
+def Fp : Type := ZMod p
 
 -- Theorem stating that if a^2 = b^2, then a = b or a = -b
 theorem squares_eq {a b : Fp p} (h : a^2 = b^2) : a = b ∨ a = -b :=
@@ -17,8 +18,8 @@ begin
   cases eq_zero_or_eq_zero_of_mul_eq_zero h' with h1 h2,
 
   -- Case 1: a - b = 0
-  { exact or.inl h1 },
+  { exact Or.inl h1 },
 
   -- Case 2: a + b = 0
-  { exact or.inr h2 },
+  { exact Or.inr h2 },
 end
