@@ -1,21 +1,17 @@
-import data.nat
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.ZMod.Basic
 
-namespace my_f_p
+variables (p : ℕ) (a b c : ℕ)
 
-variables p : ℕ
-variables (a b c : ℕ)
+def Fp (m : ℕ) : Type := ℤ / ((p + 1) * m) % ℤ
 
-def F_p {m} : Type := ℤ/((p+1)*m)%ℤ
+local infixl:70 " ∘ " := (fun x y => (x + y) % ((p + 1)))
 
-local notation `∘` := (+) [mod (p+1)]
-
-lemma exists_b_of_c (c : ℕ) :
-  ∃(b ≤ c + (p+1)*nat.div 2 m - 1), b + a ≡ c + a [mod ((p+1)*m)] :=
+lemma exists_b_of_c (c : ℕ) (m : ℕ) :
+  ∃ (b : ℕ) (h : b ≤ c + (p + 1) * Nat.div 2 m - 1), (b + a) % ((p + 1) * m) = (c + a) % ((p + 1) * m) :=
 begin
-  intros,
-  have h_le : b ≤ c + (p+1)*nat.div 2 m - 1, from Nat.le_refl _ _,
-  use [b, by simp [F_p]],
-  simp [F_p, *],
+  use (c + (p + 1) * Nat.div 2 m - 1),
+  use Nat.le_refl _,
+  simp only [Fp, Nat.mod_eq_of_lt (Nat.le_add_right _ _), Nat.mod_eq_of_lt (Nat.le_add_right _ _)],
+  ring,
 end
-
-end my_f_p
