@@ -1,9 +1,10 @@
-import data.nat.basic
-
---`ℤ/pℤ` where `p` is a prime number
-variables {p : ℕ} [fact p.prime]
+import data.zmod.basic -- Import the ZMod module for finite fields
+import algebra.field -- Import field theory
 
 -- Define the finite field `𝔽_p` as `zmod p`
+variables {p : ℕ} [fact p.prime]
+
+-- Define `𝔽_p` as `zmod p`
 def Fp := zmod p
 
 -- Define the binary operation `○` as multiplication
@@ -15,7 +16,7 @@ begin
   -- Unfold the definition of `op`
   unfold op,
   -- Use the commutative property of multiplication
-  rw mul_comm b a,
+  rw mul_comm,
   -- Use the associativity of multiplication
   exact mul_assoc a b a,
 end
