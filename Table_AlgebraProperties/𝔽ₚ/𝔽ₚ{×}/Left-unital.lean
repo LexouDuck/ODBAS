@@ -1,3 +1,11 @@
+import Mathlib.Algebra.Field
+import Mathlib.Data.Fintype.Basic
+import Mathlib.Tactic.Ext
+
+-- Define the field Fp
+variables (Fp : Type*) [Field Fp]
+
+-- Prove that there is a unique identity element in Fp
 lemma exists_unique_identity_element : 
   ∃! e : Fp, ∀ a : Fp, e * a = a :=
 begin
