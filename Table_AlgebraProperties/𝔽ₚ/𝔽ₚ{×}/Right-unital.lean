@@ -1,10 +1,8 @@
-import algebra.field
-import data.finset
+import Mathlib.Algebra.Field
+import Mathlib.Tactic
 
 -- Let `F` be a field.
-variables {F : Type*} [field F]
-
--- We want to show that there exists a unique element `e` in `F` such that `a * e = a` for all `a` in `F`.
+variables {F : Type*} [Field F]
 
 -- Define a function to assert the property of being a multiplicative identity.
 def is_multiplicative_identity (e : F) : Prop :=
@@ -17,11 +15,12 @@ begin
   use 1, -- The multiplicative identity of a field is `1`.
   split,
   -- Show that `1` satisfies the property.
-  { intros a,
+  { intro a,
     exact mul_one a },
   -- 2. Prove uniqueness.
   intros e h,
   -- We need to show `e = 1`.
+  -- Show that `e` is a multiplicative identity if and only if `e = 1`.
   have he : ∀ a : F, a * e = a * 1,
   { intro a,
     exact (h a).trans (mul_one a).symm },
