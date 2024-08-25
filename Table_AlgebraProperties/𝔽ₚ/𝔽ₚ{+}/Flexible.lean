@@ -1,19 +1,19 @@
-import data.nat
-
-namespace my_f_p
+import Mathlib.Data.Int.Basic
+import Mathlib.Data.Nat.Basic
 
 variables p : ℕ
 variables (a b : ℕ)
 
-def F_p {m} : Type := ℤ/((p+1)*m)%ℤ
+def F_p {m : ℕ} : Type := ℤ / ((p + 1) * m)
 
-local notation `∘` := (+) [mod (p+1)]
+local infixl:65 "∘" => (· + ·) [mod (p + 1)]
 
-lemma exists_b_of_p (p : ℕ) :
-  ∃(b ≤ (p+1)*nat.div 2 m - 1), a + 2*b ≡ 0 [mod ((p+1)*m)] :=
-begin
-  intros,
-  have h_le : b ≤ (p+1)*nat.div 2 m - 1, from Nat.le_refl _ _,
-  use [b, by simp [F_p]],
-  simp [F_p, *],
+lemma exists_b_of_p (p : ℕ) (m : ℕ) :
+  ∃ (b : ℕ), b ≤ (p + 1) * (m / 2) - 1 ∧ (a + 2 * b) % ((p + 1) * m) = 0 := by
+  have h_le : b ≤ (p + 1) * (m / 2) - 1 := Nat.le_refl _
+  use b
+  constructor
+  · exact h_le
+  · simp [F_p]
+
 end
