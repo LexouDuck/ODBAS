@@ -1,21 +1,21 @@
-import data.polynomial
-import tactic
+import Mathlib.Algebra.Polynomial
+import Mathlib.Tactic
 
-open polynomial
+open Polynomial
 
-variables {p : ℕ} (F : Type) [ring F] [char_p F p]
+variables {p : ℕ} (F : Type) [Ring F] [CharP F p]
 
 -- Define the polynomial ring F[x]
-def P : Type := F[x]
+def P : Type := Polynomial F
 
 -- Define the operation ⋅ for F[x]
 def op : P → P → P := λ a b, a * b
 
 -- Prove that if (b ⋅ c) ⋅ a = (b ⋅ a) ⋅ (c ⋅ a) then
-example {p : ℕ} (F : Type) [ring F] [char_p F p] :
-  ∀ a b c, ((b * c) * a) = (((b * a) * (c * a))) :=
+example {p : ℕ} (F : Type) [Ring F] [CharP F p] :
+  ∀ a b c, (op (op b c) a) = (op (op b a) (op c a)) :=
 begin
   intros a b c,
-  simp only [mul_sub, one_mul],
+  simp only [op, Polynomial.mul_assoc],
   refl,
 end
