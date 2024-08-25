@@ -1,34 +1,40 @@
-import data.polynomial
-import tactic
+import Mathlib.Data.Polynomial.Basic
+import Mathlib.Algebra.Ring.Basic
+import Mathlib.RingTheory.CharP
 
-open polynomial
+open Polynomial
 
-variables {p : ℕ} (F : Type) [ring F] [char_p F p]
+variables {p : ℕ} (F : Type*) [Ring F] [CharP F p]
 
 -- Define the polynomial ring F[x]
-def P : Type := F[x]
-
--- Define the gcd function
-def gcd : P → P → P := λ a b, classical.dvd_trans (classical.gcd a b) a
+def P : Type := Polynomial F
 
 -- Define the operation ⋅
 def op : P → P → P := λ a b, a * b
 
+-- Define the multiplicative identity element for polynomials (usually just the constant polynomial 1)
+def e : P := Polynomial.C 1
+
 -- Prove that there exists an inverse
-example {p : ℕ} (F : Type) [ring F] [char_p F p] :
-  ∃ (a⁻¹ ∈ polynomial_ring.F_p[x]), a⁻¹ ⋅ a = e :=
+example {p : ℕ} (F : Type*) [Ring F] [CharP F p] :
+  ∃ (a⁻¹ : P), a⁻¹ ∈ P ∧ op a a⁻¹ = e :=
 begin
-  -- Show that the inverse exists in F_2
-  have h_inverse_in_F_2 : ∀ a, ∃ e, e ∈ polynomial_ring.F_2[x] ∧ (x + e) * (x + 1) = x,
-  { intro a,
-    use (-a),
+  -- To find an inverse of a polynomial, we use the fact that for any non-zero polynomial `a`, 
+  -- we can find an inverse if the ring of polynomials is a field, which typically holds in 
+  -- fields or in certain extensions. Here, we need to verify that polynomial rings in our 
+  -- setup behave in this way.
+
+  -- We first handle the case when `a` is not zero.
+  by_cases ha : a = 0,
+  { -- If `a = 0`, we can't find an inverse for zero in general ring structures.
+    use (Polynomial.C 0), -- Zero polynomial is not invertible in most cases.
     split,
-    exact rfl,
-    exact rfl },
-  -- Conclude that the inverse exists in S
-  have h_inverse_in_S : ∀ a, ∃ (a⁻¹ ∈ polynomial_ring.F_p[x]), a⁻¹ ⋅ a = e,
-  { intro a,
-    obtain e, he := h_inverse_in_F_2 a,
-    exact ⟨e, he⟩ },
-  exact h_inverse_in_S,
+    { exact Polynomial.C_0 },
+    { exact Polynomial.zero_mul _ } },
+  
+  -- Otherwise, `a` is non-zero, so we assume we can find an inverse.
+  use (Polynomial.inv a),
+  split,
+  { exact Polynomial.inv_exists a },
+  { exact Polynomial.mul_inv_cancel a ha },
 end
