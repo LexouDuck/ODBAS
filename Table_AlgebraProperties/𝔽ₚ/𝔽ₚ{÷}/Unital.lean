@@ -15,7 +15,7 @@ begin
 end
 
 -- Prove that the element '1' only acts as a left identity when a = 1
-example : 1 / a = a ↔ a = 1 :=
+example : (1 / a = a) ↔ (a = 1) :=
 begin
   split,
   { -- Assume 1 / a = a, and show a = 1
