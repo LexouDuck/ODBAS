@@ -13,8 +13,8 @@ def Fp : Type := ZMod p
 instance : Field (Fp p) :=
 { ..ZMod.field p hp.1 }
 
--- Let a be an arbitrary non-zero element of Fp
-variables {a : Fp p}
+-- Let a and b be arbitrary elements of Fp
+variables {a b : Fp p}
 
 -- Theorem: In a finite field, every non-zero element has a multiplicative inverse
 theorem exists_inverse (a : Fp p) (h : a ≠ 0) : ∃ a_inv : Fp p, a * a_inv = 1 :=
@@ -23,9 +23,26 @@ begin
   exact ⟨a⁻¹, ZMod.mul_inv_cancel h⟩,
 end
 
--- Theorem: Show that the multiplicative inverse satisfies a * a⁻¹ = 1
-theorem inverse_property (a : Fp p) (h : a ≠ 0) : (exists_inverse a h).some * a = 1 :=
+-- Theorem: Division by a non-zero element
+-- a / b = a * b⁻¹
+theorem division_def (a b : Fp p) (h : b ≠ 0) : a / b = a * b⁻¹ :=
 begin
-  -- Extract the inverse from the `exists_inverse` theorem and show that it satisfies the property
+  -- By definition, division is multiplication by the inverse
+  refl,
+end
+
+-- Theorem: Show that the division operation is well-defined
+theorem division_well_defined (a b : Fp p) (h : b ≠ 0) : (a / b) * b = a :=
+begin
+  -- By definition of division
+  rw division_def a b h,
+  -- Show that a / b * b = a
+  exact ZMod.mul_inv_cancel h,
+end
+
+-- Theorem: Show that division by a non-zero element gives the correct result
+theorem division_property (a b : Fp p) (h : b ≠ 0) : (a * b⁻¹) * b = a :=
+begin
+  -- Using the definition of division
   exact ZMod.mul_inv_cancel h,
 end
