@@ -1,22 +1,29 @@
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Data.Finset.Basic
-import Mathlib.Data.Nat.Prime
+import Mathlib.Data.ZMod.Basic
+import Mathlib.GroupTheory.GroupAction.Basic
 
--- Define the field F and an element a
-variable {F : Type*} [Field F] (a : F)
+open Classical
 
--- Define the proposition to prove
-theorem exists_fixed_point : ∃ (z : F), a * z = z :=
-begin
-  -- Case 1: If a = 1
-  by_cases h : a = 1,
-  { use 1, -- use z = 1
-    rw h,
-    exact one_mul 1, -- a * 1 = 1 * 1 = 1
-  },
-  
-  -- Case 2: If a ≠ 1
-  { use 0, -- use z = 0
-    exact mul_zero 0, -- a * 0 = 0
-  },
+variable {n : ℕ} [Fact (0 < n)]
+
+-- Define units in `zmod n` (integers modulo n)
+def unitsModN : Type := Units (ZMod n)
+
+-- Define a proposition that says there exists a `z` in `S` such that `a * z = z`.
+lemma exists_z_in_s (a : unitsModN) (S : Set unitsModN) :
+  (∃ z ∈ S, a * z = z) ↔ a = 1 := by
+  constructor
+  · -- First, let's prove that if such a `z` exists, then `a = 1`
+    intro h
+    rcases h with ⟨z, hzS, hz⟩
+    -- Multiply both sides of the equation `a * z = z` by `z⁻¹`
+    calc
+      a = a * (z * z⁻¹) := by rw [mul_inv_self]
+      _ = (a * z) * z⁻¹ := by rw [mul_assoc]
+      _ = z * z⁻¹       := by rw [hz]
+      _ = 1             := mul_inv_self z
+  · -- Now let's prove that if `a = 1`, then for any `z` in `S`, `a * z = z`
+    intro ha
+    use 1  -- We can take `z = 1` because 1 is always a unit
+    simp [ha]
+    exact ⟨S, rfl⟩
 end
