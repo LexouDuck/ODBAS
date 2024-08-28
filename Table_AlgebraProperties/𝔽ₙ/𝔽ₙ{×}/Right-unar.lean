@@ -4,27 +4,32 @@ import Mathlib.Data.Int.Modeq
 
 -- Define the theorem
 theorem mul_eq_mul_iff_eq {n a b c : ℕ} (h : n > 1) (ha : a.gcd n = 1) :
-  a * b % n = a * c % n → b % n = c % n :=
+  (a * b) % n = (a * c) % n → b % n = c % n :=
 begin
   intro h1,
-  -- We start with a * b ≡ a * c (mod n)
-  -- This means a * b - a * c ≡ 0 (mod n)
-  -- Rewrite it as a * (b - c) ≡ 0 (mod n)
-  have h2 : (a * (b - c)) % n = 0,
-  { rw [← h1],
-    -- The mod_eq_zero_of_dvd function is used to show that if
-    -- a * (b - c) % n = 0, then (b - c) % n = 0, given a ≠ 0
-    exact Nat.mod_eq_zero_of_dvd n (Nat.sub_dvd (a * b - a * c) (Nat.mod_eq_zero (a * b - a * c))) },
-  -- Since a is a unit (a.gcd n = 1), a has a multiplicative inverse modulo n
-  -- We can divide both sides by a
-  have ha_nonzero : a ≠ 0,
-  { intro h0,
-    -- If a = 0, then a.gcd n would not be 1 which contradicts the assumption
-    exact (Nat.gcd_zero_left n).elim },
-  -- Since a ≠ 0, a has an inverse modulo n
-  -- If a * (b - c) % n = 0 and a ≠ 0, then b - c must be divisible by n
-  -- Therefore b % n = c % n
-  have : (b - c) % n = 0,
-  { exact Nat.dvd_of_mod_eq_zero (a * (b - c)) h2 },
-  exact this,
+  -- Convert the congruence to an equivalence in ℤ modulo n
+  have h_mod : ((a * b : ℤ) - (a * c : ℤ)) % (n : ℤ) = 0,
+  { rw [Int.coe_nat_mul, Int.coe_nat_mul, Int.coe_nat_sub (a * b) (a * c), ← Int.mod_eq_zero_of_dvd],
+    apply Int.dvd_sub,
+    rw [← Int.coe_nat_mod, ← Int.coe_nat_mod, h1], -- Convert to ℤ for modular reasoning
+    exact dvd_rfl, },
+
+  -- Rewrite the difference using distributivity
+  rw [Int.mul_sub] at h_mod,
+  
+  -- Apply Bezout's lemma since gcd(a, n) = 1 implies a has an inverse modulo n
+  have ha_inv := (Nat.isCoprime_iff_gcd_eq_one.mp ha).symm,
+  
+  -- Use multiplicative inverse in ℤ
+  obtain ⟨u, v, huv⟩ := ha_inv,
+  have : ((u * (a : ℤ)) * (b - c : ℤ)) % (n : ℤ) = (b - c : ℤ) % (n : ℤ),
+  { rw [mul_assoc, huv, one_mul], },
+  
+  -- Rewrite using modular arithmetic properties
+  have : ((u : ℤ) * ((a : ℤ) * (b - c : ℤ))) % (n : ℤ) = 0 := by {
+    rw [mul_assoc, huv, one_mul, ← Int.mul_sub, h_mod, mul_zero], },
+
+  -- Since the product is 0 modulo n, (b - c) must be divisible by n in ℤ
+  rw [Int.mod_eq_zero_of_dvd, Int.dvd_sub, ← Int.coe_nat_mod, ← Int.coe_nat_mod],
+  { exact Int.dvd_rfl, },
 end
