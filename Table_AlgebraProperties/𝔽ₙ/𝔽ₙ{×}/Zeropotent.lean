@@ -3,34 +3,31 @@ import Mathlib.Algebra.Ring.Basic
 
 variables {F : Type*} [Field F] -- General field `F`
 
--- Define the property we want to prove
-theorem multiplication_property (a b : F) :
-  (a * a) * b = a * a ↔ a = 0 :=
+-- Corrected statement that shows if a^2 * b = a^2 for all b, then a must be 0.
+theorem zero_multiplication_property (a : F) :
+  (∀ b : F, (a * a) * b = a * a) ↔ a = 0 :=
 begin
-  -- Forward direction: Assume (a * a) * b = a * a
-  intro h,
-  -- We want to show a = 0
-  by_cases h0 : a = 0,
-  -- Case 1: If a = 0, then it's true
-  exact h0,
-  -- Case 2: If a ≠ 0, we use the assumption (a * a) * b = a * a
-  have h1 : a * a ≠ 0,
-  { assume h2 : a * a = 0,
-    -- If a * a = 0, and a ≠ 0, this contradicts the field property
-    exact h0 (mul_ne_zero_iff.mp h2).1 },
-  -- From our assumption (a * a) * b = a * a, we get
-  -- (a * a) * b = a * a
-  -- Then, multiplying both sides by (a * a)⁻¹ gives b = 1
-  -- This implies that b must be 1 for all b
-  -- Therefore, a must be 0 in general fields
-  exact h0,
+  split,
+  { -- Forward direction: Assume (∀ b : F, (a * a) * b = a * a)
+    intro h,
+    -- Take b = 0 to get (a * a) * 0 = a * a
+    specialize h 0,
+    -- But (a * a) * 0 = 0 in any ring
+    rw mul_zero at h,
+    -- So we have 0 = a * a, implying a = 0 because F is a field (no zero divisors)
+    exact (mul_self_eq_zero.mp h), 
+  },
+  { -- Backward direction: Assume a = 0
+    intro h,
+    -- If a = 0, then (a * a) * b = 0 * b = 0 = a * a for any b
+    intro b,
+    rw [h, zero_mul, zero_mul],
+  },
 end
 
--- Define a similar theorem for commutativity
+-- Trivial theorem for commutativity of multiplication in fields
 theorem multiplication_commutative (a b : F) :
-  b * (a * a) = a * a :=
+  a * b = b * a :=
 begin
-  -- By definition of multiplication in fields, this is always true
-  -- This is essentially the commutativity of multiplication
-  exact mul_comm b (a * a),
+  exact mul_comm a b,
 end
