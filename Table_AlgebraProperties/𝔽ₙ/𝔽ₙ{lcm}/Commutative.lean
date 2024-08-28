@@ -1,4 +1,4 @@
-import Mathlib.Data.Nat.Lcm -- Import the module for LCM
+import Mathlib.Data.Nat.Lcm
 
 -- Example to show that lcm is commutative
 example (a b : ℕ) : lcm a b = lcm b a :=
