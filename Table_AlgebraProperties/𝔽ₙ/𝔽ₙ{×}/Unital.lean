@@ -12,17 +12,20 @@ theorem one_is_identity : ∀ (a : F), a * 1 = a ∧ 1 * a = a :=
 begin
   intro a,
   split,
-  exact mul_one a,
-  exact one_mul a,
+  exact mul_one a,   -- Proves `a * 1 = a`
+  exact one_mul a,   -- Proves `1 * a = a`
 end
 
 -- Prove that `1` is the unique identity element
 theorem identity_unique (e : F) (h : ∀ (a : F), a * e = a ∧ e * a = a) : e = 1 :=
 begin
-  -- Take `a = 1` to use the identity property
+  -- We need to show that `e` must be `1`.
+  -- Apply the property to `1` (the multiplicative identity).
   specialize h 1,
-  -- We know that `1 * e = 1` and `e * 1 = 1`
-  cases h with h_left h_right,
-  -- From `1 * e = 1`, we conclude `e = 1` because multiplication by 1 is trivial
-  exact h_right,
+  -- We obtain the two conditions:
+  -- 1 * e = 1
+  -- e * 1 = 1
+  cases h with h1 h2,
+  -- From the first condition, `1 * e = 1`, we can deduce that `e` must be `1`
+  exact h1.symm,
 end
