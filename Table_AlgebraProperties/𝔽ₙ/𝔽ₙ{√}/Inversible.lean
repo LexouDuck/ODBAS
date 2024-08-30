@@ -1,7 +1,6 @@
 import Mathlib.Algebra.Field
 import Mathlib.Data.Fintype.Basic
 
--- Define a finite field using Lean 4
 def F : Type := ℚ
 
 -- Define the field instance for `F`
