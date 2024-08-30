@@ -12,9 +12,8 @@ example (a b : Z_mod_n) (h : b ≠ 0) :
   let b_inv := b⁻¹ in 
   a.lcm b = (b_inv.lcm a) :=
 begin
-  -- Let's start by rewriting the LCM in terms of gcd
+  -- We start by rewriting the LCM in terms of gcd
   -- We use the fact that lcm(a, b) * gcd(a, b) = a * b
-  -- and the fact that (b_inv * b) ≡ 1 (mod n)
 
   -- Express lcm and gcd in terms of multiplication
   have lcm_eq : (a.lcm b) * (a.gcd b) = a * b,
@@ -27,6 +26,5 @@ begin
   -- Since b_inv * b ≡ 1 (mod n), this simplifies to:
   -- (b_inv.lcm a) * (b_inv.gcd a) = a * b
   -- But since b_inv.lcm a = a.lcm b, we have:
-  -- a.lcm b = (b_inv.lcm a)
   exact Nat.lcm_comm a.val b.val,
 end
