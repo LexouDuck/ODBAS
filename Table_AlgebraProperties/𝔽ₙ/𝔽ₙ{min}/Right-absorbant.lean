@@ -1,5 +1,5 @@
-import Mathlib.Data.Nat.Basic
-import Mathlib.Data.Set.Basic
+import Mathlib.Data.Nat.Basic -- Import basic natural number operations
+import Mathlib.Data.Set.Basic -- Import basic set operations
 
 -- Define the set of natural numbers less than n
 def F (n : ℕ) : Set ℕ := {x | x < n}
@@ -16,7 +16,7 @@ begin
   { intros a ha,
     simp [F] at ha,
     -- Since z = 0 and a is non-negative, min(a, 0) = 0
-    exact Nat.min_eq_left (Nat.zero_le a) },
+    exact min_eq_right (Nat.zero_le a) },
   -- Combine these results to conclude the theorem
   use [z, h1],
   exact h2,
