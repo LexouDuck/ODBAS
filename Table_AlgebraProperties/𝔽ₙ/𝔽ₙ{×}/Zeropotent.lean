@@ -3,7 +3,7 @@ import Mathlib.Algebra.Ring.Basic
 
 variables {F : Type*} [Field F] -- General field `F`
 
--- Corrected statement that shows if a^2 * b = a^2 for all b, then a must be 0.
+-- Theorem: If a^2 * b = a^2 for all b in a field F, then a must be 0
 theorem zero_multiplication_property (a : F) :
   (∀ b : F, (a * a) * b = a * a) ↔ a = 0 :=
 begin
@@ -12,10 +12,11 @@ begin
     intro h,
     -- Take b = 0 to get (a * a) * 0 = a * a
     specialize h 0,
-    -- But (a * a) * 0 = 0 in any ring
+    -- But (a * a) * 0 = 0 in any field
     rw mul_zero at h,
     -- So we have 0 = a * a, implying a = 0 because F is a field (no zero divisors)
-    exact (mul_self_eq_zero.mp h), 
+    -- Use the fact that `a^2 = 0` in a field implies `a = 0`
+    exact mul_self_eq_zero.mp h, 
   },
   { -- Backward direction: Assume a = 0
     intro h,
