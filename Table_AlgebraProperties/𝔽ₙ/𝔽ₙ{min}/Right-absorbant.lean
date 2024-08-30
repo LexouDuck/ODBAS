@@ -1,5 +1,5 @@
-import Mathlib.Data.Nat.Basic -- Import basic natural number operations
-import Mathlib.Data.Set.Basic -- Import basic set operations
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.Set.Basic
 
 -- Define the set of natural numbers less than n
 def F (n : ℕ) : Set ℕ := {x | x < n}
