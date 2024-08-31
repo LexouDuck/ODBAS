@@ -3,15 +3,12 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import Dataset, DataLoader
-from torchvision import transforms
 from torchtext.data.utils import get_tokenizer
 from torchtext.vocab import build_vocab_from_iterator
 from sklearn.model_selection import train_test_split
 import numpy as np
 
-# Define constants
-DATA_DIR = './lean_proofs'  # Directory with .lean files
-LABELS = ['theorem', 'lemma', 'corollary']  # Example categories
+LABELS = ['theorem', 'lemma']  # Categories for algebraic structures
 MAX_SEQ_LEN = 200  # Max sequence length for padding
 EMBEDDING_DIM = 100
 HIDDEN_DIM = 64
@@ -19,24 +16,23 @@ OUTPUT_DIM = len(LABELS)
 BATCH_SIZE = 16
 EPOCHS = 5
 
-# Read Lean proof files and labels
-def read_files(data_dir):
-    texts = []
-    labels = []
-    for label in LABELS:
-        label_dir = os.path.join(data_dir, label)
-        if os.path.isdir(label_dir):  # Check if it is a directory
-            for filename in os.listdir(label_dir):
-                file_path = os.path.join(label_dir, filename)
-                if os.path.isfile(file_path):  # Ensure it's a file
-                    with open(file_path, 'r') as f:
-                        texts.append(f.read())
-                        labels.append(label)
-    return texts, labels
+algebraic_structures = {
+    'theorem': [
+        "."
+    ],
+    'lemma': [
+        "."
+    ]
+}
 
-texts, labels = read_files(DATA_DIR)
+# Flatten texts and labels from the algebraic_structures dictionary
+texts = []
+labels = []
+for label, theorems in algebraic_structures.items():
+    for theorem in theorems:
+        texts.append(theorem)
+        labels.append(label)
 
-# Tokenization and Vocabulary
 tokenizer = get_tokenizer('basic_english')
 
 def tokenize(text):
