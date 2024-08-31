@@ -28,3 +28,29 @@ by
     -- Substitute to get b = c
     exact eq_of_heq (h2.trans (h3.symm)) }
 end
+
+-- Test the right-cancellative property
+theorem max_right_cancellative (a b c : ℕ) : max b a = max c a → b = c :=
+by
+  -- Assume max b a = max c a
+  intro h,
+  
+  -- Case analysis on whether a > b or a ≤ b
+  by_cases h1 : a > b,
+  { -- Case: a > b
+    -- max b a = a and max c a = a
+    -- Since max b a = max c a, we have a = a
+    -- Hence, b = c should be true.
+    have h2 : max b a = a := if_pos h1,
+    have h3 : max c a = a := if_pos h1,
+    -- Substitute to get b = c
+    exact eq_of_heq (h2.trans (h3.symm)) },
+    
+  { -- Case: a ≤ b
+    -- max b a = b and max c a = c
+    -- Therefore, b = c should be true
+    have h2 : max b a = b := if_neg h1,
+    have h3 : max c a = c := if_neg h1,
+    -- Substitute to get b = c
+    exact eq_of_heq (h2.trans (h3.symm)) }
+end
