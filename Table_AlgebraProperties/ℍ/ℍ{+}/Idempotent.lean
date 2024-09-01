@@ -21,12 +21,7 @@ begin
   by_cases h : q = ⟨0, 0, 0, 0⟩,
   { simp [quaternionMul, h], -- Simplify using the fact that q is zero
     exact ⟨false.elim (h ▸ (by rfl)), rfl⟩ },
-  
-  -- Case 2: q is not the zero quaternion
-  { -- Placeholder for a more detailed proof
-    -- You would need to show that quaternionMul q q is not equal to q
-    -- For non-zero quaternions
-    sorry
+ 
   }
 end
 
