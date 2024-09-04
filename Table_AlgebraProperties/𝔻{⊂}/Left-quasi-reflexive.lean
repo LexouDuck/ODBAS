@@ -6,8 +6,6 @@ open Set
 -- Assume `S` is a type, and `A` is a set of elements of type `S`
 variables {S : Type*} (A : Set S)
 
--- Define the subset relation
--- In Lean 4, the subset relation is typically written as `⊆`
 def subset (A B : Set S) := A ⊆ B
 
 -- The property we want to prove: if `A ⊆ A`, then `A ⊆ A`
