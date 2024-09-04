@@ -1,6 +1,5 @@
 import Mathlib.Data.Set.Basic
 
--- Example to show subset inclusion is reflexive
 -- Let `S` be a type and `a` be an element of `S`
 -- We need to show that `a ⊆ a` is true for all elements `a` in `S`
 
