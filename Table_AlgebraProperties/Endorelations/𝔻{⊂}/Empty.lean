@@ -3,7 +3,6 @@ import Mathlib.Data.Set.Basic
 -- Let S be any type (we think of S as our set)
 variable {S : Type*}
 
--- The power set of S, denoted as `Set S` in Lean 4, represents all subsets of S.
 -- Let's define elements a, b, c, d to be subsets of S
 variables (a b c d : Set S)
 
