@@ -1,7 +1,6 @@
--- Import the necessary modules
+
 import data.set.basic
 
--- Let’s define a universe for sets
 universe u
 
 -- Define a set S of subsets of some type (ℝ is Type u)
@@ -14,7 +13,6 @@ def proper_superset (a b : set α) : Prop := a ⊂ b
 def asymmetric {α : Type u} (R : α → α → Prop) : Prop :=
   ∀ ⦃a b : α⦄, R a b → ¬ R b a
 
--- Now we can prove that the proper superset relation is asymmetric
 theorem proper_superset_asymmetric : asymmetric (@proper_superset α) :=
 begin
   -- Assume we have two sets a and b such that a ⊂ b
