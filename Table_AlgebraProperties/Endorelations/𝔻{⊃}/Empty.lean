@@ -1,5 +1,7 @@
-variable {α : Type}  -- α is the type over which sets are built (e.g., natural numbers, real numbers)
-def Set := Set α  -- `Set α` is a set of elements of type `α` in Lean 4
+import Mathlib.Set.Basic
+
+variable {α : Type} 
+def Set := Set α 
 
 def proper_superset (a b : Set α) : Prop := b ⊂ a  -- `⊂` is the proper subset relation in Lean
 
@@ -11,7 +13,7 @@ variable (a b c : Set α)
 
 example : not_proper_superset a a :=
 by
-  unfold not_proper_superset proper_superset  -- Unfold the definitions
+  unfold not_proper_superset proper_superset 
   intro h  -- Assume a ⊃ a
   have h_eq : a = a := rfl  -- a is equal to a
   contradiction  -- This leads to a contradiction
