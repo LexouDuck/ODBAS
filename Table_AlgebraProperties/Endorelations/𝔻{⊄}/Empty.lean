@@ -1,3 +1,5 @@
+import Mathlib.Set.Basic
+
 variable {S : Type} -- S is a type
 
 def binary_relation (○ : S → S → Prop) : Prop :=
