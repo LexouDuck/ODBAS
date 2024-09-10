@@ -1,4 +1,4 @@
-∀(S in Set) ∀(a,b,c,d ∈ S) ∀(○ ⊆ S×S)	Algebraic structures ->	∅		{∗}	{∗}		𝔻	𝔻	𝔻	𝔻	𝔻	𝔻	𝔻	𝔻		𝔹	𝔹	𝔹	𝔹	𝔹	𝔹	𝔹	𝔹	𝔹	𝔹	𝔹	𝔹		ℕ	ℕ	ℕ	ℕ	ℕ	ℕ		ℝ²	ℝ²	ℝ²	ℝ²	ℝ²		Oℝ²	Oℝ²	Oℝ²	Oℝ²		Hℝ²	Hℝ²	Hℝ²	Hℝ²	Hℝ²	Hℝ²		R	R	R	R	R	R	R	R	R	R
+∀(○ ⊆ S×S)	Algebraic structures ->	∅		{∗}	{∗}		𝔻	𝔻	𝔻	𝔻	𝔻	𝔻	𝔻	𝔻		𝔹	𝔹	𝔹	𝔹	𝔹	𝔹	𝔹	𝔹	𝔹	𝔹	𝔹	𝔹		ℕ	ℕ	ℕ	ℕ	ℕ	ℕ		ℝ²	ℝ²	ℝ²	ℝ²	ℝ²		Oℝ²	Oℝ²	Oℝ²	Oℝ²		Hℝ²	Hℝ²	Hℝ²	Hℝ²	Hℝ²	Hℝ²		R	R	R	R	R	R	R	R	R	R
 Property	Formal definition			=	≠		⊂	⊃	⊄	⊅	⊆	⊇	⊈	⊉		⊤	⊥	∧	⊼	∨	⊽	⊻	⇔	⇒	⇐	⊣	⊢		=	≠	<	>	≤	≥		∠	∟	∥	∦	≏		∠	∟	∥	∦		∠	∟	∣	∤	∥	∦		⋈	⋉	⋊	⋋	⋌	⟗	⟖	⟕	⊳	⊲
 empty	¬(a ○ b)	o		x	o																																																										
 universal	(a ○ b)	x		o	x																																																										

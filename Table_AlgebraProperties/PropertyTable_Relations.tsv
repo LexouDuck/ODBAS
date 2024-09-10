@@ -1,2 +1,2 @@
-∀(S,T in Set) ∀(a,b ∈ S), ∀(c,d ∈ T) ∀(○ ⊆ S×T)	Algebraic structures ->
+∀(○ ⊆ S×T)	Algebraic structures ->
 Property	Formal definition

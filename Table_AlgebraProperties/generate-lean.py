@@ -96,61 +96,146 @@ class Property:
 	name:str
 	formula:str
 
+@dataclass
+class DefineSet:
+	imports:list[str]
+	defines:list[str]
+
+@dataclass
+class DefineStructure:
+	imports:list[str]
+	defines:list[str]
+
+
+
+definitions:dict[str,DefineSet] = {
+	"∅": DefineSet(
+		imports = [],
+		defines = [],
+	),
+	"{∗}": DefineSet(
+		imports = [],
+		defines = [],
+	),
+	"𝔻": DefineSet(
+		imports = ["Mathlib.Data.Set", "Mathlib.SetTheory"],
+		defines = [f"alias 𝔻 := Set"],
+	),
+	"𝔹": DefineSet(
+		imports = ["Mathlib.Data.Bool"],
+		defines = [f"alias 𝔹 := Bool"],
+	),
+	"𝔽ₙ": DefineSet(
+		imports = ["Mathlib.Data.Nat", "Mathlib.Data.ZMod", "Mathlib.Data.Finset", "Mathlib.Algebra.Field", "Mathlib.FieldTheory.Finite"],
+		defines = [f"def 𝔽ₙ {{ n }} : Type := zmod n"],
+	),
+	"𝔽ₚ": DefineSet(
+		imports = ["Mathlib.Data.Nat", "Mathlib.Data.ZMod", "Mathlib.Data.Finset", "Mathlib.Algebra.Field", "Mathlib.FieldTheory.Finite"],
+		defines = [f"def 𝔽ₚ {{p n}} : Type := ℤ/((p+1)*n)%ℤ"],
+	),
+	"ℕ": DefineSet(
+		imports = ["Mathlib.Data.Nat"],
+		defines = [],
+	),
+	"ℤ": DefineSet(
+		imports = ["Mathlib.Data.Int"],
+		defines = [],
+	),
+	"ℚ": DefineSet(
+		imports = ["Mathlib.Data.Rat"],
+		defines = [],
+	),
+	"ℝ": DefineSet(
+		imports = ["Mathlib.Data.Real"],
+		defines = [],
+	),
+	"ℂ": DefineSet(
+		imports = ["Mathlib.Data.Complex", "Mathlib.Analysis.Complex"],
+		defines = [],
+	),
+	"ℍ": DefineSet(
+		imports = ["Mathlib.Algebra.Quaternion", "Mathlib.Analysis.Quaternion", "Mathlib.GroupTheory.SpecificGroups.Quaternion"],
+		defines = ["""
+structure Quaternion where
+  re : ℝ -- real part
+  i  : ℝ -- imaginary part i
+  j  : ℝ -- imaginary part j
+  k  : ℝ -- imaginary part k
+"""],
+	),
+	"𝕆": DefineSet(
+		imports = [],
+		defines = ["""
+structure Octonion where
+  e0 : ℝ -- real part
+  e1 : ℝ -- imaginary part 1
+  e2 : ℝ -- imaginary part 2
+  e3 : ℝ -- imaginary part 3
+  e4 : ℝ -- imaginary part 4
+  e5 : ℝ -- imaginary part 5
+  e6 : ℝ -- imaginary part 6
+  e7 : ℝ -- imaginary part 7
+"""],
+	),
+	"𝕊": DefineSet(
+		imports = [],
+		defines = ["""
+structure Sedenion where
+  e0  : ℝ -- real part
+  e1  : ℝ -- imaginary part 1
+  e2  : ℝ -- imaginary part 2
+  e3  : ℝ -- imaginary part 3
+  e4  : ℝ -- imaginary part 4
+  e5  : ℝ -- imaginary part 5
+  e6  : ℝ -- imaginary part 6
+  e7  : ℝ -- imaginary part 7
+  e8  : ℝ -- imaginary part 8
+  e9  : ℝ -- imaginary part 9
+  e10 : ℝ -- imaginary part 10
+  e11 : ℝ -- imaginary part 11
+  e12 : ℝ -- imaginary part 12
+  e13 : ℝ -- imaginary part 13
+  e14 : ℝ -- imaginary part 14
+  e15 : ℝ -- imaginary part 15
+"""],
+	),
+	"ℤₚ": DefineSet(
+		imports = ["Mathlib.NumberTheory.Padics"],
+		defines = [],
+	),
+	"ℚₚ": DefineSet(
+		imports = ["Mathlib.NumberTheory.Padics"],
+		defines = [],
+	),
+	"ℝ²": DefineSet(
+		imports = [],
+		defines = [],
+	),
+	"Oℝ²": DefineSet(
+		imports = [],
+		defines = [],
+	),
+	"Hℝ²": DefineSet(
+		imports = [],
+		defines = [],
+	),
+	"R": DefineSet(
+		imports = [],
+		defines = [],
+	),
+}
+
 
 
 def get_lean_header(structure:Structure) -> str:
 	result:str = ""
 	# import statements
-	imports:dict[str,list[str]] = {
-	  "∅"	: [],
-	  "{∗}"	: [],
-	  "𝔻"	: ["Mathlib.Data.Set", "Mathlib.SetTheory"],
-	  "𝔹"	: ["Mathlib.Data.Bool"],
-	  "𝔽ₙ"	: ["Mathlib.Data.Nat", "Mathlib.Data.ZMod", "Mathlib.Data.Finset", "Mathlib.Algebra.Field", "Mathlib.FieldTheory.Finite"],
-	  "𝔽ₚ"	: ["Mathlib.Data.Nat", "Mathlib.Data.ZMod", "Mathlib.Data.Finset", "Mathlib.Algebra.Field", "Mathlib.FieldTheory.Finite"],
-	  "ℕ"	: ["Mathlib.Data.Nat"],
-	  "ℤ"	: ["Mathlib.Data.Int"],
-	  "ℚ"	: ["Mathlib.Data.Rat"],
-	  "ℝ"	: ["Mathlib.Data.Real"],
-	  "ℂ"	: ["Mathlib.Data.Complex", "Mathlib.Analysis.Complex"],
-	  "ℍ"	: ["Mathlib.Algebra.Quaternion", "Mathlib.Analysis.Quaternion", "Mathlib.GroupTheory.SpecificGroups.Quaternion"],
-	  "𝕆"	: [],
-	  "𝕊"	: [],
-	  "ℤₚ"	: ["Mathlib.NumberTheory.Padics"],
-	  "ℚₚ"	: ["Mathlib.NumberTheory.Padics"],
-	  "ℝ²"	: [],
-	  "Oℝ²"	: [],
-	  "Hℝ²"	: [],
-	  "R"	: [],
-	}
-	for i in imports[structure.set_name]:
+	for i in definitions[structure.set_name].imports:
 		result += "import " + i + NEWLINE
 	result += NEWLINE
 	# initial definitions
 	result += "-- Define the algebraic structure in question" + NEWLINE
-	typedefs:dict[str,list[str]] = {
-	  "∅"	: [],
-	  "{∗}"	: [],
-	  "𝔻"	: [f"alias 𝔻 := Set"],
-	  "𝔹"	: [f"alias 𝔹 := Bool"],
-	  "𝔽ₙ"	: [f"def 𝔽ₙ {{ n }} : Type := zmod n"],
-	  "𝔽ₚ"	: [f"def 𝔽ₚ {{p n}} : Type := ℤ/((p+1)*n)%ℤ"],
-	  "ℕ"	: [],
-	  "ℤ"	: [],
-	  "ℚ"	: [],
-	  "ℝ"	: [],
-	  "ℂ"	: [],
-	  "ℍ"	: [],
-	  "𝕆"	: [],
-	  "𝕊"	: [],
-	  "ℤₚ"	: [],
-	  "ℚₚ"	: [],
-	  "ℝ²"	: [],
-	  "Oℝ²"	: [],
-	  "Hℝ²"	: [],
-	  "R"	: [],
-	}
-	for i in typedefs[structure.set_name]:
+	for i in definitions[structure.set_name].defines:
 		result += i + NEWLINE
 	result += NEWLINE
 	# add in variables that are always supposed to be defined
@@ -236,8 +321,11 @@ def main(
 
 
 if (__name__ == "__main__"):
-	if (len(sys.argv) <= 2):
-		raise Exception("This script expects a tab-separated data file to be given as input argument")
+	if (len(sys.argv) < 2):
+		raise Exception("This script is used to generate lean code skeleton files for proofs. It expects several input arguments:"
+			"\n- an input tab-separated data file (.tsv) containing algebraic structures as column headers, and algebraic properties as row headers"
+			"\n- [optional] a regexp filter to only generate code for certain structures"
+			"\n- [optional] a regexp filter to only generate code for certain properties")
 	filepath_input:str = sys.argv[1]
 	filter_structures:Optional[Pattern[str]] = None
 	filter_properties:Optional[Pattern[str]] = None
