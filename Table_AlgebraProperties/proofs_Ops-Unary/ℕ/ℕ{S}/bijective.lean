@@ -1,0 +1,14 @@
+import Mathlib.Data.Nat
+
+-- Define the algebraic structure in question
+
+-- Define the variables used to express the property
+variables (a b c d : ℕ)
+-- Define the infix operator in question
+local notation `○` := (S)
+
+-- Define the proposition
+theorem { : ℕ} : injective ∧ surjective :=
+begin
+  -- TODO:proof
+end
