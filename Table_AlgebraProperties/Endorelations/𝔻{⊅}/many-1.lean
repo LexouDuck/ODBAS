@@ -35,6 +35,5 @@ begin
   -- We need to show a case where a is related to two distinct elements b and c
   -- Pick a counterexample (depends on the domain D)
   -- Hypothetical counterexample: Let a = {1}, b = {2}, c = {3}
-  -- Such that r a b and r a c both hold, but b ≠ c
-  sorry
+
 end
