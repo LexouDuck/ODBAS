@@ -17,11 +17,7 @@ begin
   -- Choose counterexamples in D (this depends on the type D)
   -- You need two elements b and c such that both are not subsets of a, but b ≠ c
   have ex1 : ∃ a b c : D, r a b ∧ r a c ∧ b ≠ c,
-  { 
-    -- Hypothetical counterexample: Assume D = set of sets, and a, b, c are sets
-    -- Let a = {1}, b = {2}, c = {3}, where none are subsets of each other
-    sorry
-  },
+  
   -- Obtain a, b, and c such that a ○ b and a ○ c, but b ≠ c
   cases ex1 with a ex1_h,
   cases ex1_h with b ex1_hb,
