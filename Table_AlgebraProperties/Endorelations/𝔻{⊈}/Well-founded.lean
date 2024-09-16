@@ -1,6 +1,6 @@
-import data.set.basic -- Import the basic set theory library
+import data.set.basic
 
--- Define the set D (you can adjust this according to your specific use case)
+-- Define the set D
 variable {D : Type} -- Type of set D
 
 -- Define the relation R as subset relation
