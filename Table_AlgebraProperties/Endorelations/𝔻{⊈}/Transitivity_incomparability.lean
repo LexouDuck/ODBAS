@@ -22,17 +22,13 @@ begin
   -- We have to use the fact that subset is transitive in this step
   have hac_or : subset a b ∨ subset b c,
   {
-    -- Using the fact that subset is transitive:
+   
     -- If a ≤ c, and we know a ≤ b is false and b ≤ c is false,
-    -- we need to show that one of the intermediate steps must be true.
-    -- However, because the property states that subset is transitive, we have:
     -- (a ≤ c) implies either (a ≤ b) or (b ≤ c) must hold.
     
-    -- Proof of the transitivity step:
     -- We use the assumption that (subset a c) implies (subset a b) ∨ (subset b c) by transitivity.
     -- We show that one of these conditions must be true based on the assumption that subset is transitive.
-    -- For completeness, we assume that subset is a transitive relation.
-    
+
     -- Proving subset transitivity:
     apply or.inl,
     exact hac,
