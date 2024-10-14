@@ -34,3 +34,41 @@ begin
   -- Conclude the example
   exact ⟨a, b, c, h1, h2⟩,
 end
+
+-- Example to show the theorem works
+example : ∃ (a b c : D), 
+  proper_superset a b ∧ proper_superset b c ∧ ¬ proper_superset b a ∧ ¬ proper_superset c b :=
+begin
+  let a : D := ⟨{1, 2}, by simp⟩, -- a = {1, 2}
+  let b : D := ⟨{1}, by simp⟩,      -- b = {1}
+  let c : D := ⟨∅, by simp⟩,          -- c = {}
+
+  -- Show that a is a proper superset of b
+  have hab : proper_superset a b := by
+    simp [proper_superset]; exact set.supset_singleton (set.singleton_subset_iff.mpr ⟨by simp⟩),
+  
+  -- Show that b is a proper superset of c
+  have hbc : proper_superset b c := by
+    simp [proper_superset]; exact set.supset_empty (by simp),
+
+  -- Show that b is not a proper superset of a
+  have hba : ¬ proper_superset b a := by
+    intro h,
+    simp [proper_superset] at h,
+    -- This gives us a contradiction, as {1} cannot be a proper superset of {1, 2}
+    have : {1} ⊇ {1, 2} := h,
+    have : {1} = {1, 2} := set.eq_of_subset_of_subset this (set.singleton_subset_iff.mpr ⟨by simp⟩),
+    contradiction,
+
+  -- Show that c is not a proper superset of b
+  have hcb : ¬ proper_superset c b := by
+    intro h,
+    simp [proper_superset] at h,
+    -- This gives us a contradiction, as ∅ cannot be a proper superset of {1}
+    have : ∅ ⊇ {1} := h,
+    contradiction,
+
+  -- Conclude the example
+  exact ⟨a, b, c, hab, hbc, hba, hcb⟩,
+end
+
