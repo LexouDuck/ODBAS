@@ -8,7 +8,7 @@ def absorption_law2 (a b : ℚ) : Prop :=
   rat_sub a (rat_sub b a) = a
 
 theorem not_absorption_law1 : ¬ ∀ (a b : ℚ), absorption_law1 a b := by
-  -- To disprove a universal statement, we need to show there exists a case where it fails.
+  -- To disprove a universal statement, show there exists a case where it fails.
   push_neg
 
   -- Provide the counterexample a = 1, b = 2.
@@ -21,7 +21,6 @@ theorem not_absorption_law1 : ¬ ∀ (a b : ℚ), absorption_law1 a b := by
 
   exact Nat.succ_ne_self 1
 
--- Prove that the second absorption law does *not* hold for all rationals using a counterexample.
 theorem not_absorption_law2 : ¬ ∀ (a b : ℚ), absorption_law2 a b := by
   
   push_neg
@@ -34,8 +33,6 @@ theorem not_absorption_law2 : ¬ ∀ (a b : ℚ), absorption_law2 a b := by
   simp
 
   exact Nat.zero_ne_one
-
--- Optionally, you can also show this by showing `a = b` would be required and choosing values where it isn't
 example : ¬ ∀ (a b : ℚ), absorption_law2 a b := by
   push_neg
   use 1, 0 -- Example with a ≠ b
