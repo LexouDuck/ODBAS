@@ -15,8 +15,8 @@ theorem zero_potent_property_holds : ∀ a : S, op a a = 0 := by
   apply zero_potent_property a
 
 theorem not_associative : ¬ ∀ a b c : S, op a (op b c) = op (op a b) c := by
-  push_neg -- Rewrite to existential negation form
-  use 1, 1, 1 -- Provide a, b, c values
+  push_neg 
+  use 1, 1, 1 
   unfold op -- Replace op notation
   simp
   norm_num
