@@ -1,4 +1,4 @@
-mport Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Basic
 
 def rat_sub (a b : ℚ) : ℚ := a - b
 def absorption_law1 (a b : ℚ) : Prop :=
