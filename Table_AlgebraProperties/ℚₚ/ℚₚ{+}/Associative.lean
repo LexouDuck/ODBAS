@@ -9,7 +9,7 @@ import Mathlib.Data.Qadic.Basic
  theorem addition_is_associative : IsAssociative (fun x y => x + y) := by
   unfold IsAssociative
   intro a b c
-  simp [add_assoc] -- Lean knows that addition is associative and uses add_assoc
+  simp [add_assoc]
 
  theorem addition_is_associative' : IsAssociative (fun x y => x + y) := by
     unfold IsAssociative
