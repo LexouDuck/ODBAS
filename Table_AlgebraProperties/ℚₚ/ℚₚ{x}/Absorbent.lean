@@ -1,4 +1,4 @@
-mport Mathlib.Data.Qadic.Basic
+import Mathlib.Data.Qadic.Basic
 
 variable (p : ℕ) [Fact (Nat.Prime p)] (x y z w : ℚp p)
 
