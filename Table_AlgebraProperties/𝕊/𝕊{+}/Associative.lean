@@ -6,24 +6,22 @@ import Mathlib.Data.Real.Basic
 
 
 def Ring := Matrix (Fin 4) (Fin 4) ℝ  -- 4x4 Matrices. (Fin 4) has 4 elements. Fin 16 will be 16x16
--- Note: While it says Fin 4, this is just to be succinct, Fin 16 will create a 16x16 matrix, thus resulting in a "real sedenion ring"
-
-instance : Mul MyRing where
+instance : Mul Ring where
   mul := Matrix.mul
 
-instance : Add MyRing where
+instance : Add Ring where
   add := Matrix.add
 
-instance : Neg MyRing where
+instance : Neg Ring where
   neg := Matrix.neg
 
-instance : Zero MyRing where
+instance : Zero Ring where
   zero := 0
 
-instance : One MyRing where
+instance : One Ring where
   one := 1
 
-instance : AddCommGroup MyRing where
+instance : AddCommGroup Ring where
   add := Add.add
   add_assoc := by
     intro a b c
