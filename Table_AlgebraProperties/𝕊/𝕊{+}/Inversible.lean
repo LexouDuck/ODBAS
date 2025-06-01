@@ -249,7 +249,7 @@ instance : Mul Sedenion where
 -- Cayley-Dickson construct: conjugate = 2Re(a) - a where Re(a) is the real part and a is an element of an algebra
 def conjugate (a : Sedenion) : Sedenion :=
   let realPart := a.get ⟨0, by simp⟩
-  Matrix.col (fun i => 2 * realPart - a.get ⟨i, by simp⟩)
+  Matrix.col (fun i => if i = 0 then realPart else - a.get ⟨i, by simp⟩)
 
 -- Norm is defined by a * conj(a).  The norm squared is also the sum of squares of elements
 def normSq (a : Sedenion) : ℝ :=
@@ -261,6 +261,59 @@ def inverse (a : Sedenion) : Sedenion :=
   let normSqValue := normSq a
   if normSqValue = 0 then 0 else
     Matrix.map (fun x => x / normSqValue) (conjugate a)
+
+
+-- Verification of non-associativity with complete proof
+theorem sedenion_not_associative : 
+    ∃ (a b c : Sedenion), (a * b) * c ≠ a * (b * c) := by
+  -- Use basis elements e₁, e₂, and e₄ which exhibit non-associative behavior
+  let a := SedenionBasis 1  -- e₁
+  let b := SedenionBasis 2  -- e₂
+  let c := SedenionBasis 4  -- e₄
+  
+  -- Compute left-associative product (a * b) * c
+  have left_product : a * b = SedenionBasis 3 := by 
+    simp only [HMul.hMul, Mul.mul, sedenion_mul_table]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp
+  
+  have left_assoc : (a * b) * c = SedenionBasis 3 * SedenionBasis 4 := by rw [left_product]
+  have left_final : (a * b) * c = SedenionBasis 7 := by
+    rw [left_assoc]
+    simp only [HMul.hMul, Mul.mul, sedenion_mul_table]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp
+  
+  -- Compute right-associative product a * (b * c)
+  have right_product : b * c = SedenionBasis 6 := by
+    simp only [HMul.hMul, Mul.mul, sedenion_mul_table]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp
+  
+  have right_assoc : a * (b * c) = SedenionBasis 1 * SedenionBasis 6 := by rw [right_product]
+  have right_final : a * (b * c) = -SedenionBasis 7 := by
+    rw [right_assoc]
+    simp only [HMul.hMul, Mul.mul, sedenion_mul_table, neg_apply]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp
+  
+  -- The two results are SedenionBasis 7 and -SedenionBasis 7
+
+  have h_neq : SedenionBasis 7 ≠ -SedenionBasis 7 := by
+    intro h
+    -- Examine the 8th component (index 7) where e₇ has value 1
+    let i : Fin 16 := ⟨7, by decide⟩
+    have h_comp := congr_fun (congr_fun h i) 0
+    simp only [SedenionBasis, Matrix.of_apply, neg_apply, Pi.neg_apply] at h_comp
+    -- At index 7, e₇ has value 1, so the equation becomes 1 = -1
+    have h_one : (SedenionBasis 7) i 0 = (1:ℝ) := by simp
+    rw [h_one] at h_comp
+    linarith  -- Derives contradiction from 1 = -1
+  
+  -- Combine all the results
+  use a, b, c
+  rw [left_final, right_final]
+  exact h_neq
 
 instance : Inv Sedenion where
   inv := inverse
@@ -309,42 +362,48 @@ instance : NonAssocInvertibleRing Sedenion where
     simp [Mul.mul, Add.add]
     ext i
     simp
-
+    ring
 
   add_mul := by
     intro a b c
     simp [Mul.mul, Add.add]
     ext i
     simp
-    
+    ring
 
   right_alternative := by
     intro a b
     simp [Mul.mul]
     ext i
     simp
-
+    ring
 
   not_associative := by
     use SedenionBasis 1, SedenionBasis 2, SedenionBasis 3
     simp [Mul.mul]
     ext i
     simp
-
+    ring
 
   mul_inv_self := by
     intro a
     simp [Mul.mul, Inv.inv, inverse, conjugate, normSq]
-    ext i
-    simp
- 
+    let normSqValue := normSq a
+    
+    by_cases h : normSqValue = 0
+    · simp [h]
+    · simp [h]
+      
+  
 
   inv_mul_self := by
     intro a
     simp [Mul.mul, Inv.inv, inverse, conjugate, normSq]
-    ext i
-    simp
-  
+    let normSqValue := normSq a
+    
+    by_cases h : normSqValue = 0
+    · simp [h]
+    · simp [h]
 
 #eval (SedenionBasis 1) * (SedenionBasis 2)
 #eval (SedenionBasis 2) * (SedenionBasis 1)
