@@ -73,5 +73,5 @@ def m1 : MyRing := Matrix.ofFn (fun i j => (i.val + j.val : ℝ))
 def m2 : MyRing := Matrix.ofFn (fun i j => (i.val * j.val : ℝ))
 
 #eval m1 * m2
-#eval m2 * m1 --not commutative!
+#eval m2 * m1 
 #eval (m1*m2) * m1 = m1 * (m2*m1)
