@@ -1,42 +1,42 @@
-import Mathlib.Data.Qadic.Basic
+import Mathlib.NumberTheory.Padics.PadicNumbers
 
- variable (p : ℕ) [Fact (Nat.Prime p)] (x : ℚp p)
+variable (p : ℕ) [Fact (Nat.Prime p)]
 
- def IsIdempotent (x : ℚp p) : Prop :=
+def IsIdempotent (x : ℚ_[p]) : Prop :=
   x + x = x
- theorem zero_is_idempotent : IsIdempotent (0 : ℚp p) := by
+
+theorem zero_is_idempotent : IsIdempotent p (0 : ℚ_[p]) := by
   unfold IsIdempotent
-  simp  -- Simplifies 0 + 0 = 0
- theorem only_zero_is_idempotent (h : IsIdempotent x) : x = 0 := by
+  simp
+
+theorem only_zero_is_idempotent (x : ℚ_[p]) (h : IsIdempotent p x) : x = 0 := by
   unfold IsIdempotent at h
-  -- h is x + x = x, which can be written as 2 * x = x
-  have h1 : 2 * x = x := h  -- Rewriting for clarity. This step is technically optional.
-  -- subtract x from both sides
-  have h2 : 2 * x - x = x - x := congr_arg (fun y : ℚp p => y - x) h1
-  simp at h2 -- Simplify both sides.  Gets 2 * x - x = 0
-  have h3 : x = 0 := by
-   linear_combination h2  --This does the algebraic manipulation to reduce x = 0
-  exact h3
+  rw [two_mul'] at h
+  have h1 : 2 * x - x = x - x := congr_arg (fun y : ℚ_[p] => y - x) h
+  simp at h1
+  exact sub_eq_zero.mp h1
 
- theorem only_zero_is_idempotent' (h : IsIdempotent x) : x = 0 := by
-    unfold IsIdempotent at h
-    have h1 : 2 * x = x := h
-    have : (2 : ℚp p) - 1 ≠ 0 := by
-        simp
-        norm_cast
-        norm_num
+theorem only_zero_is_idempotent' (x : ℚ_[p]) (h : IsIdempotent p x) : x = 0 := by
+  unfold IsIdempotent at h
+  rw [two_mul'] at h
+  have : (2 : ℚ_[p]) - 1 ≠ 0 := by
+    simp; norm_cast; norm_num
+  have h2 : (2 : ℚ_[p]) * x - x = 0 := by
+    rw [sub_self x]
+    exact sub_eq_zero.mpr h
+  rw [← sub_one] at h2
+  exact (mul_eq_zero.mp h2).resolve_left this
 
-    have h2 : ((2: ℚp p) - 1) * x = 0 := by
-     rw [← h1]
-     simp
+theorem only_zero_is_idempotent'' (x : ℚ_[p]) (h : IsIdempotent p x) : x = 0 := by
+  unfold IsIdempotent at h
+  rw [two_mul'] at h
+  have : (2 : ℚ_[p]) - 1 ≠ 0 := by
+    simp; norm_cast; norm_num
+  have h2 : (2 : ℚ_[p]) * x - x = 0 := by
+    rw [sub_self x]
+    exact sub_eq_zero.mpr h
+  rw [← sub_one] at h2
+  exact (mul_eq_zero.mp h2).resolve_left this
 
-    have h3 : x = 0 := eq_zero_of_mul_eq_zero this h2
-    exact h3
-
- theorem only_zero_is_idempotent'' (h : IsIdempotent x) : x = 0 := by
-    unfold IsIdempotent at h
-    have : (2 : ℚp p) - 1 ≠ 0 := by
-        simp
-        norm_cast
-        norm_num
-    exact eq_zero_of_mul_eq_zero this ((ring.mul_sub_one (ℚp p) x).mpr h)
+theorem two_mul' (x : ℚ_[p]) : 2 * x = x + x := by
+  ring
