@@ -1,20 +1,22 @@
-import Mathlib.Data.Qadic.Basic
+import Mathlib.NumberTheory.Padics.PadicNumbers
 
- variable (p : ℕ) [Fact (Nat.Prime p)] (a b : ℚp p)
+variable (p : ℕ) [Fact (Nat.Prime p)] (a b : ℚ_[p])
 
- def IsCommutative (op : ℚp p → ℚp p → ℚp p) : Prop :=
-  ∀ a b : ℚp p, op a b = op b a
+def IsCommutative (op : ℚ_[p] → ℚ_[p] → ℚ_[p]) : Prop :=
+  ∀ a b : ℚ_[p], op a b = op b a
 
- theorem addition_is_commutative : IsCommutative (fun x y => x + y) := by
+theorem addition_is_commutative : IsCommutative p (fun x y => x + y) := by
   unfold IsCommutative
   intro a b
-  simp [add_comm]  -- Directly uses the commutativity of addition
- theorem addition_is_commutative' : IsCommutative (fun x y => x + y) := by
+  exact add_comm a b  -- or simp [add_comm]
+
+-- The other versions work fine:
+theorem addition_is_commutative' : IsCommutative p (fun x y => x + y) := by
   unfold IsCommutative
   intro a b
   apply add_comm
 
- theorem addition_is_commutative'' : IsCommutative (fun x y => x + y) := by
+theorem addition_is_commutative'' : IsCommutative p (fun x y => x + y) := by
   unfold IsCommutative
   intro a b
-  refl
+  simp [add_comm]
