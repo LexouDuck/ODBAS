@@ -8,7 +8,7 @@ import Mathlib.Tactic.Abel
 
 abbrev Sedenion := Fin 16 → ℝ
 
--- Helper to define a Sedenion with all components equal to a given real number
+
 -- Not strictly needed for this property, as 0 is already defined.
 -- def constSedenion (r : ℝ) : Sedenion := fun _ => r
 -- @[simp] lemma constSedenion_apply (r : ℝ) (i : Fin 16) : (constSedenion r) i = r := rfl
