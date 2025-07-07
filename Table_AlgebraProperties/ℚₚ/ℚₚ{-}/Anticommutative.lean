@@ -1,28 +1,28 @@
-import Mathlib.Data.Qadic.Basic
+import Mathlib.NumberTheory.Padics.PadicNumbers
+import Mathlib.Tactic.Ring
 
- variable (p : ℕ) [Fact (Nat.Prime p)] (a b c : ℚp p)
+variable (p : ℕ) [Fact (Nat.Prime p)] (a b : ℚ_[p])
 
- def IsAnticommutative (op : ℚp p → ℚp p → ℚp p) : Prop :=
-  ∀ a b : ℚp p, op a b = - op b a
+/-- An operation is anticommutative if op a b = -op b a for all a, b -/
+def IsAnticommutative (op : ℚ_[p] → ℚ_[p] → ℚ_[p]) : Prop :=
+  ∀ a b : ℚ_[p], op a b = - (op b a)
 
- theorem subtraction_is_anticommutative : IsAnticommutative (fun x y => x - y) := by
-  unfold IsAnticommutative
+theorem subtraction_is_anticommutative : 
+    IsAnticommutative (fun (x y : ℚ_[p]) => x - y) := by
   intro a b
-  -- Show a - b = - (b - a)
-  -- Use the definition of subtraction: a - b = a + (-b)
-  -- - (b - a) = - (b + (-a)) = -b + a = a + (-b)
-  -- Therefore, a - b = - (b - a)
+  -- First convert both subtractions to additions
+  rw [sub_eq_add_neg, sub_eq_add_neg]
+  -- Now we need to show: a + -b = -(b + -a)
+  -- Distribute the negation on the right side:
+  rw [neg_add]
+  -- Now we have: a + -b = -b + -(-a)
+  rw [neg_neg]
+  -- Now we have: a + -b = -b + a
+  exact add_comm a (-b)
 
-  have : -(b - a) = a - b := by
-    ring_nf
-
-  exact this
-
-  -- alternative and more succinct proof:
-  --intro a b
-  --ring_nf
-
- --theorem subtraction_is_anticommutative' : IsAnticommutative (fun x y => x - y) := by
- -- unfold IsAnticommutative
- -- intro a b
- -- ring_nf -- This tactic directly proves a - b = - (b - a)
+theorem subtraction_is_anticommutative' : 
+    IsAnticommutative (fun (x y : ℚ_[p]) => x - y) := by
+  intro a b
+  -- This handles all steps automatically
+  ring_nf
+  rw [add_comm]
