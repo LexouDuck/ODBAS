@@ -1,32 +1,34 @@
-import Mathlib.Data.Qadic.Basic
+import Mathlib.NumberTheory.Padics.PadicNumbers
+import Mathlib.Data.Set.Basic
 
- variable (p : ℕ) [Fact (Nat.Prime p)] (a b c : ℚp p)
+variable (p : ℕ) [Fact (Nat.Prime p)] (a b c : ℚ_[p])
 
- example : (a + b) + b = a + (b + b) := by
-   simp [add_assoc]
+example : (a + b) + b = a + (b + b) := by
+  simp [add_assoc]
 
- def QpSet : Set (ℚp p) := Set.univ
+def QpSet : Set (ℚ_[p]) := Set.univ
 
- theorem qadic_subtraction_closed : Set.mem_closed (fun x y : ℚp p => x - y) QpSet := by
-  unfold QpSet
+-- Shows subtraction is closed in ℚ_[p]
+theorem qadic_subtraction_closed : ∀ x y ∈ QpSet, x - y ∈ QpSet := by
+  simp [QpSet]
+
+-- Alternative formulation using univ directly
+theorem qadic_subtraction_closed' : ∀ x y ∈ (⊤ : Set (ℚ_[p])), x - y ∈ (⊤ : Set (ℚ_[p])) := by
   simp
-  -- Goal is: ∀ (x y : ℚp p), True
+
+-- Another version showing the result is in ℚ_[p]
+theorem qadic_subtraction_closed'' : ∀ (x y : ℚ_[p]), x - y ∈ (⊤ : Set (ℚ_[p])) := by
   intro x y
-  trivial
- theorem qadic_subtraction_closed' : Set.mem_closed (fun x y : ℚp p => x - y) Type := by
-   intro x y
-   trivial
+  exact Set.mem_univ _
 
- theorem qadic_subtraction_closed'' : ∀ (x y : ℚp p), x - y ∈ (ℚp p) := by
-  intro x y
-  exact id
+-- Closure under left-associated subtraction
+theorem qadic_associative_subtraction_closed : 
+  ∀ (x y z : ℚ_[p]), (x - y) - z ∈ (⊤ : Set (ℚ_[p])) := by
+  intro x y z
+  exact Set.mem_univ _
 
- --Theorem to show closure under the left side of the associative property
- theorem qadic_associative_subtraction_closed : ∀ (x y z : ℚp p), (x - y) - z ∈ (ℚp p) := by
-   intro x y z
-   exact id
-
- --Theorem to show closure under the right side of the associative property
- theorem qadic_associative_subtraction_closed' : ∀ (x y z : ℚp p), x - (y - z) ∈ (ℚp p) := by
-   intro x y z
-   exact id
+-- Closure under right-associated subtraction  
+theorem qadic_associative_subtraction_closed' : 
+  ∀ (x y z : ℚ_[p]), x - (y - z) ∈ (⊤ : Set (ℚ_[p])) := by
+  intro x y z
+  exact Set.mem_univ _
