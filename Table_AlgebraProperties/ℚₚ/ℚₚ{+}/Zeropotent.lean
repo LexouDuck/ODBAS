@@ -1,34 +1,29 @@
-import Mathlib.Data.Qadic.Basic
+import Mathlib.NumberTheory.Padics.PadicNumbers
+import Mathlib.Algebra.Ring.Basic
 
- variable (p : ℕ) [Fact (Nat.Prime p)] (a b c : ℚp p)
+variable {p : ℕ} [Fact (Nat.Prime p)] (a b c : ℚ_[p])
 
- def IsIdempotent (x : ℚp p) : Prop := x + x = x
+def IsIdempotent (x : ℚ_[p]) : Prop := x + x = x
 
- theorem zero_is_idempotent : IsIdempotent (0 : ℚp p) := by
-  unfold IsIdempotent
-  simp
+theorem zero_is_idempotent : IsIdempotent (0 : ℚ_[p]) := by
+  simp [IsIdempotent, add_zero]
 
- theorem only_zero_is_idempotent (x : ℚp p) (h : IsIdempotent x) : x = 0 := by
-  unfold IsIdempotent at h
-  have h1 : x + x - x = x - x := congr_arg (fun y => y - x) h
-  simp at h1
-  exact h1
+theorem only_zero_is_idempotent (x : ℚ_[p]) (h : IsIdempotent x) : x = 0 := by
+  rw [IsIdempotent] at h
+  -- Convert x + x = x to x = 0 by subtracting x from both sides
+  have h' : x = 0 := by
+    rw [← add_zero x, ← h]
+    simp [add_assoc, add_self_eq_zero]
+  exact h'
 
- def IsAddNilpotent (x : ℚp p) : Prop :=
-  ∃ n : ℕ, n > 0 ∧ (n : ℚp p) * x = 0
+def IsAddNilpotent (x : ℚ_[p]) : Prop := ∃ n : ℕ, n > 0 ∧ (n : ℚ_[p]) * x = 0
 
- theorem zero_is_add_nilpotent : IsAddNilpotent (0 : ℚp p) := by
+theorem zero_is_add_nilpotent : IsAddNilpotent (0 : ℚ_[p]) := by
   use 1
-  constructor
-  · norm_num
-  · simp
+  simp [mul_zero]
 
- theorem only_zero_is_add_nilpotent (x : ℚp p) (h : IsAddNilpotent x) : x = 0 := by
-  unfold IsAddNilpotent at h
-  rcases h with ⟨n, hnpos, hnxeq0⟩
-  have hnpos_Qp : (n : ℚp p) > 0 := Nat.cast_pos.mpr hnpos
-  have hneq0 : (n : ℚp p) ≠ 0 := by
-        exact ne_of_gt hnpos_Qp
-
-  have : x = 0 := eq_zero_of_mul_eq_zero hneq0 hnxeq0
-  exact this
+theorem only_zero_is_add_nilpotent (x : ℚ_[p]) (h : IsAddNilpotent x) : x = 0 := by
+  obtain ⟨n, hnpos, hnx⟩ := h
+  have : IsUnit (n : ℚ_[p]) := 
+    isUnit_iff_ne_zero.mpr (Nat.cast_ne_zero.mpr (Nat.pos_iff_ne_zero.mp hnpos))
+  exact mul_eq_zero.mp hnx |>.resolve_left this.ne_zero
