@@ -1,28 +1,24 @@
-import Mathlib.Data.Qadic.Basic
+import Mathlib.NumberTheory.Padics.PadicNumbers
 
- variable (p : ℕ) [Fact (Nat.Prime p)] (a : ℚp p)
+variable {p : ℕ} [Fact (Nat.Prime p)] (a : ℚ_[p])
 
- def IsRightAdditiveIdentity (e : ℚp p) : Prop :=
-  ∀ a : ℚp p, a + e = a
+def IsRightAdditiveIdentity (e : ℚ_[p]) : Prop :=
+  ∀ a : ℚ_[p], a + e = a
 
- theorem zero_is_right_additive_identity : IsRightAdditiveIdentity (0 : ℚp p) := by
+theorem zero_is_right_additive_identity : IsRightAdditiveIdentity (0 : ℚ_[p]) := by
   unfold IsRightAdditiveIdentity
   intro a
-  simp  -- This simplifies a + 0 to a
+  simp -- Simplifies a + 0 to a
 
- -- Define the property of being a left additive identity:
- def IsLeftAdditiveIdentity (e : ℚp p) : Prop :=
-  ∀ a : ℚp p, e + a = a
+def IsLeftAdditiveIdentity (e : ℚ_[p]) : Prop :=
+  ∀ a : ℚ_[p], e + a = a
 
- -- Prove that 0 being a right additive identity implies it's a left one:
- theorem right_implies_left (h : IsRightAdditiveIdentity (0 : ℚp p)) :
-   IsLeftAdditiveIdentity (0 : ℚp p) := by
-  unfold IsRightAdditiveIdentity at h
+theorem right_implies_left (h : IsRightAdditiveIdentity (0 : ℚ_[p])) :
+    IsLeftAdditiveIdentity (0 : ℚ_[p]) := by
   unfold IsLeftAdditiveIdentity
   intro a
-  rw [add_comm 0 a]
-  exact h a
+  rw [add_comm, h a]
 
- theorem zero_is_left_additive_identity : IsLeftAdditiveIdentity (0 : ℚp p) := by
-   intro a
-   simp
+theorem zero_is_left_additive_identity : IsLeftAdditiveIdentity (0 : ℚ_[p]) := by
+  intro a
+  simp -- Simplifies 0 + a to a
