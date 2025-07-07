@@ -1,24 +1,24 @@
-import Mathlib.Data.Qadic.Basic
+import Mathlib.NumberTheory.Padics.PadicNumbers
 
- variable (p : ℕ) [Fact (Nat.Prime p)] (a : ℚp p)
+variable {p : ℕ} [Fact (Nat.Prime p)] (a : ℚ_[p])
 
- -- (the identity element, 0 in this case) such that a + 0 = a and 0 + a = a for all a ∈ ℚₚ.
- def IsAdditiveIdentity (e : ℚp p) : Prop :=
-  ∀ a : ℚp p, a + e = a ∧ e + a = a
+def IsAdditiveIdentity (e : ℚ_[p]) : Prop :=
+  ∀ a : ℚ_[p], a + e = a ∧ e + a = a
 
- theorem zero_is_additive_identity : IsAdditiveIdentity (0 : ℚp p) := by
+theorem zero_is_additive_identity : IsAdditiveIdentity (0 : ℚ_[p]) := by
   unfold IsAdditiveIdentity
   intro a
-  simp -- This tactic simplifies a + 0 to a and 0 + a to a
- theorem zero_is_additive_identity' : IsAdditiveIdentity (0 : ℚp p) := by
-   unfold IsAdditiveIdentity
-   intro a
-   constructor
-   · exact Eq.refl a
-   · exact Eq.refl a
- theorem zero_is_additive_identity'' : IsAdditiveIdentity (0 : ℚp p) := by
-   intro a
-   exact and_self (Eq.refl a)
+  simp only [add_zero, zero_add]  -- Explicitly using the needed lemmas
 
- example : a + 0 = a := by simp
- example : 0 + a = a := by simp
+theorem zero_is_additive_identity' : IsAdditiveIdentity (0 : ℚ_[p]) := by
+  unfold IsAdditiveIdentity
+  intro a
+  constructor
+  · exact add_zero a  -- Using the add_zero lemma directly
+  · exact zero_add a  -- Using the zero_add lemma directly
+
+theorem zero_is_additive_identity'' : IsAdditiveIdentity (0 : ℚ_[p]) :=
+  fun a => ⟨add_zero a, zero_add a⟩  -- Point-free style with exact lemmas
+
+example : a + 0 = a := add_zero a
+example : 0 + a = a := zero_add a
