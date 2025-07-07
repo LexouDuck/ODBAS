@@ -1,44 +1,32 @@
-import Mathlib.Data.Qadic.Basic
+import Mathlib.NumberTheory.Padics.PadicNumbers
 
- variable (p : ℕ) [Fact (Nat.Prime p)] (x y : ℚp p)
+variable (p : ℕ) [Fact (Nat.Prime p)]
 
- def IsFlexible (op : ℚp p → ℚp p → ℚp p) : Prop :=
-  ∀ x y : ℚp p, op (op x y) x = op x (op y x)
- theorem subtraction_is_not_flexible : ¬ IsFlexible (fun x y => x - y) := by
+def IsFlexible (op : ℚ_[p] → ℚ_[p] → ℚ_[p]) : Prop :=
+  ∀ x y : ℚ_[p], op (op x y) x = op x (op y x)
+
+theorem subtraction_is_not_flexible : ¬ IsFlexible p (fun x y : ℚ_[p] => x - y) := by
   unfold IsFlexible
-  intro h -- Assume subtraction IS flexible
-
-  -- (x - y) - x ≠ x - (y - x)
-
-  -- Choose simple values: x = 1, y = 2
-  let x : ℚp p := 1
-  let y : ℚp p := 2
-
+  intro h  -- Assume subtraction is flexible
+  
+  -- Counterexample with x = 1, y = 2 (as p-adic numbers)
+  let x : ℚ_[p] := 1
+  let y : ℚ_[p] := 2
+  
   -- Apply the flexible property assumption
   have h1 : (x - y) - x = x - (y - x) := h x y
-
-  -- Substitute our values
-  have h2 : ((1 : ℚp p) - (2 : ℚp p)) - (1 : ℚp p) = (1 : ℚp p) - ((2 : ℚp p) - (1 : ℚp p)) := by
-    unfold x at h1
-    unfold y at h1
+  
+  -- Explicitly state we're working with p-adic numbers
+  have h2 : ((1 : ℚ_[p]) - (2 : ℚ_[p])) - (1 : ℚ_[p]) = (1 : ℚ_[p]) - ((2 : ℚ_[p]) - (1 : ℚ_[p])) := by
     exact h1
-
-  -- Simplify: (-1) - 1 = 1 - 1
-  have h3 : (-(1 : ℚp p)) - (1 : ℚp p) = (1 : ℚp p) - (1 : ℚp p) := by
-    simp at h2
-    exact h2
-
-  -- Simplify further: -2 = 0
-  have h4 : -(2 : ℚp p) = 0 := by
-    simp at h3
-    exact h3
-
-  -- Therefore, -2 = 0 (or equivalently, 2 = 0), which is a contradiction
-  --We can use this to help show the negation is not true
-
-  have h5 : (2 : ℚp p) ≠ 0 := by
-      norm_num
-  have h6 : (2 : ℚp p) = 0 := by
-        rw [← neg_neg (2 : ℚp p)]
-        rw [neg_eq_zero]
-        exact h4
+  
+  -- Simplify both sides
+  have left_eq : ((1 : ℚ_[p]) - 2) - 1 = -2 := by norm_num
+  have right_eq : (1 : ℚ_[p]) - (2 - 1) = 0 := by norm_num
+  
+  -- Combine to get -2 = 0
+  rw [left_eq, right_eq] at h2
+  
+  -- This is a contradiction since -2 ≠ 0 in ℚ_[p]
+  have final_contra : (-2 : ℚ_[p]) ≠ 0 := by norm_num
+  exact final_contra h2
