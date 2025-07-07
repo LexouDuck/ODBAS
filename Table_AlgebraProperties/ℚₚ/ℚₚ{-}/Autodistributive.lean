@@ -1,4 +1,41 @@
-import Mathlib.Data.Qadic.Basic
+import Mathlib.NumberTheory.Padics.PadicNumbers
+
+variable (p : ℕ) [Fact (Nat.Prime p)]
+
+def IsLeftAutodistributive (op : ℚ_[p] → ℚ_[p] → ℚ_[p]) : Prop :=
+  ∀ x y z : ℚ_[p], op x (op y z) = op (op x y) (op x z)
+
+theorem subtraction_is_not_left_autodistributive : 
+    ¬ IsLeftAutodistributive (fun (x y : ℚ_[p]) => x - y) := by
+  unfold IsLeftAutodistributive
+  intro h
+
+  let x : ℚ_[p] := 1
+  let y : ℚ_[p] := 2
+  let z : ℚ_[p] := 3
+
+  have h1 : x - (y - z) = (x - y) - (x - z) := h x y z
+  have h2 : (1 : ℚ_[p]) - (2 - 3) = (1 - 2) - (1 - 3) := by
+    unfold x at h1; unfold y at h1; unfold z at h1
+    exact h1
+
+  -- Simplify both sides of h2
+  have h3 : (2 - 3) = -1 := by norm_num
+  have h4 : (1 - 2) = -1 := by norm_num
+  have h5 : (1 - 3) = -2 := by norm_num
+  
+  rw [h3, h4, h5] at h2
+  simp at h2  -- Now h2 should be: 1 - (-1) = (-1) - (-2)
+  
+  -- Simplify further
+  have h6 : 1 - (-1) = 2 := by norm_num
+  have h7 : (-1) - (-2) = 1 := by norm_num
+  
+  rw [h6, h7] at h2  -- Now h2 is 2 = 1
+  
+  -- Final contradiction
+  have h8 : (2 : ℚ_[p]) ≠ 1 := by norm_num
+  exact h8 h2import Mathlib.Data.Qadic.Basic
 
  variable (p : ℕ) [Fact (Nat.Prime p)] (x y z : ℚp p)
 
