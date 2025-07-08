@@ -1,35 +1,21 @@
- import Mathlib.Data.Qadic.Basic
+import Mathlib.NumberTheory.Padics.PadicNumbers
 
- variable (p : ℕ) [Fact (Nat.Prime p)] (a b : ℚp p)
+variable (p : ℕ) [Fact (Nat.Prime p)]
 
- -- Define the property of being a LEFT-absorbent element for subtraction.
- -- z is a LEFT-absorbent if z - a = z for ALL a.
+-- Define the property with explicit p parameter
+def IsLeftAbsorbentForSubtraction (p : ℕ) [Fact (Nat.Prime p)] (z : ℚ_[p]) : Prop :=
+  ∀ a : ℚ_[p], z - a = z
 
- def IsLeftAbsorbentForSubtraction (z : ℚp p) : Prop :=
-  ∀ a : ℚp p, z - a = z
-
- -- Claim: There is NO left-absorbent element for subtraction in ℚp p.
-
-  theorem no_left_absorbent_for_subtraction : ∀ z : ℚp p, ¬ IsLeftAbsorbentForSubtraction z := by
-  intro z  -- Let z be an arbitrary element in ℚp p
-  intro h
-
-  -- Choose a specific value for a: a = 0.  This often works well with identities.
-  let a : ℚp p := 0
-
-  -- Apply the left-absorbent property assumption: z - a = z
-  have h1 : z - (0 : ℚp p) = z := h a
-
-  -- Simplify using our specific value: z - 0 = z
-  have h2 : z - (0 : ℚp p) = z := by
-    unfold a at h1
-    exact h1
-
-  let a' : ℚp p := z
-  have h3 : z - (z : ℚp p) = z := h a'
-
-  -- Simplify: 0 = z
-  have h4 : (0 : ℚp p) = z := by
-    unfold a' at h3
-    simp at h3
-    exact h3
+-- Theorem with explicit p parameter
+theorem no_left_absorbent_for_subtraction (p : ℕ) [Fact (Nat.Prime p)] : 
+  ∀ z : ℚ_[p], ¬ IsLeftAbsorbentForSubtraction p z := by
+  intro z h  -- Assume z is left-absorbent
+  -- First test case: a = z
+  have h_z : z - z = z := h z
+  simp at h_z  -- Simplifies to 0 = z
+  -- Now we know z must be 0
+  rw [← h_z] at h  -- Substitute z = 0 
+  -- Test with a = 1
+  have h_1 : (0 : ℚ_[p]) - 1 = 0 := h 1
+  -- Simplify to -1 = 0 which is false
+  norm_num at h_1  -- This gives the contradiction
