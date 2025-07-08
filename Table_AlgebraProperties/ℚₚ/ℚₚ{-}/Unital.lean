@@ -1,26 +1,22 @@
-import Mathlib.Data.Qadic.Basic
+import Mathlib.NumberTheory.Padics.PadicNumbers
 
- variable (p : ℕ) [Fact (Nat.Prime p)] (a : ℚp p)
+variable (p : ℕ) [Fact (Nat.Prime p)] (a : ℚ_[p])
 
- -- (the identity element, 0 in this case) such that a - 0 = a for all a ∈ ℚₚ.  Note that 0 - a = -a
- def IsSubtractiveIdentity (e : ℚp p) : Prop :=
-  ∀ a : ℚp p, a - e = a
+-- Definition with explicit p parameter
+def IsSubtractiveIdentity (p : ℕ) [Fact (Nat.Prime p)] (e : ℚ_[p]) : Prop :=
+  ∀ a : ℚ_[p], a - e = a
 
- --  Note:  0 is the identity for subtraction, not a.  a-0 = a, but 0-a = -a
- theorem zero_is_subtractive_identity : IsSubtractiveIdentity (0 : ℚp p) := by
+-- Theorem with explicit p parameter
+theorem zero_is_subtractive_identity : IsSubtractiveIdentity p (0 : ℚ_[p]) := by
   unfold IsSubtractiveIdentity
   intro a
-  simp -- This tactic simplifies a - 0 to a
-  -- alternatively, we could do:
-  --exact Eq.refl a
- theorem zero_is_subtractive_identity' : IsSubtractiveIdentity (0 : ℚp p) := by
-   unfold IsSubtractiveIdentity
-   intro a
-   exact Eq.refl a
+  simp
 
- theorem zero_is_subtractive_identity'' : IsSubtractiveIdentity (0 : ℚp p) := by
-   intro a
-   exact Eq.refl (a - 0)
+-- Alternative proof
+theorem zero_is_subtractive_identity' : IsSubtractiveIdentity p (0 : ℚ_[p]) := by
+  unfold IsSubtractiveIdentity
+  intro a
+  exact sub_zero a
 
- -- Examples showing a - 0 = a directly (which are consequences of the theorem above)
- example : a - 0 = a := by simp
+-- Example
+example : a - 0 = a := sub_zero a
