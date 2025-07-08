@@ -1,50 +1,46 @@
-import Mathlib.Data.Qadic.Basic
+import Mathlib.NumberTheory.Padics.PadicNumbers
 
-variable (p : ℕ) [Fact (Nat.Prime p)] (x y z w : ℚp p)
+variable (p : ℕ) [Fact (Nat.Prime p)] (x y z w : ℚ_[p])
 
-def IsAlternative (op : ℚp p → ℚp p → ℚp p) : Prop :=
-  ∀ x y : ℚp p,
+def IsAlternative (p : ℕ) [Fact (Nat.Prime p)] (op : ℚ_[p] → ℚ_[p] → ℚ_[p]) : Prop :=
+  ∀ x y : ℚ_[p],
   op x (op x y) = op (op x x) y ∧
   op (op x y) x = op x (op y x) ∧
   op y (op x x) = op (op y x) x
 
-theorem multiplication_is_alternative : IsAlternative (fun x y => x * y) := by
+theorem multiplication_is_alternative : IsAlternative p (fun x y : ℚ_[p] => x * y) := by
   unfold IsAlternative
   intro x y
   constructor
   · -- x * (x * y) = (x * x) * y
-    show x * (x * y) = (x * x) * y
-    ring -- Uses the associativity of multiplication.
+    exact (mul_assoc x x y).symm
+  constructor
   · -- (x * y) * x = x * (y * x)
-    show (x * y) * x = x * (y * x)
-    ring -- Uses associativity and commutativity.
+    rw [mul_comm y x, mul_assoc]
   · -- y * (x * x) = (y * x) * x
-    show y * (x * x) = (y * x) * x
-    ring -- Uses associativity.
+    exact (mul_assoc y x x).symm
 
--- Weak Associativity
-def WeakAssociativity (op : ℚp p → ℚp p → ℚp p) : Prop :=
-  ∀ x y z : ℚp p, (op x y = op y x) → (op (op x y) z = op x (op y z))
+def WeakAssociativity (p : ℕ) [Fact (Nat.Prime p)] (op : ℚ_[p] → ℚ_[p] → ℚ_[p]) : Prop :=
+  ∀ x y z : ℚ_[p], (op x y = op y x) → (op (op x y) z = op x (op y z))
 
-theorem multiplication_is_weakly_associative : WeakAssociativity (fun x y => x * y) := by
+theorem multiplication_is_weakly_associative : WeakAssociativity p (fun x y : ℚ_[p] => x * y) := by
   unfold WeakAssociativity
   intro x y z hxy
-  ring
+  simp only at hxy ⊢
+  rw [hxy, mul_assoc]
 
--- Left Distributivity over Addition
-def LeftDistributivity (op : ℚp p → ℚp p → ℚp p) (op2 : ℚp p → ℚp p → ℚp p): Prop :=
-  ∀ x y z : ℚp p, op x (op2 y z) = op2 (op x y) (op x z)
+def LeftDistributivity (p : ℕ) [Fact (Nat.Prime p)] (op op2 : ℚ_[p] → ℚ_[p] → ℚ_[p]) : Prop :=
+  ∀ x y z : ℚ_[p], op x (op2 y z) = op2 (op x y) (op x z)
 
-theorem multiplication_is_left_distributive_over_addition : LeftDistributivity (fun x y => x * y) (fun x y => x + y) := by
+theorem multiplication_is_left_distributive_over_addition : 
+  LeftDistributivity p (fun x y : ℚ_[p] => x * y) (fun x y : ℚ_[p] => x + y) := by
   unfold LeftDistributivity
-  intro x y z
-  ring
+  exact left_distrib
 
--- Right Distributivity over Addition
-def RightDistributivity (op : ℚp p → ℚp p → ℚp p) (op2 : ℚp p → ℚp p → ℚp p): Prop :=
-  ∀ x y z : ℚp p, op (op2 x y) z = op2 (op x z) (op y z)
+def RightDistributivity (p : ℕ) [Fact (Nat.Prime p)] (op op2 : ℚ_[p] → ℚ_[p] → ℚ_[p]) : Prop :=
+  ∀ x y z : ℚ_[p], op (op2 x y) z = op2 (op x z) (op y z)
 
-theorem multiplication_is_right_distributive_over_addition : RightDistributivity (fun x y => x * y) (fun x y => x + y) := by
+theorem multiplication_is_right_distributive_over_addition : 
+  RightDistributivity p (fun x y : ℚ_[p] => x * y) (fun x y : ℚ_[p] => x + y) := by
   unfold RightDistributivity
-  intro x y z
-  ring
+  exact right_distrib
