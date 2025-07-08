@@ -1,18 +1,14 @@
-import Mathlib.Data.Qadic.Basic
+import Mathlib.NumberTheory.Padics.PadicNumbers
 
-variable (p : ℕ) [Fact (Nat.Prime p)] (x y z w : ℚp p)
+variable (p : ℕ) [Fact (Nat.Prime p)] (x y z w : ℚ_[p])
 
--- Property: a is absorbent for op
-def IsAbsorbent (op : ℚp p → ℚp p → ℚp p) (a : ℚp p) : Prop :=
-  ∀ x : ℚp p, op a x = a ∧ op x a = a
+-- Definition with explicit p parameter
+def IsAbsorbent (p : ℕ) [Fact (Nat.Prime p)] (op : ℚ_[p] → ℚ_[p] → ℚ_[p]) (a : ℚ_[p]) : Prop :=
+  ∀ x : ℚ_[p], op a x = a ∧ op x a = a
 
-theorem zero_is_absorbent_for_multiplication : IsAbsorbent (fun x y => x * y) 0 := by
+theorem zero_is_absorbent_for_multiplication : IsAbsorbent p (fun x y : ℚ_[p] => x * y) 0 := by
   unfold IsAbsorbent
   intro x
   constructor
-  · -- 0 * x = 0
-    show (0 : ℚp p) * x = 0
-    ring
-  · -- x * 0 = 0
-    show x * (0 : ℚp p) = 0
-    ring
+  · exact zero_mul x  -- 0 * x = 0
+  · exact mul_zero x  -- x * 0 = 0
