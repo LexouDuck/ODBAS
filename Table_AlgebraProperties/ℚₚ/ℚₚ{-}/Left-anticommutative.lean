@@ -1,45 +1,34 @@
-import Mathlib.Data.Qadic.Basic
+import Mathlib.NumberTheory.Padics.PadicNumbers
 
- variable (p : ℕ) [Fact (Nat.Prime p)] (a b c : ℚp p)
+variable (p : ℕ) [Fact (Nat.Prime p)] (a b c : ℚ_[p])
 
- 
- def IsLeftAnticommutative (op : ℚp p → ℚp p → ℚp p) : Prop :=
-  ∀ a b : ℚp p, op a b = - op a b 
+def IsLeftAnticommutative (op : ℚ_[p] → ℚ_[p] → ℚ_[p]) : Prop :=
+  ∀ a b : ℚ_[p], op a b = - op a b 
 
-
- theorem subtraction_is_not_left_anticommutative : ¬ IsLeftAnticommutative (fun x y => x - y) := by
+theorem subtraction_is_not_left_anticommutative : ¬ IsLeftAnticommutative p (fun x y : ℚ_[p] => x - y) := by
   unfold IsLeftAnticommutative
-  intro h  -- Assume subtraction IS left-anticommutative. We'll derive a contradiction.
-
-  -- Instantiate with specific values: a = 1, b = 0
-  let a : ℚp p := 1
-  let b : ℚp p := 0
-
-  -- Apply the left-anticommutativity assumption: a - b = - (a - b)
+  intro h  -- Assume subtraction IS left-anticommutative
+  
+  -- Counterexample with a = 1, b = 0
+  let a : ℚ_[p] := 1
+  let b : ℚ_[p] := 0
+  
+  -- Apply the assumption
   have h1 : a - b = - (a - b) := h a b
-
-  -- Simplify using our specific values: 1 - 0 = - (1 - 0)
-  have h2 : (1 : ℚp p) - (0 : ℚp p) = - ((1 : ℚp p) - (0 : ℚp p)) := by
-    unfold a at h1
-    unfold b at h1
-    exact h1
-
-  -- Simplify further: 1 = -1
-  have h3 : (1 : ℚp p) = - (1 : ℚp p) := by
-    simp at h2
-    exact h2
-
-  -- Add 1 to both sides: 1 + 1 = -1 + 1  => 2 = 0
-  have h4 : (2 : ℚp p) = 0 := by
-    have h5 : (1 : ℚp p) + (1 : ℚp p) = - (1 : ℚp p) + (1 : ℚp p) := by
-      rw [h3]
-
-    simp at h5
-    exact h5
-
-
-  -- 2 ≠ 0 (unless p = 2)
-  have h6 : (2 : ℚp p) ≠ 0 := by
+  
+  -- Simplify to 1 = -1
+  simp at h1
+  have h2 : (1 : ℚ_[p]) = -1 := h1
+  
+  -- Add 1 to both sides to get 2 = 0
+  have h3 : (2 : ℚ_[p]) = 0 := by
+    rw [← add_zero (2 : ℚ_[p])]
+    nth_rw 1 [← h2]
+    rw [← add_assoc, add_left_neg, zero_add]
+  
+  -- 2 ≠ 0 in ℚ_[p] when p ≠ 2
+  have h4 : (2 : ℚ_[p]) ≠ 0 := by
     norm_num
-
-  exact False.elim (h6 h4)
+    exact (NeZero.ne 2)
+  
+  exact h4 h3
