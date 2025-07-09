@@ -1,11 +1,10 @@
-import Mathlib.Data.Qadic.Basic
+import Mathlib.NumberTheory.Padics.PadicNumbers
 
-variable (p : ℕ) [Fact (Nat.Prime p)] (x y z w : ℚp p)
+variable (p : ℕ) [Fact (Nat.Prime p)]
 
-def IsAssociative : Prop :=
-  ∀ a b c : ℚp p, (a * b) * c = a * (b * c)
+def IsAssociative (op : ℚ_[p] → ℚ_[p] → ℚ_[p]) : Prop :=
+  ∀ a b c, op (op a b) c = op a (op b c)
 
-theorem Mul_is_Associative : IsAssociative := by
-  unfold IsAssociative
-  intro a b c
-  ring
+@[instance]
+theorem mul_is_associative : IsAssociative (· * ·) :=
+  λ a b c => by rw [mul_assoc]
