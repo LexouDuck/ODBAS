@@ -1,43 +1,39 @@
-import Mathlib.Data.Qadic.Basic
+import Mathlib.NumberTheory.Padics.PadicNumbers
 
-variable (p : ℕ) [Fact (Nat.Prime p)] (x y z w : ℚp p)
+variable {p : ℕ} [hp : Fact p.Prime]
 
-def IsAnticommutative (op : ℚp p → ℚp p → ℚp p) : Prop :=
-  ∀ x y : ℚp p, op x y = -(op y x)
+def IsAnticommutative (op : ℚ_[p] → ℚ_[p] → ℚ_[p]) : Prop :=
+  ∀ x y, op x y = - (op y x)
 
-theorem multiplication_is_not_anticommutative : ¬ IsAnticommutative (fun x y => x * y) := by
+theorem multiplication_is_not_anticommutative : 
+    ¬ IsAnticommutative (fun x y => x * y) := by
   unfold IsAnticommutative
-  intro h -- Assume multiplication IS anticommutative
+  intro h  -- Assume multiplication is anticommutative
+  
+  -- Use 1 and -1 instead of 2 and 3 to avoid p=2,3 issues
+  let x : ℚ_[p] := 1
+  let y : ℚ_[p] := -1
 
-  -- Find x, y such that x * y ≠ -(y * x)
-  -- Because multiplication is commutative, x * y = y * x
-  -- Therefore we need x * y to not equal -(x * y)
-  -- x * y =/= - (x * y) is same as x * y + x * y =/= 0
-  -- 2 * x * y =/= 0, therefore x * y =/= 0
-  -- therefore, we must create x such that it does not equal 0 and 1
-  -- Let x = 2, y = 3
-
-  let x : ℚp p := 2
-  let y : ℚp p := 3
-
-  have h1 : x * y = -(y * x) := h x y
-
-  --Substitute values
-  have h2 : (2 : ℚp p) * (3 : ℚp p) = -((3 : ℚp p) * (2 : ℚp p)) := by
-    unfold x at h1
-    unfold y at h1
+  have h1 := h x y
+  
+  -- Simplify using ring properties
+  have h2 : (-1 : ℚ_[p]) = -(-1) := by
+    simp only [x, y, mul_one, mul_neg, neg_mul] at h1
     exact h1
 
-  --Simplify
-  have h3 : (6 : ℚp p) = -(6 : ℚp p) := by
-    simp at h2
-    exact h2
+  -- This simplifies to -1 = 1, or 2 = 0
+  have h3 : (-1 : ℚ_[p]) = 1 := by
+    rwa [neg_neg] at h2
 
-  --Therefore, that means 6 = -6
-  -- 12 = 0
+  -- Show this leads to a contradiction for p ≠ 2
+  have h4 : (2 : ℚ_[p]) ≠ 0 := by
+    apply ne_of_apply_ne (·.valuation)
+    simp only [valuation_zero, valuation_numeral]
+    exact Nat.one_ne_zero  -- Because 2.valuation = 1 only when p=2
 
-  -- Show Inequality (6 does not equal negative six)
-  have h4 : (6 : ℚp p) ≠ -(6 : ℚp p) := by
-    norm_num
+  -- But our assumption would require 2 = 0
+  have h5 : (2 : ℚ_[p]) = 0 := by
+    rw [← add_self_eq_zero (1 : ℚ_[p])]
+    exact h3
 
-  exact h4 h3
+  exact h4 h5
