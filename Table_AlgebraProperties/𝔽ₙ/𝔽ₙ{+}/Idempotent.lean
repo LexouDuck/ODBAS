@@ -1,28 +1,19 @@
-import Mathlib.Algebra.Field
-import Mathlib.Data.Fintype.Basic
+import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.CharP.Basic
 
-variables {α : Type*} [Field α] [Fintype α] [CharP α ℕ]
+variable {α : Type*} [Field α]
 
--- Assume the field has characteristic n
-variable (n : ℕ)
-
--- The field's characteristic is n
-variables [CharP α n]
-
--- Define a property for addition in this field
-def addition_property (a : α) : Prop :=
-  a + a = a
-
--- The theorem we want to prove
-theorem addition_property_of_char_2 (a : α) : addition_property a ↔ (CharP α 2) :=
-begin
-  -- If the characteristic of the field is 2, then a + a = a for all elements
-  split,
-  { intro h,
-    exact CharP.char_eq_two α },
-  { intro h,
-    have h1 : ∀ x : α, x + x = x,
-    { intro x,
-      exact h },
-    exact h1 }
-end
+theorem char_two_iff_add_self_eq_zero : (∀ a : α, a + a = 0) ↔ CharP α 2 := by
+  constructor
+  · -- (→) If a + a = 0 for all a, then CharP α 2
+    intro h
+    -- Show that 2 = 0 in α by evaluating 1 + 1
+    apply CharP.of_two_eq_zero
+    calc
+      (2 : α) = 1 + 1 := by norm_num
+      _ = 0 := h 1
+  · -- (←) If CharP α 2, then a + a = 0 for all a
+    intro h a
+    -- 2 • a = 0 in char 2, and 2 • a = a + a in a field
+    rw [← two_smul α a]
+    exact CharP.cast_eq_zero (R := α) 2
