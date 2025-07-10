@@ -1,17 +1,15 @@
 import Mathlib.Data.Int.Basic
 
--- Define the theorem for integers
 theorem subtraction_implication {a b c : ℤ} : (a - b = a - c) → (b = c) := by
-  -- Assume a - b = a - c
   intro h
-  -- Add b to both sides to isolate terms involving c
-  have add_b : (a - b) + b = (a - c) + b := by rw [h]
-  -- Simplify to get a = (a - c) + b
-  simp only [sub_add_cancel] at add_b
-  -- Add c to both sides to isolate b
-  have add_c : (a - c) + c = (a - b) + c := by rw [add_b]
-  -- Simplify to get b = c
-  simp only [sub_add_cancel] at add_c
-  exact add_c
+  -- More direct approach using algebraic manipulation
+  rw [← sub_right_inj (a := a), sub_sub, sub_sub] at h
+  exact neg_injective h
 
-end
+/-- Alternative proof using the cancelation property directly -/
+theorem subtraction_implication' {a b c : ℤ} : (a - b = a - c) → (b = c) :=
+  sub_right_inj.mp
+
+/-- Yet another version showing the equivalence -/
+theorem sub_eq_sub_iff_eq : a - b = a - c ↔ b = c :=
+  sub_right_inj
