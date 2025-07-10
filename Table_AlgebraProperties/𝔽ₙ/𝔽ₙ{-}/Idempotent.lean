@@ -1,23 +1,26 @@
-import Mathlib.Algebra.Ring.Basic -- Import necessary ring theory libraries
+import Mathlib.Algebra.Ring.Basic
 
--- Define a ring (or use an existing ring structure)
-variables {R : Type*} [Ring R]
+variable {R : Type*} [Ring R]
 
+/-- Subtraction operation in a ring -/
 def sub (a b : R) : R := a - b
 
--- Now prove that a - a = 0
-lemma sub_self_eq_zero (a : R) : sub a a = 0 :=
-begin
-  exact sub_self a,
-end
+/-- Idempotent property: a - a = 0 -/
+@[simp] lemma sub_self_eq_zero (a : R) : sub a a = 0 := by
+  exact sub_self a
 
--- Now prove that a - a = a implies a = 0
-lemma sub_self_eq_a_implies_zero (a : R) : sub a a = a → a = 0 :=
-begin
-  intro h,
-  -- We know a - a = 0
-  -- Show a = 0
-  have h_eq_zero : sub a a = 0 := sub_self_eq_zero a,
-  -- Compare the given condition with our knowledge that a - a = 0
-  exact h.trans h_eq_zero.symm,
-end
+/-- Characterization of zero: a - a = a implies a = 0 -/
+lemma sub_self_eq_a_implies_zero (a : R) : sub a a = a → a = 0 := by
+  intro h
+  rw [sub_self_eq_zero] at h
+  exact h
+
+/-- Idempotent property extended: (a - a) - (a - a) = 0 -/
+lemma sub_sub_idempotent (a : R) : sub (sub a a) (sub a a) = 0 := by
+  rw [sub_self_eq_zero, sub_self_eq_zero]
+
+/-- Alternative proof using ring normalization -/
+lemma sub_self_eq_a_implies_zero' (a : R) : a - a = a → a = 0 := by
+  intro h
+  ring_nf at h  -- Normalizes ring expressions
+  exact h
