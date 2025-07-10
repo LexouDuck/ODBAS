@@ -1,40 +1,36 @@
 import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.Group.Defs
 
-variables {n : ℕ} [Field ℚ]  -- We use ℚ for general fields, you may adjust based on your specific field
+open Classical
 
--- Define the subtraction operation
-def sub_op (a b : ℚ) : ℚ := a - b
+variable {F : Type*} [Field F]
 
--- Define the condition where subtraction behaves as described
-def condition (a z : ℚ) : Prop :=
+-- Define subtraction operation explicitly (optional)
+def sub_op (a b : F) : F := a - b
+
+-- Define the condition on a and z
+def condition (a z : F) : Prop :=
   (sub_op a z = z) ∧ (z = sub_op z a)
 
--- Now we will prove the theorem for the finite field
-theorem exists_z_for_condition (a : ℚ) : 
-  ∃ (z : ℚ), condition a z := by
-  -- We will split the proof into cases based on the value of `a`
-  by_cases h : a = 0
-  · -- Case 1: a = 0
+-- Prove that for any a, there exists z satisfying the condition iff a = 0
+theorem exists_z_for_condition (a : F) :
+  (∃ z : F, condition a z) ↔ a = 0 := by
+  constructor
+  · -- Forward direction: if ∃ z, condition a z then a = 0
+    intro ⟨z, ⟨h1, h2⟩⟩
+    -- From a - z = z deduce a = 2*z
+    have h3 : a = 2 * z := by
+      rw [← sub_eq_iff_eq_add] at h1
+      rw [h1, add_comm, ← two_mul]
+    -- From z = z - a deduce a = 0
+    have h4 : a = 0 := by
+      rw [sub_eq_iff_eq_add] at h2
+      rw [h2, add_zero] at h4
+      exact eq_sub_iff_add_eq.mpr h2
+    -- Combine to get a = 0
+    exact h4
+  · -- Backward direction: if a = 0 then choose z = 0
+    intro ha
     use 0
     constructor
-    · -- Check if 0 satisfies the condition a - z = z
-      simp [sub_op, h] -- `sub_op 0 0 = 0` and `0 = 0 - 0`
-    · -- Check if z = z - a
-      simp [sub_op, h] -- `0 = 0 - 0`
-  · -- Case 2: a ≠ 0
-    -- We need to show no such `z` exists
-    -- Suppose there exists a `z` satisfying the condition
-    exfalso -- We will reach a contradiction
-    -- Rewrite the conditions
-    have : ∃ (z : ℚ), (a - z = z) ∧ (z = z - a) := by
-      intro z
-      have h1 : a = 2 * z := by simp [sub_op, h]
-      have h2 : a = 0 := by simp [sub_op, h]
-      -- This contradicts `a ≠ 0`
-      contradiction
-    -- No such `z` exists due to the contradiction
-    exact this.elim
-
-
-end
+    · simp [sub_op, ha]
+    · simp [sub_op, ha]
