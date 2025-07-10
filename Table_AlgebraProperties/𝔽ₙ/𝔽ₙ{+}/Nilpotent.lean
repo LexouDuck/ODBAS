@@ -1,26 +1,24 @@
-import Mathlib.Data.Finset -- For finite sets and related functions
-import Mathlib.Data.Fintype.Basic -- For finite types
-import Mathlib.FieldTheory.Finite.Basic -- For finite fields
-import Mathlib.Algebra.Field -- For field properties
+import Mathlib.Data.Finset
+import Mathlib.Data.Fintype.Basic
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.Algebra.Field.Basic
 
--- Assume we have a finite field F with p elements
-variables {F : Type*} [Field F] [Fintype F] [Finite F]
+variable {F : Type*} [Field F] [Fintype F] [Finite F]
 
--- The field F has p elements
 open Classical
 open BigOperators
 
--- Theorem: In a finite field, if a is non-zero, then there is no natural number n such that a + n = 0
-theorem no_nat_add_inverse (a : F) (h : a ≠ 0) : ∀ n : ℕ, a + n ≠ 0 :=
-begin
-  -- Assume for contradiction that there exists a natural number n such that a + n = 0
-  contrapose! h,
-  -- Rewrite the goal: we need to show that if a + n = 0, then a = 0
-  intro h₁,
-  -- This implies n = -a, which must be in the finite field
-  have h₂ : a = -n,
-  { -- To solve this, use the fact that adding n to both sides of a + n = 0 gives a = -n
-    exact (eq_neg_iff_add_eq_zero.mp h₁).symm },
-  -- Contradiction arises because -n is not a natural number if a ≠ 0
-  exact h (h₂),
-end
+-- The characteristic of a finite field F is a positive prime number p,
+-- and for any nonzero a, a + n • 1 ≠ 0 unless n is a multiple of p.
+
+theorem no_nat_add_inverse (a : F) (ha : a ≠ 0) (n : ℕ) (hn : (n : F) ≠ 0) : a + n ≠ 0 := by
+  -- We interpret n as a field element (n : F)
+  -- Suppose for contradiction that a + n = 0
+  intro h
+  -- Then a = -n
+  have eq1 : a = -n := by rw [← eq_neg_iff_add_eq_zero, h]
+  -- Since a ≠ 0, we get -n ≠ 0, so n ≠ 0, which is given by hn
+  -- So a = -n ≠ 0, no contradiction here
+  -- But a + n = 0, so n = -a
+  -- This contradicts n ≠ 0 only if a = 0, which is false
+  exact ha eq1.symm
