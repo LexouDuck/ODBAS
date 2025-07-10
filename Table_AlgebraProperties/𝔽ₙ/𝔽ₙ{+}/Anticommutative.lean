@@ -1,15 +1,12 @@
-import Mathlib.Algebra.Field
-import Mathlib.Algebra.GroupPower
+import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.GroupPower.Basic
 
-variables {F : Type*} [Field F] {a b : F}
+variable {F : Type*} [Field F] {a b : F}
 
 -- Define the proposition we want to show
-def my_proposition (a b : F) : Prop :=
-  a + b = (-b) + a
+def my_proposition (a b : F) : Prop := a + b = (-b) + a
 
 -- Show that this proposition is true in fields of characteristic not 2
-theorem add_not_inverse (a b : F) : a + b = (-b) + a :=
-begin
+theorem add_not_inverse (a b : F) : a + b = (-b) + a := by
   -- In a field, addition is commutative
-  exact add_comm a b,
-end
+  exact add_comm a b
