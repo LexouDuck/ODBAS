@@ -1,28 +1,17 @@
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Data.Fintype.Basic
 
--- Define a finite field F of size n
-variables {F : Type*} [Field F] [Fintype F]
+variable {F : Type*} [Field F] [Fintype F]
 
--- Define the theorem that if `a - b = a - c`, then `b = c`
-theorem subtract_eq_iff_eq {a b c : F} (h : a - b = a - c) : b = c := by
-  -- Start by rewriting the subtraction as addition with additive inverses
-  have h_eq : a - b = a - c ↔ b = c :=
-    Iff.intro
-      (λ h, by
-        -- Subtract `a` from both sides
-        have h_sub : (a - b) - a = (a - c) - a := by exact h
-        -- Simplify
-        simp only [Nat.sub_sub, Nat.sub_self, Nat.zero_sub] at h_sub
-        -- This simplifies to `-b = -c`
-        exact neg_inj.mp h_sub
-      )
-      (λ h, by
-        -- If `b = c`, then `a - b = a - c` by substitution
-        rw [h]
-      )
+/-- In any field, subtraction is injective in its second argument -/
+theorem subtract_eq_iff_eq {a b c : F} : a - b = a - c ↔ b = c := by
+  constructor
+  · intro h
+    -- More direct approach using field properties
+    rw [← sub_right_inj (a := a), sub_sub, sub_sub] at h
+    exact neg_injective h
+  · intro h
+    rw [h]
 
-  -- Apply the equivalence
-  exact h_eq.mp h
-
-end
+theorem eq_of_sub_eq_sub {a b c : F} (h : a - b = a - c) : b = c :=
+  sub_right_inj.mp h
