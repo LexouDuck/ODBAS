@@ -1,27 +1,19 @@
-import Mathlib.Data.Zmod.Basic
+import Mathlib.Data.ZMod.Basic
 
--- Define a prime and a finite field
-def p : ℕ := 5
-def F_p := ZMod p
+-- Define a prime and finite field using abbrev for lightweight definitions
+abbrev p : ℕ := 5
+abbrev F_p := ZMod p
 
--- Example of a unique solution for addition in F_p
-example (a b : F_p) : ∃! x : F_p, x + a = b :=
-begin
-  use b - a,
-  split,
-  { exact sub_add_cancel b a, },
-  { intros x h,
-    rw [h, sub_eq_iff_eq_add] at h,
-    exact h, },
-end
+-- Solution for addition in F_p with optimized proof
+example (a b : F_p) : ∃! x : F_p, x + a = b := by
+  refine ⟨b - a, ?_, ?_⟩
+  · simp only [sub_add_cancel]  -- Shows x = b - a satisfies the equation
+  · intro x h
+    rw [←h, add_sub_cancel_left]  -- Shows uniqueness by solving for x
 
--- Example of a unique solution for multiplication in F_p
-example (a b : F_p) (a_ne_zero : a ≠ 0) : ∃! x : F_p, x * a = b :=
-begin
-  use b * a⁻¹,
-  split,
-  { exact mul_right_inv a_ne_zero b, },
-  { intros x h,
-    rw [h, mul_right_inv a_ne_zero] at h,
-    exact h, },
-end
+-- Unique solution for multiplication in F_p with optimized proof
+example (a b : F_p) (a_ne_zero : a ≠ 0) : ∃! x : F_p, x * a = b := by
+  refine ⟨b * a⁻¹, ?_, ?_⟩
+  · exact mul_inv_cancel_right₀ a_ne_zero b  -- Shows x = b * a⁻¹ satisfies the equation
+  · intro x h
+    rw [←h, inv_mul_cancel_left₀ a_ne_zero] 
