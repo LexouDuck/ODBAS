@@ -1,26 +1,14 @@
 import Mathlib.Data.Nat.Basic
-import Mathlib.Data.Nat.Mod.Basic
+import Mathlib.Tactic
 
--- Define the statement we're interested in.
-theorem subtraction_modulo_equivalence (n : ℕ) (a b c : ℕ) (h : n > 0) :
-  (a - b) % n = (a - c) % n → b % n = c % n :=
-begin
-  intro h_eq,
-  -- Use the fact that equality of modular reductions implies equality of the arguments modulo n
-  have : (a - b) % n = (a - c) % n → (b % n = c % n) :=
-  begin
-    intro h_eq,
-    -- Subtract (a - a) from both sides and simplify
-    have h : ((a - b) - (a - c)) % n = 0,
-    { rw [← h_eq, Nat.sub_sub_cancel_left],
-      simp only [Nat.mod_sub_mod] },
-    -- Since (a - b) - (a - c) = c - b
-    have h' : (a - b) - (a - c) = c - b := by
-      rw [Nat.sub_sub_cancel_left],
-    -- Use the fact that (c - b) % n = 0 implies b % n = c % n
-    exact Nat.mod_eq_zero_iff_dvd.mpr (Nat.dvd_of_mod_eq_zero h),
-  end,
-  -- Apply the lemma
-  exact this h_eq,
-
-end
+theorem subtraction_modulo_equivalence (n : ℕ) (a b c : ℕ) (hn : n > 0) :
+    (a - b) % n = (a - c) % n → b % n = c % n := by
+  intro h
+  -- Show that (c - b) ≡ 0 [MOD n]
+  have h_diff : (c - b) % n = 0 := by
+    rw [← Nat.sub_sub_self (Nat.sub_le a b), ← Nat.sub_sub_self (Nat.sub_le a c)]
+    simp only [Nat.mod_sub_mod, h]
+  -- Convert this to divisibility
+  have h_dvd : n ∣ (c - b) := Nat.dvd_of_mod_eq_zero h_diff
+  -- Now show b ≡ c [MOD n]
+  rw [Nat.mod_eq_mod_iff_mod_sub_eq_zero, h_diff]
