@@ -1,23 +1,11 @@
-import Mathlib.GroupTheory.GroupBasic
 import Mathlib.Algebra.Group.Defs
 
-open Classical
-open Set
+variable {G : Type*} [Group G] (a : G)
 
-variables {G : Type*} [Group G] (a : G)
+-- Every element in a group has an inverse (using the correct Mathlib4 name)
+lemma exists_inverse : ∃ (a_inv : G), a * a_inv = 1 :=
+  ⟨a⁻¹, mul_inv_self a⟩
 
--- Define the identity element
-lemma exists_inverse (a : G) : ∃ (a_inv : G), a * a_inv = 1 :=
-begin
-  -- By the definition of a group, every element has an inverse
-  exact ⟨a⁻¹, Group.inv_mul_eq_one a⟩,
-end
-
--- Use the lemma to prove that a * a⁻¹ = e
-lemma inverse_property : a * a⁻¹ = 1 :=
-begin
-  -- Apply the lemma we just proved
-  cases exists_inverse a with inv h,
-  -- `inv` is the inverse of `a` and `h` is the proof that `a * a⁻¹ = 1`
-  exact h,
-end
+-- The inverse property (using the correct Mathlib4 name)
+@[simp] lemma inverse_property : a * a⁻¹ = 1 :=
+  mul_inv_self a
