@@ -1,10 +1,8 @@
 import Mathlib.Data.Nat.Basic
 import Mathlib.Tactic
 
--- Define subtraction on ℕ
 def subtract (a b : ℕ) : ℕ := a - b
 
--- Helper lemma: evaluate subtract 3 2 = 1
 lemma subtract_3_2 : subtract 3 2 = 1 := by
   simp [subtract]
   -- 3 - 2 = 1 by definition of Nat.sub
