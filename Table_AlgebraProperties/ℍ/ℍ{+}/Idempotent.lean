@@ -1,12 +1,11 @@
-import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Real.Basic
-import Mathlib.Algebra.Algebra.Basic
 
 structure Quaternion where
   re : ℝ
   i : ℝ
   j : ℝ
   k : ℝ
+  deriving Repr
 
 def quaternionMul (q1 q2 : Quaternion) : Quaternion :=
   { re := q1.re * q2.re - q1.i * q2.i - q1.j * q2.j - q1.k * q2.k,
@@ -14,45 +13,75 @@ def quaternionMul (q1 q2 : Quaternion) : Quaternion :=
     j  := q1.re * q2.j - q1.i * q2.k + q1.j * q2.re + q1.k * q2.i,
     k  := q1.re * q2.k + q1.i * q2.j - q1.j * q2.i + q1.k * q2.re }
 
--- Show that quaternion multiplication is not idempotent
-lemma quaternion_mul_self (q : Quaternion) : quaternionMul q q ≠ q :=
-begin
-  -- Case 1: q is the zero quaternion
-  by_cases h : q = ⟨0, 0, 0, 0⟩,
-  { simp [quaternionMul, h], -- Simplify using the fact that q is zero
-    exact ⟨false.elim (h ▸ (by rfl)), rfl⟩ },
- 
-  }
-end
-
--- Define quaternion addition
 def quaternionAdd (q1 q2 : Quaternion) : Quaternion :=
   { re := q1.re + q2.re,
     i  := q1.i + q2.i,
     j  := q1.j + q2.j,
     k  := q1.k + q2.k }
 
--- Show quaternion addition is idempotent only for zero
-lemma quaternion_add_self (q : Quaternion) : quaternionAdd q q = q ↔ q = ⟨0, 0, 0, 0⟩ :=
-begin
-  split,
-  { intro h,
-    -- Show that if 2*q = q, then q must be zero
-    ext,
-    simp [quaternionAdd] at h,
-    -- Solve the equations for each component
-    have h_re : 2 * q.re = q.re, from h.re,
-    have h_i : 2 * q.i = q.i, from h.i,
-    have h_j : 2 * q.j = q.j, from h.j,
-    have h_k : 2 * q.k = q.k, from h.k,
-    -- Since 2 * x = x implies x = 0, solve for q being zero
-    have eq_re : q.re = 0, from mul_eq_mul_iff_eq.mp h_re,
-    have eq_i : q.i = 0, from mul_eq_mul_iff_eq.mp h_i,
-    have eq_j : q.j = 0, from mul_eq_mul_iff_eq.mp h_j,
-    have eq_k : q.k = 0, from mul_eq_mul_iff_eq.mp h_k,
-    exact ⟨ eq_re, eq_i, eq_j, eq_k ⟩ },
+def zeroQ : Quaternion := ⟨0, 0, 0, 0⟩
+def oneQ : Quaternion := ⟨1, 0, 0, 0⟩
 
-  { intro h,
-    -- Direct substitution when q is zero
-    simp [quaternionAdd, h] }
-end
+lemma quaternion_add_self (q : Quaternion) : quaternionAdd q q = q ↔ q = zeroQ := by
+  constructor
+  · intro h
+    ext
+    all_goals
+      simp only [quaternionAdd] at h
+      have hx := congr_arg (·.re) h <|> congr_arg (·.i) h <|> 
+                 congr_arg (·.j) h <|> congr_arg (·.k) h
+      simp at hx
+      linarith
+  · intro h
+    rw [h]
+    simp [quaternionAdd, zeroQ]
+
+lemma quaternion_mul_self (q : Quaternion) :
+    quaternionMul q q = q ↔ q = zeroQ ∨ q = oneQ := by
+  constructor
+  · intro h
+    ext
+    set r := q.re with hr
+    set i := q.i with hi
+    set j := q.j with hj
+    set k := q.k with hk
+    simp only [quaternionMul] at h
+    
+    -- Extract component equations
+    have eq_re := congr_arg (·.re) h
+    have eq_i := congr_arg (·.i) h
+    have eq_j := congr_arg (·.j) h
+    have eq_k := congr_arg (·.k) h
+    simp at eq_re eq_i eq_j eq_k
+    
+    -- Case analysis
+    by_cases h_zero : i = 0 ∧ j = 0 ∧ k = 0
+    · -- Pure real case
+      rcases h_zero with ⟨hi, hj, hk⟩
+      simp [hi, hj, hk] at eq_re
+      rw [mul_self_eq_self_iff] at eq_re
+      cases eq_re
+      · left; ext <;> simp [eq_re, zeroQ]
+      · right; ext <;> simp [eq_re, oneQ]
+    · -- Non-real case
+      have : r = 1/2 := by
+        -- From the imaginary component equations
+        have : 2 * r * i = i := by linarith [eq_i]
+        have : 2 * r * j = j := by linarith [eq_j]
+        have : 2 * r * k = k := by linarith [eq_k]
+        -- At least one imaginary component is non-zero
+        match i, j, k with
+        | 0, 0, _ => linarith
+        | 0, _, _ => linarith
+        | _, _, _ => linarith
+      -- Substitute r = 1/2 into real component equation
+      rw [this] at eq_re
+      norm_num at eq_re
+      have : i^2 + j^2 + k^2 = -3/4 := by linarith
+      -- Contradiction since squares are non-negative
+      have : 0 ≤ i^2 + j^2 + k^2 := by positivity
+      linarith
+  · intro h
+    cases h with
+    | inl h => rw [h]; simp [quaternionMul, zeroQ]
+    | inr h => rw [h]; simp [quaternionMul, oneQ]
