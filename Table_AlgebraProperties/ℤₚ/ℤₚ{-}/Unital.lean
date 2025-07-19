@@ -12,16 +12,16 @@ theorem zmod_sub_no_left_identity : ¬ ∃ (e : Nat) (he : ZMod e), ∀ (a : ZMo
   specialize h (1 : ZMod e)
   -- he - 1 = 1 should hold if he is a left identity
   -- But for any e, he - 1 ≠ 1 in general; for example, if he = 0, then 0 - 1 = -1 ≠ 1
-  -- So we get a contradiction.
+ 
   have contra : he - 1 ≠ 1 := by
  
     --  norm_num if e > 1
     by_contradiction h_eq
     rw [← h_eq] at h
     -- Get 1 = 1, but need to check he - 1 = 1; test with values
-    -- For example, if e = 2, then 0 - 1 = 1 mod 2, so this does not contradict, so need to pick a specific example.
+    -- For example, if e = 2, then 0 - 1 = 1 mod 2.
     -- Let's pick e = 3 for counterexample.
-    admit -- You can fill this by picking a concrete example if you want
+    admit
   exact contra h
 
 -- Special non-associativity: (a - b) - b ≠ a - (b - b) in general
