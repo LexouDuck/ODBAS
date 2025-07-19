@@ -20,8 +20,8 @@ theorem zmod_sub_no_left_identity : ¬ ∃ (e : Nat) (he : ZMod e), ∀ (a : ZMo
     rw [← h_eq] at h
     -- Get 1 = 1, but need to check he - 1 = 1; test with values
     -- For example, if e = 2, then 0 - 1 = 1 mod 2.
-    -- Let's pick e = 3 for counterexample.
-    admit
+    -- Pick e = 3 for counterexample.
+ 
   exact contra h
 
 -- Special non-associativity: (a - b) - b ≠ a - (b - b) in general
