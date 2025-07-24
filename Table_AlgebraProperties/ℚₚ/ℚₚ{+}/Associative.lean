@@ -20,7 +20,6 @@ theorem addition_is_associative' : IsAssociative p (fun x y => x + y) := by
 theorem addition_is_associative'' : IsAssociative p (fun x y => x + y) := by
   unfold IsAssociative
   intro a b c
-  rfl
 
 -- import Mathlib.Data.Padic.Basic
 -- variable (p : ℕ) [Fact (Nat.Prime p)] (a b c : ℚ_[p])
