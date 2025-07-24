@@ -1,0 +1,12 @@
+∀(○ ∈ Sⁿ→S)	Algebraic structures ->	∅		{∗}		𝔹	𝔹	𝔹	𝔹		𝔻	𝔻	𝔻		𝔽ₚ	𝔽ₚ		𝔽ₙ	𝔽ₙ		ℕ	ℕ		ℤ	ℤ		ℚ	ℚ		ℝ	ℝ		ℂ	ℂ		𝕆	𝕆		𝕊	𝕊		[0;1]	[0;1]		[-1;1]	[-1;1]		ℤₚ	ℤₚ		ℚₚ	ℚₚ
+Property	Formal definition			·		⊤	⊥	⋀	⋁		⋂	⋃	∐		∑	∏		∑	∏		∑	∏		∑	∏		∑	∏		∑	∏		∑	∏		∑	∏		∑	∏		∑	∏		∑	∏		∑	∏		∑	∏
+closed | total	○ a₀,a₁,…,aₙ = b	x		o		o	o	o	o																																											
+unital | has neutral | has identity	?																																																			
+inversible | has inverse	?																																																			
+cancellative	?																																																			
+associative	?																																																			
+flexible	?																																																			
+commutative	?																																																			
+anticommutative	?																																																			
+absorbant | annihilant	?																																																			
+idempotent	?																																																			
