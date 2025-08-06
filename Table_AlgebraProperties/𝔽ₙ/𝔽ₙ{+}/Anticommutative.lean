@@ -1,17 +1,20 @@
 import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.GroupPower.Basic
 
-variable {F : Type*} [Field F] {a b : F}
+variable {F : Type*} [Field F]
 
--- The correct statement showing commutativity in any field
-theorem add_comm_in_field (a b : F) : a + b = b + a := 
-  add_comm a b
-
--- A more interesting property involving negation
 theorem neg_add_comm (a b : F) : a + b = (-b) + a ↔ b = -b := by
   constructor
   · intro h
-    rw [← add_left_inj a, add_comm a b, h, add_comm (-b) a, add_assoc, 
-        add_left_neg, zero_add, add_comm]
+    -- Rewrite RHS to make addition commutative: (-b) + a = a + (-b)
+    rw [add_comm (-b) a] at h
+    -- Now h is a + b = a + (-b), so we can cancel a using add_left_inj
+    exact add_left_inj a |>.mp h
   · intro h
-    rw [h, add_comm (-b) a]
+    -- Substitute b = -b into the goal
+    rw [h]
+    -- Now the goal is a + (-b) = (-(-b)) + a
+    rw [neg_neg]  -- Simplify -(-b) to b
+    -- Now the goal is a + (-b) = b + a
+    rw [add_comm b a]  -- Rewrite b + a as a + b
+    -- Now the goal is a + (-b) = a + b
+    rw [h]  -- Substitute b = -b again to close the loop
