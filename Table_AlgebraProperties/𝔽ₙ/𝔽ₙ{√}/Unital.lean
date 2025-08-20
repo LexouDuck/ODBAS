@@ -1,12 +1,9 @@
 import Mathlib.Algebra.Group.Defs
 
--- Define the type of our set S
 variable {S : Type} [Group S]
 
--- Define the binary operation (in Lean 4, this is provided by the group structure)
 variable (a b : S)
 
--- Define the identity property
 def isIdentity (e : S) : Prop :=
   ∀ x : S, (x * e = x) ∧ (e * x = x)
 
