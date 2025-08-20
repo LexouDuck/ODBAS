@@ -1,7 +1,6 @@
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Data.Nat.Basic
 
--- Abstract structure Fn with sqrt operation
 structure FnSqrt (α : Type) where
   sqrt : α → α
   zero : α
