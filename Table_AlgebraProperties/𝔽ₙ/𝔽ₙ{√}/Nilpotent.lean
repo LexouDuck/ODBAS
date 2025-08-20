@@ -1,41 +1,31 @@
-import algebra.ring
+import Mathlib.Algebra.Group.Defs
+import Mathlib.Data.Nat.Basic
 
--- Define nilpotent elements
-class nilpotent (R : Type*) [ring R] (a : R) :=
-(exists_pow_eq_zero : ∃ n : ℕ, a^n = 0)
+-- Abstract structure Fn with sqrt operation
+structure FnSqrt (α : Type) where
+  sqrt : α → α
+  zero : α
 
--- Prove that for nilpotent elements, there exists a power of a that equals zero
-lemma nilpotent_pow_eq_zero {R : Type*} [ring R] {a : R} [nilpotent R a] : 
-  ∃ n : ℕ, a^n = 0 :=
-nilpotent.exists_pow_eq_zero
+namespace FnSqrt
 
--- A lemma to show if `a` is nilpotent, then for any integer `n ≥ m`, `a^n = 0`
-lemma nilpotent_pow_le {R : Type*} [ring R] {a : R} [nilpotent R a] {m : ℕ} 
-  (hm : ∃ n, a^n = 0) (h : m ≥ n) : a^m = 0 :=
-begin
-  obtain ⟨k, hk⟩ := hm,
-  have : k ≤ m := le_trans (nat.zero_le k) h,
-  rw [nat.pow_le (le_of_lt (nat.lt_of_le_of_lt (nat.zero_le _) this)), hk],
-end
+variable {α : Type} (F : FnSqrt α)
 
--- Example usage
-example (R : Type*) [ring R] (a : R) [nilpotent R a] : 
-  ∃ n : ℕ, a^n = 0 :=
-nilpotent_pow_eq_zero
+-- Define iteration of sqrt
+def sqrtIter : ℕ → α → α
+  | 0, x   => x
+  | n+1, x => F.sqrt (sqrtIter n x)
 
--- Prove that nilpotent elements cannot be units (invertible) in a ring
-lemma nilpotent_not_unit {R : Type*} [ring R] {a : R} [nilpotent R a] : 
-  ¬is_unit a :=
-begin
-  intro h,
-  obtain ⟨b, hb⟩ := h,
-  -- Using the property of units
-  -- Units satisfy `a * b = 1` but nilpotent `a` would imply `a^n = 0` for some `n`
-  -- which is a contradiction
-  obtain ⟨n, hn⟩ := nilpotent_pow_eq_zero,
-  have : a^(n + 1) = a * a^n = a * 0 = 0,
-  exact hn,
-  -- But if `a` was a unit, `a^n` would not be zero
-  have : a^(n + 1) = (a^n) * b = 0 * b = 0,
-  contradiction,
-end
+-- Nilpotent property: there exists some k such that k-th iterate = zero
+def Nilpotent (k : ℕ) : Prop :=
+  ∀ x : α, F.sqrtIter k x = F.zero
+
+-- Example theorem: if Nilpotent k holds, then all further iterations also vanish
+theorem nilpotent_stable {k : ℕ} (h : F.Nilpotent k) :
+    ∀ m ≥ k, ∀ x : α, F.sqrtIter m x = F.zero := by
+  intro m hm x
+  induction' hm with m hm ih
+  · exact h x
+  · specialize ih x
+    simp [sqrtIter, ih]
+
+end FnSqrt
