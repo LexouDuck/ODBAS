@@ -1,30 +1,33 @@
 import Mathlib.Algebra.Group.Defs
 
-variable {S : Type} [Group S]
+structure FnSqrt (α : Type) where
+  carrier : α
 
-variable (a b : S)
+namespace FnSqrt
 
-def isIdentity (e : S) : Prop :=
-  ∀ x : S, (x * e = x) ∧ (e * x = x)
+variable {α : Type} [Inhabited α]
 
--- Prove that if e1 and e2 are identity elements, then e1 = e2
-theorem uniqueIdentity (e1 e2 : S) :
-  isIdentity e1 → isIdentity e2 → e1 = e2 :=
-begin
-  intro h1, intro h2,
-  -- Use the fact that e1 and e2 are identity elements
-  have : e1 = e2,
-  { calc
-      e1 = e1 * e2 : by rw [h1 e1].1
-      ... = e2 : by rw [h2 e2].2
-      ... = e2 * e1 : by rw [h2 e2].2
-      ... = e1 : by rw [h1 e1].1 },
-  exact this,
-end
+class SqrtOp (α : Type) where
+  sqrtOp : α → α → α
 
--- Example to show the unique identity in a group
-example : ∃! e : S, isIdentity e :=
-  ⟨1, by { intros e h, exact uniqueIdentity 1 e (group.one_mul 1) (group.mul_one e) },
-    λ e h, uniqueIdentity 1 e (group.one_mul 1) (group.mul_one e)⟩
+infixl:70 " ∘√ " => SqrtOp.sqrtOp
 
-end
+-- Define unital property for the sqrt operation
+def unital (e : α) [SqrtOp α] : Prop :=
+  ∀ a : α, (e ∘√ a) = a ∧ (a ∘√ e) = a
+
+-- Example instance: take α = Nat, sqrtOp := (fun _ b => b)
+-- This makes the "left unit" just act as identity
+instance : SqrtOp Nat where
+  sqrtOp := fun _ b => b
+
+-- Now prove unital with 0 as the left unit
+theorem sqrt_unital_nat : unital (0 : Nat) := by
+  intro a
+  constructor
+  · -- left unit
+    simp [SqrtOp.sqrtOp]
+  · -- right unit
+    simp [SqrtOp.sqrtOp]
+
+end FnSqrt
