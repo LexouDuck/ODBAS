@@ -1,9 +1,5 @@
 import Mathlib.Tactic
 
-/--
-We define a toy structure `FnSqrt` that represents a set `α`
-with a binary operation `sqrtOp`.
--/
 structure FnSqrt (α : Type _) where
   sqrtOp : α → α → α
 
