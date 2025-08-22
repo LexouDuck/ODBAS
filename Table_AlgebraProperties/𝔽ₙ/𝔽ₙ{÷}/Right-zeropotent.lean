@@ -1,39 +1,27 @@
-import Mathlib.Algebra.Field
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Field.Defs
+import Mathlib.FieldTheory.Finite.Basic
 
--- Assume we are working in a field `K`
-variables {K : Type*} [Field K] (a b : K)
+-- Right-zeropotence: x^m = 0 for some m > 0
+def IsRightZeropotent {R : Type*} [Ring R] (x : R) : Prop :=
+  ∃ m : ℕ, m > 0 ∧ x ^ m = 0
 
--- Define the division operation
-def div (a b : K) : K := a * b⁻¹
+variable {p : ℕ} [Fact p.Prime]
 
--- Prove that in general, a / b ≠ b⁻¹ / a
-example : div a b ≠ div (b⁻¹) a :=
-begin
-  -- Express the division operation
-  have h₁ : div a b = a * b⁻¹ := rfl,
-  have h₂ : div (b⁻¹) a = (b⁻¹) * a⁻¹ := rfl,
+-- In a field, the only right-zeropotent element is 0
+lemma rightZeropotent_eq_zero (x : ZMod p) (h : IsRightZeropotent x) : x = 0 := by
+  rcases h with ⟨m, hm_pos, hpow⟩
+  have : x = 0 := pow_eq_zero hpow
+  exact this
 
-  -- Assume for contradiction that the two are equal
-  assume h : div a b = div (b⁻¹) a,
-  
-  -- Rewrite the assumption in terms of multiplication by inverses
-  rw [h₁, h₂] at h,
-  -- Thus, we assume `a * b⁻¹ = (b⁻¹) * a⁻¹`.
-
-  -- Cross-multiply to find a contradiction
-  -- We want to derive a contradiction from `a * b⁻¹ = b⁻¹ * a⁻¹`
-  have h_contradiction : a * a ≠ b⁻¹ * b⁻¹,
-  { 
-    -- Multiply both sides by `b` and `a`
-    rw [← mul_assoc, ← mul_assoc] at h,
-    -- Multiply both sides by `b` to remove `b⁻¹` from the right side
-    have h1 : a * b = b⁻¹ * a⁻¹ * b,
-    { rw [mul_inv_cancel_left (b ≠ 0)] at h, 
-      exact h, },
-    
-    -- Multiply both sides by `a` to isolate terms
-    have h2 : a * a = b⁻¹ * b⁻¹,
-    { rw [mul_inv_cancel_right (a ≠ 0)] at h1, exact h1, },
+-- Division result is NOT right-zeropotent (except trivially when denominator is 0)
+theorem division_not_rightZeropotent (a : ZMod p) (ha : a ≠ 0) :
+    ¬ IsRightZeropotent (a / a) := by
+  intro h
+  rcases h with ⟨m, hm_pos, hpow⟩
+  have h1 : a / a = 1 := div_self ha
+  rw [h1, one_pow] at hpow
+  simp at hpow
 
     -- This should be a contradiction because `a * a = b⁻¹ * b⁻¹` is not generally true.
     exact not_exists.mp (Field.exists_nonzero (a * a = b⁻¹ * b⁻¹)),
