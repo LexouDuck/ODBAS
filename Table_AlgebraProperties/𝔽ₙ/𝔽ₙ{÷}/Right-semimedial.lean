@@ -1,15 +1,13 @@
-import algebra.field.basic
+import Mathlib.FieldTheory.Finite.Basic
 
--- Define the theorem for any field F
-theorem division_property {F : Type*} [field F] (a b c d : F) (hb : b ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0) :
-  (a / b) / (c / d) = (a / c) / (b / d) :=
-begin
-  -- Unfold division in terms of multiplication and inverses
-  simp only [div_eq_mul_inv],
+-- Define right-semimedial property for a binary operation ○
+def IsRightSemimedial {α : Type*} (op : α → α → α) : Prop :=
+  ∀ x y z, op (op x y) z = op (op x z) y
 
-  -- Rewrite using associativity and commutativity
-  rw [mul_inv, inv_inv, mul_assoc, mul_comm (c⁻¹), ← mul_assoc, mul_assoc (a * d), mul_inv_cancel hd, mul_one],
+variable {F : Type*} [Field F] [Fintype F]
 
-  -- Simplify to reach the desired conclusion
-  rw [mul_comm (b⁻¹), mul_assoc, mul_inv_cancel hb, one_mul],
-end
+-- Show that division in a field is right-semimedial
+theorem division_rightSemimedial : IsRightSemimedial (· / · : F → F → F) := by
+  intro x y z
+  simp only [div_div]
+  rw [mul_comm]
