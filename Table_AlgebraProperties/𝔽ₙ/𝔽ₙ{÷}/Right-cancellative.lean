@@ -1,37 +1,35 @@
-import Mathlib.RingTheory.Algebra
-import Mathlib.RingTheory.Field
+import Mathlib.FieldTheory.Finite.Basic
 
-variables {R : Type*} [CommRing R] {a b c : R}
+-- Right-algebraic properties
+def IsRightUnar {F : Type*} [Field F] (x : F) : Prop :=
+  x ≠ 0 → x / x = 1
 
--- Assume `a` has a multiplicative inverse
--- In Lean, this is typically stated within the context of a field or in a ring where `a` is invertible.
--- Let's define `a` as nonzero and invertible.
+def IsRightCancellative {F : Type*} [Field F] (op : F → F → F) : Prop :=
+  ∀ x y z, z ≠ 0 → op x z = op y z → x = y
 
--- Assume `a` is invertible
-variable (inv_a : a ≠ 0) -- This means `a` is a non-zero element
-variable (inv_a_exists : ∃ a_inv : R, a * a_inv = 1) -- This means `a` has an inverse
+def IsRightSemimedial {F : Type*} [Field F] (op : F → F → F) : Prop :=
+  ∀ x y z, op (op x y) z = op (op x z) y
 
--- Define the notion of division
-def divide (x : R) (y : R) (h : y ≠ 0) : R :=
-  Classical.some (Classical.some_spec (inv_a_exists y))
+variable {F : Type*} [Field F] [Fintype F]
 
--- Prove the implication
-theorem division_implies_equality (h : divide b a inv_a = divide c a inv_a) : b = c :=
-begin
-  -- We need to multiply both sides of the equation by `a` to show `b = c`
-  -- `divide b a inv_a = b * a_inv` and `divide c a inv_a = c * a_inv`
-  -- Let's assume `divide` is well-defined and use its definition
-  -- (assuming that a_inv is indeed the inverse of `a`)
-
-  -- Rewrite the given hypothesis
-  have h_eq : b * Classical.some (Classical.some_spec (inv_a_exists a)) = c * Classical.some (Classical.some_spec (inv_a_exists a)),
-  { rw [h] },
-
-  -- Multiply both sides by `a`
-  -- Since `a * a_inv = 1`, `b = c`
-  have mul_eq : b = c,
-  { exact mul_left_inj' (Classical.some (Classical.some_spec (inv_a_exists a))) h_eq },
-
-  -- Conclude that `b = c`
-  exact mul_eq,
+theorem division_right_properties (a b : F) (ha : a ≠ 0) (hb : b ≠ 0) :
+    IsRightUnar a ∧ IsRightUnar b ∧
+    IsRightCancellative (· / · : F → F → F) ∧
+    IsRightSemimedial (· / · : F → F → F) := by
+  -- Right-unar for a
+  constructor
+  · intro _; exact div_self ha
+  -- Right-unar for b
+  constructor
+  · intro _; exact div_self hb
+  -- Right-cancellative
+  constructor
+  · intro x y z hz h
+    -- multiply both sides by z to cancel
+    rw [← mul_div_cancel x z hz, ← mul_div_cancel y z hz] at h
+    exact h
+  -- Right-semimedial
+  intro x y z
+  simp only [div_div]
+  rw [mul_comm]
 end
