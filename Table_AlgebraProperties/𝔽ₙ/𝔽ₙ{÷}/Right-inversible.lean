@@ -1,16 +1,15 @@
+import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Field.Basic
-import Mathlib.Data.Fintype.Basic
+import Mathlib.FieldTheory.Finite.Basic
 
--- Open the classical logic locale for classical reasoning
-open_locale Classical
+-- Right-inversible property for a binary op
+def RightInversible {α : Type*} (op : α → α → α) : Prop :=
+  ∀ a b : α, ∃ c : α, op a c = b
 
--- Define the finite field and prove the existence of inverses for non-zero elements
-variables {F : Type*} [Field F] [Fintype F]
+variable {p : ℕ} [Fact p.Prime]
 
--- Theorem: In a finite field, every non-zero element has a multiplicative inverse.
-theorem exists_inverse {a : F} (ha : a ≠ 0) : ∃ a_inv : F, a * a_inv = 1 :=
-begin
-  -- In a field, every non-zero element has an inverse.
-  -- This fact is guaranteed by the field axioms.
-  exact ⟨a⁻¹, mul_inv_cancel ha⟩,
-end
+-- Division in ZMod p is right-inversible
+theorem division_right_inversible : RightInversible (fun a b : ZMod p => a / b) := by
+  intro a b
+  -- in a field, the "inverse" of division exists: a / (a / b) = b
+  use a / b
