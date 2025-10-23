@@ -1,4 +1,4 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 
 def S : Type := Rat
 def op (a b : S) : S := a - b

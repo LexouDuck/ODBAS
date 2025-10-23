@@ -1,4 +1,4 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 
 theorem right_cancellative_rat (a b c : ℚ) : a - c = b - c → a = b := by
   -- Assume a - c = b - c

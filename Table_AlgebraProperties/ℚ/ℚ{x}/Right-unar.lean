@@ -1,4 +1,4 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 
 
 -- 1. (a * b) * b = a * (b * b)  (where the second argument is repeated)

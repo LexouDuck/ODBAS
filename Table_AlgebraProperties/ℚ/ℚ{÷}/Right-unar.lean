@@ -1,4 +1,4 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 
  def div_op (a b : ℚ) : ℚ := a / b
 

@@ -1,5 +1,5 @@
 import Mathlib.Data.Real.Basic
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 import Mathlib.Tactic.Linarith
 
 def sqrt_mul (a b : ℝ) : ℝ := Real.sqrt (a * b)

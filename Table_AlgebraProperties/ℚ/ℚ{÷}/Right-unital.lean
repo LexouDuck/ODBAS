@@ -1,4 +1,4 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 
  def rat_div (x y : ℚ) : ℚ := x / y
 

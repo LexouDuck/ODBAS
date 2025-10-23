@@ -1,4 +1,4 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 
  def jordan_identity (a b : ℚ) : Prop :=
    (a * b) * b = a * (b * b)

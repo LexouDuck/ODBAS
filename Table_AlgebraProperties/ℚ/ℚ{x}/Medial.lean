@@ -1,4 +1,4 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 import Mathlib.RingTheory.Basic
 
 -- Show that the medial property holds for rational numbers:

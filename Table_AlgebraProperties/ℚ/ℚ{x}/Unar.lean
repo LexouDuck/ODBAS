@@ -1,4 +1,4 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 
 
 (a * b) * b = a * (b * b) for all a, b ∈ ℚ?

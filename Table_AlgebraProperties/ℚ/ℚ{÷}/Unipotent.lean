@@ -1,4 +1,4 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 
  def div (a b : ℚ) : ℚ := a * b⁻¹
  example (a : ℚ) (ha : a ≠ 1) (ha' : a ≠ -1): a * a ≠ 1 := by

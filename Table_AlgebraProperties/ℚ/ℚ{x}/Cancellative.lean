@@ -1,4 +1,5 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Tactic
+import Mathlib.Data.Rat.Defs
 
  variable (a b c : ℚ)
 

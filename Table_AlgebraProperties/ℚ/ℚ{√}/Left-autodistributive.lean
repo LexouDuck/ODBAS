@@ -1,4 +1,4 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 import Mathlib.Data.Real.Irrational
 import Mathlib.Topology.Instances.Rat
 

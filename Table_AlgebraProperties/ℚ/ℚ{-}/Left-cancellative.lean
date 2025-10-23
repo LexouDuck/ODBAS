@@ -1,4 +1,4 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 
 -- Theorem: Left cancellativity holds for subtraction in the rational numbers.
 theorem left_cancellative_rat (a b c : ℚ) : c - a = c - b → a = b := by

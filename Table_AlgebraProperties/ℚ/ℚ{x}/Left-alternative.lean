@@ -1,4 +1,4 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 
 theorem rat_mul_left_alternative (a b : ℚ) : a * (a * b) = (a * a) * b := by
   -- Multiplication of rational numbers is associative

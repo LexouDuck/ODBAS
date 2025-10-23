@@ -1,4 +1,4 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 
 
 def right_cancellative (G : Type) (op : G → G → G) : Prop :=

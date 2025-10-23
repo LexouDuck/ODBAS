@@ -1,4 +1,4 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 
 theorem cancellative_rat (a b c : ℚ) :
     (a - c = b - c ∧ c - a = c - b) → a = b := by

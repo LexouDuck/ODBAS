@@ -1,4 +1,4 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 
  -- The left-auto distributive property is (a * b) * b = a * (b * b)
  -- for all a, b ∈ ℚ. 

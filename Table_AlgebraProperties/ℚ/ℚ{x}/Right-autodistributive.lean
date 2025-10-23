@@ -1,4 +1,4 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 
 -- Show that (a * b) * b = a * (b * b) for all a, b ∈ ℚ.
 example (a b : ℚ) : (a * b) * b = a * (b * b) := by

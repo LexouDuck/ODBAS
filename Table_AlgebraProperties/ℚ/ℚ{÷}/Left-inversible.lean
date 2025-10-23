@@ -1,4 +1,4 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 
  -- Define division for rationals
  def div (a b : ℚ) : ℚ := a * b⁻¹

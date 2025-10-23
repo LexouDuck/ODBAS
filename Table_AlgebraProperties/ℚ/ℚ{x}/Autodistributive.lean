@@ -1,4 +1,5 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Tactic
+import Mathlib.Data.Rat.Defs
 
 
  theorem autodistributive_rat (a b : ℚ) : (a * b) * b = a * (b * b) := by

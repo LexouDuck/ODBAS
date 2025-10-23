@@ -1,4 +1,4 @@
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 import Mathlib.Algebra.Group.Basic
 
 def isLeftAlternative (α : Type) [Mul α] : Prop :=
