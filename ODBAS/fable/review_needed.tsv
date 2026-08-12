@@ -1,0 +1,124 @@
+table	structure	operation	property	raw_cell
+PropertyTable_Operations-Unary.tsv	ℕ	−…	closed	x ≠ 0
+PropertyTable_Operations-Unary.tsv	ℚ	…⁻¹	closed	x = 0
+PropertyTable_Operations-Unary.tsv	ℝ	…⁻¹	closed	x = 0
+PropertyTable_Operations-Unary.tsv	ℤ	|…|	has fixed point	o ≥ 0
+PropertyTable_Operations-Unary.tsv	ℚ	|…|	has fixed point	o ≥ 0
+PropertyTable_Operations-Unary.tsv	ℚ	⌊…⌋	has fixed point	o ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℚ	⌈…⌉	has fixed point	o ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℚ	𝑟𝑜𝑢𝑛𝑑	has fixed point	o ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℚ	𝑡𝑟𝑢𝑛𝑐	has fixed point	o ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℚ	𝑓𝑟𝑎𝑐	has fixed point	o ∈ [0,1[
+PropertyTable_Operations-Unary.tsv	ℝ	|…|	has fixed point	o ≥ 0
+PropertyTable_Operations-Unary.tsv	ℝ	⌊…⌋	has fixed point	o ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℝ	⌈…⌉	has fixed point	o ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℝ	𝑟𝑜𝑢𝑛𝑑	has fixed point	o ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℝ	𝑡𝑟𝑢𝑛𝑐	has fixed point	o ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℝ	𝑓𝑟𝑎𝑐	has fixed point	o ∈ [0,1[
+PropertyTable_Operations-Unary.tsv	ℕ	−…	identity	x ≠ 0
+PropertyTable_Operations-Unary.tsv	ℕ	𝑠𝑔𝑛	identity	x ≠ 0,+1
+PropertyTable_Operations-Unary.tsv	ℕ	…!	identity	x ≠ 1
+PropertyTable_Operations-Unary.tsv	ℕ	²√…	identity	x ≠ 0,1
+PropertyTable_Operations-Unary.tsv	ℕ	³√…	identity	x ≠ 0,1,-1
+PropertyTable_Operations-Unary.tsv	ℤ	−…	identity	x ≠ 0
+PropertyTable_Operations-Unary.tsv	ℤ	|…|	identity	x < 0
+PropertyTable_Operations-Unary.tsv	ℤ	𝑠𝑔𝑛	identity	x ≠ 0,-1,+1
+PropertyTable_Operations-Unary.tsv	ℤ	𝛤	identity	x ≠ 1
+PropertyTable_Operations-Unary.tsv	ℤ	²√…	identity	x ≠ 0,1
+PropertyTable_Operations-Unary.tsv	ℤ	³√…	identity	x ≠ 0,1,-1
+PropertyTable_Operations-Unary.tsv	ℚ	−…	identity	x ≠ 0
+PropertyTable_Operations-Unary.tsv	ℚ	…⁻¹	identity	x ≠ 1
+PropertyTable_Operations-Unary.tsv	ℚ	|…|	identity	x < 0
+PropertyTable_Operations-Unary.tsv	ℚ	𝑠𝑔𝑛	identity	x ≠ 0,-1,+1
+PropertyTable_Operations-Unary.tsv	ℚ	𝛤	identity	x ≠ 1
+PropertyTable_Operations-Unary.tsv	ℚ	²√…	identity	x ≠ 0,1
+PropertyTable_Operations-Unary.tsv	ℚ	³√…	identity	x ≠ 0,1,-1
+PropertyTable_Operations-Unary.tsv	ℚ	⌊…⌋	identity	x ∉ ℤ
+PropertyTable_Operations-Unary.tsv	ℚ	⌈…⌉	identity	x ∉ ℤ
+PropertyTable_Operations-Unary.tsv	ℚ	𝑟𝑜𝑢𝑛𝑑	identity	x ∉ ℤ
+PropertyTable_Operations-Unary.tsv	ℚ	𝑡𝑟𝑢𝑛𝑐	identity	x ∉ ℤ
+PropertyTable_Operations-Unary.tsv	ℚ	𝑓𝑟𝑎𝑐	identity	x ∉ [0,1[
+PropertyTable_Operations-Unary.tsv	ℝ	−…	identity	x ≠ 0
+PropertyTable_Operations-Unary.tsv	ℝ	…⁻¹	identity	x ≠ 1
+PropertyTable_Operations-Unary.tsv	ℝ	|…|	identity	x < 0
+PropertyTable_Operations-Unary.tsv	ℝ	𝑠𝑔𝑛	identity	x ≠ 0,-1,+1
+PropertyTable_Operations-Unary.tsv	ℝ	𝛤	identity	x ≠ 1
+PropertyTable_Operations-Unary.tsv	ℝ	²√…	identity	x ≠ 0,1
+PropertyTable_Operations-Unary.tsv	ℝ	³√…	identity	x ≠ 0,1,-1
+PropertyTable_Operations-Unary.tsv	ℝ	⌊…⌋	identity	x ∉ ℤ
+PropertyTable_Operations-Unary.tsv	ℝ	⌈…⌉	identity	x ∉ ℤ
+PropertyTable_Operations-Unary.tsv	ℝ	𝑟𝑜𝑢𝑛𝑑	identity	x ∉ ℤ
+PropertyTable_Operations-Unary.tsv	ℝ	𝑡𝑟𝑢𝑛𝑐	identity	x ∉ ℤ
+PropertyTable_Operations-Unary.tsv	ℝ	𝑓𝑟𝑎𝑐	identity	x ∉ [0,1[
+PropertyTable_Operations-Unary.tsv	ℕ	−…	anti-identity	x = 0
+PropertyTable_Operations-Unary.tsv	ℕ	𝑠𝑔𝑛	anti-identity	x = 0,+1
+PropertyTable_Operations-Unary.tsv	ℕ	…!	anti-identity	x = 1
+PropertyTable_Operations-Unary.tsv	ℕ	²√…	anti-identity	x = 0,1
+PropertyTable_Operations-Unary.tsv	ℕ	³√…	anti-identity	x = 0,1,-1
+PropertyTable_Operations-Unary.tsv	ℤ	−…	anti-identity	x = 0
+PropertyTable_Operations-Unary.tsv	ℤ	|…|	anti-identity	x ≥ 0
+PropertyTable_Operations-Unary.tsv	ℤ	𝑠𝑔𝑛	anti-identity	x = 0,-1,+1
+PropertyTable_Operations-Unary.tsv	ℤ	𝛤	anti-identity	x = 1
+PropertyTable_Operations-Unary.tsv	ℤ	²√…	anti-identity	x = 0,1
+PropertyTable_Operations-Unary.tsv	ℤ	³√…	anti-identity	x = 0,1,-1
+PropertyTable_Operations-Unary.tsv	ℚ	−…	anti-identity	x = 0
+PropertyTable_Operations-Unary.tsv	ℚ	…⁻¹	anti-identity	x = 1
+PropertyTable_Operations-Unary.tsv	ℚ	|…|	anti-identity	x ≥ 0
+PropertyTable_Operations-Unary.tsv	ℚ	𝑠𝑔𝑛	anti-identity	x = 0,-1,+1
+PropertyTable_Operations-Unary.tsv	ℚ	𝛤	anti-identity	x = 1
+PropertyTable_Operations-Unary.tsv	ℚ	²√…	anti-identity	x = 0,1
+PropertyTable_Operations-Unary.tsv	ℚ	³√…	anti-identity	x = 0,1,-1
+PropertyTable_Operations-Unary.tsv	ℚ	⌊…⌋	anti-identity	x ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℚ	⌈…⌉	anti-identity	x ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℚ	𝑟𝑜𝑢𝑛𝑑	anti-identity	x ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℚ	𝑡𝑟𝑢𝑛𝑐	anti-identity	x ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℚ	𝑓𝑟𝑎𝑐	anti-identity	x ∈ [0,1[
+PropertyTable_Operations-Unary.tsv	ℝ	−…	anti-identity	x = 0
+PropertyTable_Operations-Unary.tsv	ℝ	…⁻¹	anti-identity	x = 1
+PropertyTable_Operations-Unary.tsv	ℝ	|…|	anti-identity	x ≥ 0
+PropertyTable_Operations-Unary.tsv	ℝ	𝑠𝑔𝑛	anti-identity	x = 0,-1,+1
+PropertyTable_Operations-Unary.tsv	ℝ	𝛤	anti-identity	x = 1
+PropertyTable_Operations-Unary.tsv	ℝ	²√…	anti-identity	x = 0,1
+PropertyTable_Operations-Unary.tsv	ℝ	³√…	anti-identity	x = 0,1,-1
+PropertyTable_Operations-Unary.tsv	ℝ	⌊…⌋	anti-identity	x ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℝ	⌈…⌉	anti-identity	x ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℝ	𝑟𝑜𝑢𝑛𝑑	anti-identity	x ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℝ	𝑡𝑟𝑢𝑛𝑐	anti-identity	x ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℝ	𝑓𝑟𝑎𝑐	anti-identity	x ∈ [0,1[
+PropertyTable_Operations-Unary.tsv	ℕ	𝑠𝑔𝑛	injective	x > 1
+PropertyTable_Operations-Unary.tsv	ℕ	𝑆	surjective	x = 0
+PropertyTable_Operations-Unary.tsv	ℕ	𝑠𝑔𝑛	surjective	x ≠ 0,-1,+1
+PropertyTable_Operations-Unary.tsv	ℕ	²√…	surjective	x < 0
+PropertyTable_Operations-Unary.tsv	ℤ	|…|	surjective	x < 0
+PropertyTable_Operations-Unary.tsv	ℤ	𝑠𝑔𝑛	surjective	x ≠ 0,-1,+1
+PropertyTable_Operations-Unary.tsv	ℤ	²√…	surjective	x < 0
+PropertyTable_Operations-Unary.tsv	ℚ	|…|	surjective	x < 0
+PropertyTable_Operations-Unary.tsv	ℚ	𝑠𝑔𝑛	surjective	x ≠ 0,-1,+1
+PropertyTable_Operations-Unary.tsv	ℚ	²√…	surjective	x < 0
+PropertyTable_Operations-Unary.tsv	ℝ	|…|	surjective	x < 0
+PropertyTable_Operations-Unary.tsv	ℝ	𝑠𝑔𝑛	surjective	x ≠ 0,-1,+1
+PropertyTable_Operations-Unary.tsv	ℝ	²√…	surjective	x < 0
+PropertyTable_Operations-Unary.tsv	ℚ	…⁻¹	continuous	x = 0
+PropertyTable_Operations-Unary.tsv	ℚ	|…|	continuous	x = 0
+PropertyTable_Operations-Unary.tsv	ℚ	𝑠𝑔𝑛	continuous	x = 0
+PropertyTable_Operations-Unary.tsv	ℚ	𝛤	continuous	x ∈ ℤ⁻
+PropertyTable_Operations-Unary.tsv	ℚ	²√…	continuous	x < 0
+PropertyTable_Operations-Unary.tsv	ℚ	⌊…⌋	continuous	x ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℚ	⌈…⌉	continuous	x ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℚ	𝑟𝑜𝑢𝑛𝑑	continuous	x = (2·k+1)/2
+PropertyTable_Operations-Unary.tsv	ℚ	𝑡𝑟𝑢𝑛𝑐	continuous	x ∈ ℤ*
+PropertyTable_Operations-Unary.tsv	ℚ	𝑓𝑟𝑎𝑐	continuous	x ∈ ℤ*
+PropertyTable_Operations-Unary.tsv	ℝ	…⁻¹	continuous	x = 0
+PropertyTable_Operations-Unary.tsv	ℝ	|…|	continuous	x = 0
+PropertyTable_Operations-Unary.tsv	ℝ	𝑠𝑔𝑛	continuous	x = 0
+PropertyTable_Operations-Unary.tsv	ℝ	𝛤	continuous	x ∈ ℤ⁻
+PropertyTable_Operations-Unary.tsv	ℝ	²√…	continuous	x < 0
+PropertyTable_Operations-Unary.tsv	ℝ	⌊…⌋	continuous	x ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℝ	⌈…⌉	continuous	x ∈ ℤ
+PropertyTable_Operations-Unary.tsv	ℝ	𝑟𝑜𝑢𝑛𝑑	continuous	x = (2·k+1)/2
+PropertyTable_Operations-Unary.tsv	ℝ	𝑡𝑟𝑢𝑛𝑐	continuous	x ∈ ℤ*
+PropertyTable_Operations-Unary.tsv	ℝ	𝑓𝑟𝑎𝑐	continuous	x ∈ ℤ*
+PropertyTable_Operations-Unary.tsv	ℚ	…⁻¹	differentiable	x = 0
+PropertyTable_Operations-Unary.tsv	ℝ	…⁻¹	differentiable	x = 0
+PropertyTable_Operations-Unary.tsv	ℚ	…⁻¹	continuously differentiable	x = 0
+PropertyTable_Operations-Unary.tsv	ℝ	…⁻¹	continuously differentiable	x = 0
