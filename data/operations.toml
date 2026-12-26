@@ -1,0 +1,635 @@
+# Operations and relations, as [kind.slug]. An operation is abstract here ("addition");
+# what it means on a given structure is an algebra, see algebras.toml.
+# only_on settles which operation a symbol stands for when two share it.
+
+[endorelation.empty]
+symbol = "∅"
+name = "Empty relation"
+
+[endorelation.eq]
+symbol = "="
+name = "Equality"
+wikipedia = "Equality (mathematics)"
+
+[endorelation.ne]
+symbol = "≠"
+name = "Inequality"
+
+[endorelation.const-true]
+symbol = "⊤"
+name = "Universal relation"
+
+[endorelation.const-false]
+symbol = "⊥"
+name = "Empty relation"
+
+[endorelation.and]
+symbol = "∧"
+name = "Logical AND"
+wikipedia = "Logical conjunction"
+
+[endorelation.nand]
+symbol = "⊼"
+name = "NAND"
+wikipedia = "Sheffer stroke"
+
+[endorelation.or]
+symbol = "∨"
+name = "Logical OR"
+wikipedia = "Logical disjunction"
+
+[endorelation.nor]
+symbol = "⊽"
+name = "NOR"
+wikipedia = "Logical NOR"
+
+[endorelation.xor]
+symbol = "⊻"
+name = "Exclusive OR"
+wikipedia = "Exclusive or"
+
+[endorelation.iff]
+symbol = "⇔"
+name = "Biconditional"
+wikipedia = "Logical biconditional"
+
+[endorelation.imp]
+symbol = "⇒"
+name = "Implication"
+wikipedia = "Material conditional"
+
+[endorelation.nimp]
+symbol = "⤃"
+name = "Non-implication"
+wikipedia = "Material nonimplication"
+
+[endorelation.conv]
+symbol = "⇐"
+name = "Converse implication"
+wikipedia = "Converse (logic)"
+
+[endorelation.nconv]
+symbol = "⤂"
+name = "Converse non-implication"
+wikipedia = "Converse nonimplication"
+
+[endorelation.right]
+symbol = "⊢"
+name = "Right projection"
+wikipedia = "Projection (mathematics)"
+
+[endorelation.not-right]
+symbol = "⊬"
+name = "Negated right projection"
+
+[endorelation.left]
+symbol = "⊣"
+name = "Left projection"
+wikipedia = "Projection (mathematics)"
+
+[endorelation.not-left]
+symbol = "⌿|"
+name = "Negated left projection"
+
+[endorelation.ssubset]
+symbol = "⊂"
+name = "Strict subset"
+
+[endorelation.ssuperset]
+symbol = "⊃"
+name = "Strict superset"
+
+[endorelation.not-ssubset]
+symbol = "⊄"
+name = "Not a strict subset"
+
+[endorelation.not-ssuperset]
+symbol = "⊅"
+name = "Not a strict superset"
+
+[endorelation.subset]
+symbol = "⊆"
+name = "Subset"
+wikipedia = "Subset"
+
+[endorelation.superset]
+symbol = "⊇"
+name = "Superset"
+
+[endorelation.not-subset]
+symbol = "⊈"
+name = "Not a subset"
+
+[endorelation.not-superset]
+symbol = "⊉"
+name = "Not a superset"
+
+[endorelation.join]
+symbol = "⋈"
+name = "Natural join"
+wikipedia = "Relational algebra"
+
+[endorelation.semijoin-left]
+symbol = "⋉"
+name = "Left semijoin"
+
+[endorelation.semijoin-right]
+symbol = "⋊"
+name = "Right semijoin"
+
+[endorelation.join-unknown-1]
+symbol = "⋋"
+name = "⋋"
+todo = "Which join is ⋋?"
+
+[endorelation.join-unknown-2]
+symbol = "⋌"
+name = "⋌"
+todo = "Which join is ⋌?"
+
+[endorelation.outer-join]
+symbol = "⟗"
+name = "Full outer join"
+
+[endorelation.outer-join-right]
+symbol = "⟖"
+name = "Right outer join"
+
+[endorelation.outer-join-left]
+symbol = "⟕"
+name = "Left outer join"
+
+[endorelation.antijoin-left]
+symbol = "⊳"
+name = "Left antijoin"
+
+[endorelation.antijoin-right]
+symbol = "⊲"
+name = "Right antijoin"
+
+[endorelation.lt]
+symbol = "<"
+name = "Less than"
+
+[endorelation.gt]
+symbol = ">"
+name = "Greater than"
+
+[endorelation.le]
+symbol = "≤"
+name = "Less than or equal"
+
+[endorelation.ge]
+symbol = "≥"
+name = "Greater than or equal"
+
+[endorelation.dvd]
+symbol = "∣"
+name = "Divides"
+wikipedia = "Divisor"
+
+[endorelation.not-dvd]
+symbol = "∤"
+name = "Does not divide"
+
+[endorelation.perpendicular]
+symbol = "∟"
+name = "Right angle"
+wikipedia = "Perpendicular"
+
+[endorelation.angle]
+symbol = "∠"
+name = "Angle"
+todo = "As a relation, which angle between the two lines?"
+
+[endorelation.acute]
+symbol = "⦟"
+name = "Acute angle"
+todo = "Meaning of ⦟?"
+
+[endorelation.obtuse]
+symbol = "⦦"
+name = "Oblique angle"
+todo = "Meaning of ⦦?"
+
+[endorelation.parallel]
+symbol = "∥"
+name = "Parallel"
+wikipedia = "Parallel (geometry)"
+
+[endorelation.not-parallel]
+symbol = "∦"
+name = "Not parallel"
+
+[endorelation.coincident]
+symbol = "≏"
+name = "≏"
+todo = "Meaning of ≏?"
+
+[unary.empty]
+symbol = "∅"
+name = "Empty function"
+
+[unary.pos]
+symbol = "+…"
+name = "Identity (unary plus)"
+
+[unary.not]
+symbol = "¬…"
+name = "Logical negation"
+wikipedia = "Negation"
+
+[unary.succ]
+symbol = "S"
+name = "Successor"
+wikipedia = "Successor function"
+
+[unary.neg]
+symbol = "−…"
+name = "Negation"
+
+[unary.abs]
+symbol = "|…|"
+name = "Absolute value"
+wikipedia = "Absolute value"
+
+[unary.sign]
+symbol = "sgn"
+name = "Sign"
+wikipedia = "Sign function"
+
+[unary.factorial]
+symbol = "…!"
+name = "Factorial"
+wikipedia = "Factorial"
+
+[unary.sqrt]
+symbol = "²√…"
+name = "Square root"
+wikipedia = "Square root"
+
+[unary.cbrt]
+symbol = "³√…"
+name = "Cube root"
+wikipedia = "Cube root"
+
+[unary.gamma]
+symbol = "Γ"
+name = "Gamma function"
+wikipedia = "Gamma function"
+
+[unary.inv]
+symbol = "…⁻¹"
+name = "Reciprocal"
+wikipedia = "Multiplicative inverse"
+
+[unary.floor]
+symbol = "⌊…⌋"
+name = "Floor"
+wikipedia = "Floor and ceiling functions"
+
+[unary.ceil]
+symbol = "⌈…⌉"
+name = "Ceiling"
+wikipedia = "Floor and ceiling functions"
+
+[unary.round]
+symbol = "round"
+name = "Rounding"
+wikipedia = "Rounding"
+
+[unary.trunc]
+symbol = "trunc"
+name = "Truncation"
+wikipedia = "Truncation"
+
+[unary.frac]
+symbol = "frac"
+name = "Fractional part"
+wikipedia = "Fractional part"
+
+[unary.exp]
+symbol = "exp"
+name = "Exponential"
+wikipedia = "Exponential function"
+
+[unary.ln]
+symbol = "ln"
+name = "Natural logarithm"
+wikipedia = "Natural logarithm"
+
+[unary.erf]
+symbol = "erf"
+name = "Error function"
+wikipedia = "Error function"
+
+[unary.sin]
+symbol = "sin"
+name = "Sine"
+
+[unary.cos]
+symbol = "cos"
+name = "Cosine"
+
+[unary.tan]
+symbol = "tan"
+name = "Tangent"
+
+[unary.cot]
+symbol = "cot"
+name = "Cotangent"
+
+[unary.sec]
+symbol = "sec"
+name = "Secant"
+
+[unary.csc]
+symbol = "csc"
+name = "Cosecant"
+
+[unary.arcsin]
+symbol = "arcsin"
+name = "Arcsine"
+
+[unary.arccos]
+symbol = "arccos"
+name = "Arccosine"
+
+[unary.arctan]
+symbol = "arctan"
+name = "Arctangent"
+
+[unary.arccot]
+symbol = "arccot"
+name = "Arccotangent"
+
+[unary.arcsec]
+symbol = "arcsec"
+name = "Arcsecant"
+
+[unary.arccsc]
+symbol = "arccsc"
+name = "Arccosecant"
+
+[unary.re]
+symbol = "re"
+name = "Real part"
+
+[unary.im]
+symbol = "im"
+name = "Imaginary part"
+
+[unary.conj]
+symbol = "¯"
+name = "Complex conjugate"
+wikipedia = "Complex conjugate"
+
+[binary.empty]
+symbol = "∅"
+name = "Empty operation"
+
+[binary.op]
+symbol = "·"
+name = "Group law"
+
+[binary.const-true]
+symbol = "⊤"
+name = "Constant true"
+
+[binary.const-false]
+symbol = "⊥"
+name = "Constant false"
+
+[binary.and]
+symbol = "∧"
+name = "Logical AND"
+wikipedia = "Logical conjunction"
+
+[binary.nand]
+symbol = "⊼"
+name = "NAND"
+wikipedia = "Sheffer stroke"
+
+[binary.or]
+symbol = "∨"
+name = "Logical OR"
+wikipedia = "Logical disjunction"
+
+[binary.nor]
+symbol = "⊽"
+name = "NOR"
+wikipedia = "Logical NOR"
+
+[binary.xor]
+symbol = "⊻"
+name = "Exclusive OR"
+wikipedia = "Exclusive or"
+
+[binary.iff]
+symbol = "⇔"
+name = "Biconditional"
+wikipedia = "Logical biconditional"
+
+[binary.imp]
+symbol = "⇒"
+name = "Implication"
+wikipedia = "Material conditional"
+
+[binary.nimp]
+symbol = "⤃"
+name = "Non-implication"
+wikipedia = "Material nonimplication"
+
+[binary.conv]
+symbol = "⇐"
+name = "Converse implication"
+wikipedia = "Converse (logic)"
+
+[binary.nconv]
+symbol = "⤂"
+name = "Converse non-implication"
+wikipedia = "Converse nonimplication"
+
+[binary.right]
+symbol = "⊢"
+name = "Right projection"
+wikipedia = "Projection (mathematics)"
+
+[binary.not-right]
+symbol = "⊬"
+name = "Negated right projection"
+
+[binary.left]
+symbol = "⊣"
+name = "Left projection"
+wikipedia = "Projection (mathematics)"
+
+[binary.not-left]
+symbol = "⌿|"
+name = "Negated left projection"
+
+[binary.inter]
+symbol = "∩"
+name = "Intersection"
+wikipedia = "Intersection (set theory)"
+
+[binary.union]
+symbol = "∪"
+name = "Union"
+wikipedia = "Union (set theory)"
+
+[binary.diff]
+symbol = "∖"
+name = "Set difference"
+wikipedia = "Complement (set theory)"
+
+[binary.disjoint-union]
+symbol = "⊔"
+name = "Disjoint union"
+wikipedia = "Disjoint union"
+
+[binary.symm-diff]
+symbol = "▵"
+name = "Symmetric difference"
+wikipedia = "Symmetric difference"
+
+[binary.cartesian]
+symbol = "×"
+name = "Cartesian product"
+wikipedia = "Cartesian product"
+only_on = ["set"]
+
+[binary.add]
+symbol = "+"
+name = "Addition"
+wikipedia = "Addition"
+
+[binary.sub]
+symbol = "−"
+name = "Subtraction"
+wikipedia = "Subtraction"
+
+[binary.mul]
+symbol = "×"
+name = "Multiplication"
+wikipedia = "Multiplication"
+
+[binary.div]
+symbol = "÷"
+name = "Division"
+wikipedia = "Division (mathematics)"
+
+[binary.pow]
+symbol = "^"
+name = "Exponentiation"
+wikipedia = "Exponentiation"
+
+[binary.root]
+symbol = "√"
+name = "Root extraction"
+wikipedia = "Nth root"
+
+[binary.mod]
+symbol = "mod"
+name = "Modulo"
+wikipedia = "Modulo"
+
+[binary.min]
+symbol = "min"
+name = "Minimum"
+
+[binary.max]
+symbol = "max"
+name = "Maximum"
+
+[binary.gcd]
+symbol = "gcd"
+name = "Greatest common divisor"
+wikipedia = "Greatest common divisor"
+
+[binary.lcm]
+symbol = "lcm"
+name = "Least common multiple"
+wikipedia = "Least common multiple"
+
+[binary.rem]
+symbol = "rem"
+name = "Remainder"
+
+[binary.wedge]
+symbol = "∧"
+name = "∧ on numbers"
+only_on = ["rat", "real", "complex"]
+todo = "What does ∧ mean on ℚ, ℝ and ℂ? (meet/minimum, exterior product, bitwise and?)"
+
+[binary.vee]
+symbol = "∨"
+name = "∨ on numbers"
+only_on = ["rat", "real", "complex"]
+todo = "What does ∨ mean on ℚ, ℝ and ℂ?"
+
+[binary.concat]
+symbol = "&"
+name = "Concatenation"
+wikipedia = "Concatenation"
+
+[binary.oplus]
+symbol = "⊕"
+name = "⊕"
+todo = "Direct sum or entrywise addition?"
+
+[binary.otimes]
+symbol = "⊗"
+name = "⊗"
+todo = "Tensor product or a matrix product?"
+
+[nary.empty]
+symbol = "∅"
+name = "Empty operation"
+
+[nary.op]
+symbol = "·"
+name = "Trivial operation"
+
+[nary.const-true]
+symbol = "⊤"
+name = "Constant true"
+
+[nary.const-false]
+symbol = "⊥"
+name = "Constant false"
+
+[nary.and]
+symbol = "⋀"
+name = "Conjunction"
+wikipedia = "Logical conjunction"
+
+[nary.or]
+symbol = "⋁"
+name = "Disjunction"
+wikipedia = "Logical disjunction"
+
+[nary.inter]
+symbol = "⋂"
+name = "Intersection"
+wikipedia = "Intersection (set theory)"
+
+[nary.union]
+symbol = "⋃"
+name = "Union"
+wikipedia = "Union (set theory)"
+
+[nary.disjoint-union]
+symbol = "∐"
+name = "Disjoint union"
+wikipedia = "Disjoint union"
+
+[nary.sum]
+symbol = "∑"
+name = "Sum"
+wikipedia = "Summation"
+
+[nary.prod]
+symbol = "∏"
+name = "Product"
+wikipedia = "Product (mathematics)"

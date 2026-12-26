@@ -1,0 +1,14 @@
+/build/
+/dist/
+/node_modules/
+/public/odbas.db
+__pycache__/
+.lake/
+# Rocq and Agda
+*.vo
+*.vok
+*.vos
+*.glob
+.*.aux
+.lia.cache
+*.agdai

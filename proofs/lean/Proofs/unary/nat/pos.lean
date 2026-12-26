@@ -1,0 +1,25 @@
+import Odbas
+
+/-! (ℕ, +…) -/
+
+namespace unary.nat.pos
+open Odbas Odbas.Unary
+
+theorem closed : Closed (id : Nat → Nat) := by intros; grind
+theorem identity : Identity (id : Nat → Nat) := by intros; grind
+theorem anti_identity : ¬ AntiIdentity (id : Nat → Nat) := fun h => absurd (h 0) (by decide)
+theorem involutive : Involutive (id : Nat → Nat) := by intros; grind
+theorem idempotent : Idempotent (id : Nat → Nat) := by intros; grind
+theorem unipotent : ¬ Unipotent (id : Nat → Nat) := fun h => absurd (h 0 1) (by decide)
+theorem well_defined : WellDefined (id : Nat → Nat) := by intros; grind
+theorem injective : Injective (id : Nat → Nat) := by intros; grind
+theorem surjective : Surjective (id : Nat → Nat) := fun _ => ⟨_, rfl⟩
+theorem increasing : Increasing (id : Nat → Nat) := by intros; grind
+theorem strictly_increasing : StrictlyIncreasing (id : Nat → Nat) := by intros; grind
+theorem decreasing : ¬ Decreasing (id : Nat → Nat) := fun h => absurd (h 0 1) (by decide)
+theorem strictly_decreasing : ¬ StrictlyDecreasing (id : Nat → Nat) :=
+  fun h => absurd (h 0 1) (by decide)
+
+-- Not proved here, though the rules may settle it: has-fixed-point
+
+end unary.nat.pos

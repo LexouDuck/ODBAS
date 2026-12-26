@@ -1,0 +1,41 @@
+import Odbas
+
+/-! (𝔹, ⇐) -/
+
+namespace binary.bool.conv
+open Odbas Odbas.Binary
+
+theorem closed : Closed Odbas.Bool.conv := by decide
+theorem unital : ¬ Unital Odbas.Bool.conv := by decide
+theorem left_unital : ¬ LeftUnital Odbas.Bool.conv := by decide
+theorem right_unital : RightUnital Odbas.Bool.conv := by decide
+theorem inversible : Inversible Odbas.Bool.conv := by decide
+theorem left_inversible : LeftInversible Odbas.Bool.conv := by decide
+theorem right_inversible : RightInversible Odbas.Bool.conv := by decide
+theorem left_cancellative : ¬ LeftCancellative Odbas.Bool.conv := by decide
+theorem right_cancellative : ¬ RightCancellative Odbas.Bool.conv := by decide
+theorem associative : ¬ Associative Odbas.Bool.conv := by decide
+theorem flexible : ¬ Flexible Odbas.Bool.conv := by decide
+theorem commutative : ¬ Commutative Odbas.Bool.conv := by decide
+theorem absorbant : ¬ Absorbant Odbas.Bool.conv := by decide
+theorem left_absorbant : LeftAbsorbant Odbas.Bool.conv := by decide
+theorem right_absorbant : ¬ RightAbsorbant Odbas.Bool.conv := by decide
+theorem idempotent : ¬ Idempotent Odbas.Bool.conv := by decide
+theorem unipotent : Unipotent Odbas.Bool.conv := by decide
+theorem left_zeropotent : ¬ LeftZeropotent Odbas.Bool.conv := by decide
+theorem right_zeropotent : RightZeropotent Odbas.Bool.conv := by decide
+theorem well_defined : WellDefined Odbas.Bool.conv := by decide
+theorem left_unar : ¬ LeftUnar Odbas.Bool.conv := by decide
+theorem right_unar : ¬ RightUnar Odbas.Bool.conv := by decide
+theorem left_autodistributive : ¬ LeftAutodistributive Odbas.Bool.conv := by decide
+theorem right_autodistributive : RightAutodistributive Odbas.Bool.conv := by decide
+theorem left_alternative : ¬ LeftAlternative Odbas.Bool.conv := by decide
+theorem right_alternative : ¬ RightAlternative Odbas.Bool.conv := by decide
+theorem left_semimedial : ¬ LeftSemimedial Odbas.Bool.conv := by decide
+theorem right_semimedial : ¬ RightSemimedial Odbas.Bool.conv := by decide
+theorem medial : ¬ Medial Odbas.Bool.conv := by decide
+theorem jordan_identity : JordanIdentity Odbas.Bool.conv := by decide
+theorem left_divisible : ¬ LeftDivisible Odbas.Bool.conv := by decide
+theorem right_divisible : ¬ RightDivisible Odbas.Bool.conv := by decide
+
+end binary.bool.conv

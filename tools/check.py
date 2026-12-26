@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Has every formal proof checked by its prover, against the statement the catalogue expects.
+
+	tools/check.py lean rocq agda     writes build/proofs/<language>.json
+	tools/check.py --available        the provers that are installed
+
+A file proofs/<language>/…/<kind>/<structure>/<operation> holds theorems named after
+properties. For each one, the prover is asked whether it proves "Property expression", or its
+negation, where the expression comes from data/algebras.toml. So the verdict stored in the
+database is never typed by hand, and a proof about the wrong operation is an error.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from catalogue import ROOT, Catalogue, DataError, load, parse_literal, pascal, snake
+
+PROOFS = ROOT / "proofs"
+BUILD = ROOT / "build" / "proofs"
+PROVERS = {"lean": "lake", "rocq": "coqc", "agda": "agda"}
+AGDA_STDLIB = os.environ.get("AGDA_STDLIB", "/usr/share/agda-stdlib")
+
+# A proof that rests on any other axiom (sorry, admit, native_decide…) does not count.
+AXIOMS = {
+	"lean": {"propext", "Classical.choice", "Quot.sound"},
+	"rocq": {"functional_extensionality_dep", "classic", "sig_forall_dec", "sig_not_dec"},
+	"agda": set(),  # --safe forbids them all
+}
+
+
+def run(command: list[str], cwd: Path) -> tuple[int, str]:
+	done = subprocess.run(command, cwd=cwd, capture_output=True, text=True)
+	return done.returncode, done.stdout + done.stderr
+
+
+def proof_files(catalogue: Catalogue, language: str, top: Path, extension: str, errors: list[str]) -> dict[str, Path]:
+	"""algebra -> file. The path of a file says what it is about."""
+	files = {}
+	keys = {snake(key): key for key in catalogue.algebras}
+	for path in sorted(top.rglob(f"*{extension}")):
+		where = path.relative_to(top).with_suffix("").as_posix()
+		if where.count("/") != 2:
+			continue  # shared definitions, rules
+		key = keys.get(snake(where))
+		if key is None:
+			errors.append(f"{path.relative_to(ROOT)}: no algebra is called {where}")
+		elif language not in catalogue.algebras[key]:
+			errors.append(f'{path.relative_to(ROOT)}: give ["{key}"] a {language} expression in data/algebras.toml')
+		else:
+			files[key] = path
+	return files
+
+
+def property_names(catalogue: Catalogue, key: str) -> dict[str, str]:
+	kind = key.split("/")[0]
+	return {snake(p.split("/")[1]): p.split("/")[1] for p in catalogue.properties if p.startswith(kind + "/")}
+
+
+def excerpt(path: Path, first: int, last: int) -> str:
+	return "\n".join(path.read_text(encoding="utf-8").split("\n")[first - 1:last]).rstrip()
+
+
+# ------------------------------------------------------------------ Lean
+
+LEAN_VARIABLES = {
+	"endorelation": ("(x : S → S → Prop)", "x"), "unary": ("(x : S → S)", "x"),
+	"binary": ("(x : S → S → S)", "x"), "pair": ("(x y : S → S → S)", "x y")}
+
+
+def lean_literal(kind: str, literal: tuple[str, bool]) -> str:
+	prop, value = literal
+	arguments = LEAN_VARIABLES[kind][1]
+	if prop[:2] in ("1.", "2."):
+		kind, arguments, prop = "binary", "xy"[int(prop[0]) - 1], prop[2:]
+	return f"{'' if value else '¬ '}Odbas.{pascal(kind)}.{pascal(prop)} {arguments}"
+
+
+def lean_quantified(kind: str, body: str) -> str:
+	classes = ("[LE S] " if re.search(r"\.(Increasing|Decreasing|Monotonic)\b", body) else "") \
+		+ ("[LT S] " if re.search(r"\.Strictly", body) else "")
+	return f"∀ {{S : Type}} {LEAN_VARIABLES[kind][0]} {classes}, {body}".replace(" ,", ",")
+
+
+def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
+	top = PROOFS / "lean"
+	files = proof_files(catalogue, "lean", top / "Proofs", ".lean", errors)
+	code, log = run(["lake", "build"], top)
+	if code:
+		errors.append("Lean refuses the proofs:\n" + "\n".join(line for line in log.split("\n") if not line.startswith("✔")))
+		return {"proofs": [], "rules": []}
+
+	modules = [".".join(p.relative_to(top).with_suffix("").parts) for p in sorted((top / "Proofs").rglob("*.lean"))]
+	scratch = BUILD / "Check.lean"
+	head = "import Odbas\nimport Odbas.Export\n" + "\n".join(f"import {m}" for m in modules) + "\n"
+	scratch.write_text(head + "#odbas_list\n", encoding="utf-8")
+	theorems = lean_output(scratch, errors)[0]["theorems"]
+
+	lines, subject = [head], {}
+	namespaces = {snake(key).replace("/", "."): key for key in files}
+	rules = {f"rules.{kind}.{rule.id}": (kind, rule) for kind, all_rules in catalogue.rules.items() for rule in all_rules}
+	for name in theorems:
+		namespace, _, last = name.rpartition(".")
+		if name in rules:
+			kind, rule = rules[name]
+			body = " → ".join(lean_literal(kind, x) for x in (*rule.premises, rule.conclusion))
+			lines.append(f"#odbas_check {name} : {lean_quantified(kind, body)}")
+		elif namespace in namespaces and last in (names := property_names(catalogue, namespaces[namespace])):
+			key = namespaces[namespace]
+			lines.append(f"#odbas_check {name} : Odbas.{pascal(key.split('/')[0])}.{pascal(names[last])} {catalogue.algebras[key]['lean']}")
+			subject[name] = (key, names[last])
+		else:
+			errors.append(f"Lean: {name} is named after no property or rule. Mark helper lemmas `private`.")
+	for name in rules.keys() - set(theorems):
+		errors.append(f"data/rules.toml: {rules[name][1].text!r} has no proof {name}")
+	# all_of / any_of must say the same as the Lean definitions
+	defined = "\n".join(p.read_text(encoding="utf-8") for p in (top / "Odbas").glob("*.lean"))
+	for key, entry in catalogue.properties.items():
+		kind, prop = key.split("/")
+		for field, sign in (("all_of", " ∧ "), ("any_of", " ∨ ")):
+			if entry.get(field) and re.search(rf"^abbrev {pascal(prop)}\b", defined, re.M) and kind in LEAN_VARIABLES:
+				body = f"{lean_literal(kind, (prop, True))} ↔ ({sign.join(lean_literal(kind, parse_literal(x)) for x in entry[field])})"
+				lines.append(f"example : {lean_quantified(kind, body)} := by intros; first | exact Iff.rfl | grind")
+	scratch.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+	proofs, proved_rules = [], []
+	for found in lean_output(scratch, errors):
+		path = top / (found["module"].replace(".", "/") + ".lean")
+		found |= {"path": path.relative_to(ROOT).as_posix(), "source": excerpt(path, found["line"], found["end_line"])}
+		if found["name"] in rules:
+			if found["verdict"] != "holds" or set(found["axioms"]) - AXIOMS["lean"]:
+				errors.append(f"{found['path']}:{found['line']}: {found['name']} does not prove the rule {rules[found['name']][1].text!r}")
+			proved_rules.append(found)
+		else:
+			found["algebra"], found["property"] = subject[found["name"]]
+			proofs.append(found)
+	return {"proofs": proofs, "rules": proved_rules}
+
+
+def lean_output(scratch: Path, errors: list[str]) -> list[dict]:
+	code, log = run(["lake", "env", "lean", str(scratch)], PROOFS / "lean")
+	if code:
+		errors.append("Lean: definitions and catalogue disagree:\n" + "\n".join(line for line in log.split("\n") if not line.startswith("ODBAS ")))
+	return [json.loads(line[6:]) for line in log.split("\n") if line.startswith("ODBAS ")]
+
+
+# ------------------------------------------------------------------ Rocq
+
+def check_rocq(catalogue: Catalogue, errors: list[str]) -> dict:
+	top = PROOFS / "rocq"
+	files = proof_files(catalogue, "rocq", top, ".v", errors)
+	shared = [p for p in sorted(top.rglob("*.v")) if p not in files.values() and p.parent == top]
+	for path in (*shared, *files.values()):
+		code, log = run(["coqc", "-q", "-R", ".", "Odbas", str(path.relative_to(top))], top)
+		if code:
+			errors.append(f"Rocq refuses {path.relative_to(ROOT)}:\n{log}")
+			return {"proofs": [], "rules": []}
+
+	lines, proofs = [f"From Odbas Require Import {' '.join(p.stem for p in shared)}.", "From Coq Require Import Arith ZArith Reals."], {}
+	for key, path in files.items():
+		text = path.read_text(encoding="utf-8")
+		module = "Odbas." + ".".join(path.relative_to(top).with_suffix("").parts)
+		lines.append(f"Require {module}.")
+		names = property_names(catalogue, key)
+		# a Theorem is named after a property; helpers are Lemmas
+		for match in re.finditer(r"^Theorem (\w+)(.*?)(?:Qed|Defined|Admitted)\.", text, re.M | re.S):
+			name = f"{module}.{match[1]}"
+			first = text[:match.start()].count("\n") + 1
+			if match[1] not in names:
+				errors.append(f"{path.relative_to(ROOT)}:{first}: {match[1]} is no {key.split('/')[0]} property. Make helpers a Lemma.")
+				continue
+			goal = f"{pascal(key.split('/')[0])}.{pascal(names[match[1]])} {catalogue.algebras[key]['rocq']}"
+			lines += [
+				"Goal True.",
+				f'first [ assert ({goal}) by exact {name}; idtac "ODBAS {name} holds"',
+				f'      | assert (~ {goal}) by exact {name}; idtac "ODBAS {name} fails"',
+				f'      | idtac "ODBAS {name} mismatch" ].',
+				"Abort.",
+				f"Print Assumptions {name}."]
+			proofs[name] = {"name": name, "algebra": key, "property": names[match[1]], "path": path.relative_to(ROOT).as_posix(),
+				"line": first, "end_line": first + match[0].count("\n"), "source": match[0],
+				"statement": match[2].split("\n")[0].strip(" :."), "uses": []}
+	scratch = BUILD / "Check.v"
+	scratch.write_text("\n".join(lines) + "\n", encoding="utf-8")
+	code, log = run(["coqc", "-q", "-R", ".", "Odbas", str(scratch)], top)
+	if code:
+		errors.append(f"Rocq: {log}")
+		return {"proofs": [], "rules": []}
+	for part in log.split("ODBAS ")[1:]:
+		name, verdict = part.split()[:2]
+		proofs[name] |= {"verdict": verdict, "axioms": re.findall(r"^([\w.]+)\s*:", part.partition("Axioms:")[2], re.M)}
+	return {"proofs": list(proofs.values()), "rules": []}
+
+
+# ------------------------------------------------------------------ Agda
+
+def check_agda(catalogue: Catalogue, errors: list[str]) -> dict:
+	top = PROOFS / "agda"
+	files = proof_files(catalogue, "agda", top, ".agda", errors)
+	proofs, lines = [], ["{-# OPTIONS --safe #-}", "module Check where", "open import Relation.Nullary using (¬_)", "import Binary",
+		"open import Data.Nat using (ℕ; _+_; _*_)", "open import Data.Bool using (Bool; _∧_; _∨_)"]
+	for key, path in files.items():
+		text = path.read_text(encoding="utf-8")
+		module = ".".join(path.relative_to(top).with_suffix("").parts)
+		lines.append(f"import {module}")
+		names = {name.replace("_", "-"): slug for name, slug in property_names(catalogue, key).items()}
+		# a definition runs from its signature to the next blank line
+		for match in re.finditer(r"^([a-z][\w-]*) : (.*)\n(?:.+\n?)*", text, re.M):
+			first = text[:match.start()].count("\n") + 1
+			if match[1] not in names:
+				continue
+			# Read the verdict off the signature; Agda then confirms or refuses it.
+			verdict = "fails" if match[2].startswith("¬") else "holds"
+			goal = f"{pascal(key.split('/')[0])}.{pascal(names[match[1]])} {catalogue.algebras[key]['agda']}"
+			lines += [f"_ : {'¬ ' if verdict == 'fails' else ''}{goal}", f"_ = {module}.{match[1]}"]
+			proofs.append({"name": f"{module}.{match[1]}", "algebra": key, "property": names[match[1]], "verdict": verdict,
+				"path": path.relative_to(ROOT).as_posix(), "line": first, "end_line": first + match[0].rstrip().count("\n"),
+				"source": match[0].rstrip(), "statement": match[2], "axioms": [], "uses": []})
+	# Agda stores compiled files next to the sources, which a system folder does not allow.
+	library = ROOT / "build" / "agda-stdlib"
+	if not library.exists():
+		if not Path(AGDA_STDLIB).is_dir():
+			errors.append(f"Agda: no standard library in {AGDA_STDLIB}. Set AGDA_STDLIB to its src folder.")
+			return {"proofs": [], "rules": []}
+		shutil.copytree(AGDA_STDLIB, library)
+	scratch = BUILD / "Check.agda"
+	scratch.write_text("\n".join(lines) + "\n", encoding="utf-8")
+	code, log = run(["agda", "--no-libraries", "-i", str(top), "-i", str(BUILD), "-i", str(library), str(scratch)], top)
+	if code:
+		errors.append(f"Agda refuses the proofs, or they do not prove what their name says:\n" + "\n".join(log.rstrip().split("\n")[-12:]))
+		return {"proofs": [], "rules": []}
+	return {"proofs": proofs, "rules": []}
+
+
+def main() -> int:
+	available = [language for language, command in PROVERS.items() if shutil.which(command)]
+	if sys.argv[1:] == ["--available"]:
+		print(*available)
+		return 0
+	catalogue = load()
+	BUILD.mkdir(parents=True, exist_ok=True)
+	failed = False
+	for language in sys.argv[1:]:
+		if language not in available:
+			sys.exit(f"{language}: {PROVERS.get(language, 'its prover')} is not installed")
+		errors: list[str] = []
+		result = {"lean": check_lean, "rocq": check_rocq, "agda": check_agda}[language](catalogue, errors)
+		for proof in result["proofs"]:
+			proof["trusted"] = not set(a.split(".")[-1] if language == "rocq" else a for a in proof["axioms"]) - AXIOMS[language]
+			if proof["verdict"] not in ("holds", "fails"):
+				errors.append(f"{proof['path']}:{proof['line']}: {proof['name']} is not a proof about {proof['algebra']}: "
+					f"expected “{proof['property']}” or its negation, found “{proof['statement']}”")
+			elif not proof["trusted"]:
+				print(f"{proof['path']}:{proof['line']}: {proof['name']} is incomplete (it uses {', '.join(proof['axioms'])})")
+		for error in errors:
+			print(f"error: {error}", file=sys.stderr)
+		failed |= bool(errors)
+		if not errors:
+			result["proofs"].sort(key=lambda p: (p["path"], p["line"]))
+			(BUILD / f"{language}.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+			extra = f", {len(result['rules'])} rules" if result["rules"] else ""
+			print(f"{language}: {len(result['proofs'])} proofs checked{extra}")
+		else:
+			(BUILD / f"{language}.json").unlink(missing_ok=True)
+	return int(failed)
+
+
+if __name__ == "__main__":
+	try:
+		sys.exit(main())
+	except DataError as error:
+		sys.exit(f"error: {error}")

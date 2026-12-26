@@ -1,0 +1,277 @@
+# An algebra is a structure together with an operation (or, for the "pair" kind, two):
+# (ℕ, +), (ℤ, +, ×), (𝔹, ⇒). Every column of data/tables/ is one, without being listed here.
+#
+# List an algebra here, as ["kind/structure/operation"], to say more about it:
+#   lean, rocq, agda   the exact expression that proofs are checked against. A proof file
+#                      for an algebra without such an expression is an error.
+#   note               free text.
+#
+# Never point a partial operation at a totalised one (Nat.sub, Int.div…): the proofs
+# would be about a different operation.
+
+["endorelation/empty/empty"]
+lean = "Odbas.Empty.rel"
+
+["unary/empty/empty"]
+lean = "(id : Empty → Empty)"
+
+["binary/empty/empty"]
+lean = "Odbas.Empty.op"
+
+["endorelation/unit/eq"]
+lean = "((· = ·) : Unit → Unit → Prop)"
+
+["endorelation/unit/ne"]
+lean = "((· ≠ ·) : Unit → Unit → Prop)"
+
+["unary/unit/pos"]
+lean = "(id : Unit → Unit)"
+
+["binary/unit/op"]
+lean = "Odbas.Unit.op"
+
+["unary/bool/not"]
+lean = "Bool.not"
+
+["binary/bool/const-true"]
+lean = "Odbas.Bool.constTrue"
+
+["endorelation/bool/const-true"]
+lean = "(Odbas.rel Odbas.Bool.constTrue)"
+
+["binary/bool/const-false"]
+lean = "Odbas.Bool.constFalse"
+
+["endorelation/bool/const-false"]
+lean = "(Odbas.rel Odbas.Bool.constFalse)"
+
+["binary/bool/and"]
+lean = "Bool.and"
+rocq = "andb"
+agda = "_∧_"
+
+["endorelation/bool/and"]
+lean = "(Odbas.rel Bool.and)"
+
+["binary/bool/nand"]
+lean = "Odbas.Bool.nand"
+
+["endorelation/bool/nand"]
+lean = "(Odbas.rel Odbas.Bool.nand)"
+
+["binary/bool/or"]
+lean = "Bool.or"
+rocq = "orb"
+agda = "_∨_"
+
+["endorelation/bool/or"]
+lean = "(Odbas.rel Bool.or)"
+
+["binary/bool/nor"]
+lean = "Odbas.Bool.nor"
+
+["endorelation/bool/nor"]
+lean = "(Odbas.rel Odbas.Bool.nor)"
+
+["binary/bool/xor"]
+lean = "Bool.xor"
+
+["endorelation/bool/xor"]
+lean = "(Odbas.rel Bool.xor)"
+
+["binary/bool/iff"]
+lean = "Odbas.Bool.iff"
+
+["endorelation/bool/iff"]
+lean = "(Odbas.rel Odbas.Bool.iff)"
+
+["binary/bool/imp"]
+lean = "Odbas.Bool.imp"
+
+["endorelation/bool/imp"]
+lean = "(Odbas.rel Odbas.Bool.imp)"
+
+["binary/bool/nimp"]
+lean = "Odbas.Bool.nimp"
+
+["endorelation/bool/nimp"]
+lean = "(Odbas.rel Odbas.Bool.nimp)"
+
+["binary/bool/conv"]
+lean = "Odbas.Bool.conv"
+
+["endorelation/bool/conv"]
+lean = "(Odbas.rel Odbas.Bool.conv)"
+
+["binary/bool/nconv"]
+lean = "Odbas.Bool.nconv"
+
+["endorelation/bool/nconv"]
+lean = "(Odbas.rel Odbas.Bool.nconv)"
+
+["binary/bool/right"]
+lean = "Odbas.Bool.right"
+
+["endorelation/bool/right"]
+lean = "(Odbas.rel Odbas.Bool.right)"
+
+["binary/bool/not-right"]
+lean = "Odbas.Bool.notRight"
+
+["endorelation/bool/not-right"]
+lean = "(Odbas.rel Odbas.Bool.notRight)"
+
+["binary/bool/left"]
+lean = "Odbas.Bool.left"
+
+["endorelation/bool/left"]
+lean = "(Odbas.rel Odbas.Bool.left)"
+
+["binary/bool/not-left"]
+lean = "Odbas.Bool.notLeft"
+
+["endorelation/bool/not-left"]
+lean = "(Odbas.rel Odbas.Bool.notLeft)"
+
+["endorelation/nat/eq"]
+lean = "((· = ·) : Nat → Nat → Prop)"
+
+["endorelation/nat/ne"]
+lean = "((· ≠ ·) : Nat → Nat → Prop)"
+
+["endorelation/nat/lt"]
+lean = "((· < ·) : Nat → Nat → Prop)"
+
+["endorelation/nat/gt"]
+lean = "((· > ·) : Nat → Nat → Prop)"
+
+["endorelation/nat/le"]
+lean = "((· ≤ ·) : Nat → Nat → Prop)"
+
+["endorelation/nat/ge"]
+lean = "((· ≥ ·) : Nat → Nat → Prop)"
+
+["endorelation/nat/dvd"]
+lean = "((· ∣ ·) : Nat → Nat → Prop)"
+
+["endorelation/int/eq"]
+lean = "((· = ·) : Int → Int → Prop)"
+
+["endorelation/int/ne"]
+lean = "((· ≠ ·) : Int → Int → Prop)"
+
+["endorelation/int/lt"]
+lean = "((· < ·) : Int → Int → Prop)"
+
+["endorelation/int/gt"]
+lean = "((· > ·) : Int → Int → Prop)"
+
+["endorelation/int/le"]
+lean = "((· ≤ ·) : Int → Int → Prop)"
+
+["endorelation/int/ge"]
+lean = "((· ≥ ·) : Int → Int → Prop)"
+
+["endorelation/int/dvd"]
+lean = "((· ∣ ·) : Int → Int → Prop)"
+
+["unary/nat/pos"]
+lean = "(id : Nat → Nat)"
+
+["unary/nat/succ"]
+lean = "Nat.succ"
+
+["unary/int/pos"]
+lean = "(id : Int → Int)"
+
+["unary/int/succ"]
+lean = "((· + 1) : Int → Int)"
+
+["unary/int/neg"]
+lean = "Int.neg"
+
+["binary/nat/add"]
+lean = "Nat.add"
+rocq = "Nat.add"
+agda = "_+_"
+
+["binary/nat/mul"]
+lean = "Nat.mul"
+rocq = "Nat.mul"
+agda = "_*_"
+
+["binary/nat/min"]
+lean = "Nat.min"
+
+["binary/nat/max"]
+lean = "Nat.max"
+
+["binary/nat/gcd"]
+lean = "Nat.gcd"
+
+["binary/nat/lcm"]
+lean = "Nat.lcm"
+
+["binary/int/add"]
+lean = "Int.add"
+
+["binary/int/sub"]
+lean = "Int.sub"
+
+["binary/int/mul"]
+lean = "Int.mul"
+
+["binary/int/min"]
+lean = "(min : Int → Int → Int)"
+
+["binary/int/max"]
+lean = "(max : Int → Int → Int)"
+
+["pair/bool/or-and"]
+operations = ["or", "and"]
+lean = "Bool.or Bool.and"
+
+["pair/bool/xor-and"]
+operations = ["xor", "and"]
+lean = "Bool.xor Bool.and"
+note = "The field with two elements, 𝔽₂."
+
+["pair/nat/add-mul"]
+operations = ["add", "mul"]
+lean = "Nat.add Nat.mul"
+
+["pair/nat/max-min"]
+operations = ["max", "min"]
+lean = "Nat.max Nat.min"
+
+["pair/nat/lcm-gcd"]
+operations = ["lcm", "gcd"]
+lean = "Nat.lcm Nat.gcd"
+
+["pair/int/add-mul"]
+operations = ["add", "mul"]
+lean = "Int.add Int.mul"
+
+["pair/rat/add-mul"]
+operations = ["add", "mul"]
+
+["pair/real/add-mul"]
+operations = ["add", "mul"]
+
+["pair/complex/add-mul"]
+operations = ["add", "mul"]
+
+["pair/quaternion/add-mul"]
+operations = ["add", "mul"]
+
+["pair/octonion/add-mul"]
+operations = ["add", "mul"]
+
+["pair/sedenion/add-mul"]
+operations = ["add", "mul"]
+
+["pair/fp/add-mul"]
+operations = ["add", "mul"]
+
+["pair/zmod/add-mul"]
+operations = ["add", "mul"]

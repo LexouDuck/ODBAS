@@ -1,0 +1,57 @@
+import Odbas
+
+/-! (ℕ, ≠) -/
+
+namespace endorelation.nat.ne
+open Odbas Odbas.Endorelation
+
+theorem universal : ¬ Universal ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem empty : ¬ Empty ((· ≠ ·) : Nat → Nat → Prop) := fun h => absurd (h 0 1) (by decide)
+theorem identity : ¬ Identity ((· ≠ ·) : Nat → Nat → Prop) := by grind
+theorem anti_identity : AntiIdentity ((· ≠ ·) : Nat → Nat → Prop) := by intros; grind
+theorem reflexive : ¬ Reflexive ((· ≠ ·) : Nat → Nat → Prop) := by grind
+theorem anti_reflexive : AntiReflexive ((· ≠ ·) : Nat → Nat → Prop) := by intros; grind
+theorem coreflexive : ¬ Coreflexive ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 1) (by decide)
+theorem anti_coreflexive : AntiCoreflexive ((· ≠ ·) : Nat → Nat → Prop) := by intros; grind
+theorem left_quasi_reflexive : ¬ LeftQuasiReflexive ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 1) (by decide)
+theorem right_quasi_reflexive : ¬ RightQuasiReflexive ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 1) (by decide)
+theorem symmetric : Symmetric ((· ≠ ·) : Nat → Nat → Prop) := by intros; grind
+theorem asymmetric : ¬ Asymmetric ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 1) (by decide)
+theorem anti_symmetric : ¬ AntiSymmetric ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 1) (by decide)
+theorem anti_asymmetric : AntiAsymmetric ((· ≠ ·) : Nat → Nat → Prop) := by intros; grind
+theorem transitive : ¬ Transitive ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 1 0) (by decide)
+theorem anti_transitive : ¬ AntiTransitive ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 1 2) (by decide)
+theorem cotransitive : Cotransitive ((· ≠ ·) : Nat → Nat → Prop) := by intros; grind
+theorem quasi_transitive : QuasiTransitive ((· ≠ ·) : Nat → Nat → Prop) := by intros; grind
+theorem transitivity_of_incomparability : TransitivityOfIncomparability ((· ≠ ·) : Nat → Nat → Prop) :=
+  by intros; grind
+theorem left_unique : ¬ LeftUnique ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 1 2) (by decide)
+theorem right_unique : ¬ RightUnique ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 1 2) (by decide)
+theorem left_euclidean : ¬ LeftEuclidean ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 1 1) (by decide)
+theorem right_euclidean : ¬ RightEuclidean ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 1 1) (by decide)
+theorem complete : Complete ((· ≠ ·) : Nat → Nat → Prop) := by intros; grind
+theorem comparable : ¬ Comparable ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem incomparable : ¬ Incomparable ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 1) (by decide)
+theorem trichotomous : ¬ Trichotomous ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 1) (by decide)
+theorem semi_relatable_1 : SemiRelatable1 ((· ≠ ·) : Nat → Nat → Prop) := by intros; grind
+theorem has_least : ¬ HasLeast ((· ≠ ·) : Nat → Nat → Prop) := by grind
+theorem has_greatest : ¬ HasGreatest ((· ≠ ·) : Nat → Nat → Prop) := by grind
+
+-- Not proved here, though the rules may settle it: well-founded, left-total, right-total, downward-directed, dense, has-increasing-pair, subsets-have-least
+
+end endorelation.nat.ne

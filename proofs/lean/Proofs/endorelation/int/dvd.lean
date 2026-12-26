@@ -1,0 +1,67 @@
+import Odbas
+
+/-! (ℤ, ∣) -/
+
+namespace endorelation.int.dvd
+open Odbas Odbas.Endorelation
+
+theorem universal : ¬ Universal ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 1) (by decide)
+theorem empty : ¬ Empty ((· ∣ ·) : Int → Int → Prop) := fun h => absurd (h 0 0) (by decide)
+theorem identity : ¬ Identity ((· ∣ ·) : Int → Int → Prop) := fun h => absurd (h 1 0) (by decide)
+theorem anti_identity : ¬ AntiIdentity ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem anti_reflexive : ¬ AntiReflexive ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0) (by decide)
+theorem coreflexive : ¬ Coreflexive ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 1 0) (by decide)
+theorem anti_coreflexive : ¬ AntiCoreflexive ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem symmetric : ¬ Symmetric ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 1 0) (by decide)
+theorem asymmetric : ¬ Asymmetric ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem anti_asymmetric : ¬ AntiAsymmetric ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem anti_transitive : ¬ AntiTransitive ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0 0) (by decide)
+theorem left_unique : ¬ LeftUnique ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0 1) (by decide)
+theorem right_unique : ¬ RightUnique ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 1 0 1) (by decide)
+theorem left_euclidean : ¬ LeftEuclidean ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0 1) (by decide)
+theorem right_euclidean : ¬ RightEuclidean ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 1 0 1) (by decide)
+theorem incomparable : ¬ Incomparable ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem trichotomous : ¬ Trichotomous ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem semi_relatable_1 : ¬ SemiRelatable1 ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0 1 1) (by decide)
+
+theorem reflexive : Reflexive ((· ∣ ·) : Int → Int → Prop) := Int.dvd_refl
+
+theorem transitive : Transitive ((· ∣ ·) : Int → Int → Prop) := fun _ _ _ => Int.dvd_trans
+
+theorem anti_symmetric : ¬ AntiSymmetric ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 1 (-1)) (by decide)
+
+theorem cotransitive : ¬ Cotransitive ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 2 3 2) (by decide)
+
+theorem transitivity_of_incomparability : ¬ TransitivityOfIncomparability ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 2 3 4) (by decide)
+
+theorem complete : ¬ Complete ((· ∣ ·) : Int → Int → Prop) := fun h => absurd (h 2 3) (by decide)
+
+theorem has_least : HasLeast ((· ∣ ·) : Int → Int → Prop) := ⟨1, Int.one_dvd⟩
+
+theorem has_greatest : HasGreatest ((· ∣ ·) : Int → Int → Prop) := ⟨0, Int.dvd_zero⟩
+
+theorem downward_directed : DownwardDirected ((· ∣ ·) : Int → Int → Prop) :=
+  fun a b => ⟨1, Int.one_dvd a, Int.one_dvd b⟩
+
+-- Not proved here, though the rules may settle it: left-quasi-reflexive, right-quasi-reflexive, quasi-transitive, well-founded, left-total, right-total, dense, comparable, has-increasing-pair, subsets-have-least
+
+end endorelation.int.dvd

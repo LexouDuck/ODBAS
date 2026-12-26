@@ -1,0 +1,94 @@
+import { useQuery } from "../db";
+import { KINDS, LANGUAGE, sourceUrl, type Algebra, type Assertion, type Kind, type Language, type Property } from "../model";
+import { algebraHref, Loading, Mark, Missing, PropertyLink, ruleText, Sym, Wikipedia } from "../ui";
+import { KindTabs } from "./TablePage";
+
+interface Details extends Property { description: string | null; definition: string | null; wikipedia: string | null; note: string | null; todo: string | null }
+
+export function PropertiesPage({ kind }: { kind: Kind }) {
+	const rows = useQuery<Details & { holds: number; fails: number }>(
+		`SELECT p.id, p.slug, p.name, p.kind, p.definition,
+			(SELECT count(*) FROM assertion x WHERE x.property_id = p.id AND x.status = 'holds') AS holds,
+			(SELECT count(*) FROM assertion x WHERE x.property_id = p.id AND x.status IN ('fails', 'partial')) AS fails
+		 FROM property p WHERE p.kind = ? ORDER BY p.id`, [kind]);
+	if (!(kind in KINDS)) return <Missing what={`kind “${kind}”`} />;
+	return (
+		<main>
+			<KindTabs page="properties" kind={kind} />
+			{!rows ? <Loading /> : (
+				<table className="list wide">
+					<thead><tr><th scope="col">Property</th><th scope="col">Definition</th><th scope="col">Holds</th><th scope="col">Fails</th></tr></thead>
+					<tbody>
+						{rows.map((p) => (
+							<tr key={p.id}>
+								<td><PropertyLink {...p} /></td><td><Sym>{p.definition}</Sym></td><td>{p.holds}</td><td>{p.fails}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			)}
+		</main>
+	);
+}
+
+export function PropertyPage({ kind, slug }: { kind: Kind; slug: string }) {
+	const found = useQuery<Details>("SELECT * FROM property WHERE kind = ? AND slug = ?", [kind, slug]);
+	if (!found) return <main><Loading /></main>;
+	if (!found[0]) return <Missing what={`property “${slug}”`} />;
+	return <PropertyDetails p={found[0]} />;
+}
+
+function PropertyDetails({ p }: { p: Details }) {
+	const aliases = useQuery<{ value: string }>("SELECT value FROM alias WHERE property_id = ?", [p.id]);
+	const formal = useQuery<{ language: Language; source: string; path: string }>(
+		"SELECT language, source, path FROM property_definition WHERE property_id = ? ORDER BY language = 'lean' DESC", [p.id]);
+	const rules = useQuery<{ id: number; text: string; origin: string; path: string | null; line: number | null }>(
+		`SELECT DISTINCT r.id, r.text, r.origin, r.path, r.line FROM rule_property rp JOIN rule r ON r.id = rp.rule_id
+		 WHERE rp.property_id = ? ORDER BY r.origin, r.id`, [p.id]);
+	const algebras = useQuery<Algebra & Assertion>(
+		`SELECT a.id, a.slug, a.symbol, a.kind, x.status, x.evidence, x.detail FROM assertion x JOIN algebra a ON a.id = x.algebra_id
+		 WHERE x.property_id = ? ORDER BY a.id`, [p.id]);
+	const groups: [string, string[]][] = [["Holds for", ["holds"]], ["Fails for", ["fails", "partial"]]];
+	return (
+		<main className="text">
+			<div className="title">
+				<h1>{p.name}</h1>
+				<p>A property of a {KINDS[p.kind].name}.{aliases && aliases.length > 0 && ` Also called ${aliases.map((a) => a.value).join(", ")}.`}</p>
+				{p.description && <p>{p.description}</p>}
+			</div>
+			{p.definition && <p className="definition"><Sym>{p.definition}</Sym></p>}
+			{p.note && <p className="hint">{p.note}</p>}
+			{p.todo && <p className="todo">To confirm: {p.todo}</p>}
+			<p className="links"><Wikipedia title={p.wikipedia} /></p>
+			{groups.map(([title, statuses]) => {
+				const group = algebras?.filter((a) => statuses.includes(a.status));
+				return (
+					<section key={title}>
+						<h2>{title} <span className="count">{group?.length}</span></h2>
+						{!group ? <Loading /> : (
+							<ul className="algebras">
+								{group.map((a) => (
+									<li key={a.id}><a href={algebraHref(a.slug, p.slug)} title={a.detail ?? undefined}><Mark {...a} /> <Sym>{a.symbol}</Sym></a></li>
+								))}
+							</ul>
+						)}
+					</section>
+				);
+			})}
+			{rules && rules.length > 0 && (
+				<section>
+					<h2>Relations to other properties</h2>
+					<ul className="rules">
+						{rules.map((r) => <li key={r.id}>{ruleText(r.text)}{r.path && <> <a href={sourceUrl(r.path, r.line)}>proof</a></>}</li>)}
+					</ul>
+				</section>
+			)}
+			{formal && formal.length > 0 && (
+				<section>
+					<h2>In proofs</h2>
+					{formal.map((f) => <div key={f.language}><h3><a href={sourceUrl(f.path)}>{LANGUAGE[f.language]}</a></h3><pre>{f.source}</pre></div>)}
+				</section>
+			)}
+		</main>
+	);
+}

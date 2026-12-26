@@ -1,0 +1,41 @@
+import Odbas
+
+/-! (𝔹, ⌿|) -/
+
+namespace binary.bool.not_left
+open Odbas Odbas.Binary
+
+theorem closed : Closed Odbas.Bool.notLeft := by decide
+theorem unital : ¬ Unital Odbas.Bool.notLeft := by decide
+theorem left_unital : ¬ LeftUnital Odbas.Bool.notLeft := by decide
+theorem right_unital : ¬ RightUnital Odbas.Bool.notLeft := by decide
+theorem inversible : ¬ Inversible Odbas.Bool.notLeft := by decide
+theorem left_inversible : ¬ LeftInversible Odbas.Bool.notLeft := by decide
+theorem right_inversible : ¬ RightInversible Odbas.Bool.notLeft := by decide
+theorem left_cancellative : ¬ LeftCancellative Odbas.Bool.notLeft := by decide
+theorem right_cancellative : RightCancellative Odbas.Bool.notLeft := by decide
+theorem associative : ¬ Associative Odbas.Bool.notLeft := by decide
+theorem flexible : ¬ Flexible Odbas.Bool.notLeft := by decide
+theorem commutative : ¬ Commutative Odbas.Bool.notLeft := by decide
+theorem absorbant : ¬ Absorbant Odbas.Bool.notLeft := by decide
+theorem left_absorbant : ¬ LeftAbsorbant Odbas.Bool.notLeft := by decide
+theorem right_absorbant : ¬ RightAbsorbant Odbas.Bool.notLeft := by decide
+theorem idempotent : ¬ Idempotent Odbas.Bool.notLeft := by decide
+theorem unipotent : ¬ Unipotent Odbas.Bool.notLeft := by decide
+theorem left_zeropotent : ¬ LeftZeropotent Odbas.Bool.notLeft := by decide
+theorem right_zeropotent : ¬ RightZeropotent Odbas.Bool.notLeft := by decide
+theorem well_defined : WellDefined Odbas.Bool.notLeft := by decide
+theorem left_unar : LeftUnar Odbas.Bool.notLeft := by decide
+theorem right_unar : ¬ RightUnar Odbas.Bool.notLeft := by decide
+theorem left_autodistributive : ¬ LeftAutodistributive Odbas.Bool.notLeft := by decide
+theorem right_autodistributive : RightAutodistributive Odbas.Bool.notLeft := by decide
+theorem left_alternative : ¬ LeftAlternative Odbas.Bool.notLeft := by decide
+theorem right_alternative : ¬ RightAlternative Odbas.Bool.notLeft := by decide
+theorem left_semimedial : LeftSemimedial Odbas.Bool.notLeft := by decide
+theorem right_semimedial : RightSemimedial Odbas.Bool.notLeft := by decide
+theorem medial : Medial Odbas.Bool.notLeft := by decide
+theorem jordan_identity : ¬ JordanIdentity Odbas.Bool.notLeft := by decide
+theorem left_divisible : LeftDivisible Odbas.Bool.notLeft := by decide
+theorem right_divisible : ¬ RightDivisible Odbas.Bool.notLeft := by decide
+
+end binary.bool.not_left

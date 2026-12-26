@@ -1,0 +1,66 @@
+import Odbas
+
+/-! (ℕ, ∣) -/
+
+namespace endorelation.nat.dvd
+open Odbas Odbas.Endorelation
+
+theorem universal : ¬ Universal ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 1) (by decide)
+theorem empty : ¬ Empty ((· ∣ ·) : Nat → Nat → Prop) := fun h => absurd (h 0 0) (by decide)
+theorem identity : ¬ Identity ((· ∣ ·) : Nat → Nat → Prop) := fun h => absurd (h 1 0) (by decide)
+theorem anti_identity : ¬ AntiIdentity ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem anti_reflexive : ¬ AntiReflexive ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0) (by decide)
+theorem coreflexive : ¬ Coreflexive ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 1 0) (by decide)
+theorem anti_coreflexive : ¬ AntiCoreflexive ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem symmetric : ¬ Symmetric ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 1 0) (by decide)
+theorem asymmetric : ¬ Asymmetric ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem anti_asymmetric : ¬ AntiAsymmetric ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem anti_transitive : ¬ AntiTransitive ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 0 0) (by decide)
+theorem left_unique : ¬ LeftUnique ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 0 1) (by decide)
+theorem right_unique : ¬ RightUnique ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 1 0 1) (by decide)
+theorem left_euclidean : ¬ LeftEuclidean ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 0 1) (by decide)
+theorem right_euclidean : ¬ RightEuclidean ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 1 0 1) (by decide)
+theorem incomparable : ¬ Incomparable ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem trichotomous : ¬ Trichotomous ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem semi_relatable_1 : ¬ SemiRelatable1 ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 0 1 1) (by decide)
+
+theorem reflexive : Reflexive ((· ∣ ·) : Nat → Nat → Prop) := Nat.dvd_refl
+
+theorem transitive : Transitive ((· ∣ ·) : Nat → Nat → Prop) := fun _ _ _ => Nat.dvd_trans
+
+theorem anti_symmetric : AntiSymmetric ((· ∣ ·) : Nat → Nat → Prop) := fun _ _ => Nat.dvd_antisymm
+
+theorem cotransitive : ¬ Cotransitive ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 2 3 2) (by decide)
+
+theorem transitivity_of_incomparability : ¬ TransitivityOfIncomparability ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 2 3 4) (by decide)
+
+theorem complete : ¬ Complete ((· ∣ ·) : Nat → Nat → Prop) := fun h => absurd (h 2 3) (by decide)
+
+theorem has_least : HasLeast ((· ∣ ·) : Nat → Nat → Prop) := ⟨1, Nat.one_dvd⟩
+
+theorem has_greatest : HasGreatest ((· ∣ ·) : Nat → Nat → Prop) := ⟨0, Nat.dvd_zero⟩
+
+theorem downward_directed : DownwardDirected ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun a b => ⟨1, Nat.one_dvd a, Nat.one_dvd b⟩
+
+-- Not proved here, though the rules may settle it: left-quasi-reflexive, right-quasi-reflexive, quasi-transitive, well-founded, left-total, right-total, dense, comparable, has-increasing-pair, subsets-have-least
+
+end endorelation.nat.dvd

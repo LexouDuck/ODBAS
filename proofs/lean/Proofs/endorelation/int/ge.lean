@@ -1,0 +1,70 @@
+import Odbas
+
+/-! (ℤ, ≥) -/
+
+namespace endorelation.int.ge
+open Odbas Odbas.Endorelation
+
+theorem universal : ¬ Universal ((· ≥ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 1) (by decide)
+theorem empty : ¬ Empty ((· ≥ ·) : Int → Int → Prop) := fun h => absurd (h 0 0) (by decide)
+theorem identity : ¬ Identity ((· ≥ ·) : Int → Int → Prop) := fun h => absurd (h 1 0) (by decide)
+theorem anti_identity : ¬ AntiIdentity ((· ≥ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem reflexive : Reflexive ((· ≥ ·) : Int → Int → Prop) := by intros; grind
+theorem anti_reflexive : ¬ AntiReflexive ((· ≥ ·) : Int → Int → Prop) := by grind
+theorem coreflexive : ¬ Coreflexive ((· ≥ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 1 0) (by decide)
+theorem anti_coreflexive : ¬ AntiCoreflexive ((· ≥ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem left_quasi_reflexive : LeftQuasiReflexive ((· ≥ ·) : Int → Int → Prop) := by intros; grind
+theorem right_quasi_reflexive : RightQuasiReflexive ((· ≥ ·) : Int → Int → Prop) :=
+  by intros; grind
+theorem symmetric : ¬ Symmetric ((· ≥ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 1 0) (by decide)
+theorem asymmetric : ¬ Asymmetric ((· ≥ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem anti_symmetric : AntiSymmetric ((· ≥ ·) : Int → Int → Prop) := by intros; grind
+theorem anti_asymmetric : ¬ AntiAsymmetric ((· ≥ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem transitive : Transitive ((· ≥ ·) : Int → Int → Prop) := by intros; grind
+theorem anti_transitive : ¬ AntiTransitive ((· ≥ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0 0) (by decide)
+theorem cotransitive : Cotransitive ((· ≥ ·) : Int → Int → Prop) := by intros; grind
+theorem quasi_transitive : QuasiTransitive ((· ≥ ·) : Int → Int → Prop) := by intros; grind
+theorem transitivity_of_incomparability : TransitivityOfIncomparability ((· ≥ ·) : Int → Int → Prop) :=
+  by intros; grind
+theorem left_unique : ¬ LeftUnique ((· ≥ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0 1) (by decide)
+theorem right_unique : ¬ RightUnique ((· ≥ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 1 0 1) (by decide)
+theorem left_euclidean : ¬ LeftEuclidean ((· ≥ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0 1) (by decide)
+theorem right_euclidean : ¬ RightEuclidean ((· ≥ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 1 0 1) (by decide)
+theorem complete : Complete ((· ≥ ·) : Int → Int → Prop) := by intros; grind
+theorem comparable : Comparable ((· ≥ ·) : Int → Int → Prop) := by intros; grind
+theorem incomparable : ¬ Incomparable ((· ≥ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem trichotomous : ¬ Trichotomous ((· ≥ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+theorem semi_relatable_1 : ¬ SemiRelatable1 ((· ≥ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 0 1 1) (by decide)
+
+theorem has_least : ¬ HasLeast ((· ≥ ·) : Int → Int → Prop) :=
+  fun ⟨m, h⟩ => by have := h (m + 1); omega
+
+theorem has_greatest : ¬ HasGreatest ((· ≥ ·) : Int → Int → Prop) :=
+  fun ⟨m, h⟩ => by have := h (m - 1); omega
+
+theorem downward_directed : DownwardDirected ((· ≥ ·) : Int → Int → Prop) :=
+  fun a b => ⟨max a b, by omega, by omega⟩
+
+theorem subsets_have_least : ¬ SubsetsHaveLeast ((· ≥ ·) : Int → Int → Prop) := fun h => by
+  have ⟨m, _, hm⟩ := h (fun _ => True) ⟨0, trivial⟩
+  have := hm (m + 1) trivial
+  omega
+
+-- Not proved here, though the rules may settle it: well-founded, left-total, right-total, dense, has-increasing-pair
+
+end endorelation.int.ge

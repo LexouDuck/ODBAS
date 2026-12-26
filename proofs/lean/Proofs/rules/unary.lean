@@ -1,0 +1,45 @@
+import Odbas.Unary
+
+/-! The rules of `data/rules.toml` for the `unary` kind. -/
+
+namespace rules.unary
+open Odbas Odbas.Unary
+variable {S : Type u} (f : S → S)
+
+theorem identity_imp_involutive :
+    Identity f → Involutive f := by
+  grind
+
+theorem identity_imp_idempotent :
+    Identity f → Idempotent f := by
+  grind
+
+theorem identity_imp_increasing [LE S] :
+    Identity f → Increasing f := by
+  grind
+
+theorem identity_imp_strictly_increasing [LT S] :
+    Identity f → StrictlyIncreasing f := by
+  grind
+
+theorem involutive_imp_bijective :
+    Involutive f → Bijective f := by
+  intro h
+  exact ⟨fun a b n e => n (by rw [← h a, ← h b, e]), fun a => ⟨f a, h a⟩⟩
+
+theorem injective_and_idempotent_imp_identity :
+    Injective f → Idempotent f → Identity f := by
+  intro h i a
+  exact Classical.byContradiction fun n => h _ _ n (i a)
+
+theorem surjective_and_idempotent_imp_identity :
+    Surjective f → Idempotent f → Identity f := by
+  intro s i a
+  have ⟨x, h⟩ := s a
+  rw [← h, i x]
+
+theorem has_fixed_point_imp_not_anti_identity :
+    HasFixedPoint f → ¬ AntiIdentity f := by
+  grind
+
+end rules.unary

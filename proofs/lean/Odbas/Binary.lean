@@ -1,0 +1,77 @@
+import Odbas.Basic
+
+/-! Properties of an operation `op : S → S → S`: the `binary` kind.
+
+`op` is total by its very type. Do not register a partial operation (ℕ −, ℤ ÷, …) through
+Lean's totalised version: `Nat.sub 2 3 = 0`, so the proofs would be about something else. -/
+
+namespace Odbas.Binary
+variable {S : Type u} (op : S → S → S)
+
+abbrev Closed : Prop := ∀ a b, ∃ c, op a b = c
+abbrev Unital : Prop := Unique fun e => ∀ a, op a e = a ∧ op e a = a
+abbrev LeftUnital : Prop := Unique fun e => ∀ a, op e a = a
+abbrev RightUnital : Prop := Unique fun e => ∀ a, op a e = a
+/-- `e` is neutral on at least one side. Inverses are taken relative to such an `e`,
+which is how the tables can call subtraction inversible: `a − a = 0` and `a − 0 = a`. -/
+abbrev Neutral (e : S) : Prop := (∀ a, op e a = a) ∨ (∀ a, op a e = a)
+abbrev Inversible : Prop := ∃ e, Neutral op e ∧ ∀ a, ∃ b, op a b = e ∧ op b a = e
+abbrev LeftInversible : Prop := ∃ e, Neutral op e ∧ ∀ a, ∃ b, op b a = e
+abbrev RightInversible : Prop := ∃ e, Neutral op e ∧ ∀ a, ∃ b, op a b = e
+abbrev LeftCancellative : Prop := ∀ a b c, op a b = op a c → b = c
+abbrev RightCancellative : Prop := ∀ a b c, op b a = op c a → b = c
+abbrev Cancellative : Prop := LeftCancellative op ∧ RightCancellative op
+abbrev Associative : Prop := ∀ a b c, op (op a b) c = op a (op b c)
+abbrev Flexible : Prop := ∀ a b, op (op a b) a = op a (op b a)
+abbrev Commutative : Prop := ∀ a b, op a b = op b a
+abbrev Absorbant : Prop := ∃ z, ∀ a, op a z = z ∧ op z a = z
+abbrev LeftAbsorbant : Prop := ∃ z, ∀ a, op z a = z
+abbrev RightAbsorbant : Prop := ∃ z, ∀ a, op a z = z
+abbrev Idempotent : Prop := ∀ a, op a a = a
+abbrev Unipotent : Prop := ∀ a b, op a a = op b b
+abbrev LeftZeropotent : Prop := ∀ a b, op b (op a a) = op a a
+abbrev RightZeropotent : Prop := ∀ a b, op (op a a) b = op a a
+abbrev Zeropotent : Prop := LeftZeropotent op ∧ RightZeropotent op
+abbrev WellDefined : Prop := ∀ a b c d, a = c → b = d → op a b = op c d
+abbrev LeftUnar : Prop := ∀ a b c, op a b = op a c
+abbrev RightUnar : Prop := ∀ a b c, op b a = op c a
+abbrev Unar : Prop := LeftUnar op ∧ RightUnar op
+abbrev LeftAutodistributive : Prop := ∀ a b c, op a (op b c) = op (op a b) (op a c)
+abbrev RightAutodistributive : Prop := ∀ a b c, op (op b c) a = op (op b a) (op c a)
+abbrev Autodistributive : Prop := LeftAutodistributive op ∧ RightAutodistributive op
+abbrev LeftAlternative : Prop := ∀ a b, op (op a a) b = op a (op a b)
+abbrev RightAlternative : Prop := ∀ a b, op (op b a) a = op b (op a a)
+abbrev Alternative : Prop := LeftAlternative op ∧ RightAlternative op
+abbrev LeftSemimedial : Prop := ∀ a b c, op (op a a) (op b c) = op (op a b) (op a c)
+abbrev RightSemimedial : Prop := ∀ a b c, op (op b c) (op a a) = op (op b a) (op c a)
+abbrev Semimedial : Prop := LeftSemimedial op ∧ RightSemimedial op
+abbrev Medial : Prop := ∀ a b c d, op (op a b) (op c d) = op (op a c) (op b d)
+abbrev JordanIdentity : Prop := ∀ a b, op (op a b) (op a a) = op a (op b (op a a))
+abbrev LeftDivisible : Prop := ∀ a b, Unique fun x => op x a = b
+abbrev RightDivisible : Prop := ∀ a b, Unique fun y => op a y = b
+abbrev Divisible : Prop := LeftDivisible op ∧ RightDivisible op
+
+abbrev PartialMagma : Prop := let _ := op; True
+abbrev Semigroupoid : Prop := Associative op
+abbrev SmallCategory : Prop := Associative op ∧ Unital op
+abbrev Groupoid : Prop := Associative op ∧ Unital op ∧ Inversible op
+abbrev CommutativeGroupoid : Prop := Groupoid op ∧ Commutative op
+abbrev Magma : Prop := Closed op
+abbrev CommutativeMagma : Prop := Magma op ∧ Commutative op
+abbrev Quasigroup : Prop := Magma op ∧ Divisible op
+abbrev CommutativeQuasigroup : Prop := Quasigroup op ∧ Commutative op
+abbrev AssociativeQuasigroup : Prop := Quasigroup op ∧ Associative op
+abbrev CommutativeAssociativeQuasigroup : Prop :=
+  Quasigroup op ∧ Associative op ∧ Commutative op
+abbrev UnitalMagma : Prop := Magma op ∧ Unital op
+abbrev CommutativeUnitalMagma : Prop := UnitalMagma op ∧ Commutative op
+abbrev Loop : Prop := Quasigroup op ∧ Unital op
+abbrev CommutativeLoop : Prop := Loop op ∧ Commutative op
+abbrev Semigroup : Prop := Magma op ∧ Associative op
+abbrev CommutativeSemigroup : Prop := Semigroup op ∧ Commutative op
+abbrev Monoid : Prop := Semigroup op ∧ Unital op
+abbrev CommutativeMonoid : Prop := Monoid op ∧ Commutative op
+abbrev Group : Prop := Monoid op ∧ Inversible op
+abbrev CommutativeGroup : Prop := Group op ∧ Commutative op
+
+end Odbas.Binary

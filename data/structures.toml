@@ -1,0 +1,376 @@
+# The sets and classes that carry the operations. The table name is the slug: it is
+# the permanent identifier used in URLs and in proof file paths, so never rename one.
+# "todo" marks an entry whose meaning still needs confirming.
+
+[empty]
+symbol = "∅"
+name = "Empty set"
+kind = "set"
+cardinality = "0"
+cardinality_class = "finite"
+wikipedia = "Empty set"
+
+[unit]
+symbol = "{∗}"
+name = "Singleton"
+kind = "set"
+cardinality = "1"
+cardinality_class = "finite"
+wikipedia = "Singleton (mathematics)"
+
+[bool]
+symbol = "𝔹"
+name = "Booleans"
+aliases = ["Truth values"]
+kind = "set"
+cardinality = "2"
+cardinality_class = "finite"
+wikipedia = "Boolean domain"
+
+[set]
+symbol = "𝔻"
+name = "Sets"
+description = "The class of all sets."
+kind = "class"
+cardinality_class = "proper-class"
+wikipedia = "Class (set theory)"
+todo = "Confirm: the tables only give the symbol 𝔻, read here as the class of all sets (generate-lean.py aliased it to Set)."
+
+[relation]
+symbol = "R"
+name = "Database relations"
+description = "Relations in the sense of relational algebra."
+kind = "set"
+wikipedia = "Relational algebra"
+todo = "Confirm. The joins listed for it (⋈ ⋉ ⟗ …) are operations R×R→R, not relations on R, so they belong in the binary table."
+
+[fp]
+symbol = "𝔽ₚ"
+name = "Prime field"
+kind = "set"
+cardinality = "p"
+cardinality_class = "finite"
+parameters = ["p prime"]
+wikipedia = "Finite field"
+
+[zmod]
+symbol = "𝔽ₙ"
+name = "Integers modulo n"
+notations = ["ℤ/nℤ"]
+kind = "set"
+cardinality = "n"
+cardinality_class = "finite"
+parameters = ["n ≥ 1"]
+wikipedia = "Modular arithmetic"
+todo = "Confirm: generate-lean.py defines 𝔽ₙ as ZMod n, which is only a field when n is prime."
+
+[nat]
+symbol = "ℕ"
+name = "Natural numbers"
+description = "The non-negative integers, 0 included."
+kind = "set"
+cardinality = "ℵ₀"
+cardinality_class = "countable"
+wikipedia = "Natural number"
+
+[int]
+symbol = "ℤ"
+name = "Integers"
+kind = "set"
+cardinality = "ℵ₀"
+cardinality_class = "countable"
+wikipedia = "Integer"
+
+[rat]
+symbol = "ℚ"
+name = "Rational numbers"
+kind = "set"
+cardinality = "ℵ₀"
+cardinality_class = "countable"
+wikipedia = "Rational number"
+
+[real]
+symbol = "ℝ"
+name = "Real numbers"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+wikipedia = "Real number"
+
+[complex]
+symbol = "ℂ"
+name = "Complex numbers"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+wikipedia = "Complex number"
+
+[quaternion]
+symbol = "ℍ"
+name = "Quaternions"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+wikipedia = "Quaternion"
+
+[octonion]
+symbol = "𝕆"
+name = "Octonions"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+wikipedia = "Octonion"
+
+[sedenion]
+symbol = "𝕊"
+name = "Sedenions"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+wikipedia = "Sedenion"
+
+[plane]
+symbol = "ℝ²"
+name = "Euclidean plane"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+wikipedia = "Euclidean plane"
+todo = "The relations listed (∥, ∟, …) hold between lines, not points, so the carrier should be the set of lines of the plane."
+
+[plane-elliptic]
+symbol = "Oℝ²"
+name = "Elliptic plane"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+wikipedia = "Elliptic geometry"
+todo = "Confirm the meaning of Oℝ²; elliptic/spherical geometry is a guess."
+
+[plane-hyperbolic]
+symbol = "Hℝ²"
+name = "Hyperbolic plane"
+kind = "set"
+table_symbols = ["H"]
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+wikipedia = "Hyperbolic geometry"
+todo = "Confirm the meaning of Hℝ²; hyperbolic geometry is a guess."
+
+[interval-01]
+symbol = "[0;1]"
+name = "Unit interval"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+wikipedia = "Unit interval"
+
+[interval-11]
+symbol = "[-1;1]"
+name = "Interval [-1;1]"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+wikipedia = "Interval (mathematics)"
+
+[nat-nonzero]
+symbol = "ℕ*"
+name = "Non-zero natural numbers"
+kind = "set"
+cardinality = "ℵ₀"
+cardinality_class = "countable"
+
+[int-nonzero]
+symbol = "ℤ*"
+name = "Non-zero integers"
+kind = "set"
+cardinality = "ℵ₀"
+cardinality_class = "countable"
+
+[rat-nonzero]
+symbol = "ℚ*"
+name = "Non-zero rational numbers"
+kind = "set"
+cardinality = "ℵ₀"
+cardinality_class = "countable"
+
+[real-nonzero]
+symbol = "ℝ*"
+name = "Non-zero real numbers"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+
+[complex-nonzero]
+symbol = "ℂ*"
+name = "Non-zero complex numbers"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+
+[quaternion-nonzero]
+symbol = "ℍ*"
+name = "Non-zero quaternions"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+
+[octonion-nonzero]
+symbol = "𝕆*"
+name = "Non-zero octonions"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+
+[sedenion-nonzero]
+symbol = "𝕊*"
+name = "Non-zero sedenions"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+
+[padic-int]
+symbol = "ℤₚ"
+name = "p-adic integers"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+parameters = ["p prime"]
+wikipedia = "P-adic number"
+
+[padic-rat]
+symbol = "ℚₚ"
+name = "p-adic numbers"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+parameters = ["p prime"]
+wikipedia = "P-adic number"
+
+[symmetric]
+symbol = "Sₙ"
+name = "Symmetric group"
+kind = "set"
+cardinality = "n!"
+cardinality_class = "finite"
+parameters = ["n ≥ 0"]
+wikipedia = "Symmetric group"
+
+[dihedral]
+symbol = "D₂ₙ"
+name = "Dihedral group"
+kind = "set"
+cardinality = "2n"
+cardinality_class = "finite"
+parameters = ["n ≥ 1"]
+wikipedia = "Dihedral group"
+
+[cyclic]
+symbol = "Cₙ"
+name = "Cyclic group"
+kind = "set"
+cardinality = "n"
+cardinality_class = "finite"
+parameters = ["n ≥ 1"]
+wikipedia = "Cyclic group"
+
+[alternating]
+symbol = "Aₙ"
+name = "Alternating group"
+kind = "set"
+cardinality = "n!/2"
+cardinality_class = "finite"
+parameters = ["n ≥ 2"]
+wikipedia = "Alternating group"
+
+[dicyclic]
+symbol = "Q₄ₙ"
+name = "Dicyclic group"
+kind = "set"
+cardinality = "4n"
+cardinality_class = "finite"
+parameters = ["n ≥ 2"]
+wikipedia = "Dicyclic group"
+
+[circle]
+symbol = "𝕊¹"
+name = "Circle group"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+wikipedia = "Circle group"
+
+[string-1]
+symbol = "Σ₁*"
+name = "Strings over 1 letter"
+kind = "set"
+cardinality = "ℵ₀"
+cardinality_class = "countable"
+wikipedia = "Free monoid"
+
+[string-2]
+symbol = "Σ₂*"
+name = "Strings over 2 letters"
+kind = "set"
+cardinality = "ℵ₀"
+cardinality_class = "countable"
+wikipedia = "Free monoid"
+
+[string-3]
+symbol = "Σ₃*"
+name = "Strings over 3 letters"
+kind = "set"
+cardinality = "ℵ₀"
+cardinality_class = "countable"
+wikipedia = "Free monoid"
+
+[string-n]
+symbol = "Σₙ*"
+name = "Strings over n letters"
+kind = "set"
+cardinality = "ℵ₀"
+cardinality_class = "countable"
+parameters = ["n ≥ 1"]
+wikipedia = "Free monoid"
+
+[string-inf]
+symbol = "Σ∞*"
+name = "Strings over an infinite alphabet"
+kind = "set"
+wikipedia = "Free monoid"
+
+[vector]
+symbol = "ℝⁿ"
+name = "Real vectors"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+parameters = ["n ≥ 1"]
+wikipedia = "Real coordinate space"
+
+[matrix]
+symbol = "ℝᵐˣⁿ"
+name = "Real matrices"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+parameters = ["m, n ≥ 1"]
+wikipedia = "Matrix (mathematics)"
+
+[tensor-3]
+symbol = "ℝᵐˣⁿˣᵒ"
+name = "Real order-3 tensors"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+parameters = ["m, n, o ≥ 1"]
+wikipedia = "Tensor"
+
+[tensor-n]
+symbol = "ℝⁱ¹ˣ···ˣⁱⁿ"
+name = "Real order-n tensors"
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+parameters = ["i₁, …, iₙ ≥ 1"]
+wikipedia = "Tensor"
