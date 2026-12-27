@@ -1,6 +1,6 @@
 # Why the schema is what it is
 
-Starting point: `ODBAS/database-schema.ts`. Structure, Operation, Property, Definition, Proof and their fields carried over. This is what changed, most important first.
+Starting point: `/ref/database-schema.ts`. Structure, Operation, Property, Definition, Proof and their fields carried over. This is what changed, most important first.
 
 ## What was missing
 

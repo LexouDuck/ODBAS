@@ -31,7 +31,8 @@ A language that is not installed is skipped, and its proofs are then missing fro
 - `data/tables/`: claims; PropertyTable.xlsx is the original, no longer read
 - `proofs/`: proofs/drafts holds the old Lean files, none of them checked
 - `tools/`: schema.sql, build_db.py, check.py, scaffold.py
-- `src/`: the website
+- `src/`: the website source code
+- `ref/`: reference material and outdated/deprecated code
 
 The database is described in [tools/schema.sql](tools/schema.sql), and the reasons behind it in [docs/schema.md](docs/schema.md).
 

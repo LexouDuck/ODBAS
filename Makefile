@@ -42,4 +42,10 @@ report: db
 
 clean:
 	rm -rf build dist $(DATABASE) proofs/lean/.lake
-	find proofs \( -name '*.vo' -o -name '*.vok' -o -name '*.vos' -o -name '*.glob' -o -name '.*.aux' -o -name '*.agdai' \) -delete
+	find proofs \
+		\( -name '*.vo' \
+		-o -name '*.vok' \
+		-o -name '*.vos' \
+		-o -name '*.glob' \
+		-o -name '.*.aux' \
+		-o -name '*.agdai' \) -delete
