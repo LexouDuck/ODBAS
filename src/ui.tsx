@@ -1,5 +1,6 @@
 import { Component, useEffect, useMemo, useState, type ReactNode } from "react";
 import { EVIDENCE, STATUS, wikipediaUrl, type Assertion, type Evidence, type Language, type Status } from "./model";
+import { useQuery } from "./db";
 import { href } from "./router";
 
 /** The sign for a fact. Its shape says what is true, its weight how well that is known:
@@ -45,9 +46,20 @@ export function EvidenceTag({ evidence }: { evidence: Assertion["evidence"] }) {
 	return <span className={`evidence ${evidence}`} title={EVIDENCE[evidence].meaning}>{EVIDENCE[evidence].name}</span>;
 }
 
-/** Rules are stored as they are written in data/rules.toml. */
-export function ruleText(text: string): string {
-	return text.replace("=>", "⇒").replaceAll("&", "∧").replaceAll("!", "¬").replaceAll("1.", "⊕ ").replaceAll("2.", "⊗ ");
+/** A rule, as it is written in data/rules.toml: "associative & commutative => medial", or
+ *  "ring = 1.commutative-group ∧ 2.monoid ∧ distributive". Links to every property but `here`. */
+export function Rule({ text, kind, here }: { text: string; kind: string; here?: string }) {
+	const properties = useQuery<{ kind: string; slug: string; name: string; definition: string | null }>(
+		"SELECT kind, slug, name, definition FROM property WHERE kind = ? OR (kind = 'binary' AND ? = 'pair')", [kind, kind]);
+	return text.split(/((?:[12]\.)?[a-z0-9]+(?:-[a-z0-9]+)*)/).map((part, i) => {
+		if (i % 2 === 0) return part.replace("=>", "⇒").replaceAll("&", "∧").replaceAll("!", "¬");
+		// 1. and 2. are about one operation of a pair, so about a binary property
+		const operation = part.startsWith("1.") ? "⊕ " : part.startsWith("2.") ? "⊗ " : "";
+		const slug = operation ? part.slice(2) : part;
+		const property = properties?.find((p) => p.slug === slug && p.kind === (operation ? "binary" : kind));
+		const isHere = `${property?.kind}/${slug}` === here;
+		return <span key={i}>{operation}{!property || isHere ? property?.name ?? slug : <PropertyLink {...property} title={property.definition} />}</span>;
+	});
 }
 
 type Highlight = typeof import("./highlight").highlight;

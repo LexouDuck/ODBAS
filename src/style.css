@@ -147,6 +147,7 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .list { border-collapse: collapse; width: 100%; margin-bottom: 1.5rem; }
 .list th, .list td { padding: .3125rem 1.5rem .3125rem 0; text-align: left; vertical-align: baseline; border-bottom: 1px solid var(--rule); }
 .list th { font-weight: 500; }
+.list td:first-child .math { white-space: nowrap; }
 .list .big { font-size: 1.375rem; white-space: nowrap; }
 .conditions li { display: flex; align-items: center; gap: .75rem; margin-bottom: .5rem; }
 .check { display: block; margin: 1rem 0; }

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery } from "../db";
 import { formulate } from "../formulation";
 import { ALIASES, EVIDENCE, LANGUAGE, sourceUrl, STATUS, type Assertion, type Evidence, type Kind, type Language, type Status } from "../model";
-import { algebraHref, AlgebraLink, Code, Loading, Mark, Missing, PropertyLink, ruleText, Sym } from "../ui";
+import { algebraHref, AlgebraLink, Code, Loading, Mark, Missing, PropertyLink, Rule, Sym } from "../ui";
 
 interface Head extends Partial<Assertion> { algebra_id: number; property_id: number; symbol: string; kind: Kind; name: string; aliases: string | null; definition: string | null; note: string | null; structure: string; parameters: string | null }
 interface Proof { id: number; language: Language; state: "checked" | "incomplete" | "written" | "draft"; verdict: Status | null; path: string; line: number | null; end_line: number | null; axioms: string | null; updated: string | null }
@@ -58,8 +58,8 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 	const proofs = useQuery<Proof>(
 		`SELECT id, language, state, verdict, path, line, end_line, axioms, updated FROM proof WHERE algebra_id = ? AND property_id = ?
 		 ORDER BY CASE state WHEN 'checked' THEN 1 WHEN 'incomplete' THEN 2 WHEN 'written' THEN 3 ELSE 4 END, language = 'lean' DESC, id`, key);
-	const rules = useQuery<{ text: string; origin: string; path: string | null; line: number | null }>(
-		"SELECT r.text, r.origin, r.path, r.line FROM derivation d JOIN rule r ON r.id = d.rule_id WHERE d.algebra_id = ? AND d.property_id = ?", key);
+	const rules = useQuery<{ kind: Kind; text: string; origin: string; path: string | null; line: number | null }>(
+		"SELECT r.kind, r.text, r.origin, r.path, r.line FROM derivation d JOIN rule r ON r.id = d.rule_id WHERE d.algebra_id = ? AND d.property_id = ?", key);
 	const premises = useQuery<Premise>(
 		`SELECT a.slug AS algebra, a.symbol, p.slug, p.name, x.status, x.evidence FROM derivation_premise d
 		 JOIN algebra a ON a.id = d.premise_algebra_id JOIN property p ON p.id = d.premise_property_id
@@ -91,7 +91,7 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 				<section key={r.text}>
 					<h2>Why</h2>
 					<p>
-						{r.origin === "definition" ? "By definition, " : "By the rule "}<strong>{ruleText(r.text)}</strong>
+						{r.origin === "definition" ? "By definition, " : "By the rule "}<Rule {...r} />
 						{r.path && <> (<a href={sourceUrl(r.path, r.line)}>proof</a>)</>}
 						{premises && premises.length > 0 && ", since:"}
 					</p>
