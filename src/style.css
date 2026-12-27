@@ -153,7 +153,11 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 button { cursor: pointer; }
 button:hover { border-color: var(--ink); }
 .sql { margin-bottom: 1.5rem; }
-.sql textarea { display: block; width: 100%; margin-bottom: .5rem; font: .875rem/1.5 var(--mono); }
+.editor { display: grid; margin-bottom: .5rem; }
+.editor > * { grid-area: 1 / 1; margin: 0; padding: .625rem .75rem; border: 1px solid transparent; font: .875rem/1.5 var(--mono); tab-size: 4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.editor > pre { min-height: 8rem; }
+.editor > textarea { resize: none; overflow: hidden; border-color: var(--soft); background: none; color: transparent; caret-color: var(--ink); }
+.editor > textarea::selection { background: color-mix(in srgb, var(--link) 30%, transparent); color: transparent; }
 .sql button { background: var(--ink); color: var(--page); border-color: var(--ink); }
 .scroll { overflow-x: auto; }
 .schema summary { cursor: pointer; }

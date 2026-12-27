@@ -3,9 +3,10 @@ import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import agda from "shiki/langs/agda.mjs";
 import rocq from "shiki/langs/coq.mjs";
 import lean from "shiki/langs/lean.mjs";
+import sql from "shiki/langs/sql.mjs";
 import type { Language } from "./model";
 
-// Loaded on demand, the first time a proof is shown.
+// Loaded on demand, the first time some code is shown.
 
 export interface Token { content: string; color?: string }
 
@@ -79,14 +80,14 @@ const theme: ThemeRegistration = {
 	],
 };
 
-const LANGUAGES: Partial<Record<Language, string>> = { lean: "lean", rocq: "coq", agda: "agda" };
-const highlighter = createHighlighterCore({
+const LANGUAGES: Record<string, string> = { lean: "lean", rocq: "coq", agda: "agda", sql: "sql" };
+const highlighter = await createHighlighterCore({
 	engine: createJavaScriptRegexEngine(),
-	langs: [leanWithTactics, rocq, agda],
+	langs: [leanWithTactics, rocq, agda, sql],
 	themes: [theme],
 });
 
-export async function highlight(source: string, language: Language): Promise<Token[][] | undefined> {
+export function highlight(source: string, language: Language | "sql"): Token[][] | undefined {
 	const lang = LANGUAGES[language];
-	return lang ? (await highlighter).codeToTokensBase(source, { lang, theme: "odbas" }) : undefined;
+	return lang ? highlighter.codeToTokensBase(source, { lang, theme: "odbas" }) : undefined;
 }

@@ -1,5 +1,4 @@
-import { Component, useEffect, useState, type ReactNode } from "react";
-import type { Token } from "./highlight";
+import { Component, useEffect, useMemo, useState, type ReactNode } from "react";
 import { EVIDENCE, STATUS, wikipediaUrl, type Assertion, type Evidence, type Language, type Status } from "./model";
 import { href } from "./router";
 
@@ -51,22 +50,28 @@ export function ruleText(text: string): string {
 	return text.replace("=>", "⇒").replaceAll("&", "∧").replaceAll("!", "¬").replaceAll("1.", "⊕ ").replaceAll("2.", "⊗ ");
 }
 
-/** Source code. It shows at once, and gets its colors when the grammars have arrived. */
-export function Code({ source, language }: { source: string; language: Language }) {
-	const [lines, setLines] = useState<Token[][]>();
+type Highlight = typeof import("./highlight").highlight;
+let loaded: Highlight | undefined;
+
+/** Source code, in color. It shows at once, and gets its colors when the grammars have arrived. */
+export function Colored({ source, language }: { source: string; language: Language | "sql" }) {
+	const [highlight, setHighlight] = useState<Highlight | undefined>(() => loaded);
 	useEffect(() => {
 		let current = true;
-		import("./highlight").then(({ highlight }) => highlight(source, language))
-			.then((found) => { if (current) setLines(found); }, () => {}); // plain text will do
+		import("./highlight").then((module) => {
+			loaded = module.highlight;
+			if (current) setHighlight(() => loaded);
+		}, () => {}); // plain text will do
 		return () => { current = false; };
-	}, [source, language]);
-	return (
-		<pre>
-			{lines?.map((line, i) => (
-				<span key={i}>{line.map((token, j) => <span key={j} style={{ color: token.color }}>{token.content}</span>)}{"\n"}</span>
-			)) ?? source}
-		</pre>
-	);
+	}, []);
+	const lines = useMemo(() => highlight?.(source, language), [highlight, source, language]);
+	return lines?.map((line, i) => (
+		<span key={i}>{line.map((token, j) => <span key={j} style={{ color: token.color }}>{token.content}</span>)}{"\n"}</span>
+	)) ?? source;
+}
+
+export function Code(props: { source: string; language: Language | "sql" }) {
+	return <pre><Colored {...props} /></pre>;
 }
 
 export function Loading() {
