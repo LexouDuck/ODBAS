@@ -33,6 +33,11 @@ export function PropertyLink({ kind, slug, name, title }: { kind: string; slug: 
 	return <a href={href(`property/${kind}/${slug}`)} title={title ?? undefined}>{name}</a>;
 }
 
+/** Another name that people may know it by, beside the main one. */
+export function Aliases({ names }: { names?: string | null }) {
+	return names ? <span className="aliases">{names}</span> : null;
+}
+
 export function Wikipedia({ title }: { title: string | null }) {
 	return title ? <a href={wikipediaUrl(title)}>{title} on Wikipedia</a> : null;
 }

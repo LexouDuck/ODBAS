@@ -98,6 +98,8 @@ CREATE TABLE alias (
 	value        TEXT NOT NULL,
 	CHECK ((structure_id IS NOT NULL) + (operation_id IS NOT NULL) + (property_id IS NOT NULL) = 1)
 );
+CREATE INDEX alias_by_structure ON alias (structure_id);
+CREATE INDEX alias_by_property ON alias (property_id);
 
 -- How properties relate. 'definition': the property is this combination of others.
 -- 'theorem': an implication, proved in Lean.

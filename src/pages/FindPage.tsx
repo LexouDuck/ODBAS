@@ -1,5 +1,5 @@
 import { useQuery, type Value } from "../db";
-import { KINDS, type Algebra, type Evidence, type Kind, type Property } from "../model";
+import { ALIASES, KINDS, type Algebra, type Evidence, type Kind, type Property } from "../model";
 import { replace } from "../router";
 import { AlgebraLink, Loading, Missing } from "../ui";
 import { KindTabs } from "./TablePage";
@@ -28,7 +28,7 @@ function matching(kind: Kind, conditions: Condition[], sure: boolean): [string, 
 export function FindPage({ kind, search }: { kind: Kind; search: URLSearchParams }) {
 	const conditions = parse(search.get("is"));
 	const sure = search.get("proved") === "1";
-	const properties = useQuery<Property>("SELECT id, slug, name, kind FROM property WHERE kind = ? ORDER BY name", [kind]);
+	const properties = useQuery<Property>(`SELECT p.id, p.slug, p.name, p.kind, ${ALIASES} FROM property p WHERE p.kind = ? ORDER BY p.name`, [kind]);
 	const [sql, parameters] = matching(kind, conditions, sure);
 	const found = useQuery<Algebra & { evidence: Evidence }>(sql, parameters);
 	if (!(kind in KINDS)) return <Missing what={`kind “${kind}”`} />;
@@ -57,7 +57,7 @@ export function FindPage({ kind, search }: { kind: Kind; search: URLSearchParams
 					<li>
 						<select aria-label="Add a property" value="" onChange={(e) => update([...conditions, { slug: e.target.value, holds: true }])}>
 							<option value="">Add a property…</option>
-							{properties?.filter((p) => !conditions.some((c) => c.slug === p.slug)).map((p) => <option key={p.id} value={p.slug}>{p.name}</option>)}
+							{properties?.filter((p) => !conditions.some((c) => c.slug === p.slug)).map((p) => <option key={p.id} value={p.slug}>{p.name}{p.aliases && ` (${p.aliases})`}</option>)}
 						</select>
 					</li>
 				</ul>

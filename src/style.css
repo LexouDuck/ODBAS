@@ -59,7 +59,8 @@ footer { padding: 1rem clamp(1rem, 3vw, 2.5rem) 2rem; color: var(--soft); font-s
 input[type=search], select, textarea, button { font: inherit; color: inherit; background: var(--page); border: 1px solid var(--soft); border-radius: 3px; padding: .375rem .625rem; }
 .search input { width: 15rem; max-width: 100%; }
 .search ul { position: absolute; right: 0; z-index: 5; width: min(26rem, 90vw); margin: .25rem 0 0; padding: .25rem 0; list-style: none; background: var(--page); border: 1px solid var(--soft); border-radius: 3px; }
-.search li { padding: .375rem .75rem; cursor: pointer; }
+.search li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5rem; padding: .375rem .75rem; cursor: pointer; }
+.search li .type { margin-left: auto; }
 .search li[aria-selected=true], .search li:not(.none):hover { background: var(--tint); }
 .search .type, .search .none { color: var(--soft); font-size: .875rem; }
 
@@ -116,6 +117,7 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .facts li > a { color: var(--ink); text-decoration: none; }
 .facts li > a:hover span { text-decoration: underline; }
 .facts .detail { color: var(--soft); }
+.aliases { color: var(--soft); font-size: .8125rem; }
 .evidence { margin-left: auto; font-size: .8125rem; color: var(--soft); }
 .algebras { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: 1.125rem; margin-bottom: 1rem; }
 .algebras a { color: var(--ink); text-decoration: none; }
@@ -147,6 +149,7 @@ button:hover { border-color: var(--ink); }
 @media (max-width: 40rem) {
 	h1 { font-size: 1.75rem; }
 	.search, .search input { width: 100%; }
+	.matrix .aliases { display: none; }
 	.matrix tbody th { max-width: 9.5rem; white-space: normal; line-height: 1.1; }
 	.list th, .list td { padding-right: .75rem; }
 }

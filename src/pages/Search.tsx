@@ -1,26 +1,33 @@
 import { useId, useState } from "react";
 import { query } from "../db";
-import { Sym } from "../ui";
+import { KINDS, type Kind } from "../model";
+import { Aliases, Sym } from "../ui";
 
-interface Entry { type: string; path: string; name: string; symbol: string; words: string }
+interface Entry { type: string; path: string; name: string; symbol: string; slug: string; aliases: string }
 
 // Small enough to fetch once, the first time someone uses the box.
 const ENTRIES = `
-	SELECT 'structure' AS type, 'structure/' || slug AS path, name, symbol, slug || ' ' ||
-		ifnull((SELECT group_concat(value, ' ') FROM alias WHERE structure_id = s.id), '') AS words FROM structure s
-	UNION ALL SELECT kind, 'property/' || kind || '/' || slug, name, '', slug || ' ' ||
-		ifnull((SELECT group_concat(value, ' ') FROM alias WHERE property_id = p.id), '') FROM property p
+	SELECT 'structure' AS type, 'structure/' || slug AS path, name, symbol, slug,
+		ifnull((SELECT group_concat(value, ', ') FROM alias WHERE structure_id = s.id AND type <> 'parameter'), '') AS aliases FROM structure s
+	UNION ALL SELECT kind, 'property/' || kind || '/' || slug, name, '', slug,
+		ifnull((SELECT group_concat(value, ', ') FROM alias WHERE property_id = p.id), '') FROM property p
 	UNION ALL SELECT 'algebra', 'algebra/' || a.slug,
 		(SELECT group_concat(o.name, ' and ') FROM algebra_operation ao JOIN operation o ON o.id = ao.operation_id WHERE ao.algebra_id = a.id) || ' on ' || lower(s.name),
-		a.symbol, a.slug FROM algebra a JOIN structure s ON s.id = a.structure_id`;
+		a.symbol, a.slug, '' FROM algebra a JOIN structure s ON s.id = a.structure_id`;
+
+const lower = (text: string) => text.toLowerCase();
+const squeezed = (text: string) => lower(text).replace(/[\s(),]/g, "");
+/** People write antisymmetric, anti-symmetric and anti symmetric. */
+const plain = (text: string) => lower(text).replaceAll("-", "");
 
 function rank(entry: Entry, text: string): number {
-	const name = entry.name.toLowerCase();
-	const squeezed = (s: string) => s.replace(/[\s(),]/g, "").toLowerCase();
-	if (name === text || (entry.symbol && squeezed(entry.symbol) === squeezed(text))) return 0;
-	if (name.startsWith(text)) return 1;
+	const names = [entry.name, ...entry.aliases.split(", ").filter(Boolean)].map(plain);
+	const wanted = plain(text);
+	if (names.includes(wanted) || (entry.symbol && squeezed(entry.symbol) === squeezed(text))) return 0;
+	if (names.some((name) => name.startsWith(wanted))) return 1;
 	if (entry.symbol && squeezed(entry.symbol).includes(squeezed(text))) return 2;
-	return text.split(/\s+/).every((word) => `${name} ${entry.words.toLowerCase()}`.includes(word)) ? 3 : 9;
+	const words = `${names.join(" ")} ${plain(entry.slug)}`;
+	return wanted.split(/\s+/).every((word) => words.includes(word)) ? 3 : 9;
 }
 
 export function Search() {
@@ -50,7 +57,7 @@ export function Search() {
 				<ul id={list} role="listbox">
 					{results.map((entry, i) => (
 						<li key={entry.path} id={`${list}-${i}`} role="option" aria-selected={i === active} tabIndex={-1} onClick={() => go(entry)}>
-							{entry.symbol && <Sym>{entry.symbol}</Sym>} {entry.name} <span className="type">{entry.type === "structure" || entry.type === "algebra" ? "" : `${entry.type} property`}</span>
+							{entry.symbol && <Sym>{entry.symbol}</Sym>} {entry.name} <Aliases names={entry.aliases} /> <span className="type">{entry.type in KINDS && KINDS[entry.type as Kind].plural}</span>
 						</li>
 					))}
 					{results.length === 0 && <li className="none">{entries ? "No match" : "Loading…"}</li>}

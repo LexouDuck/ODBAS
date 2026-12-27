@@ -1,13 +1,13 @@
 import { useQuery } from "../db";
-import { KINDS, LANGUAGE, sourceUrl, type Algebra, type Assertion, type Kind, type Language, type Property } from "../model";
-import { algebraHref, Code, Loading, Mark, Missing, PropertyLink, ruleText, Sym, Wikipedia } from "../ui";
+import { ALIASES, KINDS, LANGUAGE, sourceUrl, type Algebra, type Assertion, type Kind, type Language, type Property } from "../model";
+import { algebraHref, Aliases, Code, Loading, Mark, Missing, PropertyLink, ruleText, Sym, Wikipedia } from "../ui";
 import { KindTabs } from "./TablePage";
 
 interface Details extends Property { description: string | null; definition: string | null; wikipedia: string | null; note: string | null; todo: string | null }
 
 export function PropertiesPage({ kind }: { kind: Kind }) {
 	const rows = useQuery<Details & { holds: number; fails: number }>(
-		`SELECT p.id, p.slug, p.name, p.kind, p.definition,
+		`SELECT p.id, p.slug, p.name, p.kind, ${ALIASES}, p.definition,
 			(SELECT count(*) FROM assertion x WHERE x.property_id = p.id AND x.status = 'holds') AS holds,
 			(SELECT count(*) FROM assertion x WHERE x.property_id = p.id AND x.status IN ('fails', 'partial')) AS fails
 		 FROM property p WHERE p.kind = ? ORDER BY p.id`, [kind]);
@@ -21,7 +21,7 @@ export function PropertiesPage({ kind }: { kind: Kind }) {
 					<tbody>
 						{rows.map((p) => (
 							<tr key={p.id}>
-								<td><PropertyLink {...p} /></td><td><Sym>{p.definition}</Sym></td><td>{p.holds}</td><td>{p.fails}</td>
+								<td><PropertyLink {...p} /> <Aliases names={p.aliases} /></td><td><Sym>{p.definition}</Sym></td><td>{p.holds}</td><td>{p.fails}</td>
 							</tr>
 						))}
 					</tbody>
@@ -53,7 +53,8 @@ function PropertyDetails({ p }: { p: Details }) {
 		<main className="text">
 			<div className="title">
 				<h1>{p.name}</h1>
-				<p>A property of a {KINDS[p.kind].name}.{aliases && aliases.length > 0 && ` Also called ${aliases.map((a) => a.value).join(", ")}.`}</p>
+				<p>A property of a {KINDS[p.kind].name}.</p>
+				{aliases && aliases.length > 0 && <p className="hint">Other names: {aliases.map((a) => a.value).join(", ")}</p>}
 				{p.description && <p>{p.description}</p>}
 			</div>
 			{p.definition && <p className="definition"><Sym>{p.definition}</Sym></p>}
