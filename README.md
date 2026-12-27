@@ -34,7 +34,7 @@ A language that is not installed is skipped, and its proofs are then missing fro
 - `src/`: the website source code
 - `ref/`: reference material and outdated/deprecated code
 
-The database is described in [tools/schema.sql](tools/schema.sql), and the reasons behind it in [docs/schema.md](docs/schema.md).
+The database is described in [tools/schema.sql](tools/schema.sql), and the reasons behind it in [ref/schema.md](ref/schema.md).
 
 ## How facts get in to the database
 
