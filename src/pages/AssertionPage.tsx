@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery } from "../db";
 import { formulate } from "../formulation";
 import { ALIASES, EVIDENCE, LANGUAGE, sourceUrl, STATUS, type Assertion, type Evidence, type Kind, type Language, type Status } from "../model";
-import { algebraHref, AlgebraLink, Code, Loading, Mark, Missing, PropertyLink, ruleText, Sym } from "../ui";
+import { algebraHref, AlgebraLink, Code, Loading, Mark, Missing, PropertyLink, Rule, Sym } from "../ui";
 
 interface Head extends Partial<Assertion> { algebra_id: number; property_id: number; symbol: string; kind: Kind; name: string; aliases: string | null; definition: string | null; note: string | null; structure: string; parameters: string | null }
 interface Proof { id: number; language: Language; state: "checked" | "incomplete" | "written" | "draft"; verdict: Status | null; path: string; line: number | null; end_line: number | null; axioms: string | null; updated: string | null }
@@ -15,9 +15,9 @@ const STATE = {
 	draft: "Draft, never checked; it may prove something else",
 };
 
-function Source({ id, language, updated }: Proof) {
+function Source({ id, language }: Proof) {
 	const rows = useQuery<{ source: string }>("SELECT source FROM proof_source WHERE proof_id = ?", [id]);
-	return rows ? <Code source={rows[0]?.source ?? ""} language={language} updated={updated} /> : <Loading />;
+	return rows ? <Code source={rows[0]?.source ?? ""} language={language} /> : <Loading />;
 }
 
 function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) {
@@ -32,6 +32,7 @@ function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) 
 			<p className="links">
 				<a href={sourceUrl(proof.path, proof.line, proof.end_line)}>{proof.path}</a>
 				{proof.axioms && <span>Axioms: {proof.axioms.replaceAll(" ", ", ")}</span>}
+				{proof.updated && <span className="updated">Last updated <time>{proof.updated}</time></span>}
 			</p>
 		</details>
 	);
@@ -57,8 +58,8 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 	const proofs = useQuery<Proof>(
 		`SELECT id, language, state, verdict, path, line, end_line, axioms, updated FROM proof WHERE algebra_id = ? AND property_id = ?
 		 ORDER BY CASE state WHEN 'checked' THEN 1 WHEN 'incomplete' THEN 2 WHEN 'written' THEN 3 ELSE 4 END, language = 'lean' DESC, id`, key);
-	const rules = useQuery<{ text: string; origin: string; path: string | null; line: number | null }>(
-		"SELECT r.text, r.origin, r.path, r.line FROM derivation d JOIN rule r ON r.id = d.rule_id WHERE d.algebra_id = ? AND d.property_id = ?", key);
+	const rules = useQuery<{ kind: Kind; text: string; origin: string; path: string | null; line: number | null }>(
+		"SELECT r.kind, r.text, r.origin, r.path, r.line FROM derivation d JOIN rule r ON r.id = d.rule_id WHERE d.algebra_id = ? AND d.property_id = ?", key);
 	const premises = useQuery<Premise>(
 		`SELECT a.slug AS algebra, a.symbol, p.slug, p.name, x.status, x.evidence FROM derivation_premise d
 		 JOIN algebra a ON a.id = d.premise_algebra_id JOIN property p ON p.id = d.premise_property_id
@@ -66,7 +67,7 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 	const conflicts = useQuery<{ raw: string | null; explanation: string }>(
 		"SELECT raw, explanation FROM conflict WHERE algebra_id = ? AND property_id = ?", key);
 	return (
-		<main className="text">
+		<main>
 			<div className="title">
 				<h1><AlgebraLink slug={algebra} symbol={head.symbol} /> <PropertyLink kind={head.kind} slug={property} name={head.name} /></h1>
 				{head.aliases && <p className="hint">Other names: {head.aliases}</p>}
@@ -90,7 +91,7 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 				<section key={r.text}>
 					<h2>Why</h2>
 					<p>
-						{r.origin === "definition" ? "By definition, " : "By the rule "}<strong>{ruleText(r.text)}</strong>
+						{r.origin === "definition" ? "By definition, " : "By the rule "}<Rule {...r} />
 						{r.path && <> (<a href={sourceUrl(r.path, r.line)}>proof</a>)</>}
 						{premises && premises.length > 0 && ", since:"}
 					</p>

@@ -400,3 +400,13 @@ lean = "((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop)"
 
 ["endorelation/set/not-ssuperset"]
 lean = "(fun a b : ZFSet.{0} => ¬ a ⊃ b)"
+
+["binary/cyclic/op"]
+lean = "((· + ·) : ZMod n → ZMod n → ZMod n)"
+note = "Every cyclic group of order n is isomorphic to the integers modulo n with addition, which is how it is defined here."
+
+["unary/nat/abs"]
+lean = "(fun n : Nat => (n : Int).natAbs)"
+
+["unary/int/abs"]
+lean = "(fun n : Int => (n.natAbs : Int))"

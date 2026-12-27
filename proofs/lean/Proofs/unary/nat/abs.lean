@@ -1,0 +1,29 @@
+import Odbas
+
+/-! (ℕ, |…|) -/
+
+namespace unary.nat.abs
+open Odbas Odbas.Unary
+
+theorem closed : Closed (fun n : Nat => (n : Int).natAbs) := by intros; grind
+theorem identity : Identity (fun n : Nat => (n : Int).natAbs) := by intros; grind
+theorem anti_identity : ¬ AntiIdentity (fun n : Nat => (n : Int).natAbs) :=
+  fun h => absurd (h 0) (by decide)
+theorem involutive : Involutive (fun n : Nat => (n : Int).natAbs) := by intros; grind
+theorem idempotent : Idempotent (fun n : Nat => (n : Int).natAbs) := by intros; grind
+theorem unipotent : ¬ Unipotent (fun n : Nat => (n : Int).natAbs) :=
+  fun h => absurd (h 0 1) (by decide)
+theorem well_defined : WellDefined (fun n : Nat => (n : Int).natAbs) := by intros; grind
+theorem injective : Injective (fun n : Nat => (n : Int).natAbs) := by intros; grind
+theorem surjective : Surjective (fun n : Nat => (n : Int).natAbs) := fun _ => ⟨_, rfl⟩
+theorem increasing : Increasing (fun n : Nat => (n : Int).natAbs) := by intros; grind
+theorem strictly_increasing : StrictlyIncreasing (fun n : Nat => (n : Int).natAbs) :=
+  by intros; grind
+theorem decreasing : ¬ Decreasing (fun n : Nat => (n : Int).natAbs) :=
+  fun h => absurd (h 0 1) (by decide)
+theorem strictly_decreasing : ¬ StrictlyDecreasing (fun n : Nat => (n : Int).natAbs) :=
+  fun h => absurd (h 0 1) (by decide)
+
+-- Not proved here, though the rules may settle it: has-fixed-point
+
+end unary.nat.abs

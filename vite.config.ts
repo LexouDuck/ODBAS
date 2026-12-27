@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
@@ -16,5 +16,6 @@ export default defineConfig({
 		// The browser caches pieces of the database. Its URL must change with its content, or
 		// pieces of two versions get mixed.
 		__DB_VERSION__: JSON.stringify(createHash("sha256").update(readFileSync(database)).digest("hex").slice(0, 12)),
+		__DB_SIZE__: statSync(database).size,
 	},
 });

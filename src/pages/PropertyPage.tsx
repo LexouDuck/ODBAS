@@ -1,6 +1,6 @@
 import { useQuery } from "../db";
 import { ALIASES, KINDS, LANGUAGE, sourceUrl, type Algebra, type Assertion, type Kind, type Language, type Property } from "../model";
-import { algebraHref, Aliases, Code, Loading, Mark, Missing, PropertyLink, ruleText, Sym, Wikipedia } from "../ui";
+import { algebraHref, Aliases, Code, Loading, Mark, Missing, PropertyLink, Rule, Sym, Wikipedia } from "../ui";
 import { KindTabs } from "./TablePage";
 
 interface Details extends Property { description: string | null; definition: string | null; wikipedia: string | null; note: string | null; todo: string | null }
@@ -16,7 +16,7 @@ export function PropertiesPage({ kind }: { kind: Kind }) {
 		<main>
 			<KindTabs page="properties" kind={kind} />
 			{!rows ? <Loading /> : (
-				<table className="list wide">
+				<table className="list">
 					<thead><tr><th scope="col">Property</th><th scope="col">Definition</th><th scope="col">Holds</th><th scope="col">Fails</th></tr></thead>
 					<tbody>
 						{rows.map((p) => (
@@ -42,15 +42,15 @@ function PropertyDetails({ p }: { p: Details }) {
 	const aliases = useQuery<{ value: string }>("SELECT value FROM alias WHERE property_id = ?", [p.id]);
 	const formal = useQuery<{ language: Language; source: string; path: string }>(
 		"SELECT language, source, path FROM property_definition WHERE property_id = ? ORDER BY language = 'lean' DESC", [p.id]);
-	const rules = useQuery<{ id: number; text: string; origin: string; path: string | null; line: number | null }>(
-		`SELECT DISTINCT r.id, r.text, r.origin, r.path, r.line FROM rule_property rp JOIN rule r ON r.id = rp.rule_id
+	const rules = useQuery<{ id: number; kind: Kind; text: string; origin: string; path: string | null; line: number | null }>(
+		`SELECT DISTINCT r.id, r.kind, r.text, r.origin, r.path, r.line FROM rule_property rp JOIN rule r ON r.id = rp.rule_id
 		 WHERE rp.property_id = ? ORDER BY r.origin, r.id`, [p.id]);
 	const algebras = useQuery<Algebra & Assertion>(
 		`SELECT a.id, a.slug, a.symbol, a.kind, x.status, x.evidence, x.detail FROM assertion x JOIN algebra a ON a.id = x.algebra_id
 		 WHERE x.property_id = ? ORDER BY a.id`, [p.id]);
 	const groups: [string, string[]][] = [["Holds for", ["holds"]], ["Fails for", ["fails", "partial"]]];
 	return (
-		<main className="text">
+		<main>
 			<div className="title">
 				<h1>{p.name}</h1>
 				<p>A property of a {KINDS[p.kind].name}.</p>
@@ -80,7 +80,7 @@ function PropertyDetails({ p }: { p: Details }) {
 				<section>
 					<h2>Relations to other properties</h2>
 					<ul className="rules">
-						{rules.map((r) => <li key={r.id}>{ruleText(r.text)}{r.path && <> <a href={sourceUrl(r.path, r.line)}>proof</a></>}</li>)}
+						{rules.map((r) => <li key={r.id}><Rule {...r} here={`${p.kind}/${p.slug}`} />{r.path && <> (<a href={sourceUrl(r.path, r.line)}>proof</a>)</>}</li>)}
 					</ul>
 				</section>
 			)}

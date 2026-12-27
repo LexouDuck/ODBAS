@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { execute, traffic, useQuery, type Value } from "../db";
 import { replace } from "../router";
-import { Sym } from "../ui";
+import { Code, Colored, Sym } from "../ui";
 
 const EXAMPLE = `-- Operations that are associative but not commutative
 SELECT a.symbol, x.evidence, y.evidence
@@ -37,19 +37,24 @@ export function SqlPage({ initial }: { initial: string | null }) {
 				<p>SQLite runs in your browser, on a read-only copy. The address keeps the query, so you can share it.</p>
 			</div>
 			<form className="sql" onSubmit={(e) => { e.preventDefault(); replace("sql", { q: sql }); run(); }}>
-				<textarea aria-label="SQL query" value={sql} onChange={(e) => setSql(e.target.value)} rows={9} spellCheck={false}
-					onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) e.currentTarget.form?.requestSubmit(); }} />
+				{/* The text area is see-through, on top of the same text in color, which also gives it its height. */}
+				<div className="editor">
+					<pre aria-hidden="true"><Colored source={sql} language="sql" />{"\n"}</pre>
+					<textarea aria-label="SQL query" value={sql} onChange={(e) => setSql(e.target.value)} spellCheck={false}
+						autoCapitalize="off" autoCorrect="off"
+						onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) e.currentTarget.form?.requestSubmit(); }} />
+				</div>
 				<button type="submit">Run query</button> <output>{message}</output>
 			</form>
 			{result && (
 				<div className="scroll">
-					<table className="list wide">
+					<table className="list">
 						<thead><tr>{result.columns.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr></thead>
 						<tbody>{result.values.slice(0, 500).map((row, i) => <tr key={i}>{row.map((v, j) => <td key={j}><Sym>{v}</Sym></td>)}</tr>)}</tbody>
 					</table>
 				</div>
 			)}
-			<details className="schema"><summary>Tables</summary><pre>{schema?.map((s) => s.sql).join("\n\n")}</pre></details>
+			<details className="schema"><summary>Tables</summary>{schema && <Code source={schema.map((s) => `${s.sql};`).join("\n\n")} language="sql" />}</details>
 		</main>
 	);
 }

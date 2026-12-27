@@ -20,8 +20,8 @@ export function HomePage() {
 	const sure = count("proved") + count("derived");
 	const number = (n: number) => n.toLocaleString("en");
 	return (
-		<main>
-			<div className="intro">
+		<main className="full">
+			<div className="text">
 				<h1>An online database of algebraic structures</h1>
 				<p className="lead">
 					Is subtraction associative? Is <Sym>⊆</Sym> a total order? Do the integers form a group?
@@ -66,9 +66,9 @@ export function HomePage() {
 					Everything is open: <a href={REPOSITORY}>add a proof or correct a mistake on GitHub</a>, <a href="odbas.db" download>download
 					the database</a> (SQLite), or <a href="#/sql">query it here in SQL</a>.
 				</p>
+				<h2>The table</h2>
+				<p>Each column is an operation on a structure, and each row a property. Click on a mark to see the proof.</p>
 			</div>
-			<h2 id="table">The table</h2>
-			<p>Each column is an operation on a structure, and each row a property. Click on a mark to see the proof.</p>
 			<Table kind="binary" only={null} />
 		</main>
 	);

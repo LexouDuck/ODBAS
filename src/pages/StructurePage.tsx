@@ -9,7 +9,7 @@ export function StructuresPage() {
 	const rows = useQuery<Structure & { algebras: number }>(
 		"SELECT s.*, (SELECT count(*) FROM algebra a WHERE a.structure_id = s.id) AS algebras FROM structure s ORDER BY s.id");
 	return (
-		<main className="text">
+		<main>
 			<h1>Structures</h1>
 			{!rows ? <Loading /> : (
 				<table className="list">
@@ -41,7 +41,7 @@ export function StructurePage({ slug }: { slug: string }) {
 	if (!s) return <Missing what={`structure “${slug}”`} />;
 	const named = (type: string) => aliases.filter((a) => a.type === type).map((a) => a.value).join(", ");
 	return (
-		<main className="text">
+		<main>
 			<div className="title">
 				<h1><Sym>{s.symbol}</Sym> {s.name}</h1>
 				{s.description && <p>{s.description}</p>}

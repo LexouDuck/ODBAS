@@ -1,6 +1,6 @@
-import { Component, useEffect, useState, type ReactNode } from "react";
-import type { Token } from "./highlight";
+import { Component, useEffect, useMemo, useState, type ReactNode } from "react";
 import { EVIDENCE, STATUS, wikipediaUrl, type Assertion, type Evidence, type Language, type Status } from "./model";
+import { useQuery } from "./db";
 import { href } from "./router";
 
 /** The sign for a fact. Its shape says what is true, its weight how well that is known:
@@ -46,30 +46,44 @@ export function EvidenceTag({ evidence }: { evidence: Assertion["evidence"] }) {
 	return <span className={`evidence ${evidence}`} title={EVIDENCE[evidence].meaning}>{EVIDENCE[evidence].name}</span>;
 }
 
-/** Rules are stored as they are written in data/rules.toml. */
-export function ruleText(text: string): string {
-	return text.replace("=>", "⇒").replaceAll("&", "∧").replaceAll("!", "¬").replaceAll("1.", "⊕ ").replaceAll("2.", "⊗ ");
+/** A rule, as it is written in data/rules.toml: "associative & commutative => medial", or
+ *  "ring = 1.commutative-group ∧ 2.monoid ∧ distributive". Links to every property but `here`. */
+export function Rule({ text, kind, here }: { text: string; kind: string; here?: string }) {
+	const properties = useQuery<{ kind: string; slug: string; name: string; definition: string | null }>(
+		"SELECT kind, slug, name, definition FROM property WHERE kind = ? OR (kind = 'binary' AND ? = 'pair')", [kind, kind]);
+	return text.split(/((?:[12]\.)?[a-z0-9]+(?:-[a-z0-9]+)*)/).map((part, i) => {
+		if (i % 2 === 0) return part.replace("=>", "⇒").replaceAll("&", "∧").replaceAll("!", "¬");
+		// 1. and 2. are about one operation of a pair, so about a binary property
+		const operation = part.startsWith("1.") ? "⊕ " : part.startsWith("2.") ? "⊗ " : "";
+		const slug = operation ? part.slice(2) : part;
+		const property = properties?.find((p) => p.slug === slug && p.kind === (operation ? "binary" : kind));
+		const isHere = `${property?.kind}/${slug}` === here;
+		return <span key={i}>{operation}{!property || isHere ? property?.name ?? slug : <PropertyLink {...property} title={property.definition} />}</span>;
+	});
 }
 
-/** Source code. It shows at once, and gets its colors when the grammars have arrived. */
-export function Code({ source, language, updated }: { source: string; language: Language; updated?: string | null }) {
-	const [lines, setLines] = useState<Token[][]>();
+type Highlight = typeof import("./highlight").highlight;
+let loaded: Highlight | undefined;
+
+/** Source code, in color. It shows at once, and gets its colors when the grammars have arrived. */
+export function Colored({ source, language }: { source: string; language: Language | "sql" }) {
+	const [highlight, setHighlight] = useState<Highlight | undefined>(() => loaded);
 	useEffect(() => {
 		let current = true;
-		import("./highlight").then(({ highlight }) => highlight(source, language))
-			.then((found) => { if (current) setLines(found); }, () => {}); // plain text will do
+		import("./highlight").then((module) => {
+			loaded = module.highlight;
+			if (current) setHighlight(() => loaded);
+		}, () => {}); // plain text will do
 		return () => { current = false; };
-	}, [source, language]);
-	return (
-		<figure className="code">
-			<pre>
-				{lines?.map((line, i) => (
-					<span key={i}>{line.map((token, j) => <span key={j} style={{ color: token.color }}>{token.content}</span>)}{"\n"}</span>
-				)) ?? source}
-			</pre>
-			{updated && <figcaption>Last updated <time>{updated}</time></figcaption>}
-		</figure>
-	);
+	}, []);
+	const lines = useMemo(() => highlight?.(source, language), [highlight, source, language]);
+	return lines?.map((line, i) => (
+		<span key={i}>{line.map((token, j) => <span key={j} style={{ color: token.color }}>{token.content}</span>)}{"\n"}</span>
+	)) ?? source;
+}
+
+export function Code(props: { source: string; language: Language | "sql" }) {
+	return <pre><Colored {...props} /></pre>;
 }
 
 export function Loading() {
@@ -78,7 +92,7 @@ export function Loading() {
 
 export function Missing({ what }: { what: string }) {
 	return (
-		<main className="text">
+		<main>
 			<h1>Nothing here</h1>
 			<p>The database has no {what}. It may have been renamed; <a href="#/">look for it in the table</a>.</p>
 		</main>
@@ -92,7 +106,7 @@ export class Failure extends Component<{ children: ReactNode }, { error?: unknow
 		if (!this.state.error) return this.props.children;
 		const message = this.state.error instanceof Error ? this.state.error.message : String(this.state.error);
 		return (
-			<main className="text">
+			<main>
 				<h1>The database could not be read</h1>
 				<p>Reload the page. If that does not help, the browser may lack WebAssembly, or the server may not support range requests.</p>
 				<pre>{message}</pre>
