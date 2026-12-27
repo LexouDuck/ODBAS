@@ -235,7 +235,8 @@ todo = "(a ○ b ○ c) needs parentheses: a ○ b ∧ b ○ c?"
 
 [endorelation.has-increasing-pair]
 name = "has increasing pair"
-definition = "∀(x₀,x₁,x₂,… ∈ S) ∀(i,j ∈ ℕ) (i < j) ⇒ (xᵢ < xⱼ)"
+definition = "∀(x₀,x₁,x₂,… ∈ S) ∃(i,j ∈ ℕ) (i < j) ∧ (xᵢ ○ xⱼ)"
+note = "Was \"∀(i,j ∈ ℕ) (i < j) ⇒ (xᵢ < xⱼ)\", which did not mention ○ and asked every pair to be increasing."
 todo = "Name to be confirmed."
 
 [endorelation.preorder]
