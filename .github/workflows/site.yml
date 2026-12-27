@@ -31,11 +31,16 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
+      # Mathlib only changes with the manifest; our own proofs change with every commit
       - uses: actions/cache@v6
         with:
-          path: proofs/lean/.lake
-          key: lean-${{ hashFiles('proofs/lean/lean-toolchain', 'proofs/lean/lakefile.toml', 'proofs/lean/lake-manifest.json') }}-${{ github.sha }}
-          restore-keys: lean-${{ hashFiles('proofs/lean/lean-toolchain', 'proofs/lean/lakefile.toml', 'proofs/lean/lake-manifest.json') }}-
+          path: proofs/lean/.lake/packages
+          key: mathlib-${{ hashFiles('proofs/lean/lean-toolchain', 'proofs/lean/lake-manifest.json') }}
+      - uses: actions/cache@v6
+        with:
+          path: proofs/lean/.lake/build
+          key: lean-${{ hashFiles('proofs/lean/lean-toolchain', 'proofs/lean/lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lean-${{ hashFiles('proofs/lean/lean-toolchain', 'proofs/lean/lake-manifest.json') }}-
 
       - uses: actions/setup-python@v7
         with:

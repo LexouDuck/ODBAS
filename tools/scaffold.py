@@ -25,19 +25,26 @@ SAMPLES = {"Nat": ["0", "1", "2"], "Int": ["0", "1", "2", "(-1)"]}
 HOLDS = ["by decide", "by intros; grind", "by intros; omega",
 	"by simp +arith", "fun _ _ => ⟨_, rfl⟩", "fun _ => ⟨_, rfl⟩"]
 FAILS = ["by decide", "by grind"]
+# for structures that come from Mathlib
+SAMPLES_MATHLIB = ["0", "1", "2"]
+HOLDS_MATHLIB = ["by (repeat intro); beta_reduce; ring", "by (repeat intro); simp", "fun _ _ => ⟨_, rfl⟩", "fun _ => ⟨_, rfl⟩"]
 
 
-def lean_name(prop: str) -> str:
+def lean_name(kind: str, prop: str, imports: list[str]) -> str:
 	"""Core Lean has a WellFounded and an Empty of its own."""
 	name = pascal(prop)
-	return f"Endorelation.{name}" if name in ("WellFounded", "Empty") else name
+	return f"{pascal(kind)}.{name}" if imports or name in ("WellFounded", "Empty") else name
 
 
 def path_of(key: str):
 	return LEAN / "Proofs" / (snake(key) + ".lean")
 
 
-def attempts(expression: str) -> list[tuple[bool, str]]:
+def attempts(expression: str, mathlib: bool) -> list[tuple[bool, str]]:
+	if mathlib:
+		return [(True, t) for t in HOLDS_MATHLIB] + [
+			(False, f"fun h => absurd (h {' '.join(values)}) (by norm_num)")
+			for count in (1, 2, 3) for values in itertools.product(SAMPLES_MATHLIB, repeat=count)]
 	result = [(True, t) for t in HOLDS] + [(False, t) for t in FAILS]
 	for type_name, samples in SAMPLES.items():
 		if type_name in expression:
@@ -47,13 +54,19 @@ def attempts(expression: str) -> list[tuple[bool, str]]:
 	return result
 
 
-def settle(kind: str, expression: str, properties: list[str]) -> dict[str, tuple[bool, str]]:
+def header(kind: str, imports: list[str]) -> tuple[list[str], str]:
+	"""Mathlib has a Group and an Idempotent of its own, so its files say Binary.Group."""
+	return [*(f"import {m}" for m in imports), "import Odbas"], "open Odbas" + ("" if imports else f" Odbas.{pascal(kind)}")
+
+
+def settle(kind: str, expression: str, properties: list[str], imports: list[str]) -> dict[str, tuple[bool, str]]:
 	"""Compile every attempt as an anonymous example and keep the first that Lean accepts."""
-	lines = ["import Odbas", f"open Odbas Odbas.{pascal(kind)}", "set_option maxRecDepth 2000"]
+	head, opened = header(kind, imports)
+	lines = [*head, opened, "set_option maxRecDepth 2000"]
 	index: dict[int, tuple[str, bool, str]] = {}
 	for prop in properties:
-		for holds, proof in attempts(expression):
-			lines.append(f"example : {'' if holds else '¬ '}{lean_name(prop)} {expression} := {proof}")
+		for holds, proof in attempts(expression, bool(imports)):
+			lines.append(f"example : {'' if holds else '¬ '}{lean_name(kind, prop, imports)} {expression} := {proof}")
 			index[len(lines)] = (prop, holds, proof)
 	scratch = ROOT / "build" / "scaffold.lean"
 	scratch.parent.mkdir(exist_ok=True)
@@ -89,20 +102,26 @@ def main() -> None:
 		if "lean" not in algebra:
 			sys.exit(f'{key}: say in data/algebras.toml which Lean expression it is')
 		kind = algebra["kind"]
+		structure = catalogue.structures[algebra["structure"]]
+		if "lean_parameters" in structure:
+			sys.exit(f"{key}: a structure with parameters needs a human; see proofs/lean/Odbas/Generic.lean")
+		imports = structure.get("lean_imports", [])
+		if imports:
+			imports = [*imports, "Mathlib.Tactic.NormNum", "Mathlib.Tactic.Ring"]
 		file = path_of(key)
 		done = set(re.findall(r"^theorem (\w+)", file.read_text(encoding="utf-8"), re.M)) if file.exists() else set()
 		todo = [p.split("/")[1] for p, entry in catalogue.properties.items() if p.startswith(kind + "/")
 			and "all_of" not in entry and "any_of" not in entry]
 		todo = [p for p in todo if pascal(p) in defined and snake(p) not in done]
-		settled = settle(kind, algebra["lean"], todo)
-		structure = catalogue.structures[algebra["structure"]]["symbol"]
+		settled = settle(kind, algebra["lean"], todo, imports)
 		signs = ", ".join(catalogue.operations[o]["symbol"] for o in algebra["operations"])
 		namespace = snake(key).replace("/", ".")
 		text = ""
 		if not file.exists():
-			text += f"import Odbas\n\n/-! ({structure}, {signs}) -/\n\nnamespace {namespace}\nopen Odbas Odbas.{pascal(kind)}\n\n"
+			head, opened = header(kind, imports)
+			text += "\n".join(head) + f"\n\n/-! ({structure['symbol']}, {signs}) -/\n\nnamespace {namespace}\n{opened}\n\n"
 		for prop, (holds, proof) in settled.items():
-			head = f"theorem {snake(prop)} : {'' if holds else '¬ '}{lean_name(prop)} {algebra['lean']} :="
+			head = f"theorem {snake(prop)} : {'' if holds else '¬ '}{lean_name(kind, prop, imports)} {algebra['lean']} :="
 			text += f"{head} {proof}\n" if len(head + proof) < 98 else f"{head}\n  {proof}\n"
 		missing = [p for p in todo if p not in settled]
 		if missing:

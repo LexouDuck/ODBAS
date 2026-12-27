@@ -42,7 +42,7 @@ report: db
 	@cat build/report.md
 
 clean:
-	rm -rf build dist $(DATABASE) proofs/lean/.lake
+	rm -rf build dist $(DATABASE) proofs/lean/.lake/build
 	find proofs \
 		\( -name '*.vo' \
 		-o -name '*.vok' \

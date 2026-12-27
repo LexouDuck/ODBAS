@@ -3,6 +3,7 @@
 # parameters       the values it depends on: 𝔽ₚ is one structure for each prime p. A property
 #                  holds for it if it holds for all of them, and otherwise fails.
 # lean_parameters  the same, as binders in Lean.
+# lean_imports     the Mathlib modules that define it in Lean.
 # "todo" marks an entry whose meaning still needs confirming.
 
 [empty]
@@ -38,6 +39,7 @@ kind = "class"
 cardinality_class = "proper-class"
 wikipedia = "Class (set theory)"
 todo = "Confirm: the tables only give the symbol 𝔻, read here as the class of all sets (generate-lean.py aliased it to Set)."
+lean_imports = ["Mathlib.SetTheory.ZFC.Basic"]
 
 [relation]
 symbol = "R"
@@ -56,6 +58,7 @@ cardinality_class = "finite"
 parameters = ["p prime"]
 lean_parameters = "(p : ℕ) [Fact p.Prime]"
 wikipedia = "Finite field"
+lean_imports = ["Mathlib.Algebra.Field.ZMod"]
 
 [zmod]
 symbol = "𝔽ₙ"
@@ -68,6 +71,7 @@ parameters = ["n ≥ 1"]
 lean_parameters = "(n : ℕ) [NeZero n]"
 wikipedia = "Modular arithmetic"
 todo = "Confirm: generate-lean.py defines 𝔽ₙ as ZMod n, which is only a field when n is prime."
+lean_imports = ["Mathlib.Data.ZMod.Basic"]
 
 [nat]
 symbol = "ℕ"
@@ -93,6 +97,7 @@ kind = "set"
 cardinality = "ℵ₀"
 cardinality_class = "countable"
 wikipedia = "Rational number"
+lean_imports = ["Mathlib.Algebra.Field.Rat"]
 
 [real]
 symbol = "ℝ"
@@ -101,6 +106,7 @@ kind = "set"
 cardinality = "2^ℵ₀"
 cardinality_class = "continuum"
 wikipedia = "Real number"
+lean_imports = ["Mathlib.Basic.Real.Basic"]
 
 [complex]
 symbol = "ℂ"
@@ -109,6 +115,7 @@ kind = "set"
 cardinality = "2^ℵ₀"
 cardinality_class = "continuum"
 wikipedia = "Complex number"
+lean_imports = ["Mathlib.Basic.Complex.Basic"]
 
 [quaternion]
 symbol = "ℍ"
@@ -117,6 +124,7 @@ kind = "set"
 cardinality = "2^ℵ₀"
 cardinality_class = "continuum"
 wikipedia = "Quaternion"
+lean_imports = ["Mathlib.Algebra.Quaternion", "Mathlib.Basic.Real.Basic"]
 
 [octonion]
 symbol = "𝕆"
@@ -125,6 +133,7 @@ kind = "set"
 cardinality = "2^ℵ₀"
 cardinality_class = "continuum"
 wikipedia = "Octonion"
+lean_imports = ["Mathlib.Basic.Real.Basic"]
 
 [sedenion]
 symbol = "𝕊"
@@ -133,6 +142,7 @@ kind = "set"
 cardinality = "2^ℵ₀"
 cardinality_class = "continuum"
 wikipedia = "Sedenion"
+lean_imports = ["Mathlib.Basic.Real.Basic"]
 
 [plane]
 symbol = "ℝ²"
@@ -243,6 +253,7 @@ cardinality_class = "continuum"
 parameters = ["p prime"]
 lean_parameters = "(p : ℕ) [Fact p.Prime]"
 wikipedia = "P-adic number"
+lean_imports = ["Mathlib.NumberTheory.Padics.PadicIntegers"]
 
 [padic-rat]
 symbol = "ℚₚ"
@@ -253,6 +264,7 @@ cardinality_class = "continuum"
 parameters = ["p prime"]
 lean_parameters = "(p : ℕ) [Fact p.Prime]"
 wikipedia = "P-adic number"
+lean_imports = ["Mathlib.NumberTheory.Padics.PadicNumbers"]
 
 [symmetric]
 symbol = "Sₙ"

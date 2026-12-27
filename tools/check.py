@@ -98,12 +98,27 @@ def lean_question(catalogue: Catalogue, key: str, prop: str) -> str:
 	return f"∀ {parameters}, {statement} fails (∀ {parameters}, ¬ {statement}), (¬ ∀ {parameters}, {statement})"
 
 
+def fetch_mathlib(top: Path) -> None:
+	"""Downloads the compiled files of the parts of Mathlib that are used, unless they are there."""
+	sources = [p for folder in ("Odbas", "Proofs") for p in (top / folder).rglob("*.lean")]
+	modules = sorted({m for p in sources for m in re.findall(r"^import (Mathlib\S*)", p.read_text(encoding="utf-8"), re.M)})
+	compiled = top / ".lake" / "packages" / "mathlib" / ".lake" / "build" / "lib" / "lean"
+	if all((compiled / (m.replace(".", "/") + ".olean")).exists() for m in modules):
+		return
+	print("lean: downloading the compiled files of Mathlib")
+	code, log = run(["lake", "exe", "cache", "get", *modules], top)
+	if code:
+		print(f"{log}\nwarning: could not download Mathlib. Lean will compile it instead, which takes an hour or more.", file=sys.stderr)
+
+
 def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 	top = PROOFS / "lean"
 	files = proof_files(catalogue, "lean", top / "Proofs", ".lean", errors)
+	fetch_mathlib(top)
 	code, log = run(["lake", "build"], top)
 	if code:
-		errors.append("Lean refuses the proofs:\n" + "\n".join(line for line in log.split("\n") if not line.startswith("✔")))
+		errors.append("Lean refuses the proofs:\n" + "\n".join(line for line in log.split("\n")
+			if not line.startswith(("✔", "⚠", "trace:")) and "use with the module system" not in line))
 		return {"proofs": [], "rules": []}
 
 	modules = [".".join(p.relative_to(top).with_suffix("").parts) for p in sorted((top / "Proofs").rglob("*.lean"))]

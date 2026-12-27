@@ -21,6 +21,8 @@ make test
 
 A language that is not installed is skipped, and its proofs are then missing from your local database.
 
+The Lean proofs use [Mathlib](https://github.com/leanprover-community/mathlib4). The first `make proofs` downloads the parts of it that are needed, already compiled: expect a few GB.
+
 ## Folder structure
 
 - `data/structures.toml`: ℕ, 𝔹, Sₙ…
@@ -59,6 +61,8 @@ theorem idempotent : ¬ Idempotent Nat.add := fun h => absurd (h 1) (by decide)
 ```
 
 The statement decides whether the property holds or fails; there is nothing else to fill in. The build compares it with what the path and the name announce, so a proof about the wrong operation is an error, and one that uses `sorry` does not count. Mark helper lemmas `private`.
+
+Theorems about structures from Mathlib write `Binary.Commutative` in full, since Mathlib has a `Commutative` of its own. For a structure with parameters, such as 𝔽ₚ, a proof is about all their values: see `proofs/lean/Proofs/binary/fp/add.lean`. Most of these take one line, using the lemmas of `proofs/lean/Odbas/Generic.lean`.
 
 For a new algebra, first say which Lean expression it is in `data/algebras.toml`, then let the scaffolder write what it can prove by itself:
 

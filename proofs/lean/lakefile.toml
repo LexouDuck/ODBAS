@@ -1,7 +1,8 @@
 name = "odbas"
 defaultTargets = ["Odbas", "Proofs"]
 
-# The definitions: what each property and each operation means.
+# The definitions: what each property and each operation means. Generic.lean needs Mathlib;
+# the rest, and so the proofs about ℕ, ℤ and 𝔹, do not.
 [[lean_lib]]
 name = "Odbas"
 globs = ["Odbas", "Odbas.+"]
@@ -11,9 +12,10 @@ globs = ["Odbas", "Odbas.+"]
 name = "Proofs"
 globs = ["Proofs.+"]
 
-# ℝ, ℂ, 𝔽ₚ, ℚₚ… need Mathlib. When the first such proof arrives, uncomment this
-# (matching the version in lean-toolchain) and run `lake exe cache get`:
-# [[require]]
-# name = "mathlib"
-# scope = "leanprover-community"
-# rev = "v4.37.1"
+# ℝ, ℂ, 𝔽ₚ, ℚₚ… come from Mathlib. Its version must match the one in lean-toolchain.
+# Compiling it takes hours: `make proofs` downloads the parts that are used, already compiled.
+# Before running `lake build` by hand, do as it does: `lake exe cache get <the modules>`.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
