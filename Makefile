@@ -6,7 +6,7 @@
 #
 # LANGUAGES="lean" make proofs    check some languages only; one that is missing is an error
 
-PYTHON := python3.11
+PYTHON := python3
 
 LANGUAGES ?= $(shell $(PYTHON) tools/check.py --available)
 DATABASE  := public/odbas.db
