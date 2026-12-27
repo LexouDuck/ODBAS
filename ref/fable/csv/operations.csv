@@ -1,0 +1,135 @@
+key,symbol,name,operation_kind,arity
+op-endorelation-unique-relation-on-u2205,,Unique relation on ∅,endorelation,2
+op-endorelation-u3d,=,Equality,endorelation,2
+op-endorelation-u2260,≠,Inequality,endorelation,2
+op-endorelation-u22a4,⊤,⊤,endorelation,2
+op-endorelation-u22a5,⊥,⊥,endorelation,2
+op-endorelation-u2227,∧,∧,endorelation,2
+op-endorelation-u22bc,⊼,⊼,endorelation,2
+op-endorelation-u2228,∨,∨,endorelation,2
+op-endorelation-u22bd,⊽,⊽,endorelation,2
+op-endorelation-u22bb,⊻,⊻,endorelation,2
+op-endorelation-u21d4,⇔,⇔,endorelation,2
+op-endorelation-u21d2,⇒,⇒,endorelation,2
+op-endorelation-u2903,⤃,⤃,endorelation,2
+op-endorelation-u21d0,⇐,⇐,endorelation,2
+op-endorelation-u2902,⤂,⤂,endorelation,2
+op-endorelation-u22a2,⊢,⊢,endorelation,2
+op-endorelation-u22ac,⊬,⊬,endorelation,2
+op-endorelation-u22a3,⊣,⊣,endorelation,2
+op-endorelation-u233f,⌿|,⌿|,endorelation,2
+op-endorelation-u2282,⊂,⊂,endorelation,2
+op-endorelation-u2283,⊃,⊃,endorelation,2
+op-endorelation-u2284,⊄,⊄,endorelation,2
+op-endorelation-u2285,⊅,⊅,endorelation,2
+op-endorelation-u2286,⊆,⊆,endorelation,2
+op-endorelation-u2287,⊇,⊇,endorelation,2
+op-endorelation-u2288,⊈,⊈,endorelation,2
+op-endorelation-u2289,⊉,⊉,endorelation,2
+op-endorelation-u22c8,⋈,⋈,endorelation,2
+op-endorelation-u22c9,⋉,⋉,endorelation,2
+op-endorelation-u22ca,⋊,⋊,endorelation,2
+op-endorelation-u22cb,⋋,⋋,endorelation,2
+op-endorelation-u22cc,⋌,⋌,endorelation,2
+op-endorelation-u27d7,⟗,⟗,endorelation,2
+op-endorelation-u27d6,⟖,⟖,endorelation,2
+op-endorelation-u27d5,⟕,⟕,endorelation,2
+op-endorelation-u22b3,⊳,⊳,endorelation,2
+op-endorelation-u22b2,⊲,⊲,endorelation,2
+op-endorelation-u3c,<,Less than,endorelation,2
+op-endorelation-u3e,>,Greater than,endorelation,2
+op-endorelation-u2264,≤,Less or equal,endorelation,2
+op-endorelation-u2265,≥,Greater or equal,endorelation,2
+op-endorelation-u2223,∣,∣,endorelation,2
+op-endorelation-u2224,∤,Does not divide,endorelation,2
+op-endorelation-u221f,∟,∟,endorelation,2
+op-endorelation-u2220,∠,∠,endorelation,2
+op-endorelation-u299f,⦟,⦟,endorelation,2
+op-endorelation-u29a6,⦦,⦦,endorelation,2
+op-endorelation-u2225,∥,∥,endorelation,2
+op-endorelation-u2226,∦,∦,endorelation,2
+op-endorelation-u224f,≏,≏,endorelation,2
+op-unary-empty-function,,Empty function,unary,1
+op-unary-u2bu2026,+…,Unary plus,unary,1
+op-unary-uacu2026,¬…,Negation (logical),unary,1
+op-unary-u1d446,𝑆,Successor,unary,1
+op-unary-u2212u2026,−…,Unary minus,unary,1
+op-unary-u2026,|…|,Absolute value,unary,1
+op-unary-u1d460u1d454u1d45b,𝑠𝑔𝑛,Sign,unary,1
+op-unary-u2026u21,…!,Factorial,unary,1
+op-unary-ub2u221au2026,²√…,Square root,unary,1
+op-unary-ub3u221au2026,³√…,Cube root,unary,1
+op-unary-u1d6e4,𝛤,𝛤,unary,1
+op-unary-u2026u207bub9,…⁻¹,…⁻¹,unary,1
+op-unary-u230au2026u230b,⌊…⌋,⌊…⌋,unary,1
+op-unary-u2308u2026u2309,⌈…⌉,⌈…⌉,unary,1
+op-unary-u1d45fu1d45cu1d462u1d45bu1d451,𝑟𝑜𝑢𝑛𝑑,𝑟𝑜𝑢𝑛𝑑,unary,1
+op-unary-u1d461u1d45fu1d462u1d45bu1d450,𝑡𝑟𝑢𝑛𝑐,𝑡𝑟𝑢𝑛𝑐,unary,1
+op-unary-u1d453u1d45fu1d44eu1d450,𝑓𝑟𝑎𝑐,𝑓𝑟𝑎𝑐,unary,1
+op-unary-u1d452u1d465u1d45d,𝑒𝑥𝑝,𝑒𝑥𝑝,unary,1
+op-unary-u1d459u1d45b,𝑙𝑛,𝑙𝑛,unary,1
+op-unary-u1d452u1d45fu1d453,𝑒𝑟𝑓,𝑒𝑟𝑓,unary,1
+op-unary-u1d460u1d456u1d45b,𝑠𝑖𝑛,𝑠𝑖𝑛,unary,1
+op-unary-u1d450u1d45cu1d460,𝑐𝑜𝑠,𝑐𝑜𝑠,unary,1
+op-unary-u1d461u1d44eu1d45b,𝑡𝑎𝑛,𝑡𝑎𝑛,unary,1
+op-unary-u1d450u1d45cu1d461,𝑐𝑜𝑡,𝑐𝑜𝑡,unary,1
+op-unary-u1d460u1d452u1d450,𝑠𝑒𝑐,𝑠𝑒𝑐,unary,1
+op-unary-u1d450u1d460u1d450,𝑐𝑠𝑐,𝑐𝑠𝑐,unary,1
+op-unary-u1d44eu1d45fu1d450u1d460u1d456u1d45b,𝑎𝑟𝑐𝑠𝑖𝑛,𝑎𝑟𝑐𝑠𝑖𝑛,unary,1
+op-unary-u1d44eu1d45fu1d450u1d450u1d45cu1d460,𝑎𝑟𝑐𝑐𝑜𝑠,𝑎𝑟𝑐𝑐𝑜𝑠,unary,1
+op-unary-u1d44eu1d45fu1d450u1d461u1d44eu1d45b,𝑎𝑟𝑐𝑡𝑎𝑛,𝑎𝑟𝑐𝑡𝑎𝑛,unary,1
+op-unary-u1d44eu1d45fu1d450u1d450u1d45cu1d461,𝑎𝑟𝑐𝑐𝑜𝑡,𝑎𝑟𝑐𝑐𝑜𝑡,unary,1
+op-unary-u1d44eu1d45fu1d450u1d460u1d452u1d450,𝑎𝑟𝑐𝑠𝑒𝑐,𝑎𝑟𝑐𝑠𝑒𝑐,unary,1
+op-unary-u1d44eu1d45fu1d450u1d450u1d460u1d450,𝑎𝑟𝑐𝑐𝑠𝑐,𝑎𝑟𝑐𝑐𝑠𝑐,unary,1
+op-unary-u1d45fu1d452,𝑟𝑒,𝑟𝑒,unary,1
+op-unary-u1d456u1d45a,𝑖𝑚,𝑖𝑚,unary,1
+op-unary-uaf,¯,¯,unary,1
+op-binary-empty-operation,,Empty operation,binary,2
+op-binary-ub7,·,Trivial operation,binary,2
+op-binary-u22a4,⊤,Constant true,binary,2
+op-binary-u22a5,⊥,Constant false,binary,2
+op-binary-u2227,∧,Logical AND,binary,2
+op-binary-u22bc,⊼,NAND,binary,2
+op-binary-u2228,∨,Logical OR,binary,2
+op-binary-u22bd,⊽,NOR,binary,2
+op-binary-u22bb,⊻,XOR,binary,2
+op-binary-u21d4,⇔,Biconditional (XNOR),binary,2
+op-binary-u21d2,⇒,Implication,binary,2
+op-binary-u2903,⤃,Nonimplication,binary,2
+op-binary-u21d0,⇐,Converse implication,binary,2
+op-binary-u2902,⤂,Converse nonimplication,binary,2
+op-binary-u22a2,⊢,⊢,binary,2
+op-binary-u22ac,⊬,⊬,binary,2
+op-binary-u22a3,⊣,⊣,binary,2
+op-binary-u233f,⌿|,⌿|,binary,2
+op-binary-u2229,∩,Intersection,binary,2
+op-binary-u222a,∪,Union,binary,2
+op-binary-u2216,∖,Set difference,binary,2
+op-binary-u2294,⊔,Disjoint union,binary,2
+op-binary-u25b5,▵,Symmetric difference,binary,2
+op-binary-ud7,×,Multiplication,binary,2
+op-binary-u2b,+,Addition,binary,2
+op-binary-u2212,−,Subtraction,binary,2
+op-binary-uf7,÷,Division,binary,2
+op-binary-u5e,^,Exponentiation,binary,2
+op-binary-u221a,√,Root,binary,2
+op-binary-u1d45au1d45cu1d451,𝑚𝑜𝑑,Modulo,binary,2
+op-binary-u1d45au1d456u1d45b,𝑚𝑖𝑛,Minimum,binary,2
+op-binary-u1d45au1d44eu1d465,𝑚𝑎𝑥,Maximum,binary,2
+op-binary-u1d454u1d450u1d451,𝑔𝑐𝑑,Greatest common divisor,binary,2
+op-binary-u1d459u1d450u1d45a,𝑙𝑐𝑚,Least common multiple,binary,2
+op-binary-u1d45fu1d452u1d45a,𝑟𝑒𝑚,𝑟𝑒𝑚,binary,2
+op-binary-u26,&,&,binary,2
+op-binary-u2295,⊕,⊕,binary,2
+op-binary-u2297,⊗,⊗,binary,2
+op-n-ary-empty-operation-u28n-aryu29,,Empty operation (n-ary),n-ary,
+op-n-ary-ub7,·,·,n-ary,
+op-n-ary-u22a4,⊤,⊤,n-ary,
+op-n-ary-u22a5,⊥,⊥,n-ary,
+op-n-ary-u22c0,⋀,Conjunction (n-ary),n-ary,
+op-n-ary-u22c1,⋁,Disjunction (n-ary),n-ary,
+op-n-ary-u22c2,⋂,Intersection (n-ary),n-ary,
+op-n-ary-u22c3,⋃,Union (n-ary),n-ary,
+op-n-ary-u2210,∐,Disjoint union (n-ary),n-ary,
+op-n-ary-u2211,∑,Sum (n-ary),n-ary,
+op-n-ary-u220f,∏,Product (n-ary),n-ary,

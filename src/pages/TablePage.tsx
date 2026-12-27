@@ -1,0 +1,120 @@
+import { useMemo } from "react";
+import { useQuery } from "../db";
+import { KINDS, type Evidence, type Kind, type Status } from "../model";
+import { href } from "../router";
+import { algebraHref, Loading, Mark, Missing, PropertyLink, Sym } from "../ui";
+
+interface Column { id: number; slug: string; structure: string; structure_symbol: string; signs: string; known: number }
+interface Row { id: number; slug: string; name: string; composite: number }
+interface Cell { algebra_id: number; property_id: number; status: Status; evidence: Evidence; detail: string | null }
+
+export function KindTabs({ page, kind }: { page: string; kind: Kind }) {
+	return (
+		<nav className="kinds" aria-label="Kinds of operation">
+			{(Object.keys(KINDS) as Kind[]).map((k) => (
+				<a key={k} href={href(`${page}/${k}`)} aria-current={k === kind ? "page" : undefined}>
+					{KINDS[k].plural} <Sym>{KINDS[k].shape}</Sym>
+				</a>
+			))}
+		</nav>
+	);
+}
+
+export function Legend() {
+	return (
+		<ul className="legend">
+			<li><Mark status="holds" evidence="proved" /> holds</li>
+			<li><Mark status="fails" evidence="proved" /> fails</li>
+			<li><Mark status="partial" evidence="proved" /> holds on a part only</li>
+			<li><Mark status="holds" evidence="claimed" /><Mark status="fails" evidence="claimed" /> thin: no checked proof yet</li>
+		</ul>
+	);
+}
+
+export function TablePage({ kind, only }: { kind: Kind; only: string | null }) {
+	// partial magma holds of everything, so an algebra with a single known property has none
+	const columns = useQuery<Column>(
+		`SELECT a.id, a.slug, s.slug AS structure, s.symbol AS structure_symbol,
+			(SELECT group_concat(o.symbol, ' ') FROM algebra_operation ao JOIN operation o ON o.id = ao.operation_id WHERE ao.algebra_id = a.id) AS signs,
+			(SELECT count(*) FROM assertion x WHERE x.algebra_id = a.id) AS known
+		 FROM algebra a JOIN structure s ON s.id = a.structure_id WHERE a.kind = ? ORDER BY a.id`, [kind]);
+	const rows = useQuery<Row>("SELECT id, slug, name, composite FROM property WHERE kind = ? ORDER BY id", [kind]);
+	const cells = useQuery<Cell>(
+		`SELECT algebra_id, property_id, status, evidence, detail FROM assertion
+		 WHERE algebra_id BETWEEN (SELECT min(id) FROM algebra WHERE kind = ?1) AND (SELECT max(id) FROM algebra WHERE kind = ?1)`, [kind]);
+	const lookup = useMemo(() => new Map(cells?.map((c) => [c.algebra_id * 10000 + c.property_id, c])), [cells]);
+
+	if (!(kind in KINDS)) return <Missing what={`kind “${kind}”`} />;
+	if (!columns || !rows || !cells) return <main><KindTabs page="table" kind={kind} /><Loading /></main>;
+
+	const chosen = new Set(only?.split(",").filter(Boolean));
+	const structures = [...new Map(columns.map((c) => [c.structure, c])).values()]
+		.map((c) => ({ ...c, known: columns.filter((x) => x.structure === c.structure).some((x) => x.known > 1) }));
+	const shown = columns.filter((c) => (chosen.size ? chosen.has(c.structure) : c.known > 1));
+	const groups = structures.map((s) => ({ ...s, size: shown.filter((c) => c.structure === s.structure).length })).filter((g) => g.size);
+	const usedRows = rows.filter((r) => chosen.size || shown.some((c) => lookup.has(c.id * 10000 + r.id)));
+	const toggled = (slug: string) => {
+		const next = new Set(chosen);
+		if (!next.delete(slug)) next.add(slug);
+		return [...next].join(",");
+	};
+	// "group", "monoid"… close the list: a line sets them apart from the properties they are made of
+	const firstNamed = usedRows.findLastIndex((r) => !r.composite) + 1;
+	const starts = new Set(groups.map((g) => shown.find((c) => c.structure === g.structure)!.id));
+
+	return (
+		<main>
+			<KindTabs page="table" kind={kind} />
+			<div className="tools">
+				<div className="chips" role="group" aria-label="Structures to show">
+					{structures.map((s) => (
+						<a key={s.structure} href={href(`table/${kind}`, { on: toggled(s.structure) })} aria-current={chosen.has(s.structure) || undefined}
+							className={s.known ? "" : "blank"} title={s.known ? undefined : "Nothing known yet"}><Sym>{s.structure_symbol}</Sym></a>
+					))}
+					{chosen.size > 0 && <a className="clear" href={href(`table/${kind}`)}>Show all</a>}
+				</div>
+				<Legend />
+			</div>
+			<div className="matrix" tabIndex={0} role="region" aria-label="Properties by algebra">
+				<table>
+					<thead>
+						<tr>
+							<th rowSpan={2} className="corner" />
+							{groups.map((g) => (
+								<th key={g.structure} colSpan={g.size} scope="colgroup" className="start">
+									<a href={href(`structure/${g.structure}`)}><Sym>{g.structure_symbol}</Sym></a>
+								</th>
+							))}
+						</tr>
+						<tr>
+							{shown.map((c) => (
+								<th key={c.id} scope="col" className={starts.has(c.id) ? "start" : ""}>
+									<a href={algebraHref(c.slug)} title={c.slug}><Sym>{c.signs}</Sym></a>
+								</th>
+							))}
+						</tr>
+					</thead>
+					<tbody>
+						{usedRows.map((r, i) => (
+							<tr key={r.id} className={i === firstNamed && i > 0 ? "first-named" : ""}>
+								<th scope="row"><PropertyLink kind={kind} slug={r.slug} name={r.name} /></th>
+								{shown.map((c) => {
+									const cell = lookup.get(c.id * 10000 + r.id);
+									return (
+										<td key={c.id} className={starts.has(c.id) ? "start" : ""}>
+											{cell && (
+												<a href={algebraHref(c.slug, r.slug)} title={`(${c.structure_symbol}, ${c.signs}) ${r.name}: ${cell.status}${cell.detail ? `, ${cell.detail}` : ""} (${cell.evidence})`}>
+													<Mark {...cell} />
+												</a>
+											)}
+										</td>
+									);
+								})}
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</main>
+	);
+}

@@ -1,0 +1,75 @@
+import { useQuery } from "../db";
+import { KINDS, LANGUAGE, type Assertion, type Kind, type Language, type Property } from "../model";
+import { href } from "../router";
+import { algebraHref, EvidenceTag, Loading, Mark, Missing, Sym, Wikipedia } from "../ui";
+
+interface Head { id: number; symbol: string; kind: Kind; note: string | null; structure: string; structure_name: string }
+interface Operation { name: string; symbol: string; description: string | null; wikipedia: string | null; todo: string | null }
+type Row = Property & Partial<Assertion> & { composite: number };
+
+const GROUPS: [string, (r: Row) => boolean][] = [
+	["Holds", (r) => r.status === "holds"],
+	["Fails", (r) => r.status === "fails" || r.status === "partial"],
+	["Not known", (r) => !r.status || r.status === "unknown" || r.status === "not-applicable"],
+];
+
+export function AlgebraPage({ slug }: { slug: string }) {
+	const heads = useQuery<Head>(
+		`SELECT a.id, a.symbol, a.kind, a.note, s.slug AS structure, s.name AS structure_name
+		 FROM algebra a JOIN structure s ON s.id = a.structure_id WHERE a.slug = ?`, [slug]);
+	const operations = useQuery<Operation>(
+		`SELECT o.name, o.symbol, o.description, o.wikipedia, o.todo FROM algebra a JOIN algebra_operation ao ON ao.algebra_id = a.id
+		 JOIN operation o ON o.id = ao.operation_id WHERE a.slug = ? ORDER BY ao.position`, [slug]);
+	const expressions = useQuery<{ language: Language; expression: string }>(
+		"SELECT e.language, e.expression FROM algebra a JOIN algebra_expression e ON e.algebra_id = a.id WHERE a.slug = ?", [slug]);
+	const rows = useQuery<Row>(
+		`SELECT p.id, p.slug, p.name, p.kind, p.composite, x.status, x.evidence, x.detail
+		 FROM algebra a JOIN property p ON p.kind = a.kind LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
+		 WHERE a.slug = ? ORDER BY p.composite DESC, CASE WHEN p.composite THEN -p.id ELSE p.id END`, [slug]);
+	const conflicts = useQuery<{ n: number }>("SELECT count(*) AS n FROM conflict c JOIN algebra a ON a.id = c.algebra_id WHERE a.slug = ?", [slug]);
+	if (!heads || !operations || !rows || !expressions || !conflicts) return <main><Loading /></main>;
+	const head = heads[0];
+	if (!head) return <Missing what={`algebra “${slug}”`} />;
+	return (
+		<main>
+			<div className="title">
+				<h1><Sym>{head.symbol}</Sym></h1>
+				<p>
+					{operations.map((o) => o.name).join(" and ")} on the <a href={href(`structure/${head.structure}`)}>{head.structure_name.toLowerCase()}</a>,
+					a {KINDS[head.kind].name}.
+				</p>
+				{head.note && <p>{head.note}</p>}
+				{operations.map((o) => o.todo && <p key={o.symbol} className="todo">To confirm: {o.todo}</p>)}
+				{conflicts[0].n > 0 && <p className="todo">{conflicts[0].n} {conflicts[0].n === 1 ? "cell" : "cells"} of the tables about it <a href="#/corrections">cannot be right</a>.</p>}
+				<p className="links">{operations.map((o) => <Wikipedia key={o.symbol} title={o.wikipedia} />)}</p>
+			</div>
+			<div className="columns">
+				{GROUPS.map(([title, test]) => {
+					const group = rows.filter(test);
+					return (
+						<section key={title}>
+							<h2>{title} <span className="count">{group.length}</span></h2>
+							<ul className="facts">
+								{group.map((r) => (
+									<li key={r.id}>
+										<a href={algebraHref(slug, r.slug)}><Mark status={r.status} evidence={r.evidence} /> <span>{r.name}</span></a>
+										{r.detail && <span className="detail math">{r.detail}</span>}
+										{r.evidence && <EvidenceTag evidence={r.evidence} />}
+									</li>
+								))}
+							</ul>
+						</section>
+					);
+				})}
+			</div>
+			{expressions.length > 0 && (
+				<section>
+					<h2>In proofs</h2>
+					<dl className="expressions">
+						{expressions.map((e) => <div key={e.language}><dt>{LANGUAGE[e.language]}</dt><dd><code>{e.expression}</code></dd></div>)}
+					</dl>
+				</section>
+			)}
+		</main>
+	);
+}

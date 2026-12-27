@@ -1,0 +1,19 @@
+name = "odbas"
+defaultTargets = ["Odbas", "Proofs"]
+
+# The definitions: what each property and each operation means.
+[[lean_lib]]
+name = "Odbas"
+globs = ["Odbas", "Odbas.+"]
+
+# The proofs: one file per algebra. Every file under Proofs/ is picked up by itself.
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs.+"]
+
+# ℝ, ℂ, 𝔽ₚ, ℚₚ… need Mathlib. When the first such proof arrives, uncomment this
+# (matching the version in lean-toolchain) and run `lake exe cache get`:
+# [[require]]
+# name = "mathlib"
+# scope = "leanprover-community"
+# rev = "v4.37.1"

@@ -1,0 +1,21 @@
+import Odbas
+
+/-! (∅, ∅) -/
+
+namespace unary.empty.empty
+open Odbas Odbas.Unary
+
+theorem closed : Closed (id : Empty → Empty) := by decide
+theorem has_fixed_point : ¬ HasFixedPoint (id : Empty → Empty) := by decide
+theorem identity : Identity (id : Empty → Empty) := by decide
+theorem anti_identity : AntiIdentity (id : Empty → Empty) := by decide
+theorem involutive : Involutive (id : Empty → Empty) := by decide
+theorem idempotent : Idempotent (id : Empty → Empty) := by decide
+theorem unipotent : Unipotent (id : Empty → Empty) := by decide
+theorem well_defined : WellDefined (id : Empty → Empty) := by decide
+theorem injective : Injective (id : Empty → Empty) := by decide
+theorem surjective : Surjective (id : Empty → Empty) := by decide
+
+-- Not proved here, though the rules may settle it: increasing, strictly-increasing, decreasing, strictly-decreasing
+
+end unary.empty.empty

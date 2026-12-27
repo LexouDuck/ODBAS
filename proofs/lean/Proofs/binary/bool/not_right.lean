@@ -1,0 +1,41 @@
+import Odbas
+
+/-! (𝔹, ⊬) -/
+
+namespace binary.bool.not_right
+open Odbas Odbas.Binary
+
+theorem closed : Closed Odbas.Bool.notRight := by decide
+theorem unital : ¬ Unital Odbas.Bool.notRight := by decide
+theorem left_unital : ¬ LeftUnital Odbas.Bool.notRight := by decide
+theorem right_unital : ¬ RightUnital Odbas.Bool.notRight := by decide
+theorem inversible : ¬ Inversible Odbas.Bool.notRight := by decide
+theorem left_inversible : ¬ LeftInversible Odbas.Bool.notRight := by decide
+theorem right_inversible : ¬ RightInversible Odbas.Bool.notRight := by decide
+theorem left_cancellative : LeftCancellative Odbas.Bool.notRight := by decide
+theorem right_cancellative : ¬ RightCancellative Odbas.Bool.notRight := by decide
+theorem associative : ¬ Associative Odbas.Bool.notRight := by decide
+theorem flexible : ¬ Flexible Odbas.Bool.notRight := by decide
+theorem commutative : ¬ Commutative Odbas.Bool.notRight := by decide
+theorem absorbant : ¬ Absorbant Odbas.Bool.notRight := by decide
+theorem left_absorbant : ¬ LeftAbsorbant Odbas.Bool.notRight := by decide
+theorem right_absorbant : ¬ RightAbsorbant Odbas.Bool.notRight := by decide
+theorem idempotent : ¬ Idempotent Odbas.Bool.notRight := by decide
+theorem unipotent : ¬ Unipotent Odbas.Bool.notRight := by decide
+theorem left_zeropotent : ¬ LeftZeropotent Odbas.Bool.notRight := by decide
+theorem right_zeropotent : ¬ RightZeropotent Odbas.Bool.notRight := by decide
+theorem well_defined : WellDefined Odbas.Bool.notRight := by decide
+theorem left_unar : ¬ LeftUnar Odbas.Bool.notRight := by decide
+theorem right_unar : RightUnar Odbas.Bool.notRight := by decide
+theorem left_autodistributive : LeftAutodistributive Odbas.Bool.notRight := by decide
+theorem right_autodistributive : ¬ RightAutodistributive Odbas.Bool.notRight := by decide
+theorem left_alternative : ¬ LeftAlternative Odbas.Bool.notRight := by decide
+theorem right_alternative : ¬ RightAlternative Odbas.Bool.notRight := by decide
+theorem left_semimedial : LeftSemimedial Odbas.Bool.notRight := by decide
+theorem right_semimedial : RightSemimedial Odbas.Bool.notRight := by decide
+theorem medial : Medial Odbas.Bool.notRight := by decide
+theorem jordan_identity : ¬ JordanIdentity Odbas.Bool.notRight := by decide
+theorem left_divisible : ¬ LeftDivisible Odbas.Bool.notRight := by decide
+theorem right_divisible : RightDivisible Odbas.Bool.notRight := by decide
+
+end binary.bool.not_right

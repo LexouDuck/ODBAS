@@ -1,0 +1,61 @@
+import { useId, useState } from "react";
+import { query } from "../db";
+import { Sym } from "../ui";
+
+interface Entry { type: string; path: string; name: string; symbol: string; words: string }
+
+// Small enough to fetch once, the first time someone uses the box.
+const ENTRIES = `
+	SELECT 'structure' AS type, 'structure/' || slug AS path, name, symbol, slug || ' ' ||
+		ifnull((SELECT group_concat(value, ' ') FROM alias WHERE structure_id = s.id), '') AS words FROM structure s
+	UNION ALL SELECT kind, 'property/' || kind || '/' || slug, name, '', slug || ' ' ||
+		ifnull((SELECT group_concat(value, ' ') FROM alias WHERE property_id = p.id), '') FROM property p
+	UNION ALL SELECT 'algebra', 'algebra/' || a.slug,
+		(SELECT group_concat(o.name, ' and ') FROM algebra_operation ao JOIN operation o ON o.id = ao.operation_id WHERE ao.algebra_id = a.id) || ' on ' || lower(s.name),
+		a.symbol, a.slug FROM algebra a JOIN structure s ON s.id = a.structure_id`;
+
+function rank(entry: Entry, text: string): number {
+	const name = entry.name.toLowerCase();
+	const squeezed = (s: string) => s.replace(/[\s(),]/g, "").toLowerCase();
+	if (name === text || (entry.symbol && squeezed(entry.symbol) === squeezed(text))) return 0;
+	if (name.startsWith(text)) return 1;
+	if (entry.symbol && squeezed(entry.symbol).includes(squeezed(text))) return 2;
+	return text.split(/\s+/).every((word) => `${name} ${entry.words.toLowerCase()}`.includes(word)) ? 3 : 9;
+}
+
+export function Search() {
+	const [entries, setEntries] = useState<Entry[]>();
+	const [text, setText] = useState("");
+	const [active, setActive] = useState(0);
+	const list = useId();
+	const wanted = text.trim().toLowerCase();
+	const results = wanted && entries
+		? entries.map((entry) => ({ entry, rank: rank(entry, wanted) })).filter((r) => r.rank < 9)
+			.sort((x, y) => x.rank - y.rank).slice(0, 9).map((r) => r.entry)
+		: [];
+	const go = (entry: Entry) => { location.hash = `#/${entry.path}`; setText(""); };
+	return (
+		<div className="search" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setText(""); }}>
+			<input type="search" placeholder="Search" aria-label="Search structures, operations and properties" value={text}
+				role="combobox" aria-expanded={!!wanted} aria-controls={list} aria-activedescendant={results[active] ? `${list}-${active}` : undefined}
+				onFocus={() => { if (!entries) query<Entry>(ENTRIES).then(setEntries, () => setEntries([])); }}
+				onChange={(e) => { setText(e.target.value); setActive(0); }}
+				onKeyDown={(e) => {
+					if (e.key === "ArrowDown") { e.preventDefault(); setActive(Math.min(active + 1, results.length - 1)); }
+					if (e.key === "ArrowUp") { e.preventDefault(); setActive(Math.max(active - 1, 0)); }
+					if (e.key === "Enter" && results[active]) go(results[active]);
+					if (e.key === "Escape") setText("");
+				}} />
+			{wanted && (
+				<ul id={list} role="listbox">
+					{results.map((entry, i) => (
+						<li key={entry.path} id={`${list}-${i}`} role="option" aria-selected={i === active} tabIndex={-1} onClick={() => go(entry)}>
+							{entry.symbol && <Sym>{entry.symbol}</Sym>} {entry.name} <span className="type">{entry.type === "structure" || entry.type === "algebra" ? "" : `${entry.type} property`}</span>
+						</li>
+					))}
+					{results.length === 0 && <li className="none">{entries ? "No match" : "Loading…"}</li>}
+				</ul>
+			)}
+		</div>
+	);
+}

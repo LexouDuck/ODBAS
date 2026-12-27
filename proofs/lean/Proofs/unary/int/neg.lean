@@ -1,0 +1,25 @@
+import Odbas
+
+/-! (ℤ, −…) -/
+
+namespace unary.int.neg
+open Odbas Odbas.Unary
+
+theorem closed : Closed Int.neg := fun _ => ⟨_, rfl⟩
+theorem identity : ¬ Identity Int.neg := fun h => absurd (h 1) (by decide)
+theorem anti_identity : ¬ AntiIdentity Int.neg := fun h => absurd (h 0) (by decide)
+theorem involutive : Involutive Int.neg := by intros; grind
+theorem idempotent : ¬ Idempotent Int.neg := fun h => absurd (h 1) (by decide)
+theorem unipotent : ¬ Unipotent Int.neg := fun h => absurd (h 0 1) (by decide)
+theorem well_defined : WellDefined Int.neg := by intros; grind
+theorem injective : Injective Int.neg := by intros; grind
+theorem increasing : ¬ Increasing Int.neg := fun h => absurd (h 0 1) (by decide)
+theorem strictly_increasing : ¬ StrictlyIncreasing Int.neg := fun h => absurd (h 0 1) (by decide)
+theorem decreasing : Decreasing Int.neg := by intros; grind
+theorem strictly_decreasing : StrictlyDecreasing Int.neg := by intros; grind
+
+theorem has_fixed_point : HasFixedPoint Int.neg := ⟨0, rfl⟩
+
+-- Not proved here, though the rules may settle it: surjective
+
+end unary.int.neg

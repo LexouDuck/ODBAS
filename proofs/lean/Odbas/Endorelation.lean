@@ -1,0 +1,77 @@
+import Odbas.Basic
+
+/-! Properties of a relation `R` on a set `S`: the `endorelation` kind. -/
+
+namespace Odbas.Endorelation
+variable {S : Type u} (R : S → S → Prop)
+
+abbrev Universal : Prop := ∀ a b, R a b
+abbrev Empty : Prop := ∀ a b, ¬ R a b
+abbrev Identity : Prop := ∀ a b, R a b ↔ a = b
+abbrev AntiIdentity : Prop := ∀ a b, R a b ↔ a ≠ b
+abbrev Reflexive : Prop := ∀ a, R a a
+abbrev AntiReflexive : Prop := ∀ a, ¬ R a a
+abbrev Coreflexive : Prop := ∀ a b, R a b → a = b
+abbrev AntiCoreflexive : Prop := ∀ a b, R a b → a ≠ b
+abbrev LeftQuasiReflexive : Prop := ∀ a b, R a b → R a a
+abbrev RightQuasiReflexive : Prop := ∀ a b, R a b → R b b
+abbrev QuasiReflexive : Prop := LeftQuasiReflexive R ∧ RightQuasiReflexive R
+abbrev Symmetric : Prop := ∀ a b, R a b → R b a
+abbrev Asymmetric : Prop := ∀ a b, R a b → ¬ R b a
+abbrev AntiSymmetric : Prop := ∀ a b, R a b → R b a → a = b
+abbrev AntiAsymmetric : Prop := ∀ a b, R a b → R b a → a ≠ b
+abbrev Transitive : Prop := ∀ a b c, R a b → R b c → R a c
+abbrev AntiTransitive : Prop := ∀ a b c, R a b → R b c → ¬ R a c
+abbrev Cotransitive : Prop := ∀ a b c, R a c → R a b ∨ R b c
+abbrev QuasiTransitive : Prop :=
+  ∀ a b c, R a b → R b c → ¬ R b a → ¬ R c b → R a c ∧ ¬ R c a
+abbrev TransitivityOfIncomparability : Prop :=
+  ∀ a b c, ¬ R a b ∧ ¬ R b a → ¬ R b c ∧ ¬ R c b → ¬ R a c ∧ ¬ R c a
+abbrev WellFounded : Prop :=
+  ∀ Z : S → Prop, (∃ x, Z x) → ∃ m, Z m ∧ ∀ n, Z n → ¬ R n m
+abbrev LeftTotal : Prop := ∀ a, ∃ x, R a x
+abbrev RightTotal : Prop := ∀ a, ∃ x, R x a
+abbrev LeftUnique : Prop := ∀ a b c, R a b → R c b → a = c
+abbrev RightUnique : Prop := ∀ a b c, R a b → R a c → b = c
+abbrev LeftEuclidean : Prop := ∀ a b c, R b a → R c a → R b c
+abbrev RightEuclidean : Prop := ∀ a b c, R a b → R a c → R b c
+abbrev DownwardDirected : Prop := ∀ a b, ∃ x, R x a ∧ R x b
+abbrev Dense : Prop := ∀ a b, R a b → ∃ x, R a x ∧ R x b
+abbrev Complete : Prop := ∀ a b, a ≠ b → R a b ∨ R b a
+abbrev Comparable : Prop := ∀ a b, R a b ∨ R b a
+abbrev Incomparable : Prop := ∀ a b, ¬ (R a b ∨ R b a)
+/-- Exactly one of `a ○ b`, `b ○ a`, `a = b`. -/
+abbrev Trichotomous : Prop := ∀ a b,
+  (R a b ∧ ¬ R b a ∧ a ≠ b) ∨ (¬ R a b ∧ R b a ∧ a ≠ b) ∨ (¬ R a b ∧ ¬ R b a ∧ a = b)
+abbrev SemiRelatable1 : Prop :=
+  ∀ a b c d, R a b → R c d → R a c ∨ R a d ∨ R b c ∨ R b d
+abbrev HasIncreasingPair : Prop := ∀ x : Nat → S, ∃ i j, i < j ∧ R (x i) (x j)
+abbrev HasLeast : Prop := ∃ m, ∀ a, R m a
+abbrev HasGreatest : Prop := ∃ m, ∀ a, R a m
+abbrev SubsetsHaveLeast : Prop :=
+  ∀ Z : S → Prop, (∃ x, Z x) → ∃ m, Z m ∧ ∀ n, Z n → R m n
+
+abbrev OneToOne : Prop := LeftUnique R ∧ RightUnique R
+abbrev OneToMany : Prop := LeftUnique R ∧ ¬ RightUnique R
+abbrev ManyToOne : Prop := ¬ LeftUnique R ∧ RightUnique R
+abbrev ManyToMany : Prop := ¬ LeftUnique R ∧ ¬ RightUnique R
+abbrev Function : Prop := RightUnique R ∧ LeftTotal R
+abbrev Injection : Prop := Function R ∧ LeftUnique R
+abbrev Surjection : Prop := Function R ∧ RightTotal R
+abbrev Bijection : Prop := Injection R ∧ Surjection R
+abbrev Preorder : Prop := Reflexive R ∧ Transitive R
+abbrev LowerBounded : Prop := Preorder R ∧ HasLeast R
+abbrev UpperBounded : Prop := Preorder R ∧ HasGreatest R
+abbrev Bounded : Prop := LowerBounded R ∧ UpperBounded R
+abbrev Equivalence : Prop := Preorder R ∧ Symmetric R
+abbrev PartialOrder : Prop := Preorder R ∧ AntiSymmetric R
+abbrev StrictPartialOrder : Prop := AntiReflexive R ∧ Asymmetric R ∧ Transitive R
+abbrev StrictWeakOrder : Prop := StrictPartialOrder R ∧ TransitivityOfIncomparability R
+abbrev WeakOrder : Prop := Preorder R ∧ Comparable R
+abbrev TotalOrder : Prop := PartialOrder R ∧ Comparable R
+abbrev WellOrder : Prop := TotalOrder R ∧ SubsetsHaveLeast R
+abbrev WellQuasiOrder : Prop := Preorder R ∧ HasIncreasingPair R
+abbrev WellPartialOrder : Prop := PartialOrder R ∧ HasIncreasingPair R
+abbrev Prewellordering : Prop := WeakOrder R ∧ SubsetsHaveLeast R
+
+end Odbas.Endorelation

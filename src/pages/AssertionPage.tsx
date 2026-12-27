@@ -1,0 +1,102 @@
+import { useState } from "react";
+import { useQuery } from "../db";
+import { EVIDENCE, LANGUAGE, sourceUrl, STATUS, type Assertion, type Evidence, type Kind, type Language, type Status } from "../model";
+import { algebraHref, AlgebraLink, Loading, Mark, Missing, PropertyLink, ruleText, Sym } from "../ui";
+
+interface Head extends Partial<Assertion> { algebra_id: number; property_id: number; symbol: string; kind: Kind; name: string; definition: string | null; note: string | null }
+interface Proof { id: number; language: Language; state: "checked" | "incomplete" | "written" | "draft"; verdict: Status | null; path: string; line: number | null; end_line: number | null; axioms: string | null; updated: string | null }
+interface Premise { algebra: string; symbol: string; slug: string; name: string; status: Status; evidence: Evidence }
+
+const STATE = {
+	checked: "Checked",
+	incomplete: "Incomplete: it relies on an unproved step",
+	written: "Not machine-checked",
+	draft: "Draft, never checked; it may prove something else",
+};
+
+function Source({ id }: { id: number }) {
+	const rows = useQuery<{ source: string }>("SELECT source FROM proof_source WHERE proof_id = ?", [id]);
+	return rows ? <pre>{rows[0]?.source}</pre> : <Loading />;
+}
+
+function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) {
+	const [open, setOpen] = useState(initially);
+	return (
+		<details className={`proof ${proof.state}`} open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
+			<summary>
+				{proof.verdict && <Mark status={proof.verdict} evidence={proof.state === "checked" ? "proved" : "claimed"} />}
+				<strong>{LANGUAGE[proof.language]}</strong> <span>{STATE[proof.state]}</span>
+			</summary>
+			{open && <Source id={proof.id} />}
+			<p className="links">
+				<a href={sourceUrl(proof.path, proof.line, proof.end_line)}>{proof.path}</a>
+				{proof.updated && <span>Last changed {proof.updated}</span>}
+				{proof.axioms && <span>Axioms: {proof.axioms.replaceAll(" ", ", ")}</span>}
+			</p>
+		</details>
+	);
+}
+
+export function AssertionPage({ algebra, property }: { algebra: string; property: string }) {
+	const kind = algebra.split("/")[0];
+	const heads = useQuery<Head>(
+		`SELECT a.id AS algebra_id, p.id AS property_id, a.symbol, a.kind, p.name, p.definition, p.note, x.status, x.evidence, x.detail
+		 FROM algebra a JOIN property p ON p.kind = ? AND p.slug = ? LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
+		 WHERE a.slug = ?`, [kind, property, algebra]);
+	if (!heads) return <main><Loading /></main>;
+	if (!heads[0]) return <Missing what={`property “${property}” for “${algebra}”`} />;
+	return <Answer key={`${algebra}/${property}`} head={heads[0]} algebra={algebra} property={property} />;
+}
+
+function Answer({ head, algebra, property }: { head: Head; algebra: string; property: string }) {
+	const key = [head.algebra_id, head.property_id];
+	const proofs = useQuery<Proof>(
+		`SELECT id, language, state, verdict, path, line, end_line, axioms, updated FROM proof WHERE algebra_id = ? AND property_id = ?
+		 ORDER BY CASE state WHEN 'checked' THEN 1 WHEN 'incomplete' THEN 2 WHEN 'written' THEN 3 ELSE 4 END, language = 'lean' DESC, id`, key);
+	const rules = useQuery<{ text: string; origin: string; path: string | null; line: number | null }>(
+		"SELECT r.text, r.origin, r.path, r.line FROM derivation d JOIN rule r ON r.id = d.rule_id WHERE d.algebra_id = ? AND d.property_id = ?", key);
+	const premises = useQuery<Premise>(
+		`SELECT a.slug AS algebra, a.symbol, p.slug, p.name, x.status, x.evidence FROM derivation_premise d
+		 JOIN algebra a ON a.id = d.premise_algebra_id JOIN property p ON p.id = d.premise_property_id
+		 JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id WHERE d.algebra_id = ? AND d.property_id = ?`, key);
+	const conflicts = useQuery<{ raw: string | null; explanation: string }>(
+		"SELECT raw, explanation FROM conflict WHERE algebra_id = ? AND property_id = ?", key);
+	return (
+		<main className="text">
+			<div className="title">
+				<h1><AlgebraLink slug={algebra} symbol={head.symbol} /> <PropertyLink kind={head.kind} slug={property} name={head.name} /></h1>
+				<p className="answer">
+					<Mark status={head.status} evidence={head.evidence} />
+					{head.status ? <strong>{STATUS[head.status]}</strong> : <strong>Not known yet</strong>}
+					{head.detail && <Sym>{head.detail}</Sym>}
+				</p>
+				{head.evidence && <p>{EVIDENCE[head.evidence].meaning}</p>}
+			</div>
+			{head.definition && <p className="definition"><Sym>{head.definition}</Sym></p>}
+			{conflicts?.map((c) => <p key={c.explanation} className="todo">The tables say <code>{c.raw}</code>, which cannot be right. {c.explanation}</p>)}
+			{rules?.map((r) => (
+				<section key={r.text}>
+					<h2>Why</h2>
+					<p>
+						{r.origin === "definition" ? "By definition, " : "By the rule "}<strong>{ruleText(r.text)}</strong>
+						{r.path && <> (<a href={sourceUrl(r.path, r.line)}>proof</a>)</>}
+						{premises && premises.length > 0 && ", since:"}
+					</p>
+					<ul className="facts">
+						{premises?.map((p) => (
+							<li key={p.algebra + p.slug}>
+								<a href={algebraHref(p.algebra, p.slug)}><Mark {...p} /> <span>{p.algebra !== algebra && <Sym>{p.symbol} </Sym>}{p.name} {STATUS[p.status]}</span></a>
+							</li>
+						))}
+					</ul>
+				</section>
+			))}
+			<section>
+				<h2>Proofs</h2>
+				{!proofs ? <Loading /> : proofs.length === 0
+					? <p>{rules?.length ? "None written directly; none needed." : "None yet."}</p>
+					: proofs.map((p, i) => <ProofItem key={p.id} proof={p} open={i === 0 && p.state !== "draft"} />)}
+			</section>
+		</main>
+	);
+}

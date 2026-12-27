@@ -1,0 +1,50 @@
+import Odbas
+
+/-! (ℕ, ×) -/
+
+namespace binary.nat.mul
+open Odbas Odbas.Binary
+
+theorem closed : Closed Nat.mul := by intros; grind
+theorem left_cancellative : ¬ LeftCancellative Nat.mul := fun h => absurd (h 0 0 1) (by decide)
+theorem right_cancellative : ¬ RightCancellative Nat.mul := fun h => absurd (h 0 0 1) (by decide)
+theorem associative : Associative Nat.mul := by intros; grind
+theorem flexible : Flexible Nat.mul := by intros; grind
+theorem commutative : Commutative Nat.mul := by intros; grind
+theorem idempotent : ¬ Idempotent Nat.mul := fun h => absurd (h 2) (by decide)
+theorem unipotent : ¬ Unipotent Nat.mul := fun h => absurd (h 0 1) (by decide)
+theorem left_zeropotent : ¬ LeftZeropotent Nat.mul := fun h => absurd (h 1 0) (by decide)
+theorem right_zeropotent : ¬ RightZeropotent Nat.mul := fun h => absurd (h 1 0) (by decide)
+theorem well_defined : WellDefined Nat.mul := by intros; grind
+theorem left_unar : ¬ LeftUnar Nat.mul := fun h => absurd (h 1 0 1) (by decide)
+theorem right_unar : ¬ RightUnar Nat.mul := fun h => absurd (h 1 0 1) (by decide)
+theorem left_autodistributive : ¬ LeftAutodistributive Nat.mul :=
+  fun h => absurd (h 2 1 1) (by decide)
+theorem right_autodistributive : ¬ RightAutodistributive Nat.mul :=
+  fun h => absurd (h 2 1 1) (by decide)
+theorem left_alternative : LeftAlternative Nat.mul := by intros; grind
+theorem right_alternative : RightAlternative Nat.mul := by intros; grind
+theorem left_semimedial : LeftSemimedial Nat.mul := by intros; grind
+theorem right_semimedial : RightSemimedial Nat.mul := by intros; grind
+theorem medial : Medial Nat.mul := by intros; grind
+theorem jordan_identity : JordanIdentity Nat.mul := by intros; grind
+
+theorem unital : Unital Nat.mul :=
+  ⟨1, fun a => ⟨Nat.mul_one a, Nat.one_mul a⟩, fun y h => (Nat.mul_one y).symm.trans (h 1).2⟩
+
+theorem left_inversible : ¬ LeftInversible Nat.mul := by
+  intro ⟨e, n, h⟩
+  have ⟨b, hb⟩ := h 0
+  have e0 : 0 = e := hb
+  cases n with
+  | inl n => exact absurd ((congrArg (Nat.mul · 1) e0).trans (n 1)) (by decide)
+  | inr n => exact absurd ((congrArg (Nat.mul 1) e0).trans (n 1)) (by decide)
+
+theorem absorbant : Absorbant Nat.mul := ⟨0, fun a => ⟨Nat.mul_zero a, Nat.zero_mul a⟩⟩
+
+theorem left_divisible : ¬ LeftDivisible Nat.mul :=
+  fun h => have ⟨_, hx, _⟩ := h 0 1; absurd hx Nat.zero_ne_one
+
+-- Not proved here, though the rules may settle it: left-unital, right-unital, inversible, right-inversible, left-absorbant, right-absorbant, right-divisible
+
+end binary.nat.mul

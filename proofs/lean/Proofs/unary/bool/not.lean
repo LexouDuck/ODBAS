@@ -1,0 +1,23 @@
+import Odbas
+
+/-! (𝔹, ¬…) -/
+
+namespace unary.bool.not
+open Odbas Odbas.Unary
+
+theorem closed : Closed Bool.not := by decide
+theorem has_fixed_point : ¬ HasFixedPoint Bool.not := by decide
+theorem identity : ¬ Identity Bool.not := by decide
+theorem anti_identity : AntiIdentity Bool.not := by decide
+theorem involutive : Involutive Bool.not := by decide
+theorem idempotent : ¬ Idempotent Bool.not := by decide
+theorem unipotent : ¬ Unipotent Bool.not := by decide
+theorem well_defined : WellDefined Bool.not := by decide
+theorem injective : Injective Bool.not := by decide
+theorem surjective : Surjective Bool.not := by decide
+theorem increasing : ¬ Increasing Bool.not := by decide
+theorem strictly_increasing : ¬ StrictlyIncreasing Bool.not := by decide
+theorem decreasing : Decreasing Bool.not := by decide
+theorem strictly_decreasing : StrictlyDecreasing Bool.not := by decide
+
+end unary.bool.not

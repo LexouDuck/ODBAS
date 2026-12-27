@@ -1,0 +1,897 @@
+# Properties, as [kind.slug]. A property only applies to algebras of the same kind.
+#
+# all_of / any_of   the property is, by definition, this conjunction / disjunction.
+#                   Its value is then computed, never typed in. "!x" negates; in the
+#                   "pair" kind, "1.x" and "2.x" refer to the first and second operation.
+# definition        the formula in ordinary notation, for display.
+# note              why the definition differs from the original spreadsheet.
+
+[endorelation.universal]
+name = "universal"
+definition = "(a ○ b)"
+
+[endorelation.empty]
+name = "empty"
+definition = "¬(a ○ b)"
+
+[endorelation.identity]
+name = "identity"
+definition = "(a ○ b) ⇔ (a = b)"
+
+[endorelation.anti-identity]
+name = "anti-identity"
+definition = "(a ○ b) ⇔ (a ≠ b)"
+
+[endorelation.reflexive]
+name = "reflexive"
+definition = "(a ○ a)"
+wikipedia = "Reflexive relation"
+
+[endorelation.anti-reflexive]
+name = "anti-reflexive"
+aliases = ["irreflexive", "strict"]
+definition = "¬(a ○ a)"
+
+[endorelation.coreflexive]
+name = "coreflexive"
+definition = "(a ○ b) ⇒ (a = b)"
+
+[endorelation.anti-coreflexive]
+name = "anti-coreflexive"
+definition = "(a ○ b) ⇒ (a ≠ b)"
+
+[endorelation.quasi-reflexive]
+name = "quasi-reflexive"
+definition = "(a ○ b) ⇒ (a ○ a) ∧ (b ○ b)"
+all_of = ["left-quasi-reflexive", "right-quasi-reflexive"]
+
+[endorelation.left-quasi-reflexive]
+name = "left-quasi-reflexive"
+definition = "(a ○ b) ⇒ (a ○ a)"
+
+[endorelation.right-quasi-reflexive]
+name = "right-quasi-reflexive"
+definition = "(a ○ b) ⇒ (b ○ b)"
+
+[endorelation.symmetric]
+name = "symmetric"
+definition = "(a ○ b) ⇒ (b ○ a)"
+wikipedia = "Symmetric relation"
+
+[endorelation.asymmetric]
+name = "asymmetric"
+definition = "(a ○ b) ⇒ ¬(b ○ a)"
+wikipedia = "Asymmetric relation"
+
+[endorelation.anti-symmetric]
+name = "anti-symmetric"
+definition = "(a ○ b) ∧ (b ○ a) ⇒ (a = b)"
+wikipedia = "Antisymmetric relation"
+
+[endorelation.anti-asymmetric]
+name = "anti-asymmetric"
+definition = "(a ○ b) ∧ (b ○ a) ⇒ (a ≠ b)"
+
+[endorelation.transitive]
+name = "transitive"
+definition = "(a ○ b) ∧ (b ○ c) ⇒ (a ○ c)"
+wikipedia = "Transitive relation"
+
+[endorelation.anti-transitive]
+name = "anti-transitive"
+definition = "(a ○ b) ∧ (b ○ c) ⇒ ¬(a ○ c)"
+
+[endorelation.cotransitive]
+name = "cotransitive"
+definition = "(a ○ c) ⇒ (a ○ b) ∨ (b ○ c)"
+
+[endorelation.quasi-transitive]
+name = "quasi-transitive"
+definition = "((a ○ b) ∧ (b ○ c)) ∧ (¬(b ○ a) ∧ ¬(c ○ b)) ⇒ ((a ○ c) ∧ ¬(c ○ a))"
+
+[endorelation.transitivity-of-incomparability]
+name = "transitivity of incomparability"
+definition = "¬(a ○ b) ∧ ¬(b ○ a) ∧ ¬(b ○ c) ∧ ¬(c ○ b) ⇒ ¬(a ○ c) ∧ ¬(c ○ a)"
+note = "Was \"¬(a ○ b) ∧ ¬(b ○ c) ⇒ ¬(a ○ c)\", which is the contrapositive of cotransitive."
+
+[endorelation.well-founded]
+name = "well-founded"
+definition = "∀(Z ⊆ S | Z ≠ ∅), ∃(m ∈ Z), ∀(n ∈ Z) ¬(n ○ m)"
+note = "Was \"∃(m ∈ Z), ∀(n ∈ Z) (m ○ n)\", which says that every subset has a least element; that is now its own property."
+wikipedia = "Well-founded relation"
+
+[endorelation.left-total]
+name = "left-total"
+aliases = ["total", "serial"]
+definition = "∃(x ∈ S) (a ○ x)"
+
+[endorelation.right-total]
+name = "right-total"
+aliases = ["surjective", "inverse serial"]
+definition = "∃(x ∈ S) (x ○ a)"
+
+[endorelation.left-unique]
+name = "left-unique"
+aliases = ["injective"]
+definition = "(a ○ b) ∧ (c ○ b) ⇒ (a = c)"
+
+[endorelation.right-unique]
+name = "right-unique"
+aliases = ["univalent", "functional"]
+definition = "(a ○ b) ∧ (a ○ c) ⇒ (b = c)"
+
+[endorelation.left-euclidean]
+name = "left-euclidean"
+definition = "(b ○ a) ∧ (c ○ a) ⇒ (b ○ c)"
+wikipedia = "Euclidean relation"
+
+[endorelation.right-euclidean]
+name = "right-euclidean"
+aliases = ["euclidean"]
+definition = "(a ○ b) ∧ (a ○ c) ⇒ (b ○ c)"
+wikipedia = "Euclidean relation"
+
+[endorelation.one-to-one]
+name = "one-to-one"
+definition = "left-unique ∧ right-unique"
+all_of = ["left-unique", "right-unique"]
+
+[endorelation.one-to-many]
+name = "one-to-many"
+definition = "left-unique ∧ ¬right-unique"
+all_of = ["left-unique", "!right-unique"]
+
+[endorelation.many-to-one]
+name = "many-to-one"
+definition = "¬left-unique ∧ right-unique"
+all_of = ["!left-unique", "right-unique"]
+
+[endorelation.many-to-many]
+name = "many-to-many"
+definition = "¬left-unique ∧ ¬right-unique"
+all_of = ["!left-unique", "!right-unique"]
+
+[endorelation.function]
+name = "function"
+definition = "right-unique ∧ left-total"
+all_of = ["right-unique", "left-total"]
+
+[endorelation.injection]
+name = "injection"
+definition = "function ∧ injective"
+all_of = ["function", "left-unique"]
+
+[endorelation.surjection]
+name = "surjection"
+definition = "function ∧ surjective"
+all_of = ["function", "right-total"]
+
+[endorelation.bijection]
+name = "bijection"
+definition = "function ∧ injective ∧ surjective"
+all_of = ["injection", "surjection"]
+wikipedia = "Bijection"
+
+[endorelation.downward-directed]
+name = "downward directed"
+definition = "∃(x ∈ S) | x ○ a ∧ x ○ b"
+
+[endorelation.upward-closure]
+name = "upward closure"
+definition = "∀(p ∈ P), (a ○ p) ⇒ (p ∈ S)"
+
+[endorelation.dense]
+name = "dense"
+definition = "(a ○ b) ⇒ ∃(x ∈ S) | ((a ○ x) ∧ (x ○ b))"
+wikipedia = "Dense order"
+
+[endorelation.complete]
+name = "complete"
+aliases = ["connected"]
+definition = "(a ≠ b) ⇒ (a ○ b) ∨ (b ○ a)"
+
+[endorelation.comparable]
+name = "comparable"
+aliases = ["strongly connected"]
+definition = "(a ○ b) ∨ (b ○ a)"
+
+[endorelation.incomparable]
+name = "incomparable"
+definition = "¬((a ○ b) ∨ (b ○ a))"
+
+[endorelation.trichotomous]
+name = "trichotomous"
+definition = "(a ○ b) ⊻ (b ○ a) ⊻ (a = b)"
+todo = "x ⊻ y ⊻ z is also true when all three hold; read here as \"exactly one\"."
+
+[endorelation.compatible]
+name = "compatible"
+definition = "∀(n ∈ ℕ) ∀(μ ∈ Sⁿ→?), (a₁ ○ a'₁) ∧ … ∧ (aₙ ○ a'ₙ) ⇒ μ(a₁,…,aₙ) ○ μ(a'₁,…,a'ₙ)"
+
+[endorelation.set-like]
+name = "set-like"
+aliases = ["local"]
+definition = "the class of all x | (x ○ a) in obj(Set)"
+
+[endorelation.orderable]
+name = "orderable"
+definition = "¬(a ○ b ∧ b ○ a)"
+todo = "Same formula as asymmetric."
+
+[endorelation.pseudo-antisymmetry]
+name = "pseudo-antisymmetry"
+definition = "¬(a ○ b ∨ b ○ a) ⇒ a = b"
+todo = "Same formula as complete."
+
+[endorelation.semi-relatable-1]
+name = "semi-relatable 1"
+definition = "(a ○ b) ∧ (c ○ d) ⇒ (a ○ c) ∨ (a ○ d) ∨ (b ○ c) ∨ (b ○ d)"
+todo = "Name to be confirmed."
+
+[endorelation.semi-relatable-2]
+name = "semi-relatable 2"
+definition = "(a ○ b ○ c) ⇒ (a ○ d) ∨ (b ○ d) ∨ (c ○ d)"
+todo = "(a ○ b ○ c) needs parentheses: a ○ b ∧ b ○ c?"
+
+[endorelation.has-increasing-pair]
+name = "has increasing pair"
+definition = "∀(x₀,x₁,x₂,… ∈ S) ∀(i,j ∈ ℕ) (i < j) ⇒ (xᵢ < xⱼ)"
+todo = "Name to be confirmed."
+
+[endorelation.preorder]
+name = "preorder"
+aliases = ["quasi-order", "dependency"]
+definition = "reflexive ∧ transitive"
+all_of = ["reflexive", "transitive"]
+wikipedia = "Preorder"
+
+[endorelation.lower-bounded]
+name = "lower-bounded"
+aliases = ["has least"]
+definition = "reflexive ∧ transitive ∧ ∃(m ∈ S) ∀(a ∈ S) (m ○ a)"
+all_of = ["preorder", "has-least"]
+note = "Was \"reflexive ∧ transitive ∧ right-total\"; right-total already follows from reflexive."
+
+[endorelation.upper-bounded]
+name = "upper-bounded"
+aliases = ["has greatest"]
+definition = "reflexive ∧ transitive ∧ ∃(m ∈ S) ∀(a ∈ S) (a ○ m)"
+all_of = ["preorder", "has-greatest"]
+note = "Was \"reflexive ∧ transitive ∧ left-total\"; left-total already follows from reflexive."
+
+[endorelation.bounded]
+name = "bounded"
+definition = "reflexive ∧ transitive ∧ left-total ∧ right-total"
+all_of = ["lower-bounded", "upper-bounded"]
+
+[endorelation.equivalence]
+name = "equivalence"
+definition = "reflexive ∧ symmetric ∧ transitive"
+all_of = ["preorder", "symmetric"]
+wikipedia = "Equivalence relation"
+
+[endorelation.tolerance]
+name = "tolerance"
+definition = "reflexive ∧ symmetric ∧ compatible"
+all_of = ["reflexive", "symmetric", "compatible"]
+wikipedia = "Tolerance relation"
+
+[endorelation.congruence]
+name = "congruence"
+definition = "reflexive ∧ symmetric ∧ transitive ∧ compatible"
+all_of = ["equivalence", "compatible"]
+wikipedia = "Congruence relation"
+
+[endorelation.partial-order]
+name = "partial order"
+definition = "reflexive ∧ anti-symmetric ∧ transitive"
+all_of = ["preorder", "anti-symmetric"]
+wikipedia = "Partially ordered set"
+
+[endorelation.strict-partial-order]
+name = "strict partial order"
+definition = "irreflexive ∧ asymmetric ∧ transitive"
+all_of = ["anti-reflexive", "asymmetric", "transitive"]
+
+[endorelation.strict-weak-order]
+name = "strict weak order"
+definition = "irreflexive ∧ asymmetric ∧ transitive ∧ transitivity of incomparability"
+all_of = ["strict-partial-order", "transitivity-of-incomparability"]
+wikipedia = "Weak ordering"
+
+[endorelation.weak-order]
+name = "weak order"
+aliases = ["total preorder"]
+definition = "reflexive ∧ transitive ∧ comparable"
+all_of = ["preorder", "comparable"]
+wikipedia = "Weak ordering"
+
+[endorelation.total-order]
+name = "total order"
+aliases = ["linear order"]
+definition = "reflexive ∧ anti-symmetric ∧ transitive ∧ comparable"
+all_of = ["partial-order", "comparable"]
+wikipedia = "Total order"
+
+[endorelation.semiorder]
+name = "semiorder"
+definition = "reflexive ∧ anti-symmetric ∧ transitive ∧ semi-relatable"
+todo = "A semiorder is irreflexive, so \"reflexive\" looks wrong here."
+wikipedia = "Semiorder"
+
+[endorelation.well-order]
+name = "well-order"
+definition = "total order ∧ every subset has a least element"
+all_of = ["total-order", "subsets-have-least"]
+note = "Was \"total order ∧ lower-bounded\", which [0;1] satisfies."
+wikipedia = "Well-order"
+
+[endorelation.well-quasi-order]
+name = "well-quasi-order"
+definition = "reflexive ∧ transitive ∧ has increasing pair"
+all_of = ["preorder", "has-increasing-pair"]
+wikipedia = "Well-quasi-ordering"
+
+[endorelation.well-partial-order]
+name = "well-partial-order"
+definition = "partial order ∧ has increasing pair"
+all_of = ["partial-order", "has-increasing-pair"]
+
+[endorelation.prewellordering]
+name = "prewellordering"
+definition = "reflexive ∧ transitive ∧ comparable ∧ every subset has a least element"
+all_of = ["weak-order", "subsets-have-least"]
+note = "Was the same formula as weak order."
+wikipedia = "Prewellordering"
+
+[endorelation.has-least]
+name = "has least element"
+definition = "∃(m ∈ S) ∀(a ∈ S) (m ○ a)"
+
+[endorelation.has-greatest]
+name = "has greatest element"
+definition = "∃(m ∈ S) ∀(a ∈ S) (a ○ m)"
+
+[endorelation.subsets-have-least]
+name = "every subset has a least element"
+definition = "∀(Z ⊆ S | Z ≠ ∅), ∃(m ∈ Z), ∀(n ∈ Z) (m ○ n)"
+
+[unary.closed]
+name = "closed"
+definition = "∃(x ∈ S), f(a) = x"
+
+[unary.has-fixed-point]
+name = "has fixed point"
+definition = "∃(x ∈ S), f(x) = x"
+wikipedia = "Fixed point (mathematics)"
+
+[unary.identity]
+name = "identity"
+definition = "f(a) = a"
+
+[unary.anti-identity]
+name = "anti-identity"
+definition = "f(a) ≠ a"
+
+[unary.involutive]
+name = "involutive"
+aliases = ["self-inverse"]
+definition = "f(f(a)) = a"
+wikipedia = "Involution (mathematics)"
+
+[unary.idempotent]
+name = "idempotent"
+definition = "f(f(a)) = f(a)"
+wikipedia = "Idempotence"
+
+[unary.unipotent]
+name = "unipotent"
+definition = "f(f(a)) = f(f(b))"
+
+[unary.nilpotent]
+name = "nilpotent"
+definition = "∃(n ∈ ℕ), fⁿ(a) = f(a)"
+todo = "fⁿ(a) = f(a) is not nilpotency (that would be fⁿ(a) = 0); it reads like \"f has finite order or index\"."
+
+[unary.well-defined]
+name = "well-defined"
+definition = "a = b ⇒ f(a) = f(b)"
+
+[unary.injective]
+name = "injective"
+definition = "a ≠ b ⇒ f(a) ≠ f(b)"
+wikipedia = "Injective function"
+
+[unary.surjective]
+name = "surjective"
+definition = "∃(x ∈ S), f(x) = a"
+wikipedia = "Surjective function"
+
+[unary.bijective]
+name = "bijective"
+definition = "injective ∧ surjective"
+all_of = ["injective", "surjective"]
+wikipedia = "Bijection"
+
+[unary.increasing]
+name = "increasing"
+aliases = ["weakly increasing"]
+definition = "a ≤ b ⇒ f(a) ≤ f(b)"
+
+[unary.strictly-increasing]
+name = "strictly increasing"
+definition = "a < b ⇒ f(a) < f(b)"
+
+[unary.decreasing]
+name = "decreasing"
+aliases = ["weakly decreasing"]
+definition = "a ≤ b ⇒ f(a) ≥ f(b)"
+
+[unary.strictly-decreasing]
+name = "strictly decreasing"
+definition = "a < b ⇒ f(a) > f(b)"
+
+[unary.monotonic]
+name = "monotonic"
+aliases = ["weakly monotonic"]
+definition = "increasing ∨ decreasing"
+any_of = ["increasing", "decreasing"]
+wikipedia = "Monotonic function"
+
+[unary.strictly-monotonic]
+name = "strictly monotonic"
+definition = "strictly increasing ∨ strictly decreasing"
+any_of = ["strictly-increasing", "strictly-decreasing"]
+
+[unary.continuous]
+name = "continuous"
+definition = "f ∈ C(S,S)"
+wikipedia = "Continuous function"
+
+[unary.differentiable]
+name = "differentiable"
+definition = "∃(f'(x) ∈ S→S), f'(x) = lim[a→x] (f(a) - f(x)) / (a - x)"
+wikipedia = "Differentiable function"
+
+[unary.continuously-differentiable]
+name = "continuously differentiable"
+definition = "f ∈ C¹(S,S)"
+
+[unary.vertically-asymptotic]
+name = "vertically asymptotic"
+definition = "lim[x→a±] f(x) = ±∞"
+
+[unary.horizontally-asymptotic]
+name = "horizontally asymptotic"
+definition = "lim[x→±∞] f(x) = y"
+
+[unary.obliquely-asymptotic]
+name = "obliquely asymptotic"
+definition = "lim[x→±∞] f(x) = m·x+n"
+
+[binary.closed]
+name = "closed"
+aliases = ["total"]
+definition = "a ○ b = c"
+
+[binary.unital]
+name = "unital"
+aliases = ["has neutral", "has identity"]
+definition = "∃!(e ∈ S), a ○ e = a = e ○ a"
+wikipedia = "Identity element"
+
+[binary.left-unital]
+name = "left-unital"
+aliases = ["has left-identity"]
+definition = "∃!(e ∈ S), e ○ a = a"
+
+[binary.right-unital]
+name = "right-unital"
+aliases = ["has right-identity"]
+definition = "∃!(e ∈ S), a ○ e = a"
+
+[binary.inversible]
+name = "inversible"
+aliases = ["has inverse"]
+definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e = a⁻¹ ○ a"
+wikipedia = "Inverse element"
+
+[binary.left-inversible]
+name = "left-inversible"
+aliases = ["has left-inverse"]
+definition = "∃(a⁻¹ ∈ S), a⁻¹ ○ a = e"
+
+[binary.right-inversible]
+name = "right-inversible"
+aliases = ["has right-inverse"]
+definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e"
+
+[binary.cancellative]
+name = "cancellative"
+definition = "a ○ b = a ○ c ⇒ b = c ∧ b ○ a = c ○ a ⇒ b = c"
+all_of = ["left-cancellative", "right-cancellative"]
+wikipedia = "Cancellation property"
+
+[binary.left-cancellative]
+name = "left-cancellative"
+definition = "a ○ b = a ○ c ⇒ b = c"
+
+[binary.right-cancellative]
+name = "right-cancellative"
+definition = "b ○ a = c ○ a ⇒ b = c"
+
+[binary.associative]
+name = "associative"
+definition = "(a ○ b) ○ c = a ○ (b ○ c)"
+wikipedia = "Associative property"
+
+[binary.flexible]
+name = "flexible"
+definition = "(a ○ b) ○ a = a ○ (b ○ a)"
+wikipedia = "Flexible algebra"
+
+[binary.commutative]
+name = "commutative"
+definition = "a ○ b = b ○ a"
+wikipedia = "Commutative property"
+
+[binary.anticommutative]
+name = "anticommutative"
+definition = "a ○ b = (b ○ a)⁻¹"
+todo = "⁻¹ is not defined by ○ alone: on (ℤ,−) the table uses the additive inverse. Needs a second operation, so it belongs with the pair properties."
+
+[binary.left-anticommutative]
+name = "left-anticommutative"
+definition = "a ○ b = b⁻¹ ○ a"
+todo = "⁻¹ is not defined by ○ alone: on (ℤ,−) the table uses the additive inverse. Needs a second operation, so it belongs with the pair properties."
+
+[binary.right-anticommutative]
+name = "right-anticommutative"
+definition = "a ○ b = b ○ a⁻¹"
+todo = "⁻¹ is not defined by ○ alone: on (ℤ,−) the table uses the additive inverse. Needs a second operation, so it belongs with the pair properties."
+
+[binary.absorbant]
+name = "absorbant"
+aliases = ["annihilant"]
+definition = "∃(z ∈ S), a ○ z = z = z ○ a"
+wikipedia = "Absorbing element"
+
+[binary.left-absorbant]
+name = "left-absorbant"
+aliases = ["left-annihilant"]
+definition = "∃(z ∈ S), z ○ a = z"
+
+[binary.right-absorbant]
+name = "right-absorbant"
+aliases = ["right-annihilant"]
+definition = "∃(z ∈ S), a ○ z = z"
+
+[binary.idempotent]
+name = "idempotent"
+definition = "a ○ a = a"
+wikipedia = "Idempotence"
+
+[binary.unipotent]
+name = "unipotent"
+definition = "a ○ a = b ○ b"
+
+[binary.nilpotent]
+name = "nilpotent"
+definition = "∃(n ∈ ℕ), aⁿ = e"
+
+[binary.zeropotent]
+name = "zeropotent"
+definition = "b ○ (a ○ a) = (a ○ a) = (a ○ a) ○ b"
+all_of = ["left-zeropotent", "right-zeropotent"]
+
+[binary.left-zeropotent]
+name = "left-zeropotent"
+definition = "b ○ (a ○ a) = (a ○ a)"
+
+[binary.right-zeropotent]
+name = "right-zeropotent"
+definition = "(a ○ a) ○ b = (a ○ a)"
+
+[binary.well-defined]
+name = "well-defined"
+definition = "(a = c ∧ b = d) ⇒ (a ○ b = c ○ d)"
+
+[binary.unar]
+name = "unar"
+definition = "a ○ b = a ○ c ∧ b ○ a = c ○ a"
+all_of = ["left-unar", "right-unar"]
+
+[binary.left-unar]
+name = "left-unar"
+definition = "a ○ b = a ○ c"
+
+[binary.right-unar]
+name = "right-unar"
+definition = "b ○ a = c ○ a"
+
+[binary.autodistributive]
+name = "autodistributive"
+definition = "a ○ (b ○ c) = (a ○ b) ○ (a ○ c) ∧ (b ○ c) ○ a = (b ○ a) ○ (c ○ a)"
+all_of = ["left-autodistributive", "right-autodistributive"]
+
+[binary.left-autodistributive]
+name = "left-autodistributive"
+definition = "a ○ (b ○ c) = (a ○ b) ○ (a ○ c)"
+
+[binary.right-autodistributive]
+name = "right-autodistributive"
+definition = "(b ○ c) ○ a = (b ○ a) ○ (c ○ a)"
+
+[binary.alternative]
+name = "alternative"
+definition = "(a ○ a) ○ b = a ○ (a ○ b) ∧ (b ○ a) ○ a = b ○ (a ○ a)"
+all_of = ["left-alternative", "right-alternative"]
+wikipedia = "Alternative algebra"
+
+[binary.left-alternative]
+name = "left-alternative"
+definition = "(a ○ a) ○ b = a ○ (a ○ b)"
+
+[binary.right-alternative]
+name = "right-alternative"
+definition = "(b ○ a) ○ a = b ○ (a ○ a)"
+
+[binary.semimedial]
+name = "semimedial"
+definition = "(a ○ a) ○ (b ○ c) = (a ○ b) ○ (a ○ c) ∧ (b ○ c) ○ (a ○ a) = (b ○ a) ○ (c ○ a)"
+all_of = ["left-semimedial", "right-semimedial"]
+
+[binary.left-semimedial]
+name = "left-semimedial"
+definition = "(a ○ a) ○ (b ○ c) = (a ○ b) ○ (a ○ c)"
+
+[binary.right-semimedial]
+name = "right-semimedial"
+definition = "(b ○ c) ○ (a ○ a) = (b ○ a) ○ (c ○ a)"
+
+[binary.medial]
+name = "medial"
+definition = "(a ○ b) ○ (c ○ d) = (a ○ c) ○ (b ○ d)"
+wikipedia = "Medial magma"
+
+[binary.jordan-identity]
+name = "jordan identity"
+definition = "(a ○ b) ○ (a ○ a) = a ○ (b ○ (a ○ a))"
+wikipedia = "Jordan algebra"
+
+[binary.divisible]
+name = "divisible"
+definition = "∃!(x ∈ S), x ○ a = b ∧ ∃!(y ∈ S), a ○ y = b"
+all_of = ["left-divisible", "right-divisible"]
+
+[binary.left-divisible]
+name = "left-divisible"
+definition = "∃!(x ∈ S), x ○ a = b"
+
+[binary.right-divisible]
+name = "right-divisible"
+definition = "∃!(y ∈ S), a ○ y = b"
+
+[binary.partial-magma]
+name = "partial magma"
+definition = "⊤"
+all_of = []
+
+[binary.semigroupoid]
+name = "semigroupoid"
+definition = "associative"
+all_of = ["associative"]
+
+[binary.small-category]
+name = "small category"
+definition = "associative ∧ unital"
+all_of = ["associative", "unital"]
+wikipedia = "Category (mathematics)"
+
+[binary.groupoid]
+name = "groupoid"
+definition = "associative ∧ unital ∧ inversible"
+all_of = ["associative", "unital", "inversible"]
+note = "Was \"associative ∧ unital ∧ cancellative\", which only suffices on finite sets."
+wikipedia = "Groupoid"
+
+[binary.commutative-groupoid]
+name = "commutative groupoid"
+definition = "groupoid ∧ commutative"
+all_of = ["groupoid", "commutative"]
+
+[binary.magma]
+name = "magma"
+definition = "total"
+all_of = ["closed"]
+wikipedia = "Magma (algebra)"
+
+[binary.commutative-magma]
+name = "commutative magma"
+definition = "total ∧ commutative"
+all_of = ["magma", "commutative"]
+
+[binary.quasigroup]
+name = "quasigroup"
+definition = "total ∧ divisible"
+all_of = ["magma", "divisible"]
+note = "Was \"total ∧ cancellative\", which only suffices on finite sets: (ℕ,+) is cancellative but not a quasigroup."
+wikipedia = "Quasigroup"
+
+[binary.commutative-quasigroup]
+name = "commutative quasigroup"
+definition = "quasigroup ∧ commutative"
+all_of = ["quasigroup", "commutative"]
+
+[binary.associative-quasigroup]
+name = "associative quasigroup"
+definition = "quasigroup ∧ associative"
+all_of = ["quasigroup", "associative"]
+
+[binary.commutative-associative-quasigroup]
+name = "commutative-associative quasigroup"
+definition = "quasigroup ∧ associative ∧ commutative"
+all_of = ["quasigroup", "associative", "commutative"]
+
+[binary.unital-magma]
+name = "unital magma"
+definition = "total ∧ unital"
+all_of = ["magma", "unital"]
+
+[binary.commutative-unital-magma]
+name = "commutative unital magma"
+definition = "total ∧ unital ∧ commutative"
+all_of = ["unital-magma", "commutative"]
+
+[binary.loop]
+name = "loop"
+definition = "quasigroup ∧ unital"
+all_of = ["quasigroup", "unital"]
+note = "Was \"total ∧ unital ∧ cancellative\"; see quasigroup."
+wikipedia = "Quasigroup"
+
+[binary.commutative-loop]
+name = "commutative loop"
+definition = "loop ∧ commutative"
+all_of = ["loop", "commutative"]
+
+[binary.semigroup]
+name = "semigroup"
+definition = "total ∧ associative"
+all_of = ["magma", "associative"]
+wikipedia = "Semigroup"
+
+[binary.commutative-semigroup]
+name = "commutative semigroup"
+definition = "total ∧ associative ∧ commutative"
+all_of = ["semigroup", "commutative"]
+
+[binary.monoid]
+name = "monoid"
+definition = "total ∧ associative ∧ unital"
+all_of = ["semigroup", "unital"]
+wikipedia = "Monoid"
+
+[binary.commutative-monoid]
+name = "commutative monoid"
+definition = "total ∧ associative ∧ unital ∧ commutative"
+all_of = ["monoid", "commutative"]
+
+[binary.group]
+name = "group"
+definition = "total ∧ associative ∧ unital ∧ inversible"
+all_of = ["monoid", "inversible"]
+note = "Was \"total ∧ associative ∧ unital ∧ cancellative\", which made (ℕ,+) a group."
+wikipedia = "Group (mathematics)"
+
+[binary.commutative-group]
+name = "commutative group"
+aliases = ["abelian group"]
+definition = "group ∧ commutative"
+all_of = ["group", "commutative"]
+wikipedia = "Abelian group"
+
+[nary.closed]
+name = "closed"
+aliases = ["total"]
+definition = "○ a₀,a₁,…,aₙ = b"
+
+[nary.unital]
+name = "unital"
+aliases = ["has neutral", "has identity"]
+
+[nary.inversible]
+name = "inversible"
+aliases = ["has inverse"]
+
+[nary.cancellative]
+name = "cancellative"
+
+[nary.associative]
+name = "associative"
+
+[nary.flexible]
+name = "flexible"
+
+[nary.commutative]
+name = "commutative"
+
+[nary.anticommutative]
+name = "anticommutative"
+
+[nary.absorbant]
+name = "absorbant"
+aliases = ["annihilant"]
+
+[nary.idempotent]
+name = "idempotent"
+
+[pair.left-distributive]
+name = "left distributive"
+definition = "a ⊗ (b ⊕ c) = (a ⊗ b) ⊕ (a ⊗ c)"
+
+[pair.right-distributive]
+name = "right distributive"
+definition = "(b ⊕ c) ⊗ a = (b ⊗ a) ⊕ (c ⊗ a)"
+
+[pair.distributive]
+name = "distributive"
+definition = "left-distributive ∧ right-distributive"
+all_of = ["left-distributive", "right-distributive"]
+wikipedia = "Distributive property"
+
+[pair.absorptive]
+name = "absorptive"
+definition = "a ⊕ (a ⊗ b) = a ∧ a ⊗ (a ⊕ b) = a"
+wikipedia = "Absorption law"
+
+[pair.annihilating]
+name = "annihilating"
+definition = "∃(z ∈ S), (z ⊕ a = a = a ⊕ z) ∧ (z ⊗ a = z = a ⊗ z)"
+
+[pair.non-zero-inversible]
+name = "non-zero inversible"
+definition = "∃(z,e ∈ S) z ≠ e, z neutral for ⊕, e neutral for ⊗, a ≠ z ⇒ ∃(b ∈ S) a ⊗ b = e = b ⊗ a"
+
+[pair.semiring]
+name = "semiring"
+definition = "(S,⊕) commutative monoid ∧ (S,⊗) monoid ∧ distributive ∧ annihilating"
+all_of = ["1.commutative-monoid", "2.monoid", "distributive", "annihilating"]
+wikipedia = "Semiring"
+
+[pair.ring]
+name = "ring"
+definition = "(S,⊕) commutative group ∧ (S,⊗) monoid ∧ distributive"
+all_of = ["1.commutative-group", "2.monoid", "distributive"]
+wikipedia = "Ring (mathematics)"
+
+[pair.commutative-ring]
+name = "commutative ring"
+definition = "ring ∧ (S,⊗) commutative"
+all_of = ["ring", "2.commutative"]
+wikipedia = "Commutative ring"
+
+[pair.division-ring]
+name = "division ring"
+aliases = ["skew field"]
+definition = "ring ∧ non-zero inversible"
+all_of = ["ring", "non-zero-inversible"]
+wikipedia = "Division ring"
+
+[pair.field]
+name = "field"
+definition = "commutative ring ∧ non-zero inversible"
+all_of = ["commutative-ring", "non-zero-inversible"]
+wikipedia = "Field (mathematics)"
+
+[pair.lattice]
+name = "lattice"
+definition = "(S,⊕) commutative semigroup ∧ (S,⊗) commutative semigroup ∧ absorptive"
+all_of = ["1.commutative-semigroup", "2.commutative-semigroup", "absorptive"]
+wikipedia = "Lattice (order)"
+
+[pair.distributive-lattice]
+name = "distributive lattice"
+definition = "lattice ∧ distributive"
+all_of = ["lattice", "distributive"]
+wikipedia = "Distributive lattice"
