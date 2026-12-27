@@ -493,18 +493,18 @@ definition = "∃!(e ∈ S), a ○ e = a"
 
 [binary.inversible]
 name = "inversible"
-aliases = ["has inverse"]
+aliases = ["has inverse", "invertible"]
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e = a⁻¹ ○ a"
 wikipedia = "Inverse element"
 
 [binary.left-inversible]
 name = "left-inversible"
-aliases = ["has left-inverse"]
+aliases = ["has left-inverse", "left-invertible"]
 definition = "∃(a⁻¹ ∈ S), a⁻¹ ○ a = e"
 
 [binary.right-inversible]
 name = "right-inversible"
-aliases = ["has right-inverse"]
+aliases = ["has right-inverse", "right-invertible"]
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e"
 
 [binary.cancellative]
@@ -553,18 +553,18 @@ todo = "⁻¹ is not defined by ○ alone: on (ℤ,−) the table uses the addit
 
 [binary.absorbant]
 name = "absorbant"
-aliases = ["annihilant"]
+aliases = ["annihilant", "absorbing"]
 definition = "∃(z ∈ S), a ○ z = z = z ○ a"
 wikipedia = "Absorbing element"
 
 [binary.left-absorbant]
 name = "left-absorbant"
-aliases = ["left-annihilant"]
+aliases = ["left-annihilant", "left-absorbing"]
 definition = "∃(z ∈ S), z ○ a = z"
 
 [binary.right-absorbant]
 name = "right-absorbant"
-aliases = ["right-annihilant"]
+aliases = ["right-annihilant", "right-absorbing"]
 definition = "∃(z ∈ S), a ○ z = z"
 
 [binary.idempotent]
@@ -612,15 +612,18 @@ definition = "b ○ a = c ○ a"
 
 [binary.autodistributive]
 name = "autodistributive"
+aliases = ["self-distributive"]
 definition = "a ○ (b ○ c) = (a ○ b) ○ (a ○ c) ∧ (b ○ c) ○ a = (b ○ a) ○ (c ○ a)"
 all_of = ["left-autodistributive", "right-autodistributive"]
 
 [binary.left-autodistributive]
 name = "left-autodistributive"
+aliases = ["left-self-distributive"]
 definition = "a ○ (b ○ c) = (a ○ b) ○ (a ○ c)"
 
 [binary.right-autodistributive]
 name = "right-autodistributive"
+aliases = ["right-self-distributive"]
 definition = "(b ○ c) ○ a = (b ○ a) ○ (c ○ a)"
 
 [binary.alternative]
@@ -803,7 +806,7 @@ aliases = ["has neutral", "has identity"]
 
 [nary.inversible]
 name = "inversible"
-aliases = ["has inverse"]
+aliases = ["has inverse", "invertible"]
 
 [nary.cancellative]
 name = "cancellative"
@@ -822,7 +825,7 @@ name = "anticommutative"
 
 [nary.absorbant]
 name = "absorbant"
-aliases = ["annihilant"]
+aliases = ["annihilant", "absorbing"]
 
 [nary.idempotent]
 name = "idempotent"
