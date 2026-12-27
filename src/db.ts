@@ -12,11 +12,16 @@ function connect(): Promise<WorkerHttpvfs> {
 	connection ??= createDbWorker(
 		[{
 			from: "inline",
+			// The database as a single chunk, numbered 0. The simpler "full" mode asks the server for
+			// the length of the file, and fails when the answer is about a compressed version of it,
+			// as it is on GitHub Pages. This mode lets us give the length.
 			config: {
-				serverMode: "full",
-				url: new URL("odbas.db", document.baseURI).href,
+				serverMode: "chunked",
+				urlPrefix: new URL(`odbas.db?v=${__DB_VERSION__}&chunk=`, document.baseURI).href,
+				suffixLength: 1,
+				serverChunkSize: __DB_SIZE__,
+				databaseLengthBytes: __DB_SIZE__,
 				requestChunkSize: 4096, // = PRAGMA page_size in tools/schema.sql
-				cacheBust: __DB_VERSION__,
 			},
 		}],
 		new URL(workerUrl, document.baseURI).href,
