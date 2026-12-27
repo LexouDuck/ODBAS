@@ -1,0 +1,75 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.NormNum
+import Odbas.Generic
+
+/-! (ℝ, −) -/
+
+namespace binary.real.sub
+open Odbas
+
+theorem closed : Binary.Closed ((· - ·) : ℝ → ℝ → ℝ) := Generic.sub_closed
+
+theorem left_unital : ¬ Binary.LeftUnital ((· - ·) : ℝ → ℝ → ℝ) :=
+  Generic.sub_not_leftUnital (x := 1) (by norm_num)
+
+theorem right_unital : Binary.RightUnital ((· - ·) : ℝ → ℝ → ℝ) := Generic.sub_rightUnital
+
+theorem inversible : Binary.Inversible ((· - ·) : ℝ → ℝ → ℝ) := Generic.sub_inversible
+
+theorem associative : ¬ Binary.Associative ((· - ·) : ℝ → ℝ → ℝ) :=
+  Generic.sub_not_associative (x := 1) (by norm_num)
+
+theorem flexible : ¬ Binary.Flexible ((· - ·) : ℝ → ℝ → ℝ) :=
+  Generic.sub_not_flexible (x := 1) (by norm_num)
+
+theorem commutative : ¬ Binary.Commutative ((· - ·) : ℝ → ℝ → ℝ) :=
+  Generic.sub_not_commutative (x := 1) (by norm_num)
+
+theorem left_absorbant : ¬ Binary.LeftAbsorbant ((· - ·) : ℝ → ℝ → ℝ) :=
+  Generic.sub_not_leftAbsorbant one_ne_zero
+
+theorem right_absorbant : ¬ Binary.RightAbsorbant ((· - ·) : ℝ → ℝ → ℝ) :=
+  Generic.sub_not_rightAbsorbant one_ne_zero
+
+theorem idempotent : ¬ Binary.Idempotent ((· - ·) : ℝ → ℝ → ℝ) :=
+  Generic.sub_not_idempotent one_ne_zero
+
+theorem unipotent : Binary.Unipotent ((· - ·) : ℝ → ℝ → ℝ) := Generic.sub_unipotent
+
+theorem left_zeropotent : ¬ Binary.LeftZeropotent ((· - ·) : ℝ → ℝ → ℝ) :=
+  Generic.sub_not_leftZeropotent one_ne_zero
+
+theorem right_zeropotent : ¬ Binary.RightZeropotent ((· - ·) : ℝ → ℝ → ℝ) :=
+  Generic.sub_not_rightZeropotent one_ne_zero
+
+theorem well_defined : Binary.WellDefined ((· - ·) : ℝ → ℝ → ℝ) := Generic.sub_wellDefined
+
+theorem left_unar : ¬ Binary.LeftUnar ((· - ·) : ℝ → ℝ → ℝ) :=
+  Generic.sub_not_leftUnar one_ne_zero
+
+theorem right_unar : ¬ Binary.RightUnar ((· - ·) : ℝ → ℝ → ℝ) :=
+  Generic.sub_not_rightUnar one_ne_zero
+
+theorem left_autodistributive : ¬ Binary.LeftAutodistributive ((· - ·) : ℝ → ℝ → ℝ) :=
+  Generic.sub_not_leftAutodistributive one_ne_zero
+
+theorem right_autodistributive : ¬ Binary.RightAutodistributive ((· - ·) : ℝ → ℝ → ℝ) :=
+  Generic.sub_not_rightAutodistributive one_ne_zero
+
+theorem left_alternative : ¬ Binary.LeftAlternative ((· - ·) : ℝ → ℝ → ℝ) :=
+  Generic.sub_not_leftAlternative (x := 1) (by norm_num)
+
+theorem right_alternative : ¬ Binary.RightAlternative ((· - ·) : ℝ → ℝ → ℝ) :=
+  Generic.sub_not_rightAlternative (x := 1) (by norm_num)
+
+theorem medial : Binary.Medial ((· - ·) : ℝ → ℝ → ℝ) := Generic.sub_medial
+
+theorem jordan_identity : Binary.JordanIdentity ((· - ·) : ℝ → ℝ → ℝ) :=
+  Generic.sub_jordanIdentity
+
+theorem left_divisible : Binary.LeftDivisible ((· - ·) : ℝ → ℝ → ℝ) := Generic.sub_leftDivisible
+
+theorem right_divisible : Binary.RightDivisible ((· - ·) : ℝ → ℝ → ℝ) :=
+  Generic.sub_rightDivisible
+
+end binary.real.sub

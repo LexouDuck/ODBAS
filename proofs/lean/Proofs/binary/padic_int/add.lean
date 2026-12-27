@@ -1,0 +1,55 @@
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.Tactic.NormNum
+import Odbas.Generic
+
+/-! (ℤₚ, +) -/
+
+namespace binary.padic_int.add
+open Odbas
+variable (p : ℕ) [Fact p.Prime]
+set_option linter.unusedSectionVars false
+
+theorem closed : Binary.Closed ((· + ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.add_closed
+
+theorem unital : Binary.Unital ((· + ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.add_unital
+
+theorem inversible : Binary.Inversible ((· + ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.add_inversible
+
+theorem left_cancellative :
+    Binary.LeftCancellative ((· + ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.add_left_cancellative
+
+theorem associative : Binary.Associative ((· + ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.add_associative
+
+theorem commutative : Binary.Commutative ((· + ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.add_commutative
+
+theorem left_absorbant :
+    ¬ Binary.LeftAbsorbant ((· + ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.add_not_leftAbsorbant one_ne_zero
+
+theorem idempotent : ¬ Binary.Idempotent ((· + ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.add_not_idempotent one_ne_zero
+
+theorem unipotent : ¬ Binary.Unipotent ((· + ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.add_not_unipotent (x := 1) (by norm_num)
+
+theorem left_zeropotent :
+    ¬ Binary.LeftZeropotent ((· + ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.add_not_leftZeropotent one_ne_zero
+
+theorem well_defined : Binary.WellDefined ((· + ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.add_wellDefined
+
+theorem left_unar : ¬ Binary.LeftUnar ((· + ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.add_not_leftUnar one_ne_zero
+
+theorem left_autodistributive :
+    ¬ Binary.LeftAutodistributive ((· + ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.add_not_leftAutodistributive one_ne_zero
+
+end binary.padic_int.add

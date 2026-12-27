@@ -1,0 +1,29 @@
+import Mathlib.Data.ZMod.Basic
+import Odbas.Generic
+
+/-! (𝔽ₙ, +, ×) -/
+
+namespace pair.zmod.add_mul
+open Odbas
+variable (n : ℕ) [NeZero n]
+set_option linter.unusedSectionVars false
+
+theorem left_distributive : Pair.LeftDistributive ((· + ·) : ZMod n → ZMod n → ZMod n) (· * ·) :=
+  Generic.distributive_left
+
+theorem right_distributive :
+    Pair.RightDistributive ((· + ·) : ZMod n → ZMod n → ZMod n) (· * ·) :=
+  Generic.distributive_right
+
+theorem absorptive :
+    ¬ ∀ (n : ℕ) [NeZero n], Pair.Absorptive ((· + ·) : ZMod n → ZMod n → ZMod n) (· * ·) :=
+  fun h => absurd (h 3) (by decide)
+
+theorem annihilating : Pair.Annihilating ((· + ·) : ZMod n → ZMod n → ZMod n) (· * ·) :=
+  Generic.annihilating
+
+theorem non_zero_inversible :
+    ¬ ∀ (n : ℕ) [NeZero n], Pair.NonZeroInversible ((· + ·) : ZMod n → ZMod n → ZMod n) (· * ·) :=
+  fun h => absurd (h 4) (by decide)
+
+end pair.zmod.add_mul
