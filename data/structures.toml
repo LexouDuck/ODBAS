@@ -291,7 +291,9 @@ kind = "set"
 cardinality = "n"
 cardinality_class = "finite"
 parameters = ["n ≥ 1"]
+lean_parameters = "(n : ℕ) [NeZero n]"
 wikipedia = "Cyclic group"
+lean_imports = ["Mathlib.Data.ZMod.Basic"]
 
 [alternating]
 symbol = "Aₙ"
