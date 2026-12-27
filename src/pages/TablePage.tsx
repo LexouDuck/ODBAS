@@ -13,7 +13,7 @@ export function KindTabs({ page, kind }: { page: string; kind: Kind }) {
 		<nav className="kinds" aria-label="Kinds of operation">
 			{(Object.keys(KINDS) as Kind[]).map((k) => (
 				<a key={k} href={href(`${page}/${k}`)} aria-current={k === kind ? "page" : undefined}>
-					{KINDS[k].plural} <Sym>{KINDS[k].shape}</Sym>
+					<Sym>{KINDS[k].shape}</Sym> {KINDS[k].plural}
 				</a>
 			))}
 		</nav>

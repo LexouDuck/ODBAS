@@ -5,12 +5,13 @@ export type Status = "holds" | "fails" | "partial" | "unknown" | "not-applicable
 export type Evidence = "proved" | "derived" | "claimed" | "inferred";
 export type Language = "math" | "lean" | "rocq" | "agda";
 
+// in the order of the tabs
 export const KINDS: Record<Kind, { name: string; plural: string; shape: string }> = {
-	binary: { name: "binary operation", plural: "Binary operations", shape: "S × S → S" },
-	endorelation: { name: "relation", plural: "Relations", shape: "⊆ S × S" },
 	unary: { name: "function", plural: "Functions", shape: "S → S" },
-	pair: { name: "pair of operations", plural: "Pairs of operations", shape: "two of S × S → S" },
+	binary: { name: "binary operation", plural: "Binary operations", shape: "S × S → S" },
 	nary: { name: "n-ary operation", plural: "N-ary operations", shape: "Sⁿ → S" },
+	pair: { name: "pair of operations", plural: "Pairs of operations", shape: "two of S × S → S" },
+	endorelation: { name: "relation", plural: "Relations", shape: "⊆ S × S" },
 };
 
 export const STATUS: Record<Status, string> = {
