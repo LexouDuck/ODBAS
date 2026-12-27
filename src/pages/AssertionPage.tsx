@@ -15,9 +15,9 @@ const STATE = {
 	draft: "Draft, never checked; it may prove something else",
 };
 
-function Source({ id, language }: { id: number; language: Language }) {
+function Source({ id, language, updated }: Proof) {
 	const rows = useQuery<{ source: string }>("SELECT source FROM proof_source WHERE proof_id = ?", [id]);
-	return rows ? <Code source={rows[0]?.source ?? ""} language={language} /> : <Loading />;
+	return rows ? <Code source={rows[0]?.source ?? ""} language={language} updated={updated} /> : <Loading />;
 }
 
 function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) {
@@ -28,10 +28,9 @@ function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) 
 				{proof.verdict && <Mark status={proof.verdict} evidence={proof.state === "checked" ? "proved" : "claimed"} />}
 				<strong>{LANGUAGE[proof.language]}</strong> <span>{STATE[proof.state]}</span>
 			</summary>
-			{open && <Source id={proof.id} language={proof.language} />}
+			{open && <Source {...proof} />}
 			<p className="links">
 				<a href={sourceUrl(proof.path, proof.line, proof.end_line)}>{proof.path}</a>
-				{proof.updated && <span>Last changed {proof.updated}</span>}
 				{proof.axioms && <span>Axioms: {proof.axioms.replaceAll(" ", ", ")}</span>}
 			</p>
 		</details>

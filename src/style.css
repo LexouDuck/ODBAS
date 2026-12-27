@@ -38,6 +38,9 @@ h3 { font-size: 1rem; margin: 1rem 0 .25rem; }
 h1 a { color: inherit; text-decoration-color: var(--rule); }
 p { margin: 0 0 .75rem; }
 pre { margin: .5rem 0; padding: .75rem 1rem; background: var(--tint); font: .8125rem/1.6 var(--mono); overflow-x: auto; white-space: pre; tab-size: 4; }
+.code { margin: .5rem 0; background: var(--tint); }
+.code pre { margin: 0; background: none; }
+.code figcaption { padding: 0 1rem .5rem; text-align: right; font-size: .8125rem; color: var(--soft); }
 code { font: .875em var(--mono); }
 main { padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 3rem; }
 .text > *, main > .title { max-width: 46rem; }

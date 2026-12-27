@@ -15,6 +15,7 @@ import subprocess
 import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 
 import drafts
@@ -142,16 +143,35 @@ def git(*arguments: str) -> str:
 
 
 def commit_dates() -> dict[str, tuple[str, str]]:
-	"""path -> (first commit, last commit). Empty without the full history."""
+	"""path -> when the file was written and last changed. Empty without the full history."""
 	if git("rev-parse", "--is-shallow-repository").strip() != "false":
 		return {}
 	dates: dict[str, tuple[str, str]] = {}
+	now: dict[str, str] = {}  # the name that a file had then -> the one it has now
 	date = ""
-	for line in git("log", "--format=@%cs", "--name-only", "--", "proofs").split("\n"):
+	for line in git("log", "--format=@%as", "--name-status", "-M").split("\n"):
+		status, *names = line.split("\t")
 		if line.startswith("@"):
 			date = line[1:]
-		elif line:
-			dates[line] = (date, dates.get(line, (date, date))[1])
+		elif names and status != "D":
+			path = now.pop(names[-1], names[-1])
+			if status.startswith("R"):
+				now[names[0]] = path
+			if status != "R100":  # moving a file does not change it
+				dates[path] = (date, dates.get(path, (date, date))[1])
+	return dates
+
+
+def line_dates(path: str) -> list[str]:
+	"""When each line of a file was last changed; empty for a line that is not committed."""
+	dates, date, committed = [], "", True
+	for line in git("blame", "--line-porcelain", "--", path).split("\n"):
+		if line.startswith("author-mail "):
+			committed = line != "author-mail <not.committed.yet>"
+		elif line.startswith("author-time "):
+			date = datetime.fromtimestamp(int(line.split()[1]), timezone.utc).date().isoformat() if committed else ""
+		elif line.startswith("\t"):
+			dates.append(date)
 	return dates
 
 
@@ -326,11 +346,17 @@ def build(target: Path) -> None:
 	unchecked = [{"algebra": key, "property": prop, "language": "lean", "state": "draft", "path": path.relative_to(ROOT).as_posix(),
 		"source": path.read_text(encoding="utf-8").rstrip()} for key, prop, path in found]
 	dates = commit_dates()
+	lines: dict[str, list[str]] = {}
 	numbers = {}
 	proofs = sorted([*checked, *written, *unchecked], key=lambda p: ids((p["algebra"], p["property"])))
 	for number, proof in enumerate(proofs, 1):
 		a, p = ids((proof["algebra"], proof["property"]))
 		created, updated = dates.get(proof["path"], (None, None))
+		if updated and proof.get("line"):
+			# other proofs in the same file have dates of their own
+			if proof["path"] not in lines:
+				lines[proof["path"]] = line_dates(proof["path"])
+			updated = max(lines[proof["path"]][proof["line"] - 1:proof["end_line"]], default=None)
 		if proof["language"] == "lean" and "name" in proof:
 			numbers[proof["name"]] = number
 		insert("proof", {"id": number, "algebra_id": a, "property_id": p, "axioms": " ".join(proof.get("axioms", [])),

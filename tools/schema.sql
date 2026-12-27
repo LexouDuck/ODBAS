@@ -171,8 +171,8 @@ CREATE TABLE proof (
 	path        TEXT NOT NULL,
 	line        INTEGER,
 	end_line    INTEGER,
-	created     TEXT,                    -- first and last commit that touched the file
-	updated     TEXT,
+	created     TEXT,                    -- when its file appeared
+	updated     TEXT,                    -- when its own lines last changed
 	CHECK (state = 'draft' OR verdict IS NOT NULL)
 );
 CREATE INDEX proof_by_assertion ON proof (algebra_id, property_id);
