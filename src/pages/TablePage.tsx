@@ -31,7 +31,11 @@ export function Legend() {
 	);
 }
 
-export function TablePage({ kind, only }: { kind: Kind; only: string | null }) {
+export function TablePage(props: { kind: Kind; only: string | null }) {
+	return <main><Table {...props} /></main>;
+}
+
+export function Table({ kind, only }: { kind: Kind; only: string | null }) {
 	// partial magma holds of everything, so an algebra with a single known property has none
 	const columns = useQuery<Column>(
 		`SELECT a.id, a.slug, s.slug AS structure, s.symbol AS structure_symbol, s.name AS structure_name,
@@ -46,7 +50,7 @@ export function TablePage({ kind, only }: { kind: Kind; only: string | null }) {
 	const lookup = useMemo(() => new Map(cells?.map((c) => [c.algebra_id * 10000 + c.property_id, c])), [cells]);
 
 	if (!(kind in KINDS)) return <Missing what={`kind “${kind}”`} />;
-	if (!columns || !rows || !cells) return <main><KindTabs page="table" kind={kind} /><Loading /></main>;
+	if (!columns || !rows || !cells) return <><KindTabs page="table" kind={kind} /><Loading /></>;
 
 	const chosen = new Set(only?.split(",").filter(Boolean));
 	const structures = [...new Map(columns.map((c) => [c.structure, c])).values()]
@@ -64,7 +68,7 @@ export function TablePage({ kind, only }: { kind: Kind; only: string | null }) {
 	const starts = new Set(groups.map((g) => shown.find((c) => c.structure === g.structure)!.id));
 
 	return (
-		<main>
+		<>
 			<KindTabs page="table" kind={kind} />
 			<div className="tools">
 				<div className="chips" role="group" aria-label="Structures to show">
@@ -116,6 +120,6 @@ export function TablePage({ kind, only }: { kind: Kind; only: string | null }) {
 					</tbody>
 				</table>
 			</div>
-		</main>
+		</>
 	);
 }

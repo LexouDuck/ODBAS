@@ -76,6 +76,15 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .mark.sure { stroke-width: 2.75; }
 .mark.sure.holds { fill: currentColor; stroke: none; }
 
+/* the main page */
+.intro { max-width: 46rem; margin-bottom: 2.5rem; }
+.lead { font: 1.375rem/1.45 var(--serif); }
+.certainty { margin: 0 0 1rem; }
+.certainty div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0 1rem; padding: .5rem 0; border-top: 1px solid var(--rule); }
+.certainty dt { font-weight: 500; }
+.certainty dd { margin: 0; }
+.examples { margin: 0 0 1rem; padding-left: 1.25rem; }
+
 /* the table */
 .tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: .75rem 2rem; margin-bottom: 1rem; }
 .chips { display: flex; flex-wrap: wrap; gap: .25rem; max-width: 60rem; }
@@ -152,6 +161,7 @@ button:hover { border-color: var(--ink); }
 @media (max-width: 40rem) {
 	h1 { font-size: 1.75rem; }
 	.search, .search input { width: 100%; }
+	.certainty div { grid-template-columns: 1fr; }
 	.matrix .aliases { display: none; }
 	.matrix tbody th { max-width: 9.5rem; white-space: normal; line-height: 1.1; }
 	.list th, .list td { padding-right: .75rem; }

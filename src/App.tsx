@@ -4,6 +4,7 @@ import { AlgebraPage } from "./pages/AlgebraPage";
 import { AssertionPage } from "./pages/AssertionPage";
 import { CorrectionsPage } from "./pages/CorrectionsPage";
 import { FindPage } from "./pages/FindPage";
+import { HomePage } from "./pages/HomePage";
 import { PropertiesPage, PropertyPage } from "./pages/PropertyPage";
 import { Search } from "./pages/Search";
 import { SqlPage } from "./pages/SqlPage";
@@ -18,8 +19,9 @@ const TABS = [
 ];
 
 function Page({ path, search }: Route) {
-	const [page = "table", a, b, c, d] = path;
+	const [page = "home", a, b, c, d] = path;
 	switch (page) {
+		case "home": return <HomePage />;
 		case "table": return <TablePage kind={(a ?? "binary") as Kind} only={search.get("on")} />;
 		case "find": return <FindPage kind={(a ?? "binary") as Kind} search={search} />;
 		case "structures": return <StructuresPage />;
@@ -39,7 +41,7 @@ export function App() {
 	const route = useRoute();
 	const address = route.path.join("/");
 	useEffect(() => { scrollTo(0, 0); }, [address]);
-	const tab = route.path[0] ?? "table";
+	const tab = route.path[0];
 	return (
 		<>
 			<header className="top">
