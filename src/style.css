@@ -10,6 +10,8 @@
 	--false: #b03052;
 	--doubt: #7a5b00;
 	--link: #0b5c66;
+	--code-comment: #5d6e68; --code-keyword: #7a3e9d; --code-operator: #56676f; --code-name: #0b5c66;
+	--code-tactic: #2c5cb0; --code-type: #8a4b08; --code-constant: #a02c4c;
 	--serif: "STIX Two Text", "Noto Sans Math", "Cambria Math", serif;
 	--sans: "Fira Sans", "Noto Sans Math", system-ui, sans-serif;
 	--mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Noto Sans Math", monospace;
@@ -19,6 +21,8 @@
 	:root {
 		--ink: #dfe9ec; --soft: #9db0b8; --rule: #34474f; --tint: #1e2d34; --page: #142026;
 		--true: #6cc5cf; --false: #f08aa4; --doubt: #dcb653; --link: #8fd3db;
+		--code-comment: #8fa39b; --code-keyword: #cda2e8; --code-operator: #9db0b8; --code-name: #7fd0d9;
+		--code-tactic: #93b8f5; --code-type: #e3ac72; --code-constant: #f08aa4;
 		color-scheme: dark;
 	}
 }

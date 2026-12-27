@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery } from "../db";
 import { formulate } from "../formulation";
 import { EVIDENCE, LANGUAGE, sourceUrl, STATUS, type Assertion, type Evidence, type Kind, type Language, type Status } from "../model";
-import { algebraHref, AlgebraLink, Loading, Mark, Missing, PropertyLink, ruleText, Sym } from "../ui";
+import { algebraHref, AlgebraLink, Code, Loading, Mark, Missing, PropertyLink, ruleText, Sym } from "../ui";
 
 interface Head extends Partial<Assertion> { algebra_id: number; property_id: number; symbol: string; kind: Kind; name: string; definition: string | null; note: string | null; structure: string }
 interface Proof { id: number; language: Language; state: "checked" | "incomplete" | "written" | "draft"; verdict: Status | null; path: string; line: number | null; end_line: number | null; axioms: string | null; updated: string | null }
@@ -15,9 +15,9 @@ const STATE = {
 	draft: "Draft, never checked; it may prove something else",
 };
 
-function Source({ id }: { id: number }) {
+function Source({ id, language }: { id: number; language: Language }) {
 	const rows = useQuery<{ source: string }>("SELECT source FROM proof_source WHERE proof_id = ?", [id]);
-	return rows ? <pre>{rows[0]?.source}</pre> : <Loading />;
+	return rows ? <Code source={rows[0]?.source ?? ""} language={language} /> : <Loading />;
 }
 
 function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) {
@@ -28,7 +28,7 @@ function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) 
 				{proof.verdict && <Mark status={proof.verdict} evidence={proof.state === "checked" ? "proved" : "claimed"} />}
 				<strong>{LANGUAGE[proof.language]}</strong> <span>{STATE[proof.state]}</span>
 			</summary>
-			{open && <Source id={proof.id} />}
+			{open && <Source id={proof.id} language={proof.language} />}
 			<p className="links">
 				<a href={sourceUrl(proof.path, proof.line, proof.end_line)}>{proof.path}</a>
 				{proof.updated && <span>Last changed {proof.updated}</span>}

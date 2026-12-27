@@ -1,5 +1,6 @@
-import { Component, type ReactNode } from "react";
-import { EVIDENCE, STATUS, wikipediaUrl, type Assertion, type Evidence, type Status } from "./model";
+import { Component, useEffect, useState, type ReactNode } from "react";
+import type { Token } from "./highlight";
+import { EVIDENCE, STATUS, wikipediaUrl, type Assertion, type Evidence, type Language, type Status } from "./model";
 import { href } from "./router";
 
 /** The sign for a fact. Its shape says what is true, its weight how well that is known:
@@ -43,6 +44,25 @@ export function EvidenceTag({ evidence }: { evidence: Assertion["evidence"] }) {
 /** Rules are stored as they are written in data/rules.toml. */
 export function ruleText(text: string): string {
 	return text.replace("=>", "⇒").replaceAll("&", "∧").replaceAll("!", "¬").replaceAll("1.", "⊕ ").replaceAll("2.", "⊗ ");
+}
+
+/** Source code. It shows at once, and gets its colors when the grammars have arrived. */
+export function Code({ source, language }: { source: string; language: Language }) {
+	const [lines, setLines] = useState<Token[][]>();
+	useEffect(() => {
+		let current = true;
+		import("./highlight").then(({ highlight }) => highlight(source, language))
+			.then((found) => { if (current) setLines(found); }, () => {}); // plain text will do
+		return () => { current = false; };
+	}, [source, language]);
+	if (!lines) return <pre>{source}</pre>;
+	return (
+		<pre>
+			{lines.map((line, i) => (
+				<span key={i}>{line.map((token, j) => <span key={j} style={{ color: token.color }}>{token.content}</span>)}{"\n"}</span>
+			))}
+		</pre>
+	);
 }
 
 export function Loading() {

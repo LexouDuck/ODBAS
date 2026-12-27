@@ -1,6 +1,6 @@
 import { useQuery } from "../db";
 import { KINDS, LANGUAGE, sourceUrl, type Algebra, type Assertion, type Kind, type Language, type Property } from "../model";
-import { algebraHref, Loading, Mark, Missing, PropertyLink, ruleText, Sym, Wikipedia } from "../ui";
+import { algebraHref, Code, Loading, Mark, Missing, PropertyLink, ruleText, Sym, Wikipedia } from "../ui";
 import { KindTabs } from "./TablePage";
 
 interface Details extends Property { description: string | null; definition: string | null; wikipedia: string | null; note: string | null; todo: string | null }
@@ -86,7 +86,7 @@ function PropertyDetails({ p }: { p: Details }) {
 			{formal && formal.length > 0 && (
 				<section>
 					<h2>In proofs</h2>
-					{formal.map((f) => <div key={f.language}><h3><a href={sourceUrl(f.path)}>{LANGUAGE[f.language]}</a></h3><pre>{f.source}</pre></div>)}
+					{formal.map((f) => <div key={f.language}><h3><a href={sourceUrl(f.path)}>{LANGUAGE[f.language]}</a></h3><Code source={f.source} language={f.language} /></div>)}
 				</section>
 			)}
 		</main>
