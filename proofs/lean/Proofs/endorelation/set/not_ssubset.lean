@@ -1,0 +1,115 @@
+import Mathlib.SetTheory.ZFC.Basic
+import Odbas.Sets
+
+/-! (𝔻, ⊄) -/
+
+namespace endorelation.set.not_ssubset
+open Odbas Odbas.Sets
+
+theorem universal : ¬ Endorelation.Universal (fun a b : ZFSet.{0} => ¬ a ⊂ b) := fun h => by
+  simpa using h (of false false false) (of true false false)
+
+theorem empty : ¬ Endorelation.Empty (fun a b : ZFSet.{0} => ¬ a ⊂ b) := fun h => by
+  simpa using h (of false false false) (of false false false)
+
+theorem identity : ¬ Endorelation.Identity (fun a b : ZFSet.{0} => ¬ a ⊂ b) := fun h => by
+  simpa using h (of true false false) (of false false false)
+
+theorem anti_identity : ¬ Endorelation.AntiIdentity (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun h => by
+  simpa using h (of false false false) (of false false false)
+
+theorem reflexive : Endorelation.Reflexive (fun a b : ZFSet.{0} => ¬ a ⊂ b) := fun _ h => h.2 h.1
+
+theorem anti_reflexive : ¬ Endorelation.AntiReflexive (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun h => by
+  simpa using h (of false false false)
+
+theorem coreflexive : ¬ Endorelation.Coreflexive (fun a b : ZFSet.{0} => ¬ a ⊂ b) := fun h => by
+  simpa using h (of true false false) (of false false false)
+
+theorem anti_coreflexive : ¬ Endorelation.AntiCoreflexive (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun h => by
+  simpa using h (of false false false) (of false false false)
+
+theorem symmetric : ¬ Endorelation.Symmetric (fun a b : ZFSet.{0} => ¬ a ⊂ b) := fun h => by
+  simpa using h (of true false false) (of false false false)
+
+theorem asymmetric : ¬ Endorelation.Asymmetric (fun a b : ZFSet.{0} => ¬ a ⊂ b) := fun h => by
+  simpa using h (of false false false) (of false false false)
+
+theorem anti_symmetric : ¬ Endorelation.AntiSymmetric (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun h => by
+  simpa using h (of true false false) (of false true false)
+
+theorem anti_asymmetric : ¬ Endorelation.AntiAsymmetric (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun h => by
+  simpa using h (of false false false) (of false false false)
+
+theorem transitive : ¬ Endorelation.Transitive (fun a b : ZFSet.{0} => ¬ a ⊂ b) := fun h => by
+  simpa using h (of true false false) (of false true false) (of true false true)
+
+theorem anti_transitive : ¬ Endorelation.AntiTransitive (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun h => by
+  simpa using h (of false false false) (of false false false) (of false false false)
+
+theorem cotransitive : Endorelation.Cotransitive (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun a b c h => by
+  by_contra n
+  push Not at n
+  exact h (ssubset_trans n.1 n.2)
+
+theorem quasi_transitive : Endorelation.QuasiTransitive (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun a b c _ _ h₃ h₄ => by
+  push Not at h₃ h₄
+  have h := ssubset_trans h₄ h₃
+  exact ⟨fun h' => h'.2 h.1, not_not.mpr h⟩
+
+theorem transitivity_of_incomparability :
+    Endorelation.TransitivityOfIncomparability (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun a b c h _ => by
+  push Not at h
+  exact (h.1.2 h.2.1).elim
+
+theorem left_unique : ¬ Endorelation.LeftUnique (fun a b : ZFSet.{0} => ¬ a ⊂ b) := fun h => by
+  simpa using h (of false false false) (of false false false) (of true false false)
+
+theorem right_unique : ¬ Endorelation.RightUnique (fun a b : ZFSet.{0} => ¬ a ⊂ b) := fun h => by
+  simpa using h (of true false false) (of false false false) (of true false false)
+
+theorem left_euclidean : ¬ Endorelation.LeftEuclidean (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun h => by
+  simpa using h (of false false false) (of false false false) (of true false false)
+
+theorem right_euclidean : ¬ Endorelation.RightEuclidean (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun h => by
+  simpa using h (of true false false) (of false false false) (of true false false)
+
+theorem downward_directed : Endorelation.DownwardDirected (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun a b => ⟨{a, b}, fun h => not_subset_self {a, b} (by simp) h.1,
+    fun h => not_subset_self {a, b} (by simp) h.1⟩
+
+theorem comparable : Endorelation.Comparable (fun a b : ZFSet.{0} => ¬ a ⊂ b) := fun a b => by
+  by_contra h
+  push Not at h
+  exact h.1.2 h.2.1
+
+theorem incomparable : ¬ Endorelation.Incomparable (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun h => by
+  simpa using h (of false false false) (of false false false)
+
+theorem trichotomous : ¬ Endorelation.Trichotomous (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun h => by
+  simpa using h (of false false false) (of false false false)
+
+theorem semi_relatable_1 : ¬ Endorelation.SemiRelatable1 (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun h => by
+  simpa using h (of false false false) (of false false false) (of true false false) (of true false false)
+
+theorem has_least : ¬ Endorelation.HasLeast (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun ⟨m, h⟩ => h _ (self_ssubset_insert m)
+
+theorem has_greatest : Endorelation.HasGreatest (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  ⟨∅, not_ssubset_empty⟩
+
+end endorelation.set.not_ssubset
