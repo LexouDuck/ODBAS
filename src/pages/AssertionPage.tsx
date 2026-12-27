@@ -15,9 +15,9 @@ const STATE = {
 	draft: "Draft, never checked; it may prove something else",
 };
 
-function Source({ id, language, updated }: Proof) {
+function Source({ id, language }: Proof) {
 	const rows = useQuery<{ source: string }>("SELECT source FROM proof_source WHERE proof_id = ?", [id]);
-	return rows ? <Code source={rows[0]?.source ?? ""} language={language} updated={updated} /> : <Loading />;
+	return rows ? <Code source={rows[0]?.source ?? ""} language={language} /> : <Loading />;
 }
 
 function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) {
@@ -32,6 +32,7 @@ function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) 
 			<p className="links">
 				<a href={sourceUrl(proof.path, proof.line, proof.end_line)}>{proof.path}</a>
 				{proof.axioms && <span>Axioms: {proof.axioms.replaceAll(" ", ", ")}</span>}
+				{proof.updated && <span className="updated">Last updated <time>{proof.updated}</time></span>}
 			</p>
 		</details>
 	);

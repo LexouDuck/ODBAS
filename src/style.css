@@ -38,9 +38,6 @@ h3 { font-size: 1rem; margin: 1rem 0 .25rem; }
 h1 a { color: inherit; text-decoration-color: var(--rule); }
 p { margin: 0 0 .75rem; }
 pre { margin: .5rem 0; padding: .75rem 1rem; background: var(--tint); font: .8125rem/1.6 var(--mono); overflow-x: auto; white-space: pre; tab-size: 4; }
-.code { margin: .5rem 0; background: var(--tint); }
-.code pre { margin: 0; background: none; }
-.code figcaption { padding: 0 1rem .5rem; text-align: right; font-size: .8125rem; color: var(--soft); }
 code { font: .875em var(--mono); }
 /* Text takes the middle 70% of the page, and less of a very wide one. The table takes it all. */
 main, footer { --edge: clamp(1rem, 3vw, 2.5rem); --margin: max(15%, (100% - 84rem) / 2); }
@@ -123,6 +120,7 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .hint { color: var(--soft); }
 .todo { color: var(--doubt); }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .875rem; color: var(--soft); overflow-wrap: anywhere; }
+.updated { margin-left: auto; }
 .count { font: 400 1rem var(--sans); color: var(--soft); }
 .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 0 3rem; }
 .columns h2 { margin-top: .5rem; }

@@ -52,7 +52,7 @@ export function ruleText(text: string): string {
 }
 
 /** Source code. It shows at once, and gets its colors when the grammars have arrived. */
-export function Code({ source, language, updated }: { source: string; language: Language; updated?: string | null }) {
+export function Code({ source, language }: { source: string; language: Language }) {
 	const [lines, setLines] = useState<Token[][]>();
 	useEffect(() => {
 		let current = true;
@@ -61,14 +61,11 @@ export function Code({ source, language, updated }: { source: string; language: 
 		return () => { current = false; };
 	}, [source, language]);
 	return (
-		<figure className="code">
-			<pre>
-				{lines?.map((line, i) => (
-					<span key={i}>{line.map((token, j) => <span key={j} style={{ color: token.color }}>{token.content}</span>)}{"\n"}</span>
-				)) ?? source}
-			</pre>
-			{updated && <figcaption>Last updated <time>{updated}</time></figcaption>}
-		</figure>
+		<pre>
+			{lines?.map((line, i) => (
+				<span key={i}>{line.map((token, j) => <span key={j} style={{ color: token.color }}>{token.content}</span>)}{"\n"}</span>
+			)) ?? source}
+		</pre>
 	);
 }
 
