@@ -28,8 +28,8 @@ export function AlgebraLink({ slug, symbol }: { slug: string; symbol: string }) 
 	return <a href={algebraHref(slug)}><Sym>{symbol}</Sym></a>;
 }
 
-export function PropertyLink({ kind, slug, name }: { kind: string; slug: string; name: string }) {
-	return <a href={href(`property/${kind}/${slug}`)}>{name}</a>;
+export function PropertyLink({ kind, slug, name, title }: { kind: string; slug: string; name: string; title?: string | null }) {
+	return <a href={href(`property/${kind}/${slug}`)} title={title ?? undefined}>{name}</a>;
 }
 
 export function Wikipedia({ title }: { title: string | null }) {
