@@ -6,7 +6,9 @@
 #
 # LANGUAGES="lean" make proofs    check some languages only; one that is missing is an error
 
-LANGUAGES ?= $(shell python3 tools/check.py --available)
+PYTHON := python3.11
+
+LANGUAGES ?= $(shell $(PYTHON) tools/check.py --available)
 DATABASE  := public/odbas.db
 
 .PHONY: all proofs db site dev test report clean
@@ -14,10 +16,10 @@ DATABASE  := public/odbas.db
 all: proofs db site
 
 proofs:
-	python3 tools/check.py $(LANGUAGES)
+	$(PYTHON) tools/check.py $(LANGUAGES)
 
 db:
-	python3 tools/build_db.py $(DATABASE)
+	$(PYTHON) tools/build_db.py $(DATABASE)
 
 $(DATABASE):
 	$(MAKE) db
@@ -33,7 +35,7 @@ dev: node_modules $(DATABASE)
 	npm run dev
 
 test:
-	python3 -m unittest discover -s tools -p 'test_*.py'
+	$(PYTHON) -m unittest discover -s tools -p 'test_*.py'
 
 report: db
 	@cat build/report.md
