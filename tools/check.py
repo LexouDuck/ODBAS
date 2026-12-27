@@ -87,12 +87,38 @@ def lean_quantified(kind: str, body: str) -> str:
 	return f"∀ {{S : Type}} {LEAN_VARIABLES[kind][0]} {classes}, {body}".replace(" ,", ",")
 
 
+def lean_question(catalogue: Catalogue, key: str, prop: str) -> str:
+	"""What a proof about this algebra may state. For a structure with parameters, a property
+	holds if it does for all their values, and otherwise fails."""
+	algebra = catalogue.algebras[key]
+	statement = f"Odbas.{pascal(key.split('/')[0])}.{pascal(prop)} {algebra['lean']}"
+	parameters = catalogue.structures[algebra["structure"]].get("lean_parameters")
+	if not parameters:
+		return f"{statement} fails ¬ {statement}"
+	return f"∀ {parameters}, {statement} fails (∀ {parameters}, ¬ {statement}), (¬ ∀ {parameters}, {statement})"
+
+
+def fetch_mathlib(top: Path) -> None:
+	"""Downloads the compiled files of the parts of Mathlib that are used, unless they are there."""
+	sources = [p for folder in ("Odbas", "Proofs") for p in (top / folder).rglob("*.lean")]
+	modules = sorted({m for p in sources for m in re.findall(r"^import (Mathlib\S*)", p.read_text(encoding="utf-8"), re.M)})
+	compiled = top / ".lake" / "packages" / "mathlib" / ".lake" / "build" / "lib" / "lean"
+	if all((compiled / (m.replace(".", "/") + ".olean")).exists() for m in modules):
+		return
+	print("lean: downloading the compiled files of Mathlib")
+	code, log = run(["lake", "exe", "cache", "get", *modules], top)
+	if code:
+		print(f"{log}\nwarning: could not download Mathlib. Lean will compile it instead, which takes an hour or more.", file=sys.stderr)
+
+
 def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 	top = PROOFS / "lean"
 	files = proof_files(catalogue, "lean", top / "Proofs", ".lean", errors)
+	fetch_mathlib(top)
 	code, log = run(["lake", "build"], top)
 	if code:
-		errors.append("Lean refuses the proofs:\n" + "\n".join(line for line in log.split("\n") if not line.startswith("✔")))
+		errors.append("Lean refuses the proofs:\n" + "\n".join(line for line in log.split("\n")
+			if not line.startswith(("✔", "⚠", "trace:")) and "use with the module system" not in line))
 		return {"proofs": [], "rules": []}
 
 	modules = [".".join(p.relative_to(top).with_suffix("").parts) for p in sorted((top / "Proofs").rglob("*.lean"))]
@@ -112,7 +138,7 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 			lines.append(f"#odbas_check {name} : {lean_quantified(kind, body)}")
 		elif namespace in namespaces and last in (names := property_names(catalogue, namespaces[namespace])):
 			key = namespaces[namespace]
-			lines.append(f"#odbas_check {name} : Odbas.{pascal(key.split('/')[0])}.{pascal(names[last])} {catalogue.algebras[key]['lean']}")
+			lines.append(f"#odbas_check {name} : {lean_question(catalogue, key, names[last])}")
 			subject[name] = (key, names[last])
 		else:
 			errors.append(f"Lean: {name} is named after no property or rule. Mark helper lemmas `private`.")

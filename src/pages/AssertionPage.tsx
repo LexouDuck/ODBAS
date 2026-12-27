@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useQuery } from "../db";
-import { EVIDENCE, LANGUAGE, sourceUrl, STATUS, type Assertion, type Evidence, type Kind, type Language, type Status } from "../model";
-import { algebraHref, AlgebraLink, Loading, Mark, Missing, PropertyLink, ruleText, Sym } from "../ui";
+import { formulate } from "../formulation";
+import { ALIASES, EVIDENCE, LANGUAGE, sourceUrl, STATUS, type Assertion, type Evidence, type Kind, type Language, type Status } from "../model";
+import { algebraHref, AlgebraLink, Code, Loading, Mark, Missing, PropertyLink, ruleText, Sym } from "../ui";
 
-interface Head extends Partial<Assertion> { algebra_id: number; property_id: number; symbol: string; kind: Kind; name: string; definition: string | null; note: string | null }
+interface Head extends Partial<Assertion> { algebra_id: number; property_id: number; symbol: string; kind: Kind; name: string; aliases: string | null; definition: string | null; note: string | null; structure: string; parameters: string | null }
 interface Proof { id: number; language: Language; state: "checked" | "incomplete" | "written" | "draft"; verdict: Status | null; path: string; line: number | null; end_line: number | null; axioms: string | null; updated: string | null }
 interface Premise { algebra: string; symbol: string; slug: string; name: string; status: Status; evidence: Evidence }
 
@@ -14,9 +15,9 @@ const STATE = {
 	draft: "Draft, never checked; it may prove something else",
 };
 
-function Source({ id }: { id: number }) {
+function Source({ id, language, updated }: Proof) {
 	const rows = useQuery<{ source: string }>("SELECT source FROM proof_source WHERE proof_id = ?", [id]);
-	return rows ? <pre>{rows[0]?.source}</pre> : <Loading />;
+	return rows ? <Code source={rows[0]?.source ?? ""} language={language} updated={updated} /> : <Loading />;
 }
 
 function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) {
@@ -27,10 +28,9 @@ function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) 
 				{proof.verdict && <Mark status={proof.verdict} evidence={proof.state === "checked" ? "proved" : "claimed"} />}
 				<strong>{LANGUAGE[proof.language]}</strong> <span>{STATE[proof.state]}</span>
 			</summary>
-			{open && <Source id={proof.id} />}
+			{open && <Source {...proof} />}
 			<p className="links">
 				<a href={sourceUrl(proof.path, proof.line, proof.end_line)}>{proof.path}</a>
-				{proof.updated && <span>Last changed {proof.updated}</span>}
 				{proof.axioms && <span>Axioms: {proof.axioms.replaceAll(" ", ", ")}</span>}
 			</p>
 		</details>
@@ -40,15 +40,19 @@ function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) 
 export function AssertionPage({ algebra, property }: { algebra: string; property: string }) {
 	const kind = algebra.split("/")[0];
 	const heads = useQuery<Head>(
-		`SELECT a.id AS algebra_id, p.id AS property_id, a.symbol, a.kind, p.name, p.definition, p.note, x.status, x.evidence, x.detail
-		 FROM algebra a JOIN property p ON p.kind = ? AND p.slug = ? LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
+		`SELECT a.id AS algebra_id, p.id AS property_id, a.symbol, a.kind, p.name, ${ALIASES}, p.definition, p.note, s.symbol AS structure,
+			(SELECT group_concat(value, ', ') FROM alias WHERE structure_id = s.id AND type = 'parameter') AS parameters, x.status, x.evidence, x.detail
+		 FROM algebra a JOIN structure s ON s.id = a.structure_id JOIN property p ON p.kind = ? AND p.slug = ? LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
 		 WHERE a.slug = ?`, [kind, property, algebra]);
-	if (!heads) return <main><Loading /></main>;
+	const operations = useQuery<{ symbol: string }>(
+		`SELECT o.symbol FROM algebra a JOIN algebra_operation ao ON ao.algebra_id = a.id JOIN operation o ON o.id = ao.operation_id
+		 WHERE a.slug = ? ORDER BY ao.position`, [algebra]);
+	if (!heads || !operations) return <main><Loading /></main>;
 	if (!heads[0]) return <Missing what={`property “${property}” for “${algebra}”`} />;
-	return <Answer key={`${algebra}/${property}`} head={heads[0]} algebra={algebra} property={property} />;
+	return <Answer key={`${algebra}/${property}`} head={heads[0]} operations={operations.map((o) => o.symbol)} algebra={algebra} property={property} />;
 }
 
-function Answer({ head, algebra, property }: { head: Head; algebra: string; property: string }) {
+function Answer({ head, operations, algebra, property }: { head: Head; operations: string[]; algebra: string; property: string }) {
 	const key = [head.algebra_id, head.property_id];
 	const proofs = useQuery<Proof>(
 		`SELECT id, language, state, verdict, path, line, end_line, axioms, updated FROM proof WHERE algebra_id = ? AND property_id = ?
@@ -65,14 +69,22 @@ function Answer({ head, algebra, property }: { head: Head; algebra: string; prop
 		<main className="text">
 			<div className="title">
 				<h1><AlgebraLink slug={algebra} symbol={head.symbol} /> <PropertyLink kind={head.kind} slug={property} name={head.name} /></h1>
+				{head.aliases && <p className="hint">Other names: {head.aliases}</p>}
 				<p className="answer">
 					<Mark status={head.status} evidence={head.evidence} />
 					{head.status ? <strong>{STATUS[head.status]}</strong> : <strong>Not known yet</strong>}
 					{head.detail && <Sym>{head.detail}</Sym>}
 				</p>
+				{head.parameters && (head.status === "holds" || head.status === "fails") && (
+					<p>{head.status === "holds" ? "For every" : "Not for every"} <Sym>{head.parameters}</Sym>.</p>
+				)}
 				{head.evidence && <p>{EVIDENCE[head.evidence].meaning}</p>}
 			</div>
-			{head.definition && <p className="definition"><Sym>{head.definition}</Sym></p>}
+			{head.definition && (
+				<p className="definition">
+					<Sym>{formulate(head.definition, head.structure, operations).map((part, i) => part.own ? <b key={i}>{part.text}</b> : part.text)}</Sym>
+				</p>
+			)}
 			{conflicts?.map((c) => <p key={c.explanation} className="todo">The tables say <code>{c.raw}</code>, which cannot be right. {c.explanation}</p>)}
 			{rules?.map((r) => (
 				<section key={r.text}>

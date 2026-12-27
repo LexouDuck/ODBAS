@@ -40,21 +40,27 @@ def report (name : Name) (verdict : String) (extra : List (String × Json) := []
     ("end_line", toJson ((range.map (·.range.endPos.line)).getD 0))] ++ extra
   IO.println s!"ODBAS {j.compress}"
 
-/-- `#odbas_check name : P` tells whether the theorem `name` proves `P`, `¬ P` or neither. -/
-elab "#odbas_check " n:ident " : " t:term : command => liftTermElabM do
-  let name := n.getId
-  let some info := (← getEnv).find? name | throwError "no theorem {name}"
-  let p ← elabType t
-  synthesizeSyntheticMVarsNoPostponing
-  let p ← instantiateMVars p
-  -- fresh universe levels, so that a rule stated for `Type u` can be compared
-  let type ← inferType (← mkConstWithFreshMVarLevels name)
-  let verdict ←
-    if !(← isProp type) then pure "not-a-proof"
-    else if ← isDefEq type p then pure "holds"
-    else if ← isDefEq type (mkNot p) then pure "fails"
-    else pure "mismatch"
-  report name verdict [("statement", toJson (← ppExpr info.type).pretty)]
+/-- `#odbas_check name : P fails Q, R` tells whether the theorem `name` proves `P`, one of
+`Q` and `R`, or neither. -/
+syntax "#odbas_check " ident " : " term (" fails " term,+)? : command
+
+elab_rules : command
+  | `(#odbas_check $n:ident : $p $[fails $qs,*]?) => liftTermElabM do
+    let name := n.getId
+    let some info := (← getEnv).find? name | throwError "no theorem {name}"
+    -- fresh universe levels, so that a rule stated for `Type u` can be compared
+    let type ← inferType (← mkConstWithFreshMVarLevels name)
+    let proves (t : Term) : TermElabM Bool := do
+      let p ← elabType t
+      synthesizeSyntheticMVarsNoPostponing
+      isDefEq type (← instantiateMVars p)
+    let refutations := (qs.map (·.getElems)).getD #[]
+    let verdict ←
+      if !(← isProp type) then pure "not-a-proof"
+      else if ← proves p then pure "holds"
+      else if ← refutations.anyM proves then pure "fails"
+      else pure "mismatch"
+    report name verdict [("statement", toJson (← ppExpr info.type).pretty)]
 
 /-- List every public theorem of the `Proofs` library, to catch misnamed ones. -/
 elab "#odbas_list" : command => liftTermElabM do

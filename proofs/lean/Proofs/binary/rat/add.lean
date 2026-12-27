@@ -1,0 +1,43 @@
+import Mathlib.Algebra.Field.Rat
+import Mathlib.Tactic.NormNum
+import Odbas.Generic
+
+/-! (ℚ, +) -/
+
+namespace binary.rat.add
+open Odbas
+
+theorem closed : Binary.Closed ((· + ·) : ℚ → ℚ → ℚ) := Generic.add_closed
+
+theorem unital : Binary.Unital ((· + ·) : ℚ → ℚ → ℚ) := Generic.add_unital
+
+theorem inversible : Binary.Inversible ((· + ·) : ℚ → ℚ → ℚ) := Generic.add_inversible
+
+theorem left_cancellative : Binary.LeftCancellative ((· + ·) : ℚ → ℚ → ℚ) :=
+  Generic.add_left_cancellative
+
+theorem associative : Binary.Associative ((· + ·) : ℚ → ℚ → ℚ) := Generic.add_associative
+
+theorem commutative : Binary.Commutative ((· + ·) : ℚ → ℚ → ℚ) := Generic.add_commutative
+
+theorem left_absorbant : ¬ Binary.LeftAbsorbant ((· + ·) : ℚ → ℚ → ℚ) :=
+  Generic.add_not_leftAbsorbant one_ne_zero
+
+theorem idempotent : ¬ Binary.Idempotent ((· + ·) : ℚ → ℚ → ℚ) :=
+  Generic.add_not_idempotent one_ne_zero
+
+theorem unipotent : ¬ Binary.Unipotent ((· + ·) : ℚ → ℚ → ℚ) :=
+  Generic.add_not_unipotent (x := 1) (by norm_num)
+
+theorem left_zeropotent : ¬ Binary.LeftZeropotent ((· + ·) : ℚ → ℚ → ℚ) :=
+  Generic.add_not_leftZeropotent one_ne_zero
+
+theorem well_defined : Binary.WellDefined ((· + ·) : ℚ → ℚ → ℚ) := Generic.add_wellDefined
+
+theorem left_unar : ¬ Binary.LeftUnar ((· + ·) : ℚ → ℚ → ℚ) :=
+  Generic.add_not_leftUnar one_ne_zero
+
+theorem left_autodistributive : ¬ Binary.LeftAutodistributive ((· + ·) : ℚ → ℚ → ℚ) :=
+  Generic.add_not_leftAutodistributive one_ne_zero
+
+end binary.rat.add

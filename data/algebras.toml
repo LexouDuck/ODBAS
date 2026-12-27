@@ -254,15 +254,19 @@ lean = "Int.add Int.mul"
 
 ["pair/rat/add-mul"]
 operations = ["add", "mul"]
+lean = "((· + ·) : ℚ → ℚ → ℚ) (· * ·)"
 
 ["pair/real/add-mul"]
 operations = ["add", "mul"]
+lean = "((· + ·) : ℝ → ℝ → ℝ) (· * ·)"
 
 ["pair/complex/add-mul"]
 operations = ["add", "mul"]
+lean = "((· + ·) : ℂ → ℂ → ℂ) (· * ·)"
 
 ["pair/quaternion/add-mul"]
 operations = ["add", "mul"]
+lean = "((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) (· * ·)"
 
 ["pair/octonion/add-mul"]
 operations = ["add", "mul"]
@@ -272,6 +276,127 @@ operations = ["add", "mul"]
 
 ["pair/fp/add-mul"]
 operations = ["add", "mul"]
+lean = "((· + ·) : ZMod p → ZMod p → ZMod p) (· * ·)"
 
 ["pair/zmod/add-mul"]
 operations = ["add", "mul"]
+lean = "((· + ·) : ZMod n → ZMod n → ZMod n) (· * ·)"
+
+# Structures from Mathlib. 𝕆 and 𝕊 have no multiplication there: only their addition is
+# covered, for which they are ℝ⁸ and ℝ¹⁶.
+
+["binary/rat/add"]
+lean = "((· + ·) : ℚ → ℚ → ℚ)"
+
+["binary/rat/sub"]
+lean = "((· - ·) : ℚ → ℚ → ℚ)"
+
+["binary/rat/mul"]
+lean = "((· * ·) : ℚ → ℚ → ℚ)"
+
+["binary/real/add"]
+lean = "((· + ·) : ℝ → ℝ → ℝ)"
+
+["binary/real/sub"]
+lean = "((· - ·) : ℝ → ℝ → ℝ)"
+
+["binary/real/mul"]
+lean = "((· * ·) : ℝ → ℝ → ℝ)"
+
+["binary/complex/add"]
+lean = "((· + ·) : ℂ → ℂ → ℂ)"
+
+["binary/complex/sub"]
+lean = "((· - ·) : ℂ → ℂ → ℂ)"
+
+["binary/complex/mul"]
+lean = "((· * ·) : ℂ → ℂ → ℂ)"
+
+["binary/quaternion/add"]
+lean = "((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ)"
+
+["binary/quaternion/sub"]
+lean = "((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ)"
+
+["binary/quaternion/mul"]
+lean = "((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ)"
+
+["binary/octonion/add"]
+lean = "((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ))"
+
+["binary/octonion/sub"]
+lean = "((· - ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ))"
+
+["binary/sedenion/add"]
+lean = "((· + ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ))"
+
+["binary/sedenion/sub"]
+lean = "((· - ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ))"
+
+["binary/zmod/add"]
+lean = "((· + ·) : ZMod n → ZMod n → ZMod n)"
+
+["binary/zmod/sub"]
+lean = "((· - ·) : ZMod n → ZMod n → ZMod n)"
+
+["binary/zmod/mul"]
+lean = "((· * ·) : ZMod n → ZMod n → ZMod n)"
+
+["binary/fp/add"]
+lean = "((· + ·) : ZMod p → ZMod p → ZMod p)"
+
+["binary/fp/sub"]
+lean = "((· - ·) : ZMod p → ZMod p → ZMod p)"
+
+["binary/fp/mul"]
+lean = "((· * ·) : ZMod p → ZMod p → ZMod p)"
+
+["binary/padic-int/add"]
+lean = "((· + ·) : PadicInt p → PadicInt p → PadicInt p)"
+
+["binary/padic-int/sub"]
+lean = "((· - ·) : PadicInt p → PadicInt p → PadicInt p)"
+
+["binary/padic-int/mul"]
+lean = "((· * ·) : PadicInt p → PadicInt p → PadicInt p)"
+
+["pair/padic-int/add-mul"]
+operations = ["add", "mul"]
+lean = "((· + ·) : PadicInt p → PadicInt p → PadicInt p) (· * ·)"
+
+["binary/padic-rat/add"]
+lean = "((· + ·) : Padic p → Padic p → Padic p)"
+
+["binary/padic-rat/sub"]
+lean = "((· - ·) : Padic p → Padic p → Padic p)"
+
+["binary/padic-rat/mul"]
+lean = "((· * ·) : Padic p → Padic p → Padic p)"
+
+["pair/padic-rat/add-mul"]
+operations = ["add", "mul"]
+lean = "((· + ·) : Padic p → Padic p → Padic p) (· * ·)"
+
+["endorelation/set/subset"]
+lean = "((· ⊆ ·) : ZFSet.{0} → ZFSet.{0} → Prop)"
+
+["endorelation/set/not-subset"]
+lean = "(fun a b : ZFSet.{0} => ¬ a ⊆ b)"
+
+["endorelation/set/superset"]
+lean = "((· ⊇ ·) : ZFSet.{0} → ZFSet.{0} → Prop)"
+
+["endorelation/set/not-superset"]
+lean = "(fun a b : ZFSet.{0} => ¬ a ⊇ b)"
+
+["endorelation/set/ssubset"]
+lean = "((· ⊂ ·) : ZFSet.{0} → ZFSet.{0} → Prop)"
+
+["endorelation/set/not-ssubset"]
+lean = "(fun a b : ZFSet.{0} => ¬ a ⊂ b)"
+
+["endorelation/set/ssuperset"]
+lean = "((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop)"
+
+["endorelation/set/not-ssuperset"]
+lean = "(fun a b : ZFSet.{0} => ¬ a ⊃ b)"

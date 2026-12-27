@@ -36,12 +36,13 @@ dev: node_modules $(DATABASE)
 
 test:
 	$(PYTHON) -m unittest discover -s tools -p 'test_*.py'
+	node --test 'src/*.test.ts'
 
 report: db
 	@cat build/report.md
 
 clean:
-	rm -rf build dist $(DATABASE) proofs/lean/.lake
+	rm -rf build dist $(DATABASE) proofs/lean/.lake/build
 	find proofs \
 		\( -name '*.vo' \
 		-o -name '*.vok' \

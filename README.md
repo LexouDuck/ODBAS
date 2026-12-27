@@ -6,7 +6,7 @@ The database is a SQLite file built from this repository. The website is static:
 
 ## Build system
 
-Requires Python 3.11+ and Node 20+.
+Requires Python 3.11+ and Node 22.18+.
 To check proofs, install any of:
 - [Lean](https://lean-lang.org/install/)
 - [Rocq](https://rocq-prover.org/install)
@@ -21,6 +21,8 @@ make test
 
 A language that is not installed is skipped, and its proofs are then missing from your local database.
 
+The Lean proofs use [Mathlib](https://github.com/leanprover-community/mathlib4). The first `make proofs` downloads the parts of it that are needed, already compiled: expect a few GB.
+
 ## Folder structure
 
 - `data/structures.toml`: ℕ, 𝔹, Sₙ…
@@ -29,12 +31,12 @@ A language that is not installed is skipped, and its proofs are then missing fro
 - `data/algebras.toml`: what each (structure, operation) is called in Lean, Rocq, Agda
 - `data/rules.toml`: implications between properties, each proved in Lean
 - `data/tables/`: claims; PropertyTable.xlsx is the original, no longer read
-- `proofs/`: proofs/drafts holds the old Lean files, none of them checked
+- `proofs/`: proofs/drafts holds old Lean files which are not checked
 - `tools/`: schema.sql, build_db.py, check.py, scaffold.py
 - `src/`: the website source code
 - `ref/`: reference material and outdated/deprecated code
 
-The database is described in [tools/schema.sql](tools/schema.sql), and the reasons behind it in [docs/schema.md](docs/schema.md).
+The database is described in [tools/schema.sql](tools/schema.sql), and the reasons behind it in [ref/schema.md](ref/schema.md).
 
 ## How facts get in to the database
 
@@ -59,6 +61,8 @@ theorem idempotent : ¬ Idempotent Nat.add := fun h => absurd (h 1) (by decide)
 ```
 
 The statement decides whether the property holds or fails; there is nothing else to fill in. The build compares it with what the path and the name announce, so a proof about the wrong operation is an error, and one that uses `sorry` does not count. Mark helper lemmas `private`.
+
+Theorems about structures from Mathlib write `Binary.Commutative` in full, since Mathlib has a `Commutative` of its own. For a structure with parameters, such as 𝔽ₚ, a proof is about all their values: see `proofs/lean/Proofs/binary/fp/add.lean`. Most of these take one line, using the lemmas of `proofs/lean/Odbas/Generic.lean`.
 
 For a new algebra, first say which Lean expression it is in `data/algebras.toml`, then let the scaffolder write what it can prove by itself:
 

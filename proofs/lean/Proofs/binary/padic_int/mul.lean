@@ -1,0 +1,74 @@
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.Tactic.NormNum
+import Odbas.Generic
+
+/-! (ℤₚ, ×) -/
+
+namespace binary.padic_int.mul
+open Odbas
+variable (p : ℕ) [Fact p.Prime]
+set_option linter.unusedSectionVars false
+
+theorem closed : Binary.Closed ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.mul_closed
+
+theorem unital : Binary.Unital ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.mul_unital
+
+theorem left_inversible :
+    ¬ Binary.LeftInversible ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.mul_not_leftInversible
+
+theorem right_inversible :
+    ¬ Binary.RightInversible ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.mul_not_rightInversible
+
+theorem left_cancellative :
+    ¬ Binary.LeftCancellative ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.mul_not_leftCancellative
+
+theorem right_cancellative :
+    ¬ Binary.RightCancellative ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.mul_not_rightCancellative
+
+theorem associative : Binary.Associative ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.mul_associative
+
+theorem commutative : Binary.Commutative ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.mul_commutative
+
+theorem absorbant : Binary.Absorbant ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.mul_absorbant
+
+theorem idempotent : ¬ Binary.Idempotent ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.mul_not_idempotent (x := 2) (by norm_num)
+
+theorem unipotent : ¬ Binary.Unipotent ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.mul_not_unipotent
+
+theorem left_zeropotent :
+    ¬ Binary.LeftZeropotent ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.mul_not_leftZeropotent
+
+theorem right_zeropotent :
+    ¬ Binary.RightZeropotent ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.mul_not_rightZeropotent
+
+theorem well_defined : Binary.WellDefined ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.mul_wellDefined
+
+theorem left_unar : ¬ Binary.LeftUnar ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.mul_not_leftUnar
+
+theorem right_unar : ¬ Binary.RightUnar ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.mul_not_rightUnar
+
+theorem left_autodistributive :
+    ¬ Binary.LeftAutodistributive ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.mul_not_leftAutodistributive (x := 2) (by norm_num)
+
+theorem right_autodistributive :
+    ¬ Binary.RightAutodistributive ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.mul_not_rightAutodistributive (x := 2) (by norm_num)
+
+end binary.padic_int.mul

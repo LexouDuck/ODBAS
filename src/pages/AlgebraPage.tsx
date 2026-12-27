@@ -1,7 +1,7 @@
 import { useQuery } from "../db";
-import { KINDS, LANGUAGE, type Assertion, type Kind, type Language, type Property } from "../model";
+import { ALIASES, KINDS, LANGUAGE, type Assertion, type Kind, type Language, type Property } from "../model";
 import { href } from "../router";
-import { algebraHref, EvidenceTag, Loading, Mark, Missing, Sym, Wikipedia } from "../ui";
+import { algebraHref, Aliases, EvidenceTag, Loading, Mark, Missing, Sym, Wikipedia } from "../ui";
 
 interface Head { id: number; symbol: string; kind: Kind; note: string | null; structure: string; structure_name: string }
 interface Operation { name: string; symbol: string; description: string | null; wikipedia: string | null; todo: string | null }
@@ -23,7 +23,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 	const expressions = useQuery<{ language: Language; expression: string }>(
 		"SELECT e.language, e.expression FROM algebra a JOIN algebra_expression e ON e.algebra_id = a.id WHERE a.slug = ?", [slug]);
 	const rows = useQuery<Row>(
-		`SELECT p.id, p.slug, p.name, p.kind, p.composite, x.status, x.evidence, x.detail
+		`SELECT p.id, p.slug, p.name, p.kind, ${ALIASES}, p.composite, x.status, x.evidence, x.detail
 		 FROM algebra a JOIN property p ON p.kind = a.kind LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
 		 WHERE a.slug = ? ORDER BY p.composite DESC, CASE WHEN p.composite THEN -p.id ELSE p.id END`, [slug]);
 	const conflicts = useQuery<{ n: number }>("SELECT count(*) AS n FROM conflict c JOIN algebra a ON a.id = c.algebra_id WHERE a.slug = ?", [slug]);
@@ -53,6 +53,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 								{group.map((r) => (
 									<li key={r.id}>
 										<a href={algebraHref(slug, r.slug)}><Mark status={r.status} evidence={r.evidence} /> <span>{r.name}</span></a>
+										<Aliases names={r.aliases} />
 										{r.detail && <span className="detail math">{r.detail}</span>}
 										{r.evidence && <EvidenceTag evidence={r.evidence} />}
 									</li>

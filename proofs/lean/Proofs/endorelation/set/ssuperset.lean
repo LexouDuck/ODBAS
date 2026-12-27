@@ -1,0 +1,131 @@
+import Mathlib.SetTheory.ZFC.Basic
+import Odbas.Sets
+
+/-! (𝔻, ⊃) -/
+
+namespace endorelation.set.ssuperset
+open Odbas Odbas.Sets
+
+theorem universal : ¬ Endorelation.Universal ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  simpa using h (of false false false) (of false false false)
+
+theorem empty : ¬ Endorelation.Empty ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) := fun h => by
+  simpa using h (of true false false) (of false false false)
+
+theorem identity : ¬ Endorelation.Identity ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  simpa using h (of false false false) (of false false false)
+
+theorem anti_identity : ¬ Endorelation.AntiIdentity ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  simpa using h (of false false false) (of true false false)
+
+theorem reflexive : ¬ Endorelation.Reflexive ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  simpa using h (of false false false)
+
+theorem anti_reflexive : Endorelation.AntiReflexive ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun _ h => h.2 h.1
+
+theorem coreflexive : ¬ Endorelation.Coreflexive ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  simpa using h (of true false false) (of false false false)
+
+theorem left_quasi_reflexive :
+    ¬ Endorelation.LeftQuasiReflexive ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) := fun h => by
+  simpa using h (of true false false) (of false false false)
+
+theorem right_quasi_reflexive :
+    ¬ Endorelation.RightQuasiReflexive ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) := fun h => by
+  simpa using h (of true false false) (of false false false)
+
+theorem symmetric : ¬ Endorelation.Symmetric ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  simpa using h (of true false false) (of false false false)
+
+theorem transitive : Endorelation.Transitive ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun _ _ _ h₁ h₂ => ssubset_trans h₂ h₁
+
+theorem anti_transitive :
+    ¬ Endorelation.AntiTransitive ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) := fun h => by
+  simpa using h (of true true false) (of true false false) (of false false false)
+
+theorem cotransitive : ¬ Endorelation.Cotransitive ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  simpa using h (of true true false) (of false false true) (of true false false)
+
+theorem transitivity_of_incomparability :
+    ¬ Endorelation.TransitivityOfIncomparability ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  simpa using h (of true false false) (of false true false) (of true false true)
+
+theorem well_founded : ¬ Endorelation.WellFounded ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  have ⟨m, _, hm⟩ := h (fun _ => True) ⟨∅, trivial⟩
+  exact hm (insert m m) trivial (self_ssubset_insert m)
+
+theorem left_total : ¬ Endorelation.LeftTotal ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => have ⟨x, hx⟩ := h ∅; not_ssubset_empty x hx
+
+theorem right_total : Endorelation.RightTotal ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun a => ⟨insert a a, self_ssubset_insert a⟩
+
+theorem left_unique : ¬ Endorelation.LeftUnique ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  simpa using h (of true false false) (of false false false) (of false true false)
+
+theorem right_unique : ¬ Endorelation.RightUnique ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  simpa using h (of true true false) (of false false false) (of true false false)
+
+theorem left_euclidean : ¬ Endorelation.LeftEuclidean ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  simpa using h (of false false false) (of true false false) (of true false false)
+
+theorem right_euclidean :
+    ¬ Endorelation.RightEuclidean ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) := fun h => by
+  simpa using h (of true false false) (of false false false) (of false false false)
+
+theorem downward_directed :
+    Endorelation.DownwardDirected ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun a b => ⟨insert (a ∪ b) (a ∪ b),
+    lt_of_le_of_lt (subset_union_left a b) (self_ssubset_insert _),
+    lt_of_le_of_lt (subset_union_right a b) (self_ssubset_insert _)⟩
+
+theorem dense : ¬ Endorelation.Dense ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) := fun h => by
+  -- nothing lies strictly between ∅ and {∅}
+  have ⟨x, h₁, h₀⟩ := h {∅} ∅ ⟨ZFSet.empty_subset _, fun s =>
+    ZFSet.notMem_empty _ (s (ZFSet.mem_singleton.mpr rfl))⟩
+  refine h₁.2 fun y hy => ?_
+  rw [ZFSet.mem_singleton.mp hy]
+  by_contra n
+  exact h₀.2 fun z hz => (n (ZFSet.mem_singleton.mp (h₁.1 hz) ▸ hz)).elim
+
+theorem complete : ¬ Endorelation.Complete ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  simpa using h (of true false false) (of false true false)
+
+theorem comparable : ¬ Endorelation.Comparable ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  simpa using h (of false false false) (of false false false)
+
+theorem incomparable : ¬ Endorelation.Incomparable ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  simpa using h (of false false false) (of true false false)
+
+theorem trichotomous : ¬ Endorelation.Trichotomous ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  simpa using h (of true false false) (of false true false)
+
+theorem semi_relatable_1 :
+    ¬ Endorelation.SemiRelatable1 ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) := fun h => by
+  simpa using h (of true false false) (of false false false) (of true true false) (of true false false)
+
+theorem has_least : ¬ Endorelation.HasLeast ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun ⟨m, h⟩ => (h m).2 (h m).1
+
+theorem has_greatest : ¬ Endorelation.HasGreatest ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun ⟨m, h⟩ => (h m).2 (h m).1
+
+end endorelation.set.ssuperset

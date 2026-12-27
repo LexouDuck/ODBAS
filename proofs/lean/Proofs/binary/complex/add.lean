@@ -1,0 +1,43 @@
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Tactic.NormNum
+import Odbas.Generic
+
+/-! (ℂ, +) -/
+
+namespace binary.complex.add
+open Odbas
+
+theorem closed : Binary.Closed ((· + ·) : ℂ → ℂ → ℂ) := Generic.add_closed
+
+theorem unital : Binary.Unital ((· + ·) : ℂ → ℂ → ℂ) := Generic.add_unital
+
+theorem inversible : Binary.Inversible ((· + ·) : ℂ → ℂ → ℂ) := Generic.add_inversible
+
+theorem left_cancellative : Binary.LeftCancellative ((· + ·) : ℂ → ℂ → ℂ) :=
+  Generic.add_left_cancellative
+
+theorem associative : Binary.Associative ((· + ·) : ℂ → ℂ → ℂ) := Generic.add_associative
+
+theorem commutative : Binary.Commutative ((· + ·) : ℂ → ℂ → ℂ) := Generic.add_commutative
+
+theorem left_absorbant : ¬ Binary.LeftAbsorbant ((· + ·) : ℂ → ℂ → ℂ) :=
+  Generic.add_not_leftAbsorbant one_ne_zero
+
+theorem idempotent : ¬ Binary.Idempotent ((· + ·) : ℂ → ℂ → ℂ) :=
+  Generic.add_not_idempotent one_ne_zero
+
+theorem unipotent : ¬ Binary.Unipotent ((· + ·) : ℂ → ℂ → ℂ) :=
+  Generic.add_not_unipotent (x := 1) (by norm_num)
+
+theorem left_zeropotent : ¬ Binary.LeftZeropotent ((· + ·) : ℂ → ℂ → ℂ) :=
+  Generic.add_not_leftZeropotent one_ne_zero
+
+theorem well_defined : Binary.WellDefined ((· + ·) : ℂ → ℂ → ℂ) := Generic.add_wellDefined
+
+theorem left_unar : ¬ Binary.LeftUnar ((· + ·) : ℂ → ℂ → ℂ) :=
+  Generic.add_not_leftUnar one_ne_zero
+
+theorem left_autodistributive : ¬ Binary.LeftAutodistributive ((· + ·) : ℂ → ℂ → ℂ) :=
+  Generic.add_not_leftAutodistributive one_ne_zero
+
+end binary.complex.add

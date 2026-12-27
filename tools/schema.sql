@@ -98,6 +98,8 @@ CREATE TABLE alias (
 	value        TEXT NOT NULL,
 	CHECK ((structure_id IS NOT NULL) + (operation_id IS NOT NULL) + (property_id IS NOT NULL) = 1)
 );
+CREATE INDEX alias_by_structure ON alias (structure_id);
+CREATE INDEX alias_by_property ON alias (property_id);
 
 -- How properties relate. 'definition': the property is this combination of others.
 -- 'theorem': an implication, proved in Lean.
@@ -169,8 +171,8 @@ CREATE TABLE proof (
 	path        TEXT NOT NULL,
 	line        INTEGER,
 	end_line    INTEGER,
-	created     TEXT,                    -- first and last commit that touched the file
-	updated     TEXT,
+	created     TEXT,                    -- when its file appeared
+	updated     TEXT,                    -- when its own lines last changed
 	CHECK (state = 'draft' OR verdict IS NOT NULL)
 );
 CREATE INDEX proof_by_assertion ON proof (algebra_id, property_id);

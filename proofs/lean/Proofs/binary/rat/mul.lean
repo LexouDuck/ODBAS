@@ -1,0 +1,55 @@
+import Mathlib.Algebra.Field.Rat
+import Mathlib.Tactic.NormNum
+import Odbas.Generic
+
+/-! (ℚ, ×) -/
+
+namespace binary.rat.mul
+open Odbas
+
+theorem closed : Binary.Closed ((· * ·) : ℚ → ℚ → ℚ) := Generic.mul_closed
+
+theorem unital : Binary.Unital ((· * ·) : ℚ → ℚ → ℚ) := Generic.mul_unital
+
+theorem left_inversible : ¬ Binary.LeftInversible ((· * ·) : ℚ → ℚ → ℚ) :=
+  Generic.mul_not_leftInversible
+
+theorem right_inversible : ¬ Binary.RightInversible ((· * ·) : ℚ → ℚ → ℚ) :=
+  Generic.mul_not_rightInversible
+
+theorem left_cancellative : ¬ Binary.LeftCancellative ((· * ·) : ℚ → ℚ → ℚ) :=
+  Generic.mul_not_leftCancellative
+
+theorem right_cancellative : ¬ Binary.RightCancellative ((· * ·) : ℚ → ℚ → ℚ) :=
+  Generic.mul_not_rightCancellative
+
+theorem associative : Binary.Associative ((· * ·) : ℚ → ℚ → ℚ) := Generic.mul_associative
+
+theorem commutative : Binary.Commutative ((· * ·) : ℚ → ℚ → ℚ) := Generic.mul_commutative
+
+theorem absorbant : Binary.Absorbant ((· * ·) : ℚ → ℚ → ℚ) := Generic.mul_absorbant
+
+theorem idempotent : ¬ Binary.Idempotent ((· * ·) : ℚ → ℚ → ℚ) :=
+  Generic.mul_not_idempotent (x := 2) (by norm_num)
+
+theorem unipotent : ¬ Binary.Unipotent ((· * ·) : ℚ → ℚ → ℚ) := Generic.mul_not_unipotent
+
+theorem left_zeropotent : ¬ Binary.LeftZeropotent ((· * ·) : ℚ → ℚ → ℚ) :=
+  Generic.mul_not_leftZeropotent
+
+theorem right_zeropotent : ¬ Binary.RightZeropotent ((· * ·) : ℚ → ℚ → ℚ) :=
+  Generic.mul_not_rightZeropotent
+
+theorem well_defined : Binary.WellDefined ((· * ·) : ℚ → ℚ → ℚ) := Generic.mul_wellDefined
+
+theorem left_unar : ¬ Binary.LeftUnar ((· * ·) : ℚ → ℚ → ℚ) := Generic.mul_not_leftUnar
+
+theorem right_unar : ¬ Binary.RightUnar ((· * ·) : ℚ → ℚ → ℚ) := Generic.mul_not_rightUnar
+
+theorem left_autodistributive : ¬ Binary.LeftAutodistributive ((· * ·) : ℚ → ℚ → ℚ) :=
+  Generic.mul_not_leftAutodistributive (x := 2) (by norm_num)
+
+theorem right_autodistributive : ¬ Binary.RightAutodistributive ((· * ·) : ℚ → ℚ → ℚ) :=
+  Generic.mul_not_rightAutodistributive (x := 2) (by norm_num)
+
+end binary.rat.mul

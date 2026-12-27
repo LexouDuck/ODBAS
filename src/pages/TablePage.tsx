@@ -1,11 +1,11 @@
 import { useMemo } from "react";
 import { useQuery } from "../db";
-import { KINDS, type Evidence, type Kind, type Status } from "../model";
+import { ALIASES, KINDS, type Evidence, type Kind, type Status } from "../model";
 import { href } from "../router";
-import { algebraHref, Loading, Mark, Missing, PropertyLink, Sym } from "../ui";
+import { algebraHref, Aliases, Loading, Mark, Missing, PropertyLink, Sym } from "../ui";
 
-interface Column { id: number; slug: string; structure: string; structure_symbol: string; signs: string; known: number }
-interface Row { id: number; slug: string; name: string; composite: number }
+interface Column { id: number; slug: string; structure: string; structure_symbol: string; structure_name: string; signs: string; names: string; known: number }
+interface Row { id: number; slug: string; name: string; aliases: string | null; definition: string | null; composite: number }
 interface Cell { algebra_id: number; property_id: number; status: Status; evidence: Evidence; detail: string | null }
 
 export function KindTabs({ page, kind }: { page: string; kind: Kind }) {
@@ -13,7 +13,7 @@ export function KindTabs({ page, kind }: { page: string; kind: Kind }) {
 		<nav className="kinds" aria-label="Kinds of operation">
 			{(Object.keys(KINDS) as Kind[]).map((k) => (
 				<a key={k} href={href(`${page}/${k}`)} aria-current={k === kind ? "page" : undefined}>
-					{KINDS[k].plural} <Sym>{KINDS[k].shape}</Sym>
+					<Sym>{KINDS[k].shape}</Sym> {KINDS[k].plural}
 				</a>
 			))}
 		</nav>
@@ -31,21 +31,26 @@ export function Legend() {
 	);
 }
 
-export function TablePage({ kind, only }: { kind: Kind; only: string | null }) {
+export function TablePage(props: { kind: Kind; only: string | null }) {
+	return <main><Table {...props} /></main>;
+}
+
+export function Table({ kind, only }: { kind: Kind; only: string | null }) {
 	// partial magma holds of everything, so an algebra with a single known property has none
 	const columns = useQuery<Column>(
-		`SELECT a.id, a.slug, s.slug AS structure, s.symbol AS structure_symbol,
+		`SELECT a.id, a.slug, s.slug AS structure, s.symbol AS structure_symbol, s.name AS structure_name,
 			(SELECT group_concat(o.symbol, ' ') FROM algebra_operation ao JOIN operation o ON o.id = ao.operation_id WHERE ao.algebra_id = a.id) AS signs,
+			(SELECT group_concat(o.name, ' and ') FROM algebra_operation ao JOIN operation o ON o.id = ao.operation_id WHERE ao.algebra_id = a.id) AS names,
 			(SELECT count(*) FROM assertion x WHERE x.algebra_id = a.id) AS known
 		 FROM algebra a JOIN structure s ON s.id = a.structure_id WHERE a.kind = ? ORDER BY a.id`, [kind]);
-	const rows = useQuery<Row>("SELECT id, slug, name, composite FROM property WHERE kind = ? ORDER BY id", [kind]);
+	const rows = useQuery<Row>(`SELECT p.id, p.slug, p.name, ${ALIASES}, p.definition, p.composite FROM property p WHERE p.kind = ? ORDER BY p.id`, [kind]);
 	const cells = useQuery<Cell>(
 		`SELECT algebra_id, property_id, status, evidence, detail FROM assertion
 		 WHERE algebra_id BETWEEN (SELECT min(id) FROM algebra WHERE kind = ?1) AND (SELECT max(id) FROM algebra WHERE kind = ?1)`, [kind]);
 	const lookup = useMemo(() => new Map(cells?.map((c) => [c.algebra_id * 10000 + c.property_id, c])), [cells]);
 
 	if (!(kind in KINDS)) return <Missing what={`kind “${kind}”`} />;
-	if (!columns || !rows || !cells) return <main><KindTabs page="table" kind={kind} /><Loading /></main>;
+	if (!columns || !rows || !cells) return <><KindTabs page="table" kind={kind} /><Loading /></>;
 
 	const chosen = new Set(only?.split(",").filter(Boolean));
 	const structures = [...new Map(columns.map((c) => [c.structure, c])).values()]
@@ -63,13 +68,13 @@ export function TablePage({ kind, only }: { kind: Kind; only: string | null }) {
 	const starts = new Set(groups.map((g) => shown.find((c) => c.structure === g.structure)!.id));
 
 	return (
-		<main>
+		<>
 			<KindTabs page="table" kind={kind} />
 			<div className="tools">
 				<div className="chips" role="group" aria-label="Structures to show">
 					{structures.map((s) => (
 						<a key={s.structure} href={href(`table/${kind}`, { on: toggled(s.structure) })} aria-current={chosen.has(s.structure) || undefined}
-							className={s.known ? "" : "blank"} title={s.known ? undefined : "Nothing known yet"}><Sym>{s.structure_symbol}</Sym></a>
+							className={s.known ? "" : "blank"} title={s.structure_name + (s.known ? "" : " (nothing known yet)")}><Sym>{s.structure_symbol}</Sym></a>
 					))}
 					{chosen.size > 0 && <a className="clear" href={href(`table/${kind}`)}>Show all</a>}
 				</div>
@@ -82,14 +87,14 @@ export function TablePage({ kind, only }: { kind: Kind; only: string | null }) {
 							<th rowSpan={2} className="corner" />
 							{groups.map((g) => (
 								<th key={g.structure} colSpan={g.size} scope="colgroup" className="start">
-									<a href={href(`structure/${g.structure}`)}><Sym>{g.structure_symbol}</Sym></a>
+									<a href={href(`structure/${g.structure}`)} title={g.structure_name}><Sym>{g.structure_symbol}</Sym></a>
 								</th>
 							))}
 						</tr>
 						<tr>
 							{shown.map((c) => (
 								<th key={c.id} scope="col" className={starts.has(c.id) ? "start" : ""}>
-									<a href={algebraHref(c.slug)} title={c.slug}><Sym>{c.signs}</Sym></a>
+									<a href={algebraHref(c.slug)} title={c.names}><Sym>{c.signs}</Sym></a>
 								</th>
 							))}
 						</tr>
@@ -97,7 +102,7 @@ export function TablePage({ kind, only }: { kind: Kind; only: string | null }) {
 					<tbody>
 						{usedRows.map((r, i) => (
 							<tr key={r.id} className={i === firstNamed && i > 0 ? "first-named" : ""}>
-								<th scope="row"><PropertyLink kind={kind} slug={r.slug} name={r.name} /></th>
+								<th scope="row"><PropertyLink kind={kind} slug={r.slug} name={r.name} title={r.definition} /> <Aliases names={r.aliases} /></th>
 								{shown.map((c) => {
 									const cell = lookup.get(c.id * 10000 + r.id);
 									return (
@@ -115,6 +120,6 @@ export function TablePage({ kind, only }: { kind: Kind; only: string | null }) {
 					</tbody>
 				</table>
 			</div>
-		</main>
+		</>
 	);
 }
