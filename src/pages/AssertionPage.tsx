@@ -66,7 +66,7 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 	const conflicts = useQuery<{ raw: string | null; explanation: string }>(
 		"SELECT raw, explanation FROM conflict WHERE algebra_id = ? AND property_id = ?", key);
 	return (
-		<main className="text">
+		<main>
 			<div className="title">
 				<h1><AlgebraLink slug={algebra} symbol={head.symbol} /> <PropertyLink kind={head.kind} slug={property} name={head.name} /></h1>
 				{head.aliases && <p className="hint">Other names: {head.aliases}</p>}

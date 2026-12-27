@@ -43,7 +43,7 @@ export function SqlPage({ initial }: { initial: string | null }) {
 			</form>
 			{result && (
 				<div className="scroll">
-					<table className="list wide">
+					<table className="list">
 						<thead><tr>{result.columns.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr></thead>
 						<tbody>{result.values.slice(0, 500).map((row, i) => <tr key={i}>{row.map((v, j) => <td key={j}><Sym>{v}</Sym></td>)}</tr>)}</tbody>
 					</table>

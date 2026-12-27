@@ -16,7 +16,7 @@ export function PropertiesPage({ kind }: { kind: Kind }) {
 		<main>
 			<KindTabs page="properties" kind={kind} />
 			{!rows ? <Loading /> : (
-				<table className="list wide">
+				<table className="list">
 					<thead><tr><th scope="col">Property</th><th scope="col">Definition</th><th scope="col">Holds</th><th scope="col">Fails</th></tr></thead>
 					<tbody>
 						{rows.map((p) => (
@@ -50,7 +50,7 @@ function PropertyDetails({ p }: { p: Details }) {
 		 WHERE x.property_id = ? ORDER BY a.id`, [p.id]);
 	const groups: [string, string[]][] = [["Holds for", ["holds"]], ["Fails for", ["fails", "partial"]]];
 	return (
-		<main className="text">
+		<main>
 			<div className="title">
 				<h1>{p.name}</h1>
 				<p>A property of a {KINDS[p.kind].name}.</p>

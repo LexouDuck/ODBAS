@@ -78,7 +78,7 @@ export function Loading() {
 
 export function Missing({ what }: { what: string }) {
 	return (
-		<main className="text">
+		<main>
 			<h1>Nothing here</h1>
 			<p>The database has no {what}. It may have been renamed; <a href="#/">look for it in the table</a>.</p>
 		</main>
@@ -92,7 +92,7 @@ export class Failure extends Component<{ children: ReactNode }, { error?: unknow
 		if (!this.state.error) return this.props.children;
 		const message = this.state.error instanceof Error ? this.state.error.message : String(this.state.error);
 		return (
-			<main className="text">
+			<main>
 				<h1>The database could not be read</h1>
 				<p>Reload the page. If that does not help, the browser may lack WebAssembly, or the server may not support range requests.</p>
 				<pre>{message}</pre>

@@ -21,7 +21,7 @@ export function CorrectionsPage() {
 				<h1>To correct</h1>
 				<p>Cells of the tables that cannot be right, because a checked proof says otherwise or because they contradict each other. The database shows the proved value.</p>
 			</div>
-			<table className="list wide">
+			<table className="list">
 				<thead><tr><th scope="col">Algebra</th><th scope="col">Property</th><th scope="col">Cell</th><th scope="col">Why</th></tr></thead>
 				<tbody>
 					{conflicts.map((c) => (
@@ -38,7 +38,7 @@ export function CorrectionsPage() {
 				<h2>To confirm</h2>
 				<p>Entries whose meaning had to be guessed, or whose definition looks doubtful.</p>
 			</div>
-			<table className="list wide">
+			<table className="list">
 				<thead><tr><th scope="col">Entry</th><th scope="col">Question</th></tr></thead>
 				<tbody>
 					{todos.map((t) => (

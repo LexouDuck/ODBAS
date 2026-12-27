@@ -32,7 +32,7 @@ export function Legend() {
 }
 
 export function TablePage(props: { kind: Kind; only: string | null }) {
-	return <main><Table {...props} /></main>;
+	return <main className="full"><Table {...props} /></main>;
 }
 
 export function Table({ kind, only }: { kind: Kind; only: string | null }) {
