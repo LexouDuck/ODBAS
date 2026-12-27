@@ -1,5 +1,8 @@
 # The sets and classes that carry the operations. The table name is the slug: it is
 # the permanent identifier used in URLs and in proof file paths, so never rename one.
+# parameters       the values it depends on: 𝔽ₚ is one structure for each prime p. A property
+#                  holds for it if it holds for all of them, and otherwise fails.
+# lean_parameters  the same, as binders in Lean.
 # "todo" marks an entry whose meaning still needs confirming.
 
 [empty]
@@ -51,6 +54,7 @@ kind = "set"
 cardinality = "p"
 cardinality_class = "finite"
 parameters = ["p prime"]
+lean_parameters = "(p : ℕ) [Fact p.Prime]"
 wikipedia = "Finite field"
 
 [zmod]
@@ -61,6 +65,7 @@ kind = "set"
 cardinality = "n"
 cardinality_class = "finite"
 parameters = ["n ≥ 1"]
+lean_parameters = "(n : ℕ) [NeZero n]"
 wikipedia = "Modular arithmetic"
 todo = "Confirm: generate-lean.py defines 𝔽ₙ as ZMod n, which is only a field when n is prime."
 
@@ -236,6 +241,7 @@ kind = "set"
 cardinality = "2^ℵ₀"
 cardinality_class = "continuum"
 parameters = ["p prime"]
+lean_parameters = "(p : ℕ) [Fact p.Prime]"
 wikipedia = "P-adic number"
 
 [padic-rat]
@@ -245,6 +251,7 @@ kind = "set"
 cardinality = "2^ℵ₀"
 cardinality_class = "continuum"
 parameters = ["p prime"]
+lean_parameters = "(p : ℕ) [Fact p.Prime]"
 wikipedia = "P-adic number"
 
 [symmetric]

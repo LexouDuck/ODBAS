@@ -67,6 +67,7 @@ class Deduction:
 		self.why: dict[Fact, tuple[RuleRow, list[Fact]]] = {}
 		self.clauses: list[tuple[RuleRow, str, list[tuple[Fact, bool]]]] = []
 		self.using: dict[Fact, list[int]] = defaultdict(list)
+		self.families = {key for key, entry in catalogue.algebras.items() if catalogue.structures[entry["structure"]].get("parameters")}
 		by_kind = defaultdict(list)
 		for rule in rules:
 			by_kind[rule.kind].append(rule)
@@ -88,6 +89,14 @@ class Deduction:
 		if rule.kind == "pair":
 			return all(self.truth.get((half, "closed")) for half in self.halves[algebra])
 		return self.truth.get((algebra, "closed")) is True
+
+	def follows(self, algebra: str, premises: list[Fact], conclusion: bool) -> bool:
+		"""About 𝔽ₚ, "holds" means for every p but "fails" only means for some p. So nothing
+		follows from two failures, which may be about different p, and only a failure from one."""
+		if algebra not in self.families:
+			return True
+		failures = sum(not self.truth[fact] for fact in premises)
+		return failures == 0 or (failures == 1 and not conclusion)
 
 	def learn(self, facts: dict[Fact, bool]) -> list[tuple[RuleRow, str, list[Fact]]]:
 		"""Adds facts and all that follows. Returns the rules they break."""
@@ -111,9 +120,12 @@ class Deduction:
 						continue
 					others = [f for f, _ in literals if not open_literals or f != open_literals[0][0]]
 					if not open_literals:
-						broken.setdefault((rule.id, algebra), (rule, algebra, others))
+						if self.follows(algebra, others, False):
+							broken.setdefault((rule.id, algebra), (rule, algebra, others))
 					elif open_literals[0][0] not in learned:
 						fact, value = open_literals[0]
+						if not self.follows(algebra, others, value):
+							continue
 						learned[fact] = value
 						self.why[fact] = (rule, others)
 			self.truth.update(learned)

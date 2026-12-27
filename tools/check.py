@@ -87,6 +87,17 @@ def lean_quantified(kind: str, body: str) -> str:
 	return f"∀ {{S : Type}} {LEAN_VARIABLES[kind][0]} {classes}, {body}".replace(" ,", ",")
 
 
+def lean_question(catalogue: Catalogue, key: str, prop: str) -> str:
+	"""What a proof about this algebra may state. For a structure with parameters, a property
+	holds if it does for all their values, and otherwise fails."""
+	algebra = catalogue.algebras[key]
+	statement = f"Odbas.{pascal(key.split('/')[0])}.{pascal(prop)} {algebra['lean']}"
+	parameters = catalogue.structures[algebra["structure"]].get("lean_parameters")
+	if not parameters:
+		return f"{statement} fails ¬ {statement}"
+	return f"∀ {parameters}, {statement} fails (∀ {parameters}, ¬ {statement}), (¬ ∀ {parameters}, {statement})"
+
+
 def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 	top = PROOFS / "lean"
 	files = proof_files(catalogue, "lean", top / "Proofs", ".lean", errors)
@@ -112,7 +123,7 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 			lines.append(f"#odbas_check {name} : {lean_quantified(kind, body)}")
 		elif namespace in namespaces and last in (names := property_names(catalogue, namespaces[namespace])):
 			key = namespaces[namespace]
-			lines.append(f"#odbas_check {name} : Odbas.{pascal(key.split('/')[0])}.{pascal(names[last])} {catalogue.algebras[key]['lean']}")
+			lines.append(f"#odbas_check {name} : {lean_question(catalogue, key, names[last])}")
 			subject[name] = (key, names[last])
 		else:
 			errors.append(f"Lean: {name} is named after no property or rule. Mark helper lemmas `private`.")

@@ -4,7 +4,7 @@ import { formulate } from "../formulation";
 import { EVIDENCE, LANGUAGE, sourceUrl, STATUS, type Assertion, type Evidence, type Kind, type Language, type Status } from "../model";
 import { algebraHref, AlgebraLink, Code, Loading, Mark, Missing, PropertyLink, ruleText, Sym } from "../ui";
 
-interface Head extends Partial<Assertion> { algebra_id: number; property_id: number; symbol: string; kind: Kind; name: string; definition: string | null; note: string | null; structure: string }
+interface Head extends Partial<Assertion> { algebra_id: number; property_id: number; symbol: string; kind: Kind; name: string; definition: string | null; note: string | null; structure: string; parameters: string | null }
 interface Proof { id: number; language: Language; state: "checked" | "incomplete" | "written" | "draft"; verdict: Status | null; path: string; line: number | null; end_line: number | null; axioms: string | null; updated: string | null }
 interface Premise { algebra: string; symbol: string; slug: string; name: string; status: Status; evidence: Evidence }
 
@@ -41,7 +41,8 @@ function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) 
 export function AssertionPage({ algebra, property }: { algebra: string; property: string }) {
 	const kind = algebra.split("/")[0];
 	const heads = useQuery<Head>(
-		`SELECT a.id AS algebra_id, p.id AS property_id, a.symbol, a.kind, p.name, p.definition, p.note, s.symbol AS structure, x.status, x.evidence, x.detail
+		`SELECT a.id AS algebra_id, p.id AS property_id, a.symbol, a.kind, p.name, p.definition, p.note, s.symbol AS structure,
+			(SELECT group_concat(value, ', ') FROM alias WHERE structure_id = s.id AND type = 'parameter') AS parameters, x.status, x.evidence, x.detail
 		 FROM algebra a JOIN structure s ON s.id = a.structure_id JOIN property p ON p.kind = ? AND p.slug = ? LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
 		 WHERE a.slug = ?`, [kind, property, algebra]);
 	const operations = useQuery<{ symbol: string }>(
@@ -74,6 +75,9 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 					{head.status ? <strong>{STATUS[head.status]}</strong> : <strong>Not known yet</strong>}
 					{head.detail && <Sym>{head.detail}</Sym>}
 				</p>
+				{head.parameters && (head.status === "holds" || head.status === "fails") && (
+					<p>{head.status === "holds" ? "For every" : "Not for every"} <Sym>{head.parameters}</Sym>.</p>
+				)}
 				{head.evidence && <p>{EVIDENCE[head.evidence].meaning}</p>}
 			</div>
 			{head.definition && (

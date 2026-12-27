@@ -52,6 +52,15 @@ class Deduction(unittest.TestCase):
 		self.assertNotIn("c", self.learn({"closed": False, "a": True}, ["a => c"])[0])
 		self.assertIs(self.learn({"closed": True, "a": True}, ["a => c"])[0]["c"], True)
 
+	def test_family_fails_for_some_parameter_only(self):
+		c = small(PROPERTIES, ["a & b => c", "a & !b => c"])
+		c.structures["s"]["parameters"] = ["n ≥ 1"]
+		# a fails for some n and b for some other: "either" may still hold for all of them
+		self.assertNotIn("either", self.learn({"a": False, "b": False}, c=c)[0])
+		self.assertNotIn("c", self.learn({"closed": True, "a": True, "b": False}, c=c)[0])
+		self.assertIs(self.learn({"closed": True, "a": True, "c": False}, c=c)[0]["b"], False)
+		self.assertIs(self.learn({"a": False}, c=c)[0]["both"], False)
+
 	def test_contradiction_is_reported(self):
 		_, broken = self.learn({"closed": True, "a": True, "c": False}, ["a => c"])
 		self.assertEqual([rule.text for rule, _, _ in broken], ["a => c"])
