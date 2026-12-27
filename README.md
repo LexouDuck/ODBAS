@@ -4,20 +4,13 @@ An online database of algebraic structures: which operations on which sets are a
 
 The database is a SQLite file built from this repository. The website is static: it runs SQLite in the browser and downloads only the parts of the file it needs ([sql.js-httpvfs](https://github.com/phiresky/sql.js-httpvfs)). Nothing can be changed except through a pull request.
 
-## How a fact gets in
+## Build system
 
-| | Where | Shown as |
-|---|---|---|
-| A proof checked by Lean, Rocq or Agda | `proofs/lean`, `proofs/rocq`, `proofs/agda` | proved |
-| Whatever follows from proved facts | computed, using `data/rules.toml` | derived |
-| A cell typed into a table | `data/tables/*.tsv` | claimed |
-| Whatever would follow from claims | computed | inferred |
-
-A proof always wins over a claim. When they disagree, the site lists the cell under “To correct”, and `make report` prints it.
-
-## Build it
-
-You need Python 3.11+ and Node 20+. To check proofs, also install any of [Lean](https://lean-lang.org/install/) (through elan), Rocq (`apt install coq`) and Agda (`apt install agda agda-stdlib`).
+Requires Python 3.11+ and Node 20+.
+To check proofs, install any of:
+- [Lean](https://lean-lang.org/install/)
+- [Rocq](https://rocq-prover.org/install)
+- [Agda](https://agda.readthedocs.io/en/latest/getting-started/installation.html)
 
 ```
 make          # check proofs, build public/odbas.db, build the site into dist/
@@ -28,7 +21,32 @@ make test
 
 A language that is not installed is skipped, and its proofs are then missing from your local database.
 
-## Add a proof
+## Folder structure
+
+- `data/structures.toml`: ℕ, 𝔹, Sₙ…
+- `data/operations.toml`: addition, divides…
+- `data/properties.toml`: associative, group… and their definitions
+- `data/algebras.toml`: what each (structure, operation) is called in Lean, Rocq, Agda
+- `data/rules.toml`: implications between properties, each proved in Lean
+- `data/tables/`: claims; PropertyTable.xlsx is the original, no longer read
+- `proofs/`: proofs/drafts holds the old Lean files, none of them checked
+- `tools/`: schema.sql, build_db.py, check.py, scaffold.py
+- `src/`: the website
+
+The database is described in [tools/schema.sql](tools/schema.sql), and the reasons behind it in [docs/schema.md](docs/schema.md).
+
+## How facts get in to the database
+
+| | Where | Shown as |
+|---|---|---|
+| A proof checked by Lean, Rocq or Agda | `proofs/lean`, `proofs/rocq`, `proofs/agda` | proved |
+| Whatever follows from proved facts | computed, using `data/rules.toml` | derived |
+| A cell typed into a table | `data/tables/*.tsv` | claimed |
+| Whatever would follow from claims | computed | inferred |
+
+A proof always wins over a claim. When they disagree, the site lists the cell under “To correct”, and `make report` prints it.
+
+## How to add a proof
 
 One file per algebra, one theorem per property, named after it:
 
@@ -49,23 +67,7 @@ tools/scaffold.py --write binary/nat/max
 
 Rocq and Agda work the same way (`proofs/rocq/binary/nat/add.v`, `proofs/agda/binary/nat/add.agda`). Their property definitions, `Binary.v` and `Binary.agda`, only cover a few properties so far.
 
-Proofs on paper go in `proofs/math/binary/bool/and.md`, one `## property: holds` (or `fails`) section each.
-
-## Where things are
-
-```
-data/structures.toml   ℕ, 𝔹, Sₙ…
-data/operations.toml   addition, divides…
-data/properties.toml   associative, group… and their definitions
-data/algebras.toml     what each (structure, operation) is called in Lean, Rocq, Agda
-data/rules.toml        implications between properties, each proved in Lean
-data/tables/           claims; PropertyTable.xlsx is the original, no longer read
-proofs/                proofs/drafts holds the old Lean files, none of them checked
-tools/                 schema.sql, build_db.py, check.py, scaffold.py
-src/                   the website
-```
-
-The database is described in [tools/schema.sql](tools/schema.sql), and the reasons behind it in [docs/schema.md](docs/schema.md).
+Proofs on paper go in `/proofs/math/`, for example `/proofs/math/binary/bool/and.md`, one `## property: holds` (or `fails`) section each.
 
 ## Publishing
 
