@@ -36,6 +36,7 @@ dev: node_modules $(DATABASE)
 
 test:
 	$(PYTHON) -m unittest discover -s tools -p 'test_*.py'
+	node --test 'src/*.test.ts'
 
 report: db
 	@cat build/report.md

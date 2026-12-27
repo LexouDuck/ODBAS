@@ -98,6 +98,8 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .title { margin-bottom: 1.25rem; }
 .answer { display: flex; align-items: center; gap: .5rem; font-size: 1.25rem; }
 .definition { padding: .625rem 0; border-block: 1px solid var(--rule); font-size: 1.1875rem; overflow-wrap: anywhere; }
+/* what belongs to this algebra: tells the ⇒ of (𝔹, ⇒) from "implies" */
+.definition b { font-weight: inherit; color: var(--link); }
 .hint { color: var(--soft); }
 .todo { color: var(--doubt); }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .875rem; color: var(--soft); overflow-wrap: anywhere; }

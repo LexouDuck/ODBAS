@@ -6,7 +6,7 @@ The database is a SQLite file built from this repository. The website is static:
 
 ## Build system
 
-Requires Python 3.11+ and Node 20+.
+Requires Python 3.11+ and Node 22.18+.
 To check proofs, install any of:
 - [Lean](https://lean-lang.org/install/)
 - [Rocq](https://rocq-prover.org/install)
