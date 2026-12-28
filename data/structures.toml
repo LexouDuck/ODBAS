@@ -64,9 +64,9 @@ wikipedia = "Finite field"
 lean_imports = ["Mathlib.Algebra.Field.ZMod"]
 
 [zmod]
-symbol = "𝔽ₙ"
+symbol = "ℤ/nℤ"
 name = "Integers modulo n"
-notations = ["ℤ/nℤ"]
+notations = ["ℤₙ"]
 kind = "set"
 description = "The remainders 0, …, n−1 of a division by n, as on a clock: after n−1 comes 0 again. It is a field only when n is prime. A property holds here when it does for every n."
 cardinality = "n"
@@ -74,7 +74,6 @@ cardinality_class = "finite"
 parameters = ["n ≥ 1"]
 lean_parameters = "(n : ℕ) [NeZero n]"
 wikipedia = "Modular arithmetic"
-todo = "𝔽ₙ usually means a field with n elements, which exists only when n is a power of a prime. The usual symbol for the integers modulo n is ℤ/nℤ: use that instead?"
 lean_imports = ["Mathlib.Data.ZMod.Basic"]
 
 [nat]

@@ -8,7 +8,6 @@ The `todo` fields of `data/structures.toml`.
 
 | Entry |  | Question |
 |---|---|---|
-| `zmod` | 𝔽ₙ | 𝔽ₙ usually means a field with n elements, which exists only when n is a power of a prime. The usual symbol for the integers modulo n is ℤ/nℤ: use that instead? |
 | `plane` | ℝ² | The relations listed (∥, ∟, …) hold between lines, not points, so the carrier should be the set of lines of the plane. |
 | `plane-elliptic` | Oℝ² | Confirm the meaning of Oℝ²; elliptic/spherical geometry is a guess. |
 | `plane-hyperbolic` | Hℝ² | Confirm the meaning of Hℝ²; hyperbolic geometry is a guess. |

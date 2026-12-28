@@ -2,7 +2,7 @@ import Mathlib.Data.ZMod.Basic
 import Odbas.Residues
 import Odbas.Generic
 
-/-! (𝔽ₙ, gcd) -/
+/-! (ℤ/nℤ, gcd) -/
 
 namespace binary.zmod.gcd
 open Odbas

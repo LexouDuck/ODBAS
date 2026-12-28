@@ -2,7 +2,7 @@ import Mathlib.Data.ZMod.Basic
 import Odbas.Residues
 import Odbas.Generic
 
-/-! (𝔽ₙ, max) -/
+/-! (ℤ/nℤ, max) -/
 
 namespace binary.zmod.max
 open Odbas
