@@ -16,8 +16,8 @@ theorem left_unital : ¬ Binary.LeftUnital ((· - ·) : (Fin 8 → ℝ) → (Fin
 theorem right_unital : Binary.RightUnital ((· - ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
   Generic.sub_rightUnital
 
-theorem inversible : Binary.Inversible ((· - ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
-  Generic.sub_inversible
+theorem weakly_inversible : Binary.WeaklyInversible ((· - ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
+  Generic.sub_weaklyInversible
 
 theorem associative : ¬ Binary.Associative ((· - ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
   Generic.sub_not_associative (x := fun _ => 1) fun h => absurd (congrFun h 0) (by norm_num)

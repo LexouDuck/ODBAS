@@ -8,6 +8,8 @@
 #                   ∃(e ∈ S), ∀(a ∈ S) is not the same as ∀(a ∈ S), ∃(e ∈ S).
 # variables         those variables, when tools/catalogue.py cannot tell them from the formula.
 # where             the names in the formula that are neither: { e = "the neutral element of ○" }.
+# requires          the properties without which it would make no sense. Each needs a rule too, such
+#                   as "inversible => unital" in rules.toml.
 # note              why the definition differs from the original spreadsheet.
 
 [endorelation.universal]
@@ -509,6 +511,8 @@ name = "inversible"
 aliases = ["has inverse", "invertible"]
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e = a⁻¹ ○ a"
 where = { e = "the neutral element of ○" }
+requires = ["unital"]
+note = "The neutral element must be two-sided. The tables also called subtraction inversible, for which 0 is only neutral on the right: that is now weakly inversible."
 wikipedia = "Inverse element"
 
 [binary.left-inversible]
@@ -516,12 +520,21 @@ name = "left-inversible"
 aliases = ["has left-inverse", "left-invertible"]
 definition = "∃(a⁻¹ ∈ S), a⁻¹ ○ a = e"
 where = { e = "the neutral element of ○" }
+requires = ["unital"]
 
 [binary.right-inversible]
 name = "right-inversible"
 aliases = ["has right-inverse", "right-invertible"]
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e"
 where = { e = "the neutral element of ○" }
+requires = ["unital"]
+
+[binary.weakly-inversible]
+name = "weakly inversible"
+aliases = ["weakly invertible"]
+definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e = a⁻¹ ○ a"
+where = { e = "an element that is neutral on at least one side" }
+todo = "Name to be confirmed: there is no usual one for this."
 
 [binary.cancellative]
 name = "cancellative"
@@ -555,17 +568,21 @@ wikipedia = "Commutative property"
 [binary.anticommutative]
 name = "anticommutative"
 definition = "a ○ b = (b ○ a)⁻¹"
-todo = "⁻¹ is not defined by ○ alone: on (ℤ,−) the table uses the additive inverse. Needs a second operation, so it belongs with the pair properties."
+where = { "⁻¹" = "the inverse for ○" }
+requires = ["inversible"]
+note = "With an inverse of its own, ○ must make every element its own inverse (take b = e). The usual meaning, as for subtraction or the cross product, takes the inverse of another operation: see anticommutative for a pair of operations."
 
 [binary.left-anticommutative]
 name = "left-anticommutative"
 definition = "a ○ b = b⁻¹ ○ a"
-todo = "⁻¹ is not defined by ○ alone: on (ℤ,−) the table uses the additive inverse. Needs a second operation, so it belongs with the pair properties."
+where = { "⁻¹" = "the inverse for ○" }
+requires = ["inversible"]
 
 [binary.right-anticommutative]
 name = "right-anticommutative"
 definition = "a ○ b = b ○ a⁻¹"
-todo = "⁻¹ is not defined by ○ alone: on (ℤ,−) the table uses the additive inverse. Needs a second operation, so it belongs with the pair properties."
+where = { "⁻¹" = "the inverse for ○" }
+requires = ["inversible"]
 
 [binary.absorbant]
 name = "absorbant"
@@ -871,10 +888,19 @@ wikipedia = "Absorption law"
 name = "annihilating"
 definition = "∃(z ∈ S), ∀(a ∈ S), (z ⊕ a = a = a ⊕ z) ∧ (z ⊗ a = z = a ⊗ z)"
 
+[pair.anticommutative]
+name = "anticommutative"
+definition = "(a ⊗ b) ⊕ (b ⊗ a) = z"
+where = { z = "the neutral element of ⊕" }
+requires = ["1.unital"]
+note = "In other words a ⊗ b = −(b ⊗ a), where − is the inverse for ⊕."
+wikipedia = "Anticommutative property"
+
 [pair.non-zero-inversible]
 name = "non-zero inversible"
 definition = "a ≠ z ⇒ ∃(b ∈ S), a ⊗ b = e = b ⊗ a"
 where = { z = "the neutral element of ⊕", e = "the neutral element of ⊗, other than z" }
+requires = ["1.unital", "2.unital"]
 
 [pair.semiring]
 name = "semiring"

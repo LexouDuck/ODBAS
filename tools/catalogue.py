@@ -128,9 +128,14 @@ def load() -> Catalogue:
 		catalogue.rules[kind] = [
 			parse_rule(catalogue, kind, text) for text in read_toml("rules.toml").get(kind, [])]
 	for key, prop in properties.items():
-		for name in ("all_of", "any_of"):
+		for name in ("all_of", "any_of", "requires"):
 			for literal in prop.get(name, []):
 				check_literal(catalogue, key.split("/")[0], parse_literal(literal)[0], f"properties.toml: {key}")
+		known = {rule.text for rule in catalogue.rules[key.split("/")[0]]}
+		for needed in prop.get("requires", []):
+			# otherwise it could be said to hold where what it requires fails
+			if f"{key.split('/')[1]} => {needed}" not in known:
+				raise DataError(f"properties.toml: {key} requires {needed}, so rules.toml needs that rule, with its proof")
 	return catalogue
 
 

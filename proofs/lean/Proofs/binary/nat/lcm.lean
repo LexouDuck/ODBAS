@@ -35,7 +35,7 @@ theorem left_inversible : ¬ LeftInversible Nat.lcm := by
   have ⟨b, hb⟩ := h 0
   have e0 : e = 0 := hb.symm.trans (Nat.lcm_zero_right b)
   subst e0
-  exact n.elim (fun n => absurd (n 1) (by decide)) fun n => absurd (n 1) (by decide)
+  exact absurd (n 1).1 (by decide)
 
 theorem absorbant : Absorbant Nat.lcm := ⟨0, fun a => ⟨Nat.lcm_zero_right a, Nat.lcm_zero_left a⟩⟩
 

@@ -18,8 +18,8 @@ theorem left_unital : ¬ Binary.LeftUnital ((· - ·) : PadicInt p → PadicInt 
 theorem right_unital : Binary.RightUnital ((· - ·) : PadicInt p → PadicInt p → PadicInt p) :=
   Generic.sub_rightUnital
 
-theorem inversible : Binary.Inversible ((· - ·) : PadicInt p → PadicInt p → PadicInt p) :=
-  Generic.sub_inversible
+theorem weakly_inversible : Binary.WeaklyInversible ((· - ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.sub_weaklyInversible
 
 theorem associative : ¬ Binary.Associative ((· - ·) : PadicInt p → PadicInt p → PadicInt p) :=
   Generic.sub_not_associative (x := 1) (by norm_num)

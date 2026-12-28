@@ -33,6 +33,111 @@ theorem inversible_imp_right_inversible :
   intro ⟨e, n, h⟩
   exact ⟨e, n, fun a => (h a).imp fun _ h => h.1⟩
 
+/-- What the rules about inverses share: if e is neutral, it is the only one. -/
+private theorem unital_of {e : S} (n : Neutral op e) : Unital op :=
+  ⟨e, n, fun y h => by rw [← (n y).2, (h e).1]⟩
+
+theorem inversible_imp_unital :
+    Inversible op → Unital op := fun ⟨_, n, _⟩ => unital_of op n
+theorem left_inversible_imp_unital :
+    LeftInversible op → Unital op := fun ⟨_, n, _⟩ => unital_of op n
+theorem right_inversible_imp_unital :
+    RightInversible op → Unital op := fun ⟨_, n, _⟩ => unital_of op n
+
+theorem inversible_imp_weakly_inversible :
+    Inversible op → WeaklyInversible op := fun ⟨e, n, h⟩ => ⟨e, .inl fun a => (n a).2, h⟩
+
+theorem unital_and_weakly_inversible_imp_inversible :
+    Unital op → WeaklyInversible op → Inversible op := by
+  intro ⟨i, hi, _⟩ ⟨e, n, h⟩
+  have : e = i := n.elim (fun n => by rw [← n i, (hi e).1]) fun n => by rw [← n i, (hi e).2]
+  subst this
+  exact ⟨e, hi, h⟩
+
+theorem associative_and_left_inversible_imp_inversible :
+    Associative op → LeftInversible op → Inversible op := by
+  intro s ⟨e, n, h⟩
+  refine ⟨e, n, fun a => ?_⟩
+  have ⟨b, hb⟩ := h a
+  have ⟨c, hc⟩ := h b
+  have : c = a := by rw [← (n c).1, ← hb, ← s, hc, (n a).2]
+  subst this
+  exact ⟨b, hc, hb⟩
+
+theorem associative_and_right_inversible_imp_inversible :
+    Associative op → RightInversible op → Inversible op := by
+  intro s ⟨e, n, h⟩
+  refine ⟨e, n, fun a => ?_⟩
+  have ⟨b, hb⟩ := h a
+  have ⟨c, hc⟩ := h b
+  have : a = c := by rw [← (n a).1, ← hc, ← s, hb, (n c).2]
+  subst this
+  exact ⟨b, hb, hc⟩
+
+theorem anticommutative_imp_inversible :
+    Anticommutative op → Inversible op := fun ⟨e, n, h⟩ =>
+  have self a : op a a = e := by have := h a e; rwa [(n a).1, (n a).2] at this
+  ⟨e, n, fun a => ⟨a, self a, self a⟩⟩
+
+theorem anticommutative_imp_unipotent :
+    Anticommutative op → Unipotent op := fun ⟨e, n, h⟩ =>
+  have self a : op a a = e := by have := h a e; rwa [(n a).1, (n a).2] at this
+  fun a b => (self a).trans (self b).symm
+
+theorem left_anticommutative_imp_inversible :
+    LeftAnticommutative op → Inversible op := fun ⟨e, n, h⟩ =>
+  ⟨e, n, fun a => (h a).imp fun _ h => h.1⟩
+theorem right_anticommutative_imp_inversible :
+    RightAnticommutative op → Inversible op := fun ⟨e, n, h⟩ =>
+  ⟨e, n, fun a => (h a).imp fun _ h => h.1⟩
+
+/-- Take a = e in a ○ b = b⁻¹ ○ a: every element is its own inverse. -/
+private theorem self_inverse {e : S} (n : Neutral op e) {b c : S} (h : op e b = op c e) : c = b := by
+  rw [← (n c).1, ← h, (n b).2]
+
+theorem left_anticommutative_imp_commutative :
+    LeftAnticommutative op → Commutative op := fun ⟨e, n, h⟩ a b => by
+  have ⟨c, _, hc⟩ := h b
+  rw [hc a, self_inverse op n (hc e)]
+theorem left_anticommutative_imp_unipotent :
+    LeftAnticommutative op → Unipotent op := fun ⟨e, n, h⟩ => by
+  have self a : op a a = e := by
+    have ⟨c, i, hc⟩ := h a
+    rw [self_inverse op n (hc e)] at i; exact i.1
+  exact fun a b => (self a).trans (self b).symm
+theorem right_anticommutative_imp_commutative :
+    RightAnticommutative op → Commutative op := fun ⟨e, n, h⟩ a b => by
+  have ⟨c, _, hc⟩ := h a
+  rw [hc b, show c = a by rw [← (n c).2, ← hc e, (n a).1]]
+theorem right_anticommutative_imp_unipotent :
+    RightAnticommutative op → Unipotent op := fun ⟨e, n, h⟩ => by
+  have self a : op a a = e := by
+    have ⟨c, i, hc⟩ := h a
+    rw [show c = a by rw [← (n c).2, ← hc e, (n a).1]] at i; exact i.1
+  exact fun a b => (self a).trans (self b).symm
+
+theorem commutative_and_unital_and_unipotent_imp_left_anticommutative :
+    Commutative op → Unital op → Unipotent op → LeftAnticommutative op := by
+  intro c ⟨e, n, _⟩ u
+  have self a : op a a = e := (u a e).trans (n e).1
+  exact ⟨e, n, fun b => ⟨b, ⟨self b, self b⟩, fun a => c a b⟩⟩
+theorem commutative_and_unital_and_unipotent_imp_right_anticommutative :
+    Commutative op → Unital op → Unipotent op → RightAnticommutative op := by
+  intro c ⟨e, n, _⟩ u
+  have self a : op a a = e := (u a e).trans (n e).1
+  exact ⟨e, n, fun a => ⟨a, ⟨self a, self a⟩, fun b => c a b⟩⟩
+theorem associative_and_unital_and_unipotent_imp_anticommutative :
+    Associative op → Unital op → Unipotent op → Anticommutative op := by
+  intro s ⟨e, n, _⟩ u
+  have self a : op a a = e := (u a e).trans (n e).1
+  exact ⟨e, n, fun a b => by rw [s, ← s b b a, self b, (n a).2, self a]⟩
+theorem associative_and_unital_and_unipotent_imp_commutative :
+    Associative op → Unital op → Unipotent op → Commutative op := by
+  intro s ⟨e, n, _⟩ u a b
+  have self a : op a a = e := (u a e).trans (n e).1
+  have h : op (op a b) (op b a) = e := by rw [s, ← s b b a, self b, (n a).2, self a]
+  rw [← (n (op a b)).1, ← self (op b a), ← s, h, (n _).2]
+
 theorem absorbant_imp_left_absorbant :
     Absorbant op → LeftAbsorbant op := by
   intro ⟨z, h⟩
@@ -66,9 +171,7 @@ theorem associative_and_unital_and_inversible_imp_divisible :
     Associative op → Unital op → Inversible op → Divisible op := by
   intro s ⟨i, hi, _⟩ ⟨e, n, inv⟩
   have e_eq : e = i := by
-    cases n with
-    | inl h => rw [← h i, (hi e).1]
-    | inr h => rw [← h i, (hi e).2]
+    rw [← (n i).2, (hi e).1]
   subst e_eq
   refine ⟨fun a b => ?_, fun a b => ?_⟩ <;> have ⟨a', h₁, h₂⟩ := inv a
   · refine ⟨op b a', by show op (op b a') a = b; rw [s, h₂, (hi b).1], fun y (hy : op y a = b) => ?_⟩

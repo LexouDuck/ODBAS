@@ -77,6 +77,7 @@ CREATE TABLE property (
 	composite   INTEGER NOT NULL CHECK (composite IN (0, 1)),  -- defined from other properties
 	wikipedia   TEXT,
 	mathworld   TEXT,
+	requires    TEXT,                    -- "unital": it would make no sense without; written like a rule
 	note        TEXT,
 	todo        TEXT,
 	UNIQUE (kind, slug)

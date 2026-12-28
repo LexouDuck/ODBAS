@@ -37,7 +37,7 @@ theorem left_inversible : ¬ LeftInversible Int.mul := by
   have ⟨b, hb⟩ := h 0
   have e0 : e = 0 := hb.symm.trans (Int.mul_zero b)
   subst e0
-  exact n.elim (fun n => absurd (n 1) (by decide)) fun n => absurd (n 1) (by decide)
+  exact absurd (n 1).1 (by decide)
 
 theorem absorbant : Absorbant Int.mul := ⟨0, fun a => ⟨Int.mul_zero a, Int.zero_mul a⟩⟩
 

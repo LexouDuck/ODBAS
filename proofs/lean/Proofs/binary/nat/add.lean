@@ -35,7 +35,7 @@ theorem unital : Unital Nat.add :=
 theorem left_inversible : ¬ LeftInversible Nat.add := by
   intro ⟨e, n, h⟩
   have ⟨b, hb⟩ := h 1
-  have e0 : e = 0 := n.elim (fun n => n 0) fun n => (Nat.zero_add e).symm.trans (n 0)
+  have e0 : e = 0 := (n 0).2
   exact Nat.succ_ne_zero b (hb.trans e0)
 
 theorem left_absorbant : ¬ LeftAbsorbant Nat.add := fun ⟨z, h⟩ => Nat.succ_ne_self z (h 1)

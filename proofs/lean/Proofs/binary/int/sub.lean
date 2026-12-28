@@ -37,7 +37,7 @@ theorem left_unital : ¬ LeftUnital Int.sub := fun ⟨e, h, _⟩ => by
 theorem right_unital : RightUnital Int.sub :=
   ⟨0, Int.sub_zero, fun y h => by have : 0 - y = 0 := h 0; omega⟩
 
-theorem inversible : Inversible Int.sub :=
+theorem weakly_inversible : WeaklyInversible Int.sub :=
   ⟨0, .inr Int.sub_zero, fun a => ⟨a, Int.sub_self a, Int.sub_self a⟩⟩
 
 theorem left_absorbant : ¬ LeftAbsorbant Int.sub :=

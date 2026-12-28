@@ -252,17 +252,33 @@ lean = "Nat.lcm Nat.gcd"
 operations = ["add", "mul"]
 lean = "Int.add Int.mul"
 
+["pair/int/add-sub"]
+operations = ["add", "sub"]
+lean = "Int.add Int.sub"
+
 ["pair/rat/add-mul"]
 operations = ["add", "mul"]
 lean = "((· + ·) : ℚ → ℚ → ℚ) (· * ·)"
+
+["pair/rat/add-sub"]
+operations = ["add", "sub"]
+lean = "((· + ·) : ℚ → ℚ → ℚ) (· - ·)"
 
 ["pair/real/add-mul"]
 operations = ["add", "mul"]
 lean = "((· + ·) : ℝ → ℝ → ℝ) (· * ·)"
 
+["pair/real/add-sub"]
+operations = ["add", "sub"]
+lean = "((· + ·) : ℝ → ℝ → ℝ) (· - ·)"
+
 ["pair/complex/add-mul"]
 operations = ["add", "mul"]
 lean = "((· + ·) : ℂ → ℂ → ℂ) (· * ·)"
+
+["pair/complex/add-sub"]
+operations = ["add", "sub"]
+lean = "((· + ·) : ℂ → ℂ → ℂ) (· - ·)"
 
 ["pair/quaternion/add-mul"]
 operations = ["add", "mul"]

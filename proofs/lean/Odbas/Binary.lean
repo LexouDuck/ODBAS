@@ -12,18 +12,29 @@ abbrev Closed : Prop := ∀ a b, ∃ c, op a b = c
 abbrev Unital : Prop := Unique fun e => ∀ a, op a e = a ∧ op e a = a
 abbrev LeftUnital : Prop := Unique fun e => ∀ a, op e a = a
 abbrev RightUnital : Prop := Unique fun e => ∀ a, op a e = a
-/-- `e` is neutral on at least one side. Inverses are taken relative to such an `e`,
-which is how the tables can call subtraction inversible: `a − a = 0` and `a − 0 = a`. -/
-abbrev Neutral (e : S) : Prop := (∀ a, op e a = a) ∨ (∀ a, op a e = a)
+/-- `e` is neutral. Inverses are relative to such an `e`, which is unique. -/
+abbrev Neutral (e : S) : Prop := ∀ a, op a e = a ∧ op e a = a
 abbrev Inversible : Prop := ∃ e, Neutral op e ∧ ∀ a, ∃ b, op a b = e ∧ op b a = e
 abbrev LeftInversible : Prop := ∃ e, Neutral op e ∧ ∀ a, ∃ b, op b a = e
 abbrev RightInversible : Prop := ∃ e, Neutral op e ∧ ∀ a, ∃ b, op a b = e
+/-- Inversible, but `e` need only be neutral on one side. This is how every number is its own
+inverse for subtraction: `a − a = 0`, and `a − 0 = a`. -/
+abbrev WeaklyInversible : Prop :=
+  ∃ e, ((∀ a, op e a = a) ∨ (∀ a, op a e = a)) ∧ ∀ a, ∃ b, op a b = e ∧ op b a = e
 abbrev LeftCancellative : Prop := ∀ a b c, op a b = op a c → b = c
 abbrev RightCancellative : Prop := ∀ a b c, op b a = op c a → b = c
 abbrev Cancellative : Prop := LeftCancellative op ∧ RightCancellative op
 abbrev Associative : Prop := ∀ a b c, op (op a b) c = op a (op b c)
 abbrev Flexible : Prop := ∀ a b, op (op a b) a = op a (op b a)
 abbrev Commutative : Prop := ∀ a b, op a b = op b a
+/-- `a ○ b = (b ○ a)⁻¹` -/
+abbrev Anticommutative : Prop := ∃ e, Neutral op e ∧ ∀ a b, op (op a b) (op b a) = e
+/-- `a ○ b = b⁻¹ ○ a` -/
+abbrev LeftAnticommutative : Prop := ∃ e, Neutral op e ∧
+  ∀ b, ∃ c, (op b c = e ∧ op c b = e) ∧ ∀ a, op a b = op c a
+/-- `a ○ b = b ○ a⁻¹` -/
+abbrev RightAnticommutative : Prop := ∃ e, Neutral op e ∧
+  ∀ a, ∃ c, (op a c = e ∧ op c a = e) ∧ ∀ b, op a b = op b c
 abbrev Absorbant : Prop := ∃ z, ∀ a, op a z = z ∧ op z a = z
 abbrev LeftAbsorbant : Prop := ∃ z, ∀ a, op z a = z
 abbrev RightAbsorbant : Prop := ∃ z, ∀ a, op a z = z

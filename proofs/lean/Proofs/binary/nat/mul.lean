@@ -36,9 +36,7 @@ theorem left_inversible : ¬ LeftInversible Nat.mul := by
   intro ⟨e, n, h⟩
   have ⟨b, hb⟩ := h 0
   have e0 : 0 = e := hb
-  cases n with
-  | inl n => exact absurd ((congrArg (Nat.mul · 1) e0).trans (n 1)) (by decide)
-  | inr n => exact absurd ((congrArg (Nat.mul 1) e0).trans (n 1)) (by decide)
+  exact absurd ((congrArg (Nat.mul 1) e0).trans (n 1).1) (by decide)
 
 theorem absorbant : Absorbant Nat.mul := ⟨0, fun a => ⟨Nat.mul_zero a, Nat.zero_mul a⟩⟩
 

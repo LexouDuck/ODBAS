@@ -33,7 +33,7 @@ theorem unital : Unital Int.add :=
   ⟨0, fun a => ⟨Int.add_zero a, Int.zero_add a⟩, fun y h => (Int.add_zero y).symm.trans (h 0).2⟩
 
 theorem inversible : Inversible Int.add :=
-  ⟨0, .inl Int.zero_add, fun a => ⟨-a, Int.add_right_neg a, Int.add_left_neg a⟩⟩
+  ⟨0, fun a => ⟨Int.add_zero a, Int.zero_add a⟩, fun a => ⟨-a, Int.add_right_neg a, Int.add_left_neg a⟩⟩
 
 theorem left_absorbant : ¬ LeftAbsorbant Int.add :=
   fun ⟨z, h⟩ => by have : z + 1 = z := h 1; omega

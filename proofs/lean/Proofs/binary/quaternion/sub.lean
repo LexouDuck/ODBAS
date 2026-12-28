@@ -19,8 +19,8 @@ theorem right_unital :
     Binary.RightUnital ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   Generic.sub_rightUnital
 
-theorem inversible : Binary.Inversible ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
-  Generic.sub_inversible
+theorem weakly_inversible : Binary.WeaklyInversible ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  Generic.sub_weaklyInversible
 
 theorem associative :
     ¬ Binary.Associative ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=

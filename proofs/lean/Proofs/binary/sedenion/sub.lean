@@ -18,8 +18,8 @@ theorem right_unital :
     Binary.RightUnital ((· - ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
   Generic.sub_rightUnital
 
-theorem inversible : Binary.Inversible ((· - ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
-  Generic.sub_inversible
+theorem weakly_inversible : Binary.WeaklyInversible ((· - ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
+  Generic.sub_weaklyInversible
 
 theorem associative :
     ¬ Binary.Associative ((· - ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=

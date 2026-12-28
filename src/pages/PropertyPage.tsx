@@ -3,7 +3,7 @@ import { ALIASES, KINDS, LANGUAGE, sourceUrl, type Algebra, type Assertion, type
 import { algebraHref, Aliases, Code, Definition, Loading, Mark, Missing, PropertyLink, Rule, Sym, Wikipedia } from "../ui";
 import { KindTabs } from "./TablePage";
 
-interface Details extends Property { description: string | null; definition: string | null; variables: string | null; context: string | null; wikipedia: string | null; note: string | null; todo: string | null }
+interface Details extends Property { description: string | null; definition: string | null; variables: string | null; context: string | null; wikipedia: string | null; requires: string | null; note: string | null; todo: string | null }
 
 export function PropertiesPage({ kind }: { kind: Kind }) {
 	const rows = useQuery<Details & { holds: number; fails: number }>(
@@ -58,6 +58,7 @@ function PropertyDetails({ p }: { p: Details }) {
 				{p.description && <p>{p.description}</p>}
 			</div>
 			{p.definition && <Definition {...p} definition={p.definition} />}
+			{p.requires && <p>It requires: <Rule text={p.requires} kind={p.kind} />.</p>}
 			{p.note && <p className="hint">{p.note}</p>}
 			{p.todo && <p className="todo">To confirm: {p.todo}</p>}
 			<p className="links"><Wikipedia title={p.wikipedia} /></p>

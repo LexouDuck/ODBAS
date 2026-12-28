@@ -14,7 +14,8 @@ theorem left_unital : ¬ Binary.LeftUnital ((· - ·) : ℝ → ℝ → ℝ) :=
 
 theorem right_unital : Binary.RightUnital ((· - ·) : ℝ → ℝ → ℝ) := Generic.sub_rightUnital
 
-theorem inversible : Binary.Inversible ((· - ·) : ℝ → ℝ → ℝ) := Generic.sub_inversible
+theorem weakly_inversible : Binary.WeaklyInversible ((· - ·) : ℝ → ℝ → ℝ) :=
+  Generic.sub_weaklyInversible
 
 theorem associative : ¬ Binary.Associative ((· - ·) : ℝ → ℝ → ℝ) :=
   Generic.sub_not_associative (x := 1) (by norm_num)

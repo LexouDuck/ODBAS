@@ -34,7 +34,7 @@ theorem jordan_identity : JordanIdentity (max : Int → Int → Int) := by intro
 theorem left_unital : ¬ LeftUnital (max : Int → Int → Int) :=
   fun ⟨e, h, _⟩ => by have := h (e - 1); omega
 
-theorem left_inversible : ¬ LeftInversible (max : Int → Int → Int) := by
+theorem weakly_inversible : ¬ WeaklyInversible (max : Int → Int → Int) := by
   intro ⟨e, n, _⟩
   cases n with
   | inl n => have := n (e - 1); omega

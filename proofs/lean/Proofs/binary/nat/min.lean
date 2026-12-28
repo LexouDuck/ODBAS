@@ -30,7 +30,7 @@ theorem jordan_identity : JordanIdentity Nat.min := by intros; grind
 theorem left_unital : ¬ LeftUnital Nat.min :=
   fun ⟨e, h, _⟩ => by have : min e (e + 1) = e + 1 := h (e + 1); omega
 
-theorem left_inversible : ¬ LeftInversible Nat.min := by
+theorem weakly_inversible : ¬ WeaklyInversible Nat.min := by
   intro ⟨e, n, _⟩
   cases n with
   | inl n => have : min e (e + 1) = e + 1 := n (e + 1); omega

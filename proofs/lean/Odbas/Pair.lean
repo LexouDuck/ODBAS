@@ -13,6 +13,8 @@ abbrev Distributive : Prop := LeftDistributive add mul ∧ RightDistributive add
 abbrev Absorptive : Prop := ∀ a b, add a (mul a b) = a ∧ mul a (add a b) = a
 abbrev Annihilating : Prop :=
   ∃ z, ∀ a, (add z a = a ∧ add a z = a) ∧ mul z a = z ∧ mul a z = z
+/-- `a ⊗ b = −(b ⊗ a)`, where − is the inverse for ⊕. -/
+abbrev Anticommutative : Prop := ∃ z, Neutral add z ∧ ∀ a b, add (mul a b) (mul b a) = z
 abbrev NonZeroInversible : Prop :=
   ∃ z e, z ≠ e ∧ (∀ a, add z a = a ∧ add a z = a) ∧ (∀ a, mul e a = a ∧ mul a e = a) ∧
     ∀ a, a ≠ z → ∃ b, mul a b = e ∧ mul b a = e

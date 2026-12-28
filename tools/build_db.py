@@ -304,6 +304,7 @@ def build(target: Path) -> None:
 		kind, slug = key.split("/")
 		insert("property", {"id": number, "kind": kind, "slug": slug, "composite": int("all_of" in entry or "any_of" in entry),
 			"variables": variables(entry), "context": ", ".join(f"{name} is {meaning}" for name, meaning in entry.get("where", {}).items()),
+			"requires": " & ".join(entry.get("requires", [])),
 			**common(entry, "name", "description", "definition", "wikipedia", "mathworld", "note", "todo")})
 		aliases("property_id", number, entry)
 	order = {kind: i for i, kind in enumerate(KINDS)}
