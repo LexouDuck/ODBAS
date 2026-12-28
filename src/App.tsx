@@ -5,7 +5,7 @@ import { AssertionPage } from "./pages/AssertionPage";
 import { CorrectionsPage } from "./pages/CorrectionsPage";
 import { FindPage } from "./pages/FindPage";
 import { HomePage } from "./pages/HomePage";
-import { OperationPage } from "./pages/OperationPage";
+import { OperationPage, OperationsPage } from "./pages/OperationPage";
 import { PropertiesPage, PropertyPage } from "./pages/PropertyPage";
 import { Search } from "./pages/Search";
 import { SqlPage } from "./pages/SqlPage";
@@ -15,8 +15,8 @@ import { href, useRoute, type Route } from "./router";
 import { Failure, Missing } from "./ui";
 
 const TABS = [
-	["table", "Table"], ["find", "Find"], ["structures", "Structures"], ["properties", "Properties"],
-	["corrections", "To correct"], ["sql", "SQL"],
+	["table", "Table"], ["find", "Find"], ["structures", "Structures"], ["operations", "Operations"],
+	["properties", "Properties"], ["corrections", "To correct"], ["sql", "SQL"],
 ];
 
 function Page({ path, search }: Route) {
@@ -29,6 +29,7 @@ function Page({ path, search }: Route) {
 		case "structure": return <StructurePage slug={a ?? ""} />;
 		case "properties": return <PropertiesPage kind={(a ?? "binary") as Kind} />;
 		case "property": return <PropertyPage kind={a as Kind} slug={b ?? ""} />;
+		case "operations": return <OperationsPage kind={(a ?? "binary") as Kind} />;
 		case "operation": return <OperationPage kind={a as Kind} slug={b ?? ""} />;
 		case "algebra": return d
 			? <AssertionPage algebra={`${a}/${b}/${c}`} property={d} />
@@ -43,7 +44,8 @@ export function App() {
 	const route = useRoute();
 	const address = route.path.join("/");
 	useEffect(() => { scrollTo(0, 0); }, [address]);
-	const tab = route.path[0];
+	// the page of a property is under "Properties", and so on
+	const tab = { structure: "structures", operation: "operations", property: "properties" }[route.path[0]] ?? route.path[0];
 	return (
 		<>
 			<header className="top">
