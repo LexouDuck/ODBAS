@@ -123,6 +123,17 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .definition b { font-weight: inherit; color: var(--link); }
 .hint { color: var(--soft); }
 .todo { color: var(--doubt); }
+.truth { margin: 1rem 0; border-collapse: collapse; }
+.truth th, .truth td { padding: .125rem 1rem; text-align: center; font-weight: 400; }
+.truth thead { border-bottom: 1px solid var(--ink); font-size: 1.1875rem; }
+.truth :last-child:is(th, td) { border-left: 1px solid var(--rule); }
+.truth .true { color: var(--true); font-weight: 500; }
+.truth .false { color: var(--false); font-weight: 500; }
+.curve { display: block; width: 26rem; max-width: 100%; margin: 1rem 0; overflow: hidden; }
+.curve .axes { stroke: var(--soft); fill: none; }
+.curve .line { stroke: var(--link); stroke-width: 2.25; stroke-linejoin: round; fill: none; }
+.curve circle { fill: var(--link); }
+.curve text { fill: var(--soft); font-size: .8125rem; }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .875rem; color: var(--soft); overflow-wrap: anywhere; }
 .updated { margin-left: auto; }
 .count { font: 400 1rem var(--sans); color: var(--soft); }

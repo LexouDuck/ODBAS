@@ -45,6 +45,7 @@ CREATE TABLE algebra (
 	kind         TEXT NOT NULL CHECK (kind IN ('endorelation', 'unary', 'binary', 'nary', 'pair', 'operation-order', 'pair-order')),
 	structure_id INTEGER NOT NULL REFERENCES structure,
 	symbol       TEXT NOT NULL,          -- "(ℕ, +)"
+	truth_table  TEXT,                   -- "TFFF": its values for (T,T), (T,F), (F,T), (F,F), on 𝔹
 	note         TEXT
 );
 CREATE INDEX algebra_by_structure ON algebra (structure_id);

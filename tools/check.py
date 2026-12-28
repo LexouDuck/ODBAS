@@ -11,6 +11,7 @@ database is never typed by hand, and a proof about the wrong operation is an err
 """
 from __future__ import annotations
 
+import itertools
 import json
 import os
 import re
@@ -155,6 +156,11 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 			if entry.get(field) and re.search(rf"^abbrev {pascal(prop)}\b", defined, re.M) and kind in LEAN_VARIABLES:
 				body = f"{lean_literal(kind, (prop, True))} ↔ ({sign.join(lean_literal(kind, parse_literal(x)) for x in entry[field])})"
 				lines.append(f"example : {lean_quantified(kind, body)} := by intros; first | exact Iff.rfl | grind")
+	for key, algebra in catalogue.algebras.items():
+		if "truth_table" in algebra:
+			count = 1 if algebra["kind"] == "unary" else 2
+			for values, result in zip(itertools.product(("true", "false"), repeat=count), algebra["truth_table"], strict=True):
+				lines.append(f"example : {algebra['lean']} {' '.join(values)} = {'true' if result == 'T' else 'false'} := by decide")
 	scratch.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 	proofs, proved_rules = [], []

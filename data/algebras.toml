@@ -4,6 +4,8 @@
 # List an algebra here, as ["kind/structure/operation"], to say more about it:
 #   lean, rocq, agda   the exact expression that proofs are checked against. A proof file
 #                      for an algebra without such an expression is an error.
+#   truth_table        for 𝔹: the results for (T,T), (T,F), (F,T) and (F,F), or for T and F.
+#                      The Lean expression is checked to give the same.
 #   note               free text.
 #
 # Never point a partial operation at a totalised one (Nat.sub, Int.div…): the proofs
@@ -32,106 +34,139 @@ lean = "Odbas.Unit.op"
 
 ["unary/bool/not"]
 lean = "Bool.not"
+truth_table = "FT"
 
 ["binary/bool/const-true"]
 lean = "Odbas.Bool.constTrue"
+truth_table = "TTTT"
 
 ["endorelation/bool/const-true"]
 lean = "(Odbas.rel Odbas.Bool.constTrue)"
+truth_table = "TTTT"
 
 ["binary/bool/const-false"]
 lean = "Odbas.Bool.constFalse"
+truth_table = "FFFF"
 
 ["endorelation/bool/const-false"]
 lean = "(Odbas.rel Odbas.Bool.constFalse)"
+truth_table = "FFFF"
 
 ["binary/bool/and"]
 lean = "Bool.and"
 rocq = "andb"
 agda = "_∧_"
+truth_table = "TFFF"
 
 ["endorelation/bool/and"]
 lean = "(Odbas.rel Bool.and)"
+truth_table = "TFFF"
 
 ["binary/bool/nand"]
 lean = "Odbas.Bool.nand"
+truth_table = "FTTT"
 
 ["endorelation/bool/nand"]
 lean = "(Odbas.rel Odbas.Bool.nand)"
+truth_table = "FTTT"
 
 ["binary/bool/or"]
 lean = "Bool.or"
 rocq = "orb"
 agda = "_∨_"
+truth_table = "TTTF"
 
 ["endorelation/bool/or"]
 lean = "(Odbas.rel Bool.or)"
+truth_table = "TTTF"
 
 ["binary/bool/nor"]
 lean = "Odbas.Bool.nor"
+truth_table = "FFFT"
 
 ["endorelation/bool/nor"]
 lean = "(Odbas.rel Odbas.Bool.nor)"
+truth_table = "FFFT"
 
 ["binary/bool/xor"]
 lean = "Bool.xor"
+truth_table = "FTTF"
 
 ["endorelation/bool/xor"]
 lean = "(Odbas.rel Bool.xor)"
+truth_table = "FTTF"
 
 ["binary/bool/iff"]
 lean = "Odbas.Bool.iff"
+truth_table = "TFFT"
 
 ["endorelation/bool/iff"]
 lean = "(Odbas.rel Odbas.Bool.iff)"
+truth_table = "TFFT"
 
 ["binary/bool/imp"]
 lean = "Odbas.Bool.imp"
+truth_table = "TFTT"
 
 ["endorelation/bool/imp"]
 lean = "(Odbas.rel Odbas.Bool.imp)"
+truth_table = "TFTT"
 
 ["binary/bool/nimp"]
 lean = "Odbas.Bool.nimp"
+truth_table = "FTFF"
 
 ["endorelation/bool/nimp"]
 lean = "(Odbas.rel Odbas.Bool.nimp)"
+truth_table = "FTFF"
 
 ["binary/bool/conv"]
 lean = "Odbas.Bool.conv"
+truth_table = "TTFT"
 
 ["endorelation/bool/conv"]
 lean = "(Odbas.rel Odbas.Bool.conv)"
+truth_table = "TTFT"
 
 ["binary/bool/nconv"]
 lean = "Odbas.Bool.nconv"
+truth_table = "FFTF"
 
 ["endorelation/bool/nconv"]
 lean = "(Odbas.rel Odbas.Bool.nconv)"
+truth_table = "FFTF"
 
 ["binary/bool/right"]
 lean = "Odbas.Bool.right"
+truth_table = "TFTF"
 
 ["endorelation/bool/right"]
 lean = "(Odbas.rel Odbas.Bool.right)"
+truth_table = "TFTF"
 
 ["binary/bool/not-right"]
 lean = "Odbas.Bool.notRight"
+truth_table = "FTFT"
 
 ["endorelation/bool/not-right"]
 lean = "(Odbas.rel Odbas.Bool.notRight)"
+truth_table = "FTFT"
 
 ["binary/bool/left"]
 lean = "Odbas.Bool.left"
+truth_table = "TTFF"
 
 ["endorelation/bool/left"]
 lean = "(Odbas.rel Odbas.Bool.left)"
+truth_table = "TTFF"
 
 ["binary/bool/not-left"]
 lean = "Odbas.Bool.notLeft"
+truth_table = "FFTT"
 
 ["endorelation/bool/not-left"]
 lean = "(Odbas.rel Odbas.Bool.notLeft)"
+truth_table = "FFTT"
 
 ["endorelation/nat/eq"]
 lean = "((· = ·) : Nat → Nat → Prop)"
