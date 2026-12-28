@@ -33,6 +33,14 @@ theorem involutive_imp_bijective :
   intro h
   exact ⟨fun a b n e => n (by rw [← h a, ← h b, e]), fun a => ⟨f a, h a⟩⟩
 
+theorem constant_imp_idempotent :
+    Constant f → Idempotent f := by
+  grind
+
+theorem constant_imp_unipotent :
+    Constant f → Unipotent f := by
+  grind
+
 theorem injective_and_idempotent_imp_identity :
     Injective f → Idempotent f → Identity f := by
   intro h i a

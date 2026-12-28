@@ -36,4 +36,8 @@ theorem well_defined : Binary.WellDefined (max : ℚ → ℚ → ℚ) := Lattice
 
 theorem left_unar : ¬ Binary.LeftUnar (max : ℚ → ℚ → ℚ) := Lattices.join_not_leftUnar
 
+theorem left_zero : ¬ Binary.LeftZero (max : ℚ → ℚ → ℚ) := fun h => absurd (h 0 1) (by norm_num)
+
+theorem right_zero : ¬ Binary.RightZero (max : ℚ → ℚ → ℚ) := fun h => absurd (h 1 0) (by norm_num)
+
 end binary.rat.max

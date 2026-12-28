@@ -222,6 +222,30 @@ theorem commutative_imp_flexible :
     Commutative op → Flexible op := by
   grind
 
+theorem left_zero_imp_associative :
+    LeftZero op → Associative op := by
+  grind
+
+theorem left_zero_imp_idempotent :
+    LeftZero op → Idempotent op := by
+  grind
+
+theorem left_zero_imp_left_unar :
+    LeftZero op → LeftUnar op := by
+  grind
+
+theorem right_zero_imp_associative :
+    RightZero op → Associative op := by
+  grind
+
+theorem right_zero_imp_idempotent :
+    RightZero op → Idempotent op := by
+  grind
+
+theorem right_zero_imp_right_unar :
+    RightZero op → RightUnar op := by
+  grind
+
 theorem commutative_and_left_unital_imp_right_unital :
     Commutative op → LeftUnital op → RightUnital op := by
   intro c ⟨e, h, u⟩

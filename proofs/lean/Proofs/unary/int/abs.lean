@@ -16,6 +16,8 @@ theorem decreasing : ¬ Decreasing (fun n : Int => (n.natAbs : Int)) :=
   fun h => absurd (h 0 1) (by decide)
 theorem strictly_decreasing : ¬ StrictlyDecreasing (fun n : Int => (n.natAbs : Int)) :=
   fun h => absurd (h 0 1) (by decide)
+theorem constant : ¬ Constant (fun n : Int => (n.natAbs : Int)) :=
+  fun h => absurd (h 0 1) (by decide)
 
 -- Not proved here, though the rules may settle it: has-fixed-point, identity, involutive, injective, surjective, increasing, strictly-increasing
 

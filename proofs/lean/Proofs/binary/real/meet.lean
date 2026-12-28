@@ -36,4 +36,10 @@ theorem well_defined : Binary.WellDefined ((· ⊓ ·) : ℝ → ℝ → ℝ) :=
 
 theorem left_unar : ¬ Binary.LeftUnar ((· ⊓ ·) : ℝ → ℝ → ℝ) := Lattices.meet_not_leftUnar
 
+theorem left_zero : ¬ Binary.LeftZero ((· ⊓ ·) : ℝ → ℝ → ℝ) :=
+  fun h => absurd (h 1 0) (by norm_num)
+
+theorem right_zero : ¬ Binary.RightZero ((· ⊓ ·) : ℝ → ℝ → ℝ) :=
+  fun h => absurd (h 0 1) (by norm_num)
+
 end binary.real.meet

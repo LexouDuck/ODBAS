@@ -27,4 +27,12 @@ theorem non_zero_inversible :
     Pair.NonZeroInversible ((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) (· * ·) :=
   Generic.nonZeroInversible
 
+theorem non_trivial :
+    Pair.NonTrivial ((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) (· * ·) :=
+  Generic.nonTrivial
+
+theorem no_zero_divisors :
+    Pair.NoZeroDivisors ((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) (· * ·) :=
+  Generic.noZeroDivisors
+
 end pair.quaternion.add_mul

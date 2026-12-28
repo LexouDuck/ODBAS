@@ -15,6 +15,7 @@ theorem unipotent : Unipotent (id : Unit → Unit) := by decide
 theorem well_defined : WellDefined (id : Unit → Unit) := by decide
 theorem injective : Injective (id : Unit → Unit) := by decide
 theorem surjective : Surjective (id : Unit → Unit) := by decide
+theorem constant : Constant (id : Unit → Unit) := by decide
 
 -- Not proved here, though the rules may settle it: increasing, strictly-increasing, decreasing, strictly-decreasing
 

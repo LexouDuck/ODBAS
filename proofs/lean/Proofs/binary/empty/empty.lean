@@ -41,5 +41,7 @@ theorem medial : Medial Odbas.Empty.op := by decide
 theorem jordan_identity : JordanIdentity Odbas.Empty.op := by decide
 theorem left_divisible : LeftDivisible Odbas.Empty.op := by decide
 theorem right_divisible : RightDivisible Odbas.Empty.op := by decide
+theorem left_zero : LeftZero Odbas.Empty.op := by decide
+theorem right_zero : RightZero Odbas.Empty.op := by decide
 
 end binary.empty.empty

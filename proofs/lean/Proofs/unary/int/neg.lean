@@ -19,6 +19,7 @@ theorem decreasing : Decreasing Int.neg := by intros; grind
 theorem strictly_decreasing : StrictlyDecreasing Int.neg := by intros; grind
 
 theorem has_fixed_point : HasFixedPoint Int.neg := ⟨0, rfl⟩
+theorem constant : ¬ Constant Int.neg := fun h => absurd (h 0 1) (by decide)
 
 -- Not proved here, though the rules may settle it: surjective
 

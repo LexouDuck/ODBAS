@@ -96,4 +96,10 @@ theorem right_divisible :
     Binary.RightDivisible ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   Generic.sub_rightDivisible
 
+theorem left_zero : ¬ Binary.LeftZero ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  fun h => absurd (h 0 1) (by norm_num)
+
+theorem right_zero : ¬ Binary.RightZero ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  fun h => absurd (h 1 0) (by norm_num)
+
 end binary.quaternion.sub

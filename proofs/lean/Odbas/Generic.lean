@@ -163,6 +163,11 @@ theorem annihilating : Annihilating ((· + ·) : R → R → R) (· * ·) :=
 theorem sub_anticommutative {G : Type*} [AddCommGroup G] :
     Pair.Anticommutative ((· + ·) : G → G → G) (· - ·) :=
   ⟨0, fun a => ⟨add_zero a, zero_add a⟩, fun a b => by show a - b + (b - a) = 0; abel⟩
+theorem nonTrivial [Nontrivial R] : NonTrivial ((· + ·) : R → R → R) (· * ·) :=
+  ⟨0, 1, fun a => ⟨add_zero a, zero_add a⟩, fun a => ⟨mul_one a, one_mul a⟩, one_ne_zero⟩
+theorem noZeroDivisors [_root_.NoZeroDivisors R] :
+    Pair.NoZeroDivisors ((· + ·) : R → R → R) (· * ·) :=
+  ⟨0, fun a => ⟨add_zero a, zero_add a⟩, fun _ _ => mul_eq_zero.mp⟩
 theorem not_absorptive [Nontrivial R] : ¬ Absorptive ((· + ·) : R → R → R) (· * ·) :=
   fun h => one_ne_zero (α := R) (by simpa using (h 1 1).1)
 

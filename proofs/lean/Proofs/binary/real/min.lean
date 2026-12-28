@@ -35,4 +35,8 @@ theorem well_defined : Binary.WellDefined (min : ℝ → ℝ → ℝ) := Lattice
 
 theorem left_unar : ¬ Binary.LeftUnar (min : ℝ → ℝ → ℝ) := Lattices.meet_not_leftUnar
 
+theorem left_zero : ¬ Binary.LeftZero (min : ℝ → ℝ → ℝ) := fun h => absurd (h 1 0) (by norm_num)
+
+theorem right_zero : ¬ Binary.RightZero (min : ℝ → ℝ → ℝ) := fun h => absurd (h 0 1) (by norm_num)
+
 end binary.real.min

@@ -19,5 +19,6 @@ theorem increasing : ¬ Increasing Bool.not := by decide
 theorem strictly_increasing : ¬ StrictlyIncreasing Bool.not := by decide
 theorem decreasing : Decreasing Bool.not := by decide
 theorem strictly_decreasing : StrictlyDecreasing Bool.not := by decide
+theorem constant : ¬ Constant Bool.not := by decide
 
 end unary.bool.not

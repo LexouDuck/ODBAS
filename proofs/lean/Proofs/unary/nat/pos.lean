@@ -19,6 +19,7 @@ theorem strictly_increasing : StrictlyIncreasing (id : Nat → Nat) := by intros
 theorem decreasing : ¬ Decreasing (id : Nat → Nat) := fun h => absurd (h 0 1) (by decide)
 theorem strictly_decreasing : ¬ StrictlyDecreasing (id : Nat → Nat) :=
   fun h => absurd (h 0 1) (by decide)
+theorem constant : ¬ Constant (id : Nat → Nat) := fun h => absurd (h 0 1) (by decide)
 
 -- Not proved here, though the rules may settle it: has-fixed-point
 

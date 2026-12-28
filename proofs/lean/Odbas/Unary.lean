@@ -9,6 +9,7 @@ abbrev Closed : Prop := ∀ a, ∃ x, f a = x
 abbrev HasFixedPoint : Prop := ∃ x, f x = x
 abbrev Identity : Prop := ∀ a, f a = a
 abbrev AntiIdentity : Prop := ∀ a, f a ≠ a
+abbrev Constant : Prop := ∀ a b, f a = f b
 abbrev Involutive : Prop := ∀ a, f (f a) = a
 abbrev Idempotent : Prop := ∀ a, f (f a) = f a
 /-- `power f a n` is `fⁿ(a)`. -/

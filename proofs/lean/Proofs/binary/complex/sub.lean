@@ -73,4 +73,10 @@ theorem left_divisible : Binary.LeftDivisible ((· - ·) : ℂ → ℂ → ℂ) 
 theorem right_divisible : Binary.RightDivisible ((· - ·) : ℂ → ℂ → ℂ) :=
   Generic.sub_rightDivisible
 
+theorem left_zero : ¬ Binary.LeftZero ((· - ·) : ℂ → ℂ → ℂ) :=
+  fun h => absurd (h 0 1) (by norm_num)
+
+theorem right_zero : ¬ Binary.RightZero ((· - ·) : ℂ → ℂ → ℂ) :=
+  fun h => absurd (h 0 1) (by norm_num)
+
 end binary.complex.sub

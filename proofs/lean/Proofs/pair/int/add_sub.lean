@@ -13,5 +13,6 @@ theorem absorptive : ¬ Absorptive Int.add Int.sub := fun h => absurd (h 0 1) (b
 theorem non_zero_inversible : ¬ NonZeroInversible Int.add Int.sub := by grind
 theorem anticommutative : Anticommutative Int.add Int.sub :=
   ⟨0, fun a => ⟨Int.add_zero a, Int.zero_add a⟩, fun a b => by show a - b + (b - a) = 0; omega⟩
+theorem non_trivial : ¬ NonTrivial Int.add Int.sub := by grind
 
 end pair.int.add_sub

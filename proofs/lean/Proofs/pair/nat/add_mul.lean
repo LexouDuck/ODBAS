@@ -18,5 +18,9 @@ theorem non_zero_inversible : ¬ NonZeroInversible Nat.add Nat.mul := by
   have ⟨b, hb, _⟩ := h 2 (by decide)
   have : 2 * b = 1 := hb
   omega
+theorem non_trivial : NonTrivial Nat.add Nat.mul :=
+  ⟨0, 1, fun a => ⟨Nat.add_zero a, Nat.zero_add a⟩, fun a => ⟨Nat.mul_one a, Nat.one_mul a⟩, by decide⟩
+theorem no_zero_divisors : NoZeroDivisors Nat.add Nat.mul :=
+  ⟨0, fun a => ⟨Nat.add_zero a, Nat.zero_add a⟩, fun _ _ => Nat.mul_eq_zero.mp⟩
 
 end pair.nat.add_mul

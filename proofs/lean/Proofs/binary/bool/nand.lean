@@ -41,5 +41,7 @@ theorem medial : ¬ Medial Odbas.Bool.nand := by decide
 theorem jordan_identity : ¬ JordanIdentity Odbas.Bool.nand := by decide
 theorem left_divisible : ¬ LeftDivisible Odbas.Bool.nand := by decide
 theorem right_divisible : ¬ RightDivisible Odbas.Bool.nand := by decide
+theorem left_zero : ¬ LeftZero Odbas.Bool.nand := by decide
+theorem right_zero : ¬ RightZero Odbas.Bool.nand := by decide
 
 end binary.bool.nand

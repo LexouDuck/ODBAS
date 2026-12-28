@@ -84,4 +84,10 @@ theorem right_semimedial :
   have := congrArg QuaternionAlgebra.imJ (h ⟨0, 1, 0, 0⟩ 1 ⟨0, 0, 1, 0⟩)
   norm_num at this
 
+theorem left_zero : ¬ Binary.LeftZero ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  fun h => absurd (h 1 0) (by norm_num)
+
+theorem right_zero : ¬ Binary.RightZero ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  fun h => absurd (h 0 1) (by norm_num)
+
 end binary.quaternion.mul

@@ -41,5 +41,7 @@ theorem medial : Medial Bool.or := by decide
 theorem jordan_identity : JordanIdentity Bool.or := by decide
 theorem left_divisible : ¬ LeftDivisible Bool.or := by decide
 theorem right_divisible : ¬ RightDivisible Bool.or := by decide
+theorem left_zero : ¬ LeftZero Bool.or := by decide
+theorem right_zero : ¬ RightZero Bool.or := by decide
 
 end binary.bool.or

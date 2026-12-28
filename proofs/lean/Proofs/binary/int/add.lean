@@ -37,6 +37,8 @@ theorem inversible : Inversible Int.add :=
 
 theorem left_absorbant : ¬ LeftAbsorbant Int.add :=
   fun ⟨z, h⟩ => by have : z + 1 = z := h 1; omega
+theorem left_zero : ¬ LeftZero Int.add := fun h => absurd (h 0 1) (by decide)
+theorem right_zero : ¬ RightZero Int.add := fun h => absurd (h 1 0) (by decide)
 
 -- Not proved here, though the rules may settle it: left-unital, right-unital, left-inversible, right-inversible, absorbant, right-absorbant, left-divisible, right-divisible
 

@@ -16,6 +16,7 @@ theorem well_defined : WellDefined (id : Empty → Empty) := by decide
 theorem injective : Injective (id : Empty → Empty) := by decide
 theorem surjective : Surjective (id : Empty → Empty) := by decide
 theorem potent : Potent (id : Empty → Empty) := nofun
+theorem constant : Constant (id : Empty → Empty) := by decide
 
 -- Not proved here, though the rules may settle it: increasing, strictly-increasing, decreasing, strictly-decreasing
 

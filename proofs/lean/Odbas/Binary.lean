@@ -50,6 +50,8 @@ abbrev WellDefined : Prop := ∀ a b c d, a = c → b = d → op a b = op c d
 abbrev LeftUnar : Prop := ∀ a b c, op a b = op a c
 abbrev RightUnar : Prop := ∀ a b c, op b a = op c a
 abbrev Unar : Prop := LeftUnar op ∧ RightUnar op
+abbrev LeftZero : Prop := ∀ a b, op a b = a
+abbrev RightZero : Prop := ∀ a b, op a b = b
 abbrev LeftAutodistributive : Prop := ∀ a b c, op a (op b c) = op (op a b) (op a c)
 abbrev RightAutodistributive : Prop := ∀ a b c, op (op b c) a = op (op b a) (op c a)
 abbrev Autodistributive : Prop := LeftAutodistributive op ∧ RightAutodistributive op
@@ -83,9 +85,13 @@ abbrev Loop : Prop := Quasigroup op ∧ Unital op
 abbrev CommutativeLoop : Prop := Loop op ∧ Commutative op
 abbrev Semigroup : Prop := Magma op ∧ Associative op
 abbrev CommutativeSemigroup : Prop := Semigroup op ∧ Commutative op
+abbrev Band : Prop := Semigroup op ∧ Idempotent op
+abbrev Semilattice : Prop := Band op ∧ Commutative op
 abbrev Monoid : Prop := Semigroup op ∧ Unital op
 abbrev CommutativeMonoid : Prop := Monoid op ∧ Commutative op
+abbrev BoundedSemilattice : Prop := Semilattice op ∧ Unital op
 abbrev Group : Prop := Monoid op ∧ Inversible op
 abbrev CommutativeGroup : Prop := Group op ∧ Commutative op
+abbrev BooleanGroup : Prop := Group op ∧ Unipotent op
 
 end Odbas.Binary

@@ -279,6 +279,12 @@ definition = "reflexive ∧ symmetric ∧ transitive"
 all_of = ["preorder", "symmetric"]
 wikipedia = "Equivalence relation"
 
+[endorelation.partial-equivalence]
+name = "partial equivalence"
+definition = "symmetric ∧ transitive"
+all_of = ["symmetric", "transitive"]
+wikipedia = "Partial equivalence relation"
+
 [endorelation.tolerance]
 name = "tolerance"
 definition = "reflexive ∧ symmetric ∧ compatible"
@@ -307,6 +313,13 @@ name = "strict weak order"
 definition = "irreflexive ∧ asymmetric ∧ transitive ∧ transitivity of incomparability"
 all_of = ["strict-partial-order", "transitivity-of-incomparability"]
 wikipedia = "Weak ordering"
+
+[endorelation.strict-total-order]
+name = "strict total order"
+aliases = ["strict linear order"]
+definition = "irreflexive ∧ asymmetric ∧ transitive ∧ complete"
+all_of = ["strict-partial-order", "complete"]
+wikipedia = "Total order"
 
 [endorelation.weak-order]
 name = "weak order"
@@ -381,6 +394,11 @@ definition = "f(a) = a"
 [unary.anti-identity]
 name = "anti-identity"
 definition = "f(a) ≠ a"
+
+[unary.constant]
+name = "constant"
+definition = "f(a) = f(b)"
+wikipedia = "Constant function"
 
 [unary.involutive]
 name = "involutive"
@@ -649,6 +667,18 @@ definition = "a ○ b = a ○ c"
 name = "right-unar"
 definition = "b ○ a = c ○ a"
 
+[binary.left-zero]
+name = "left-zero"
+aliases = ["left projection"]
+definition = "a ○ b = a"
+wikipedia = "Null semigroup"
+
+[binary.right-zero]
+name = "right-zero"
+aliases = ["right projection"]
+definition = "a ○ b = b"
+wikipedia = "Null semigroup"
+
 [binary.autodistributive]
 name = "autodistributive"
 aliases = ["self-distributive"]
@@ -809,6 +839,19 @@ name = "commutative semigroup"
 definition = "total ∧ associative ∧ commutative"
 all_of = ["semigroup", "commutative"]
 
+[binary.band]
+name = "band"
+aliases = ["idempotent semigroup"]
+definition = "semigroup ∧ idempotent"
+all_of = ["semigroup", "idempotent"]
+wikipedia = "Band (algebra)"
+
+[binary.semilattice]
+name = "semilattice"
+definition = "band ∧ commutative"
+all_of = ["band", "commutative"]
+wikipedia = "Semilattice"
+
 [binary.monoid]
 name = "monoid"
 definition = "total ∧ associative ∧ unital"
@@ -819,6 +862,13 @@ wikipedia = "Monoid"
 name = "commutative monoid"
 definition = "total ∧ associative ∧ unital ∧ commutative"
 all_of = ["monoid", "commutative"]
+
+[binary.bounded-semilattice]
+name = "bounded semilattice"
+aliases = ["idempotent commutative monoid"]
+definition = "semilattice ∧ unital"
+all_of = ["semilattice", "unital"]
+wikipedia = "Semilattice"
 
 [binary.group]
 name = "group"
@@ -833,6 +883,13 @@ aliases = ["abelian group"]
 definition = "group ∧ commutative"
 all_of = ["group", "commutative"]
 wikipedia = "Abelian group"
+
+[binary.boolean-group]
+name = "boolean group"
+aliases = ["elementary abelian 2-group"]
+definition = "group ∧ unipotent"
+all_of = ["group", "unipotent"]
+wikipedia = "Elementary abelian group"
 
 [nary.closed]
 name = "closed"
@@ -907,11 +964,45 @@ definition = "a ≠ z ⇒ ∃(b ∈ S), a ⊗ b = e = b ⊗ a"
 where = { z = "the neutral element of ⊕", e = "the neutral element of ⊗, other than z" }
 requires = ["1.unital", "2.unital"]
 
+[pair.non-trivial]
+name = "non-trivial"
+definition = "e ≠ z"
+where = { z = "the neutral element of ⊕", e = "the neutral element of ⊗" }
+requires = ["1.unital", "2.unital"]
+
+[pair.no-zero-divisors]
+name = "no zero divisors"
+aliases = ["zero-product property"]
+definition = "a ⊗ b = z ⇒ (a = z) ∨ (b = z)"
+where = { z = "the neutral element of ⊕" }
+requires = ["1.unital"]
+wikipedia = "Zero-product property"
+
+[pair.complemented]
+name = "complemented"
+definition = "∃(b ∈ S), (a ⊕ b = e) ∧ (a ⊗ b = z)"
+where = { z = "the neutral element of ⊕", e = "the neutral element of ⊗" }
+requires = ["1.unital", "2.unital"]
+wikipedia = "Complemented lattice"
+
 [pair.semiring]
 name = "semiring"
 definition = "(S,⊕) commutative monoid ∧ (S,⊗) monoid ∧ distributive ∧ annihilating"
 all_of = ["1.commutative-monoid", "2.monoid", "distributive", "annihilating"]
 wikipedia = "Semiring"
+
+[pair.commutative-semiring]
+name = "commutative semiring"
+definition = "semiring ∧ (S,⊗) commutative"
+all_of = ["semiring", "2.commutative"]
+wikipedia = "Semiring"
+
+[pair.rng]
+name = "rng"
+aliases = ["non-unital ring", "ring without identity"]
+definition = "(S,⊕) commutative group ∧ (S,⊗) semigroup ∧ distributive"
+all_of = ["1.commutative-group", "2.semigroup", "distributive"]
+wikipedia = "Rng (algebra)"
 
 [pair.ring]
 name = "ring"
@@ -924,6 +1015,24 @@ name = "commutative ring"
 definition = "ring ∧ (S,⊗) commutative"
 all_of = ["ring", "2.commutative"]
 wikipedia = "Commutative ring"
+
+[pair.boolean-ring]
+name = "boolean ring"
+definition = "ring ∧ (S,⊗) idempotent"
+all_of = ["ring", "2.idempotent"]
+wikipedia = "Boolean ring"
+
+[pair.domain]
+name = "domain"
+definition = "ring ∧ non-trivial ∧ no zero divisors"
+all_of = ["ring", "non-trivial", "no-zero-divisors"]
+wikipedia = "Domain (ring theory)"
+
+[pair.integral-domain]
+name = "integral domain"
+definition = "commutative ring ∧ non-trivial ∧ no zero divisors"
+all_of = ["commutative-ring", "non-trivial", "no-zero-divisors"]
+wikipedia = "Integral domain"
 
 [pair.division-ring]
 name = "division ring"
@@ -944,8 +1053,20 @@ definition = "(S,⊕) commutative semigroup ∧ (S,⊗) commutative semigroup �
 all_of = ["1.commutative-semigroup", "2.commutative-semigroup", "absorptive"]
 wikipedia = "Lattice (order)"
 
+[pair.bounded-lattice]
+name = "bounded lattice"
+definition = "lattice ∧ (S,⊕) unital ∧ (S,⊗) unital"
+all_of = ["lattice", "1.unital", "2.unital"]
+wikipedia = "Lattice (order)"
+
 [pair.distributive-lattice]
 name = "distributive lattice"
 definition = "lattice ∧ distributive"
 all_of = ["lattice", "distributive"]
 wikipedia = "Distributive lattice"
+
+[pair.boolean-algebra]
+name = "boolean algebra"
+definition = "distributive lattice ∧ complemented"
+all_of = ["distributive-lattice", "complemented"]
+wikipedia = "Boolean algebra (structure)"

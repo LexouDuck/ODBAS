@@ -26,4 +26,10 @@ theorem non_zero_inversible :
     Pair.NonZeroInversible ((· + ·) : Padic p → Padic p → Padic p) (· * ·) :=
   Generic.nonZeroInversible
 
+theorem non_trivial : Pair.NonTrivial ((· + ·) : Padic p → Padic p → Padic p) (· * ·) :=
+  Generic.nonTrivial
+
+theorem no_zero_divisors : Pair.NoZeroDivisors ((· + ·) : Padic p → Padic p → Padic p) (· * ·) :=
+  Generic.noZeroDivisors
+
 end pair.padic_rat.add_mul

@@ -18,5 +18,9 @@ theorem non_zero_inversible : ¬ NonZeroInversible Int.add Int.mul := by
   have ⟨b, hb, _⟩ := h 2 (by decide)
   have : 2 * b = 1 := hb
   omega
+theorem non_trivial : NonTrivial Int.add Int.mul :=
+  ⟨0, 1, fun a => ⟨Int.add_zero a, Int.zero_add a⟩, fun a => ⟨Int.mul_one a, Int.one_mul a⟩, by decide⟩
+theorem no_zero_divisors : NoZeroDivisors Int.add Int.mul :=
+  ⟨0, fun a => ⟨Int.add_zero a, Int.zero_add a⟩, fun _ _ => Int.mul_eq_zero.mp⟩
 
 end pair.int.add_mul

@@ -90,4 +90,10 @@ theorem right_divisible :
     Binary.RightDivisible ((· - ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
   Generic.sub_rightDivisible
 
+theorem left_zero : ¬ Binary.LeftZero ((· - ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
+  fun h => absurd (h 0 1) (by norm_num)
+
+theorem right_zero : ¬ Binary.RightZero ((· - ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
+  fun h => absurd (h 1 0) (by norm_num)
+
 end binary.octonion.sub

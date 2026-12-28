@@ -33,4 +33,11 @@ theorem non_zero_inversible :
   obtain ⟨b, hb, _⟩ := inv p (NeZero.ne _)
   exact PadicInt.p_nonunit (IsUnit.of_mul_eq_one b hb)
 
+theorem non_trivial : Pair.NonTrivial ((· + ·) : PadicInt p → PadicInt p → PadicInt p) (· * ·) :=
+  Generic.nonTrivial
+
+theorem no_zero_divisors :
+    Pair.NoZeroDivisors ((· + ·) : PadicInt p → PadicInt p → PadicInt p) (· * ·) :=
+  Generic.noZeroDivisors
+
 end pair.padic_int.add_mul

@@ -26,4 +26,16 @@ theorem non_zero_inversible :
     ¬ ∀ (n : ℕ) [NeZero n], Pair.NonZeroInversible ((· + ·) : ZMod n → ZMod n → ZMod n) (· * ·) :=
   fun h => absurd (h 4) (by decide)
 
+theorem non_trivial :
+    ¬ ∀ (n : ℕ) [NeZero n], Pair.NonTrivial ((· + ·) : ZMod n → ZMod n → ZMod n) (· * ·) :=
+  fun h => absurd (h 1) (by decide)
+
+theorem no_zero_divisors :
+    ¬ ∀ (n : ℕ) [NeZero n], Pair.NoZeroDivisors ((· + ·) : ZMod n → ZMod n → ZMod n) (· * ·) :=
+  fun h => absurd (h 4) (by decide)
+
+theorem complemented :
+    ¬ ∀ (n : ℕ) [NeZero n], Pair.Complemented ((· + ·) : ZMod n → ZMod n → ZMod n) (· * ·) :=
+  fun h => absurd (h 4) (by decide)
+
 end pair.zmod.add_mul
