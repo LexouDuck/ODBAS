@@ -259,4 +259,32 @@ theorem subsets_have_least_imp_comparable :
   | inl e => exact .inl (e ▸ n b (.inr rfl))
   | inr e => exact .inr (e ▸ n a (.inl rfl))
 
+theorem complete_and_transitive_imp_ferrers :
+    Complete R → Transitive R → Ferrers R := by
+  grind
+
+theorem complete_and_transitive_imp_semitransitive :
+    Complete R → Transitive R → Semitransitive R := by
+  grind
+
+theorem asymmetric_and_cotransitive_imp_ferrers :
+    Asymmetric R → Cotransitive R → Ferrers R := by
+  grind
+
+theorem asymmetric_and_cotransitive_imp_semitransitive :
+    Asymmetric R → Cotransitive R → Semitransitive R := by
+  grind
+
+theorem anti_reflexive_and_ferrers_imp_transitive :
+    AntiReflexive R → Ferrers R → Transitive R := by
+  grind
+
+theorem empty_imp_ferrers :
+    Endorelation.Empty R → Ferrers R := by
+  grind
+
+theorem empty_imp_semitransitive :
+    Endorelation.Empty R → Semitransitive R := by
+  grind
+
 end rules.endorelation

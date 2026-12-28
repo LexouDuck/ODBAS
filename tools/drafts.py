@@ -23,6 +23,7 @@ NAMES = {
 def find(catalogue: Catalogue, top: Path) -> tuple[list[tuple[str, str, Path]], list[Path]]:
 	"""(algebra, property, file) for each draft, and the files that fit nowhere."""
 	by_symbol = {s["symbol"]: slug for slug, s in catalogue.structures.items()}
+	by_symbol["𝔽ₙ"] = "zmod"  # what the drafts called ℤ/nℤ
 	found, lost = [], []
 	for path in sorted(p for p in top.rglob("*") if p.is_file() and p.suffix != ".md"):
 		folder, set_symbol, algebra = path.relative_to(top).parts[:3]

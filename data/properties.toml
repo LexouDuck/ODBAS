@@ -278,17 +278,18 @@ description = "Two elements that are not related, either way, are equal."
 definition = "¬(a ○ b ∨ b ○ a) ⇒ a = b"
 todo = "Same formula as complete."
 
-[endorelation.semi-relatable-1]
-name = "semi-relatable 1"
-description = "Of two related pairs, some element of the first is always related to some element of the second."
-definition = "(a ○ b) ∧ (c ○ d) ⇒ (a ○ c) ∨ (a ○ d) ∨ (b ○ c) ∨ (b ○ d)"
-todo = "Name to be confirmed."
+[endorelation.ferrers]
+name = "Ferrers"
+aliases = ["biorder"]
+description = "Of two related pairs, the first element of one is always related to the second element of the other. For tasks that take time, with “ends before the other starts” as the relation, it always holds."
+definition = "(a ○ b) ∧ (c ○ d) ⇒ (a ○ d) ∨ (c ○ b)"
+note = "Was called semi-relatable 1, with (a ○ c) ∨ (a ○ d) ∨ (b ○ c) ∨ (b ○ d) as its conclusion, which < on numbers does not satisfy when c and d are the smaller ones."
 
-[endorelation.semi-relatable-2]
-name = "semi-relatable 2"
-description = "Of three elements in a row, one at least is related to any fourth."
-definition = "(a ○ b ○ c) ⇒ (a ○ d) ∨ (b ○ d) ∨ (c ○ d)"
-todo = "(a ○ b ○ c) needs parentheses: a ○ b ∧ b ○ c?"
+[endorelation.semitransitive]
+name = "semitransitive"
+description = "Around three elements in a row, any fourth one is after the first, or before the last."
+definition = "(a ○ b) ∧ (b ○ c) ⇒ (a ○ d) ∨ (d ○ c)"
+note = "Was called semi-relatable 2, with (a ○ d) ∨ (b ○ d) ∨ (c ○ d) as its conclusion, which < on numbers does not satisfy when d is the smallest."
 
 [endorelation.has-increasing-pair]
 name = "has increasing pair"
@@ -402,9 +403,17 @@ wikipedia = "Total order"
 [endorelation.semiorder]
 name = "semiorder"
 description = "Comparison of quantities up to a margin of error: a comes before b when it is less by more than the margin."
-definition = "reflexive ∧ anti-symmetric ∧ transitive ∧ semi-relatable"
-todo = "A semiorder is irreflexive, so \"reflexive\" looks wrong here."
+definition = "irreflexive ∧ Ferrers ∧ semitransitive"
+all_of = ["anti-reflexive", "ferrers", "semitransitive"]
+note = "The tables said reflexive ∧ anti-symmetric ∧ transitive ∧ semi-relatable. Some authors do call semiorder the reflexive version, “not less by more than the margin”, which is neither anti-symmetric nor transitive. This one is always transitive."
 wikipedia = "Semiorder"
+
+[endorelation.interval-order]
+name = "interval order"
+description = "Comparison of intervals, such as tasks that take time: a comes before b when it ends before b starts."
+definition = "irreflexive ∧ Ferrers"
+all_of = ["anti-reflexive", "ferrers"]
+wikipedia = "Interval order"
 
 [endorelation.well-order]
 name = "well-order"
@@ -499,8 +508,7 @@ definition = "f(f(a)) = f(f(b))"
 name = "potent"
 description = "Applied again and again, the function comes back to its first result."
 definition = "∃(n ∈ ℕ | n ≥ 2), fⁿ(a) = f(a)"
-note = "Was called nilpotent, which usually means that fⁿ is 0. Both idempotent and involutive functions are potent."
-todo = "Name to be confirmed, borrowed from the \"potent\" elements xⁿ = x of a ring."
+note = "Was called nilpotent, which usually means that fⁿ is 0. An element with xᵏ = x is called k-potent: 2-potent is idempotent, and 3-potent, or tripotent, includes the involutive functions. (A “potent group” is something else.)"
 
 [unary.well-defined]
 name = "well-defined"
@@ -658,7 +666,6 @@ aliases = ["weakly invertible"]
 description = "As inversible, but the neutral element need only be neutral on one side. For subtraction, each number is its own inverse: a − a = 0, and a − 0 = a."
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e = a⁻¹ ○ a"
 where = { e = "an element that is neutral on at least one side" }
-todo = "Name to be confirmed: there is no usual one for this."
 
 [binary.cancellative]
 name = "cancellative"
@@ -741,6 +748,12 @@ name = "idempotent"
 description = "Combining an element with itself changes nothing, as with min, max, ∩ or ∪."
 definition = "a ○ a = a"
 wikipedia = "Idempotence"
+
+[binary.conservative]
+name = "conservative"
+aliases = ["selective", "quasitrivial"]
+description = "The result is always one of the two elements, as with min and max, or in a game where one of two players wins."
+definition = "(a ○ b = a) ∨ (a ○ b = b)"
 
 [binary.unipotent]
 name = "unipotent"

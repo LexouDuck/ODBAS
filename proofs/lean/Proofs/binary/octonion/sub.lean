@@ -96,4 +96,7 @@ theorem left_zero : ¬ Binary.LeftZero ((· - ·) : (Fin 8 → ℝ) → (Fin 8 �
 theorem right_zero : ¬ Binary.RightZero ((· - ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
   fun h => absurd (h 1 0) (by norm_num)
 
+theorem conservative : ¬ Binary.Conservative ((· - ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
+  fun h => absurd (h 1 1) (by norm_num)
+
 end binary.octonion.sub

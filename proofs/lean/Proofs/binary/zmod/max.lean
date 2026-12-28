@@ -2,7 +2,7 @@ import Mathlib.Data.ZMod.Basic
 import Odbas.Residues
 import Odbas.Generic
 
-/-! (𝔽ₙ, max) -/
+/-! (ℤ/nℤ, max) -/
 
 namespace binary.zmod.max
 open Odbas
@@ -55,5 +55,9 @@ theorem well_defined :
 theorem left_unar :
     ¬ ∀ (n : ℕ) [NeZero n], Binary.LeftUnar (Odbas.Residues.lift Nat.max : ZMod n → ZMod n → ZMod n) :=
   fun h => absurd (h 3) (by decide)
+
+theorem conservative :
+    Binary.Conservative (Odbas.Residues.lift Nat.max : ZMod n → ZMod n → ZMod n) :=
+  Residues.conservative fun a b => by change max a b = a ∨ max a b = b; omega
 
 end binary.zmod.max

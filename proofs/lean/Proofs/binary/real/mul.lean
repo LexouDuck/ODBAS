@@ -58,4 +58,7 @@ theorem left_zero : ¬ Binary.LeftZero ((· * ·) : ℝ → ℝ → ℝ) :=
 theorem right_zero : ¬ Binary.RightZero ((· * ·) : ℝ → ℝ → ℝ) :=
   fun h => absurd (h 0 1) (by norm_num)
 
+theorem conservative : ¬ Binary.Conservative ((· * ·) : ℝ → ℝ → ℝ) :=
+  fun h => absurd (h 2 2) (by norm_num)
+
 end binary.real.mul

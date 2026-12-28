@@ -48,9 +48,12 @@ theorem incomparable : ¬ Incomparable ((· ≠ ·) : Int → Int → Prop) :=
   fun h => absurd (h 0 1) (by decide)
 theorem trichotomous : ¬ Trichotomous ((· ≠ ·) : Int → Int → Prop) :=
   fun h => absurd (h 0 1) (by decide)
-theorem semi_relatable_1 : SemiRelatable1 ((· ≠ ·) : Int → Int → Prop) := by intros; grind
 theorem has_least : ¬ HasLeast ((· ≠ ·) : Int → Int → Prop) := by grind
 theorem has_greatest : ¬ HasGreatest ((· ≠ ·) : Int → Int → Prop) := by grind
+theorem ferrers : ¬ Ferrers ((· ≠ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 1 1 0) (by decide)
+theorem semitransitive : ¬ Semitransitive ((· ≠ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 0 1 0 0) (by decide)
 
 -- Not proved here, though the rules may settle it: well-founded, left-total, right-total, downward-directed, dense, has-increasing-pair, subsets-have-least
 

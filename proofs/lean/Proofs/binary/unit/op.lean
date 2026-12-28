@@ -43,5 +43,6 @@ theorem left_divisible : LeftDivisible Odbas.Unit.op := by decide
 theorem right_divisible : RightDivisible Odbas.Unit.op := by decide
 theorem left_zero : LeftZero Odbas.Unit.op := by decide
 theorem right_zero : RightZero Odbas.Unit.op := by decide
+theorem conservative : Conservative Odbas.Unit.op := by decide
 
 end binary.unit.op

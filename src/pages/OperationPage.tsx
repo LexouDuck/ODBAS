@@ -1,8 +1,41 @@
 import { useQuery } from "../db";
 import { KINDS, type Algebra, type Kind } from "../model";
-import { AlgebraLink, article, Loading, Missing, Sym, Wikipedia } from "../ui";
+import { href } from "../router";
+import { AlgebraLink, Aliases, article, Loading, Missing, Sym, Wikipedia } from "../ui";
+import { KindTabs } from "./TablePage";
 
-interface Operation { id: number; symbol: string; name: string; description: string | null; wikipedia: string | null; todo: string | null }
+interface Operation { id: number; symbol: string; name: string; description: string | null; wikipedia: string | null }
+
+// a pair, or an operation with an order, is made of operations of these kinds
+const SINGLE = (Object.keys(KINDS) as Kind[]).filter((kind) => KINDS[kind].parts.length === 1);
+
+export function OperationsPage({ kind }: { kind: Kind }) {
+	const rows = useQuery<Operation & { slug: string; aliases: string | null; structures: number }>(
+		`SELECT o.*, (SELECT group_concat(value, ', ') FROM alias WHERE operation_id = o.id) AS aliases,
+			(SELECT count(*) FROM algebra_operation ao JOIN algebra a ON a.id = ao.algebra_id WHERE ao.operation_id = o.id AND a.kind = o.kind) AS structures
+		 FROM operation o WHERE o.kind = ? ORDER BY o.id`, [kind]);
+	if (!SINGLE.includes(kind)) return <Missing what={`list of operations of the kind “${kind}”`} />;
+	return (
+		<main>
+			<KindTabs page="operations" kind={kind} kinds={SINGLE} />
+			{!rows ? <Loading /> : (
+				<table className="list described">
+					<thead><tr><th scope="col" /><th scope="col">Name</th><th scope="col">Description</th><th scope="col">Structures</th></tr></thead>
+					<tbody>
+						{rows.map((o) => (
+							<tr key={o.id}>
+								<td className="big"><a href={href(`operation/${kind}/${o.slug}`)}><Sym>{o.symbol}</Sym></a></td>
+								<td><a href={href(`operation/${kind}/${o.slug}`)}>{o.name}</a> <Aliases names={o.aliases} /></td>
+								<td>{o.description}</td>
+								<td>{o.structures}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			)}
+		</main>
+	);
+}
 
 export function OperationPage({ kind, slug }: { kind: Kind; slug: string }) {
 	const found = useQuery<Operation>("SELECT * FROM operation WHERE kind = ? AND slug = ?", [kind, slug]);
@@ -23,7 +56,6 @@ export function OperationPage({ kind, slug }: { kind: Kind; slug: string }) {
 					{aliases.length > 0 && <> Other names: {aliases.map((a) => a.value).join(", ")}.</>}
 				</p>
 				{o.description && <p className="lead">{o.description}</p>}
-				{o.todo && <p className="todo">To confirm: {o.todo}</p>}
 			</div>
 			<p className="links"><Wikipedia title={o.wikipedia} /></p>
 			{(Object.keys(KINDS) as Kind[]).map((k) => {

@@ -4,6 +4,8 @@
 #                  holds for it if it holds for all of them, and otherwise fails.
 # lean_parameters  the same, as binders in Lean.
 # lean_imports     the Mathlib modules that define it in Lean.
+# elements         all of them, when there are few enough for a table of the operation.
+# lean_elements    what comes before their names in Lean.
 # "todo" marks an entry whose meaning still needs confirming.
 
 [empty]
@@ -63,10 +65,23 @@ lean_parameters = "(p : ℕ) [Fact p.Prime]"
 wikipedia = "Finite field"
 lean_imports = ["Mathlib.Algebra.Field.ZMod"]
 
+[fq]
+symbol = "𝔽_q"
+name = "Finite field"
+notations = ["GF(q)"]
+kind = "set"
+description = "The field with q elements. There is exactly one, up to the names of its elements, when q is a power pᵏ of a prime number, and none otherwise. For k = 1 it is 𝔽ₚ, but for k > 1 it is not ℤ/qℤ: 𝔽₄ is made of 0, 1, x and x + 1, where 1 + 1 = 0 and x² = x + 1. A property holds here when it does for every q."
+cardinality = "q"
+cardinality_class = "finite"
+parameters = ["q = pᵏ, p prime, k ≥ 1"]
+lean_parameters = "(F : Type) [Field F] [Finite F]"
+wikipedia = "Finite field"
+lean_imports = ["Mathlib.Algebra.Field.ZMod"]
+
 [zmod]
-symbol = "𝔽ₙ"
+symbol = "ℤ/nℤ"
 name = "Integers modulo n"
-notations = ["ℤ/nℤ"]
+notations = ["ℤₙ"]
 kind = "set"
 description = "The remainders 0, …, n−1 of a division by n, as on a clock: after n−1 comes 0 again. It is a field only when n is prime. A property holds here when it does for every n."
 cardinality = "n"
@@ -74,7 +89,6 @@ cardinality_class = "finite"
 parameters = ["n ≥ 1"]
 lean_parameters = "(n : ℕ) [NeZero n]"
 wikipedia = "Modular arithmetic"
-todo = "𝔽ₙ usually means a field with n elements, which exists only when n is a power of a prime. The usual symbol for the integers modulo n is ℤ/nℤ: use that instead?"
 lean_imports = ["Mathlib.Data.ZMod.Basic"]
 
 [nat]
@@ -158,33 +172,32 @@ lean_imports = ["Mathlib.Basic.Real.Basic"]
 [plane]
 symbol = "ℝ²"
 name = "Euclidean plane"
+notations = ["𝔼²"]
 kind = "set"
 description = "The flat plane of school geometry, where exactly one parallel to a line goes through each point outside of it."
 cardinality = "2^ℵ₀"
 cardinality_class = "continuum"
 wikipedia = "Euclidean plane"
-todo = "The relations listed (∥, ∟, …) hold between lines, not points, so the carrier should be the set of lines of the plane."
+todo = "∥, ∟, ⦟… are relations between lines, not points. And two lines that cross always make both an acute and an obtuse angle (or two right ones), so ⦟ and ⦦ need lines with a direction, or vectors. Should the elements be directed lines?"
 
 [plane-elliptic]
-symbol = "Oℝ²"
+symbol = "ℝP²"
 name = "Elliptic plane"
 kind = "set"
-description = "A plane curved like a sphere, where any two lines meet: there are no parallels."
+description = "A plane where any two lines meet, so there are no parallels: a sphere, on which each point is made one with the opposite point."
 cardinality = "2^ℵ₀"
 cardinality_class = "continuum"
 wikipedia = "Elliptic geometry"
-todo = "Confirm the meaning of Oℝ²; elliptic/spherical geometry is a guess."
 
 [plane-hyperbolic]
-symbol = "Hℝ²"
+symbol = "H²"
 name = "Hyperbolic plane"
+notations = ["ℍ²"]
 kind = "set"
-table_symbols = ["H"]
 description = "A plane curved like a saddle, where infinitely many parallels to a line go through each point outside of it."
 cardinality = "2^ℵ₀"
 cardinality_class = "continuum"
 wikipedia = "Hyperbolic geometry"
-todo = "Confirm the meaning of Hℝ²; hyperbolic geometry is a guess."
 
 [interval-01]
 symbol = "[0;1]"
@@ -477,3 +490,25 @@ cardinality = "2^ℵ₀"
 cardinality_class = "continuum"
 parameters = ["i₁, …, iₙ ≥ 1"]
 wikipedia = "Tensor"
+
+[rps]
+symbol = "RPS"
+name = "Hands of rock paper scissors"
+kind = "set"
+description = "The three hands of the game: rock crushes scissors, scissors cut paper, and paper covers rock. Each beats one other and loses to one other."
+cardinality = "3"
+cardinality_class = "finite"
+elements = ["rock", "paper", "scissors"]
+lean_elements = "Odbas.Hand."
+wikipedia = "Rock paper scissors"
+
+[rpsls]
+symbol = "RPSLS"
+name = "Hands of rock paper scissors Spock lizard"
+kind = "set"
+description = "The five hands of the game that Sam Kass and Karen Bryla made from rock paper scissors, to have fewer ties. Each beats two others and loses to two others: scissors cut paper, paper covers rock, rock crushes lizard, lizard poisons Spock, Spock smashes scissors, scissors decapitate lizard, lizard eats paper, paper disproves Spock, Spock vaporizes rock, rock crushes scissors."
+cardinality = "5"
+cardinality_class = "finite"
+elements = ["rock", "paper", "scissors", "Spock", "lizard"]
+lean_elements = "Odbas.Hand5."
+wikipedia = "Rock paper scissors"

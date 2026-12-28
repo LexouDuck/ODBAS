@@ -69,14 +69,14 @@ const theme: ThemeRegistration = {
 	fg: "var(--ink)",
 	bg: "transparent",
 	settings: [
-		{ scope: ["comment"], settings: { foreground: "var(--code-comment)" } },
-		{ scope: ["keyword", "storage.modifier"], settings: { foreground: "var(--code-keyword)" } },
-		{ scope: ["keyword.operator"], settings: { foreground: "var(--code-operator)" } },
-		{ scope: ["entity.name"], settings: { foreground: "var(--code-name)" } },
+		{ scope: ["comment"],                                         settings: { foreground: "var(--code-comment)" } },
+		{ scope: ["keyword", "storage.modifier"],                     settings: { foreground: "var(--code-keyword)" } },
+		{ scope: ["keyword.operator"],                                settings: { foreground: "var(--code-operator)" } },
+		{ scope: ["entity.name"],                                     settings: { foreground: "var(--code-name)" } },
 		{ scope: ["support.function", "entity.name.function.tactic"], settings: { foreground: "var(--code-tactic)" } },
-		{ scope: ["storage.type", "support.type"], settings: { foreground: "var(--code-type)" } },
-		{ scope: ["constant", "string"], settings: { foreground: "var(--code-constant)" } },
-		{ scope: ["invalid"], settings: { foreground: "var(--false)" } },
+		{ scope: ["storage.type", "support.type"],                    settings: { foreground: "var(--code-type)" } },
+		{ scope: ["constant", "string"],                              settings: { foreground: "var(--code-constant)" } },
+		{ scope: ["invalid"],                                         settings: { foreground: "var(--false)" } },
 	],
 };
 

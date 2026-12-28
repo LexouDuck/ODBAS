@@ -55,6 +55,7 @@ theorem right_divisible : RightDivisible Int.sub :=
   fun a b => ⟨a - b, Int.sub_sub_self a b, fun y (h : a - y = b) => by omega⟩
 theorem left_zero : ¬ LeftZero Int.sub := fun h => absurd (h 0 1) (by decide)
 theorem right_zero : ¬ RightZero Int.sub := fun h => absurd (h 0 1) (by decide)
+theorem conservative : ¬ Conservative Int.sub := fun h => absurd (h 0 1) (by decide)
 
 -- Not proved here, though the rules may settle it: unital, left-inversible, right-inversible, absorbant
 

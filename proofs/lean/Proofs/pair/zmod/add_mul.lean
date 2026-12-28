@@ -1,7 +1,7 @@
 import Mathlib.Data.ZMod.Basic
 import Odbas.Generic
 
-/-! (𝔽ₙ, +, ×) -/
+/-! (ℤ/nℤ, +, ×) -/
 
 namespace pair.zmod.add_mul
 open Odbas

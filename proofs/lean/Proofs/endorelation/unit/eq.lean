@@ -37,10 +37,11 @@ theorem complete : Complete ((· = ·) : Unit → Unit → Prop) := by decide
 theorem comparable : Comparable ((· = ·) : Unit → Unit → Prop) := by decide
 theorem incomparable : ¬ Incomparable ((· = ·) : Unit → Unit → Prop) := by decide
 theorem trichotomous : ¬ Trichotomous ((· = ·) : Unit → Unit → Prop) := by decide
-theorem semi_relatable_1 : SemiRelatable1 ((· = ·) : Unit → Unit → Prop) := by decide
 theorem has_least : HasLeast ((· = ·) : Unit → Unit → Prop) := by decide
 theorem has_greatest : HasGreatest ((· = ·) : Unit → Unit → Prop) := by decide
 theorem subsets_have_least : SubsetsHaveLeast ((· = ·) : Unit → Unit → Prop) := by intros; grind
+theorem ferrers : Ferrers ((· = ·) : Unit → Unit → Prop) := by decide
+theorem semitransitive : Semitransitive ((· = ·) : Unit → Unit → Prop) := by decide
 
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair
 

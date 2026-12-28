@@ -11,7 +11,7 @@ PYTHON := python3
 LANGUAGES ?= $(shell $(PYTHON) tools/check.py --available)
 DATABASE  := public/odbas.db
 
-.PHONY: all proofs db site dev test report clean
+.PHONY: all proofs db site dev test clean
 
 all: proofs db site
 
@@ -37,9 +37,6 @@ dev: node_modules $(DATABASE)
 test:
 	$(PYTHON) -m unittest discover -s tools -p 'test_*.py'
 	node --test 'src/*.test.ts'
-
-report: db
-	@cat build/report.md
 
 clean:
 	rm -rf build dist $(DATABASE) proofs/lean/.lake/build

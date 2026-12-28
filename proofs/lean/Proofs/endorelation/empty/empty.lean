@@ -37,10 +37,11 @@ theorem complete : Complete Odbas.Empty.rel := by decide
 theorem comparable : Comparable Odbas.Empty.rel := by decide
 theorem incomparable : Incomparable Odbas.Empty.rel := by decide
 theorem trichotomous : Trichotomous Odbas.Empty.rel := by decide
-theorem semi_relatable_1 : SemiRelatable1 Odbas.Empty.rel := by decide
 theorem has_least : ¬ HasLeast Odbas.Empty.rel := by decide
 theorem has_greatest : ¬ HasGreatest Odbas.Empty.rel := by decide
 theorem subsets_have_least : SubsetsHaveLeast Odbas.Empty.rel := by intros; grind
+theorem ferrers : Ferrers Odbas.Empty.rel := by decide
+theorem semitransitive : Semitransitive Odbas.Empty.rel := by decide
 
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair
 

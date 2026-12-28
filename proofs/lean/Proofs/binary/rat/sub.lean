@@ -79,4 +79,7 @@ theorem left_zero : ¬ Binary.LeftZero ((· - ·) : ℚ → ℚ → ℚ) :=
 theorem right_zero : ¬ Binary.RightZero ((· - ·) : ℚ → ℚ → ℚ) :=
   fun h => absurd (h 0 1) (by norm_num)
 
+theorem conservative : ¬ Binary.Conservative ((· - ·) : ℚ → ℚ → ℚ) :=
+  fun h => absurd (h 0 1) (by norm_num)
+
 end binary.rat.sub

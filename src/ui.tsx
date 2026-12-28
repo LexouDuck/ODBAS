@@ -1,4 +1,4 @@
-import { Component, useEffect, useMemo, useState, type ReactNode } from "react";
+import { Children, Component, useEffect, useMemo, useState, type ReactNode } from "react";
 import { formulate } from "./formulation";
 import { ALIASES, EVIDENCE, KINDS, partOf, STATUS, wikipediaUrl, type Assertion, type Evidence, type Kind, type Language, type Status } from "./model";
 import { useQuery } from "./db";
@@ -20,8 +20,11 @@ export function Mark({ status, evidence }: { status?: Status; evidence?: Evidenc
 	);
 }
 
+/** Some indices have a character of their own, as in "𝔽ₚ"; the others are written "𝔽_q". */
+const indices = (text: string) => text.split(/_(\p{L})/u).map((part, i) => i % 2 ? <sub key={i}>{part}</sub> : part);
+
 export function Sym({ children }: { children: ReactNode }) {
-	return <span className="math">{children}</span>;
+	return <span className="math">{Children.map(children, (child) => typeof child === "string" ? indices(child) : child)}</span>;
 }
 
 export const article = (noun: string) => `${/^[aeiou]/i.test(noun) ? "an" : "a"} ${noun}`;
@@ -81,12 +84,12 @@ export function Definition({ kind, definition, variables, context, structure = "
 }) {
 	const properties = useProperties();
 	const say = (text: string) => !operations ? text
-		: formulate(text, structure, operations, KINDS[kind].signs).map((part, i) => part.own ? <b key={i}>{part.text}</b> : part.text);
+		: formulate(text, structure, operations, KINDS[kind].signs).map((part, i) => part.own ? <b key={i}>{indices(part.text)}</b> : part.text);
 	let about = kind; // "(S,⊕) monoid" is about one operation of a pair
 	const parts = definition.split(/( ∧ | ∨ |¬|\(S,[^()]*\) )/).map((part, i) => {
 		if (i % 2) about = part.startsWith("(") ? partOf(kind, part.slice(3, -2).split(",").map((sign) => KINDS[kind].signs.indexOf(sign))).kind : kind;
 		const plain = (name: string) => name.replaceAll("-", " ");
-		const named = i % 2 || !/^[a-z -]{3,}$/.test(part) ? undefined
+		const named = i % 2 || !/^[A-Za-z -]{3,}$/.test(part) ? undefined
 			: properties?.find((p) => p.kind === about && [p.name, ...p.aliases?.split(", ") ?? []].some((name) => plain(name) === plain(part)));
 		return <span key={i}>{named ? <a href={link(named.kind, named.slug)} title={spoken(named) ?? undefined}>{part}</a> : say(part)}</span>;
 	});

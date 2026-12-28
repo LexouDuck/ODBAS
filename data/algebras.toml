@@ -6,6 +6,8 @@
 #                      for an algebra without such an expression is an error.
 #   truth_table        for 𝔹: the results for (T,T), (T,F), (F,T) and (F,F), or for T and F.
 #                      The Lean expression is checked to give the same.
+#   cayley_table       the results, one row for each a and one word for each b, in the order of
+#                      the `elements` of the structure. Checked too.
 #   note               free text.
 #
 # Never point a partial operation at a totalised one (Nat.sub, Int.div…): the proofs
@@ -332,6 +334,10 @@ operations = ["add", "mul"]
 operations = ["add", "mul"]
 lean = "((· + ·) : ZMod p → ZMod p → ZMod p) (· * ·)"
 
+["pair/fq/add-mul"]
+operations = ["add", "mul"]
+lean = "((· + ·) : F → F → F) (· * ·)"
+
 ["pair/zmod/add-mul"]
 operations = ["add", "mul"]
 lean = "((· + ·) : ZMod n → ZMod n → ZMod n) (· * ·)"
@@ -404,6 +410,15 @@ lean = "((· - ·) : ZMod p → ZMod p → ZMod p)"
 
 ["binary/fp/mul"]
 lean = "((· * ·) : ZMod p → ZMod p → ZMod p)"
+
+["binary/fq/add"]
+lean = "((· + ·) : F → F → F)"
+
+["binary/fq/sub"]
+lean = "((· - ·) : F → F → F)"
+
+["binary/fq/mul"]
+lean = "((· * ·) : F → F → F)"
 
 ["binary/padic-int/add"]
 lean = "((· + ·) : PadicInt p → PadicInt p → PadicInt p)"
@@ -605,6 +620,18 @@ lean = "((· / ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0
 operations = ["mul", "div"]
 lean = "((· * ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) (· / ·)"
 
+["unary/rat/pos"]
+lean = "(id : ℚ → ℚ)"
+
+["unary/rat/neg"]
+lean = "((- ·) : ℚ → ℚ)"
+
+["unary/real/pos"]
+lean = "(id : ℝ → ℝ)"
+
+["unary/real/neg"]
+lean = "((- ·) : ℝ → ℝ)"
+
 # Operations together with an order.
 
 ["operation-order/nat/add-le"]
@@ -703,3 +730,41 @@ note = "𝔽₂ is a field, but ⇒ does not make it an ordered one: no order do
 ["operation-order/bool/xor-imp"]
 operations = ["xor", "imp"]
 lean = "Bool.xor (Odbas.rel Odbas.Bool.imp)"
+
+# Games.
+
+["binary/rps/vs"]
+lean = "Odbas.Hand.vs"
+cayley_table = [
+	"rock paper rock",
+	"paper paper scissors",
+	"rock scissors scissors",
+]
+
+["endorelation/rps/beats"]
+lean = "(Odbas.rel Odbas.Hand.beats)"
+cayley_table = [
+	"F F T",
+	"T F F",
+	"F T F",
+]
+
+["binary/rpsls/vs"]
+lean = "Odbas.Hand5.vs"
+cayley_table = [
+	"rock paper rock Spock rock",
+	"paper paper scissors paper lizard",
+	"rock scissors scissors Spock scissors",
+	"Spock paper Spock Spock lizard",
+	"rock lizard scissors lizard lizard",
+]
+
+["endorelation/rpsls/beats"]
+lean = "(Odbas.rel Odbas.Hand5.beats)"
+cayley_table = [
+	"F F T F T",
+	"T F F T F",
+	"F T F F T",
+	"T F T F F",
+	"F T F T F",
+]

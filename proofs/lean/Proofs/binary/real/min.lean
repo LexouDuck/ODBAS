@@ -39,4 +39,6 @@ theorem left_zero : ¬ Binary.LeftZero (min : ℝ → ℝ → ℝ) := fun h => a
 
 theorem right_zero : ¬ Binary.RightZero (min : ℝ → ℝ → ℝ) := fun h => absurd (h 0 1) (by norm_num)
 
+theorem conservative : Binary.Conservative (min : ℝ → ℝ → ℝ) := Lattices.meet_conservative
+
 end binary.real.min

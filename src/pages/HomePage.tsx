@@ -28,10 +28,9 @@ export function HomePage() {
 					Here you can look up which operations, on which sets, have which properties, and read the proof.
 				</p>
 				<p>
-					ODBAS is a companion for learning set theory, group theory and category theory, and a
-					cheat sheet to come back to. It answers one question many times over: does
-					this <a href="#/structures">structure</a>, with this operation, have this <a href="#/properties">property</a>?
-					What fails is recorded as carefully as what holds.
+					ODBAS is an exhaustive database for properties of algebras.
+					You can use it as a companion for learning set theory, group theory and category theory.
+					It answers one question many times over: does this <a href="#/structures">structure</a>, with this operation, have this <a href="#/properties">property</a>?
 				</p>
 				<h2>How sure is an answer?</h2>
 				<dl className="certainty">
@@ -44,7 +43,7 @@ export function HomePage() {
 					</div>
 					<div>
 						<dt><Mark status="holds" evidence="claimed" /> <Mark status="fails" evidence="claimed" /> Claimed</dt>
-						<dd>Someone wrote it down, or it follows from what someone wrote down. It still needs a proof, and may be wrong.</dd>
+						<dd>Someone wrote it down, or it follows from what someone wrote down. It still needs a proof, and may be incorrect.</dd>
 					</div>
 					<div>
 						<dt>Blank</dt>
@@ -53,8 +52,7 @@ export function HomePage() {
 				</dl>
 				{meta && (
 					<p>
-						So far, {number(count("assertions"))} of {number(count("questions"))} questions have an
-						answer, and {share(sure, count("assertions"))} of these answers are proved.
+						So far, {number(count("assertions"))} of {number(count("questions"))} questions have an answer, and {share(sure, count("assertions"))} of these answers are proved.
 						They are about {count("algebras")} operations on {count("structures")} structures, and {count("properties")} properties.
 					</p>
 				)}
@@ -63,8 +61,10 @@ export function HomePage() {
 					{EXAMPLES.map(([link, text]) => <li key={link}><a href={link}>{text}</a></li>)}
 				</ul>
 				<p>
-					Everything is open: <a href={REPOSITORY}>add a proof or correct a mistake on GitHub</a>, <a href="odbas.db" download>download
-					the database</a> (SQLite), or <a href="#/sql">query it here in SQL</a>.
+					Everything is open:
+					<a href={REPOSITORY}>add a proof or correct a mistake on GitHub</a>,
+					<a href="odbas.db" download>download the database</a> (SQLite), or
+					<a href="#/sql">query it here in SQL</a>.
 				</p>
 				<h2>The table</h2>
 				<p>Each column is an operation on a structure, and each row a property. Click on a mark to see the proof.</p>

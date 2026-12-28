@@ -34,7 +34,7 @@ export function SqlPage({ initial }: { initial: string | null }) {
 		<main>
 			<div className="text">
 				<h1>Ask in SQL</h1>
-				<p>SQLite runs in your browser, on a read-only copy. The address keeps the query, so you can share it.</p>
+				<p>SQLite runs in your browser, on a read-only copy.</p>
 			</div>
 			<form className="sql" onSubmit={(e) => { e.preventDefault(); replace("sql", { q: sql }); run(); }}>
 				{/* The text area is see-through, on top of the same text in color, which also gives it its height. */}

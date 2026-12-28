@@ -21,7 +21,7 @@ CREATE TABLE structure (
 	cardinality_class TEXT CHECK (cardinality_class IN ('finite', 'countable', 'continuum', 'larger', 'proper-class')),
 	wikipedia         TEXT,           -- page title
 	mathworld         TEXT,           -- page name
-	todo              TEXT            -- what still needs confirming about this entry
+	elements          TEXT            -- when there are few: "rock paper scissors"
 );
 
 -- An operation or relation in the abstract: addition, divisibility…
@@ -34,7 +34,6 @@ CREATE TABLE operation (
 	description TEXT,
 	wikipedia   TEXT,
 	mathworld   TEXT,
-	todo        TEXT,
 	UNIQUE (kind, slug)
 );
 
@@ -46,6 +45,7 @@ CREATE TABLE algebra (
 	structure_id INTEGER NOT NULL REFERENCES structure,
 	symbol       TEXT NOT NULL,          -- "(ℕ, +)"
 	truth_table  TEXT,                   -- "TFFF": its values for (T,T), (T,F), (F,T), (F,F), on 𝔹
+	cayley_table TEXT,                   -- its values: a line for each a, with a word for each b
 	note         TEXT
 );
 CREATE INDEX algebra_by_structure ON algebra (structure_id);
@@ -80,7 +80,6 @@ CREATE TABLE property (
 	mathworld   TEXT,
 	requires    TEXT,                    -- "unital": it would make no sense without; written like a rule
 	note        TEXT,
-	todo        TEXT,
 	UNIQUE (kind, slug)
 );
 
@@ -187,20 +186,3 @@ CREATE TABLE proof_use (
 	uses_id  INTEGER NOT NULL REFERENCES proof,
 	PRIMARY KEY (proof_id, uses_id)
 ) WITHOUT ROWID;
-
------------------------------------------------------------------- what is wrong
-
--- Claims that cannot be right. Each is a cell of data/tables to correct.
-CREATE TABLE conflict (
-	id          INTEGER PRIMARY KEY,
-	algebra_id  INTEGER NOT NULL REFERENCES algebra,
-	property_id INTEGER NOT NULL REFERENCES property,
-	-- disproved:    the claim contradicts a proved or derived assertion
-	-- inconsistent: the claims about this algebra contradict each other, through the rule
-	type        TEXT NOT NULL CHECK (type IN ('disproved', 'inconsistent')),
-	claimed     TEXT NOT NULL,
-	raw         TEXT,                    -- the cell
-	rule_id     INTEGER REFERENCES rule,
-	explanation TEXT NOT NULL
-);
-CREATE INDEX conflict_by_algebra ON conflict (algebra_id);

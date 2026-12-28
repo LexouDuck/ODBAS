@@ -101,4 +101,8 @@ theorem left_zero : ¬ Binary.LeftZero ((· - ·) : (Fin 16 → ℝ) → (Fin 16
 theorem right_zero : ¬ Binary.RightZero ((· - ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
   fun h => absurd (h 1 0) (by norm_num)
 
+theorem conservative :
+    ¬ Binary.Conservative ((· - ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
+  fun h => absurd (h 1 1) (by norm_num)
+
 end binary.sedenion.sub

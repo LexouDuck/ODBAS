@@ -69,7 +69,9 @@ theorem well_founded : Endorelation.WellFounded ((· < ·) : Nat → Nat → Pro
   have empty : ∀ n, ¬ Z n := fun n => n.strongRecOn fun n ih hn =>
     none ⟨n, hn, fun k hk lt => ih k lt hk⟩
   exact empty x hx
+theorem ferrers : Ferrers ((· < ·) : Nat → Nat → Prop) := by intros; grind
+theorem semitransitive : Semitransitive ((· < ·) : Nat → Nat → Prop) := by intros; grind
 
--- Not proved here, though the rules may settle it: semi-relatable-1, has-increasing-pair, subsets-have-least
+-- Not proved here, though the rules may settle it: has-increasing-pair, subsets-have-least
 
 end endorelation.nat.lt

@@ -37,8 +37,6 @@ theorem incomparable : ¬ Incomparable ((· ∣ ·) : Int → Int → Prop) :=
   fun h => absurd (h 0 0) (by decide)
 theorem trichotomous : ¬ Trichotomous ((· ∣ ·) : Int → Int → Prop) :=
   fun h => absurd (h 0 0) (by decide)
-theorem semi_relatable_1 : ¬ SemiRelatable1 ((· ∣ ·) : Int → Int → Prop) :=
-  fun h => absurd (h 0 0 1 1) (by decide)
 
 theorem reflexive : Reflexive ((· ∣ ·) : Int → Int → Prop) := Int.dvd_refl
 
@@ -61,6 +59,10 @@ theorem has_greatest : HasGreatest ((· ∣ ·) : Int → Int → Prop) := ⟨0,
 
 theorem downward_directed : DownwardDirected ((· ∣ ·) : Int → Int → Prop) :=
   fun a b => ⟨1, Int.one_dvd a, Int.one_dvd b⟩
+theorem ferrers : ¬ Ferrers ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 2 2 3 3 (by decide) (by decide)) (by decide)
+theorem semitransitive : ¬ Semitransitive ((· ∣ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 2 2 2 3 (by decide) (by decide)) (by decide)
 
 -- Not proved here, though the rules may settle it: left-quasi-reflexive, right-quasi-reflexive, quasi-transitive, well-founded, left-total, right-total, dense, comparable, has-increasing-pair, subsets-have-least
 

@@ -2,7 +2,7 @@ import Mathlib.Data.ZMod.Basic
 import Odbas.Residues
 import Odbas.Generic
 
-/-! (𝔽ₙ, gcd) -/
+/-! (ℤ/nℤ, gcd) -/
 
 namespace binary.zmod.gcd
 open Odbas
@@ -50,5 +50,9 @@ theorem well_defined :
 theorem left_unar :
     ¬ ∀ (n : ℕ) [NeZero n], Binary.LeftUnar (Odbas.Residues.lift Nat.gcd : ZMod n → ZMod n → ZMod n) :=
   fun h => absurd (h 3) (by decide)
+
+theorem conservative :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.Conservative (Odbas.Residues.lift Nat.gcd : ZMod n → ZMod n → ZMod n) :=
+  fun h => absurd (h 5) (by decide)
 
 end binary.zmod.gcd

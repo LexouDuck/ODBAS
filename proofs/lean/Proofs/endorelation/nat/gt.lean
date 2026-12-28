@@ -64,7 +64,9 @@ theorem has_greatest : ¬ HasGreatest ((· > ·) : Nat → Nat → Prop) :=
 theorem well_founded : ¬ Endorelation.WellFounded ((· > ·) : Nat → Nat → Prop) := fun h => by
   have ⟨m, _, hm⟩ := h (fun _ => True) ⟨0, trivial⟩
   exact hm (m + 1) trivial (Nat.lt_succ_self m)
+theorem ferrers : Ferrers ((· > ·) : Nat → Nat → Prop) := by intros; grind
+theorem semitransitive : Semitransitive ((· > ·) : Nat → Nat → Prop) := by intros; grind
 
--- Not proved here, though the rules may settle it: semi-relatable-1, has-increasing-pair, subsets-have-least
+-- Not proved here, though the rules may settle it: has-increasing-pair, subsets-have-least
 
 end endorelation.nat.gt

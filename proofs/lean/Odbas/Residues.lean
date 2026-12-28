@@ -20,6 +20,9 @@ theorem commutative (h : ∀ a b, f a b = f b a) :
     Commutative (lift f : ZMod n → ZMod n → ZMod n) := fun a b => by simp only [lift, h a.val]
 theorem idempotent (h : ∀ a, f a a = a) :
     Idempotent (lift f : ZMod n → ZMod n → ZMod n) := fun a => by simp [lift, h]
+theorem conservative (h : ∀ a b, f a b = a ∨ f a b = b) :
+    Conservative (lift f : ZMod n → ZMod n → ZMod n) := fun a b => by
+  rcases h a.val b.val with e | e <;> simp [lift, e]
 /-- When the result needs no reduction, which is true of gcd, min and max but not of lcm. -/
 theorem associative (h : ∀ a b c, f (f a b) c = f a (f b c)) (l : ∀ a b, a < n → b < n → f a b < n) :
     Associative (lift f : ZMod n → ZMod n → ZMod n) := fun a b c => by

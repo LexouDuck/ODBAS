@@ -43,5 +43,6 @@ theorem left_divisible : ¬ LeftDivisible Odbas.Bool.notRight := by decide
 theorem right_divisible : RightDivisible Odbas.Bool.notRight := by decide
 theorem left_zero : ¬ LeftZero Odbas.Bool.notRight := by decide
 theorem right_zero : ¬ RightZero Odbas.Bool.notRight := by decide
+theorem conservative : ¬ Conservative Odbas.Bool.notRight := by decide
 
 end binary.bool.not_right
