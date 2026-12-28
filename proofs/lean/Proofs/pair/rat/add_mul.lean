@@ -19,4 +19,9 @@ theorem annihilating : Pair.Annihilating ((· + ·) : ℚ → ℚ → ℚ) (· *
 theorem non_zero_inversible : Pair.NonZeroInversible ((· + ·) : ℚ → ℚ → ℚ) (· * ·) :=
   Generic.nonZeroInversible
 
+theorem non_trivial : Pair.NonTrivial ((· + ·) : ℚ → ℚ → ℚ) (· * ·) := Generic.nonTrivial
+
+theorem no_zero_divisors : Pair.NoZeroDivisors ((· + ·) : ℚ → ℚ → ℚ) (· * ·) :=
+  Generic.noZeroDivisors
+
 end pair.rat.add_mul

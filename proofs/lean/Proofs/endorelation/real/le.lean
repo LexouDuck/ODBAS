@@ -1,0 +1,29 @@
+import Mathlib.Basic.Real.Basic
+import Odbas.Orders
+import Odbas.Generic
+
+/-! (ℝ, ≤) -/
+
+namespace endorelation.real.le
+open Odbas
+
+theorem reflexive : Endorelation.Reflexive ((· ≤ ·) : ℝ → ℝ → Prop) := Orders.le_reflexive
+
+theorem symmetric : ¬ Endorelation.Symmetric ((· ≤ ·) : ℝ → ℝ → Prop) := Orders.le_not_symmetric
+
+theorem anti_symmetric : Endorelation.AntiSymmetric ((· ≤ ·) : ℝ → ℝ → Prop) :=
+  Orders.le_antiSymmetric
+
+theorem transitive : Endorelation.Transitive ((· ≤ ·) : ℝ → ℝ → Prop) := Orders.le_transitive
+
+theorem comparable : Endorelation.Comparable ((· ≤ ·) : ℝ → ℝ → Prop) := Orders.le_comparable
+
+theorem has_least : ¬ Endorelation.HasLeast ((· ≤ ·) : ℝ → ℝ → Prop) := Orders.le_not_hasLeast
+
+theorem has_greatest : ¬ Endorelation.HasGreatest ((· ≤ ·) : ℝ → ℝ → Prop) :=
+  Orders.le_not_hasGreatest
+
+theorem subsets_have_least : ¬ Endorelation.SubsetsHaveLeast ((· ≤ ·) : ℝ → ℝ → Prop) :=
+  Orders.le_not_subsetsHaveLeast
+
+end endorelation.real.le

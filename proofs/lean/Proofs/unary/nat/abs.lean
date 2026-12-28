@@ -23,6 +23,8 @@ theorem decreasing : ¬ Decreasing (fun n : Nat => (n : Int).natAbs) :=
   fun h => absurd (h 0 1) (by decide)
 theorem strictly_decreasing : ¬ StrictlyDecreasing (fun n : Nat => (n : Int).natAbs) :=
   fun h => absurd (h 0 1) (by decide)
+theorem constant : ¬ Constant (fun n : Nat => (n : Int).natAbs) :=
+  fun h => absurd (h 0 1) (by decide)
 
 -- Not proved here, though the rules may settle it: has-fixed-point
 

@@ -19,8 +19,8 @@ theorem right_unital :
     Binary.RightUnital ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   Generic.sub_rightUnital
 
-theorem inversible : Binary.Inversible ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
-  Generic.sub_inversible
+theorem weakly_inversible : Binary.WeaklyInversible ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  Generic.sub_weaklyInversible
 
 theorem associative :
     ¬ Binary.Associative ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
@@ -95,5 +95,11 @@ theorem left_divisible :
 theorem right_divisible :
     Binary.RightDivisible ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   Generic.sub_rightDivisible
+
+theorem left_zero : ¬ Binary.LeftZero ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  fun h => absurd (h 0 1) (by norm_num)
+
+theorem right_zero : ¬ Binary.RightZero ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  fun h => absurd (h 1 0) (by norm_num)
 
 end binary.quaternion.sub

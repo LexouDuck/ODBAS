@@ -1,5 +1,6 @@
 import { Component, useEffect, useMemo, useState, type ReactNode } from "react";
-import { EVIDENCE, STATUS, wikipediaUrl, type Assertion, type Evidence, type Language, type Status } from "./model";
+import { formulate } from "./formulation";
+import { ALIASES, EVIDENCE, KINDS, partOf, STATUS, wikipediaUrl, type Assertion, type Evidence, type Kind, type Language, type Status } from "./model";
 import { useQuery } from "./db";
 import { href } from "./router";
 
@@ -22,6 +23,11 @@ export function Mark({ status, evidence }: { status?: Status; evidence?: Evidenc
 export function Sym({ children }: { children: ReactNode }) {
 	return <span className="math">{children}</span>;
 }
+
+export const article = (noun: string) => `${/^[aeiou]/i.test(noun) ? "an" : "a"} ${noun}`;
+
+/** A name inside of a sentence: "Real numbers" becomes "real numbers", but "NAND" stays. */
+export const lower = (name: string) => /^\p{Lu}\p{Ll}/u.test(name) ? name[0].toLowerCase() + name.slice(1) : name;
 
 export const algebraHref = (slug: string, property?: string) => href(`algebra/${slug}${property ? `/${property}` : ""}`);
 
@@ -48,18 +54,49 @@ export function EvidenceTag({ evidence }: { evidence: Assertion["evidence"] }) {
 
 /** A rule, as it is written in data/rules.toml: "associative & commutative => medial", or
  *  "ring = 1.commutative-group ∧ 2.monoid ∧ distributive". Links to every property but `here`. */
-export function Rule({ text, kind, here }: { text: string; kind: string; here?: string }) {
-	const properties = useQuery<{ kind: string; slug: string; name: string; definition: string | null }>(
-		"SELECT kind, slug, name, definition FROM property WHERE kind = ? OR (kind = 'binary' AND ? = 'pair')", [kind, kind]);
-	return text.split(/((?:[12]\.)?[a-z0-9]+(?:-[a-z0-9]+)*)/).map((part, i) => {
+export function Rule({ text, kind, here }: { text: string; kind: Kind; here?: string }) {
+	const properties = useProperties();
+	return text.split(/((?:[123]+\.)?[a-z0-9]+(?:-[a-z0-9]+)*)/).map((part, i) => {
 		if (i % 2 === 0) return part.replace("=>", "⇒").replaceAll("&", "∧").replaceAll("!", "¬");
-		// 1. and 2. are about one operation of a pair, so about a binary property
-		const operation = part.startsWith("1.") ? "⊕ " : part.startsWith("2.") ? "⊗ " : "";
-		const slug = operation ? part.slice(2) : part;
-		const property = properties?.find((p) => p.slug === slug && p.kind === (operation ? "binary" : kind));
+		// "2.monoid" is about the second operation, "12.ring" about the first two
+		const [slug, numbers = ""] = part.split(".").reverse();
+		const about = numbers ? partOf(kind, [...numbers].map((n) => Number(n) - 1)) : { kind, signs: "" };
+		const property = properties?.find((p) => p.slug === slug && p.kind === about.kind);
 		const isHere = `${property?.kind}/${slug}` === here;
-		return <span key={i}>{operation}{!property || isHere ? property?.name ?? slug : <PropertyLink {...property} title={property.definition} />}</span>;
+		return <span key={i}>{about.signs && `(S,${about.signs}) `}{!property || isHere ? property?.name ?? slug : <PropertyLink {...property} title={spoken(property)} />}</span>;
 	});
+}
+
+const useProperties = () => useQuery<{ kind: string; slug: string; name: string; aliases: string | null; definition: string | null; variables: string | null }>(
+	`SELECT p.kind, p.slug, p.name, ${ALIASES}, p.definition, p.variables FROM property p`);
+
+/** A definition on one line, for a tooltip. */
+export const spoken = (p: { definition: string | null; variables: string | null }) =>
+	p.definition && (p.variables ? `∀ ${p.variables} ∈ S, ${p.definition}` : p.definition);
+
+/** What a property says: of any algebra, or of one if its `structure` and `operations` are given.
+ *  Where it is made of other properties, `link` says where their names lead. */
+export function Definition({ kind, definition, variables, context, structure = "S", operations, link = (k, slug) => href(`property/${k}/${slug}`) }: {
+	kind: Kind; definition: string; variables: string | null; context: string | null; structure?: string; operations?: string[]; link?: (kind: string, slug: string) => string;
+}) {
+	const properties = useProperties();
+	const say = (text: string) => !operations ? text
+		: formulate(text, structure, operations, KINDS[kind].signs).map((part, i) => part.own ? <b key={i}>{part.text}</b> : part.text);
+	let about = kind; // "(S,⊕) monoid" is about one operation of a pair
+	const parts = definition.split(/( ∧ | ∨ |¬|\(S,[^()]*\) )/).map((part, i) => {
+		if (i % 2) about = part.startsWith("(") ? partOf(kind, part.slice(3, -2).split(",").map((sign) => KINDS[kind].signs.indexOf(sign))).kind : kind;
+		const plain = (name: string) => name.replaceAll("-", " ");
+		const named = i % 2 || !/^[a-z -]{3,}$/.test(part) ? undefined
+			: properties?.find((p) => p.kind === about && [p.name, ...p.aliases?.split(", ") ?? []].some((name) => plain(name) === plain(part)));
+		return <span key={i}>{named ? <a href={link(named.kind, named.slug)} title={spoken(named) ?? undefined}>{part}</a> : say(part)}</span>;
+	});
+	return (
+		<div className="definition math">
+			{variables && <p>∀ {variables} ∈ {say("S")},</p>}
+			<p>{parts}</p>
+			{context && <p className="context">where {say(context)}</p>}
+		</div>
+	);
 }
 
 type Highlight = typeof import("./highlight").highlight;

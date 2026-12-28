@@ -21,5 +21,6 @@ theorem strictly_decreasing : ¬ StrictlyDecreasing ((· + 1) : Int → Int) :=
   fun h => absurd (h 0 1) (by decide)
 
 theorem surjective : Surjective ((· + 1) : Int → Int) := fun a => ⟨a - 1, Int.sub_add_cancel a 1⟩
+theorem constant : ¬ Constant ((· + 1) : Int → Int) := fun h => absurd (h 0 1) (by decide)
 
 end unary.int.succ

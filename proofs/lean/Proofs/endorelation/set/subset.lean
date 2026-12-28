@@ -1,7 +1,7 @@
 import Mathlib.SetTheory.ZFC.Basic
 import Odbas.Sets
 
-/-! (𝔻, ⊆) -/
+/-! (Set, ⊆) -/
 
 namespace endorelation.set.subset
 open Odbas Odbas.Sets

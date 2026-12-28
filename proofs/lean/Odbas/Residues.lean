@@ -1,0 +1,47 @@
+import Mathlib.Data.ZMod.Basic
+import Odbas.Binary
+
+/-! gcd, lcm, min and max on ℤ/nℤ, which has none of its own: they are those of the remainders
+0, …, n−1, reduced modulo n again. -/
+
+namespace Odbas.Residues
+set_option linter.unusedSectionVars false
+open Binary
+
+/-- Applies an operation on ℕ to the remainders 0, …, n−1 of its operands. -/
+abbrev lift {n : ℕ} (f : ℕ → ℕ → ℕ) (a b : ZMod n) : ZMod n := (f a.val b.val : ℕ)
+
+variable {n : ℕ} [NeZero n] {f : ℕ → ℕ → ℕ}
+
+theorem closed : Closed (lift f : ZMod n → ZMod n → ZMod n) := fun _ _ => ⟨_, rfl⟩
+theorem wellDefined : WellDefined (lift f : ZMod n → ZMod n → ZMod n) := by
+  rintro a b c d rfl rfl; rfl
+theorem commutative (h : ∀ a b, f a b = f b a) :
+    Commutative (lift f : ZMod n → ZMod n → ZMod n) := fun a b => by simp only [lift, h a.val]
+theorem idempotent (h : ∀ a, f a a = a) :
+    Idempotent (lift f : ZMod n → ZMod n → ZMod n) := fun a => by simp [lift, h]
+/-- When the result needs no reduction, which is true of gcd, min and max but not of lcm. -/
+theorem associative (h : ∀ a b c, f (f a b) c = f a (f b c)) (l : ∀ a b, a < n → b < n → f a b < n) :
+    Associative (lift f : ZMod n → ZMod n → ZMod n) := fun a b c => by
+  simp only [lift]
+  rw [ZMod.val_cast_of_lt (l _ _ a.val_lt b.val_lt), ZMod.val_cast_of_lt (l _ _ b.val_lt c.val_lt), h]
+
+theorem gcd_lt (a b : ℕ) (ha : a < n) (hb : b < n) : a.gcd b < n := by
+  rcases a.eq_zero_or_pos with rfl | p
+  · simpa using hb
+  · exact (Nat.gcd_le_left b p).trans_lt ha
+theorem min_lt (a b : ℕ) (ha : a < n) (_ : b < n) : min a b < n := (min_le_left a b).trans_lt ha
+theorem max_lt (a b : ℕ) (ha : a < n) (hb : b < n) : max a b < n := Nat.max_lt.mpr ⟨ha, hb⟩
+
+/-- What is neutral, or absorbing, among the remainders is so in ℤ/nℤ. -/
+theorem rightUnital (e : ℕ) (he : e < n) (h : ∀ a < n, f a e = a) (h' : ∀ a < n, f e a = a) :
+    RightUnital (lift f : ZMod n → ZMod n → ZMod n) := by
+  refine ⟨(e : ZMod n), fun a => ?_, fun y hy => ?_⟩
+  · simp [lift, ZMod.val_cast_of_lt he, h _ a.val_lt]
+  · have := hy (e : ZMod n)
+    simpa [lift, ZMod.val_cast_of_lt he, h' _ y.val_lt] using this
+theorem rightAbsorbant (z : ℕ) (hz : z < n) (h : ∀ a < n, f a z = z) :
+    RightAbsorbant (lift f : ZMod n → ZMod n → ZMod n) :=
+  ⟨(z : ZMod n), fun a => by simp [lift, ZMod.val_cast_of_lt hz, h _ a.val_lt]⟩
+
+end Odbas.Residues

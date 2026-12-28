@@ -37,12 +37,14 @@ theorem left_inversible : ¬ LeftInversible Int.mul := by
   have ⟨b, hb⟩ := h 0
   have e0 : e = 0 := hb.symm.trans (Int.mul_zero b)
   subst e0
-  exact n.elim (fun n => absurd (n 1) (by decide)) fun n => absurd (n 1) (by decide)
+  exact absurd (n 1).1 (by decide)
 
 theorem absorbant : Absorbant Int.mul := ⟨0, fun a => ⟨Int.mul_zero a, Int.zero_mul a⟩⟩
 
 theorem left_divisible : ¬ LeftDivisible Int.mul :=
   fun h => have ⟨x, hx, _⟩ := h 0 1; absurd ((Int.mul_zero x).symm.trans hx) (by decide)
+theorem left_zero : ¬ LeftZero Int.mul := fun h => absurd (h 1 0) (by decide)
+theorem right_zero : ¬ RightZero Int.mul := fun h => absurd (h 0 1) (by decide)
 
 -- Not proved here, though the rules may settle it: left-unital, right-unital, inversible, right-inversible, left-absorbant, right-absorbant, right-divisible
 

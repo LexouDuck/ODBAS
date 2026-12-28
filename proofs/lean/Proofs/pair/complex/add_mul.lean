@@ -19,4 +19,9 @@ theorem annihilating : Pair.Annihilating ((· + ·) : ℂ → ℂ → ℂ) (· *
 theorem non_zero_inversible : Pair.NonZeroInversible ((· + ·) : ℂ → ℂ → ℂ) (· * ·) :=
   Generic.nonZeroInversible
 
+theorem non_trivial : Pair.NonTrivial ((· + ·) : ℂ → ℂ → ℂ) (· * ·) := Generic.nonTrivial
+
+theorem no_zero_divisors : Pair.NoZeroDivisors ((· + ·) : ℂ → ℂ → ℂ) (· * ·) :=
+  Generic.noZeroDivisors
+
 end pair.complex.add_mul

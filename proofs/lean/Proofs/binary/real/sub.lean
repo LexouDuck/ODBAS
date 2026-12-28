@@ -14,7 +14,8 @@ theorem left_unital : ¬ Binary.LeftUnital ((· - ·) : ℝ → ℝ → ℝ) :=
 
 theorem right_unital : Binary.RightUnital ((· - ·) : ℝ → ℝ → ℝ) := Generic.sub_rightUnital
 
-theorem inversible : Binary.Inversible ((· - ·) : ℝ → ℝ → ℝ) := Generic.sub_inversible
+theorem weakly_inversible : Binary.WeaklyInversible ((· - ·) : ℝ → ℝ → ℝ) :=
+  Generic.sub_weaklyInversible
 
 theorem associative : ¬ Binary.Associative ((· - ·) : ℝ → ℝ → ℝ) :=
   Generic.sub_not_associative (x := 1) (by norm_num)
@@ -71,5 +72,11 @@ theorem left_divisible : Binary.LeftDivisible ((· - ·) : ℝ → ℝ → ℝ) 
 
 theorem right_divisible : Binary.RightDivisible ((· - ·) : ℝ → ℝ → ℝ) :=
   Generic.sub_rightDivisible
+
+theorem left_zero : ¬ Binary.LeftZero ((· - ·) : ℝ → ℝ → ℝ) :=
+  fun h => absurd (h 0 1) (by norm_num)
+
+theorem right_zero : ¬ Binary.RightZero ((· - ·) : ℝ → ℝ → ℝ) :=
+  fun h => absurd (h 0 1) (by norm_num)
 
 end binary.real.sub

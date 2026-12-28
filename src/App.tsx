@@ -5,6 +5,7 @@ import { AssertionPage } from "./pages/AssertionPage";
 import { CorrectionsPage } from "./pages/CorrectionsPage";
 import { FindPage } from "./pages/FindPage";
 import { HomePage } from "./pages/HomePage";
+import { OperationPage } from "./pages/OperationPage";
 import { PropertiesPage, PropertyPage } from "./pages/PropertyPage";
 import { Search } from "./pages/Search";
 import { SqlPage } from "./pages/SqlPage";
@@ -28,6 +29,7 @@ function Page({ path, search }: Route) {
 		case "structure": return <StructurePage slug={a ?? ""} />;
 		case "properties": return <PropertiesPage kind={(a ?? "binary") as Kind} />;
 		case "property": return <PropertyPage kind={a as Kind} slug={b ?? ""} />;
+		case "operation": return <OperationPage kind={a as Kind} slug={b ?? ""} />;
 		case "algebra": return d
 			? <AssertionPage algebra={`${a}/${b}/${c}`} property={d} />
 			: <AlgebraPage slug={`${a}/${b}/${c}`} />;

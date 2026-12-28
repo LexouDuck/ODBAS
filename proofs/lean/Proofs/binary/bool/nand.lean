@@ -12,6 +12,10 @@ theorem right_unital : ¬ RightUnital Odbas.Bool.nand := by decide
 theorem inversible : ¬ Inversible Odbas.Bool.nand := by decide
 theorem left_inversible : ¬ LeftInversible Odbas.Bool.nand := by decide
 theorem right_inversible : ¬ RightInversible Odbas.Bool.nand := by decide
+theorem weakly_inversible : ¬ WeaklyInversible Odbas.Bool.nand := by decide
+theorem anticommutative : ¬ Anticommutative Odbas.Bool.nand := by decide
+theorem left_anticommutative : ¬ LeftAnticommutative Odbas.Bool.nand := by decide
+theorem right_anticommutative : ¬ RightAnticommutative Odbas.Bool.nand := by decide
 theorem left_cancellative : ¬ LeftCancellative Odbas.Bool.nand := by decide
 theorem right_cancellative : ¬ RightCancellative Odbas.Bool.nand := by decide
 theorem associative : ¬ Associative Odbas.Bool.nand := by decide
@@ -37,5 +41,7 @@ theorem medial : ¬ Medial Odbas.Bool.nand := by decide
 theorem jordan_identity : ¬ JordanIdentity Odbas.Bool.nand := by decide
 theorem left_divisible : ¬ LeftDivisible Odbas.Bool.nand := by decide
 theorem right_divisible : ¬ RightDivisible Odbas.Bool.nand := by decide
+theorem left_zero : ¬ LeftZero Odbas.Bool.nand := by decide
+theorem right_zero : ¬ RightZero Odbas.Bool.nand := by decide
 
 end binary.bool.nand

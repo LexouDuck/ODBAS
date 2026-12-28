@@ -33,15 +33,16 @@ theorem unital : Unital Nat.max :=
 theorem left_inversible : ¬ LeftInversible Nat.max := by
   intro ⟨e, n, h⟩
   have ⟨b, (hb : max b 1 = e)⟩ := h 1
-  cases n with
-  | inl n => have : max e 0 = 0 := n 0; omega
-  | inr n => have : max 0 e = 0 := n 0; omega
+  have : max e 0 = 0 := (n 0).2
+  omega
 
 theorem left_absorbant : ¬ LeftAbsorbant Nat.max :=
   fun ⟨z, h⟩ => by have : max z (z + 1) = z := h (z + 1); omega
 
 theorem left_divisible : ¬ LeftDivisible Nat.max :=
   fun h => have ⟨x, hx, _⟩ := h 1 0; by have : max x 1 = 0 := hx; omega
+theorem left_zero : ¬ LeftZero Nat.max := fun h => absurd (h 0 1) (by decide)
+theorem right_zero : ¬ RightZero Nat.max := fun h => absurd (h 1 0) (by decide)
 
 -- Not proved here, though the rules may settle it: left-unital, right-unital, inversible, right-inversible, absorbant, right-absorbant, right-divisible
 

@@ -55,4 +55,10 @@ theorem left_autodistributive :
     ¬ Binary.LeftAutodistributive ((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   Generic.add_not_leftAutodistributive one_ne_zero
 
+theorem left_zero : ¬ Binary.LeftZero ((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  fun h => absurd (h 0 1) (by norm_num)
+
+theorem right_zero : ¬ Binary.RightZero ((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  fun h => absurd (h 1) (by norm_num)
+
 end binary.quaternion.add

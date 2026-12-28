@@ -34,7 +34,7 @@ theorem jordan_identity : JordanIdentity (max : Int → Int → Int) := by intro
 theorem left_unital : ¬ LeftUnital (max : Int → Int → Int) :=
   fun ⟨e, h, _⟩ => by have := h (e - 1); omega
 
-theorem left_inversible : ¬ LeftInversible (max : Int → Int → Int) := by
+theorem weakly_inversible : ¬ WeaklyInversible (max : Int → Int → Int) := by
   intro ⟨e, n, _⟩
   cases n with
   | inl n => have := n (e - 1); omega
@@ -45,6 +45,8 @@ theorem left_absorbant : ¬ LeftAbsorbant (max : Int → Int → Int) :=
 
 theorem left_divisible : ¬ LeftDivisible (max : Int → Int → Int) :=
   fun h => have ⟨x, hx, _⟩ := h 1 0; by have : max x 1 = 0 := hx; omega
+theorem left_zero : ¬ LeftZero (max : Int → Int → Int) := fun h => absurd (h 0 1) (by decide)
+theorem right_zero : ¬ RightZero (max : Int → Int → Int) := fun h => absurd (h 1 0) (by decide)
 
 -- Not proved here, though the rules may settle it: unital, right-unital, inversible, right-inversible, absorbant, right-absorbant, right-divisible
 

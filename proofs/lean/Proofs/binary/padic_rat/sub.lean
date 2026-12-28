@@ -18,8 +18,8 @@ theorem left_unital : ¬ Binary.LeftUnital ((· - ·) : Padic p → Padic p → 
 theorem right_unital : Binary.RightUnital ((· - ·) : Padic p → Padic p → Padic p) :=
   Generic.sub_rightUnital
 
-theorem inversible : Binary.Inversible ((· - ·) : Padic p → Padic p → Padic p) :=
-  Generic.sub_inversible
+theorem weakly_inversible : Binary.WeaklyInversible ((· - ·) : Padic p → Padic p → Padic p) :=
+  Generic.sub_weaklyInversible
 
 theorem left_cancellative : Binary.LeftCancellative ((· - ·) : Padic p → Padic p → Padic p) := by
   intro a b c h

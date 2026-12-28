@@ -35,12 +35,14 @@ theorem left_inversible : ¬ LeftInversible Nat.lcm := by
   have ⟨b, hb⟩ := h 0
   have e0 : e = 0 := hb.symm.trans (Nat.lcm_zero_right b)
   subst e0
-  exact n.elim (fun n => absurd (n 1) (by decide)) fun n => absurd (n 1) (by decide)
+  exact absurd (n 1).1 (by decide)
 
 theorem absorbant : Absorbant Nat.lcm := ⟨0, fun a => ⟨Nat.lcm_zero_right a, Nat.lcm_zero_left a⟩⟩
 
 theorem left_divisible : ¬ LeftDivisible Nat.lcm :=
   fun h => have ⟨x, hx, _⟩ := h 0 1; absurd ((Nat.lcm_zero_right x).symm.trans hx) (by decide)
+theorem left_zero : ¬ LeftZero Nat.lcm := fun h => absurd (h 1 0) (by decide)
+theorem right_zero : ¬ RightZero Nat.lcm := fun h => absurd (h 0 1) (by decide)
 
 -- Not proved here, though the rules may settle it: left-unital, right-unital, inversible, right-inversible, left-absorbant, right-absorbant, right-divisible
 

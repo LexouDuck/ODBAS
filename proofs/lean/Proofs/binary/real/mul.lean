@@ -52,4 +52,10 @@ theorem left_autodistributive : ¬ Binary.LeftAutodistributive ((· * ·) : ℝ 
 theorem right_autodistributive : ¬ Binary.RightAutodistributive ((· * ·) : ℝ → ℝ → ℝ) :=
   Generic.mul_not_rightAutodistributive (x := 2) (by norm_num)
 
+theorem left_zero : ¬ Binary.LeftZero ((· * ·) : ℝ → ℝ → ℝ) :=
+  fun h => absurd (h 1 0) (by norm_num)
+
+theorem right_zero : ¬ Binary.RightZero ((· * ·) : ℝ → ℝ → ℝ) :=
+  fun h => absurd (h 0 1) (by norm_num)
+
 end binary.real.mul

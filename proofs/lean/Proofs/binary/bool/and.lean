@@ -12,6 +12,10 @@ theorem right_unital : RightUnital Bool.and := by decide
 theorem inversible : ¬ Inversible Bool.and := by decide
 theorem left_inversible : ¬ LeftInversible Bool.and := by decide
 theorem right_inversible : ¬ RightInversible Bool.and := by decide
+theorem weakly_inversible : ¬ WeaklyInversible Bool.and := by decide
+theorem anticommutative : ¬ Anticommutative Bool.and := by decide
+theorem left_anticommutative : ¬ LeftAnticommutative Bool.and := by decide
+theorem right_anticommutative : ¬ RightAnticommutative Bool.and := by decide
 theorem left_cancellative : ¬ LeftCancellative Bool.and := by decide
 theorem right_cancellative : ¬ RightCancellative Bool.and := by decide
 theorem associative : Associative Bool.and := by decide
@@ -37,5 +41,7 @@ theorem medial : Medial Bool.and := by decide
 theorem jordan_identity : JordanIdentity Bool.and := by decide
 theorem left_divisible : ¬ LeftDivisible Bool.and := by decide
 theorem right_divisible : ¬ RightDivisible Bool.and := by decide
+theorem left_zero : ¬ LeftZero Bool.and := by decide
+theorem right_zero : ¬ RightZero Bool.and := by decide
 
 end binary.bool.and

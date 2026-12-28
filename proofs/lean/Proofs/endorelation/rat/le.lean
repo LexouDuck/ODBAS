@@ -1,0 +1,30 @@
+import Mathlib.Algebra.Field.Rat
+import Mathlib.Algebra.Order.Ring.Rat
+import Odbas.Orders
+import Odbas.Generic
+
+/-! (ℚ, ≤) -/
+
+namespace endorelation.rat.le
+open Odbas
+
+theorem reflexive : Endorelation.Reflexive ((· ≤ ·) : ℚ → ℚ → Prop) := Orders.le_reflexive
+
+theorem symmetric : ¬ Endorelation.Symmetric ((· ≤ ·) : ℚ → ℚ → Prop) := Orders.le_not_symmetric
+
+theorem anti_symmetric : Endorelation.AntiSymmetric ((· ≤ ·) : ℚ → ℚ → Prop) :=
+  Orders.le_antiSymmetric
+
+theorem transitive : Endorelation.Transitive ((· ≤ ·) : ℚ → ℚ → Prop) := Orders.le_transitive
+
+theorem comparable : Endorelation.Comparable ((· ≤ ·) : ℚ → ℚ → Prop) := Orders.le_comparable
+
+theorem has_least : ¬ Endorelation.HasLeast ((· ≤ ·) : ℚ → ℚ → Prop) := Orders.le_not_hasLeast
+
+theorem has_greatest : ¬ Endorelation.HasGreatest ((· ≤ ·) : ℚ → ℚ → Prop) :=
+  Orders.le_not_hasGreatest
+
+theorem subsets_have_least : ¬ Endorelation.SubsetsHaveLeast ((· ≤ ·) : ℚ → ℚ → Prop) :=
+  Orders.le_not_subsetsHaveLeast
+
+end endorelation.rat.le

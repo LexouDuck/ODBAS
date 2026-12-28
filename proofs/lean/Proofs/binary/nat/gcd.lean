@@ -35,12 +35,14 @@ theorem left_inversible : ¬ LeftInversible Nat.gcd := by
   have ⟨b, hb⟩ := h 1
   have e1 : e = 1 := hb.symm.trans (Nat.gcd_one_right b)
   subst e1
-  exact n.elim (fun n => absurd (n 0) (by decide)) fun n => absurd (n 0) (by decide)
+  exact absurd (n 0).1 (by decide)
 
 theorem absorbant : Absorbant Nat.gcd := ⟨1, fun a => ⟨Nat.gcd_one_right a, Nat.gcd_one_left a⟩⟩
 
 theorem left_divisible : ¬ LeftDivisible Nat.gcd :=
   fun h => have ⟨x, hx, _⟩ := h 1 0; absurd ((Nat.gcd_one_right x).symm.trans hx) (by decide)
+theorem left_zero : ¬ LeftZero Nat.gcd := fun h => absurd (h 0 1) (by decide)
+theorem right_zero : ¬ RightZero Nat.gcd := fun h => absurd (h 1 0) (by decide)
 
 -- Not proved here, though the rules may settle it: left-unital, right-unital, inversible, right-inversible, left-absorbant, right-absorbant, right-divisible
 

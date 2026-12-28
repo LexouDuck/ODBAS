@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import drafts
-from catalogue import KINDS, ROOT, Catalogue, DataError, load, parse_literal, pascal, snake
+from catalogue import KINDS, ROOT, Catalogue, DataError, load, parse_literal, part, part_of, pascal, snake, variables
 
 BUILD = ROOT / "build"
 Fact = tuple[str, str]  # (algebra, property)
@@ -41,7 +41,11 @@ class RuleRow:
 
 def all_rules(catalogue: Catalogue, proved: dict[str, dict]) -> list[RuleRow]:
 	rows: list[RuleRow] = []
-	key = lambda kind, prop: f"binary/{prop[2:]}" if prop[:2] in ("1.", "2.") else f"{kind}/{prop}"
+
+	def key(kind: str, prop: str) -> str:
+		target, _, slug = part(kind, prop)
+		return f"{target}/{slug}"
+
 	for full, entry in catalogue.properties.items():
 		kind, prop = full.split("/")
 		for field, sign, value in (("all_of", " ∧ ", True), ("any_of", " ∨ ", False)):
@@ -58,7 +62,7 @@ def all_rules(catalogue: Catalogue, proved: dict[str, dict]) -> list[RuleRow]:
 		for rule in rules:
 			clause = [(p, not v) for p, v in rule.premises] + [rule.conclusion]
 			roles = [(key(kind, p), "premise") for p, _ in rule.premises] + [(key(kind, rule.conclusion[0]), "conclusion")]
-			rows.append(RuleRow(len(rows) + 1, kind, "theorem", rule.text, [clause], roles, proved.get(f"rules.{kind}.{rule.id}")))
+			rows.append(RuleRow(len(rows) + 1, kind, "theorem", rule.text, [clause], roles, proved.get(f"rules.{snake(kind)}.{rule.id}")))
 	return rows
 
 
@@ -72,24 +76,23 @@ class Deduction:
 		by_kind = defaultdict(list)
 		for rule in rules:
 			by_kind[rule.kind].append(rule)
-		self.halves = {key: [f"binary/{entry['structure']}/{o.split('/')[1]}" for o in entry["operations"]]
-			for key, entry in catalogue.algebras.items() if entry["kind"] == "pair"}
+		# the functions and binary operations of each algebra
+		self.operations = {key: [f"{o.split('/')[0]}/{entry['structure']}/{o.split('/')[1]}" for o in entry["operations"]
+			if not o.startswith("endorelation/")] for key, entry in catalogue.algebras.items()}
 		for algebra, entry in catalogue.algebras.items():
-			halves = self.halves.get(algebra, [])
+			def about(prop: str) -> Fact:
+				kind, positions, slug = part(entry["kind"], prop)
+				return (part_of(entry, kind, positions) if positions else algebra), slug
 			for rule in by_kind[entry["kind"]]:
 				for clause in rule.clauses:
-					literals = [((halves[int(p[0]) - 1], p[2:]) if p[:2] in ("1.", "2.") else (algebra, p), v) for p, v in clause]
+					literals = [(about(p), v) for p, v in clause]
 					for fact, _ in literals:
 						self.using[fact].append(len(self.clauses))
 					self.clauses.append((rule, algebra, literals))
 
 	def applies(self, rule: RuleRow, algebra: str) -> bool:
 		"""The theorems are about total operations, so they say nothing of partial ones."""
-		if rule.origin == "definition" or rule.kind == "endorelation":
-			return True
-		if rule.kind == "pair":
-			return all(self.truth.get((half, "closed")) for half in self.halves[algebra])
-		return self.truth.get((algebra, "closed")) is True
+		return rule.origin == "definition" or all(self.truth.get((o, "closed")) for o in self.operations[algebra])
 
 	def follows(self, algebra: str, premises: list[Fact], conclusion: bool) -> bool:
 		"""About 𝔽ₚ, "holds" means for every p but "fails" only means for some p. So nothing
@@ -303,6 +306,8 @@ def build(target: Path) -> None:
 		property_id[key] = number
 		kind, slug = key.split("/")
 		insert("property", {"id": number, "kind": kind, "slug": slug, "composite": int("all_of" in entry or "any_of" in entry),
+			"variables": variables(entry), "context": ", ".join(f"{name} is {meaning}" for name, meaning in entry.get("where", {}).items()),
+			"requires": " & ".join(entry.get("requires", [])),
 			**common(entry, "name", "description", "definition", "wikipedia", "mathworld", "note", "todo")})
 		aliases("property_id", number, entry)
 	order = {kind: i for i, kind in enumerate(KINDS)}
@@ -312,7 +317,7 @@ def build(target: Path) -> None:
 		algebra_id[key] = number
 		signs = [catalogue.operations[o]["symbol"] for o in entry["operations"]]
 		insert("algebra", {"id": number, "slug": key, "kind": entry["kind"], "structure_id": structure_id[entry["structure"]],
-			"symbol": f"({', '.join([catalogue.structures[entry['structure']]['symbol'], *signs])})", "note": entry.get("note")})
+			"symbol": f"({', '.join([catalogue.structures[entry['structure']]['symbol'], *signs])})", **common(entry, "truth_table", "note")})
 		for position, operation in enumerate(entry["operations"], 1):
 			insert("algebra_operation", {"algebra_id": number, "position": position, "operation_id": operation_id[operation]})
 		for language in ("lean", "rocq", "agda"):

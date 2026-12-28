@@ -50,4 +50,10 @@ theorem left_autodistributive :
     ¬ Binary.LeftAutodistributive ((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
   Generic.add_not_leftAutodistributive (x := fun _ => 1) fun h => absurd (congrFun h 0) (by norm_num)
 
+theorem left_zero : ¬ Binary.LeftZero ((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
+  fun h => absurd (h 0 1) (by norm_num)
+
+theorem right_zero : ¬ Binary.RightZero ((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
+  fun h => absurd (h 1) (by norm_num)
+
 end binary.octonion.add

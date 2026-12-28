@@ -40,4 +40,10 @@ theorem left_unar : ¬ Binary.LeftUnar ((· + ·) : ℂ → ℂ → ℂ) :=
 theorem left_autodistributive : ¬ Binary.LeftAutodistributive ((· + ·) : ℂ → ℂ → ℂ) :=
   Generic.add_not_leftAutodistributive one_ne_zero
 
+theorem left_zero : ¬ Binary.LeftZero ((· + ·) : ℂ → ℂ → ℂ) :=
+  fun h => absurd (h 0 1) (by norm_num)
+
+theorem right_zero : ¬ Binary.RightZero ((· + ·) : ℂ → ℂ → ℂ) :=
+  fun h => absurd (h 1) (by norm_num)
+
 end binary.complex.add

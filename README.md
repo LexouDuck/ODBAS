@@ -47,6 +47,8 @@ The database is described in [tools/schema.sql](tools/schema.sql), and the reaso
 | A cell typed into a table | `data/tables/*.tsv` | claimed |
 | Whatever would follow from claims | computed | inferred |
 
+Some operations are not defined everywhere: 1 ÷ 0, or 2 − 3 in ℕ. They are not “closed”, and their other properties are about the elements for which every side of the formula is defined. To be more precise, use a set where the operation is total: division on ℝ* rather than ℝ.
+
 A proof always wins over a claim. When they disagree, the site lists the cell under “To correct”, and `make report` prints it.
 
 ## How to add a proof

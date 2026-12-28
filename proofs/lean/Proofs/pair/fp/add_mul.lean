@@ -25,4 +25,14 @@ theorem non_zero_inversible :
     Pair.NonZeroInversible ((· + ·) : ZMod p → ZMod p → ZMod p) (· * ·) :=
   Generic.nonZeroInversible
 
+theorem non_trivial : Pair.NonTrivial ((· + ·) : ZMod p → ZMod p → ZMod p) (· * ·) :=
+  Generic.nonTrivial
+
+theorem no_zero_divisors : Pair.NoZeroDivisors ((· + ·) : ZMod p → ZMod p → ZMod p) (· * ·) :=
+  Generic.noZeroDivisors
+
+theorem complemented :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Pair.Complemented ((· + ·) : ZMod p → ZMod p → ZMod p) (· * ·) :=
+  fun h => absurd (h 3) (by decide)
+
 end pair.fp.add_mul

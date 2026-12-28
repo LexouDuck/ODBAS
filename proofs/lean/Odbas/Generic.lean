@@ -23,7 +23,7 @@ theorem add_commutative : Commutative ((· + ·) : G → G → G) := add_comm
 theorem add_unital : Unital ((· + ·) : G → G → G) :=
   ⟨0, fun a => ⟨add_zero a, zero_add a⟩, fun e h => (add_zero e).symm.trans (h 0).2⟩
 theorem add_inversible : Inversible ((· + ·) : G → G → G) :=
-  ⟨0, .inl zero_add, fun a => ⟨-a, add_neg_cancel a, neg_add_cancel a⟩⟩
+  ⟨0, fun a => ⟨add_zero a, zero_add a⟩, fun a => ⟨-a, add_neg_cancel a, neg_add_cancel a⟩⟩
 theorem add_left_cancellative : LeftCancellative ((· + ·) : G → G → G) :=
   fun _ _ _ => add_left_cancel
 theorem add_wellDefined : WellDefined ((· + ·) : G → G → G) := by
@@ -55,7 +55,7 @@ theorem sub_wellDefined : WellDefined ((· - ·) : G → G → G) := by
 theorem sub_rightUnital : RightUnital ((· - ·) : G → G → G) :=
   ⟨0, sub_zero, fun e h => by simpa using h 0⟩
 /-- 0 is neutral on the right only, and every element is its own inverse. -/
-theorem sub_inversible : Inversible ((· - ·) : G → G → G) :=
+theorem sub_weaklyInversible : WeaklyInversible ((· - ·) : G → G → G) :=
   ⟨0, .inr sub_zero, fun a => ⟨a, sub_self a, sub_self a⟩⟩
 theorem sub_leftDivisible : LeftDivisible ((· - ·) : G → G → G) :=
   fun a b => ⟨b + a, add_sub_cancel_right b a, fun _ h => eq_add_of_sub_eq h⟩
@@ -106,6 +106,9 @@ theorem sub_not_rightAutodistributive (h : x ≠ 0) :
 
 end Sub
 
+/-! Multiplication and division in a commutative group are the same, written otherwise: they are +
+and − on `Additive G`, so these lemmas are used with `(G := Additive ℚˣ)`. -/
+
 section Mul
 variable {R : Type*} [Ring R]
 
@@ -123,15 +126,13 @@ theorem mul_not_leftInversible [Nontrivial R] : ¬ LeftInversible ((· * ·) : R
     obtain ⟨b, hb⟩ := i 0
     have e0 : 0 = e := (mul_zero b).symm.trans hb
     subst e0
-    exact n.elim (fun n => zero_ne_one ((zero_mul 1).symm.trans (n 1)))
-      fun n => zero_ne_one ((mul_zero 1).symm.trans (n 1))
+    exact zero_ne_one ((zero_mul 1).symm.trans (n 1).2)
 theorem mul_not_rightInversible [Nontrivial R] : ¬ RightInversible ((· * ·) : R → R → R) :=
   fun ⟨e, n, i⟩ => by
     obtain ⟨b, hb⟩ := i 0
     have e0 : 0 = e := (zero_mul b).symm.trans hb
     subst e0
-    exact n.elim (fun n => zero_ne_one ((zero_mul 1).symm.trans (n 1)))
-      fun n => zero_ne_one ((mul_zero 1).symm.trans (n 1))
+    exact zero_ne_one ((zero_mul 1).symm.trans (n 1).2)
 theorem mul_not_leftCancellative [Nontrivial R] :
     ¬ LeftCancellative ((· * ·) : R → R → R) :=
   fun c => zero_ne_one (c 0 0 1 (by simp))
@@ -162,6 +163,14 @@ theorem distributive_right : RightDistributive ((· + ·) : R → R → R) (· *
   fun a b c => add_mul b c a
 theorem annihilating : Annihilating ((· + ·) : R → R → R) (· * ·) :=
   ⟨0, fun a => ⟨⟨zero_add a, add_zero a⟩, zero_mul a, mul_zero a⟩⟩
+theorem sub_anticommutative {G : Type*} [AddCommGroup G] :
+    Pair.Anticommutative ((· + ·) : G → G → G) (· - ·) :=
+  ⟨0, fun a => ⟨add_zero a, zero_add a⟩, fun a b => by show a - b + (b - a) = 0; abel⟩
+theorem nonTrivial [Nontrivial R] : NonTrivial ((· + ·) : R → R → R) (· * ·) :=
+  ⟨0, 1, fun a => ⟨add_zero a, zero_add a⟩, fun a => ⟨mul_one a, one_mul a⟩, one_ne_zero⟩
+theorem noZeroDivisors [_root_.NoZeroDivisors R] :
+    Pair.NoZeroDivisors ((· + ·) : R → R → R) (· * ·) :=
+  ⟨0, fun a => ⟨add_zero a, zero_add a⟩, fun _ _ => mul_eq_zero.mp⟩
 theorem not_absorptive [Nontrivial R] : ¬ Absorptive ((· + ·) : R → R → R) (· * ·) :=
   fun h => one_ne_zero (α := R) (by simpa using (h 1 1).1)
 

@@ -5,221 +5,217 @@
 [endorelation.empty]
 symbol = "∅"
 name = "Empty relation"
+description = "The relation with nothing to relate."
 
 [endorelation.eq]
 symbol = "="
 name = "Equality"
+description = "Relates each element to itself only. It is the smallest equivalence relation."
 wikipedia = "Equality (mathematics)"
 
 [endorelation.ne]
 symbol = "≠"
 name = "Inequality"
+description = "Relates each element to all the others."
 
 [endorelation.const-true]
 symbol = "⊤"
 name = "Universal relation"
+description = "As a relation, a is related to b when anything goes: all are related to all."
 
 [endorelation.const-false]
 symbol = "⊥"
 name = "Empty relation"
+description = "Relates nothing to anything."
 
 [endorelation.and]
 symbol = "∧"
 name = "Logical AND"
+description = "As a relation, a is related to b when both are true."
 wikipedia = "Logical conjunction"
 
 [endorelation.nand]
 symbol = "⊼"
 name = "NAND"
+description = "As a relation, a is related to b when they are not both true."
 wikipedia = "Sheffer stroke"
 
 [endorelation.or]
 symbol = "∨"
 name = "Logical OR"
+description = "As a relation, a is related to b when at least one of them is true."
 wikipedia = "Logical disjunction"
 
 [endorelation.nor]
 symbol = "⊽"
 name = "NOR"
+description = "As a relation, a is related to b when both are false."
 wikipedia = "Logical NOR"
 
 [endorelation.xor]
 symbol = "⊻"
 name = "Exclusive OR"
+description = "As a relation, a is related to b when exactly one of them is true, that is, when they differ."
 wikipedia = "Exclusive or"
 
 [endorelation.iff]
 symbol = "⇔"
 name = "Biconditional"
+description = "As a relation, a is related to b when they are equal."
 wikipedia = "Logical biconditional"
 
 [endorelation.imp]
 symbol = "⇒"
 name = "Implication"
+description = "As a relation, a is related to b when a is false or b is true. With F below T, this is the order ≤."
 wikipedia = "Material conditional"
 
 [endorelation.nimp]
 symbol = "⤃"
 name = "Non-implication"
+description = "As a relation, a is related to b when a is true and b is false. With F below T, this is the strict order >."
 wikipedia = "Material nonimplication"
 
 [endorelation.conv]
 symbol = "⇐"
 name = "Converse implication"
+description = "As a relation, a is related to b when a is true or b is false. With F below T, this is the order ≥."
 wikipedia = "Converse (logic)"
 
 [endorelation.nconv]
 symbol = "⤂"
 name = "Converse non-implication"
+description = "As a relation, a is related to b when a is false and b is true. With F below T, this is the strict order <."
 wikipedia = "Converse nonimplication"
 
 [endorelation.right]
 symbol = "⊢"
 name = "Right projection"
+description = "As a relation, a is related to b when b is true, whatever a is."
 wikipedia = "Projection (mathematics)"
 
 [endorelation.not-right]
 symbol = "⊬"
 name = "Negated right projection"
+description = "As a relation, a is related to b when b is false, whatever a is."
 
 [endorelation.left]
 symbol = "⊣"
 name = "Left projection"
+description = "As a relation, a is related to b when a is true, whatever b is."
 wikipedia = "Projection (mathematics)"
 
 [endorelation.not-left]
 symbol = "⌿|"
 name = "Negated left projection"
+description = "As a relation, a is related to b when a is false, whatever b is."
 
 [endorelation.ssubset]
 symbol = "⊂"
 name = "Strict subset"
+description = "Every element of a is in b, and b has others besides."
 
 [endorelation.ssuperset]
 symbol = "⊃"
 name = "Strict superset"
+description = "Every element of b is in a, and a has others besides."
 
 [endorelation.not-ssubset]
 symbol = "⊄"
 name = "Not a strict subset"
+description = "Either some element of a is not in b, or the two are equal."
 
 [endorelation.not-ssuperset]
 symbol = "⊅"
 name = "Not a strict superset"
+description = "Either some element of b is not in a, or the two are equal."
 
 [endorelation.subset]
 symbol = "⊆"
 name = "Subset"
+description = "Every element of a is in b. This is the basic example of an order which is not total: neither of {1} and {2} is included in the other."
 wikipedia = "Subset"
 
 [endorelation.superset]
 symbol = "⊇"
 name = "Superset"
+description = "Every element of b is in a."
 
 [endorelation.not-subset]
 symbol = "⊈"
 name = "Not a subset"
+description = "Some element of a is not in b."
 
 [endorelation.not-superset]
 symbol = "⊉"
 name = "Not a superset"
-
-[endorelation.join]
-symbol = "⋈"
-name = "Natural join"
-wikipedia = "Relational algebra"
-
-[endorelation.semijoin-left]
-symbol = "⋉"
-name = "Left semijoin"
-
-[endorelation.semijoin-right]
-symbol = "⋊"
-name = "Right semijoin"
-
-[endorelation.join-unknown-1]
-symbol = "⋋"
-name = "⋋"
-todo = "Which join is ⋋?"
-
-[endorelation.join-unknown-2]
-symbol = "⋌"
-name = "⋌"
-todo = "Which join is ⋌?"
-
-[endorelation.outer-join]
-symbol = "⟗"
-name = "Full outer join"
-
-[endorelation.outer-join-right]
-symbol = "⟖"
-name = "Right outer join"
-
-[endorelation.outer-join-left]
-symbol = "⟕"
-name = "Left outer join"
-
-[endorelation.antijoin-left]
-symbol = "⊳"
-name = "Left antijoin"
-
-[endorelation.antijoin-right]
-symbol = "⊲"
-name = "Right antijoin"
+description = "Some element of b is not in a."
 
 [endorelation.lt]
 symbol = "<"
 name = "Less than"
+description = "a comes before b, and is not equal to it."
 
 [endorelation.gt]
 symbol = ">"
 name = "Greater than"
+description = "a comes after b, and is not equal to it."
 
 [endorelation.le]
 symbol = "≤"
 name = "Less than or equal"
+description = "a comes before b, or is equal to it."
 
 [endorelation.ge]
 symbol = "≥"
 name = "Greater than or equal"
+description = "a comes after b, or is equal to it."
 
 [endorelation.dvd]
 symbol = "∣"
 name = "Divides"
+description = "b is a multiple of a: there is an x such that a × x = b. Everything divides 0, and 1 divides everything."
 wikipedia = "Divisor"
 
 [endorelation.not-dvd]
 symbol = "∤"
 name = "Does not divide"
+description = "b is not a multiple of a."
 
 [endorelation.perpendicular]
 symbol = "∟"
 name = "Right angle"
+description = "The two lines meet at a right angle."
 wikipedia = "Perpendicular"
 
 [endorelation.angle]
 symbol = "∠"
 name = "Angle"
+description = "The two lines meet at an angle."
 todo = "As a relation, which angle between the two lines?"
 
 [endorelation.acute]
 symbol = "⦟"
 name = "Acute angle"
+description = "The two lines meet at an acute angle, less than 90°."
 todo = "Meaning of ⦟?"
 
 [endorelation.obtuse]
 symbol = "⦦"
 name = "Oblique angle"
+description = "The two lines meet at an angle other than a right one."
 todo = "Meaning of ⦦?"
 
 [endorelation.parallel]
 symbol = "∥"
 name = "Parallel"
+description = "The two lines have the same direction. Whether a line is parallel to itself is a matter of convention."
 wikipedia = "Parallel (geometry)"
 
 [endorelation.not-parallel]
 symbol = "∦"
 name = "Not parallel"
+description = "The two lines have different directions."
 
 [endorelation.coincident]
 symbol = "≏"
@@ -229,353 +225,479 @@ todo = "Meaning of ≏?"
 [unary.empty]
 symbol = "∅"
 name = "Empty function"
+description = "The only function from ∅ to ∅, which is never given anything."
 
 [unary.pos]
 symbol = "+…"
 name = "Identity (unary plus)"
+description = "Leaves everything as it is."
 
 [unary.not]
 symbol = "¬…"
 name = "Logical negation"
+description = "Turns true into false, and false into true."
 wikipedia = "Negation"
 
 [unary.succ]
 symbol = "S"
 name = "Successor"
+description = "Adds 1. All natural numbers are obtained from 0 with it, which is how Peano defined them."
 wikipedia = "Successor function"
 
 [unary.neg]
 symbol = "−…"
 name = "Negation"
+description = "Changes the sign: it is what must be added to a number to get 0."
 
 [unary.abs]
 symbol = "|…|"
 name = "Absolute value"
+description = "The distance from a number to 0: it forgets the sign."
 wikipedia = "Absolute value"
 
 [unary.sign]
 symbol = "sgn"
 name = "Sign"
+description = "1 for a positive number, −1 for a negative one, and 0 for 0. On ℂ, z / |z|, the point of the circle in the same direction."
 wikipedia = "Sign function"
 
 [unary.factorial]
 symbol = "…!"
 name = "Factorial"
+description = "The product of all numbers from 1 to n: how many ways there are to put n objects in order. 0! is 1."
 wikipedia = "Factorial"
 
 [unary.sqrt]
 symbol = "²√…"
 name = "Square root"
+description = "The non-negative number whose square is the given one. Negative numbers only have one in ℂ."
 wikipedia = "Square root"
 
 [unary.cbrt]
 symbol = "³√…"
 name = "Cube root"
+description = "The number whose cube is the given one. Every real number has exactly one."
 wikipedia = "Cube root"
 
 [unary.gamma]
 symbol = "Γ"
 name = "Gamma function"
+description = "Extends the factorial beyond the natural numbers: Γ(n) = (n − 1)! It is not defined at 0, −1, −2…"
 wikipedia = "Gamma function"
 
 [unary.inv]
 symbol = "…⁻¹"
 name = "Reciprocal"
+description = "What a number must be multiplied by to get 1. It is not defined at 0."
 wikipedia = "Multiplicative inverse"
 
 [unary.floor]
 symbol = "⌊…⌋"
 name = "Floor"
+description = "The largest integer which is not above the number: ⌊2.7⌋ = 2, and ⌊−2.7⌋ = −3."
 wikipedia = "Floor and ceiling functions"
 
 [unary.ceil]
 symbol = "⌈…⌉"
 name = "Ceiling"
+description = "The smallest integer which is not below the number: ⌈2.2⌉ = 3, and ⌈−2.2⌉ = −2."
 wikipedia = "Floor and ceiling functions"
 
 [unary.round]
 symbol = "round"
 name = "Rounding"
+description = "The nearest integer. For a number halfway between two, there are several conventions."
 wikipedia = "Rounding"
 
 [unary.trunc]
 symbol = "trunc"
 name = "Truncation"
+description = "Removes what is after the decimal point: trunc(2.7) = 2, and trunc(−2.7) = −2."
 wikipedia = "Truncation"
 
 [unary.frac]
 symbol = "frac"
 name = "Fractional part"
+description = "What is left of a number once its floor is removed. It is always in [0;1[."
 wikipedia = "Fractional part"
 
 [unary.exp]
 symbol = "exp"
 name = "Exponential"
+description = "The function eˣ, which is its own derivative. It turns sums into products: exp(a + b) = exp(a) × exp(b)."
 wikipedia = "Exponential function"
 
 [unary.ln]
 symbol = "ln"
 name = "Natural logarithm"
+description = "The inverse of the exponential, defined for positive numbers. It turns products into sums: ln(a × b) = ln(a) + ln(b)."
 wikipedia = "Natural logarithm"
 
 [unary.erf]
 symbol = "erf"
 name = "Error function"
+description = "The area under the bell curve between −x and x, scaled to go from −1 to 1. It gives the probabilities of a normal distribution."
 wikipedia = "Error function"
 
 [unary.sin]
 symbol = "sin"
 name = "Sine"
+description = "The height of the point at angle x on the circle of radius 1."
 
 [unary.cos]
 symbol = "cos"
 name = "Cosine"
+description = "The horizontal position of the point at angle x on the circle of radius 1."
 
 [unary.tan]
 symbol = "tan"
 name = "Tangent"
+description = "sin / cos: the slope of a line at angle x. It is not defined where the cosine is 0."
 
 [unary.cot]
 symbol = "cot"
 name = "Cotangent"
+description = "cos / sin. It is not defined where the sine is 0."
 
 [unary.sec]
 symbol = "sec"
 name = "Secant"
+description = "1 / cos. It is not defined where the cosine is 0."
 
 [unary.csc]
 symbol = "csc"
 name = "Cosecant"
+description = "1 / sin. It is not defined where the sine is 0."
 
 [unary.arcsin]
 symbol = "arcsin"
 name = "Arcsine"
+description = "The angle between −π/2 and π/2 with the given sine, for numbers between −1 and 1."
 
 [unary.arccos]
 symbol = "arccos"
 name = "Arccosine"
+description = "The angle between 0 and π with the given cosine, for numbers between −1 and 1."
 
 [unary.arctan]
 symbol = "arctan"
 name = "Arctangent"
+description = "The angle between −π/2 and π/2 with the given tangent."
 
 [unary.arccot]
 symbol = "arccot"
 name = "Arccotangent"
+description = "The angle between 0 and π with the given cotangent."
 
 [unary.arcsec]
 symbol = "arcsec"
 name = "Arcsecant"
+description = "The angle between 0 and π with the given secant, for numbers outside of ]−1;1[."
 
 [unary.arccsc]
 symbol = "arccsc"
 name = "Arccosecant"
+description = "The angle between −π/2 and π/2 with the given cosecant, for numbers outside of ]−1;1[."
 
 [unary.re]
 symbol = "re"
 name = "Real part"
+description = "The a of a + bi."
 
 [unary.im]
 symbol = "im"
 name = "Imaginary part"
+description = "The b of a + bi."
 
 [unary.conj]
 symbol = "¯"
 name = "Complex conjugate"
+description = "Turns a + bi into a − bi: a reflection across the real line."
 wikipedia = "Complex conjugate"
 
 [binary.empty]
 symbol = "∅"
 name = "Empty operation"
+description = "The only operation on ∅, which is never given anything."
 
 [binary.op]
 symbol = "·"
 name = "Group law"
+description = "The operation of the group. For permutations and symmetries, a · b does b first, then a."
 
 [binary.const-true]
 symbol = "⊤"
 name = "Constant true"
+description = "Always true, whatever a and b are."
 
 [binary.const-false]
 symbol = "⊥"
 name = "Constant false"
+description = "Always false, whatever a and b are."
 
 [binary.and]
 symbol = "∧"
 name = "Logical AND"
+description = "True when both are true."
 wikipedia = "Logical conjunction"
 
 [binary.nand]
 symbol = "⊼"
 name = "NAND"
+description = "False when both are true. Every other operation on truth values can be written with this one alone, which is why electronic circuits are made of it."
 wikipedia = "Sheffer stroke"
 
 [binary.or]
 symbol = "∨"
 name = "Logical OR"
+description = "True when at least one of them is true."
 wikipedia = "Logical disjunction"
 
 [binary.nor]
 symbol = "⊽"
 name = "NOR"
+description = "True when both are false. Like NAND, it is enough to write all the others."
 wikipedia = "Logical NOR"
 
 [binary.xor]
 symbol = "⊻"
 name = "Exclusive OR"
+description = "True when exactly one of them is true, that is, when they differ. It is also the addition of the integers modulo 2."
 wikipedia = "Exclusive or"
 
 [binary.iff]
 symbol = "⇔"
 name = "Biconditional"
+description = "True when the two are equal."
 wikipedia = "Logical biconditional"
 
 [binary.imp]
 symbol = "⇒"
 name = "Implication"
+description = "False only when a is true and b is false. Anything follows from a false premise."
 wikipedia = "Material conditional"
 
 [binary.nimp]
 symbol = "⤃"
 name = "Non-implication"
+description = "True only when a is true and b is false."
 wikipedia = "Material nonimplication"
 
 [binary.conv]
 symbol = "⇐"
 name = "Converse implication"
+description = "False only when a is false and b is true: a is implied by b."
 wikipedia = "Converse (logic)"
 
 [binary.nconv]
 symbol = "⤂"
 name = "Converse non-implication"
+description = "True only when a is false and b is true."
 wikipedia = "Converse nonimplication"
 
 [binary.right]
 symbol = "⊢"
 name = "Right projection"
+description = "The value of b. It ignores a."
 wikipedia = "Projection (mathematics)"
 
 [binary.not-right]
 symbol = "⊬"
 name = "Negated right projection"
+description = "The opposite of b. It ignores a."
 
 [binary.left]
 symbol = "⊣"
 name = "Left projection"
+description = "The value of a. It ignores b."
 wikipedia = "Projection (mathematics)"
 
 [binary.not-left]
 symbol = "⌿|"
 name = "Negated left projection"
+description = "The opposite of a. It ignores b."
 
 [binary.inter]
 symbol = "∩"
 name = "Intersection"
+description = "The elements that are in both sets."
 wikipedia = "Intersection (set theory)"
 
 [binary.union]
 symbol = "∪"
 name = "Union"
+description = "The elements that are in at least one of the sets."
 wikipedia = "Union (set theory)"
 
 [binary.diff]
 symbol = "∖"
 name = "Set difference"
+description = "The elements of a that are not in b."
 wikipedia = "Complement (set theory)"
 
 [binary.disjoint-union]
 symbol = "⊔"
 name = "Disjoint union"
+description = "The elements of both sets, each marked with where it comes from: what is in both counts twice."
 wikipedia = "Disjoint union"
 
 [binary.symm-diff]
 symbol = "▵"
 name = "Symmetric difference"
+description = "The elements that are in exactly one of the sets."
 wikipedia = "Symmetric difference"
 
 [binary.cartesian]
 symbol = "×"
 name = "Cartesian product"
+description = "The pairs made of an element of a and an element of b."
 wikipedia = "Cartesian product"
 only_on = ["set"]
+
+[binary.natural-join]
+symbol = "⋈"
+name = "Natural join"
+description = "Each row of a, put together with each row of b that agrees with it on the columns they share."
+wikipedia = "Relational algebra"
+
+[binary.semijoin-left]
+symbol = "⋉"
+name = "Left semijoin"
+description = "The rows of a that have a match in b."
+
+[binary.semijoin-right]
+symbol = "⋊"
+name = "Right semijoin"
+description = "The rows of b that have a match in a."
+
+[binary.join-unknown-1]
+symbol = "⋋"
+name = "⋋"
+todo = "Which join is ⋋? Unicode only calls it \"left semidirect product\"."
+
+[binary.join-unknown-2]
+symbol = "⋌"
+name = "⋌"
+todo = "Which join is ⋌? Unicode only calls it \"right semidirect product\"."
+
+[binary.outer-join]
+symbol = "⟗"
+name = "Full outer join"
+description = "The natural join, with the rows of either table that have no match in the other."
+
+[binary.outer-join-right]
+symbol = "⟖"
+name = "Right outer join"
+description = "The natural join, with the rows of b that have no match in a."
+
+[binary.outer-join-left]
+symbol = "⟕"
+name = "Left outer join"
+description = "The natural join, with the rows of a that have no match in b."
+
+[binary.antijoin-left]
+symbol = "⊳"
+name = "Left antijoin"
+description = "The rows of a that have no match in b."
+
+[binary.antijoin-right]
+symbol = "⊲"
+name = "Right antijoin"
+description = "The rows of b that have no match in a."
 
 [binary.add]
 symbol = "+"
 name = "Addition"
+description = "What two quantities make when they are put together."
 wikipedia = "Addition"
 
 [binary.sub]
 symbol = "−"
 name = "Subtraction"
+description = "What must be added to b to get a: it undoes addition."
 wikipedia = "Subtraction"
 
 [binary.mul]
 symbol = "×"
 name = "Multiplication"
+description = "On whole numbers, repeated addition: 3 × 4 = 4 + 4 + 4."
 wikipedia = "Multiplication"
 
 [binary.div]
 symbol = "÷"
 name = "Division"
+description = "What must be multiplied by b to get a: it undoes multiplication. There is no division by 0."
 wikipedia = "Division (mathematics)"
 
 [binary.pow]
 symbol = "^"
 name = "Exponentiation"
+description = "On whole numbers, repeated multiplication: 2 ^ 3 = 2 × 2 × 2. Contrary to + and ×, the two numbers do not play the same role: 2 ^ 3 is not 3 ^ 2."
 wikipedia = "Exponentiation"
 
 [binary.root]
 symbol = "√"
 name = "Root extraction"
+description = "The number whose b-th power is a. It undoes ^ on its left side, as the logarithm does on its right side."
 wikipedia = "Nth root"
 
 [binary.mod]
 symbol = "mod"
 name = "Modulo"
+description = "The remainder of the division of a by b. For negative numbers, conventions differ: here −7 mod 2 is 1, and −7 rem 2 is −1."
 wikipedia = "Modulo"
 
 [binary.min]
 symbol = "min"
 name = "Minimum"
+description = "The smaller of the two."
 
 [binary.max]
 symbol = "max"
 name = "Maximum"
+description = "The larger of the two."
 
 [binary.gcd]
 symbol = "gcd"
 name = "Greatest common divisor"
+description = "The greatest number that divides both. For divisibility, it is what the minimum is for ≤."
 wikipedia = "Greatest common divisor"
 
 [binary.lcm]
 symbol = "lcm"
 name = "Least common multiple"
+description = "The least number that both divide. For divisibility, it is what the maximum is for ≤."
 wikipedia = "Least common multiple"
 
 [binary.rem]
 symbol = "rem"
 name = "Remainder"
+description = "The remainder of a division that is rounded towards 0, so it has the sign of a: −7 rem 2 = −1, where −7 mod 2 = 1."
 
-[binary.wedge]
+[binary.meet]
 symbol = "∧"
-name = "∧ on numbers"
+name = "Meet"
+aliases = ["Infimum"]
+description = "The greatest element that is below both, for some order. A set where any two elements have one, and a join too, is a lattice."
 only_on = ["rat", "real", "complex"]
-todo = "What does ∧ mean on ℚ, ℝ and ℂ? (meet/minimum, exterior product, bitwise and?)"
 
-[binary.vee]
+[binary.join]
 symbol = "∨"
-name = "∨ on numbers"
+name = "Join"
+aliases = ["Supremum"]
+description = "The least element that is above both, for some order. A set where any two elements have one, and a meet too, is a lattice."
 only_on = ["rat", "real", "complex"]
-todo = "What does ∨ mean on ℚ, ℝ and ℂ?"
 
 [binary.concat]
 symbol = "&"
 name = "Concatenation"
+description = "The two words, one after the other: ab & ba = abba."
 wikipedia = "Concatenation"
 
 [binary.oplus]
 symbol = "⊕"
 name = "⊕"
+description = "Adds the entries at the same place."
 todo = "Direct sum or entrywise addition?"
 
 [binary.otimes]
@@ -586,50 +708,61 @@ todo = "Tensor product or a matrix product?"
 [nary.empty]
 symbol = "∅"
 name = "Empty operation"
+description = "The operation on ∅, which is never given anything."
 
 [nary.op]
 symbol = "·"
 name = "Trivial operation"
+description = "The only operation there is on a single element."
 
 [nary.const-true]
 symbol = "⊤"
 name = "Constant true"
+description = "Always true, whatever it is given."
 
 [nary.const-false]
 symbol = "⊥"
 name = "Constant false"
+description = "Always false, whatever it is given."
 
 [nary.and]
 symbol = "⋀"
 name = "Conjunction"
+description = "True when all of them are true. For an empty list, it is true."
 wikipedia = "Logical conjunction"
 
 [nary.or]
 symbol = "⋁"
 name = "Disjunction"
+description = "True when at least one of them is true. For an empty list, it is false."
 wikipedia = "Logical disjunction"
 
 [nary.inter]
 symbol = "⋂"
 name = "Intersection"
+description = "The elements that are in all of the sets."
 wikipedia = "Intersection (set theory)"
 
 [nary.union]
 symbol = "⋃"
 name = "Union"
+description = "The elements that are in at least one of the sets."
 wikipedia = "Union (set theory)"
 
 [nary.disjoint-union]
 symbol = "∐"
 name = "Disjoint union"
+description = "The elements of all the sets, each marked with where it comes from."
 wikipedia = "Disjoint union"
 
 [nary.sum]
 symbol = "∑"
 name = "Sum"
+description = "All of them added together. For an empty list, it is 0."
 wikipedia = "Summation"
 
 [nary.prod]
 symbol = "∏"
 name = "Product"
+description = "All of them multiplied together. For an empty list, it is 1."
 wikipedia = "Product (mathematics)"

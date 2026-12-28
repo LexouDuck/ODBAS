@@ -30,7 +30,7 @@ theorem jordan_identity : JordanIdentity Nat.min := by intros; grind
 theorem left_unital : ¬ LeftUnital Nat.min :=
   fun ⟨e, h, _⟩ => by have : min e (e + 1) = e + 1 := h (e + 1); omega
 
-theorem left_inversible : ¬ LeftInversible Nat.min := by
+theorem weakly_inversible : ¬ WeaklyInversible Nat.min := by
   intro ⟨e, n, _⟩
   cases n with
   | inl n => have : min e (e + 1) = e + 1 := n (e + 1); omega
@@ -40,6 +40,8 @@ theorem absorbant : Absorbant Nat.min := ⟨0, fun a => ⟨Nat.min_zero a, Nat.z
 
 theorem left_divisible : ¬ LeftDivisible Nat.min :=
   fun h => have ⟨x, hx, _⟩ := h 0 1; absurd ((Nat.min_zero x).symm.trans hx) Nat.zero_ne_one
+theorem left_zero : ¬ LeftZero Nat.min := fun h => absurd (h 1 0) (by decide)
+theorem right_zero : ¬ RightZero Nat.min := fun h => absurd (h 0 1) (by decide)
 
 -- Not proved here, though the rules may settle it: unital, right-unital, inversible, right-inversible, left-absorbant, right-absorbant, right-divisible
 

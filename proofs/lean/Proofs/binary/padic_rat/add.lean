@@ -14,7 +14,7 @@ theorem closed : Binary.Closed ((· + ·) : Padic p → Padic p → Padic p) := 
 theorem unital : Binary.Unital ((· + ·) : Padic p → Padic p → Padic p) := Generic.add_unital
 
 theorem inversible : Binary.Inversible ((· + ·) : Padic p → Padic p → Padic p) := by
-  refine ⟨0, .inl zero_add, fun a => ?_⟩
+  refine ⟨0, fun a => ⟨add_zero a, zero_add a⟩, fun a => ?_⟩
   use -a
   constructor
   · simp

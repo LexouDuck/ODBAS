@@ -16,7 +16,7 @@ test("only what was filled in is marked", () => {
 });
 
 test("S is replaced as a name, not as a letter", () => {
-	assert.equal(say("(x ○ a) in obj(Set) and S", "𝔻", "⊆"), "(x ⊆ a) in obj(Set) and 𝔻");
+	assert.equal(say("(x ○ a) in obj(Set) and S", "Set", "⊆"), "(x ⊆ a) in obj(Set) and Set");
 	assert.equal(say("f ∈ C¹(S,S)", "ℝ", "sin"), "sin ∈ C¹(ℝ,ℝ)");
 	assert.equal(say("∀(μ ∈ Sⁿ→?)", "ℕ", "="), "∀(μ ∈ ℕⁿ→?)");
 });
@@ -31,6 +31,12 @@ test("functions put their argument where their notation says", () => {
 	assert.equal(say("f(f(a)) = f(a)", "ℕ", "…!"), "(a!)! = a!");
 	assert.equal(say("f(f(a)) = f(a)", "ℤ", "|…|"), "||a|| = |a|");
 	assert.equal(say("∃(n ∈ ℕ), fⁿ(a) = f(a)", "ℤ", "−…"), "∃(n ∈ ℕ), (−…)ⁿ(a) = −a");
+});
+
+test("an order, only when there is one", () => {
+	const text = "a ≤ b ⇒ c ○ a ≤ c ○ b";
+	assert.equal(formulate(text, "ℕ", ["×", "∣"], ["○", "≤"]).map((part) => part.text).join(""), "a ∣ b ⇒ c × a ∣ c × b");
+	assert.equal(say("a ≤ b ⇒ f(a) ≤ f(b)", "ℝ", "sin"), "a ≤ b ⇒ sin(a) ≤ sin(b)");
 });
 
 test("pairs of operations", () => {

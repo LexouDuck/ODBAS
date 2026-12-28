@@ -11,6 +11,7 @@ database is never typed by hand, and a proof about the wrong operation is an err
 """
 from __future__ import annotations
 
+import itertools
 import json
 import os
 import re
@@ -19,7 +20,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from catalogue import ROOT, Catalogue, DataError, load, parse_literal, pascal, snake
+from catalogue import ROOT, Catalogue, DataError, load, parse_literal, part, pascal, snake
 
 PROOFS = ROOT / "proofs"
 BUILD = ROOT / "build" / "proofs"
@@ -70,14 +71,17 @@ def excerpt(path: Path, first: int, last: int) -> str:
 
 LEAN_VARIABLES = {
 	"endorelation": ("(x : S → S → Prop)", "x"), "unary": ("(x : S → S)", "x"),
-	"binary": ("(x : S → S → S)", "x"), "pair": ("(x y : S → S → S)", "x y")}
+	"binary": ("(x : S → S → S)", "x"), "pair": ("(x y : S → S → S)", "x y"),
+	"operation-order": ("(x : S → S → S) (r : S → S → Prop)", "x r"),
+	"pair-order": ("(x y : S → S → S) (r : S → S → Prop)", "x y r")}
 
 
 def lean_literal(kind: str, literal: tuple[str, bool]) -> str:
 	prop, value = literal
 	arguments = LEAN_VARIABLES[kind][1]
-	if prop[:2] in ("1.", "2."):
-		kind, arguments, prop = "binary", "xy"[int(prop[0]) - 1], prop[2:]
+	kind, positions, prop = part(kind, prop)
+	if positions:
+		arguments = " ".join(arguments.split()[i] for i in positions)
 	return f"{'' if value else '¬ '}Odbas.{pascal(kind)}.{pascal(prop)} {arguments}"
 
 
@@ -129,7 +133,7 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 
 	lines, subject = [head], {}
 	namespaces = {snake(key).replace("/", "."): key for key in files}
-	rules = {f"rules.{kind}.{rule.id}": (kind, rule) for kind, all_rules in catalogue.rules.items() for rule in all_rules}
+	rules = {f"rules.{snake(kind)}.{rule.id}": (kind, rule) for kind, all_rules in catalogue.rules.items() for rule in all_rules}
 	for name in theorems:
 		namespace, _, last = name.rpartition(".")
 		if name in rules:
@@ -152,6 +156,11 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 			if entry.get(field) and re.search(rf"^abbrev {pascal(prop)}\b", defined, re.M) and kind in LEAN_VARIABLES:
 				body = f"{lean_literal(kind, (prop, True))} ↔ ({sign.join(lean_literal(kind, parse_literal(x)) for x in entry[field])})"
 				lines.append(f"example : {lean_quantified(kind, body)} := by intros; first | exact Iff.rfl | grind")
+	for key, algebra in catalogue.algebras.items():
+		if "truth_table" in algebra:
+			count = 1 if algebra["kind"] == "unary" else 2
+			for values, result in zip(itertools.product(("true", "false"), repeat=count), algebra["truth_table"], strict=True):
+				lines.append(f"example : {algebra['lean']} {' '.join(values)} = {'true' if result == 'T' else 'false'} := by decide")
 	scratch.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 	proofs, proved_rules = [], []

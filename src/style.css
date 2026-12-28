@@ -52,7 +52,7 @@ main.full > .text { margin-inline: calc(var(--margin) - var(--edge)); }
 .top nav a, .kinds a { color: var(--soft); text-decoration: none; padding: .375rem 0; border-bottom: 2px solid transparent; }
 .top nav a:hover, .kinds a:hover { color: var(--ink); }
 .top nav a[aria-current], .kinds a[aria-current] { color: var(--ink); border-color: var(--ink); }
-.kinds { display: flex; flex-wrap: wrap; gap: 0 2rem; margin-bottom: 1rem; }
+.kinds { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 1rem; }
 .kinds a { text-align: center; line-height: 1.35; }
 .kinds .math { display: block; font-size: 1.1875rem; }
 footer { padding: 1rem var(--margin) 2rem; color: var(--soft); font-size: .875rem; }
@@ -77,7 +77,8 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .mark.sure.holds { fill: currentColor; stroke: none; }
 
 /* the main page */
-.lead { font: 1.375rem/1.45 var(--serif); }
+.lead { font: 1.1875rem/1.45 var(--serif); }
+.home .lead { font-size: 1.375rem; }
 .certainty { margin: 0 0 1rem; }
 .certainty div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0 1rem; padding: .5rem 0; border-top: 1px solid var(--rule); }
 .certainty dt { font-weight: 500; }
@@ -98,7 +99,8 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .matrix th, .matrix td { padding: 0; height: 1.625rem; background: var(--page); font-weight: 400; }
 .matrix td { min-width: 1.75rem; text-align: center; border-bottom: 1px solid var(--tint); }
 .matrix td a { display: grid; place-items: center; height: 100%; }
-.matrix td a:hover { background: var(--tint); }
+/* where the highlighted row and column meet */
+.matrix td a:hover { background: var(--rule); }
 .matrix .start { border-left: 1px solid var(--rule); }
 .matrix thead th { position: sticky; z-index: 2; white-space: nowrap; }
 .matrix thead tr:first-child th { top: 0; height: 2rem; font-size: 1.25rem; }
@@ -114,11 +116,24 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 /* pages */
 .title { margin-bottom: 1.25rem; }
 .answer { display: flex; align-items: center; gap: .5rem; font-size: 1.25rem; }
-.definition { padding: .625rem 0; border-block: 1px solid var(--rule); font-size: 1.1875rem; overflow-wrap: anywhere; }
+.definition { margin-bottom: .75rem; padding: .625rem 0; border-block: 1px solid var(--rule); font-size: 1.1875rem; overflow-wrap: anywhere; }
+.definition p { margin: 0; }
+.definition .context { font-size: 1rem; color: var(--soft); }
 /* what belongs to this algebra: tells the ⇒ of (𝔹, ⇒) from "implies" */
 .definition b { font-weight: inherit; color: var(--link); }
 .hint { color: var(--soft); }
 .todo { color: var(--doubt); }
+.truth { margin: 1rem 0; border-collapse: collapse; }
+.truth th, .truth td { padding: .125rem 1rem; text-align: center; font-weight: 400; }
+.truth thead { border-bottom: 1px solid var(--ink); font-size: 1.1875rem; }
+.truth :last-child:is(th, td) { border-left: 1px solid var(--rule); }
+.truth .true { color: var(--true); font-weight: 500; }
+.truth .false { color: var(--false); font-weight: 500; }
+.curve { display: block; width: 26rem; max-width: 100%; margin: 1rem 0; overflow: hidden; }
+.curve .axes { stroke: var(--soft); fill: none; }
+.curve .line { stroke: var(--link); stroke-width: 2.25; stroke-linejoin: round; fill: none; }
+.curve circle { fill: var(--link); }
+.curve text { fill: var(--soft); font-size: .8125rem; }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .875rem; color: var(--soft); overflow-wrap: anywhere; }
 .updated { margin-left: auto; }
 .count { font: 400 1rem var(--sans); color: var(--soft); }

@@ -9,6 +9,8 @@ interface Entry { type: string; path: string; name: string; symbol: string; slug
 const ENTRIES = `
 	SELECT 'structure' AS type, 'structure/' || slug AS path, name, symbol, slug,
 		ifnull((SELECT group_concat(value, ', ') FROM alias WHERE structure_id = s.id AND type <> 'parameter'), '') AS aliases FROM structure s
+	UNION ALL SELECT 'operation', 'operation/' || kind || '/' || slug, name, symbol, slug,
+		ifnull((SELECT group_concat(value, ', ') FROM alias WHERE operation_id = o.id), '') FROM operation o
 	UNION ALL SELECT kind, 'property/' || kind || '/' || slug, name, '', slug,
 		ifnull((SELECT group_concat(value, ', ') FROM alias WHERE property_id = p.id), '') FROM property p
 	UNION ALL SELECT 'algebra', 'algebra/' || a.slug,

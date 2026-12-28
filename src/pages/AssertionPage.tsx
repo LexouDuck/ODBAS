@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useQuery } from "../db";
-import { formulate } from "../formulation";
 import { ALIASES, EVIDENCE, LANGUAGE, sourceUrl, STATUS, type Assertion, type Evidence, type Kind, type Language, type Status } from "../model";
-import { algebraHref, AlgebraLink, Code, Loading, Mark, Missing, PropertyLink, Rule, Sym } from "../ui";
+import { href } from "../router";
+import { algebraHref, AlgebraLink, Code, Definition, Loading, Mark, Missing, PropertyLink, Rule, Sym } from "../ui";
 
-interface Head extends Partial<Assertion> { algebra_id: number; property_id: number; symbol: string; kind: Kind; name: string; aliases: string | null; definition: string | null; note: string | null; structure: string; parameters: string | null }
+interface Head extends Partial<Assertion> { algebra_id: number; property_id: number; symbol: string; kind: Kind; name: string; aliases: string | null; definition: string | null; variables: string | null; context: string | null; note: string | null; structure: string; parameters: string | null }
 interface Proof { id: number; language: Language; state: "checked" | "incomplete" | "written" | "draft"; verdict: Status | null; path: string; line: number | null; end_line: number | null; axioms: string | null; updated: string | null }
 interface Premise { algebra: string; symbol: string; slug: string; name: string; status: Status; evidence: Evidence }
 
@@ -39,9 +39,9 @@ function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) 
 }
 
 export function AssertionPage({ algebra, property }: { algebra: string; property: string }) {
-	const kind = algebra.split("/")[0];
+	const kind = algebra.split("/")[0] as Kind;
 	const heads = useQuery<Head>(
-		`SELECT a.id AS algebra_id, p.id AS property_id, a.symbol, a.kind, p.name, ${ALIASES}, p.definition, p.note, s.symbol AS structure,
+		`SELECT a.id AS algebra_id, p.id AS property_id, a.symbol, a.kind, p.name, ${ALIASES}, p.definition, p.variables, p.context, p.note, s.symbol AS structure,
 			(SELECT group_concat(value, ', ') FROM alias WHERE structure_id = s.id AND type = 'parameter') AS parameters, x.status, x.evidence, x.detail
 		 FROM algebra a JOIN structure s ON s.id = a.structure_id JOIN property p ON p.kind = ? AND p.slug = ? LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
 		 WHERE a.slug = ?`, [kind, property, algebra]);
@@ -82,9 +82,8 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 				{head.evidence && <p>{EVIDENCE[head.evidence].meaning}</p>}
 			</div>
 			{head.definition && (
-				<p className="definition">
-					<Sym>{formulate(head.definition, head.structure, operations).map((part, i) => part.own ? <b key={i}>{part.text}</b> : part.text)}</Sym>
-				</p>
+				<Definition {...head} definition={head.definition} operations={operations}
+					link={(k, slug) => k === head.kind ? algebraHref(algebra, slug) : href(`property/${k}/${slug}`)} />
 			)}
 			{conflicts?.map((c) => <p key={c.explanation} className="todo">The tables say <code>{c.raw}</code>, which cannot be right. {c.explanation}</p>)}
 			{rules?.map((r) => (

@@ -4,6 +4,8 @@
 # List an algebra here, as ["kind/structure/operation"], to say more about it:
 #   lean, rocq, agda   the exact expression that proofs are checked against. A proof file
 #                      for an algebra without such an expression is an error.
+#   truth_table        for 𝔹: the results for (T,T), (T,F), (F,T) and (F,F), or for T and F.
+#                      The Lean expression is checked to give the same.
 #   note               free text.
 #
 # Never point a partial operation at a totalised one (Nat.sub, Int.div…): the proofs
@@ -32,106 +34,139 @@ lean = "Odbas.Unit.op"
 
 ["unary/bool/not"]
 lean = "Bool.not"
+truth_table = "FT"
 
 ["binary/bool/const-true"]
 lean = "Odbas.Bool.constTrue"
+truth_table = "TTTT"
 
 ["endorelation/bool/const-true"]
 lean = "(Odbas.rel Odbas.Bool.constTrue)"
+truth_table = "TTTT"
 
 ["binary/bool/const-false"]
 lean = "Odbas.Bool.constFalse"
+truth_table = "FFFF"
 
 ["endorelation/bool/const-false"]
 lean = "(Odbas.rel Odbas.Bool.constFalse)"
+truth_table = "FFFF"
 
 ["binary/bool/and"]
 lean = "Bool.and"
 rocq = "andb"
 agda = "_∧_"
+truth_table = "TFFF"
 
 ["endorelation/bool/and"]
 lean = "(Odbas.rel Bool.and)"
+truth_table = "TFFF"
 
 ["binary/bool/nand"]
 lean = "Odbas.Bool.nand"
+truth_table = "FTTT"
 
 ["endorelation/bool/nand"]
 lean = "(Odbas.rel Odbas.Bool.nand)"
+truth_table = "FTTT"
 
 ["binary/bool/or"]
 lean = "Bool.or"
 rocq = "orb"
 agda = "_∨_"
+truth_table = "TTTF"
 
 ["endorelation/bool/or"]
 lean = "(Odbas.rel Bool.or)"
+truth_table = "TTTF"
 
 ["binary/bool/nor"]
 lean = "Odbas.Bool.nor"
+truth_table = "FFFT"
 
 ["endorelation/bool/nor"]
 lean = "(Odbas.rel Odbas.Bool.nor)"
+truth_table = "FFFT"
 
 ["binary/bool/xor"]
 lean = "Bool.xor"
+truth_table = "FTTF"
 
 ["endorelation/bool/xor"]
 lean = "(Odbas.rel Bool.xor)"
+truth_table = "FTTF"
 
 ["binary/bool/iff"]
 lean = "Odbas.Bool.iff"
+truth_table = "TFFT"
 
 ["endorelation/bool/iff"]
 lean = "(Odbas.rel Odbas.Bool.iff)"
+truth_table = "TFFT"
 
 ["binary/bool/imp"]
 lean = "Odbas.Bool.imp"
+truth_table = "TFTT"
 
 ["endorelation/bool/imp"]
 lean = "(Odbas.rel Odbas.Bool.imp)"
+truth_table = "TFTT"
 
 ["binary/bool/nimp"]
 lean = "Odbas.Bool.nimp"
+truth_table = "FTFF"
 
 ["endorelation/bool/nimp"]
 lean = "(Odbas.rel Odbas.Bool.nimp)"
+truth_table = "FTFF"
 
 ["binary/bool/conv"]
 lean = "Odbas.Bool.conv"
+truth_table = "TTFT"
 
 ["endorelation/bool/conv"]
 lean = "(Odbas.rel Odbas.Bool.conv)"
+truth_table = "TTFT"
 
 ["binary/bool/nconv"]
 lean = "Odbas.Bool.nconv"
+truth_table = "FFTF"
 
 ["endorelation/bool/nconv"]
 lean = "(Odbas.rel Odbas.Bool.nconv)"
+truth_table = "FFTF"
 
 ["binary/bool/right"]
 lean = "Odbas.Bool.right"
+truth_table = "TFTF"
 
 ["endorelation/bool/right"]
 lean = "(Odbas.rel Odbas.Bool.right)"
+truth_table = "TFTF"
 
 ["binary/bool/not-right"]
 lean = "Odbas.Bool.notRight"
+truth_table = "FTFT"
 
 ["endorelation/bool/not-right"]
 lean = "(Odbas.rel Odbas.Bool.notRight)"
+truth_table = "FTFT"
 
 ["binary/bool/left"]
 lean = "Odbas.Bool.left"
+truth_table = "TTFF"
 
 ["endorelation/bool/left"]
 lean = "(Odbas.rel Odbas.Bool.left)"
+truth_table = "TTFF"
 
 ["binary/bool/not-left"]
 lean = "Odbas.Bool.notLeft"
+truth_table = "FFTT"
 
 ["endorelation/bool/not-left"]
 lean = "(Odbas.rel Odbas.Bool.notLeft)"
+truth_table = "FFTT"
 
 ["endorelation/nat/eq"]
 lean = "((· = ·) : Nat → Nat → Prop)"
@@ -180,6 +215,9 @@ lean = "(id : Nat → Nat)"
 
 ["unary/nat/succ"]
 lean = "Nat.succ"
+
+["unary/nat/factorial"]
+lean = "Odbas.Nat.factorial"
 
 ["unary/int/pos"]
 lean = "(id : Int → Int)"
@@ -252,17 +290,33 @@ lean = "Nat.lcm Nat.gcd"
 operations = ["add", "mul"]
 lean = "Int.add Int.mul"
 
+["pair/int/add-sub"]
+operations = ["add", "sub"]
+lean = "Int.add Int.sub"
+
 ["pair/rat/add-mul"]
 operations = ["add", "mul"]
 lean = "((· + ·) : ℚ → ℚ → ℚ) (· * ·)"
+
+["pair/rat/add-sub"]
+operations = ["add", "sub"]
+lean = "((· + ·) : ℚ → ℚ → ℚ) (· - ·)"
 
 ["pair/real/add-mul"]
 operations = ["add", "mul"]
 lean = "((· + ·) : ℝ → ℝ → ℝ) (· * ·)"
 
+["pair/real/add-sub"]
+operations = ["add", "sub"]
+lean = "((· + ·) : ℝ → ℝ → ℝ) (· - ·)"
+
 ["pair/complex/add-mul"]
 operations = ["add", "mul"]
 lean = "((· + ·) : ℂ → ℂ → ℂ) (· * ·)"
+
+["pair/complex/add-sub"]
+operations = ["add", "sub"]
+lean = "((· + ·) : ℂ → ℂ → ℂ) (· - ·)"
 
 ["pair/quaternion/add-mul"]
 operations = ["add", "mul"]
@@ -410,3 +464,242 @@ lean = "(fun n : Nat => (n : Int).natAbs)"
 
 ["unary/int/abs"]
 lean = "(fun n : Int => (n.natAbs : Int))"
+
+["binary/rat/min"]
+lean = "(min : ℚ → ℚ → ℚ)"
+
+["binary/rat/max"]
+lean = "(max : ℚ → ℚ → ℚ)"
+
+["binary/rat/meet"]
+lean = "((· ⊓ ·) : ℚ → ℚ → ℚ)"
+note = "The order is total, so the meet of two numbers is the smaller one: this is the same operation as min."
+
+["binary/rat/join"]
+lean = "((· ⊔ ·) : ℚ → ℚ → ℚ)"
+note = "The order is total, so the join of two numbers is the larger one: this is the same operation as max."
+
+["pair/rat/max-min"]
+operations = ["max", "min"]
+lean = "(max : ℚ → ℚ → ℚ) min"
+
+["binary/real/min"]
+lean = "(min : ℝ → ℝ → ℝ)"
+
+["binary/real/max"]
+lean = "(max : ℝ → ℝ → ℝ)"
+
+["binary/real/meet"]
+lean = "((· ⊓ ·) : ℝ → ℝ → ℝ)"
+note = "The order is total, so the meet of two numbers is the smaller one: this is the same operation as min."
+
+["binary/real/join"]
+lean = "((· ⊔ ·) : ℝ → ℝ → ℝ)"
+note = "The order is total, so the join of two numbers is the larger one: this is the same operation as max."
+
+["pair/real/max-min"]
+operations = ["max", "min"]
+lean = "(max : ℝ → ℝ → ℝ) min"
+
+["binary/complex/meet"]
+lean = "((· ⊓ ·) : ℝ × ℝ → ℝ × ℝ → ℝ × ℝ)"
+note = "For the order on each part: a + bi ≤ c + di when a ≤ c and b ≤ d. It is not a total order, and multiplication does not respect it; ℂ has no order that would do better."
+
+["binary/complex/join"]
+lean = "((· ⊔ ·) : ℝ × ℝ → ℝ × ℝ → ℝ × ℝ)"
+note = "For the order on each part: a + bi ≤ c + di when a ≤ c and b ≤ d. It is not a total order, and multiplication does not respect it; ℂ has no order that would do better."
+
+["pair/complex/join-meet"]
+operations = ["join", "meet"]
+lean = "((· ⊔ ·) : ℝ × ℝ → ℝ × ℝ → ℝ × ℝ) (· ⊓ ·)"
+
+["pair/int/max-min"]
+operations = ["max", "min"]
+lean = "(max : Int → Int → Int) min"
+
+["binary/zmod/min"]
+lean = "(Odbas.Residues.lift Nat.min : ZMod n → ZMod n → ZMod n)"
+note = "ℤ/nℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, n−1."
+
+["binary/zmod/max"]
+lean = "(Odbas.Residues.lift Nat.max : ZMod n → ZMod n → ZMod n)"
+note = "ℤ/nℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, n−1."
+
+["binary/zmod/gcd"]
+lean = "(Odbas.Residues.lift Nat.gcd : ZMod n → ZMod n → ZMod n)"
+note = "ℤ/nℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, n−1."
+
+["binary/zmod/lcm"]
+lean = "(Odbas.Residues.lift Nat.lcm : ZMod n → ZMod n → ZMod n)"
+note = "ℤ/nℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, n−1. The result can be larger than n−1, and is reduced modulo n again."
+
+["binary/zmod/mod"]
+note = "Computed in ℕ, on the remainders 0, …, n−1. It is not defined when b is 0."
+
+["binary/fp/min"]
+lean = "(Odbas.Residues.lift Nat.min : ZMod p → ZMod p → ZMod p)"
+note = "ℤ/pℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, p−1."
+
+["binary/fp/max"]
+lean = "(Odbas.Residues.lift Nat.max : ZMod p → ZMod p → ZMod p)"
+note = "ℤ/pℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, p−1."
+
+["binary/fp/gcd"]
+lean = "(Odbas.Residues.lift Nat.gcd : ZMod p → ZMod p → ZMod p)"
+note = "ℤ/pℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, p−1."
+
+["binary/fp/lcm"]
+lean = "(Odbas.Residues.lift Nat.lcm : ZMod p → ZMod p → ZMod p)"
+note = "ℤ/pℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, p−1. The result can be larger than p−1, and is reduced modulo p again."
+
+["binary/fp/mod"]
+note = "Computed in ℕ, on the remainders 0, …, p−1. It is not defined when b is 0."
+
+["binary/rat-nonzero/mul"]
+lean = "((· * ·) : ℚˣ → ℚˣ → ℚˣ)"
+
+["binary/rat-nonzero/div"]
+lean = "((· / ·) : ℚˣ → ℚˣ → ℚˣ)"
+
+["pair/rat-nonzero/mul-div"]
+operations = ["mul", "div"]
+lean = "((· * ·) : ℚˣ → ℚˣ → ℚˣ) (· / ·)"
+
+["binary/real-nonzero/mul"]
+lean = "((· * ·) : ℝˣ → ℝˣ → ℝˣ)"
+
+["binary/real-nonzero/div"]
+lean = "((· / ·) : ℝˣ → ℝˣ → ℝˣ)"
+
+["pair/real-nonzero/mul-div"]
+operations = ["mul", "div"]
+lean = "((· * ·) : ℝˣ → ℝˣ → ℝˣ) (· / ·)"
+
+["binary/complex-nonzero/mul"]
+lean = "((· * ·) : ℂˣ → ℂˣ → ℂˣ)"
+
+["binary/complex-nonzero/div"]
+lean = "((· / ·) : ℂˣ → ℂˣ → ℂˣ)"
+
+["pair/complex-nonzero/mul-div"]
+operations = ["mul", "div"]
+lean = "((· * ·) : ℂˣ → ℂˣ → ℂˣ) (· / ·)"
+
+["binary/rat-positive/mul"]
+lean = "((· * ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x})"
+
+["binary/rat-positive/div"]
+lean = "((· / ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x})"
+
+["pair/rat-positive/mul-div"]
+operations = ["mul", "div"]
+lean = "((· * ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x}) (· / ·)"
+
+["binary/real-positive/mul"]
+lean = "((· * ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x})"
+
+["binary/real-positive/div"]
+lean = "((· / ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x})"
+
+["pair/real-positive/mul-div"]
+operations = ["mul", "div"]
+lean = "((· * ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) (· / ·)"
+
+# Operations together with an order.
+
+["operation-order/nat/add-le"]
+operations = ["add", "le"]
+lean = "Nat.add ((· ≤ ·) : Nat → Nat → Prop)"
+
+["operation-order/nat/mul-le"]
+operations = ["mul", "le"]
+lean = "Nat.mul ((· ≤ ·) : Nat → Nat → Prop)"
+
+["operation-order/int/add-le"]
+operations = ["add", "le"]
+lean = "Int.add ((· ≤ ·) : Int → Int → Prop)"
+
+["operation-order/int/mul-le"]
+operations = ["mul", "le"]
+lean = "Int.mul ((· ≤ ·) : Int → Int → Prop)"
+
+["operation-order/nat/max-le"]
+operations = ["max", "le"]
+lean = "Nat.max ((· ≤ ·) : Nat → Nat → Prop)"
+
+["operation-order/nat/mul-dvd"]
+operations = ["mul", "dvd"]
+lean = "Nat.mul ((· ∣ ·) : Nat → Nat → Prop)"
+
+["operation-order/bool/and-imp"]
+operations = ["and", "imp"]
+lean = "Bool.and (Odbas.rel Odbas.Bool.imp)"
+
+["operation-order/bool/or-imp"]
+operations = ["or", "imp"]
+lean = "Bool.or (Odbas.rel Odbas.Bool.imp)"
+
+["endorelation/rat/le"]
+lean = "((· ≤ ·) : ℚ → ℚ → Prop)"
+
+["operation-order/rat/add-le"]
+operations = ["add", "le"]
+lean = "((· + ·) : ℚ → ℚ → ℚ) (· ≤ ·)"
+
+["operation-order/rat/mul-le"]
+operations = ["mul", "le"]
+lean = "((· * ·) : ℚ → ℚ → ℚ) (· ≤ ·)"
+
+["endorelation/real/le"]
+lean = "((· ≤ ·) : ℝ → ℝ → Prop)"
+
+["operation-order/real/add-le"]
+operations = ["add", "le"]
+lean = "((· + ·) : ℝ → ℝ → ℝ) (· ≤ ·)"
+
+["operation-order/real/mul-le"]
+operations = ["mul", "le"]
+lean = "((· * ·) : ℝ → ℝ → ℝ) (· ≤ ·)"
+
+["endorelation/rat-positive/le"]
+lean = "((· ≤ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop)"
+
+["operation-order/rat-positive/mul-le"]
+operations = ["mul", "le"]
+lean = "((· * ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x}) (· ≤ ·)"
+
+["endorelation/real-positive/le"]
+lean = "((· ≤ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop)"
+
+["operation-order/real-positive/mul-le"]
+operations = ["mul", "le"]
+lean = "((· * ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) (· ≤ ·)"
+
+["pair-order/nat/add-mul-le"]
+operations = ["add", "mul", "le"]
+lean = "Nat.add Nat.mul ((· ≤ ·) : Nat → Nat → Prop)"
+
+["pair-order/int/add-mul-le"]
+operations = ["add", "mul", "le"]
+lean = "Int.add Int.mul ((· ≤ ·) : Int → Int → Prop)"
+
+["pair-order/rat/add-mul-le"]
+operations = ["add", "mul", "le"]
+lean = "((· + ·) : ℚ → ℚ → ℚ) (· * ·) (· ≤ ·)"
+
+["pair-order/real/add-mul-le"]
+operations = ["add", "mul", "le"]
+lean = "((· + ·) : ℝ → ℝ → ℝ) (· * ·) (· ≤ ·)"
+
+["pair-order/bool/or-and-imp"]
+operations = ["or", "and", "imp"]
+lean = "Bool.or Bool.and (Odbas.rel Odbas.Bool.imp)"
+
+["pair-order/bool/xor-and-imp"]
+operations = ["xor", "and", "imp"]
+lean = "Bool.xor Bool.and (Odbas.rel Odbas.Bool.imp)"
+note = "𝔽₂ is a field, but ⇒ does not make it an ordered one: no order does, on a finite field."
+
+["operation-order/bool/xor-imp"]
+operations = ["xor", "imp"]
+lean = "Bool.xor (Odbas.rel Odbas.Bool.imp)"

@@ -12,6 +12,10 @@ theorem right_unital : RightUnital Bool.xor := by decide
 theorem inversible : Inversible Bool.xor := by decide
 theorem left_inversible : LeftInversible Bool.xor := by decide
 theorem right_inversible : RightInversible Bool.xor := by decide
+theorem weakly_inversible : WeaklyInversible Bool.xor := by decide
+theorem anticommutative : Anticommutative Bool.xor := by decide
+theorem left_anticommutative : LeftAnticommutative Bool.xor := by decide
+theorem right_anticommutative : RightAnticommutative Bool.xor := by decide
 theorem left_cancellative : LeftCancellative Bool.xor := by decide
 theorem right_cancellative : RightCancellative Bool.xor := by decide
 theorem associative : Associative Bool.xor := by decide
@@ -37,5 +41,7 @@ theorem medial : Medial Bool.xor := by decide
 theorem jordan_identity : JordanIdentity Bool.xor := by decide
 theorem left_divisible : LeftDivisible Bool.xor := by decide
 theorem right_divisible : RightDivisible Bool.xor := by decide
+theorem left_zero : ¬ LeftZero Bool.xor := by decide
+theorem right_zero : ¬ RightZero Bool.xor := by decide
 
 end binary.bool.xor

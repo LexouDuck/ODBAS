@@ -17,8 +17,8 @@ theorem left_unital :
 theorem right_unital : Binary.RightUnital ((· - ·) : ZMod p → ZMod p → ZMod p) :=
   Generic.sub_rightUnital
 
-theorem inversible : Binary.Inversible ((· - ·) : ZMod p → ZMod p → ZMod p) :=
-  Generic.sub_inversible
+theorem weakly_inversible : Binary.WeaklyInversible ((· - ·) : ZMod p → ZMod p → ZMod p) :=
+  Generic.sub_weaklyInversible
 
 theorem associative :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Binary.Associative ((· - ·) : ZMod p → ZMod p → ZMod p) :=

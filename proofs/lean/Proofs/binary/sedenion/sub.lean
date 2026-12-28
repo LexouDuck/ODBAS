@@ -18,8 +18,8 @@ theorem right_unital :
     Binary.RightUnital ((· - ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
   Generic.sub_rightUnital
 
-theorem inversible : Binary.Inversible ((· - ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
-  Generic.sub_inversible
+theorem weakly_inversible : Binary.WeaklyInversible ((· - ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
+  Generic.sub_weaklyInversible
 
 theorem associative :
     ¬ Binary.Associative ((· - ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
@@ -94,5 +94,11 @@ theorem left_divisible :
 theorem right_divisible :
     Binary.RightDivisible ((· - ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
   Generic.sub_rightDivisible
+
+theorem left_zero : ¬ Binary.LeftZero ((· - ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
+  fun h => absurd (h 0 1) (by norm_num)
+
+theorem right_zero : ¬ Binary.RightZero ((· - ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
+  fun h => absurd (h 1 0) (by norm_num)
 
 end binary.sedenion.sub

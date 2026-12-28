@@ -29,7 +29,7 @@ export function CorrectionsPage() {
 							<td><a href={algebraHref(c.algebra)} title={c.algebra as Kind}><Sym>{c.symbol}</Sym></a></td>
 							<td><a href={algebraHref(c.algebra, c.slug)}>{c.name}</a></td>
 							<td><code>{c.raw}</code></td>
-							<td>{c.explanation}{c.rule && <> (<Rule text={c.rule} kind={c.algebra.split("/")[0]} />)</>}</td>
+							<td>{c.explanation}{c.rule && <> (<Rule text={c.rule} kind={c.algebra.split("/")[0] as Kind} />)</>}</td>
 						</tr>
 					))}
 				</tbody>

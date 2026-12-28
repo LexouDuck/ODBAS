@@ -22,10 +22,24 @@ theorem identity_imp_strictly_increasing [LT S] :
     Identity f → StrictlyIncreasing f := by
   grind
 
+theorem idempotent_imp_potent :
+    Idempotent f → Potent f := fun h a => ⟨0, h a⟩
+
+theorem involutive_imp_potent :
+    Involutive f → Potent f := fun h a => ⟨1, congrArg f (h a)⟩
+
 theorem involutive_imp_bijective :
     Involutive f → Bijective f := by
   intro h
   exact ⟨fun a b n e => n (by rw [← h a, ← h b, e]), fun a => ⟨f a, h a⟩⟩
+
+theorem constant_imp_idempotent :
+    Constant f → Idempotent f := by
+  grind
+
+theorem constant_imp_unipotent :
+    Constant f → Unipotent f := by
+  grind
 
 theorem injective_and_idempotent_imp_identity :
     Injective f → Idempotent f → Identity f := by

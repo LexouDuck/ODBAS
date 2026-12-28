@@ -20,7 +20,7 @@ export function HomePage() {
 	const sure = count("proved") + count("derived");
 	const number = (n: number) => n.toLocaleString("en");
 	return (
-		<main className="full">
+		<main className="full home">
 			<div className="text">
 				<h1>An online database of algebraic structures</h1>
 				<p className="lead">
