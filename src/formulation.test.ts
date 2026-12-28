@@ -16,7 +16,7 @@ test("only what was filled in is marked", () => {
 });
 
 test("S is replaced as a name, not as a letter", () => {
-	assert.equal(say("(x ○ a) in obj(Set) and S", "𝔻", "⊆"), "(x ⊆ a) in obj(Set) and 𝔻");
+	assert.equal(say("(x ○ a) in obj(Set) and S", "Set", "⊆"), "(x ⊆ a) in obj(Set) and Set");
 	assert.equal(say("f ∈ C¹(S,S)", "ℝ", "sin"), "sin ∈ C¹(ℝ,ℝ)");
 	assert.equal(say("∀(μ ∈ Sⁿ→?)", "ℕ", "="), "∀(μ ∈ ℕⁿ→?)");
 });

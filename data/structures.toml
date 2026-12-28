@@ -32,13 +32,13 @@ cardinality_class = "finite"
 wikipedia = "Boolean domain"
 
 [set]
-symbol = "𝔻"
+symbol = "Set"
 name = "Sets"
+notations = ["𝔻", "V"]
 description = "The class of all sets."
 kind = "class"
 cardinality_class = "proper-class"
 wikipedia = "Class (set theory)"
-todo = "Confirm: the tables only give the symbol 𝔻, read here as the class of all sets (generate-lean.py aliased it to Set)."
 lean_imports = ["Mathlib.SetTheory.ZFC.Basic"]
 
 [relation]

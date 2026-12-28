@@ -1,7 +1,7 @@
 import Mathlib.SetTheory.ZFC.Basic
 import Odbas.Endorelation
 
-/-! What the proofs about inclusion share. 𝔻, the class of all sets, is Mathlib's `ZFSet`. -/
+/-! What the proofs about inclusion share. Set, the class of all sets, is Mathlib's `ZFSet`. -/
 
 namespace Odbas.Sets
 
