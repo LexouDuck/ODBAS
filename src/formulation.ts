@@ -1,23 +1,24 @@
 // Property definitions are written for any algebra: "a ○ b = b ○ a" on a set S, "f(f(a)) = a"
-// for a function, "⊕" and "⊗" for a pair of operations. This says them about one algebra.
+// for a function, "⊕" and "⊗" for a pair of operations, "≤" for an order that comes with them.
+// This says them about one algebra.
 
 /** `own` marks what was filled in, so that the page can tell the ⇒ of (𝔹, ⇒) from "implies". */
 export interface Part { text: string; own: boolean }
 
-export function formulate(definition: string, structure: string, operations: string[]): Part[] {
+export function formulate(definition: string, structure: string, operations: string[], signs = operations.length === 2 ? ["⊕", "⊗"] : ["○"]): Part[] {
 	const parts: Part[] = [];
 	const add = (text: string, own: boolean) => {
 		const last = parts.at(-1);
 		if (last?.own === own) last.text += text;
 		else if (text) parts.push({ text, own });
 	};
-	const [first, second = first] = operations;
+	const [first] = operations;
 	// f(f(a)) nests, so the argument of f is formulated by a call of its own
 	const walk = (text: string) => {
 		for (let i = 0; i < text.length;) {
 			const rest = text.slice(i);
-			if (rest[0] === "○" || rest[0] === "⊕") { add(first, true); i++; }
-			else if (rest[0] === "⊗") { add(second, true); i++; }
+			const sign = signs.indexOf(rest[0]);
+			if (sign >= 0) { add(operations[sign], true); i++; }
 			else if (rest[0] === "S" && isAlone(text, i)) { add(structure, true); i++; }
 			else if (rest[0] === "f" && isAlone(text, i)) {
 				const argument = rest[1] === "(" ? rest.slice(2, closing(rest, 1)) : undefined;

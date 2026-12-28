@@ -566,3 +566,102 @@ lean = "((· / ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0
 ["pair/real-positive/mul-div"]
 operations = ["mul", "div"]
 lean = "((· * ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) (· / ·)"
+
+# Operations together with an order.
+
+["operation-order/nat/add-le"]
+operations = ["add", "le"]
+lean = "Nat.add ((· ≤ ·) : Nat → Nat → Prop)"
+
+["operation-order/nat/mul-le"]
+operations = ["mul", "le"]
+lean = "Nat.mul ((· ≤ ·) : Nat → Nat → Prop)"
+
+["operation-order/int/add-le"]
+operations = ["add", "le"]
+lean = "Int.add ((· ≤ ·) : Int → Int → Prop)"
+
+["operation-order/int/mul-le"]
+operations = ["mul", "le"]
+lean = "Int.mul ((· ≤ ·) : Int → Int → Prop)"
+
+["operation-order/nat/max-le"]
+operations = ["max", "le"]
+lean = "Nat.max ((· ≤ ·) : Nat → Nat → Prop)"
+
+["operation-order/nat/mul-dvd"]
+operations = ["mul", "dvd"]
+lean = "Nat.mul ((· ∣ ·) : Nat → Nat → Prop)"
+
+["operation-order/bool/and-imp"]
+operations = ["and", "imp"]
+lean = "Bool.and (Odbas.rel Odbas.Bool.imp)"
+
+["operation-order/bool/or-imp"]
+operations = ["or", "imp"]
+lean = "Bool.or (Odbas.rel Odbas.Bool.imp)"
+
+["endorelation/rat/le"]
+lean = "((· ≤ ·) : ℚ → ℚ → Prop)"
+
+["operation-order/rat/add-le"]
+operations = ["add", "le"]
+lean = "((· + ·) : ℚ → ℚ → ℚ) (· ≤ ·)"
+
+["operation-order/rat/mul-le"]
+operations = ["mul", "le"]
+lean = "((· * ·) : ℚ → ℚ → ℚ) (· ≤ ·)"
+
+["endorelation/real/le"]
+lean = "((· ≤ ·) : ℝ → ℝ → Prop)"
+
+["operation-order/real/add-le"]
+operations = ["add", "le"]
+lean = "((· + ·) : ℝ → ℝ → ℝ) (· ≤ ·)"
+
+["operation-order/real/mul-le"]
+operations = ["mul", "le"]
+lean = "((· * ·) : ℝ → ℝ → ℝ) (· ≤ ·)"
+
+["endorelation/rat-positive/le"]
+lean = "((· ≤ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop)"
+
+["operation-order/rat-positive/mul-le"]
+operations = ["mul", "le"]
+lean = "((· * ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x}) (· ≤ ·)"
+
+["endorelation/real-positive/le"]
+lean = "((· ≤ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop)"
+
+["operation-order/real-positive/mul-le"]
+operations = ["mul", "le"]
+lean = "((· * ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) (· ≤ ·)"
+
+["pair-order/nat/add-mul-le"]
+operations = ["add", "mul", "le"]
+lean = "Nat.add Nat.mul ((· ≤ ·) : Nat → Nat → Prop)"
+
+["pair-order/int/add-mul-le"]
+operations = ["add", "mul", "le"]
+lean = "Int.add Int.mul ((· ≤ ·) : Int → Int → Prop)"
+
+["pair-order/rat/add-mul-le"]
+operations = ["add", "mul", "le"]
+lean = "((· + ·) : ℚ → ℚ → ℚ) (· * ·) (· ≤ ·)"
+
+["pair-order/real/add-mul-le"]
+operations = ["add", "mul", "le"]
+lean = "((· + ·) : ℝ → ℝ → ℝ) (· * ·) (· ≤ ·)"
+
+["pair-order/bool/or-and-imp"]
+operations = ["or", "and", "imp"]
+lean = "Bool.or Bool.and (Odbas.rel Odbas.Bool.imp)"
+
+["pair-order/bool/xor-and-imp"]
+operations = ["xor", "and", "imp"]
+lean = "Bool.xor Bool.and (Odbas.rel Odbas.Bool.imp)"
+note = "𝔽₂ is a field, but ⇒ does not make it an ordered one: no order does, on a finite field."
+
+["operation-order/bool/xor-imp"]
+operations = ["xor", "imp"]
+lean = "Bool.xor (Odbas.rel Odbas.Bool.imp)"

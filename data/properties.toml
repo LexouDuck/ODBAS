@@ -1,8 +1,9 @@
 # Properties, as [kind.slug]. A property only applies to algebras of the same kind.
 #
 # all_of / any_of   the property is, by definition, this conjunction / disjunction.
-#                   Its value is then computed, never typed in. "!x" negates; in the
-#                   "pair" kind, "1.x" and "2.x" refer to the first and second operation.
+#                   Its value is then computed, never typed in. "!x" negates. In
+#                   the kinds with several operations, "1.x" is about the first one only, and
+#                   "12.x" about the first two: (ℤ, +, ×) in (ℤ, +, ×, ≤).
 # definition        the formula in ordinary notation, for display. The variables that it does not
 #                   bind (a, b, c…) stand for all elements of S. Bind them when the order matters:
 #                   ∃(e ∈ S), ∀(a ∈ S) is not the same as ∀(a ∈ S), ∃(e ∈ S).
@@ -1070,3 +1071,92 @@ name = "boolean algebra"
 definition = "distributive lattice ∧ complemented"
 all_of = ["distributive-lattice", "complemented"]
 wikipedia = "Boolean algebra (structure)"
+
+[operation-order.compatible]
+name = "compatible"
+aliases = ["translation-invariant", "monotone"]
+definition = "left-compatible ∧ right-compatible"
+all_of = ["left-compatible", "right-compatible"]
+
+[operation-order.left-compatible]
+name = "left-compatible"
+definition = "a ≤ b ⇒ c ○ a ≤ c ○ b"
+
+[operation-order.right-compatible]
+name = "right-compatible"
+definition = "a ≤ b ⇒ a ○ c ≤ b ○ c"
+
+[operation-order.positively-ordered]
+name = "positively ordered"
+definition = "(a ≤ a ○ b) ∧ (b ≤ a ○ b)"
+
+[operation-order.archimedean]
+name = "archimedean"
+definition = "(e ≤ a) ∧ (e ≠ a) ⇒ ∃(n ∈ ℕ*), b ≤ aⁿ"
+where = { e = "the neutral element of ○" }
+requires = ["1.unital"]
+wikipedia = "Archimedean property"
+
+[operation-order.ordered-semigroup]
+name = "ordered semigroup"
+definition = "(S,○) semigroup ∧ (S,≤) partial order ∧ compatible"
+all_of = ["1.semigroup", "2.partial-order", "compatible"]
+wikipedia = "Ordered semigroup"
+
+[operation-order.ordered-monoid]
+name = "ordered monoid"
+definition = "ordered semigroup ∧ (S,○) monoid"
+all_of = ["ordered-semigroup", "1.monoid"]
+wikipedia = "Ordered semigroup"
+
+[operation-order.ordered-group]
+name = "ordered group"
+aliases = ["partially ordered group"]
+definition = "ordered monoid ∧ (S,○) group"
+all_of = ["ordered-monoid", "1.group"]
+wikipedia = "Partially ordered group"
+
+[operation-order.totally-ordered-monoid]
+name = "totally ordered monoid"
+definition = "ordered monoid ∧ (S,≤) total order"
+all_of = ["ordered-monoid", "2.total-order"]
+wikipedia = "Ordered semigroup"
+
+[operation-order.totally-ordered-group]
+name = "totally ordered group"
+aliases = ["linearly ordered group"]
+definition = "ordered group ∧ (S,≤) total order"
+all_of = ["ordered-group", "2.total-order"]
+wikipedia = "Linearly ordered group"
+
+[pair-order.non-negative-products]
+name = "non-negative products"
+definition = "(z ≤ a) ∧ (z ≤ b) ⇒ z ≤ a ⊗ b"
+where = { z = "the neutral element of ⊕" }
+requires = ["1.unital"]
+
+[pair-order.ordered-semiring]
+name = "ordered semiring"
+definition = "(S,⊕,⊗) semiring ∧ (S,≤) partial order ∧ (S,⊕,≤) compatible ∧ non-negative products"
+all_of = ["12.semiring", "3.partial-order", "13.compatible", "non-negative-products"]
+wikipedia = "Ordered semiring"
+
+[pair-order.partially-ordered-ring]
+name = "partially ordered ring"
+definition = "(S,⊕,⊗) ring ∧ (S,≤) partial order ∧ (S,⊕,≤) compatible ∧ non-negative products"
+all_of = ["12.ring", "3.partial-order", "13.compatible", "non-negative-products"]
+wikipedia = "Partially ordered ring"
+
+[pair-order.ordered-ring]
+name = "ordered ring"
+aliases = ["totally ordered ring"]
+definition = "partially ordered ring ∧ (S,≤) total order"
+all_of = ["partially-ordered-ring", "3.total-order"]
+wikipedia = "Ordered ring"
+
+[pair-order.ordered-field]
+name = "ordered field"
+aliases = ["totally ordered field"]
+definition = "ordered ring ∧ (S,⊕,⊗) field"
+all_of = ["ordered-ring", "12.field"]
+wikipedia = "Ordered field"

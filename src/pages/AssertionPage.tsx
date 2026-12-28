@@ -39,7 +39,7 @@ function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) 
 }
 
 export function AssertionPage({ algebra, property }: { algebra: string; property: string }) {
-	const kind = algebra.split("/")[0];
+	const kind = algebra.split("/")[0] as Kind;
 	const heads = useQuery<Head>(
 		`SELECT a.id AS algebra_id, p.id AS property_id, a.symbol, a.kind, p.name, ${ALIASES}, p.definition, p.variables, p.context, p.note, s.symbol AS structure,
 			(SELECT group_concat(value, ', ') FROM alias WHERE structure_id = s.id AND type = 'parameter') AS parameters, x.status, x.evidence, x.detail

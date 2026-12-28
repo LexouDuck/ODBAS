@@ -33,6 +33,12 @@ test("functions put their argument where their notation says", () => {
 	assert.equal(say("∃(n ∈ ℕ), fⁿ(a) = f(a)", "ℤ", "−…"), "∃(n ∈ ℕ), (−…)ⁿ(a) = −a");
 });
 
+test("an order, only when there is one", () => {
+	const text = "a ≤ b ⇒ c ○ a ≤ c ○ b";
+	assert.equal(formulate(text, "ℕ", ["×", "∣"], ["○", "≤"]).map((part) => part.text).join(""), "a ∣ b ⇒ c × a ∣ c × b");
+	assert.equal(say("a ≤ b ⇒ f(a) ≤ f(b)", "ℝ", "sin"), "a ≤ b ⇒ sin(a) ≤ sin(b)");
+});
+
 test("pairs of operations", () => {
 	assert.equal(say("a ⊗ (b ⊕ c) = (a ⊗ b) ⊕ (a ⊗ c)", "ℤ", "+", "×"), "a × (b + c) = (a × b) + (a × c)");
 	assert.equal(say("(S,⊕) commutative group", "ℤ", "+", "×"), "(ℤ,+) commutative group");

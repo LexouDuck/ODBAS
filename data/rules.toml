@@ -170,3 +170,13 @@ pair = [
   "2.commutative & left-distributive => right-distributive",
   "2.commutative & right-distributive => left-distributive",
 ]
+
+operation-order = [
+  "archimedean => 1.unital",
+  "1.commutative & left-compatible => right-compatible",
+  "1.commutative & right-compatible => left-compatible",
+]
+
+pair-order = [
+  "non-negative-products => 1.unital",
+]

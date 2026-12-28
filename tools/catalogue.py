@@ -14,8 +14,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
-# kind -> number of operations an algebra of that kind has
-KINDS = {"endorelation": 1, "unary": 1, "binary": 1, "nary": 1, "pair": 2}
+# What the operations of an algebra of each kind are: (ℤ, +, ×, ≤) has two binary operations
+# and a relation.
+KINDS = {
+	"endorelation": ("endorelation",), "unary": ("unary",), "binary": ("binary",), "nary": ("nary",),
+	"pair": ("binary", "binary"),
+	"operation-order": ("binary", "endorelation"),
+	"pair-order": ("binary", "binary", "endorelation"),
+}
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 STATUS = {"o": "holds", "x": "fails", "~": "partial", "?": "unknown", "-": "not-applicable"}
 
@@ -27,7 +33,8 @@ class DataError(Exception):
 @dataclass(frozen=True)
 class Rule:
 	"""A clause: when every literal of `premises` is true, so is `conclusion`.
-	A literal is (property, truth value); property is "slug", "1.slug" or "2.slug"."""
+	A literal is (property, truth value); property is "slug", or "1.slug" when it is about
+	the first operation only, "12.slug" when it is about the first two: see part()."""
 	id: str
 	premises: tuple[tuple[str, bool], ...]
 	conclusion: tuple[str, bool]
@@ -61,6 +68,26 @@ def snake(slug: str) -> str:
 	return slug.replace("-", "_")
 
 
+def part(kind: str, prop: str) -> tuple[str, tuple[int, ...] | None, str]:
+	"""What "2.monoid" is about, in an algebra of this kind: the kind of the smaller algebra, the
+	operations that it is made of (or None, for all of them), and the property."""
+	numbers, dot, slug = prop.partition(".")
+	if not dot:
+		return kind, None, prop
+	positions = tuple(int(n) - 1 for n in numbers)
+	signature = tuple(KINDS[kind][i] for i in positions if i < len(KINDS[kind]))
+	target = next((k for k, s in KINDS.items() if s == signature and len(signature) == len(positions)), None)
+	if target is None:
+		raise DataError(f"{prop!r}: {numbers} does not stand for operations of the {kind} kind")
+	return target, positions, slug
+
+
+def part_of(algebra: dict, kind: str, positions: tuple[int, ...] | None) -> str:
+	"""The name of that smaller algebra."""
+	names = [o.split("/")[1] for i, o in enumerate(algebra["operations"]) if positions is None or i in positions]
+	return f"{kind}/{algebra['structure']}/{'-'.join(names)}"
+
+
 def parse_literal(text: str) -> tuple[str, bool]:
 	text = text.strip()
 	return (text[1:].strip(), False) if text.startswith("!") else (text, True)
@@ -70,7 +97,9 @@ def rule_name(text: str) -> str:
 	"""The name of the theorem that proves a rule."""
 	def name(literal: str) -> str:
 		prop, value = parse_literal(literal)
-		prop = prop.replace("1.", "first-").replace("2.", "second-")
+		numbers, dot, slug = prop.partition(".")
+		if dot:
+			prop = "-".join([("first", "second", "third")[int(n) - 1] for n in numbers] + [slug])
 		return ("" if value else "not_") + snake(prop)
 	premises, conclusion = text.split("=>")
 	return "_and_".join(map(name, premises.split("&"))) + "_imp_" + name(conclusion)
@@ -145,27 +174,25 @@ def add_algebra(catalogue: Catalogue, key: str, entry: dict, where: str) -> None
 		raise DataError(f"{where}: {key!r} is not kind/structure/operation")
 	kind, structure, operation = parts
 	names = entry.get("operations", [operation])
-	if len(names) != KINDS[kind] or (kind == "pair" and "-".join(names) != operation):
-		raise DataError(f"{where}: {key!r} needs operations = [first, second], joined in its name")
+	if len(names) != len(KINDS[kind]) or "-".join(names) != operation:
+		raise DataError(f"{where}: {key!r} needs a list of {len(KINDS[kind])} operations, joined in its name")
 	if structure not in catalogue.structures:
 		raise DataError(f"{where}: unknown structure {structure!r}")
-	operation_kind = "binary" if kind == "pair" else kind
-	keys = [f"{operation_kind}/{name}" for name in names]
+	keys = [f"{sort}/{name}" for sort, name in zip(KINDS[kind], names)]
 	for name in keys:
 		if name not in catalogue.operations:
 			raise DataError(f"{where}: unknown operation {name!r}")
 	known = catalogue.algebras.setdefault(key, {"kind": kind, "structure": structure, "operations": keys})
 	known.update({k: v for k, v in entry.items() if k != "operations"})
-	if kind == "pair":
-		# its two halves exist as algebras in their own right
-		for name in names:
-			add_algebra(catalogue, f"binary/{structure}/{name}", {}, where)
+	# its parts exist as algebras in their own right: of (ℤ, +, ×, ≤), (ℤ, +), (ℤ, +, ×) and (ℤ, +, ≤)
+	parts = {"pair": ("1", "2"), "operation-order": ("1", "2"), "pair-order": ("12", "13")}
+	for numbers in parts.get(kind, ()):
+		target, positions, _ = part(kind, f"{numbers}.")
+		add_algebra(catalogue, part_of(known, target, positions), {"operations": [names[i] for i in positions]}, where)
 
 
 def check_literal(catalogue: Catalogue, kind: str, prop: str, where: str) -> None:
-	target = kind
-	if prop[:2] in ("1.", "2.") and kind == "pair":
-		target, prop = "binary", prop[2:]
+	target, _, prop = part(kind, prop)
 	if f"{target}/{prop}" not in catalogue.properties:
 		raise DataError(f"data/{where}: unknown {target} property {prop!r}")
 

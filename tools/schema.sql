@@ -38,11 +38,11 @@ CREATE TABLE operation (
 	UNIQUE (kind, slug)
 );
 
--- A structure together with its operation(s): (ℕ, +), (ℤ, +, ×). Properties are about these.
+-- A structure together with its operation(s): (ℕ, +), (ℤ, +, ×, ≤). Properties are about these.
 CREATE TABLE algebra (
 	id           INTEGER PRIMARY KEY,
 	slug         TEXT NOT NULL UNIQUE,   -- "binary/nat/add"
-	kind         TEXT NOT NULL CHECK (kind IN ('endorelation', 'unary', 'binary', 'nary', 'pair')),
+	kind         TEXT NOT NULL CHECK (kind IN ('endorelation', 'unary', 'binary', 'nary', 'pair', 'operation-order', 'pair-order')),
 	structure_id INTEGER NOT NULL REFERENCES structure,
 	symbol       TEXT NOT NULL,          -- "(ℕ, +)"
 	note         TEXT
@@ -51,7 +51,7 @@ CREATE INDEX algebra_by_structure ON algebra (structure_id);
 
 CREATE TABLE algebra_operation (
 	algebra_id   INTEGER NOT NULL REFERENCES algebra,
-	position     INTEGER NOT NULL,       -- 1, or 1 and 2 for a pair
+	position     INTEGER NOT NULL,       -- 1, 2 for a pair…
 	operation_id INTEGER NOT NULL REFERENCES operation,
 	PRIMARY KEY (algebra_id, position)
 ) WITHOUT ROWID;
@@ -67,7 +67,7 @@ CREATE TABLE algebra_expression (
 
 CREATE TABLE property (
 	id          INTEGER PRIMARY KEY,
-	kind        TEXT NOT NULL CHECK (kind IN ('endorelation', 'unary', 'binary', 'nary', 'pair')),
+	kind        TEXT NOT NULL CHECK (kind IN ('endorelation', 'unary', 'binary', 'nary', 'pair', 'operation-order', 'pair-order')),
 	slug        TEXT NOT NULL,
 	name        TEXT NOT NULL,
 	description TEXT,
