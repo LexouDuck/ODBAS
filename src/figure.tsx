@@ -1,7 +1,7 @@
 import type { Kind } from "./model";
 import { Sym } from "./ui";
 
-// What an operation looks like: its truth table, or its curve.
+// What an operation looks like: its table of results, its arrows, or its curve.
 
 /** `values` are the results for (T,T), (T,F), (F,T), (F,F), or for T and F. */
 export function TruthTable({ values, symbol }: { values: string; symbol: string }) {
@@ -19,6 +19,46 @@ export function TruthTable({ values, symbol }: { values: string; symbol: string 
 				))}
 			</tbody>
 		</table>
+	);
+}
+
+/** The results of an operation on a few elements, as a line for each a, with a word for each b. */
+export function CayleyTable({ rows, elements, symbol }: { rows: string; elements: string; symbol: string }) {
+	const names = elements.split(" ");
+	return (
+		<table className="cayley">
+			<thead><tr><th scope="col"><Sym>a {symbol} b</Sym></th>{names.map((b) => <th key={b} scope="col">{b}</th>)}</tr></thead>
+			<tbody>
+				{rows.split("\n").map((row, i) => (
+					<tr key={names[i]}>
+						<th scope="row">{names[i]}</th>
+						{row.split(" ").map((value, j) => <td key={names[j]}>{value}</td>)}
+					</tr>
+				))}
+			</tbody>
+		</table>
+	);
+}
+
+/** A relation on a few elements: an arrow goes from a to b when they are related. */
+export function Graph({ rows, elements, name }: { rows: string; elements: string; name: string }) {
+	const names = elements.split(" "), related = rows.split("\n").map((row) => row.split(" ").map((value) => value === "T"));
+	const place = names.map((_, i) => {
+		const angle = 2 * Math.PI * i / names.length - Math.PI / 2;
+		return { x: 120 * Math.cos(angle), y: 105 * Math.sin(angle) };
+	});
+	return (
+		<svg className="graph" viewBox="-170 -130 340 250" role="img" aria-label={`Arrows between the related elements: ${name}`}>
+			<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" /></marker></defs>
+			{related.flatMap((row, i) => row.map((is, j) => {
+				if (!is || i === j) return null;
+				// from the edge of one name to the edge of the other
+				const [p, q] = [place[i], place[j]], dx = q.x - p.x, dy = q.y - p.y;
+				const gap = 1 / Math.hypot(dx / 38, dy / 17);
+				return <line key={`${i} ${j}`} x1={p.x + dx * gap} y1={p.y + dy * gap} x2={q.x - dx * gap} y2={q.y - dy * gap} markerEnd="url(#arrow)" />;
+			}))}
+			{names.map((element, i) => <text key={element} x={place[i].x} y={place[i].y} textAnchor="middle" dominantBaseline="central">{element}</text>)}
+		</svg>
 	);
 }
 

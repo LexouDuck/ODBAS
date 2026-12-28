@@ -89,7 +89,7 @@ export function Definition({ kind, definition, variables, context, structure = "
 	const parts = definition.split(/( ∧ | ∨ |¬|\(S,[^()]*\) )/).map((part, i) => {
 		if (i % 2) about = part.startsWith("(") ? partOf(kind, part.slice(3, -2).split(",").map((sign) => KINDS[kind].signs.indexOf(sign))).kind : kind;
 		const plain = (name: string) => name.replaceAll("-", " ");
-		const named = i % 2 || !/^[a-z -]{3,}$/.test(part) ? undefined
+		const named = i % 2 || !/^[A-Za-z -]{3,}$/.test(part) ? undefined
 			: properties?.find((p) => p.kind === about && [p.name, ...p.aliases?.split(", ") ?? []].some((name) => plain(name) === plain(part)));
 		return <span key={i}>{named ? <a href={link(named.kind, named.slug)} title={spoken(named) ?? undefined}>{part}</a> : say(part)}</span>;
 	});

@@ -19,7 +19,7 @@ export function OperationsPage({ kind }: { kind: Kind }) {
 		<main>
 			<KindTabs page="operations" kind={kind} kinds={SINGLE} />
 			{!rows ? <Loading /> : (
-				<table className="list">
+				<table className="list described">
 					<thead><tr><th scope="col" /><th scope="col">Name</th><th scope="col">Description</th><th scope="col">Structures</th></tr></thead>
 					<tbody>
 						{rows.map((o) => (

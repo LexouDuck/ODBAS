@@ -1,10 +1,10 @@
 import { useQuery } from "../db";
 import { ALIASES, KINDS, LANGUAGE, type Assertion, type Kind, type Language, type Property } from "../model";
 import { href } from "../router";
-import { Curve, TruthTable } from "../figure";
+import { CayleyTable, Curve, Graph, TruthTable } from "../figure";
 import { algebraHref, Aliases, article, EvidenceTag, Loading, lower, Mark, Missing, Sym, Wikipedia } from "../ui";
 
-interface Head { id: number; symbol: string; kind: Kind; note: string | null; truth_table: string | null; structure: string; structure_name: string }
+interface Head { id: number; symbol: string; kind: Kind; note: string | null; truth_table: string | null; cayley_table: string | null; elements: string; structure: string; structure_name: string }
 interface Operation { slug: string; kind: Kind; name: string; symbol: string; description: string | null; wikipedia: string | null }
 type Row = Property & Partial<Assertion> & { composite: number };
 
@@ -16,7 +16,7 @@ const GROUPS: [string, (r: Row) => boolean][] = [
 
 export function AlgebraPage({ slug }: { slug: string }) {
 	const heads = useQuery<Head>(
-		`SELECT a.id, a.symbol, a.kind, a.note, a.truth_table, s.slug AS structure, s.name AS structure_name
+		`SELECT a.id, a.symbol, a.kind, a.note, a.truth_table, a.cayley_table, s.elements, s.slug AS structure, s.name AS structure_name
 		 FROM algebra a JOIN structure s ON s.id = a.structure_id WHERE a.slug = ?`, [slug]);
 	const operations = useQuery<Operation>(
 		`SELECT o.slug, o.kind, o.name, o.symbol, o.description, o.wikipedia FROM algebra a JOIN algebra_operation ao ON ao.algebra_id = a.id
@@ -40,6 +40,9 @@ export function AlgebraPage({ slug }: { slug: string }) {
 				</p>
 				{operations.map((o) => o.description && <p key={o.slug} className={operations.length === 1 ? "lead" : ""}>{operations.length > 1 && <Sym>{o.symbol}: </Sym>}{o.description}</p>)}
 				{head.truth_table && <TruthTable values={head.truth_table} symbol={operations[0].symbol} />}
+				{head.cayley_table && (head.kind === "endorelation"
+					? <Graph rows={head.cayley_table} elements={head.elements} name={head.symbol} />
+					: <CayleyTable rows={head.cayley_table} elements={head.elements} symbol={operations[0].symbol} />)}
 				<Curve kind={head.kind} structure={head.structure} operation={operations[0].slug} name={head.symbol} />
 				{rows.some((r) => r.slug === "closed" && (r.status === "fails" || r.status === "partial")) && (
 					<p>It is not defined everywhere. What follows is about the elements for which it is.</p>

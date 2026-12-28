@@ -4,6 +4,8 @@
 #                  holds for it if it holds for all of them, and otherwise fails.
 # lean_parameters  the same, as binders in Lean.
 # lean_imports     the Mathlib modules that define it in Lean.
+# elements         all of them, when there are few enough for a table of the operation.
+# lean_elements    what comes before their names in Lean.
 # "todo" marks an entry whose meaning still needs confirming.
 
 [empty]
@@ -488,3 +490,25 @@ cardinality = "2^ℵ₀"
 cardinality_class = "continuum"
 parameters = ["i₁, …, iₙ ≥ 1"]
 wikipedia = "Tensor"
+
+[rps]
+symbol = "RPS"
+name = "Hands of rock paper scissors"
+kind = "set"
+description = "The three hands of the game: rock crushes scissors, scissors cut paper, and paper covers rock. Each beats one other and loses to one other."
+cardinality = "3"
+cardinality_class = "finite"
+elements = ["rock", "paper", "scissors"]
+lean_elements = "Odbas.Hand."
+wikipedia = "Rock paper scissors"
+
+[rpsls]
+symbol = "RPSLS"
+name = "Hands of rock paper scissors Spock lizard"
+kind = "set"
+description = "The five hands of the game that Sam Kass and Karen Bryla made from rock paper scissors, to have fewer ties. Each beats two others and loses to two others: scissors cut paper, paper covers rock, rock crushes lizard, lizard poisons Spock, Spock smashes scissors, scissors decapitate lizard, lizard eats paper, paper disproves Spock, Spock vaporizes rock, rock crushes scissors."
+cardinality = "5"
+cardinality_class = "finite"
+elements = ["rock", "paper", "scissors", "Spock", "lizard"]
+lean_elements = "Odbas.Hand5."
+wikipedia = "Rock paper scissors"

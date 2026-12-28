@@ -294,6 +294,7 @@ def build(target: Path) -> None:
 	for number, (slug, entry) in enumerate(catalogue.structures.items(), 1):
 		structure_id[slug] = number
 		insert("structure", {"id": number, "slug": slug, "kind": entry.get("kind", "set"),
+			"elements": " ".join(entry.get("elements", [])),
 			**common(entry, "symbol", "name", "description", "cardinality", "cardinality_class", "wikipedia", "mathworld")})
 		aliases("structure_id", number, entry)
 	for number, (key, entry) in enumerate(catalogue.operations.items(), 1):
@@ -317,7 +318,8 @@ def build(target: Path) -> None:
 		algebra_id[key] = number
 		signs = [catalogue.operations[o]["symbol"] for o in entry["operations"]]
 		insert("algebra", {"id": number, "slug": key, "kind": entry["kind"], "structure_id": structure_id[entry["structure"]],
-			"symbol": f"({', '.join([catalogue.structures[entry['structure']]['symbol'], *signs])})", **common(entry, "truth_table", "note")})
+			"symbol": f"({', '.join([catalogue.structures[entry['structure']]['symbol'], *signs])})", "cayley_table": "\n".join(entry.get("cayley_table", [])),
+			**common(entry, "truth_table", "note")})
 		for position, operation in enumerate(entry["operations"], 1):
 			insert("algebra_operation", {"algebra_id": number, "position": position, "operation_id": operation_id[operation]})
 		for language in ("lean", "rocq", "agda"):

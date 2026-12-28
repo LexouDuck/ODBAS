@@ -1,0 +1,51 @@
+import Odbas
+
+/-! (RPS, beats) -/
+
+namespace endorelation.rps.beats
+open Odbas Odbas.Endorelation
+
+theorem universal : ¬ Universal (Odbas.rel Odbas.Hand.beats) := by decide
+theorem empty : ¬ Endorelation.Empty (Odbas.rel Odbas.Hand.beats) := by decide
+theorem identity : ¬ Identity (Odbas.rel Odbas.Hand.beats) := by decide
+theorem anti_identity : ¬ AntiIdentity (Odbas.rel Odbas.Hand.beats) := by decide
+theorem reflexive : ¬ Reflexive (Odbas.rel Odbas.Hand.beats) := by decide
+theorem anti_reflexive : AntiReflexive (Odbas.rel Odbas.Hand.beats) := by decide
+theorem coreflexive : ¬ Coreflexive (Odbas.rel Odbas.Hand.beats) := by decide
+theorem anti_coreflexive : AntiCoreflexive (Odbas.rel Odbas.Hand.beats) := by decide
+theorem left_quasi_reflexive : ¬ LeftQuasiReflexive (Odbas.rel Odbas.Hand.beats) := by decide
+theorem right_quasi_reflexive : ¬ RightQuasiReflexive (Odbas.rel Odbas.Hand.beats) := by decide
+theorem symmetric : ¬ Symmetric (Odbas.rel Odbas.Hand.beats) := by decide
+theorem asymmetric : Asymmetric (Odbas.rel Odbas.Hand.beats) := by decide
+theorem anti_symmetric : AntiSymmetric (Odbas.rel Odbas.Hand.beats) := by decide
+theorem anti_asymmetric : AntiAsymmetric (Odbas.rel Odbas.Hand.beats) := by decide
+theorem transitive : ¬ Transitive (Odbas.rel Odbas.Hand.beats) := by decide
+theorem anti_transitive : AntiTransitive (Odbas.rel Odbas.Hand.beats) := by decide
+theorem cotransitive : ¬ Cotransitive (Odbas.rel Odbas.Hand.beats) := by decide
+theorem quasi_transitive : ¬ QuasiTransitive (Odbas.rel Odbas.Hand.beats) := by decide
+theorem transitivity_of_incomparability : TransitivityOfIncomparability (Odbas.rel Odbas.Hand.beats) :=
+  by decide
+theorem left_total : LeftTotal (Odbas.rel Odbas.Hand.beats) := by decide
+theorem right_total : RightTotal (Odbas.rel Odbas.Hand.beats) := by decide
+theorem left_unique : LeftUnique (Odbas.rel Odbas.Hand.beats) := by decide
+theorem right_unique : RightUnique (Odbas.rel Odbas.Hand.beats) := by decide
+theorem left_euclidean : ¬ LeftEuclidean (Odbas.rel Odbas.Hand.beats) := by decide
+theorem right_euclidean : ¬ RightEuclidean (Odbas.rel Odbas.Hand.beats) := by decide
+theorem downward_directed : ¬ DownwardDirected (Odbas.rel Odbas.Hand.beats) := by decide
+theorem dense : ¬ Dense (Odbas.rel Odbas.Hand.beats) := by decide
+theorem complete : Complete (Odbas.rel Odbas.Hand.beats) := by decide
+theorem comparable : ¬ Comparable (Odbas.rel Odbas.Hand.beats) := by decide
+theorem incomparable : ¬ Incomparable (Odbas.rel Odbas.Hand.beats) := by decide
+theorem trichotomous : Trichotomous (Odbas.rel Odbas.Hand.beats) := by decide
+theorem ferrers : ¬ Ferrers (Odbas.rel Odbas.Hand.beats) := by decide
+theorem semitransitive : ¬ Semitransitive (Odbas.rel Odbas.Hand.beats) := by decide
+theorem has_least : ¬ HasLeast (Odbas.rel Odbas.Hand.beats) := by decide
+theorem has_greatest : ¬ HasGreatest (Odbas.rel Odbas.Hand.beats) := by decide
+
+/-- Among all hands, there is none that no other beats. -/
+theorem well_founded : ¬ Endorelation.WellFounded (Odbas.rel Odbas.Hand.beats) := fun h =>
+  have ⟨m, _, n⟩ := h (fun _ => True) ⟨.rock, trivial⟩
+  have none : ¬ ∃ m, ∀ n, ¬ Odbas.rel Odbas.Hand.beats n m := by decide
+  none ⟨m, fun x => n x trivial⟩
+
+end endorelation.rps.beats

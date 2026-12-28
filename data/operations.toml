@@ -220,6 +220,11 @@ symbol = "≏"
 name = "≏"
 todo = "Meaning of ≏?"
 
+[endorelation.beats]
+symbol = "beats"
+name = "Beats"
+description = "a wins against b. It goes around in circles: rock beats scissors, which beat paper, which beats rock. No hand is the best."
+
 [unary.empty]
 symbol = "∅"
 name = "Empty function"
@@ -741,6 +746,12 @@ name = "Matrix multiplication"
 description = "The entry in row i and column j of the result combines row i of a with column j of b: the products of their entries, added together. It amounts to applying the linear function b, then a. Elsewhere, ⊗ often means the tensor product."
 todo = "The product of two m×n matrices exists only when m = n, so (ℝᵐˣⁿ, ⊗) is not closed: add the square matrices ℝⁿˣⁿ? And what is the product of vectors, or of tensors?"
 wikipedia = "Matrix multiplication"
+
+[binary.vs]
+symbol = "vs"
+name = "Versus"
+aliases = ["Winner"]
+description = "The winner of the two hands. When both are the same, it is that one. It is commutative but not associative: (rock vs paper) vs scissors is scissors, but rock vs (paper vs scissors) is rock."
 
 [nary.empty]
 symbol = "∅"

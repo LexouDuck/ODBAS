@@ -20,7 +20,8 @@ CREATE TABLE structure (
 	cardinality       TEXT,           -- as written: "2", "ℵ₀", "2^ℵ₀", "n!"
 	cardinality_class TEXT CHECK (cardinality_class IN ('finite', 'countable', 'continuum', 'larger', 'proper-class')),
 	wikipedia         TEXT,           -- page title
-	mathworld         TEXT            -- page name
+	mathworld         TEXT,           -- page name
+	elements          TEXT            -- when there are few: "rock paper scissors"
 );
 
 -- An operation or relation in the abstract: addition, divisibility…
@@ -44,6 +45,7 @@ CREATE TABLE algebra (
 	structure_id INTEGER NOT NULL REFERENCES structure,
 	symbol       TEXT NOT NULL,          -- "(ℕ, +)"
 	truth_table  TEXT,                   -- "TFFF": its values for (T,T), (T,F), (F,T), (F,F), on 𝔹
+	cayley_table TEXT,                   -- its values: a line for each a, with a word for each b
 	note         TEXT
 );
 CREATE INDEX algebra_by_structure ON algebra (structure_id);
