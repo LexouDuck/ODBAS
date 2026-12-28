@@ -1,4 +1,5 @@
 import Mathlib.Data.ZMod.Basic
+import Odbas.Finite
 import Odbas.Generic
 
 /-! (ℤ/nℤ, +) -/
@@ -50,5 +51,7 @@ theorem left_unar :
 theorem left_autodistributive :
     ¬ ∀ (n : ℕ) [NeZero n], Binary.LeftAutodistributive ((· + ·) : ZMod n → ZMod n → ZMod n) :=
   fun h => absurd (h 3) (by decide)
+
+theorem periodic : Binary.Periodic ((· + ·) : ZMod n → ZMod n → ZMod n) := Finite.add_periodic
 
 end binary.zmod.add

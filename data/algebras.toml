@@ -332,6 +332,10 @@ operations = ["add", "mul"]
 operations = ["add", "mul"]
 lean = "((· + ·) : ZMod p → ZMod p → ZMod p) (· * ·)"
 
+["pair/fq/add-mul"]
+operations = ["add", "mul"]
+lean = "((· + ·) : F → F → F) (· * ·)"
+
 ["pair/zmod/add-mul"]
 operations = ["add", "mul"]
 lean = "((· + ·) : ZMod n → ZMod n → ZMod n) (· * ·)"
@@ -404,6 +408,15 @@ lean = "((· - ·) : ZMod p → ZMod p → ZMod p)"
 
 ["binary/fp/mul"]
 lean = "((· * ·) : ZMod p → ZMod p → ZMod p)"
+
+["binary/fq/add"]
+lean = "((· + ·) : F → F → F)"
+
+["binary/fq/sub"]
+lean = "((· - ·) : F → F → F)"
+
+["binary/fq/mul"]
+lean = "((· * ·) : F → F → F)"
 
 ["binary/padic-int/add"]
 lean = "((· + ·) : PadicInt p → PadicInt p → PadicInt p)"

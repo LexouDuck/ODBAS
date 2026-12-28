@@ -119,6 +119,7 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .definition { margin-bottom: .75rem; padding: .625rem 0; border-block: 1px solid var(--rule); font-size: 1.1875rem; overflow-wrap: anywhere; }
 .definition p { margin: 0; }
 .definition .context { font-size: 1rem; color: var(--soft); }
+.math sub { font-size: .7em; line-height: 0; }
 /* what belongs to this algebra: tells the ⇒ of (𝔹, ⇒) from "implies" */
 .definition b { font-weight: inherit; color: var(--link); }
 .hint { color: var(--soft); }

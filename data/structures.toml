@@ -63,6 +63,19 @@ lean_parameters = "(p : ℕ) [Fact p.Prime]"
 wikipedia = "Finite field"
 lean_imports = ["Mathlib.Algebra.Field.ZMod"]
 
+[fq]
+symbol = "𝔽_q"
+name = "Finite field"
+notations = ["GF(q)"]
+kind = "set"
+description = "The field with q elements. There is exactly one, up to the names of its elements, when q is a power pᵏ of a prime number, and none otherwise. For k = 1 it is 𝔽ₚ, but for k > 1 it is not ℤ/qℤ: 𝔽₄ is made of 0, 1, x and x + 1, where 1 + 1 = 0 and x² = x + 1. A property holds here when it does for every q."
+cardinality = "q"
+cardinality_class = "finite"
+parameters = ["q = pᵏ, p prime, k ≥ 1"]
+lean_parameters = "(F : Type) [Field F] [Finite F]"
+wikipedia = "Finite field"
+lean_imports = ["Mathlib.Algebra.Field.ZMod"]
+
 [zmod]
 symbol = "ℤ/nℤ"
 name = "Integers modulo n"

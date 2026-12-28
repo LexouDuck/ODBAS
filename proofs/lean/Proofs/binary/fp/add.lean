@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Field.ZMod
+import Odbas.Finite
 import Odbas.Generic
 
 /-! (𝔽ₚ, +) -/
@@ -46,5 +47,7 @@ theorem left_unar : ¬ Binary.LeftUnar ((· + ·) : ZMod p → ZMod p → ZMod p
 theorem left_autodistributive :
     ¬ Binary.LeftAutodistributive ((· + ·) : ZMod p → ZMod p → ZMod p) :=
   Generic.add_not_leftAutodistributive one_ne_zero
+
+theorem periodic : Binary.Periodic ((· + ·) : ZMod p → ZMod p → ZMod p) := Finite.add_periodic
 
 end binary.fp.add
