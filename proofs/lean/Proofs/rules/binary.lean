@@ -43,6 +43,8 @@ theorem left_inversible_imp_unital :
     LeftInversible op → Unital op := fun ⟨_, n, _⟩ => unital_of op n
 theorem right_inversible_imp_unital :
     RightInversible op → Unital op := fun ⟨_, n, _⟩ => unital_of op n
+theorem periodic_imp_unital :
+    Periodic op → Unital op := fun ⟨_, n, _⟩ => unital_of op n
 
 theorem inversible_imp_weakly_inversible :
     Inversible op → WeaklyInversible op := fun ⟨e, n, h⟩ => ⟨e, .inl fun a => (n a).2, h⟩
@@ -137,6 +139,19 @@ theorem associative_and_unital_and_unipotent_imp_commutative :
   have self a : op a a = e := (u a e).trans (n e).1
   have h : op (op a b) (op b a) = e := by rw [s, ← s b b a, self b, (n a).2, self a]
   rw [← (n (op a b)).1, ← self (op b a), ← s, h, (n _).2]
+
+theorem unital_and_unipotent_imp_periodic :
+    Unital op → Unipotent op → Periodic op := by
+  intro ⟨e, n, _⟩ u
+  exact ⟨e, n, fun a => ⟨1, (u a e).trans (n e).1⟩⟩
+theorem associative_and_periodic_imp_inversible :
+    Associative op → Periodic op → Inversible op := by
+  intro s ⟨e, n, h⟩
+  refine associative_and_left_inversible_imp_inversible op s ⟨e, n, fun a => ?_⟩
+  have ⟨k, hk⟩ := h a
+  match k, hk with
+  | 0, hk => have hk : a = e := hk; subst hk; exact ⟨a, (n a).1⟩
+  | k + 1, hk => exact ⟨power op a k, hk⟩
 
 theorem absorbant_imp_left_absorbant :
     Absorbant op → LeftAbsorbant op := by

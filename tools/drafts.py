@@ -16,6 +16,7 @@ NAMES = {
 	"absorbent": "absorbant", "left-absorbent": "left-absorbant", "left-absordent": "left-absorbant",
 	"right-absorbent": "right-absorbant", "jordan": "jordan-identity",
 	"left-autodistibutive": "left-autodistributive", "anticommutative-division": "anticommutative",
+	"nilpotent": "periodic",
 }
 
 

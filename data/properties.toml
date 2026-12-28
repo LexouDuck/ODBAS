@@ -397,10 +397,11 @@ wikipedia = "Idempotence"
 name = "unipotent"
 definition = "f(f(a)) = f(f(b))"
 
-[unary.nilpotent]
-name = "nilpotent"
-definition = "∃(n ∈ ℕ), fⁿ(a) = f(a)"
-todo = "fⁿ(a) = f(a) is not nilpotency (that would be fⁿ(a) = 0); it reads like \"f has finite order or index\"."
+[unary.potent]
+name = "potent"
+definition = "∃(n ∈ ℕ | n ≥ 2), fⁿ(a) = f(a)"
+note = "Was called nilpotent, which usually means that fⁿ is 0. Both idempotent and involutive functions are potent."
+todo = "Name to be confirmed, borrowed from the \"potent\" elements xⁿ = x of a ring."
 
 [unary.well-defined]
 name = "well-defined"
@@ -609,10 +610,14 @@ wikipedia = "Idempotence"
 name = "unipotent"
 definition = "a ○ a = b ○ b"
 
-[binary.nilpotent]
-name = "nilpotent"
-definition = "∃(n ∈ ℕ), aⁿ = e"
+[binary.periodic]
+name = "periodic"
+aliases = ["torsion"]
+definition = "∃(n ∈ ℕ*), aⁿ = e"
 where = { e = "the neutral element of ○" }
+requires = ["unital"]
+note = "Was called nilpotent, which usually means that aⁿ is a zero: an absorbing element, not the neutral one."
+wikipedia = "Torsion group"
 
 [binary.zeropotent]
 name = "zeropotent"

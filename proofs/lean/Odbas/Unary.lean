@@ -11,6 +11,9 @@ abbrev Identity : Prop := ∀ a, f a = a
 abbrev AntiIdentity : Prop := ∀ a, f a ≠ a
 abbrev Involutive : Prop := ∀ a, f (f a) = a
 abbrev Idempotent : Prop := ∀ a, f (f a) = f a
+/-- `power f a n` is `fⁿ(a)`. -/
+abbrev power (a : S) (n : Nat) : S := n.rec a fun _ x => f x
+abbrev Potent : Prop := ∀ a, ∃ n, power f a (n + 2) = f a
 abbrev Unipotent : Prop := ∀ a b, f (f a) = f (f b)
 abbrev WellDefined : Prop := ∀ a b, a = b → f a = f b
 abbrev Injective : Prop := ∀ a b, a ≠ b → f a ≠ f b
