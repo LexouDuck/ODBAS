@@ -216,6 +216,9 @@ lean = "(id : Nat → Nat)"
 ["unary/nat/succ"]
 lean = "Nat.succ"
 
+["unary/nat/factorial"]
+lean = "Odbas.Nat.factorial"
+
 ["unary/int/pos"]
 lean = "(id : Int → Int)"
 

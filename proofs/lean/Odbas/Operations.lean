@@ -26,4 +26,8 @@ abbrev Empty.op (a _ : Empty) : Empty := a
 abbrev Empty.rel (_ _ : Empty) : Prop := False
 abbrev Unit.op (_ _ : Unit) : Unit := ()
 
+def Nat.factorial : Nat → Nat
+  | 0 => 1
+  | n + 1 => (n + 1) * Nat.factorial n
+
 end Odbas
