@@ -1,6 +1,6 @@
 import { useQuery } from "../db";
 import { ALIASES, KINDS, LANGUAGE, sourceUrl, type Algebra, type Assertion, type Kind, type Language, type Property } from "../model";
-import { algebraHref, Aliases, Code, Definition, Loading, Mark, Missing, PropertyLink, Rule, Sym, Wikipedia } from "../ui";
+import { algebraHref, article, Aliases, Code, Definition, Loading, Mark, Missing, PropertyLink, Rule, Sym, Wikipedia } from "../ui";
 import { KindTabs } from "./TablePage";
 
 interface Details extends Property { description: string | null; definition: string | null; variables: string | null; context: string | null; wikipedia: string | null; requires: string | null; note: string | null; todo: string | null }
@@ -21,7 +21,7 @@ export function PropertiesPage({ kind }: { kind: Kind }) {
 					<tbody>
 						{rows.map((p) => (
 							<tr key={p.id}>
-								<td><PropertyLink {...p} /> <Aliases names={p.aliases} /></td><td><Sym>{p.variables && <span className="hint">∀ {p.variables} </span>}{p.definition}</Sym></td><td>{p.holds}</td><td>{p.fails}</td>
+								<td><PropertyLink {...p} /> <Aliases names={p.aliases} /></td><td><Sym>{p.variables && <span className="hint">∀ {p.variables}: </span>}{p.definition}</Sym></td><td>{p.holds}</td><td>{p.fails}</td>
 							</tr>
 						))}
 					</tbody>
@@ -53,9 +53,11 @@ function PropertyDetails({ p }: { p: Details }) {
 		<main>
 			<div className="title">
 				<h1>{p.name}</h1>
-				<p>A property of a {KINDS[p.kind].name}.</p>
-				{aliases && aliases.length > 0 && <p className="hint">Other names: {aliases.map((a) => a.value).join(", ")}</p>}
-				{p.description && <p>{p.description}</p>}
+				<p className="hint">
+					A property of {article(KINDS[p.kind].name)}.
+					{aliases && aliases.length > 0 && <> Other names: {aliases.map((a) => a.value).join(", ")}.</>}
+				</p>
+				{p.description && <p className="lead">{p.description}</p>}
 			</div>
 			{p.definition && <Definition {...p} definition={p.definition} />}
 			{p.requires && <p>It requires: <Rule text={p.requires} kind={p.kind} />.</p>}

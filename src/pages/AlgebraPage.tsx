@@ -1,10 +1,10 @@
 import { useQuery } from "../db";
 import { ALIASES, KINDS, LANGUAGE, type Assertion, type Kind, type Language, type Property } from "../model";
 import { href } from "../router";
-import { algebraHref, Aliases, EvidenceTag, Loading, Mark, Missing, Sym, Wikipedia } from "../ui";
+import { algebraHref, Aliases, article, EvidenceTag, Loading, lower, Mark, Missing, Sym, Wikipedia } from "../ui";
 
 interface Head { id: number; symbol: string; kind: Kind; note: string | null; structure: string; structure_name: string }
-interface Operation { name: string; symbol: string; description: string | null; wikipedia: string | null; todo: string | null }
+interface Operation { slug: string; kind: Kind; name: string; symbol: string; description: string | null; wikipedia: string | null; todo: string | null }
 type Row = Property & Partial<Assertion> & { composite: number };
 
 const GROUPS: [string, (r: Row) => boolean][] = [
@@ -18,7 +18,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 		`SELECT a.id, a.symbol, a.kind, a.note, s.slug AS structure, s.name AS structure_name
 		 FROM algebra a JOIN structure s ON s.id = a.structure_id WHERE a.slug = ?`, [slug]);
 	const operations = useQuery<Operation>(
-		`SELECT o.name, o.symbol, o.description, o.wikipedia, o.todo FROM algebra a JOIN algebra_operation ao ON ao.algebra_id = a.id
+		`SELECT o.slug, o.kind, o.name, o.symbol, o.description, o.wikipedia, o.todo FROM algebra a JOIN algebra_operation ao ON ao.algebra_id = a.id
 		 JOIN operation o ON o.id = ao.operation_id WHERE a.slug = ? ORDER BY ao.position`, [slug]);
 	const expressions = useQuery<{ language: Language; expression: string }>(
 		"SELECT e.language, e.expression FROM algebra a JOIN algebra_expression e ON e.algebra_id = a.id WHERE a.slug = ?", [slug]);
@@ -34,10 +34,11 @@ export function AlgebraPage({ slug }: { slug: string }) {
 		<main>
 			<div className="title">
 				<h1><Sym>{head.symbol}</Sym></h1>
-				<p>
-					{operations.map((o) => o.name).join(" and ")} on the <a href={href(`structure/${head.structure}`)}>{head.structure_name.toLowerCase()}</a>,
-					a {KINDS[head.kind].name}.
+				<p className="hint">
+					{operations.map((o, i) => <span key={o.slug}>{i > 0 && (i === operations.length - 1 ? " and " : ", ")}<a href={href(`operation/${o.kind}/${o.slug}`)}>{i ? lower(o.name) : o.name}</a></span>)}
+					{" "}on the <a href={href(`structure/${head.structure}`)}>{lower(head.structure_name)}</a>, {article(KINDS[head.kind].name)}.
 				</p>
+				{operations.map((o) => o.description && <p key={o.slug} className={operations.length === 1 ? "lead" : ""}>{operations.length > 1 && <Sym>{o.symbol}: </Sym>}{o.description}</p>)}
 				{rows.some((r) => r.slug === "closed" && (r.status === "fails" || r.status === "partial")) && (
 					<p>It is not defined everywhere. What follows is about the elements for which it is.</p>
 				)}

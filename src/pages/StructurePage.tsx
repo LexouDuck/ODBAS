@@ -44,7 +44,7 @@ export function StructurePage({ slug }: { slug: string }) {
 		<main>
 			<div className="title">
 				<h1><Sym>{s.symbol}</Sym> {s.name}</h1>
-				{s.description && <p>{s.description}</p>}
+				{s.description && <p className="lead">{s.description}</p>}
 				{s.todo && <p className="todo">To confirm: {s.todo}</p>}
 			</div>
 			<dl className="expressions">

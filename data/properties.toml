@@ -15,94 +15,115 @@
 
 [endorelation.universal]
 name = "universal"
+description = "Everything is related to everything."
 definition = "a ○ b"
 
 [endorelation.empty]
 name = "empty"
+description = "Nothing is related to anything."
 definition = "¬(a ○ b)"
 
 [endorelation.identity]
 name = "identity"
+description = "The relation is equality: each element is related to itself, and to nothing else."
 definition = "(a ○ b) ⇔ (a = b)"
 
 [endorelation.anti-identity]
 name = "anti-identity"
+description = "The relation is ≠: each element is related to all the others, and not to itself."
 definition = "(a ○ b) ⇔ (a ≠ b)"
 
 [endorelation.reflexive]
 name = "reflexive"
+description = "Every element is related to itself, as with = or ≤."
 definition = "(a ○ a)"
 wikipedia = "Reflexive relation"
 
 [endorelation.anti-reflexive]
 name = "anti-reflexive"
 aliases = ["irreflexive", "strict"]
+description = "No element is related to itself, as with ≠ or <. This says more than “not reflexive”, for which one such element is enough."
 definition = "¬(a ○ a)"
 
 [endorelation.coreflexive]
 name = "coreflexive"
+description = "Only an element and itself can be related. Contrary to equality, some elements may be related to nothing."
 definition = "(a ○ b) ⇒ (a = b)"
 
 [endorelation.anti-coreflexive]
 name = "anti-coreflexive"
+description = "Related elements are always different. It says the same as anti-reflexive, in other words."
 definition = "(a ○ b) ⇒ (a ≠ b)"
 
 [endorelation.quasi-reflexive]
 name = "quasi-reflexive"
+description = "Every element that is related to something is related to itself."
 definition = "(a ○ b) ⇒ (a ○ a) ∧ (b ○ b)"
 all_of = ["left-quasi-reflexive", "right-quasi-reflexive"]
 
 [endorelation.left-quasi-reflexive]
 name = "left-quasi-reflexive"
+description = "Every element that is related to something, on its left side, is related to itself."
 definition = "(a ○ b) ⇒ (a ○ a)"
 
 [endorelation.right-quasi-reflexive]
 name = "right-quasi-reflexive"
+description = "Every element that something is related to is related to itself."
 definition = "(a ○ b) ⇒ (b ○ b)"
 
 [endorelation.symmetric]
 name = "symmetric"
+description = "The relation goes both ways, as in “is a sibling of”."
 definition = "(a ○ b) ⇒ (b ○ a)"
 wikipedia = "Symmetric relation"
 
 [endorelation.asymmetric]
 name = "asymmetric"
+description = "The relation never goes both ways, as in “is a parent of” or <."
 definition = "(a ○ b) ⇒ ¬(b ○ a)"
 wikipedia = "Asymmetric relation"
 
 [endorelation.anti-symmetric]
 name = "anti-symmetric"
+description = "The relation goes both ways only between an element and itself, as with ≤. Two different elements can be related in one direction at most."
 definition = "(a ○ b) ∧ (b ○ a) ⇒ (a = b)"
 wikipedia = "Antisymmetric relation"
 
 [endorelation.anti-asymmetric]
 name = "anti-asymmetric"
+description = "The relation goes both ways only between different elements. It says the same as anti-reflexive: take a = b."
 definition = "(a ○ b) ∧ (b ○ a) ⇒ (a ≠ b)"
 
 [endorelation.transitive]
 name = "transitive"
+description = "What is related through an intermediate is related directly: if a ≤ b and b ≤ c, then a ≤ c."
 definition = "(a ○ b) ∧ (b ○ c) ⇒ (a ○ c)"
 wikipedia = "Transitive relation"
 
 [endorelation.anti-transitive]
 name = "anti-transitive"
+description = "What is related through an intermediate is never related directly, as in “is a parent of”: the parent of a parent is not a parent."
 definition = "(a ○ b) ∧ (b ○ c) ⇒ ¬(a ○ c)"
 
 [endorelation.cotransitive]
 name = "cotransitive"
+description = "When a is related to c, any third element is related to one of the two. It is the opposite of transitive: a relation is cotransitive when its negation is transitive."
 definition = "(a ○ c) ⇒ (a ○ b) ∨ (b ○ c)"
 
 [endorelation.quasi-transitive]
 name = "quasi-transitive"
+description = "Transitive where the relation goes one way only. Preferences are often like this: “at least as good as” may fail to be transitive while “strictly better” is."
 definition = "((a ○ b) ∧ (b ○ c)) ∧ (¬(b ○ a) ∧ ¬(c ○ b)) ⇒ ((a ○ c) ∧ ¬(c ○ a))"
 
 [endorelation.transitivity-of-incomparability]
 name = "transitivity of incomparability"
+description = "Being incomparable is transitive. It holds when the elements form levels, such as people ranked by age: two of the same level are incomparable."
 definition = "¬(a ○ b) ∧ ¬(b ○ a) ∧ ¬(b ○ c) ∧ ¬(c ○ b) ⇒ ¬(a ○ c) ∧ ¬(c ○ a)"
 note = "Was \"¬(a ○ b) ∧ ¬(b ○ c) ⇒ ¬(a ○ c)\", which is the contrapositive of cotransitive."
 
 [endorelation.well-founded]
 name = "well-founded"
+description = "There is no infinite descent a₂ ○ a₁, a₃ ○ a₂, a₄ ○ a₃… Every non-empty subset has an element which nothing of it precedes. This is what makes proofs by induction work."
 definition = "∀(Z ⊆ S | Z ≠ ∅), ∃(m ∈ Z), ∀(n ∈ Z), ¬(n ○ m)"
 note = "Was \"∃(m ∈ Z), ∀(n ∈ Z) (m ○ n)\", which says that every subset has a least element; that is now its own property."
 wikipedia = "Well-founded relation"
@@ -110,140 +131,168 @@ wikipedia = "Well-founded relation"
 [endorelation.left-total]
 name = "left-total"
 aliases = ["total", "serial"]
+description = "Every element is related to something."
 definition = "∃(x ∈ S), (a ○ x)"
 
 [endorelation.right-total]
 name = "right-total"
 aliases = ["surjective", "inverse serial"]
+description = "Something is related to every element."
 definition = "∃(x ∈ S), (x ○ a)"
 
 [endorelation.left-unique]
 name = "left-unique"
 aliases = ["injective"]
+description = "No two elements are related to the same one. For a function, this is being injective."
 definition = "(a ○ b) ∧ (c ○ b) ⇒ (a = c)"
 
 [endorelation.right-unique]
 name = "right-unique"
 aliases = ["univalent", "functional"]
+description = "Each element is related to one element at most, as a function gives one result at most."
 definition = "(a ○ b) ∧ (a ○ c) ⇒ (b = c)"
 
 [endorelation.left-euclidean]
 name = "left-euclidean"
+description = "Two elements that are related to the same one are related to each other."
 definition = "(b ○ a) ∧ (c ○ a) ⇒ (b ○ c)"
 wikipedia = "Euclidean relation"
 
 [endorelation.right-euclidean]
 name = "right-euclidean"
 aliases = ["euclidean"]
+description = "Two elements that the same one is related to are related to each other. Euclid's first axiom: things equal to the same thing are equal to each other."
 definition = "(a ○ b) ∧ (a ○ c) ⇒ (b ○ c)"
 wikipedia = "Euclidean relation"
 
 [endorelation.one-to-one]
 name = "one-to-one"
+description = "Each element is related to one at most, and each has one at most related to it."
 definition = "left-unique ∧ right-unique"
 all_of = ["left-unique", "right-unique"]
 
 [endorelation.one-to-many]
 name = "one-to-many"
+description = "An element can be related to several, but two elements are never related to the same one, as in “is the mother of”."
 definition = "left-unique ∧ ¬right-unique"
 all_of = ["left-unique", "!right-unique"]
 
 [endorelation.many-to-one]
 name = "many-to-one"
+description = "Two elements can be related to the same one, but each is related to one at most, as in “was born in”."
 definition = "¬left-unique ∧ right-unique"
 all_of = ["!left-unique", "right-unique"]
 
 [endorelation.many-to-many]
 name = "many-to-many"
+description = "An element can be related to several, and several can be related to it, as in “has read”."
 definition = "¬left-unique ∧ ¬right-unique"
 all_of = ["!left-unique", "!right-unique"]
 
 [endorelation.function]
 name = "function"
+description = "Each element is related to exactly one: its image."
 definition = "right-unique ∧ left-total"
 all_of = ["right-unique", "left-total"]
 
 [endorelation.injection]
 name = "injection"
+description = "A function which gives different results for different elements."
 definition = "function ∧ injective"
 all_of = ["function", "left-unique"]
 
 [endorelation.surjection]
 name = "surjection"
+description = "A function which reaches every element."
 definition = "function ∧ surjective"
 all_of = ["function", "right-total"]
 
 [endorelation.bijection]
 name = "bijection"
+description = "A function which reaches every element exactly once. It can be undone."
 definition = "function ∧ injective ∧ surjective"
 all_of = ["injection", "surjection"]
 wikipedia = "Bijection"
 
 [endorelation.downward-directed]
 name = "downward directed"
+description = "Any two elements have a common one that is related to both, such as a common divisor."
 definition = "∃(x ∈ S), (x ○ a) ∧ (x ○ b)"
 
 [endorelation.upward-closure]
 name = "upward closure"
+description = "A subset P which contains everything above its own elements."
 definition = "∀(p ∈ P), (a ○ p) ⇒ (p ∈ S)"
 
 [endorelation.dense]
 name = "dense"
+description = "Between two related elements there is always another, as with < on the rational numbers, and not on the integers."
 definition = "(a ○ b) ⇒ ∃(x ∈ S), (a ○ x) ∧ (x ○ b)"
 wikipedia = "Dense order"
 
 [endorelation.complete]
 name = "complete"
 aliases = ["connected"]
+description = "Any two different elements are related, in one direction or the other."
 definition = "(a ≠ b) ⇒ (a ○ b) ∨ (b ○ a)"
 
 [endorelation.comparable]
 name = "comparable"
 aliases = ["strongly connected"]
+description = "Any two elements are related, in one direction or the other. In particular, each is related to itself."
 definition = "(a ○ b) ∨ (b ○ a)"
 
 [endorelation.incomparable]
 name = "incomparable"
+description = "No two elements are related."
 definition = "¬((a ○ b) ∨ (b ○ a))"
 
 [endorelation.trichotomous]
 name = "trichotomous"
+description = "Of a ○ b, b ○ a and a = b, exactly one is true, as with < on numbers."
 definition = "(a ○ b) ⊻ (b ○ a) ⊻ (a = b)"
 todo = "x ⊻ y ⊻ z is also true when all three hold; read here as \"exactly one\"."
 
 [endorelation.compatible]
 name = "compatible"
+description = "Operations give related results from related elements, so that one can calculate with elements up to this relation."
 definition = "∀(n ∈ ℕ), ∀(μ ∈ Sⁿ→S), (a₁ ○ a'₁) ∧ … ∧ (aₙ ○ a'ₙ) ⇒ μ(a₁,…,aₙ) ○ μ(a'₁,…,a'ₙ)"
 variables = "a₁, …, aₙ, a'₁, …, a'ₙ"
 
 [endorelation.set-like]
 name = "set-like"
 aliases = ["local"]
+description = "The elements related to a given one are few enough to form a set. This only matters on proper classes."
 definition = "{x ∈ S | x ○ a} is a set, not a proper class"
 variables = "a"
 
 [endorelation.orderable]
 name = "orderable"
+description = "The relation never goes both ways."
 definition = "¬(a ○ b ∧ b ○ a)"
 todo = "Same formula as asymmetric."
 
 [endorelation.pseudo-antisymmetry]
 name = "pseudo-antisymmetry"
+description = "Two elements that are not related, either way, are equal."
 definition = "¬(a ○ b ∨ b ○ a) ⇒ a = b"
 todo = "Same formula as complete."
 
 [endorelation.semi-relatable-1]
 name = "semi-relatable 1"
+description = "Of two related pairs, some element of the first is always related to some element of the second."
 definition = "(a ○ b) ∧ (c ○ d) ⇒ (a ○ c) ∨ (a ○ d) ∨ (b ○ c) ∨ (b ○ d)"
 todo = "Name to be confirmed."
 
 [endorelation.semi-relatable-2]
 name = "semi-relatable 2"
+description = "Of three elements in a row, one at least is related to any fourth."
 definition = "(a ○ b ○ c) ⇒ (a ○ d) ∨ (b ○ d) ∨ (c ○ d)"
 todo = "(a ○ b ○ c) needs parentheses: a ○ b ∧ b ○ c?"
 
 [endorelation.has-increasing-pair]
 name = "has increasing pair"
+description = "In any infinite sequence, some element is related to a later one: the sequence cannot go down, or scatter, forever."
 definition = "∀(x₀,x₁,x₂,… ∈ S), ∃(i,j ∈ ℕ), (i < j) ∧ (xᵢ ○ xⱼ)"
 note = "Was \"∀(i,j ∈ ℕ) (i < j) ⇒ (xᵢ < xⱼ)\", which did not mention ○ and asked every pair to be increasing."
 todo = "Name to be confirmed."
@@ -251,6 +300,7 @@ todo = "Name to be confirmed."
 [endorelation.preorder]
 name = "preorder"
 aliases = ["quasi-order", "dependency"]
+description = "An order in which two different elements may be at the same place, as in “is not taller than”."
 definition = "reflexive ∧ transitive"
 all_of = ["reflexive", "transitive"]
 wikipedia = "Preorder"
@@ -258,6 +308,7 @@ wikipedia = "Preorder"
 [endorelation.lower-bounded]
 name = "lower-bounded"
 aliases = ["has least"]
+description = "A preorder with an element below all others."
 definition = "reflexive ∧ transitive ∧ has least element"
 all_of = ["preorder", "has-least"]
 note = "Was \"reflexive ∧ transitive ∧ right-total\"; right-total already follows from reflexive."
@@ -265,52 +316,61 @@ note = "Was \"reflexive ∧ transitive ∧ right-total\"; right-total already fo
 [endorelation.upper-bounded]
 name = "upper-bounded"
 aliases = ["has greatest"]
+description = "A preorder with an element above all others."
 definition = "reflexive ∧ transitive ∧ has greatest element"
 all_of = ["preorder", "has-greatest"]
 note = "Was \"reflexive ∧ transitive ∧ left-total\"; left-total already follows from reflexive."
 
 [endorelation.bounded]
 name = "bounded"
+description = "A preorder with an element below all others, and an element above all others."
 definition = "lower-bounded ∧ upper-bounded"
 all_of = ["lower-bounded", "upper-bounded"]
 
 [endorelation.equivalence]
 name = "equivalence"
+description = "Being the same from some point of view: having the same age, or the same remainder. It divides the set into classes."
 definition = "reflexive ∧ symmetric ∧ transitive"
 all_of = ["preorder", "symmetric"]
 wikipedia = "Equivalence relation"
 
 [endorelation.partial-equivalence]
 name = "partial equivalence"
+description = "An equivalence on some of the elements, where the others are related to nothing."
 definition = "symmetric ∧ transitive"
 all_of = ["symmetric", "transitive"]
 wikipedia = "Partial equivalence relation"
 
 [endorelation.tolerance]
 name = "tolerance"
+description = "Being close to one another, which contrary to an equivalence need not be transitive: small differences add up."
 definition = "reflexive ∧ symmetric ∧ compatible"
 all_of = ["reflexive", "symmetric", "compatible"]
 wikipedia = "Tolerance relation"
 
 [endorelation.congruence]
 name = "congruence"
+description = "An equivalence that operations respect, so that one can calculate with its classes, as with the integers modulo n."
 definition = "reflexive ∧ symmetric ∧ transitive ∧ compatible"
 all_of = ["equivalence", "compatible"]
 wikipedia = "Congruence relation"
 
 [endorelation.partial-order]
 name = "partial order"
+description = "An order where some elements may not be comparable, such as ⊆ or “divides”."
 definition = "reflexive ∧ anti-symmetric ∧ transitive"
 all_of = ["preorder", "anti-symmetric"]
 wikipedia = "Partially ordered set"
 
 [endorelation.strict-partial-order]
 name = "strict partial order"
+description = "A partial order where nothing comes before itself: < rather than ≤."
 definition = "irreflexive ∧ asymmetric ∧ transitive"
 all_of = ["anti-reflexive", "asymmetric", "transitive"]
 
 [endorelation.strict-weak-order]
 name = "strict weak order"
+description = "A ranking with ties, where tied elements are not related. This is what sorting algorithms ask of a comparison."
 definition = "irreflexive ∧ asymmetric ∧ transitive ∧ transitivity of incomparability"
 all_of = ["strict-partial-order", "transitivity-of-incomparability"]
 wikipedia = "Weak ordering"
@@ -318,6 +378,7 @@ wikipedia = "Weak ordering"
 [endorelation.strict-total-order]
 name = "strict total order"
 aliases = ["strict linear order"]
+description = "An order without ties, where nothing comes before itself, such as < on numbers."
 definition = "irreflexive ∧ asymmetric ∧ transitive ∧ complete"
 all_of = ["strict-partial-order", "complete"]
 wikipedia = "Total order"
@@ -325,6 +386,7 @@ wikipedia = "Total order"
 [endorelation.weak-order]
 name = "weak order"
 aliases = ["total preorder"]
+description = "A ranking with ties, where tied elements are related both ways."
 definition = "reflexive ∧ transitive ∧ comparable"
 all_of = ["preorder", "comparable"]
 wikipedia = "Weak ordering"
@@ -332,18 +394,21 @@ wikipedia = "Weak ordering"
 [endorelation.total-order]
 name = "total order"
 aliases = ["linear order"]
+description = "An order where any two elements can be compared, such as ≤ on numbers: the elements form a line."
 definition = "reflexive ∧ anti-symmetric ∧ transitive ∧ comparable"
 all_of = ["partial-order", "comparable"]
 wikipedia = "Total order"
 
 [endorelation.semiorder]
 name = "semiorder"
+description = "Comparison of quantities up to a margin of error: a comes before b when it is less by more than the margin."
 definition = "reflexive ∧ anti-symmetric ∧ transitive ∧ semi-relatable"
 todo = "A semiorder is irreflexive, so \"reflexive\" looks wrong here."
 wikipedia = "Semiorder"
 
 [endorelation.well-order]
 name = "well-order"
+description = "A total order where every non-empty subset has a least element, as ≤ on the natural numbers. ≤ on the integers is not one, as it goes down forever."
 definition = "total order ∧ every subset has a least element"
 all_of = ["total-order", "subsets-have-least"]
 note = "Was \"total order ∧ lower-bounded\", which [0;1] satisfies."
@@ -351,17 +416,20 @@ wikipedia = "Well-order"
 
 [endorelation.well-quasi-order]
 name = "well-quasi-order"
+description = "A preorder without infinite descent, nor infinitely many elements that are all incomparable."
 definition = "reflexive ∧ transitive ∧ has increasing pair"
 all_of = ["preorder", "has-increasing-pair"]
 wikipedia = "Well-quasi-ordering"
 
 [endorelation.well-partial-order]
 name = "well-partial-order"
+description = "A partial order without infinite descent, nor infinitely many elements that are all incomparable."
 definition = "partial order ∧ has increasing pair"
 all_of = ["partial-order", "has-increasing-pair"]
 
 [endorelation.prewellordering]
 name = "prewellordering"
+description = "A well-order with ties."
 definition = "reflexive ∧ transitive ∧ comparable ∧ every subset has a least element"
 all_of = ["weak-order", "subsets-have-least"]
 note = "Was the same formula as weak order."
@@ -369,75 +437,91 @@ wikipedia = "Prewellordering"
 
 [endorelation.has-least]
 name = "has least element"
+description = "Some element is related to all of them, as 0 for ≤ on the natural numbers."
 definition = "∃(m ∈ S), ∀(a ∈ S), (m ○ a)"
 
 [endorelation.has-greatest]
 name = "has greatest element"
+description = "All of the elements are related to some element, as 0 for “divides”."
 definition = "∃(m ∈ S), ∀(a ∈ S), (a ○ m)"
 
 [endorelation.subsets-have-least]
 name = "every subset has a least element"
+description = "Every non-empty subset has an element that is related to all of it."
 definition = "∀(Z ⊆ S | Z ≠ ∅), ∃(m ∈ Z), ∀(n ∈ Z), (m ○ n)"
 
 [unary.closed]
 name = "closed"
+description = "The function gives a result for every element of S, and this result is in S."
 definition = "∃(x ∈ S), f(a) = x"
 
 [unary.has-fixed-point]
 name = "has fixed point"
+description = "Some element is left as it is."
 definition = "∃(x ∈ S), f(x) = x"
 wikipedia = "Fixed point (mathematics)"
 
 [unary.identity]
 name = "identity"
+description = "The function leaves everything as it is."
 definition = "f(a) = a"
 
 [unary.anti-identity]
 name = "anti-identity"
+description = "The function leaves nothing as it is, as with n + 1."
 definition = "f(a) ≠ a"
 
 [unary.constant]
 name = "constant"
+description = "The function always gives the same result."
 definition = "f(a) = f(b)"
 wikipedia = "Constant function"
 
 [unary.involutive]
 name = "involutive"
 aliases = ["self-inverse"]
+description = "Applying the function twice undoes it, as with −x or a reflection in a mirror."
 definition = "f(f(a)) = a"
 wikipedia = "Involution (mathematics)"
 
 [unary.idempotent]
 name = "idempotent"
+description = "Applying the function twice does no more than applying it once, as with |x| or rounding."
 definition = "f(f(a)) = f(a)"
 wikipedia = "Idempotence"
 
 [unary.unipotent]
 name = "unipotent"
+description = "Applied twice, the function always gives the same result."
 definition = "f(f(a)) = f(f(b))"
 
 [unary.potent]
 name = "potent"
+description = "Applied again and again, the function comes back to its first result."
 definition = "∃(n ∈ ℕ | n ≥ 2), fⁿ(a) = f(a)"
 note = "Was called nilpotent, which usually means that fⁿ is 0. Both idempotent and involutive functions are potent."
 todo = "Name to be confirmed, borrowed from the \"potent\" elements xⁿ = x of a ring."
 
 [unary.well-defined]
 name = "well-defined"
+description = "Equal elements have equal images. This is part of what a function is; it only needs a proof when f is defined on classes, by way of representatives."
 definition = "a = b ⇒ f(a) = f(b)"
 
 [unary.injective]
 name = "injective"
+description = "Different elements have different images: nothing is lost, and the element can be found back from its image."
 definition = "a ≠ b ⇒ f(a) ≠ f(b)"
 wikipedia = "Injective function"
 
 [unary.surjective]
 name = "surjective"
+description = "Every element is the image of some element."
 definition = "∃(x ∈ S), f(x) = a"
 wikipedia = "Surjective function"
 
 [unary.bijective]
 name = "bijective"
+description = "Every element is the image of exactly one element, so the function can be undone."
 definition = "injective ∧ surjective"
 all_of = ["injective", "surjective"]
 wikipedia = "Bijection"
@@ -445,90 +529,107 @@ wikipedia = "Bijection"
 [unary.increasing]
 name = "increasing"
 aliases = ["weakly increasing"]
+description = "The function respects the order. It may stay level, as ⌊x⌋ does."
 definition = "a ≤ b ⇒ f(a) ≤ f(b)"
 where = { "≤" = "an order on S" }
 
 [unary.strictly-increasing]
 name = "strictly increasing"
+description = "The function respects the order and never stays level."
 definition = "a < b ⇒ f(a) < f(b)"
 where = { "<" = "a strict order on S" }
 
 [unary.decreasing]
 name = "decreasing"
 aliases = ["weakly decreasing"]
+description = "The function reverses the order. It may stay level."
 definition = "a ≤ b ⇒ f(a) ≥ f(b)"
 where = { "≤" = "an order on S" }
 
 [unary.strictly-decreasing]
 name = "strictly decreasing"
+description = "The function reverses the order and never stays level."
 definition = "a < b ⇒ f(a) > f(b)"
 where = { "<" = "a strict order on S" }
 
 [unary.monotonic]
 name = "monotonic"
 aliases = ["weakly monotonic"]
+description = "The function always goes in the same direction, up or down."
 definition = "increasing ∨ decreasing"
 any_of = ["increasing", "decreasing"]
 wikipedia = "Monotonic function"
 
 [unary.strictly-monotonic]
 name = "strictly monotonic"
+description = "The function always goes in the same direction, up or down, and never stays level."
 definition = "strictly increasing ∨ strictly decreasing"
 any_of = ["strictly-increasing", "strictly-decreasing"]
 
 [unary.continuous]
 name = "continuous"
+description = "A small enough change of x changes f(x) as little as one wants: the curve has no jumps."
 definition = "f ∈ C(S,S)"
 where = { "C(S,S)" = "the set of continuous functions from S to S, for a topology on S" }
 wikipedia = "Continuous function"
 
 [unary.differentiable]
 name = "differentiable"
+description = "The curve has a tangent at each point, which is not vertical."
 definition = "lim[x→a] (f(x) − f(a)) / (x − a) ∈ S"
 where = { lim = "the limit for a topology on S, which also has − and /" }
 wikipedia = "Differentiable function"
 
 [unary.continuously-differentiable]
 name = "continuously differentiable"
+description = "The curve has a tangent at each point, whose slope changes without jumps."
 definition = "f ∈ C¹(S,S)"
 where = { "C¹(S,S)" = "the set of functions from S to S with a continuous derivative" }
 
 [unary.vertically-asymptotic]
 name = "vertically asymptotic"
+description = "The curve goes to infinity along a vertical line, as 1/x does at 0."
 definition = "∃(a ∈ S), lim[x→a±] f(x) = ±∞"
 
 [unary.horizontally-asymptotic]
 name = "horizontally asymptotic"
+description = "Far away, the curve gets as close as one wants to a horizontal line, as arctan does."
 definition = "∃(y ∈ S), lim[x→±∞] f(x) = y"
 
 [unary.obliquely-asymptotic]
 name = "obliquely asymptotic"
+description = "Far away, the curve gets as close as one wants to a slanted line."
 definition = "∃(m,n ∈ S | m ≠ 0), lim[x→±∞] f(x) − (m·x + n) = 0"
 
 [binary.closed]
 name = "closed"
 aliases = ["total"]
+description = "The operation gives a result for any two elements of S, and this result is in S. Subtraction is closed on ℤ, but not on ℕ, where 2 − 3 has no result."
 definition = "∃(c ∈ S), a ○ b = c"
 
 [binary.unital]
 name = "unital"
 aliases = ["has neutral", "has identity"]
+description = "There is a neutral element, which changes nothing when it is combined with another: 0 for +, 1 for ×."
 definition = "∃!(e ∈ S), ∀(a ∈ S), a ○ e = a = e ○ a"
 wikipedia = "Identity element"
 
 [binary.left-unital]
 name = "left-unital"
 aliases = ["has left-identity"]
+description = "There is exactly one element that changes nothing when it is on the left."
 definition = "∃!(e ∈ S), ∀(a ∈ S), e ○ a = a"
 
 [binary.right-unital]
 name = "right-unital"
 aliases = ["has right-identity"]
+description = "There is exactly one element that changes nothing when it is on the right, as 0 in a − 0 = a."
 definition = "∃!(e ∈ S), ∀(a ∈ S), a ○ e = a"
 
 [binary.inversible]
 name = "inversible"
 aliases = ["has inverse", "invertible"]
+description = "Every element can be undone: some other brings it back to the neutral element, as −a does for + and 1/a for ×."
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e = a⁻¹ ○ a"
 where = { e = "the neutral element of ○" }
 requires = ["unital"]
@@ -538,6 +639,7 @@ wikipedia = "Inverse element"
 [binary.left-inversible]
 name = "left-inversible"
 aliases = ["has left-inverse", "left-invertible"]
+description = "For every element, some other on its left brings it back to the neutral element."
 definition = "∃(a⁻¹ ∈ S), a⁻¹ ○ a = e"
 where = { e = "the neutral element of ○" }
 requires = ["unital"]
@@ -545,6 +647,7 @@ requires = ["unital"]
 [binary.right-inversible]
 name = "right-inversible"
 aliases = ["has right-inverse", "right-invertible"]
+description = "For every element, some other on its right brings it back to the neutral element."
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e"
 where = { e = "the neutral element of ○" }
 requires = ["unital"]
@@ -552,41 +655,49 @@ requires = ["unital"]
 [binary.weakly-inversible]
 name = "weakly inversible"
 aliases = ["weakly invertible"]
+description = "As inversible, but the neutral element need only be neutral on one side. For subtraction, each number is its own inverse: a − a = 0, and a − 0 = a."
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e = a⁻¹ ○ a"
 where = { e = "an element that is neutral on at least one side" }
 todo = "Name to be confirmed: there is no usual one for this."
 
 [binary.cancellative]
 name = "cancellative"
+description = "What is common to two sides of an equation can be removed: from a + b = a + c follows b = c."
 definition = "(a ○ b = a ○ c ⇒ b = c) ∧ (b ○ a = c ○ a ⇒ b = c)"
 all_of = ["left-cancellative", "right-cancellative"]
 wikipedia = "Cancellation property"
 
 [binary.left-cancellative]
 name = "left-cancellative"
+description = "What is common on the left can be removed."
 definition = "a ○ b = a ○ c ⇒ b = c"
 
 [binary.right-cancellative]
 name = "right-cancellative"
+description = "What is common on the right can be removed."
 definition = "b ○ a = c ○ a ⇒ b = c"
 
 [binary.associative]
 name = "associative"
+description = "The parentheses do not matter, so one can write a ○ b ○ c. It is about which operation is done first; the elements stay in the same order."
 definition = "(a ○ b) ○ c = a ○ (b ○ c)"
 wikipedia = "Associative property"
 
 [binary.flexible]
 name = "flexible"
+description = "The parentheses do not matter between an element, another, and the first one again. This is a weak form of associative."
 definition = "(a ○ b) ○ a = a ○ (b ○ a)"
 wikipedia = "Flexible algebra"
 
 [binary.commutative]
 name = "commutative"
+description = "The order of the two elements does not matter."
 definition = "a ○ b = b ○ a"
 wikipedia = "Commutative property"
 
 [binary.anticommutative]
 name = "anticommutative"
+description = "Swapping the two elements gives the inverse of the result."
 definition = "a ○ b = (b ○ a)⁻¹"
 where = { "⁻¹" = "the inverse for ○" }
 requires = ["inversible"]
@@ -594,12 +705,14 @@ note = "With an inverse of its own, ○ must make every element its own inverse 
 
 [binary.left-anticommutative]
 name = "left-anticommutative"
+description = "Swapping the two elements gives the same result once b is replaced with its inverse. It only holds when each element is its own inverse."
 definition = "a ○ b = b⁻¹ ○ a"
 where = { "⁻¹" = "the inverse for ○" }
 requires = ["inversible"]
 
 [binary.right-anticommutative]
 name = "right-anticommutative"
+description = "Swapping the two elements gives the same result once a is replaced with its inverse. It only holds when each element is its own inverse."
 definition = "a ○ b = b ○ a⁻¹"
 where = { "⁻¹" = "the inverse for ○" }
 requires = ["inversible"]
@@ -607,31 +720,37 @@ requires = ["inversible"]
 [binary.absorbant]
 name = "absorbant"
 aliases = ["annihilant", "absorbing"]
+description = "There is an element that swallows all others, as 0 for ×."
 definition = "∃(z ∈ S), ∀(a ∈ S), a ○ z = z = z ○ a"
 wikipedia = "Absorbing element"
 
 [binary.left-absorbant]
 name = "left-absorbant"
 aliases = ["left-annihilant", "left-absorbing"]
+description = "There is an element that swallows whatever is on its right."
 definition = "∃(z ∈ S), ∀(a ∈ S), z ○ a = z"
 
 [binary.right-absorbant]
 name = "right-absorbant"
 aliases = ["right-annihilant", "right-absorbing"]
+description = "There is an element that swallows whatever is on its left."
 definition = "∃(z ∈ S), ∀(a ∈ S), a ○ z = z"
 
 [binary.idempotent]
 name = "idempotent"
+description = "Combining an element with itself changes nothing, as with min, max, ∩ or ∪."
 definition = "a ○ a = a"
 wikipedia = "Idempotence"
 
 [binary.unipotent]
 name = "unipotent"
+description = "Combining an element with itself always gives the same result, as a − a = 0."
 definition = "a ○ a = b ○ b"
 
 [binary.periodic]
 name = "periodic"
 aliases = ["torsion"]
+description = "Every element, combined with itself enough times, gives the neutral element, as when turning around a circle by a fraction of it."
 definition = "∃(n ∈ ℕ*), aⁿ = e"
 where = { e = "the neutral element of ○" }
 requires = ["unital"]
@@ -640,130 +759,157 @@ wikipedia = "Torsion group"
 
 [binary.zeropotent]
 name = "zeropotent"
+description = "The square of any element is absorbing."
 definition = "b ○ (a ○ a) = (a ○ a) = (a ○ a) ○ b"
 all_of = ["left-zeropotent", "right-zeropotent"]
 
 [binary.left-zeropotent]
 name = "left-zeropotent"
+description = "The square of any element swallows whatever is on its left."
 definition = "b ○ (a ○ a) = (a ○ a)"
 
 [binary.right-zeropotent]
 name = "right-zeropotent"
+description = "The square of any element swallows whatever is on its right."
 definition = "(a ○ a) ○ b = (a ○ a)"
 
 [binary.well-defined]
 name = "well-defined"
+description = "Equal elements give equal results. This is part of what an operation is; it only needs a proof when the operation is defined on classes, by way of representatives."
 definition = "(a = c ∧ b = d) ⇒ (a ○ b = c ○ d)"
 
 [binary.unar]
 name = "unar"
+description = "The result is always the same."
 definition = "(a ○ b = a ○ c) ∧ (b ○ a = c ○ a)"
 all_of = ["left-unar", "right-unar"]
 
 [binary.left-unar]
 name = "left-unar"
+description = "The result depends on a only."
 definition = "a ○ b = a ○ c"
 
 [binary.right-unar]
 name = "right-unar"
+description = "The result depends on b only."
 definition = "b ○ a = c ○ a"
 
 [binary.left-zero]
 name = "left-zero"
 aliases = ["left projection"]
+description = "The result is always the element on the left."
 definition = "a ○ b = a"
 wikipedia = "Null semigroup"
 
 [binary.right-zero]
 name = "right-zero"
 aliases = ["right projection"]
+description = "The result is always the element on the right."
 definition = "a ○ b = b"
 wikipedia = "Null semigroup"
 
 [binary.autodistributive]
 name = "autodistributive"
 aliases = ["self-distributive"]
+description = "The operation distributes over itself, on both sides."
 definition = "(a ○ (b ○ c) = (a ○ b) ○ (a ○ c)) ∧ ((b ○ c) ○ a = (b ○ a) ○ (c ○ a))"
 all_of = ["left-autodistributive", "right-autodistributive"]
 
 [binary.left-autodistributive]
 name = "left-autodistributive"
 aliases = ["left-self-distributive"]
+description = "Combining with a, on the left, respects the operation itself. Quandles, which are used to tell knots apart, have this property."
 definition = "a ○ (b ○ c) = (a ○ b) ○ (a ○ c)"
 
 [binary.right-autodistributive]
 name = "right-autodistributive"
 aliases = ["right-self-distributive"]
+description = "Combining with a, on the right, respects the operation itself."
 definition = "(b ○ c) ○ a = (b ○ a) ○ (c ○ a)"
 
 [binary.alternative]
 name = "alternative"
+description = "The parentheses do not matter when the same element comes twice in a row. This is a weak form of associative, which the octonions have."
 definition = "((a ○ a) ○ b = a ○ (a ○ b)) ∧ ((b ○ a) ○ a = b ○ (a ○ a))"
 all_of = ["left-alternative", "right-alternative"]
 wikipedia = "Alternative algebra"
 
 [binary.left-alternative]
 name = "left-alternative"
+description = "The parentheses do not matter when the first two elements are the same."
 definition = "(a ○ a) ○ b = a ○ (a ○ b)"
 
 [binary.right-alternative]
 name = "right-alternative"
+description = "The parentheses do not matter when the last two elements are the same."
 definition = "(b ○ a) ○ a = b ○ (a ○ a)"
 
 [binary.semimedial]
 name = "semimedial"
+description = "A weak form of medial, for the case where two of the elements are the same."
 definition = "((a ○ a) ○ (b ○ c) = (a ○ b) ○ (a ○ c)) ∧ ((b ○ c) ○ (a ○ a) = (b ○ a) ○ (c ○ a))"
 all_of = ["left-semimedial", "right-semimedial"]
 
 [binary.left-semimedial]
 name = "left-semimedial"
+description = "Medial, for the case where the first two elements are the same."
 definition = "(a ○ a) ○ (b ○ c) = (a ○ b) ○ (a ○ c)"
 
 [binary.right-semimedial]
 name = "right-semimedial"
+description = "Medial, for the case where the last two elements are the same."
 definition = "(b ○ c) ○ (a ○ a) = (b ○ a) ○ (c ○ a)"
 
 [binary.medial]
 name = "medial"
+description = "The two elements in the middle can be swapped. Subtraction has this property: (a − b) − (c − d) = (a − c) − (b − d)."
 definition = "(a ○ b) ○ (c ○ d) = (a ○ c) ○ (b ○ d)"
 wikipedia = "Medial magma"
 
 [binary.jordan-identity]
 name = "jordan identity"
+description = "A weak form of associative, which the product (ab + ba) / 2 of matrices has. It comes from quantum mechanics."
 definition = "(a ○ b) ○ (a ○ a) = a ○ (b ○ (a ○ a))"
 wikipedia = "Jordan algebra"
 
 [binary.divisible]
 name = "divisible"
+description = "The equations x ○ a = b and a ○ y = b always have exactly one solution: one can always divide."
 definition = "(∃!(x ∈ S), x ○ a = b) ∧ (∃!(y ∈ S), a ○ y = b)"
 all_of = ["left-divisible", "right-divisible"]
 
 [binary.left-divisible]
 name = "left-divisible"
+description = "The equation x ○ a = b always has exactly one solution."
 definition = "∃!(x ∈ S), x ○ a = b"
 
 [binary.right-divisible]
 name = "right-divisible"
+description = "The equation a ○ y = b always has exactly one solution."
 definition = "∃!(y ∈ S), a ○ y = b"
 
 [binary.partial-magma]
 name = "partial magma"
+description = "An operation that need not be defined everywhere, with nothing more to ask of it."
 definition = "⊤"
 all_of = []
 
 [binary.semigroupoid]
 name = "semigroupoid"
+description = "An associative operation that need not be defined everywhere."
 definition = "associative"
 all_of = ["associative"]
 
 [binary.small-category]
 name = "small category"
+description = "An associative operation that need not be defined everywhere, with a neutral element: a category without its objects, only its arrows."
 definition = "associative ∧ unital"
 all_of = ["associative", "unital"]
 wikipedia = "Category (mathematics)"
 
 [binary.groupoid]
 name = "groupoid"
+description = "As a group, but the operation need not be defined everywhere."
 definition = "associative ∧ unital ∧ inversible"
 all_of = ["associative", "unital", "inversible"]
 note = "Was \"associative ∧ unital ∧ cancellative\", which only suffices on finite sets."
@@ -771,22 +917,26 @@ wikipedia = "Groupoid"
 
 [binary.commutative-groupoid]
 name = "commutative groupoid"
+description = "A groupoid where the order of a and b does not matter."
 definition = "groupoid ∧ commutative"
 all_of = ["groupoid", "commutative"]
 
 [binary.magma]
 name = "magma"
+description = "An operation that is defined everywhere, with nothing more to ask of it."
 definition = "total"
 all_of = ["closed"]
 wikipedia = "Magma (algebra)"
 
 [binary.commutative-magma]
 name = "commutative magma"
+description = "A magma where the order of a and b does not matter."
 definition = "total ∧ commutative"
 all_of = ["magma", "commutative"]
 
 [binary.quasigroup]
 name = "quasigroup"
+description = "An operation where one can always divide. For a finite set, its table is a Latin square: each element appears once in each row and column, as in a sudoku."
 definition = "total ∧ divisible"
 all_of = ["magma", "divisible"]
 note = "Was \"total ∧ cancellative\", which only suffices on finite sets: (ℕ,+) is cancellative but not a quasigroup."
@@ -794,31 +944,37 @@ wikipedia = "Quasigroup"
 
 [binary.commutative-quasigroup]
 name = "commutative quasigroup"
+description = "A quasigroup where the order of a and b does not matter."
 definition = "quasigroup ∧ commutative"
 all_of = ["quasigroup", "commutative"]
 
 [binary.associative-quasigroup]
 name = "associative quasigroup"
+description = "A quasigroup where the parentheses do not matter. If it is not empty, it is a group."
 definition = "quasigroup ∧ associative"
 all_of = ["quasigroup", "associative"]
 
 [binary.commutative-associative-quasigroup]
 name = "commutative-associative quasigroup"
+description = "If it is not empty, this is a commutative group."
 definition = "quasigroup ∧ associative ∧ commutative"
 all_of = ["quasigroup", "associative", "commutative"]
 
 [binary.unital-magma]
 name = "unital magma"
+description = "An operation that is defined everywhere and has a neutral element."
 definition = "total ∧ unital"
 all_of = ["magma", "unital"]
 
 [binary.commutative-unital-magma]
 name = "commutative unital magma"
+description = "A unital magma where the order of a and b does not matter."
 definition = "total ∧ unital ∧ commutative"
 all_of = ["unital-magma", "commutative"]
 
 [binary.loop]
 name = "loop"
+description = "A quasigroup with a neutral element: as a group, but not necessarily associative."
 definition = "quasigroup ∧ unital"
 all_of = ["quasigroup", "unital"]
 note = "Was \"total ∧ unital ∧ cancellative\"; see quasigroup."
@@ -826,53 +982,62 @@ wikipedia = "Quasigroup"
 
 [binary.commutative-loop]
 name = "commutative loop"
+description = "A loop where the order of a and b does not matter."
 definition = "loop ∧ commutative"
 all_of = ["loop", "commutative"]
 
 [binary.semigroup]
 name = "semigroup"
+description = "An operation that is defined everywhere and where the parentheses do not matter."
 definition = "total ∧ associative"
 all_of = ["magma", "associative"]
 wikipedia = "Semigroup"
 
 [binary.commutative-semigroup]
 name = "commutative semigroup"
+description = "A semigroup where the order of a and b does not matter."
 definition = "total ∧ associative ∧ commutative"
 all_of = ["semigroup", "commutative"]
 
 [binary.band]
 name = "band"
 aliases = ["idempotent semigroup"]
+description = "A semigroup where combining an element with itself changes nothing."
 definition = "semigroup ∧ idempotent"
 all_of = ["semigroup", "idempotent"]
 wikipedia = "Band (algebra)"
 
 [binary.semilattice]
 name = "semilattice"
+description = "An operation such as min, max, ∩ or ∪, which gives the lower, or the upper, of two elements in some order: a comes before b when a ○ b = a."
 definition = "band ∧ commutative"
 all_of = ["band", "commutative"]
 wikipedia = "Semilattice"
 
 [binary.monoid]
 name = "monoid"
+description = "An associative operation with a neutral element. Words with concatenation are the typical example; numbers with + or with × are others."
 definition = "total ∧ associative ∧ unital"
 all_of = ["semigroup", "unital"]
 wikipedia = "Monoid"
 
 [binary.commutative-monoid]
 name = "commutative monoid"
+description = "A monoid where the order of a and b does not matter."
 definition = "total ∧ associative ∧ unital ∧ commutative"
 all_of = ["monoid", "commutative"]
 
 [binary.bounded-semilattice]
 name = "bounded semilattice"
 aliases = ["idempotent commutative monoid"]
+description = "A semilattice with a neutral element, which is the greatest, or the least, in the order that comes with it."
 definition = "semilattice ∧ unital"
 all_of = ["semilattice", "unital"]
 wikipedia = "Semilattice"
 
 [binary.group]
 name = "group"
+description = "An associative operation with a neutral element, where each element has an inverse. Groups describe symmetries: one can do nothing, do one then another, and undo."
 definition = "total ∧ associative ∧ unital ∧ inversible"
 all_of = ["monoid", "inversible"]
 note = "Was \"total ∧ associative ∧ unital ∧ cancellative\", which made (ℕ,+) a group."
@@ -881,6 +1046,7 @@ wikipedia = "Group (mathematics)"
 [binary.commutative-group]
 name = "commutative group"
 aliases = ["abelian group"]
+description = "A group where the order of a and b does not matter, such as numbers with +."
 definition = "group ∧ commutative"
 all_of = ["group", "commutative"]
 wikipedia = "Abelian group"
@@ -888,6 +1054,7 @@ wikipedia = "Abelian group"
 [binary.boolean-group]
 name = "boolean group"
 aliases = ["elementary abelian 2-group"]
+description = "A group where each element is its own inverse. It is always commutative."
 definition = "group ∧ unipotent"
 all_of = ["group", "unipotent"]
 wikipedia = "Elementary abelian group"
@@ -895,64 +1062,80 @@ wikipedia = "Elementary abelian group"
 [nary.closed]
 name = "closed"
 aliases = ["total"]
+description = "The operation gives a result for any elements of S, and this result is in S."
 definition = "∃(b ∈ S), ○(a₀,a₁,…,aₙ) = b"
 variables = "a₀, a₁, …, aₙ"
 
 [nary.unital]
 name = "unital"
 aliases = ["has neutral", "has identity"]
+description = "There is an element that changes nothing wherever it is added to the list."
 
 [nary.inversible]
 name = "inversible"
 aliases = ["has inverse", "invertible"]
+description = "Every element can be undone by another."
 
 [nary.cancellative]
 name = "cancellative"
+description = "What is common to two sides of an equation can be removed."
 
 [nary.associative]
 name = "associative"
+description = "The list can be cut into parts, each combined on its own first."
 
 [nary.flexible]
 name = "flexible"
+description = "A weak form of associative, for lists that read the same in both directions."
 
 [nary.commutative]
 name = "commutative"
+description = "The order of the list does not matter."
 
 [nary.anticommutative]
 name = "anticommutative"
+description = "Swapping two elements gives the inverse of the result."
 
 [nary.absorbant]
 name = "absorbant"
 aliases = ["annihilant", "absorbing"]
+description = "There is an element that swallows all the others."
 
 [nary.idempotent]
 name = "idempotent"
+description = "A list where all the elements are the same gives that element."
 
 [pair.left-distributive]
 name = "left distributive"
+description = "Multiplying a sum, from the left, is the same as multiplying each term."
 definition = "a ⊗ (b ⊕ c) = (a ⊗ b) ⊕ (a ⊗ c)"
 
 [pair.right-distributive]
 name = "right distributive"
+description = "Multiplying a sum, from the right, is the same as multiplying each term."
 definition = "(b ⊕ c) ⊗ a = (b ⊗ a) ⊕ (c ⊗ a)"
 
 [pair.distributive]
 name = "distributive"
+description = "Multiplying a sum is the same as multiplying each term: 3 × (10 + 2) = 3 × 10 + 3 × 2."
 definition = "left-distributive ∧ right-distributive"
 all_of = ["left-distributive", "right-distributive"]
 wikipedia = "Distributive property"
 
 [pair.absorptive]
 name = "absorptive"
+description = "Each operation undoes the other when the same element comes back, as with ∩ and ∪, or min and max."
 definition = "(a ⊕ (a ⊗ b) = a) ∧ (a ⊗ (a ⊕ b) = a)"
 wikipedia = "Absorption law"
 
 [pair.annihilating]
 name = "annihilating"
+description = "The neutral element of ⊕ is absorbing for ⊗: 0 + a = a, and 0 × a = 0."
 definition = "∃(z ∈ S), ∀(a ∈ S), (z ⊕ a = a = a ⊕ z) ∧ (z ⊗ a = z = a ⊗ z)"
 
 [pair.anticommutative]
 name = "anticommutative"
+description = "Swapping the two elements changes the sign, as with subtraction, or the cross product of vectors."
 definition = "(a ⊗ b) ⊕ (b ⊗ a) = z"
 where = { z = "the neutral element of ⊕" }
 requires = ["1.unital"]
@@ -961,12 +1144,14 @@ wikipedia = "Anticommutative property"
 
 [pair.non-zero-inversible]
 name = "non-zero inversible"
+description = "Every element except the zero has an inverse for ⊗, so one can divide by anything but zero."
 definition = "a ≠ z ⇒ ∃(b ∈ S), a ⊗ b = e = b ⊗ a"
 where = { z = "the neutral element of ⊕", e = "the neutral element of ⊗, other than z" }
 requires = ["1.unital", "2.unital"]
 
 [pair.non-trivial]
 name = "non-trivial"
+description = "Zero and one are different. When they are equal, the ring has only one element."
 definition = "e ≠ z"
 where = { z = "the neutral element of ⊕", e = "the neutral element of ⊗" }
 requires = ["1.unital", "2.unital"]
@@ -974,6 +1159,7 @@ requires = ["1.unital", "2.unital"]
 [pair.no-zero-divisors]
 name = "no zero divisors"
 aliases = ["zero-product property"]
+description = "A product is zero only when one of its factors is. It fails on a clock: 3 × 4 = 0 modulo 12. This is what lets one solve (x − 1)(x − 2) = 0."
 definition = "a ⊗ b = z ⇒ (a = z) ∨ (b = z)"
 where = { z = "the neutral element of ⊕" }
 requires = ["1.unital"]
@@ -981,6 +1167,7 @@ wikipedia = "Zero-product property"
 
 [pair.complemented]
 name = "complemented"
+description = "Every element has an opposite, with which it makes everything (⊕) and shares nothing (⊗), as a set and the elements outside of it."
 definition = "∃(b ∈ S), (a ⊕ b = e) ∧ (a ⊗ b = z)"
 where = { z = "the neutral element of ⊕", e = "the neutral element of ⊗" }
 requires = ["1.unital", "2.unital"]
@@ -988,12 +1175,14 @@ wikipedia = "Complemented lattice"
 
 [pair.semiring]
 name = "semiring"
+description = "Addition and multiplication, without subtraction, as on the natural numbers."
 definition = "(S,⊕) commutative monoid ∧ (S,⊗) monoid ∧ distributive ∧ annihilating"
 all_of = ["1.commutative-monoid", "2.monoid", "distributive", "annihilating"]
 wikipedia = "Semiring"
 
 [pair.commutative-semiring]
 name = "commutative semiring"
+description = "A semiring where the order of factors does not matter."
 definition = "semiring ∧ (S,⊗) commutative"
 all_of = ["semiring", "2.commutative"]
 wikipedia = "Semiring"
@@ -1001,36 +1190,42 @@ wikipedia = "Semiring"
 [pair.rng]
 name = "rng"
 aliases = ["non-unital ring", "ring without identity"]
+description = "A ring without the i for identity: its multiplication may have no neutral element, as on the even numbers."
 definition = "(S,⊕) commutative group ∧ (S,⊗) semigroup ∧ distributive"
 all_of = ["1.commutative-group", "2.semigroup", "distributive"]
 wikipedia = "Rng (algebra)"
 
 [pair.ring]
 name = "ring"
+description = "Addition, subtraction and multiplication, with the usual rules, except that a ⊗ b may differ from b ⊗ a. The integers and square matrices are examples."
 definition = "(S,⊕) commutative group ∧ (S,⊗) monoid ∧ distributive"
 all_of = ["1.commutative-group", "2.monoid", "distributive"]
 wikipedia = "Ring (mathematics)"
 
 [pair.commutative-ring]
 name = "commutative ring"
+description = "A ring where the order of factors does not matter, such as the integers or polynomials."
 definition = "ring ∧ (S,⊗) commutative"
 all_of = ["ring", "2.commutative"]
 wikipedia = "Commutative ring"
 
 [pair.boolean-ring]
 name = "boolean ring"
+description = "A ring where every element is its own square. It is a boolean algebra in disguise, with exclusive or as its addition."
 definition = "ring ∧ (S,⊗) idempotent"
 all_of = ["ring", "2.idempotent"]
 wikipedia = "Boolean ring"
 
 [pair.domain]
 name = "domain"
+description = "A ring with 1 ≠ 0, where a product is zero only when one of its factors is."
 definition = "ring ∧ non-trivial ∧ no zero divisors"
 all_of = ["ring", "non-trivial", "no-zero-divisors"]
 wikipedia = "Domain (ring theory)"
 
 [pair.integral-domain]
 name = "integral domain"
+description = "A commutative ring where a product is zero only when one of its factors is. The integers are the typical example; it is what is needed to build fractions."
 definition = "commutative ring ∧ non-trivial ∧ no zero divisors"
 all_of = ["commutative-ring", "non-trivial", "no-zero-divisors"]
 wikipedia = "Integral domain"
@@ -1038,36 +1233,42 @@ wikipedia = "Integral domain"
 [pair.division-ring]
 name = "division ring"
 aliases = ["skew field"]
+description = "A ring where one can divide by anything but zero, such as the quaternions."
 definition = "ring ∧ non-zero inversible"
 all_of = ["ring", "non-zero-inversible"]
 wikipedia = "Division ring"
 
 [pair.field]
 name = "field"
+description = "Addition, subtraction, multiplication and division, with the usual rules. ℚ, ℝ and ℂ are fields; ℤ is not, for lack of division."
 definition = "commutative ring ∧ non-zero inversible"
 all_of = ["commutative-ring", "non-zero-inversible"]
 wikipedia = "Field (mathematics)"
 
 [pair.lattice]
 name = "lattice"
+description = "An order where any two elements have a greatest one below both and a least one above both, seen through these two operations."
 definition = "(S,⊕) commutative semigroup ∧ (S,⊗) commutative semigroup ∧ absorptive"
 all_of = ["1.commutative-semigroup", "2.commutative-semigroup", "absorptive"]
 wikipedia = "Lattice (order)"
 
 [pair.bounded-lattice]
 name = "bounded lattice"
+description = "A lattice with a least and a greatest element."
 definition = "lattice ∧ (S,⊕) unital ∧ (S,⊗) unital"
 all_of = ["lattice", "1.unital", "2.unital"]
 wikipedia = "Lattice (order)"
 
 [pair.distributive-lattice]
 name = "distributive lattice"
+description = "A lattice where ⊗ distributes over ⊕, such as sets with ∪ and ∩. The other way round then follows."
 definition = "lattice ∧ distributive"
 all_of = ["lattice", "distributive"]
 wikipedia = "Distributive lattice"
 
 [pair.boolean-algebra]
 name = "boolean algebra"
+description = "The laws of “and”, “or” and “not”, which are also those of ∩, ∪ and complement on the subsets of a set."
 definition = "distributive lattice ∧ complemented"
 all_of = ["distributive-lattice", "complemented"]
 wikipedia = "Boolean algebra (structure)"
@@ -1075,23 +1276,28 @@ wikipedia = "Boolean algebra (structure)"
 [operation-order.compatible]
 name = "compatible"
 aliases = ["translation-invariant", "monotone"]
+description = "The same thing can be added to both sides of an inequality."
 definition = "left-compatible ∧ right-compatible"
 all_of = ["left-compatible", "right-compatible"]
 
 [operation-order.left-compatible]
 name = "left-compatible"
+description = "The same thing can be added on the left of both sides of an inequality."
 definition = "a ≤ b ⇒ c ○ a ≤ c ○ b"
 
 [operation-order.right-compatible]
 name = "right-compatible"
+description = "The same thing can be added on the right of both sides of an inequality."
 definition = "a ≤ b ⇒ a ○ c ≤ b ○ c"
 
 [operation-order.positively-ordered]
 name = "positively ordered"
+description = "Combining elements never makes them smaller, as with + on the natural numbers."
 definition = "(a ≤ a ○ b) ∧ (b ≤ a ○ b)"
 
 [operation-order.archimedean]
 name = "archimedean"
+description = "There is nothing infinitely large: by repeating any element above the neutral one, however small, one exceeds any other."
 definition = "(e ≤ a) ∧ (e ≠ a) ⇒ ∃(n ∈ ℕ*), b ≤ aⁿ"
 where = { e = "the neutral element of ○" }
 requires = ["1.unital"]
@@ -1099,12 +1305,14 @@ wikipedia = "Archimedean property"
 
 [operation-order.ordered-semigroup]
 name = "ordered semigroup"
+description = "An associative operation, with an order that it respects."
 definition = "(S,○) semigroup ∧ (S,≤) partial order ∧ compatible"
 all_of = ["1.semigroup", "2.partial-order", "compatible"]
 wikipedia = "Ordered semigroup"
 
 [operation-order.ordered-monoid]
 name = "ordered monoid"
+description = "A monoid, with an order that the operation respects."
 definition = "ordered semigroup ∧ (S,○) monoid"
 all_of = ["ordered-semigroup", "1.monoid"]
 wikipedia = "Ordered semigroup"
@@ -1112,12 +1320,14 @@ wikipedia = "Ordered semigroup"
 [operation-order.ordered-group]
 name = "ordered group"
 aliases = ["partially ordered group"]
+description = "A group, with an order that the operation respects."
 definition = "ordered monoid ∧ (S,○) group"
 all_of = ["ordered-monoid", "1.group"]
 wikipedia = "Partially ordered group"
 
 [operation-order.totally-ordered-monoid]
 name = "totally ordered monoid"
+description = "A monoid, with an order that the operation respects and where any two elements can be compared."
 definition = "ordered monoid ∧ (S,≤) total order"
 all_of = ["ordered-monoid", "2.total-order"]
 wikipedia = "Ordered semigroup"
@@ -1125,24 +1335,28 @@ wikipedia = "Ordered semigroup"
 [operation-order.totally-ordered-group]
 name = "totally ordered group"
 aliases = ["linearly ordered group"]
+description = "A group, with an order that the operation respects and where any two elements can be compared. A finite group with more than one element never has such an order."
 definition = "ordered group ∧ (S,≤) total order"
 all_of = ["ordered-group", "2.total-order"]
 wikipedia = "Linearly ordered group"
 
 [pair-order.non-negative-products]
 name = "non-negative products"
+description = "The product of two non-negative elements is non-negative."
 definition = "(z ≤ a) ∧ (z ≤ b) ⇒ z ≤ a ⊗ b"
 where = { z = "the neutral element of ⊕" }
 requires = ["1.unital"]
 
 [pair-order.ordered-semiring]
 name = "ordered semiring"
+description = "A semiring, with an order that lets one calculate with inequalities."
 definition = "(S,⊕,⊗) semiring ∧ (S,≤) partial order ∧ (S,⊕,≤) compatible ∧ non-negative products"
 all_of = ["12.semiring", "3.partial-order", "13.compatible", "non-negative-products"]
-wikipedia = "Ordered semiring"
+wikipedia = "Semiring"
 
 [pair-order.partially-ordered-ring]
 name = "partially ordered ring"
+description = "A ring, with an order that lets one calculate with inequalities."
 definition = "(S,⊕,⊗) ring ∧ (S,≤) partial order ∧ (S,⊕,≤) compatible ∧ non-negative products"
 all_of = ["12.ring", "3.partial-order", "13.compatible", "non-negative-products"]
 wikipedia = "Partially ordered ring"
@@ -1150,6 +1364,7 @@ wikipedia = "Partially ordered ring"
 [pair-order.ordered-ring]
 name = "ordered ring"
 aliases = ["totally ordered ring"]
+description = "A ring, with an order that lets one calculate with inequalities, and where any two elements can be compared."
 definition = "partially ordered ring ∧ (S,≤) total order"
 all_of = ["partially-ordered-ring", "3.total-order"]
 wikipedia = "Ordered ring"
@@ -1157,6 +1372,7 @@ wikipedia = "Ordered ring"
 [pair-order.ordered-field]
 name = "ordered field"
 aliases = ["totally ordered field"]
+description = "A field, with an order that lets one calculate with inequalities, and where any two elements can be compared. ℚ and ℝ are ordered fields. ℂ cannot be one: in an ordered field squares are never negative, but i² = −1."
 definition = "ordered ring ∧ (S,⊕,⊗) field"
 all_of = ["ordered-ring", "12.field"]
 wikipedia = "Ordered field"

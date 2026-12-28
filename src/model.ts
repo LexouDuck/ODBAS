@@ -11,7 +11,7 @@ export const KINDS: Record<Kind, { name: string; plural: string; shape: string; 
 	unary: { name: "function", plural: "Functions", shape: "S → S", signs: ["f"], parts: ["unary"] },
 	binary: { name: "binary operation", plural: "Binary operations", shape: "S × S → S", signs: ["○"], parts: ["binary"] },
 	nary: { name: "n-ary operation", plural: "N-ary operations", shape: "Sⁿ → S", signs: ["○"], parts: ["nary"] },
-	pair: { name: "pair of operations", plural: "Pairs of operations", shape: "two of S × S → S", signs: ["⊕", "⊗"], parts: ["binary", "binary"] },
+	pair: { name: "pair of operations", plural: "Pairs of operations", shape: "(S, ⊕, ⊗)", signs: ["⊕", "⊗"], parts: ["binary", "binary"] },
 	endorelation: { name: "relation", plural: "Relations", shape: "⊆ S × S", signs: ["○"], parts: ["endorelation"] },
 	"operation-order": { name: "operation with an order", plural: "Operations and orders", shape: "(S, ○, ≤)", signs: ["○", "≤"], parts: ["binary", "endorelation"] },
 	"pair-order": { name: "pair of operations with an order", plural: "Pairs and orders", shape: "(S, ⊕, ⊗, ≤)", signs: ["⊕", "⊗", "≤"], parts: ["binary", "binary", "endorelation"] },

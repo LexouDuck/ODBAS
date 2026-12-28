@@ -24,6 +24,11 @@ export function Sym({ children }: { children: ReactNode }) {
 	return <span className="math">{children}</span>;
 }
 
+export const article = (noun: string) => `${/^[aeiou]/i.test(noun) ? "an" : "a"} ${noun}`;
+
+/** A name inside of a sentence: "Real numbers" becomes "real numbers", but "NAND" stays. */
+export const lower = (name: string) => /^\p{Lu}\p{Ll}/u.test(name) ? name[0].toLowerCase() + name.slice(1) : name;
+
 export const algebraHref = (slug: string, property?: string) => href(`algebra/${slug}${property ? `/${property}` : ""}`);
 
 export function AlgebraLink({ slug, symbol }: { slug: string; symbol: string }) {
