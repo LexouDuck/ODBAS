@@ -478,3 +478,41 @@ lean = "((· ⊔ ·) : ℝ × ℝ → ℝ × ℝ → ℝ × ℝ) (· ⊓ ·)"
 ["pair/int/max-min"]
 operations = ["max", "min"]
 lean = "(max : Int → Int → Int) min"
+
+["binary/zmod/min"]
+lean = "(Odbas.Residues.lift Nat.min : ZMod n → ZMod n → ZMod n)"
+note = "ℤ/nℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, n−1."
+
+["binary/zmod/max"]
+lean = "(Odbas.Residues.lift Nat.max : ZMod n → ZMod n → ZMod n)"
+note = "ℤ/nℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, n−1."
+
+["binary/zmod/gcd"]
+lean = "(Odbas.Residues.lift Nat.gcd : ZMod n → ZMod n → ZMod n)"
+note = "ℤ/nℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, n−1."
+
+["binary/zmod/lcm"]
+lean = "(Odbas.Residues.lift Nat.lcm : ZMod n → ZMod n → ZMod n)"
+note = "ℤ/nℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, n−1. The result can be larger than n−1, and is reduced modulo n again."
+
+["binary/zmod/mod"]
+note = "Computed in ℕ, on the remainders 0, …, n−1. It is not defined when b is 0."
+
+["binary/fp/min"]
+lean = "(Odbas.Residues.lift Nat.min : ZMod p → ZMod p → ZMod p)"
+note = "ℤ/pℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, p−1."
+
+["binary/fp/max"]
+lean = "(Odbas.Residues.lift Nat.max : ZMod p → ZMod p → ZMod p)"
+note = "ℤ/pℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, p−1."
+
+["binary/fp/gcd"]
+lean = "(Odbas.Residues.lift Nat.gcd : ZMod p → ZMod p → ZMod p)"
+note = "ℤ/pℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, p−1."
+
+["binary/fp/lcm"]
+lean = "(Odbas.Residues.lift Nat.lcm : ZMod p → ZMod p → ZMod p)"
+note = "ℤ/pℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, p−1. The result can be larger than p−1, and is reduced modulo p again."
+
+["binary/fp/mod"]
+note = "Computed in ℕ, on the remainders 0, …, p−1. It is not defined when b is 0."
