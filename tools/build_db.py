@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import drafts
-from catalogue import KINDS, ROOT, Catalogue, DataError, load, parse_literal, pascal, snake
+from catalogue import KINDS, ROOT, Catalogue, DataError, load, parse_literal, pascal, snake, variables
 
 BUILD = ROOT / "build"
 Fact = tuple[str, str]  # (algebra, property)
@@ -303,6 +303,7 @@ def build(target: Path) -> None:
 		property_id[key] = number
 		kind, slug = key.split("/")
 		insert("property", {"id": number, "kind": kind, "slug": slug, "composite": int("all_of" in entry or "any_of" in entry),
+			"variables": variables(entry), "context": ", ".join(f"{name} is {meaning}" for name, meaning in entry.get("where", {}).items()),
 			**common(entry, "name", "description", "definition", "wikipedia", "mathworld", "note", "todo")})
 		aliases("property_id", number, entry)
 	order = {kind: i for i, kind in enumerate(KINDS)}

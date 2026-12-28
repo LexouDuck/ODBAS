@@ -1,5 +1,6 @@
 import { Component, useEffect, useMemo, useState, type ReactNode } from "react";
-import { EVIDENCE, STATUS, wikipediaUrl, type Assertion, type Evidence, type Language, type Status } from "./model";
+import { formulate } from "./formulation";
+import { ALIASES, EVIDENCE, STATUS, wikipediaUrl, type Assertion, type Evidence, type Language, type Status } from "./model";
 import { useQuery } from "./db";
 import { href } from "./router";
 
@@ -49,8 +50,7 @@ export function EvidenceTag({ evidence }: { evidence: Assertion["evidence"] }) {
 /** A rule, as it is written in data/rules.toml: "associative & commutative => medial", or
  *  "ring = 1.commutative-group ∧ 2.monoid ∧ distributive". Links to every property but `here`. */
 export function Rule({ text, kind, here }: { text: string; kind: string; here?: string }) {
-	const properties = useQuery<{ kind: string; slug: string; name: string; definition: string | null }>(
-		"SELECT kind, slug, name, definition FROM property WHERE kind = ? OR (kind = 'binary' AND ? = 'pair')", [kind, kind]);
+	const properties = useProperties();
 	return text.split(/((?:[12]\.)?[a-z0-9]+(?:-[a-z0-9]+)*)/).map((part, i) => {
 		if (i % 2 === 0) return part.replace("=>", "⇒").replaceAll("&", "∧").replaceAll("!", "¬");
 		// 1. and 2. are about one operation of a pair, so about a binary property
@@ -58,8 +58,40 @@ export function Rule({ text, kind, here }: { text: string; kind: string; here?: 
 		const slug = operation ? part.slice(2) : part;
 		const property = properties?.find((p) => p.slug === slug && p.kind === (operation ? "binary" : kind));
 		const isHere = `${property?.kind}/${slug}` === here;
-		return <span key={i}>{operation}{!property || isHere ? property?.name ?? slug : <PropertyLink {...property} title={property.definition} />}</span>;
+		return <span key={i}>{operation}{!property || isHere ? property?.name ?? slug : <PropertyLink {...property} title={spoken(property)} />}</span>;
 	});
+}
+
+const useProperties = () => useQuery<{ kind: string; slug: string; name: string; aliases: string | null; definition: string | null; variables: string | null }>(
+	`SELECT p.kind, p.slug, p.name, ${ALIASES}, p.definition, p.variables FROM property p`);
+
+/** A definition on one line, for a tooltip. */
+export const spoken = (p: { definition: string | null; variables: string | null }) =>
+	p.definition && (p.variables ? `∀ ${p.variables} ∈ S, ${p.definition}` : p.definition);
+
+/** What a property says: of any algebra, or of one if its `structure` and `operations` are given.
+ *  Where it is made of other properties, `link` says where their names lead. */
+export function Definition({ kind, definition, variables, context, structure = "S", operations, link = (k, slug) => href(`property/${k}/${slug}`) }: {
+	kind: string; definition: string; variables: string | null; context: string | null; structure?: string; operations?: string[]; link?: (kind: string, slug: string) => string;
+}) {
+	const properties = useProperties();
+	const say = (text: string) => !operations ? text
+		: formulate(text, structure, operations).map((part, i) => part.own ? <b key={i}>{part.text}</b> : part.text);
+	let half = kind; // "(S,⊕) monoid" is about one operation of a pair
+	const parts = definition.split(/( ∧ | ∨ |¬|\(S,.\) )/).map((part, i) => {
+		if (i % 2) half = part.startsWith("(") ? "binary" : kind;
+		const plain = (name: string) => name.replaceAll("-", " ");
+		const named = i % 2 || !/^[a-z -]{3,}$/.test(part) ? undefined
+			: properties?.find((p) => p.kind === half && [p.name, ...p.aliases?.split(", ") ?? []].some((name) => plain(name) === plain(part)));
+		return <span key={i}>{named ? <a href={link(named.kind, named.slug)} title={spoken(named) ?? undefined}>{part}</a> : say(part)}</span>;
+	});
+	return (
+		<div className="definition math">
+			{variables && <p>∀ {variables} ∈ {say("S")},</p>}
+			<p>{parts}</p>
+			{context && <p className="context">where {say(context)}</p>}
+		</div>
+	);
 }
 
 type Highlight = typeof import("./highlight").highlight;

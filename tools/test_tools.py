@@ -1,6 +1,7 @@
 """What the tools must get right for the database to be trusted. Needs no prover."""
 from __future__ import annotations
 
+import re
 import sqlite3
 import tempfile
 import unittest
@@ -85,6 +86,27 @@ class Data(unittest.TestCase):
 
 	def test_rule_names(self):
 		self.assertEqual(catalogue.rule_name("2.commutative & !left-x => y"), "second_commutative_and_not_left_x_imp_y")
+
+
+class Definitions(unittest.TestCase):
+	def test_variables(self):
+		say = lambda definition, **more: catalogue.variables({"definition": definition, **more})
+		self.assertEqual(say("(a ○ b) ○ c = a ○ (b ○ c)"), "a, b, c")
+		self.assertEqual(say("∃!(e ∈ S), ∀(a ∈ S), a ○ e = a"), "")
+		self.assertEqual(say("∃(n ∈ ℕ), aⁿ = e", where={"e": "neutral"}), "a")
+		self.assertEqual(say("lim[x→a] f(x) = f(a)"), "a")
+		self.assertEqual(say("reflexive ∧ transitive"), "")
+
+	def test_as_many_variables_as_in_lean(self):
+		"""The definitions in ordinary notation must not lose a quantifier."""
+		c = catalogue.load()
+		for key, language, source, _ in build_db.formal_definitions(c):
+			entry = c.properties[key]
+			if language == "lean" and "all_of" not in entry and "any_of" not in entry and not {"variables", "where"} & entry.keys():
+				first = re.search(r":=\s*∀ ([a-z ]+),", source)
+				expected = len(first[1].split()) if first else 0
+				found = catalogue.variables(entry)
+				self.assertEqual(len(found.split()), expected, f"{key}: {entry.get('definition')!r} has {found!r}")
 
 
 class Repository(unittest.TestCase):

@@ -76,6 +76,21 @@ def rule_name(text: str) -> str:
 	return "_and_".join(map(name, premises.split("&"))) + "_imp_" + name(conclusion)
 
 
+def variables(entry: dict) -> str:
+	"""The variables that a definition leaves free, "a, b, c": it is about all their values."""
+	definition = entry.get("definition", "")
+	if "variables" in entry:
+		return entry["variables"]
+	if re.search(r"[a-z]{4,}", definition):
+		return ""  # made of the names of other properties
+	bound = {"f", *entry.get("where", {})}
+	for names in re.findall(r"[∀∃]!?\(([^∈⊆]+)[∈⊆]|lim\[(.)", definition):
+		bound |= {name.strip() for name in "".join(names).split(",")}
+	# a letter alone, or with an exponent: the a of "aⁿ", but not of "aₙ" or "lim"
+	letters = re.findall(r"(?<!\w)[a-z](?!['’]|(?!ⁿ)\w)", definition)
+	return ", ".join(sorted(set(letters) - bound))
+
+
 def symbol(text: str) -> str:
 	"""The tables write 𝑚𝑜𝑑 in mathematical italics; the catalogue writes mod."""
 	return "".join(unicodedata.normalize("NFKC", c) if 0x1D400 <= ord(c) <= 0x1D7FF else c for c in text.strip())

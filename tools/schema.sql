@@ -72,6 +72,8 @@ CREATE TABLE property (
 	name        TEXT NOT NULL,
 	description TEXT,
 	definition  TEXT,                    -- in ordinary notation
+	variables   TEXT,                    -- "a, b": the definition is about all their values in S
+	context     TEXT,                    -- what other names in it mean: "e is the neutral element of ○"
 	composite   INTEGER NOT NULL CHECK (composite IN (0, 1)),  -- defined from other properties
 	wikipedia   TEXT,
 	mathworld   TEXT,

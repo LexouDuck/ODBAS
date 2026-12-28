@@ -2,10 +2,10 @@ import { useMemo, useRef, type PointerEvent } from "react";
 import { useQuery } from "../db";
 import { ALIASES, KINDS, type Evidence, type Kind, type Status } from "../model";
 import { href } from "../router";
-import { algebraHref, Aliases, Loading, Mark, Missing, PropertyLink, Sym } from "../ui";
+import { algebraHref, Aliases, Loading, Mark, Missing, PropertyLink, spoken, Sym } from "../ui";
 
 interface Column { id: number; slug: string; structure: string; structure_symbol: string; structure_name: string; signs: string; names: string; known: number }
-interface Row { id: number; slug: string; name: string; aliases: string | null; definition: string | null; composite: number }
+interface Row { id: number; slug: string; name: string; aliases: string | null; definition: string | null; variables: string | null; composite: number }
 interface Cell { algebra_id: number; property_id: number; status: Status; evidence: Evidence; detail: string | null }
 
 export function KindTabs({ page, kind }: { page: string; kind: Kind }) {
@@ -43,7 +43,7 @@ export function Table({ kind, only }: { kind: Kind; only: string | null }) {
 			(SELECT group_concat(o.name, ' and ') FROM algebra_operation ao JOIN operation o ON o.id = ao.operation_id WHERE ao.algebra_id = a.id) AS names,
 			(SELECT count(*) FROM assertion x WHERE x.algebra_id = a.id) AS known
 		 FROM algebra a JOIN structure s ON s.id = a.structure_id WHERE a.kind = ? ORDER BY a.id`, [kind]);
-	const rows = useQuery<Row>(`SELECT p.id, p.slug, p.name, ${ALIASES}, p.definition, p.composite FROM property p WHERE p.kind = ? ORDER BY p.id`, [kind]);
+	const rows = useQuery<Row>(`SELECT p.id, p.slug, p.name, ${ALIASES}, p.definition, p.variables, p.composite FROM property p WHERE p.kind = ? ORDER BY p.id`, [kind]);
 	const cells = useQuery<Cell>(
 		`SELECT algebra_id, property_id, status, evidence, detail FROM assertion
 		 WHERE algebra_id BETWEEN (SELECT min(id) FROM algebra WHERE kind = ?1) AND (SELECT max(id) FROM algebra WHERE kind = ?1)`, [kind]);
@@ -113,7 +113,7 @@ export function Table({ kind, only }: { kind: Kind; only: string | null }) {
 					<tbody>
 						{usedRows.map((r, i) => (
 							<tr key={r.id} className={i === firstNamed && i > 0 ? "first-named" : ""}>
-								<th scope="row"><PropertyLink kind={kind} slug={r.slug} name={r.name} title={r.definition} /> <Aliases names={r.aliases} /></th>
+								<th scope="row"><PropertyLink kind={kind} slug={r.slug} name={r.name} title={spoken(r)} /> <Aliases names={r.aliases} /></th>
 								{shown.map((c) => {
 									const cell = lookup.get(c.id * 10000 + r.id);
 									return (

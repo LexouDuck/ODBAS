@@ -3,12 +3,16 @@
 # all_of / any_of   the property is, by definition, this conjunction / disjunction.
 #                   Its value is then computed, never typed in. "!x" negates; in the
 #                   "pair" kind, "1.x" and "2.x" refer to the first and second operation.
-# definition        the formula in ordinary notation, for display.
+# definition        the formula in ordinary notation, for display. The variables that it does not
+#                   bind (a, b, c…) stand for all elements of S. Bind them when the order matters:
+#                   ∃(e ∈ S), ∀(a ∈ S) is not the same as ∀(a ∈ S), ∃(e ∈ S).
+# variables         those variables, when tools/catalogue.py cannot tell them from the formula.
+# where             the names in the formula that are neither: { e = "the neutral element of ○" }.
 # note              why the definition differs from the original spreadsheet.
 
 [endorelation.universal]
 name = "universal"
-definition = "(a ○ b)"
+definition = "a ○ b"
 
 [endorelation.empty]
 name = "empty"
@@ -96,19 +100,19 @@ note = "Was \"¬(a ○ b) ∧ ¬(b ○ c) ⇒ ¬(a ○ c)\", which is the contra
 
 [endorelation.well-founded]
 name = "well-founded"
-definition = "∀(Z ⊆ S | Z ≠ ∅), ∃(m ∈ Z), ∀(n ∈ Z) ¬(n ○ m)"
+definition = "∀(Z ⊆ S | Z ≠ ∅), ∃(m ∈ Z), ∀(n ∈ Z), ¬(n ○ m)"
 note = "Was \"∃(m ∈ Z), ∀(n ∈ Z) (m ○ n)\", which says that every subset has a least element; that is now its own property."
 wikipedia = "Well-founded relation"
 
 [endorelation.left-total]
 name = "left-total"
 aliases = ["total", "serial"]
-definition = "∃(x ∈ S) (a ○ x)"
+definition = "∃(x ∈ S), (a ○ x)"
 
 [endorelation.right-total]
 name = "right-total"
 aliases = ["surjective", "inverse serial"]
-definition = "∃(x ∈ S) (x ○ a)"
+definition = "∃(x ∈ S), (x ○ a)"
 
 [endorelation.left-unique]
 name = "left-unique"
@@ -174,7 +178,7 @@ wikipedia = "Bijection"
 
 [endorelation.downward-directed]
 name = "downward directed"
-definition = "∃(x ∈ S) | x ○ a ∧ x ○ b"
+definition = "∃(x ∈ S), (x ○ a) ∧ (x ○ b)"
 
 [endorelation.upward-closure]
 name = "upward closure"
@@ -182,7 +186,7 @@ definition = "∀(p ∈ P), (a ○ p) ⇒ (p ∈ S)"
 
 [endorelation.dense]
 name = "dense"
-definition = "(a ○ b) ⇒ ∃(x ∈ S) | ((a ○ x) ∧ (x ○ b))"
+definition = "(a ○ b) ⇒ ∃(x ∈ S), (a ○ x) ∧ (x ○ b)"
 wikipedia = "Dense order"
 
 [endorelation.complete]
@@ -206,12 +210,14 @@ todo = "x ⊻ y ⊻ z is also true when all three hold; read here as \"exactly o
 
 [endorelation.compatible]
 name = "compatible"
-definition = "∀(n ∈ ℕ) ∀(μ ∈ Sⁿ→?), (a₁ ○ a'₁) ∧ … ∧ (aₙ ○ a'ₙ) ⇒ μ(a₁,…,aₙ) ○ μ(a'₁,…,a'ₙ)"
+definition = "∀(n ∈ ℕ), ∀(μ ∈ Sⁿ→S), (a₁ ○ a'₁) ∧ … ∧ (aₙ ○ a'ₙ) ⇒ μ(a₁,…,aₙ) ○ μ(a'₁,…,a'ₙ)"
+variables = "a₁, …, aₙ, a'₁, …, a'ₙ"
 
 [endorelation.set-like]
 name = "set-like"
 aliases = ["local"]
-definition = "the class of all x | (x ○ a) in obj(Set)"
+definition = "{x ∈ S | x ○ a} is a set, not a proper class"
+variables = "a"
 
 [endorelation.orderable]
 name = "orderable"
@@ -235,7 +241,7 @@ todo = "(a ○ b ○ c) needs parentheses: a ○ b ∧ b ○ c?"
 
 [endorelation.has-increasing-pair]
 name = "has increasing pair"
-definition = "∀(x₀,x₁,x₂,… ∈ S) ∃(i,j ∈ ℕ) (i < j) ∧ (xᵢ ○ xⱼ)"
+definition = "∀(x₀,x₁,x₂,… ∈ S), ∃(i,j ∈ ℕ), (i < j) ∧ (xᵢ ○ xⱼ)"
 note = "Was \"∀(i,j ∈ ℕ) (i < j) ⇒ (xᵢ < xⱼ)\", which did not mention ○ and asked every pair to be increasing."
 todo = "Name to be confirmed."
 
@@ -249,20 +255,20 @@ wikipedia = "Preorder"
 [endorelation.lower-bounded]
 name = "lower-bounded"
 aliases = ["has least"]
-definition = "reflexive ∧ transitive ∧ ∃(m ∈ S) ∀(a ∈ S) (m ○ a)"
+definition = "reflexive ∧ transitive ∧ has least element"
 all_of = ["preorder", "has-least"]
 note = "Was \"reflexive ∧ transitive ∧ right-total\"; right-total already follows from reflexive."
 
 [endorelation.upper-bounded]
 name = "upper-bounded"
 aliases = ["has greatest"]
-definition = "reflexive ∧ transitive ∧ ∃(m ∈ S) ∀(a ∈ S) (a ○ m)"
+definition = "reflexive ∧ transitive ∧ has greatest element"
 all_of = ["preorder", "has-greatest"]
 note = "Was \"reflexive ∧ transitive ∧ left-total\"; left-total already follows from reflexive."
 
 [endorelation.bounded]
 name = "bounded"
-definition = "reflexive ∧ transitive ∧ left-total ∧ right-total"
+definition = "lower-bounded ∧ upper-bounded"
 all_of = ["lower-bounded", "upper-bounded"]
 
 [endorelation.equivalence]
@@ -347,15 +353,15 @@ wikipedia = "Prewellordering"
 
 [endorelation.has-least]
 name = "has least element"
-definition = "∃(m ∈ S) ∀(a ∈ S) (m ○ a)"
+definition = "∃(m ∈ S), ∀(a ∈ S), (m ○ a)"
 
 [endorelation.has-greatest]
 name = "has greatest element"
-definition = "∃(m ∈ S) ∀(a ∈ S) (a ○ m)"
+definition = "∃(m ∈ S), ∀(a ∈ S), (a ○ m)"
 
 [endorelation.subsets-have-least]
 name = "every subset has a least element"
-definition = "∀(Z ⊆ S | Z ≠ ∅), ∃(m ∈ Z), ∀(n ∈ Z) (m ○ n)"
+definition = "∀(Z ⊆ S | Z ≠ ∅), ∃(m ∈ Z), ∀(n ∈ Z), (m ○ n)"
 
 [unary.closed]
 name = "closed"
@@ -418,19 +424,23 @@ wikipedia = "Bijection"
 name = "increasing"
 aliases = ["weakly increasing"]
 definition = "a ≤ b ⇒ f(a) ≤ f(b)"
+where = { "≤" = "an order on S" }
 
 [unary.strictly-increasing]
 name = "strictly increasing"
 definition = "a < b ⇒ f(a) < f(b)"
+where = { "<" = "a strict order on S" }
 
 [unary.decreasing]
 name = "decreasing"
 aliases = ["weakly decreasing"]
 definition = "a ≤ b ⇒ f(a) ≥ f(b)"
+where = { "≤" = "an order on S" }
 
 [unary.strictly-decreasing]
 name = "strictly decreasing"
 definition = "a < b ⇒ f(a) > f(b)"
+where = { "<" = "a strict order on S" }
 
 [unary.monotonic]
 name = "monotonic"
@@ -447,69 +457,75 @@ any_of = ["strictly-increasing", "strictly-decreasing"]
 [unary.continuous]
 name = "continuous"
 definition = "f ∈ C(S,S)"
+where = { "C(S,S)" = "the set of continuous functions from S to S, for a topology on S" }
 wikipedia = "Continuous function"
 
 [unary.differentiable]
 name = "differentiable"
-definition = "∃(f'(x) ∈ S→S), f'(x) = lim[a→x] (f(a) - f(x)) / (a - x)"
+definition = "lim[x→a] (f(x) − f(a)) / (x − a) ∈ S"
+where = { lim = "the limit for a topology on S, which also has − and /" }
 wikipedia = "Differentiable function"
 
 [unary.continuously-differentiable]
 name = "continuously differentiable"
 definition = "f ∈ C¹(S,S)"
+where = { "C¹(S,S)" = "the set of functions from S to S with a continuous derivative" }
 
 [unary.vertically-asymptotic]
 name = "vertically asymptotic"
-definition = "lim[x→a±] f(x) = ±∞"
+definition = "∃(a ∈ S), lim[x→a±] f(x) = ±∞"
 
 [unary.horizontally-asymptotic]
 name = "horizontally asymptotic"
-definition = "lim[x→±∞] f(x) = y"
+definition = "∃(y ∈ S), lim[x→±∞] f(x) = y"
 
 [unary.obliquely-asymptotic]
 name = "obliquely asymptotic"
-definition = "lim[x→±∞] f(x) = m·x+n"
+definition = "∃(m,n ∈ S | m ≠ 0), lim[x→±∞] f(x) − (m·x + n) = 0"
 
 [binary.closed]
 name = "closed"
 aliases = ["total"]
-definition = "a ○ b = c"
+definition = "∃(c ∈ S), a ○ b = c"
 
 [binary.unital]
 name = "unital"
 aliases = ["has neutral", "has identity"]
-definition = "∃!(e ∈ S), a ○ e = a = e ○ a"
+definition = "∃!(e ∈ S), ∀(a ∈ S), a ○ e = a = e ○ a"
 wikipedia = "Identity element"
 
 [binary.left-unital]
 name = "left-unital"
 aliases = ["has left-identity"]
-definition = "∃!(e ∈ S), e ○ a = a"
+definition = "∃!(e ∈ S), ∀(a ∈ S), e ○ a = a"
 
 [binary.right-unital]
 name = "right-unital"
 aliases = ["has right-identity"]
-definition = "∃!(e ∈ S), a ○ e = a"
+definition = "∃!(e ∈ S), ∀(a ∈ S), a ○ e = a"
 
 [binary.inversible]
 name = "inversible"
 aliases = ["has inverse", "invertible"]
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e = a⁻¹ ○ a"
+where = { e = "the neutral element of ○" }
 wikipedia = "Inverse element"
 
 [binary.left-inversible]
 name = "left-inversible"
 aliases = ["has left-inverse", "left-invertible"]
 definition = "∃(a⁻¹ ∈ S), a⁻¹ ○ a = e"
+where = { e = "the neutral element of ○" }
 
 [binary.right-inversible]
 name = "right-inversible"
 aliases = ["has right-inverse", "right-invertible"]
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e"
+where = { e = "the neutral element of ○" }
 
 [binary.cancellative]
 name = "cancellative"
-definition = "a ○ b = a ○ c ⇒ b = c ∧ b ○ a = c ○ a ⇒ b = c"
+definition = "(a ○ b = a ○ c ⇒ b = c) ∧ (b ○ a = c ○ a ⇒ b = c)"
 all_of = ["left-cancellative", "right-cancellative"]
 wikipedia = "Cancellation property"
 
@@ -554,18 +570,18 @@ todo = "⁻¹ is not defined by ○ alone: on (ℤ,−) the table uses the addit
 [binary.absorbant]
 name = "absorbant"
 aliases = ["annihilant", "absorbing"]
-definition = "∃(z ∈ S), a ○ z = z = z ○ a"
+definition = "∃(z ∈ S), ∀(a ∈ S), a ○ z = z = z ○ a"
 wikipedia = "Absorbing element"
 
 [binary.left-absorbant]
 name = "left-absorbant"
 aliases = ["left-annihilant", "left-absorbing"]
-definition = "∃(z ∈ S), z ○ a = z"
+definition = "∃(z ∈ S), ∀(a ∈ S), z ○ a = z"
 
 [binary.right-absorbant]
 name = "right-absorbant"
 aliases = ["right-annihilant", "right-absorbing"]
-definition = "∃(z ∈ S), a ○ z = z"
+definition = "∃(z ∈ S), ∀(a ∈ S), a ○ z = z"
 
 [binary.idempotent]
 name = "idempotent"
@@ -579,6 +595,7 @@ definition = "a ○ a = b ○ b"
 [binary.nilpotent]
 name = "nilpotent"
 definition = "∃(n ∈ ℕ), aⁿ = e"
+where = { e = "the neutral element of ○" }
 
 [binary.zeropotent]
 name = "zeropotent"
@@ -599,7 +616,7 @@ definition = "(a = c ∧ b = d) ⇒ (a ○ b = c ○ d)"
 
 [binary.unar]
 name = "unar"
-definition = "a ○ b = a ○ c ∧ b ○ a = c ○ a"
+definition = "(a ○ b = a ○ c) ∧ (b ○ a = c ○ a)"
 all_of = ["left-unar", "right-unar"]
 
 [binary.left-unar]
@@ -613,7 +630,7 @@ definition = "b ○ a = c ○ a"
 [binary.autodistributive]
 name = "autodistributive"
 aliases = ["self-distributive"]
-definition = "a ○ (b ○ c) = (a ○ b) ○ (a ○ c) ∧ (b ○ c) ○ a = (b ○ a) ○ (c ○ a)"
+definition = "(a ○ (b ○ c) = (a ○ b) ○ (a ○ c)) ∧ ((b ○ c) ○ a = (b ○ a) ○ (c ○ a))"
 all_of = ["left-autodistributive", "right-autodistributive"]
 
 [binary.left-autodistributive]
@@ -628,7 +645,7 @@ definition = "(b ○ c) ○ a = (b ○ a) ○ (c ○ a)"
 
 [binary.alternative]
 name = "alternative"
-definition = "(a ○ a) ○ b = a ○ (a ○ b) ∧ (b ○ a) ○ a = b ○ (a ○ a)"
+definition = "((a ○ a) ○ b = a ○ (a ○ b)) ∧ ((b ○ a) ○ a = b ○ (a ○ a))"
 all_of = ["left-alternative", "right-alternative"]
 wikipedia = "Alternative algebra"
 
@@ -642,7 +659,7 @@ definition = "(b ○ a) ○ a = b ○ (a ○ a)"
 
 [binary.semimedial]
 name = "semimedial"
-definition = "(a ○ a) ○ (b ○ c) = (a ○ b) ○ (a ○ c) ∧ (b ○ c) ○ (a ○ a) = (b ○ a) ○ (c ○ a)"
+definition = "((a ○ a) ○ (b ○ c) = (a ○ b) ○ (a ○ c)) ∧ ((b ○ c) ○ (a ○ a) = (b ○ a) ○ (c ○ a))"
 all_of = ["left-semimedial", "right-semimedial"]
 
 [binary.left-semimedial]
@@ -665,7 +682,7 @@ wikipedia = "Jordan algebra"
 
 [binary.divisible]
 name = "divisible"
-definition = "∃!(x ∈ S), x ○ a = b ∧ ∃!(y ∈ S), a ○ y = b"
+definition = "(∃!(x ∈ S), x ○ a = b) ∧ (∃!(y ∈ S), a ○ y = b)"
 all_of = ["left-divisible", "right-divisible"]
 
 [binary.left-divisible]
@@ -798,7 +815,8 @@ wikipedia = "Abelian group"
 [nary.closed]
 name = "closed"
 aliases = ["total"]
-definition = "○ a₀,a₁,…,aₙ = b"
+definition = "∃(b ∈ S), ○(a₀,a₁,…,aₙ) = b"
+variables = "a₀, a₁, …, aₙ"
 
 [nary.unital]
 name = "unital"
@@ -846,16 +864,17 @@ wikipedia = "Distributive property"
 
 [pair.absorptive]
 name = "absorptive"
-definition = "a ⊕ (a ⊗ b) = a ∧ a ⊗ (a ⊕ b) = a"
+definition = "(a ⊕ (a ⊗ b) = a) ∧ (a ⊗ (a ⊕ b) = a)"
 wikipedia = "Absorption law"
 
 [pair.annihilating]
 name = "annihilating"
-definition = "∃(z ∈ S), (z ⊕ a = a = a ⊕ z) ∧ (z ⊗ a = z = a ⊗ z)"
+definition = "∃(z ∈ S), ∀(a ∈ S), (z ⊕ a = a = a ⊕ z) ∧ (z ⊗ a = z = a ⊗ z)"
 
 [pair.non-zero-inversible]
 name = "non-zero inversible"
-definition = "∃(z,e ∈ S) z ≠ e, z neutral for ⊕, e neutral for ⊗, a ≠ z ⇒ ∃(b ∈ S) a ⊗ b = e = b ⊗ a"
+definition = "a ≠ z ⇒ ∃(b ∈ S), a ⊗ b = e = b ⊗ a"
+where = { z = "the neutral element of ⊕", e = "the neutral element of ⊗, other than z" }
 
 [pair.semiring]
 name = "semiring"
