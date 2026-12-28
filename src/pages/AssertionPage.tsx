@@ -64,8 +64,6 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 		`SELECT a.slug AS algebra, a.symbol, p.slug, p.name, x.status, x.evidence FROM derivation_premise d
 		 JOIN algebra a ON a.id = d.premise_algebra_id JOIN property p ON p.id = d.premise_property_id
 		 JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id WHERE d.algebra_id = ? AND d.property_id = ?`, key);
-	const conflicts = useQuery<{ raw: string | null; explanation: string }>(
-		"SELECT raw, explanation FROM conflict WHERE algebra_id = ? AND property_id = ?", key);
 	return (
 		<main>
 			<div className="title">
@@ -85,7 +83,6 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 				<Definition {...head} definition={head.definition} operations={operations}
 					link={(k, slug) => k === head.kind ? algebraHref(algebra, slug) : href(`property/${k}/${slug}`)} />
 			)}
-			{conflicts?.map((c) => <p key={c.explanation} className="todo">The tables say <code>{c.raw}</code>, which cannot be right. {c.explanation}</p>)}
 			{rules?.map((r) => (
 				<section key={r.text}>
 					<h2>Why</h2>

@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { REPOSITORY, type Kind } from "./model";
 import { AlgebraPage } from "./pages/AlgebraPage";
 import { AssertionPage } from "./pages/AssertionPage";
-import { CorrectionsPage } from "./pages/CorrectionsPage";
 import { FindPage } from "./pages/FindPage";
 import { HomePage } from "./pages/HomePage";
 import { OperationPage, OperationsPage } from "./pages/OperationPage";
@@ -16,7 +15,7 @@ import { Failure, Missing } from "./ui";
 
 const TABS = [
 	["table", "Table"], ["find", "Find"], ["structures", "Structures"], ["operations", "Operations"],
-	["properties", "Properties"], ["corrections", "To correct"], ["sql", "SQL"],
+	["properties", "Properties"], ["sql", "SQL"],
 ];
 
 function Page({ path, search }: Route) {
@@ -34,7 +33,6 @@ function Page({ path, search }: Route) {
 		case "algebra": return d
 			? <AssertionPage algebra={`${a}/${b}/${c}`} property={d} />
 			: <AlgebraPage slug={`${a}/${b}/${c}`} />;
-		case "corrections": return <CorrectionsPage />;
 		case "sql": return <SqlPage initial={search.get("q")} />;
 		default: return <Missing what={`page “${page}”`} />;
 	}

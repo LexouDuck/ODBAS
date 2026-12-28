@@ -4,7 +4,7 @@ import { href } from "../router";
 import { AlgebraLink, Aliases, article, Loading, Missing, Sym, Wikipedia } from "../ui";
 import { KindTabs } from "./TablePage";
 
-interface Operation { id: number; symbol: string; name: string; description: string | null; wikipedia: string | null; todo: string | null }
+interface Operation { id: number; symbol: string; name: string; description: string | null; wikipedia: string | null }
 
 // a pair, or an operation with an order, is made of operations of these kinds
 const SINGLE = (Object.keys(KINDS) as Kind[]).filter((kind) => KINDS[kind].parts.length === 1);
@@ -56,7 +56,6 @@ export function OperationPage({ kind, slug }: { kind: Kind; slug: string }) {
 					{aliases.length > 0 && <> Other names: {aliases.map((a) => a.value).join(", ")}.</>}
 				</p>
 				{o.description && <p className="lead">{o.description}</p>}
-				{o.todo && <p className="todo">To confirm: {o.todo}</p>}
 			</div>
 			<p className="links"><Wikipedia title={o.wikipedia} /></p>
 			{(Object.keys(KINDS) as Kind[]).map((k) => {

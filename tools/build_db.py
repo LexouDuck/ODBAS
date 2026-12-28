@@ -3,7 +3,7 @@
 
 	tools/build_db.py public/odbas.db
 
-Also writes build/report.md: the claims that contradict a proof or each other.
+Also writes TODO.md: the claims that contradict a proof or each other, and what needs confirming.
 The same input always gives the same file, byte for byte.
 """
 from __future__ import annotations
@@ -294,13 +294,13 @@ def build(target: Path) -> None:
 	for number, (slug, entry) in enumerate(catalogue.structures.items(), 1):
 		structure_id[slug] = number
 		insert("structure", {"id": number, "slug": slug, "kind": entry.get("kind", "set"),
-			**common(entry, "symbol", "name", "description", "cardinality", "cardinality_class", "wikipedia", "mathworld", "todo")})
+			**common(entry, "symbol", "name", "description", "cardinality", "cardinality_class", "wikipedia", "mathworld")})
 		aliases("structure_id", number, entry)
 	for number, (key, entry) in enumerate(catalogue.operations.items(), 1):
 		operation_id[key] = number
 		kind, slug = key.split("/")
 		insert("operation", {"id": number, "kind": kind, "slug": slug,
-			**common(entry, "symbol", "name", "description", "wikipedia", "mathworld", "todo")})
+			**common(entry, "symbol", "name", "description", "wikipedia", "mathworld")})
 		aliases("operation_id", number, entry)
 	for number, (key, entry) in enumerate(catalogue.properties.items(), 1):
 		property_id[key] = number
@@ -308,7 +308,7 @@ def build(target: Path) -> None:
 		insert("property", {"id": number, "kind": kind, "slug": slug, "composite": int("all_of" in entry or "any_of" in entry),
 			"variables": variables(entry), "context": ", ".join(f"{name} is {meaning}" for name, meaning in entry.get("where", {}).items()),
 			"requires": " & ".join(entry.get("requires", [])),
-			**common(entry, "name", "description", "definition", "wikipedia", "mathworld", "note", "todo")})
+			**common(entry, "name", "description", "definition", "wikipedia", "mathworld", "note")})
 		aliases("property_id", number, entry)
 	order = {kind: i for i, kind in enumerate(KINDS)}
 	ranked = sorted(catalogue.algebras, key=lambda k: (order[k.split("/")[0]], structure_id[k.split("/")[1]]))
@@ -372,15 +372,11 @@ def build(target: Path) -> None:
 		for used in proof.get("uses", []):
 			if used in numbers and proof["name"] in numbers:
 				insert("proof_use", {"proof_id": numbers[proof["name"]], "uses_id": numbers[used]})
-	for fact, kind, claim, rule, explanation in sorted(conflicts, key=lambda c: (c[1], ids(c[0]))):
-		a, p = ids(fact)
-		insert("conflict", {"algebra_id": a, "property_id": p, "type": kind, "claimed": claim.status if claim else SIGN[deduction.truth[fact]],
-			"raw": claim.raw if claim else None, "rule_id": rule.id if rule else None, "explanation": explanation})
 
 	possible = sum(1 for a in catalogue.algebras for p in catalogue.properties if p.split("/")[0] == a.split("/")[0])
 	evidence = Counter(e for _, e, _ in assertions.values())
 	counts = {"structures": len(structure_id), "operations": len(operation_id), "properties": len(property_id), "algebras": len(algebra_id),
-		"assertions": len(assertions), "questions": possible, "drafts": len(unchecked), "conflicts": len(conflicts),
+		"assertions": len(assertions), "questions": possible, "drafts": len(unchecked),
 		**{name: evidence[name] for name in ("proved", "derived", "claimed", "inferred")}}
 	for key, value in {"commit": git("rev-parse", "HEAD").strip(), **counts}.items():
 		db.execute("INSERT INTO meta VALUES (?, ?)", (key, str(value)))
@@ -392,27 +388,37 @@ def build(target: Path) -> None:
 		raise DataError("the database has dangling references")
 	db.close()
 
-	write_report(catalogue, conflicts, lost)
 	print(f"{target}: {target.stat().st_size / 1e6:.1f} MB")
 	print(", ".join(f"{value} {name}" for name, value in counts.items()))
 	missing = {"lean", "rocq", "agda"} - {p["language"] for p in checked}
 	if missing:
-		print(f"warning: no checked {', '.join(sorted(missing))} proofs; run `make proofs` first", file=sys.stderr)
+		# without them, fewer claims are known to be wrong
+		print(f"warning: no checked {', '.join(sorted(missing))} proofs; run `make proofs` first. TODO.md is left as it was.", file=sys.stderr)
+	else:
+		conflicts.sort(key=lambda c: (c[1], ids(c[0])))
+		(ROOT / "TODO.md").write_text(todo_list(catalogue, conflicts, lost), encoding="utf-8")
+	print(f"{len(conflicts)} cells to correct" + (": see TODO.md" if conflicts and not missing else ""))
 
 
-def write_report(catalogue: Catalogue, conflicts: list, lost: list[Path]) -> None:
-	lines = ["# Claims to correct", "", "Cells of `data/tables/` that cannot be right.", ""]
+def todo_list(catalogue: Catalogue, conflicts: list, lost: list[Path]) -> str:
+	lines = ["# To do", "", "What is wrong or doubtful in the data. This file is written by `make db`: do not edit it, but what it is about.", ""]
+
+	def table(title: str, about: str, head: list[str], rows: list[list[str]]) -> None:
+		if rows:
+			escape = lambda text: text.replace("|", "\\|").replace("\n", " ")
+			lines.extend([f"## {title}", "", about, "", f"| {' | '.join(head)} |", "|---" * len(head) + "|",
+				*(f"| {' | '.join(map(escape, row))} |" for row in rows), ""])
+
 	for title, kind in (("Contradicted by a proof", "disproved"), ("Contradicting each other", "inconsistent")):
-		chosen = [c for c in conflicts if c[1] == kind]
-		lines += [f"## {title} ({len(chosen)})", "", "| Algebra | Property | Cell | Why |", "|---|---|---|---|"]
-		for (algebra, prop), _, claim, rule, explanation in chosen:
-			cell = claim.raw if claim else ""
-			lines.append(f"| {algebra} | {prop} | {cell} | {explanation}{f' ({rule.text})' if rule else ''} |".replace("\n", " "))
-		lines.append("")
+		table(title, "Cells of `data/tables/` that cannot be right.", ["Algebra", "Property", "Cell", "Why"],
+			[[algebra, prop, claim.raw if claim else "", explanation + (f" ({rule.text})" if rule else "")]
+				for (algebra, prop), found, claim, rule, explanation in conflicts if found == kind])
+	for file, entries in (("structures", catalogue.structures), ("operations", catalogue.operations), ("properties", catalogue.properties)):
+		table(f"To confirm: {file}", f"The `todo` fields of `data/{file}.toml`.", ["Entry", "", "Question"],
+			[[f"`{key}`", entry.get("symbol", entry["name"]), entry["todo"]] for key, entry in entries.items() if "todo" in entry])
 	if lost:
-		lines += [f"## Drafts that fit no algebra and property ({len(lost)})", "", *(f"- `{p.relative_to(ROOT)}`" for p in lost), ""]
-	BUILD.mkdir(exist_ok=True)
-	(BUILD / "report.md").write_text("\n".join(lines), encoding="utf-8")
+		lines.extend(["## Drafts that fit no algebra and property", "", *(f"- `{p.relative_to(ROOT)}`" for p in lost), ""])
+	return "\n".join(lines)
 
 
 if __name__ == "__main__":

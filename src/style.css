@@ -122,7 +122,6 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 /* what belongs to this algebra: tells the ⇒ of (𝔹, ⇒) from "implies" */
 .definition b { font-weight: inherit; color: var(--link); }
 .hint { color: var(--soft); }
-.todo { color: var(--doubt); }
 .truth { margin: 1rem 0; border-collapse: collapse; }
 .truth th, .truth td { padding: .125rem 1rem; text-align: center; font-weight: 400; }
 .truth thead { border-bottom: 1px solid var(--ink); font-size: 1.1875rem; }

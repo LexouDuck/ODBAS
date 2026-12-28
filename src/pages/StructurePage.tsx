@@ -3,7 +3,7 @@ import { KINDS, type Algebra, type Kind } from "../model";
 import { href } from "../router";
 import { AlgebraLink, Loading, Missing, Sym, Wikipedia } from "../ui";
 
-interface Structure { id: number; slug: string; symbol: string; name: string; description: string | null; kind: string; cardinality: string | null; cardinality_class: string | null; wikipedia: string | null; todo: string | null }
+interface Structure { id: number; slug: string; symbol: string; name: string; description: string | null; kind: string; cardinality: string | null; cardinality_class: string | null; wikipedia: string | null }
 
 export function StructuresPage() {
 	const rows = useQuery<Structure & { algebras: number }>(
@@ -45,7 +45,6 @@ export function StructurePage({ slug }: { slug: string }) {
 			<div className="title">
 				<h1><Sym>{s.symbol}</Sym> {s.name}</h1>
 				{s.description && <p className="lead">{s.description}</p>}
-				{s.todo && <p className="todo">To confirm: {s.todo}</p>}
 			</div>
 			<dl className="expressions">
 				{s.cardinality && <div><dt>Size</dt><dd><Sym>{s.cardinality}</Sym></dd></div>}

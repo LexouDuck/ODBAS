@@ -5,7 +5,7 @@ import { Curve, TruthTable } from "../figure";
 import { algebraHref, Aliases, article, EvidenceTag, Loading, lower, Mark, Missing, Sym, Wikipedia } from "../ui";
 
 interface Head { id: number; symbol: string; kind: Kind; note: string | null; truth_table: string | null; structure: string; structure_name: string }
-interface Operation { slug: string; kind: Kind; name: string; symbol: string; description: string | null; wikipedia: string | null; todo: string | null }
+interface Operation { slug: string; kind: Kind; name: string; symbol: string; description: string | null; wikipedia: string | null }
 type Row = Property & Partial<Assertion> & { composite: number };
 
 const GROUPS: [string, (r: Row) => boolean][] = [
@@ -19,7 +19,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 		`SELECT a.id, a.symbol, a.kind, a.note, a.truth_table, s.slug AS structure, s.name AS structure_name
 		 FROM algebra a JOIN structure s ON s.id = a.structure_id WHERE a.slug = ?`, [slug]);
 	const operations = useQuery<Operation>(
-		`SELECT o.slug, o.kind, o.name, o.symbol, o.description, o.wikipedia, o.todo FROM algebra a JOIN algebra_operation ao ON ao.algebra_id = a.id
+		`SELECT o.slug, o.kind, o.name, o.symbol, o.description, o.wikipedia FROM algebra a JOIN algebra_operation ao ON ao.algebra_id = a.id
 		 JOIN operation o ON o.id = ao.operation_id WHERE a.slug = ? ORDER BY ao.position`, [slug]);
 	const expressions = useQuery<{ language: Language; expression: string }>(
 		"SELECT e.language, e.expression FROM algebra a JOIN algebra_expression e ON e.algebra_id = a.id WHERE a.slug = ?", [slug]);
@@ -27,8 +27,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 		`SELECT p.id, p.slug, p.name, p.kind, ${ALIASES}, p.composite, x.status, x.evidence, x.detail
 		 FROM algebra a JOIN property p ON p.kind = a.kind LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
 		 WHERE a.slug = ? ORDER BY p.composite DESC, CASE WHEN p.composite THEN -p.id ELSE p.id END`, [slug]);
-	const conflicts = useQuery<{ n: number }>("SELECT count(*) AS n FROM conflict c JOIN algebra a ON a.id = c.algebra_id WHERE a.slug = ?", [slug]);
-	if (!heads || !operations || !rows || !expressions || !conflicts) return <main><Loading /></main>;
+	if (!heads || !operations || !rows || !expressions) return <main><Loading /></main>;
 	const head = heads[0];
 	if (!head) return <Missing what={`algebra “${slug}”`} />;
 	return (
@@ -46,8 +45,6 @@ export function AlgebraPage({ slug }: { slug: string }) {
 					<p>It is not defined everywhere. What follows is about the elements for which it is.</p>
 				)}
 				{head.note && <p>{head.note}</p>}
-				{operations.map((o) => o.todo && <p key={o.symbol} className="todo">To confirm: {o.todo}</p>)}
-				{conflicts[0].n > 0 && <p className="todo">{conflicts[0].n} {conflicts[0].n === 1 ? "cell" : "cells"} of the tables about it <a href="#/corrections">cannot be right</a>.</p>}
 				<p className="links">{operations.map((o) => <Wikipedia key={o.symbol} title={o.wikipedia} />)}</p>
 			</div>
 			<div className="columns">

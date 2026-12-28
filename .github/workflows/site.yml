@@ -55,8 +55,10 @@ jobs:
       - run: make proofs LANGUAGES="lean rocq agda"
       - run: make db site
 
-      - name: Show the claims to correct
-        run: cat build/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Show what is to correct
+        run: |
+          cat TODO.md >> "$GITHUB_STEP_SUMMARY"
+          git diff --quiet TODO.md || echo "::warning file=TODO.md::TODO.md is out of date: run \`make db\` and commit it"
 
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/master'
