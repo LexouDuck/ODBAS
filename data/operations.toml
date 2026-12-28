@@ -456,7 +456,7 @@ name = "Cartesian product"
 wikipedia = "Cartesian product"
 only_on = ["set"]
 
-[binary.join]
+[binary.natural-join]
 symbol = "⋈"
 name = "Natural join"
 wikipedia = "Relational algebra"
@@ -556,17 +556,17 @@ wikipedia = "Least common multiple"
 symbol = "rem"
 name = "Remainder"
 
-[binary.wedge]
+[binary.meet]
 symbol = "∧"
-name = "∧ on numbers"
+name = "Meet"
+aliases = ["Infimum"]
 only_on = ["rat", "real", "complex"]
-todo = "What does ∧ mean on ℚ, ℝ and ℂ? (meet/minimum, exterior product, bitwise and?)"
 
-[binary.vee]
+[binary.join]
 symbol = "∨"
-name = "∨ on numbers"
+name = "Join"
+aliases = ["Supremum"]
 only_on = ["rat", "real", "complex"]
-todo = "What does ∨ mean on ℚ, ℝ and ℂ?"
 
 [binary.concat]
 symbol = "&"

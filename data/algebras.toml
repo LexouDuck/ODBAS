@@ -426,3 +426,55 @@ lean = "(fun n : Nat => (n : Int).natAbs)"
 
 ["unary/int/abs"]
 lean = "(fun n : Int => (n.natAbs : Int))"
+
+["binary/rat/min"]
+lean = "(min : ℚ → ℚ → ℚ)"
+
+["binary/rat/max"]
+lean = "(max : ℚ → ℚ → ℚ)"
+
+["binary/rat/meet"]
+lean = "((· ⊓ ·) : ℚ → ℚ → ℚ)"
+note = "The order is total, so the meet of two numbers is the smaller one: this is the same operation as min."
+
+["binary/rat/join"]
+lean = "((· ⊔ ·) : ℚ → ℚ → ℚ)"
+note = "The order is total, so the join of two numbers is the larger one: this is the same operation as max."
+
+["pair/rat/max-min"]
+operations = ["max", "min"]
+lean = "(max : ℚ → ℚ → ℚ) min"
+
+["binary/real/min"]
+lean = "(min : ℝ → ℝ → ℝ)"
+
+["binary/real/max"]
+lean = "(max : ℝ → ℝ → ℝ)"
+
+["binary/real/meet"]
+lean = "((· ⊓ ·) : ℝ → ℝ → ℝ)"
+note = "The order is total, so the meet of two numbers is the smaller one: this is the same operation as min."
+
+["binary/real/join"]
+lean = "((· ⊔ ·) : ℝ → ℝ → ℝ)"
+note = "The order is total, so the join of two numbers is the larger one: this is the same operation as max."
+
+["pair/real/max-min"]
+operations = ["max", "min"]
+lean = "(max : ℝ → ℝ → ℝ) min"
+
+["binary/complex/meet"]
+lean = "((· ⊓ ·) : ℝ × ℝ → ℝ × ℝ → ℝ × ℝ)"
+note = "For the order on each part: a + bi ≤ c + di when a ≤ c and b ≤ d. It is not a total order, and multiplication does not respect it; ℂ has no order that would do better."
+
+["binary/complex/join"]
+lean = "((· ⊔ ·) : ℝ × ℝ → ℝ × ℝ → ℝ × ℝ)"
+note = "For the order on each part: a + bi ≤ c + di when a ≤ c and b ≤ d. It is not a total order, and multiplication does not respect it; ℂ has no order that would do better."
+
+["pair/complex/join-meet"]
+operations = ["join", "meet"]
+lean = "((· ⊔ ·) : ℝ × ℝ → ℝ × ℝ → ℝ × ℝ) (· ⊓ ·)"
+
+["pair/int/max-min"]
+operations = ["max", "min"]
+lean = "(max : Int → Int → Int) min"

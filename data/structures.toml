@@ -69,7 +69,7 @@ cardinality_class = "finite"
 parameters = ["n ≥ 1"]
 lean_parameters = "(n : ℕ) [NeZero n]"
 wikipedia = "Modular arithmetic"
-todo = "Confirm: generate-lean.py defines 𝔽ₙ as ZMod n, which is only a field when n is prime."
+todo = "𝔽ₙ usually means a field with n elements, which exists only when n is a power of a prime. The usual symbol for the integers modulo n is ℤ/nℤ: use that instead?"
 lean_imports = ["Mathlib.Data.ZMod.Basic"]
 
 [nat]
@@ -96,7 +96,7 @@ kind = "set"
 cardinality = "ℵ₀"
 cardinality_class = "countable"
 wikipedia = "Rational number"
-lean_imports = ["Mathlib.Algebra.Field.Rat"]
+lean_imports = ["Mathlib.Algebra.Field.Rat", "Mathlib.Algebra.Order.Ring.Rat"]
 
 [real]
 symbol = "ℝ"

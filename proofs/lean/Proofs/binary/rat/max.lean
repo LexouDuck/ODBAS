@@ -1,0 +1,39 @@
+import Mathlib.Algebra.Field.Rat
+import Mathlib.Algebra.Order.Ring.Rat
+import Odbas.Lattices
+import Odbas.Generic
+
+/-! (ℚ, max) -/
+
+namespace binary.rat.max
+open Odbas
+
+theorem closed : Binary.Closed (max : ℚ → ℚ → ℚ) := Lattices.join_closed
+
+theorem right_unital : ¬ Binary.RightUnital (max : ℚ → ℚ → ℚ) := Lattices.join_not_rightUnital
+
+theorem weakly_inversible : ¬ Binary.WeaklyInversible (max : ℚ → ℚ → ℚ) :=
+  Lattices.join_not_weaklyInversible
+
+theorem left_cancellative : ¬ Binary.LeftCancellative (max : ℚ → ℚ → ℚ) :=
+  Lattices.join_not_leftCancellative
+
+theorem associative : Binary.Associative (max : ℚ → ℚ → ℚ) := Lattices.join_associative
+
+theorem commutative : Binary.Commutative (max : ℚ → ℚ → ℚ) := Lattices.join_commutative
+
+theorem left_absorbant : ¬ Binary.LeftAbsorbant (max : ℚ → ℚ → ℚ) :=
+  Lattices.join_not_leftAbsorbant
+
+theorem idempotent : Binary.Idempotent (max : ℚ → ℚ → ℚ) := Lattices.join_idempotent
+
+theorem unipotent : ¬ Binary.Unipotent (max : ℚ → ℚ → ℚ) := Lattices.join_not_unipotent
+
+theorem left_zeropotent : ¬ Binary.LeftZeropotent (max : ℚ → ℚ → ℚ) :=
+  Lattices.join_not_leftZeropotent
+
+theorem well_defined : Binary.WellDefined (max : ℚ → ℚ → ℚ) := Lattices.join_wellDefined
+
+theorem left_unar : ¬ Binary.LeftUnar (max : ℚ → ℚ → ℚ) := Lattices.join_not_leftUnar
+
+end binary.rat.max
