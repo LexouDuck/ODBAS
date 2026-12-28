@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useRef, type PointerEvent } from "react";
 import { useQuery } from "../db";
 import { ALIASES, KINDS, type Evidence, type Kind, type Status } from "../model";
 import { href } from "../router";
@@ -47,6 +47,16 @@ export function Table({ kind, only }: { kind: Kind; only: string | null }) {
 	const cells = useQuery<Cell>(
 		`SELECT algebra_id, property_id, status, evidence, detail FROM assertion
 		 WHERE algebra_id BETWEEN (SELECT min(id) FROM algebra WHERE kind = ?1) AND (SELECT max(id) FROM algebra WHERE kind = ?1)`, [kind]);
+	const column = useRef<HTMLStyleElement>(null);
+	// CSS can highlight the row under the pointer, but not the column. This writes the rule for
+	// it, rather than keep the column in the state, so that the table is not drawn again.
+	const highlight = (event: PointerEvent) => {
+		const cell = (event.target as Element).closest<HTMLTableCellElement>("tbody td, thead tr:last-child th");
+		// the rows of the body start with a cell that the second row of the head does not have
+		const index = !cell ? 0 : cell.cellIndex + (cell.tagName === "TD" ? 0 : 1);
+		const rule = `.matrix tbody tr > :nth-child(${index + 1}), .matrix thead tr:last-child > :nth-child(${index}) { background: var(--tint); }`;
+		if (column.current) column.current.textContent = index ? rule : "";
+	};
 	const lookup = useMemo(() => new Map(cells?.map((c) => [c.algebra_id * 10000 + c.property_id, c])), [cells]);
 
 	if (!(kind in KINDS)) return <Missing what={`kind “${kind}”`} />;
@@ -81,7 +91,8 @@ export function Table({ kind, only }: { kind: Kind; only: string | null }) {
 				<Legend />
 			</div>
 			<div className="matrix" tabIndex={0} role="region" aria-label="Properties by algebra">
-				<table>
+				<style ref={column} />
+				<table onPointerOver={highlight} onPointerLeave={highlight}>
 					<thead>
 						<tr>
 							<th rowSpan={2} className="corner" />

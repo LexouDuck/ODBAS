@@ -98,7 +98,8 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .matrix th, .matrix td { padding: 0; height: 1.625rem; background: var(--page); font-weight: 400; }
 .matrix td { min-width: 1.75rem; text-align: center; border-bottom: 1px solid var(--tint); }
 .matrix td a { display: grid; place-items: center; height: 100%; }
-.matrix td a:hover { background: var(--tint); }
+/* where the highlighted row and column meet */
+.matrix td a:hover { background: var(--rule); }
 .matrix .start { border-left: 1px solid var(--rule); }
 .matrix thead th { position: sticky; z-index: 2; white-space: nowrap; }
 .matrix thead tr:first-child th { top: 0; height: 2rem; font-size: 1.25rem; }
