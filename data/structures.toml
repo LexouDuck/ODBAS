@@ -205,6 +205,7 @@ cardinality_class = "countable"
 symbol = "ℚ*"
 name = "Non-zero rational numbers"
 kind = "set"
+lean_imports = ["Mathlib.Algebra.Field.Rat", "Mathlib.Algebra.GroupWithZero.Units.Basic"]
 cardinality = "ℵ₀"
 cardinality_class = "countable"
 
@@ -212,6 +213,7 @@ cardinality_class = "countable"
 symbol = "ℝ*"
 name = "Non-zero real numbers"
 kind = "set"
+lean_imports = ["Mathlib.Basic.Real.Basic"]
 cardinality = "2^ℵ₀"
 cardinality_class = "continuum"
 
@@ -219,6 +221,7 @@ cardinality_class = "continuum"
 symbol = "ℂ*"
 name = "Non-zero complex numbers"
 kind = "set"
+lean_imports = ["Mathlib.Basic.Complex.Basic"]
 cardinality = "2^ℵ₀"
 cardinality_class = "continuum"
 
@@ -242,6 +245,40 @@ name = "Non-zero sedenions"
 kind = "set"
 cardinality = "2^ℵ₀"
 cardinality_class = "continuum"
+
+[rat-nonneg]
+symbol = "ℚ⁺"
+name = "Non-negative rational numbers"
+notations = ["ℚ≥0"]
+kind = "set"
+cardinality = "ℵ₀"
+cardinality_class = "countable"
+
+[real-nonneg]
+symbol = "ℝ⁺"
+name = "Non-negative real numbers"
+notations = ["ℝ≥0"]
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+
+[rat-positive]
+symbol = "ℚ⁺*"
+name = "Positive rational numbers"
+notations = ["ℚ>0"]
+kind = "set"
+cardinality = "ℵ₀"
+cardinality_class = "countable"
+lean_imports = ["Mathlib.Algebra.Field.Rat", "Mathlib.Algebra.Order.Positive.Field", "Mathlib.Algebra.Order.Ring.Rat"]
+
+[real-positive]
+symbol = "ℝ⁺*"
+name = "Positive real numbers"
+notations = ["ℝ>0"]
+kind = "set"
+cardinality = "2^ℵ₀"
+cardinality_class = "continuum"
+lean_imports = ["Mathlib.Algebra.Order.Positive.Field", "Mathlib.Basic.Real.Basic"]
 
 [padic-int]
 symbol = "ℤₚ"

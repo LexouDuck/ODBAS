@@ -106,6 +106,9 @@ theorem sub_not_rightAutodistributive (h : x ≠ 0) :
 
 end Sub
 
+/-! Multiplication and division in a commutative group are the same, written otherwise: they are +
+and − on `Additive G`, so these lemmas are used with `(G := Additive ℚˣ)`. -/
+
 section Mul
 variable {R : Type*} [Ring R]
 

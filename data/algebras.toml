@@ -516,3 +516,53 @@ note = "ℤ/pℤ has no order or gcd of its own, so this is computed in ℕ, on 
 
 ["binary/fp/mod"]
 note = "Computed in ℕ, on the remainders 0, …, p−1. It is not defined when b is 0."
+
+["binary/rat-nonzero/mul"]
+lean = "((· * ·) : ℚˣ → ℚˣ → ℚˣ)"
+
+["binary/rat-nonzero/div"]
+lean = "((· / ·) : ℚˣ → ℚˣ → ℚˣ)"
+
+["pair/rat-nonzero/mul-div"]
+operations = ["mul", "div"]
+lean = "((· * ·) : ℚˣ → ℚˣ → ℚˣ) (· / ·)"
+
+["binary/real-nonzero/mul"]
+lean = "((· * ·) : ℝˣ → ℝˣ → ℝˣ)"
+
+["binary/real-nonzero/div"]
+lean = "((· / ·) : ℝˣ → ℝˣ → ℝˣ)"
+
+["pair/real-nonzero/mul-div"]
+operations = ["mul", "div"]
+lean = "((· * ·) : ℝˣ → ℝˣ → ℝˣ) (· / ·)"
+
+["binary/complex-nonzero/mul"]
+lean = "((· * ·) : ℂˣ → ℂˣ → ℂˣ)"
+
+["binary/complex-nonzero/div"]
+lean = "((· / ·) : ℂˣ → ℂˣ → ℂˣ)"
+
+["pair/complex-nonzero/mul-div"]
+operations = ["mul", "div"]
+lean = "((· * ·) : ℂˣ → ℂˣ → ℂˣ) (· / ·)"
+
+["binary/rat-positive/mul"]
+lean = "((· * ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x})"
+
+["binary/rat-positive/div"]
+lean = "((· / ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x})"
+
+["pair/rat-positive/mul-div"]
+operations = ["mul", "div"]
+lean = "((· * ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x}) (· / ·)"
+
+["binary/real-positive/mul"]
+lean = "((· * ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x})"
+
+["binary/real-positive/div"]
+lean = "((· / ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x})"
+
+["pair/real-positive/mul-div"]
+operations = ["mul", "div"]
+lean = "((· * ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) (· / ·)"

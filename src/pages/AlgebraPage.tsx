@@ -38,6 +38,9 @@ export function AlgebraPage({ slug }: { slug: string }) {
 					{operations.map((o) => o.name).join(" and ")} on the <a href={href(`structure/${head.structure}`)}>{head.structure_name.toLowerCase()}</a>,
 					a {KINDS[head.kind].name}.
 				</p>
+				{rows.some((r) => r.slug === "closed" && (r.status === "fails" || r.status === "partial")) && (
+					<p>It is not defined everywhere. What follows is about the elements for which it is.</p>
+				)}
 				{head.note && <p>{head.note}</p>}
 				{operations.map((o) => o.todo && <p key={o.symbol} className="todo">To confirm: {o.todo}</p>)}
 				{conflicts[0].n > 0 && <p className="todo">{conflicts[0].n} {conflicts[0].n === 1 ? "cell" : "cells"} of the tables about it <a href="#/corrections">cannot be right</a>.</p>}
