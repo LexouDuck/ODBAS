@@ -499,8 +499,7 @@ definition = "f(f(a)) = f(f(b))"
 name = "potent"
 description = "Applied again and again, the function comes back to its first result."
 definition = "∃(n ∈ ℕ | n ≥ 2), fⁿ(a) = f(a)"
-note = "Was called nilpotent, which usually means that fⁿ is 0. Both idempotent and involutive functions are potent."
-todo = "Name to be confirmed, borrowed from the \"potent\" elements xⁿ = x of a ring."
+note = "Was called nilpotent, which usually means that fⁿ is 0. An element with xᵏ = x is called k-potent: 2-potent is idempotent, and 3-potent, or tripotent, includes the involutive functions. (A “potent group” is something else.)"
 
 [unary.well-defined]
 name = "well-defined"
@@ -658,7 +657,6 @@ aliases = ["weakly invertible"]
 description = "As inversible, but the neutral element need only be neutral on one side. For subtraction, each number is its own inverse: a − a = 0, and a − 0 = a."
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e = a⁻¹ ○ a"
 where = { e = "an element that is neutral on at least one side" }
-todo = "Name to be confirmed: there is no usual one for this."
 
 [binary.cancellative]
 name = "cancellative"
