@@ -47,7 +47,6 @@ name = "Database relations"
 description = "Relations in the sense of relational algebra."
 kind = "set"
 wikipedia = "Relational algebra"
-todo = "Confirm. The joins listed for it (⋈ ⋉ ⟗ …) are operations R×R→R, not relations on R, so they belong in the binary table."
 
 [fp]
 symbol = "𝔽ₚ"

@@ -124,49 +124,6 @@ name = "Not a subset"
 symbol = "⊉"
 name = "Not a superset"
 
-[endorelation.join]
-symbol = "⋈"
-name = "Natural join"
-wikipedia = "Relational algebra"
-
-[endorelation.semijoin-left]
-symbol = "⋉"
-name = "Left semijoin"
-
-[endorelation.semijoin-right]
-symbol = "⋊"
-name = "Right semijoin"
-
-[endorelation.join-unknown-1]
-symbol = "⋋"
-name = "⋋"
-todo = "Which join is ⋋?"
-
-[endorelation.join-unknown-2]
-symbol = "⋌"
-name = "⋌"
-todo = "Which join is ⋌?"
-
-[endorelation.outer-join]
-symbol = "⟗"
-name = "Full outer join"
-
-[endorelation.outer-join-right]
-symbol = "⟖"
-name = "Right outer join"
-
-[endorelation.outer-join-left]
-symbol = "⟕"
-name = "Left outer join"
-
-[endorelation.antijoin-left]
-symbol = "⊳"
-name = "Left antijoin"
-
-[endorelation.antijoin-right]
-symbol = "⊲"
-name = "Right antijoin"
-
 [endorelation.lt]
 symbol = "<"
 name = "Less than"
@@ -498,6 +455,49 @@ symbol = "×"
 name = "Cartesian product"
 wikipedia = "Cartesian product"
 only_on = ["set"]
+
+[binary.join]
+symbol = "⋈"
+name = "Natural join"
+wikipedia = "Relational algebra"
+
+[binary.semijoin-left]
+symbol = "⋉"
+name = "Left semijoin"
+
+[binary.semijoin-right]
+symbol = "⋊"
+name = "Right semijoin"
+
+[binary.join-unknown-1]
+symbol = "⋋"
+name = "⋋"
+todo = "Which join is ⋋? Unicode only calls it \"left semidirect product\"."
+
+[binary.join-unknown-2]
+symbol = "⋌"
+name = "⋌"
+todo = "Which join is ⋌? Unicode only calls it \"right semidirect product\"."
+
+[binary.outer-join]
+symbol = "⟗"
+name = "Full outer join"
+
+[binary.outer-join-right]
+symbol = "⟖"
+name = "Right outer join"
+
+[binary.outer-join-left]
+symbol = "⟕"
+name = "Left outer join"
+
+[binary.antijoin-left]
+symbol = "⊳"
+name = "Left antijoin"
+
+[binary.antijoin-right]
+symbol = "⊲"
+name = "Right antijoin"
 
 [binary.add]
 symbol = "+"
