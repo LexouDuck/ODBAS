@@ -157,33 +157,32 @@ lean_imports = ["Mathlib.Basic.Real.Basic"]
 [plane]
 symbol = "ℝ²"
 name = "Euclidean plane"
+notations = ["𝔼²"]
 kind = "set"
 description = "The flat plane of school geometry, where exactly one parallel to a line goes through each point outside of it."
 cardinality = "2^ℵ₀"
 cardinality_class = "continuum"
 wikipedia = "Euclidean plane"
-todo = "The relations listed (∥, ∟, …) hold between lines, not points, so the carrier should be the set of lines of the plane."
+todo = "∥, ∟, ⦟… are relations between lines, not points. And two lines that cross always make both an acute and an obtuse angle (or two right ones), so ⦟ and ⦦ need lines with a direction, or vectors. Should the elements be directed lines?"
 
 [plane-elliptic]
-symbol = "Oℝ²"
+symbol = "ℝP²"
 name = "Elliptic plane"
 kind = "set"
-description = "A plane curved like a sphere, where any two lines meet: there are no parallels."
+description = "A plane where any two lines meet, so there are no parallels: a sphere, on which each point is made one with the opposite point."
 cardinality = "2^ℵ₀"
 cardinality_class = "continuum"
 wikipedia = "Elliptic geometry"
-todo = "Confirm the meaning of Oℝ²; elliptic/spherical geometry is a guess."
 
 [plane-hyperbolic]
-symbol = "Hℝ²"
+symbol = "H²"
 name = "Hyperbolic plane"
+notations = ["ℍ²"]
 kind = "set"
-table_symbols = ["H"]
 description = "A plane curved like a saddle, where infinitely many parallels to a line go through each point outside of it."
 cardinality = "2^ℵ₀"
 cardinality_class = "continuum"
 wikipedia = "Hyperbolic geometry"
-todo = "Confirm the meaning of Hℝ²; hyperbolic geometry is a guess."
 
 [interval-01]
 symbol = "[0;1]"

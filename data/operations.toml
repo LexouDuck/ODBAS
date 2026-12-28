@@ -197,14 +197,12 @@ todo = "As a relation, which angle between the two lines?"
 [endorelation.acute]
 symbol = "⦟"
 name = "Acute angle"
-description = "The two lines meet at an acute angle, less than 90°."
-todo = "Meaning of ⦟?"
+description = "The angle between the two lines is acute: less than 90°."
 
 [endorelation.obtuse]
 symbol = "⦦"
-name = "Oblique angle"
-description = "The two lines meet at an angle other than a right one."
-todo = "Meaning of ⦦?"
+name = "Obtuse angle"
+description = "The angle between the two lines is obtuse: more than 90°."
 
 [endorelation.parallel]
 symbol = "∥"
@@ -696,14 +694,16 @@ wikipedia = "Concatenation"
 
 [binary.oplus]
 symbol = "⊕"
-name = "⊕"
-description = "Adds the entries at the same place."
-todo = "Direct sum or entrywise addition?"
+name = "Matrix addition"
+description = "Adds the entries at the same place. The two must have the same size."
+wikipedia = "Matrix addition"
 
 [binary.otimes]
 symbol = "⊗"
-name = "⊗"
-todo = "Tensor product or a matrix product?"
+name = "Matrix multiplication"
+description = "The entry in row i and column j of the result combines row i of a with column j of b: the products of their entries, added together. It amounts to applying the linear function b, then a. Elsewhere, ⊗ often means the tensor product."
+todo = "The product of two m×n matrices exists only when m = n, so (ℝᵐˣⁿ, ⊗) is not closed: add the square matrices ℝⁿˣⁿ? And what is the product of vectors, or of tensors?"
+wikipedia = "Matrix multiplication"
 
 [nary.empty]
 symbol = "∅"

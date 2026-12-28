@@ -8,9 +8,7 @@ The `todo` fields of `data/structures.toml`.
 
 | Entry |  | Question |
 |---|---|---|
-| `plane` | ℝ² | The relations listed (∥, ∟, …) hold between lines, not points, so the carrier should be the set of lines of the plane. |
-| `plane-elliptic` | Oℝ² | Confirm the meaning of Oℝ²; elliptic/spherical geometry is a guess. |
-| `plane-hyperbolic` | Hℝ² | Confirm the meaning of Hℝ²; hyperbolic geometry is a guess. |
+| `plane` | ℝ² | ∥, ∟, ⦟… are relations between lines, not points. And two lines that cross always make both an acute and an obtuse angle (or two right ones), so ⦟ and ⦦ need lines with a direction, or vectors. Should the elements be directed lines? |
 
 ## To confirm: operations
 
@@ -19,13 +17,10 @@ The `todo` fields of `data/operations.toml`.
 | Entry |  | Question |
 |---|---|---|
 | `endorelation/angle` | ∠ | As a relation, which angle between the two lines? |
-| `endorelation/acute` | ⦟ | Meaning of ⦟? |
-| `endorelation/obtuse` | ⦦ | Meaning of ⦦? |
 | `endorelation/coincident` | ≏ | Meaning of ≏? |
 | `binary/join-unknown-1` | ⋋ | Which join is ⋋? Unicode only calls it "left semidirect product". |
 | `binary/join-unknown-2` | ⋌ | Which join is ⋌? Unicode only calls it "right semidirect product". |
-| `binary/oplus` | ⊕ | Direct sum or entrywise addition? |
-| `binary/otimes` | ⊗ | Tensor product or a matrix product? |
+| `binary/otimes` | ⊗ | The product of two m×n matrices exists only when m = n, so (ℝᵐˣⁿ, ⊗) is not closed: add the square matrices ℝⁿˣⁿ? And what is the product of vectors, or of tensors? |
 
 ## To confirm: properties
 
@@ -40,8 +35,6 @@ The `todo` fields of `data/properties.toml`.
 | `endorelation/semi-relatable-2` | semi-relatable 2 | (a ○ b ○ c) needs parentheses: a ○ b ∧ b ○ c? |
 | `endorelation/has-increasing-pair` | has increasing pair | Name to be confirmed. |
 | `endorelation/semiorder` | semiorder | A semiorder is irreflexive, so "reflexive" looks wrong here. |
-| `unary/potent` | potent | Name to be confirmed, borrowed from the "potent" elements xⁿ = x of a ring. |
-| `binary/weakly-inversible` | weakly inversible | Name to be confirmed: there is no usual one for this. |
 
 ## Drafts that fit no algebra and property
 
