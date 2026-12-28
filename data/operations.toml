@@ -413,6 +413,32 @@ name = "Complex conjugate"
 description = "Turns a + bi into a − bi: a reflection across the real line."
 wikipedia = "Complex conjugate"
 
+[unary.select]
+symbol = "σ_φ"
+name = "Selection"
+aliases = ["Restriction"]
+description = "The rows that satisfy a condition φ. In SQL, WHERE."
+wikipedia = "Relational algebra"
+
+[unary.project]
+symbol = "π"
+name = "Projection"
+description = "Keeps some of the columns. Rows that have become equal count as one. In SQL, SELECT DISTINCT."
+wikipedia = "Relational algebra"
+
+[unary.rename]
+symbol = "ρ"
+name = "Rename"
+description = "Gives other names to some columns. In SQL, AS."
+wikipedia = "Relational algebra"
+
+[unary.aggregate]
+symbol = "γ"
+name = "Aggregation"
+aliases = ["Grouping"]
+description = "Puts together the rows that agree on some columns, and gives one row for each group: how many there are, their sum, their maximum… In SQL, GROUP BY."
+wikipedia = "Relational algebra"
+
 [binary.empty]
 symbol = "∅"
 name = "Empty operation"
@@ -550,58 +576,69 @@ symbol = "×"
 name = "Cartesian product"
 description = "The pairs made of an element of a and an element of b."
 wikipedia = "Cartesian product"
-only_on = ["set"]
+only_on = ["set", "relation"]
+
+[binary.relational-division]
+symbol = "÷"
+name = "Relational division"
+description = "The rows that are in a together with every row of b: from the table of who can play what, and a list of instruments, those who can play them all. SQL has no word for it."
+wikipedia = "Relational algebra"
+only_on = ["relation"]
 
 [binary.natural-join]
 symbol = "⋈"
 name = "Natural join"
-description = "Each row of a, put together with each row of b that agrees with it on the columns they share."
-wikipedia = "Relational algebra"
+wikipedia = "Join (SQL)"
+description = "Each row of a, put together with each row of b that agrees with it on the columns they share. In SQL, NATURAL JOIN."
+
+[binary.theta-join]
+symbol = "⋈_θ"
+name = "Theta join"
+aliases = ["Conditional join"]
+description = "The pairs of a row of a and a row of b that satisfy a condition θ. It is an equijoin when θ only asks that some columns be equal. In SQL, JOIN … ON."
+wikipedia = "Join (SQL)"
 
 [binary.semijoin-left]
 symbol = "⋉"
 name = "Left semijoin"
-description = "The rows of a that have a match in b."
+description = "The rows of a that have a match in b. In SQL, WHERE EXISTS."
+wikipedia = "Relational algebra"
 
 [binary.semijoin-right]
 symbol = "⋊"
 name = "Right semijoin"
-description = "The rows of b that have a match in a."
-
-[binary.join-unknown-1]
-symbol = "⋋"
-name = "⋋"
-todo = "Which join is ⋋? Unicode only calls it \"left semidirect product\"."
-
-[binary.join-unknown-2]
-symbol = "⋌"
-name = "⋌"
-todo = "Which join is ⋌? Unicode only calls it \"right semidirect product\"."
+description = "The rows of b that have a match in a. In SQL, WHERE EXISTS."
+wikipedia = "Relational algebra"
 
 [binary.outer-join]
 symbol = "⟗"
 name = "Full outer join"
-description = "The natural join, with the rows of either table that have no match in the other."
+description = "The natural join, with the rows of either table that have no match in the other. What they lack is NULL. In SQL, FULL JOIN."
+wikipedia = "Join (SQL)"
 
 [binary.outer-join-right]
 symbol = "⟖"
 name = "Right outer join"
-description = "The natural join, with the rows of b that have no match in a."
+description = "The natural join, with the rows of b that have no match in a. What they lack is NULL. In SQL, RIGHT JOIN."
+wikipedia = "Join (SQL)"
 
 [binary.outer-join-left]
 symbol = "⟕"
 name = "Left outer join"
-description = "The natural join, with the rows of a that have no match in b."
+description = "The natural join, with the rows of a that have no match in b. What they lack is NULL. In SQL, LEFT JOIN."
+wikipedia = "Join (SQL)"
 
 [binary.antijoin-left]
 symbol = "⊳"
 name = "Left antijoin"
-description = "The rows of a that have no match in b."
+description = "The rows of a that have no match in b. In SQL, WHERE NOT EXISTS."
+wikipedia = "Relational algebra"
 
 [binary.antijoin-right]
 symbol = "⊲"
 name = "Right antijoin"
-description = "The rows of b that have no match in a."
+description = "The rows of b that have no match in a. In SQL, WHERE NOT EXISTS."
+wikipedia = "Relational algebra"
 
 [binary.add]
 symbol = "+"

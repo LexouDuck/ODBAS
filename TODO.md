@@ -18,8 +18,6 @@ The `todo` fields of `data/operations.toml`.
 |---|---|---|
 | `endorelation/angle` | ∠ | As a relation, which angle between the two lines? |
 | `endorelation/coincident` | ≏ | Meaning of ≏? |
-| `binary/join-unknown-1` | ⋋ | Which join is ⋋? Unicode only calls it "left semidirect product". |
-| `binary/join-unknown-2` | ⋌ | Which join is ⋌? Unicode only calls it "right semidirect product". |
 | `binary/otimes` | ⊗ | The product of two m×n matrices exists only when m = n, so (ℝᵐˣⁿ, ⊗) is not closed: add the square matrices ℝⁿˣⁿ? And what is the product of vectors, or of tensors? |
 
 ## To confirm: properties
