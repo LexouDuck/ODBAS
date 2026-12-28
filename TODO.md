@@ -31,10 +31,7 @@ The `todo` fields of `data/properties.toml`.
 | `endorelation/trichotomous` | trichotomous | x ⊻ y ⊻ z is also true when all three hold; read here as "exactly one". |
 | `endorelation/orderable` | orderable | Same formula as asymmetric. |
 | `endorelation/pseudo-antisymmetry` | pseudo-antisymmetry | Same formula as complete. |
-| `endorelation/semi-relatable-1` | semi-relatable 1 | Name to be confirmed. |
-| `endorelation/semi-relatable-2` | semi-relatable 2 | (a ○ b ○ c) needs parentheses: a ○ b ∧ b ○ c? |
 | `endorelation/has-increasing-pair` | has increasing pair | Name to be confirmed. |
-| `endorelation/semiorder` | semiorder | A semiorder is irreflexive, so "reflexive" looks wrong here. |
 
 ## Drafts that fit no algebra and property
 

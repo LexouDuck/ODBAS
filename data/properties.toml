@@ -278,17 +278,18 @@ description = "Two elements that are not related, either way, are equal."
 definition = "¬(a ○ b ∨ b ○ a) ⇒ a = b"
 todo = "Same formula as complete."
 
-[endorelation.semi-relatable-1]
-name = "semi-relatable 1"
-description = "Of two related pairs, some element of the first is always related to some element of the second."
-definition = "(a ○ b) ∧ (c ○ d) ⇒ (a ○ c) ∨ (a ○ d) ∨ (b ○ c) ∨ (b ○ d)"
-todo = "Name to be confirmed."
+[endorelation.ferrers]
+name = "Ferrers"
+aliases = ["biorder"]
+description = "Of two related pairs, the first element of one is always related to the second element of the other. For tasks that take time, with “ends before the other starts” as the relation, it always holds."
+definition = "(a ○ b) ∧ (c ○ d) ⇒ (a ○ d) ∨ (c ○ b)"
+note = "Was called semi-relatable 1, with (a ○ c) ∨ (a ○ d) ∨ (b ○ c) ∨ (b ○ d) as its conclusion, which < on numbers does not satisfy when c and d are the smaller ones."
 
-[endorelation.semi-relatable-2]
-name = "semi-relatable 2"
-description = "Of three elements in a row, one at least is related to any fourth."
-definition = "(a ○ b ○ c) ⇒ (a ○ d) ∨ (b ○ d) ∨ (c ○ d)"
-todo = "(a ○ b ○ c) needs parentheses: a ○ b ∧ b ○ c?"
+[endorelation.semitransitive]
+name = "semitransitive"
+description = "Around three elements in a row, any fourth one is after the first, or before the last."
+definition = "(a ○ b) ∧ (b ○ c) ⇒ (a ○ d) ∨ (d ○ c)"
+note = "Was called semi-relatable 2, with (a ○ d) ∨ (b ○ d) ∨ (c ○ d) as its conclusion, which < on numbers does not satisfy when d is the smallest."
 
 [endorelation.has-increasing-pair]
 name = "has increasing pair"
@@ -402,9 +403,17 @@ wikipedia = "Total order"
 [endorelation.semiorder]
 name = "semiorder"
 description = "Comparison of quantities up to a margin of error: a comes before b when it is less by more than the margin."
-definition = "reflexive ∧ anti-symmetric ∧ transitive ∧ semi-relatable"
-todo = "A semiorder is irreflexive, so \"reflexive\" looks wrong here."
+definition = "irreflexive ∧ Ferrers ∧ semitransitive"
+all_of = ["anti-reflexive", "ferrers", "semitransitive"]
+note = "The tables said reflexive ∧ anti-symmetric ∧ transitive ∧ semi-relatable. Some authors do call semiorder the reflexive version, “not less by more than the margin”, which is neither anti-symmetric nor transitive. This one is always transitive."
 wikipedia = "Semiorder"
+
+[endorelation.interval-order]
+name = "interval order"
+description = "Comparison of intervals, such as tasks that take time: a comes before b when it ends before b starts."
+definition = "irreflexive ∧ Ferrers"
+all_of = ["anti-reflexive", "ferrers"]
+wikipedia = "Interval order"
 
 [endorelation.well-order]
 name = "well-order"

@@ -103,9 +103,6 @@ theorem trichotomous : ¬ Endorelation.Trichotomous ((· ⊆ ·) : ZFSet.{0} →
   fun h => by
   simpa using h (of false false false) (of false false false)
 
-theorem semi_relatable_1 :
-    ¬ Endorelation.SemiRelatable1 ((· ⊆ ·) : ZFSet.{0} → ZFSet.{0} → Prop) := fun h => by
-  simpa using h (of true false false) (of true false false) (of false false false) (of false false false)
 
 theorem has_least : Endorelation.HasLeast ((· ⊆ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
   ⟨∅, ZFSet.empty_subset⟩

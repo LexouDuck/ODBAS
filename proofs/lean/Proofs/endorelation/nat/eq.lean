@@ -46,8 +46,10 @@ theorem incomparable : ¬ Incomparable ((· = ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 0) (by decide)
 theorem trichotomous : ¬ Trichotomous ((· = ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 0) (by decide)
-theorem semi_relatable_1 : ¬ SemiRelatable1 ((· = ·) : Nat → Nat → Prop) :=
+theorem ferrers : ¬ Ferrers ((· = ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 0 1 1) (by decide)
+theorem semitransitive : ¬ Semitransitive ((· = ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 0 0 1) (by decide)
 
 -- Not proved here, though the rules may settle it: well-founded, downward-directed, has-increasing-pair, has-least, has-greatest, subsets-have-least
 

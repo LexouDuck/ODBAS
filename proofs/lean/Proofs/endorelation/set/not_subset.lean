@@ -111,9 +111,6 @@ theorem trichotomous : ¬ Endorelation.Trichotomous (fun a b : ZFSet.{0} => ¬ a
   fun h => by
   simpa using h (of true false false) (of false true false)
 
-theorem semi_relatable_1 : ¬ Endorelation.SemiRelatable1 (fun a b : ZFSet.{0} => ¬ a ⊆ b) :=
-  fun h => by
-  simpa using h (of true false false) (of false false false) (of true true false) (of true false false)
 
 theorem has_least : ¬ Endorelation.HasLeast (fun a b : ZFSet.{0} => ¬ a ⊆ b) :=
   fun ⟨m, h⟩ => h m subset_rfl

@@ -48,8 +48,6 @@ theorem incomparable : ¬ Incomparable ((· ≥ ·) : Int → Int → Prop) :=
   fun h => absurd (h 0 0) (by decide)
 theorem trichotomous : ¬ Trichotomous ((· ≥ ·) : Int → Int → Prop) :=
   fun h => absurd (h 0 0) (by decide)
-theorem semi_relatable_1 : ¬ SemiRelatable1 ((· ≥ ·) : Int → Int → Prop) :=
-  fun h => absurd (h 0 0 1 1) (by decide)
 
 theorem has_least : ¬ HasLeast ((· ≥ ·) : Int → Int → Prop) :=
   fun ⟨m, h⟩ => by have := h (m + 1); omega
@@ -64,6 +62,8 @@ theorem subsets_have_least : ¬ SubsetsHaveLeast ((· ≥ ·) : Int → Int → 
   have ⟨m, _, hm⟩ := h (fun _ => True) ⟨0, trivial⟩
   have := hm (m + 1) trivial
   omega
+theorem ferrers : Ferrers ((· ≥ ·) : Int → Int → Prop) := by intros; grind
+theorem semitransitive : Semitransitive ((· ≥ ·) : Int → Int → Prop) := by intros; grind
 
 -- Not proved here, though the rules may settle it: well-founded, left-total, right-total, dense, has-increasing-pair
 

@@ -47,8 +47,6 @@ theorem incomparable : ¬ Incomparable ((· ≥ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 0) (by decide)
 theorem trichotomous : ¬ Trichotomous ((· ≥ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 0) (by decide)
-theorem semi_relatable_1 : ¬ SemiRelatable1 ((· ≥ ·) : Nat → Nat → Prop) :=
-  fun h => absurd (h 0 0 1 1) (by decide)
 
 theorem has_least : ¬ HasLeast ((· ≥ ·) : Nat → Nat → Prop) :=
   fun ⟨m, h⟩ => Nat.not_succ_le_self m (h (m + 1))
@@ -65,6 +63,8 @@ theorem subsets_have_least : ¬ SubsetsHaveLeast ((· ≥ ·) : Nat → Nat → 
 theorem has_increasing_pair : ¬ HasIncreasingPair ((· ≥ ·) : Nat → Nat → Prop) := fun h => by
   have ⟨i, j, lt, ge⟩ := h id
   exact Nat.not_lt.mpr ge lt
+theorem ferrers : Ferrers ((· ≥ ·) : Nat → Nat → Prop) := by intros; grind
+theorem semitransitive : Semitransitive ((· ≥ ·) : Nat → Nat → Prop) := by intros; grind
 
 -- Not proved here, though the rules may settle it: well-founded, left-total, right-total, dense
 

@@ -65,7 +65,9 @@ theorem has_greatest : ¬ HasGreatest ((· < ·) : Int → Int → Prop) :=
 theorem well_founded : ¬ Endorelation.WellFounded ((· < ·) : Int → Int → Prop) := fun h => by
   have ⟨m, _, hm⟩ := h (fun _ => True) ⟨0, trivial⟩
   exact hm (m - 1) trivial (by omega)
+theorem ferrers : Ferrers ((· < ·) : Int → Int → Prop) := by intros; grind
+theorem semitransitive : Semitransitive ((· < ·) : Int → Int → Prop) := by intros; grind
 
--- Not proved here, though the rules may settle it: semi-relatable-1, has-increasing-pair, subsets-have-least
+-- Not proved here, though the rules may settle it: has-increasing-pair, subsets-have-least
 
 end endorelation.int.lt

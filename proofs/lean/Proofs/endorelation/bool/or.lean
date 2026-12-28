@@ -37,9 +37,10 @@ theorem complete : Complete (Odbas.rel Bool.or) := by decide
 theorem comparable : ¬ Comparable (Odbas.rel Bool.or) := by decide
 theorem incomparable : ¬ Incomparable (Odbas.rel Bool.or) := by decide
 theorem trichotomous : ¬ Trichotomous (Odbas.rel Bool.or) := by decide
-theorem semi_relatable_1 : SemiRelatable1 (Odbas.rel Bool.or) := by decide
 theorem has_least : HasLeast (Odbas.rel Bool.or) := by decide
 theorem has_greatest : HasGreatest (Odbas.rel Bool.or) := by decide
+theorem ferrers : Ferrers (Odbas.rel Bool.or) := by decide
+theorem semitransitive : ¬ Semitransitive (Odbas.rel Bool.or) := by decide
 
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair, subsets-have-least
 
