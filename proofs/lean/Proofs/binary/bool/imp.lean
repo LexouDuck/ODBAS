@@ -43,5 +43,6 @@ theorem left_divisible : ¬ LeftDivisible Odbas.Bool.imp := by decide
 theorem right_divisible : ¬ RightDivisible Odbas.Bool.imp := by decide
 theorem left_zero : ¬ LeftZero Odbas.Bool.imp := by decide
 theorem right_zero : ¬ RightZero Odbas.Bool.imp := by decide
+theorem conservative : ¬ Conservative Odbas.Bool.imp := by decide
 
 end binary.bool.imp

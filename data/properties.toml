@@ -749,6 +749,12 @@ description = "Combining an element with itself changes nothing, as with min, ma
 definition = "a ○ a = a"
 wikipedia = "Idempotence"
 
+[binary.conservative]
+name = "conservative"
+aliases = ["selective", "quasitrivial"]
+description = "The result is always one of the two elements, as with min and max, or in a game where one of two players wins."
+definition = "(a ○ b = a) ∨ (a ○ b = b)"
+
 [binary.unipotent]
 name = "unipotent"
 description = "Combining an element with itself always gives the same result, as a − a = 0."

@@ -43,6 +43,7 @@ theorem left_divisible : ¬ LeftDivisible Nat.lcm :=
   fun h => have ⟨x, hx, _⟩ := h 0 1; absurd ((Nat.lcm_zero_right x).symm.trans hx) (by decide)
 theorem left_zero : ¬ LeftZero Nat.lcm := fun h => absurd (h 1 0) (by decide)
 theorem right_zero : ¬ RightZero Nat.lcm := fun h => absurd (h 0 1) (by decide)
+theorem conservative : ¬ Conservative Nat.lcm := fun h => absurd (h 2 3) (by decide)
 
 -- Not proved here, though the rules may settle it: left-unital, right-unital, inversible, right-inversible, left-absorbant, right-absorbant, right-divisible
 

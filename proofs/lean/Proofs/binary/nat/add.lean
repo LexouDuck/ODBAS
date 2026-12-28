@@ -44,6 +44,7 @@ theorem left_divisible : ¬ LeftDivisible Nat.add :=
   fun h => have ⟨x, hx, _⟩ := h 1 0; Nat.succ_ne_zero x hx
 theorem left_zero : ¬ LeftZero Nat.add := fun h => absurd (h 0 1) (by decide)
 theorem right_zero : ¬ RightZero Nat.add := fun h => absurd (h 1 0) (by decide)
+theorem conservative : ¬ Conservative Nat.add := fun h => absurd (h 1 1) (by decide)
 
 -- Not proved here, though the rules may settle it: left-unital, right-unital, inversible, right-inversible, absorbant, right-absorbant, right-divisible
 

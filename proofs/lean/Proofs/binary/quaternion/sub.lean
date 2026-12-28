@@ -102,4 +102,8 @@ theorem left_zero : ¬ Binary.LeftZero ((· - ·) : Quaternion ℝ → Quaternio
 theorem right_zero : ¬ Binary.RightZero ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   fun h => absurd (h 1 0) (by norm_num)
 
+theorem conservative :
+    ¬ Binary.Conservative ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  fun h => absurd (h 1 1) (by norm_num)
+
 end binary.quaternion.sub

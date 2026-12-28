@@ -51,4 +51,8 @@ theorem left_unar :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Binary.LeftUnar (Odbas.Residues.lift Nat.gcd : ZMod p → ZMod p → ZMod p) :=
   fun h => absurd (h 3) (by decide)
 
+theorem conservative :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Binary.Conservative (Odbas.Residues.lift Nat.gcd : ZMod p → ZMod p → ZMod p) :=
+  fun h => absurd (@h 5 ⟨by decide⟩) (by decide)
+
 end binary.fp.gcd

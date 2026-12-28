@@ -84,4 +84,11 @@ theorem absorptive {L : Type*} [Lattice L] : Absorptive ((· ⊔ ·) : L → L �
 theorem distributive {L : Type*} [DistribLattice L] :
     LeftDistributive ((· ⊔ ·) : L → L → L) (· ⊓ ·) := inf_sup_left
 
+theorem meet_conservative {L : Type*} [LinearOrder L] :
+    Conservative ((· ⊓ ·) : L → L → L) :=
+  fun a b => (le_total a b).imp inf_eq_left.mpr inf_eq_right.mpr
+theorem join_conservative {L : Type*} [LinearOrder L] :
+    Conservative ((· ⊔ ·) : L → L → L) :=
+  fun a b => (le_total b a).imp sup_eq_left.mpr sup_eq_right.mpr
+
 end Odbas.Lattices

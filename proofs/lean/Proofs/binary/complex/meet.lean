@@ -42,4 +42,7 @@ theorem well_defined : Binary.WellDefined ((· ⊓ ·) : ℝ × ℝ → ℝ × �
 theorem left_unar : ¬ Binary.LeftUnar ((· ⊓ ·) : ℝ × ℝ → ℝ × ℝ → ℝ × ℝ) :=
   Lattices.meet_not_leftUnar
 
+theorem conservative : ¬ Binary.Conservative ((· ⊓ ·) : ℝ × ℝ → ℝ × ℝ → ℝ × ℝ) :=
+  fun h => by simpa [Prod.ext_iff] using h (0, 1) (1, 0)
+
 end binary.complex.meet

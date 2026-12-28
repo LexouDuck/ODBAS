@@ -56,4 +56,8 @@ theorem left_unar :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Binary.LeftUnar (Odbas.Residues.lift Nat.max : ZMod p → ZMod p → ZMod p) :=
   fun h => absurd (h 3) (by decide)
 
+theorem conservative :
+    Binary.Conservative (Odbas.Residues.lift Nat.max : ZMod p → ZMod p → ZMod p) :=
+  Residues.conservative fun a b => by change max a b = a ∨ max a b = b; omega
+
 end binary.fp.max

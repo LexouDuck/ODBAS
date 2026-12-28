@@ -43,5 +43,6 @@ theorem left_divisible : ¬ LeftDivisible Bool.and := by decide
 theorem right_divisible : ¬ RightDivisible Bool.and := by decide
 theorem left_zero : ¬ LeftZero Bool.and := by decide
 theorem right_zero : ¬ RightZero Bool.and := by decide
+theorem conservative : Conservative Bool.and := by decide
 
 end binary.bool.and

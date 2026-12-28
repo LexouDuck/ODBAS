@@ -40,4 +40,6 @@ theorem left_zero : ¬ Binary.LeftZero (max : ℚ → ℚ → ℚ) := fun h => a
 
 theorem right_zero : ¬ Binary.RightZero (max : ℚ → ℚ → ℚ) := fun h => absurd (h 1 0) (by norm_num)
 
+theorem conservative : Binary.Conservative (max : ℚ → ℚ → ℚ) := Lattices.join_conservative
+
 end binary.rat.max

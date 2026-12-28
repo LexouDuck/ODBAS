@@ -222,6 +222,18 @@ theorem commutative_imp_flexible :
     Commutative op → Flexible op := by
   grind
 
+theorem conservative_imp_idempotent :
+    Conservative op → Idempotent op := by
+  grind
+
+theorem left_zero_imp_conservative :
+    LeftZero op → Conservative op := by
+  grind
+
+theorem right_zero_imp_conservative :
+    RightZero op → Conservative op := by
+  grind
+
 theorem left_zero_imp_associative :
     LeftZero op → Associative op := by
   grind

@@ -56,4 +56,8 @@ theorem left_unar :
     ¬ ∀ (n : ℕ) [NeZero n], Binary.LeftUnar (Odbas.Residues.lift Nat.min : ZMod n → ZMod n → ZMod n) :=
   fun h => absurd (h 3) (by decide)
 
+theorem conservative :
+    Binary.Conservative (Odbas.Residues.lift Nat.min : ZMod n → ZMod n → ZMod n) :=
+  Residues.conservative fun a b => by change min a b = a ∨ min a b = b; omega
+
 end binary.zmod.min

@@ -63,4 +63,8 @@ theorem left_semimedial :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Binary.LeftSemimedial (Odbas.Residues.lift Nat.lcm : ZMod p → ZMod p → ZMod p) :=
   fun h => absurd (@h 5 ⟨by decide⟩) (by decide)
 
+theorem conservative :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Binary.Conservative (Odbas.Residues.lift Nat.lcm : ZMod p → ZMod p → ZMod p) :=
+  fun h => absurd (@h 5 ⟨by decide⟩) (by decide)
+
 end binary.fp.lcm

@@ -39,6 +39,7 @@ abbrev Absorbant : Prop := ∃ z, ∀ a, op a z = z ∧ op z a = z
 abbrev LeftAbsorbant : Prop := ∃ z, ∀ a, op z a = z
 abbrev RightAbsorbant : Prop := ∃ z, ∀ a, op a z = z
 abbrev Idempotent : Prop := ∀ a, op a a = a
+abbrev Conservative : Prop := ∀ a b, op a b = a ∨ op a b = b
 abbrev Unipotent : Prop := ∀ a b, op a a = op b b
 /-- `power op a n` is `aⁿ⁺¹`: without a neutral element there is no `a⁰`. -/
 abbrev power (a : S) (n : Nat) : S := n.rec a fun _ x => op x a
