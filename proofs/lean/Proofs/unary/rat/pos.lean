@@ -1,0 +1,32 @@
+import Mathlib.Algebra.Field.Rat
+import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas
+
+/-! (ℚ, +…) -/
+
+namespace unary.rat.pos
+open Odbas
+
+theorem closed : Unary.Closed (id : ℚ → ℚ) := by (repeat intro); simp
+theorem identity : Unary.Identity (id : ℚ → ℚ) := by (repeat intro); simp
+theorem anti_identity : ¬ Unary.AntiIdentity (id : ℚ → ℚ) := fun h => absurd (h 0) (by norm_num)
+theorem constant : ¬ Unary.Constant (id : ℚ → ℚ) := fun h => absurd (h 0 1) (by norm_num)
+theorem involutive : Unary.Involutive (id : ℚ → ℚ) := by (repeat intro); simp
+theorem idempotent : Unary.Idempotent (id : ℚ → ℚ) := by (repeat intro); simp
+theorem unipotent : ¬ Unary.Unipotent (id : ℚ → ℚ) := fun h => absurd (h 0 1) (by norm_num)
+theorem surjective : Unary.Surjective (id : ℚ → ℚ) := by (repeat intro); simp
+theorem decreasing : ¬ Unary.Decreasing (id : ℚ → ℚ) := fun h => absurd (h 0 1) (by norm_num)
+theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing (id : ℚ → ℚ) :=
+  fun h => absurd (h 0 1) (by norm_num)
+
+theorem has_fixed_point : Unary.HasFixedPoint (id : ℚ → ℚ) := ⟨0, by simp⟩
+
+theorem well_defined : Unary.WellDefined (id : ℚ → ℚ) := fun _ _ => congrArg _
+
+theorem increasing : Unary.Increasing (id : ℚ → ℚ) := fun _ _ h => h
+
+theorem strictly_increasing : Unary.StrictlyIncreasing (id : ℚ → ℚ) := fun _ _ h => h
+
+end unary.rat.pos

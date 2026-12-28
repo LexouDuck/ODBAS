@@ -7,7 +7,7 @@ anti-identity	f(a) ≠ a	o		x		o		o	x	x = 0	x	x = 0,+1	x = 1	x = 0,1	x = 0,1,-1	
 constant	f(a) = f(b)	o		o		x		x	x	x	x	x	x	x	x		x	x	x	x	x	x	x	x		x	x	x	x	x	x	x	x	x	x	x	x	x		x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x		x	x	x	x	x	x	x	x	x	x	x	x	x
 involutive | self-inverse	f(f(a)) = a	o		o		o		x	o	x : ℤ	o	x	x	x	x		x	o	o	x	x	x	x	x		o	o	o	x	x	x	x	x	x	x	x	x	x		o	o	o	x	x	x	x	x	x	x	x	x	x																													
 idempotent	f(f(a)) = f(a)	o		o		x		x	o	x : ℤ	o	o	x	x	x		x	o	x	o	o	x	x	x		o	x	x	o	o	x	x	x	o	o	o	o	o		o	x	x	o	o	x	x	x	o	o	o	o	o																													
-unipotent	f(f(a)) = f(f(b))	o		o		x		x	x	x : ℤ	x	x	x	x	x		x	x	x	x	x	x	x	x		o	x	x	x	x	x	x	x	x	x	x	x	x		o	x	x	x	x	x	x	x	x	x	x	x	x																													
+unipotent	f(f(a)) = f(f(b))	o		o		x		x	x	x : ℤ	x	x	x	x	x		x	x	x	x	x	x	x	x		x	x	x	x	x	x	x	x	x	x	x	x	x		x	x	x	x	x	x	x	x	x	x	x	x	x																													
 potent	∃(n ∈ ℕ | n ≥ 2), fⁿ(a) = f(a)	o		o : any		o : odd		x	o : any	x : ℤ	o : ≥2	o : ≥2	x	x	x		x	o	o : odd	o : ≥2	o : ≥2	x	x	x		o	o : odd	o : odd	o : ≥2	o : ≥2	x	x	x	o : ≥2	o : ≥2	o : ≥2	o : ≥2	o : ≥2		o	o : odd	o : odd	o : ≥2	o : ≥2	x	x	x	o : ≥2	o : ≥2	o : ≥2	o : ≥2	o : ≥2																													
 well-defined	a = b ⇒ f(a) = f(b)	o		o		o		o	o	x : ℤ	o	o	o	o	o		o	o	o	o	o	o	o	o		o	o	o	o	o	o	o	o	o	o	o	o	o		o	o	o	o	o	o	o	o	o	o	o	o	o																													
 injective	a ≠ b ⇒ f(a) ≠ f(b)	o		o		o		o	o	x : ℤ	o	x > 1	x : 0!=1!	o	o		o	o	o	x	x	x : Γ(1)=Γ(2)	o	o		o	o	o	x	x	x : Γ(1)=Γ(2)	o	o	x	x	x	x	x		o	o	o	x	x	x : Γ(1)=Γ(2)	o	o	x	x	x	x	x																													
@@ -15,11 +15,11 @@ surjective	∃(x ∈ S), f(x) = a	o		o		o		x = 0	o	x : ℤ	o	x ≠ 0,-1,+1	x	x <
 bijective	injective ∧ surjective	x		o		o		x	o	x : ℤ	o	x	x	x	o		o	o	o	x	x	x	x	o		o	o	o	x	x	x	x	o	x	x	x	x	x		o	o	o	x	x	x	x	o	x	x	x	x	x																													
 increasing | weakly increasing	a ≤ b ⇒ f(a) ≤ f(b)	-		-		-		o	o	x	o	o	o	o	o		o	o	x	x	o	x	o	o		o	x	x	x	o	x	o	o	o	o	o	o	x		o	x	x	x	o	x	o	o	o	o	o	o	x																													
 strictly increasing	a < b ⇒ f(a) < f(b)	-		-		-		o	o	x	o	x	x : 0!=1!	o	o		o	o	x	x	x	x	o	o		o	x	x	x	x	x	o	o	x	x	x	x	x		o	x	x	x	x	x	o	o	x	x	x	x	x																													
-decreasing | weakly decreasing	a ≤ b ⇒ f(a) ≥ f(b)	-		-		-		x	x	o	x	x	x	x	x		x	x	o	x	x	x	x	x		x	o	o	x	x	x	x	x	x	x	x	x	x		x	o	o	x	x	x	x	x	x	x	x	x	x																													
-strictly decreasing	a < b ⇒ f(a) > f(b)	-		-		-		x	x	o	x	x	x	x	x		x	x	o	x	x	x	x	x		x	o	o	x	x	x	x	x	x	x	x	x	x		x	o	o	x	x	x	x	x	x	x	x	x	x																													
+decreasing | weakly decreasing	a ≤ b ⇒ f(a) ≥ f(b)	-		-		-		x	x	o	x	x	x	x	x		x	x	o	x	x	x	x	x		x	o	x : -1,1	x	x	x	x	x	x	x	x	x	x		x	o	x : -1,1	x	x	x	x	x	x	x	x	x	x																													
+strictly decreasing	a < b ⇒ f(a) > f(b)	-		-		-		x	x	o	x	x	x	x	x		x	x	o	x	x	x	x	x		x	o	x : -1,1	x	x	x	x	x	x	x	x	x	x		x	o	x : -1,1	x	x	x	x	x	x	x	x	x	x																													
 monotonic | weakly monotonic	increasing ∨ decreasing	x		x		x		o	o	o	x	o	o	o	o		o	o	o	x	o	o	o	o		o	o	o	x	o	o	o	o	o	o	o	o	x		o	o	o	x	o	o	o	o	o	o	o	o	x																													
 strictly monotonic	strictly increasing ∨ strictly decreasing	x		x		x		o	o	o	x	x	o	o	o		o	o	o	x	x	o	o	o		o	o	o	x	x	o	o	o	x	x	x	x	x		o	o	o	x	x	o	o	o	x	x	x	x	x																													
-continuous	f ∈ C(S,S)	x		o				o	o	o	o	o	o	o	o		o	o	o	o	o	o	o	o		o	o	x = 0	x = 0	x = 0	x ∈ ℤ⁻	x < 0	o	x ∈ ℤ	x ∈ ℤ	x = (2·k+1)/2	x ∈ ℤ*	x ∈ ℤ*		o	o	x = 0	x = 0	x = 0	x ∈ ℤ⁻	x < 0	o	x ∈ ℤ	x ∈ ℤ	x = (2·k+1)/2	x ∈ ℤ*	x ∈ ℤ*																													
+continuous	f ∈ C(S,S)	x		o				o	o	o	o	o	o	o	o		o	o	o	o	o	o	o	o		o	o	x = 0	o	x = 0	x ∈ ℤ⁻	x < 0	o	x ∈ ℤ	x ∈ ℤ	x = (2·k+1)/2	x ∈ ℤ*	x ∈ ℤ*		o	o	x = 0	o	x = 0	x ∈ ℤ⁻	x < 0	o	x ∈ ℤ	x ∈ ℤ	x = (2·k+1)/2	x ∈ ℤ*	x ∈ ℤ*																													
 differentiable	∃(f'(x) ∈ S→S), f'(x) = lim[a→x] (f(a) - f(x)) / (a - x)	x		o																						o	o	x = 0												o	o	x = 0																																							
 continuously differentiable	f ∈ C¹(S,S)	x		o																						o	o	x = 0												o	o	x = 0																																							
 vertically asymptotic	lim[x→a±] f(x) = ±∞																																																																																

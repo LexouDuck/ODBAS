@@ -605,6 +605,18 @@ lean = "((· / ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0
 operations = ["mul", "div"]
 lean = "((· * ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) (· / ·)"
 
+["unary/rat/pos"]
+lean = "(id : ℚ → ℚ)"
+
+["unary/rat/neg"]
+lean = "((- ·) : ℚ → ℚ)"
+
+["unary/real/pos"]
+lean = "(id : ℝ → ℝ)"
+
+["unary/real/neg"]
+lean = "((- ·) : ℝ → ℝ)"
+
 # Operations together with an order.
 
 ["operation-order/nat/add-le"]
