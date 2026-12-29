@@ -28,6 +28,7 @@ The Lean proofs use [Mathlib](https://github.com/leanprover-community/mathlib4).
 - `data/operations.toml`: addition, divides…
 - `data/properties.toml`: associative, group… and their definitions
 - `data/algebras.toml`: what each (structure, operation) is called in Lean, Rocq, Agda
+- `data/see_also.toml`: groups of similar structures, operations and properties
 - `data/rules.toml`: implications between properties, each proved in Lean
 - `data/tables/`: claims; PropertyTable.xlsx is the original, no longer read
 - `proofs/`: proofs/drafts holds old Lean files which are not checked

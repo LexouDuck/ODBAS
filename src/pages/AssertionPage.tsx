@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery } from "../db";
 import { ALIASES, EVIDENCE, LANGUAGE, sourceUrl, STATUS, type Assertion, type Evidence, type Kind, type Language, type Status } from "../model";
 import { href } from "../router";
+import { SeeAlsoAlgebra } from "../seealso";
 import { algebraHref, AlgebraLink, Code, Definition, Loading, Mark, Missing, PropertyLink, Rule, Sym } from "../ui";
 
 interface Head extends Partial<Assertion> {
@@ -136,6 +137,7 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 					? <p>{rules?.length ? "None written directly; none needed." : "None yet."}</p>
 					: proofs.map((p, i) => <ProofItem key={p.id} proof={p} open={i === 0 && p.state !== "draft"} />)}
 			</section>
+			<SeeAlsoAlgebra slug={algebra} structure={head.structure} property={property} />
 		</main>
 	);
 }

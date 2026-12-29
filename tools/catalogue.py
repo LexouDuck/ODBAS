@@ -168,6 +168,26 @@ def load() -> Catalogue:
 	return catalogue
 
 
+def see_also(catalogue: Catalogue, groups: dict[str, list[list[str]]]) -> dict[str, dict[str, list[str]]]:
+	"""What each structure, operation and property is alike, from the groups of data/see_also.toml
+	and from having the same slug as something of another kind."""
+	links = {}
+	for name, entries in (("structures", catalogue.structures), ("operations", catalogue.operations), ("properties", catalogue.properties)):
+		links[name] = found = {key: [] for key in entries}
+		same_slug: dict[str, list[str]] = {}
+		if name != "structures":
+			for key in entries:
+				same_slug.setdefault(key.split("/")[1], []).append(key)
+		for group in [*groups.get(name, []), *same_slug.values()]:
+			for key in group:
+				if key not in entries:
+					raise DataError(f"data/see_also.toml: {name} has no {key!r}")
+				found[key] += [other for other in group if other != key and other not in found[key]]
+		for key, others in found.items():
+			others.sort(key=lambda other: other.split("/")[0] != key.split("/")[0] and name != "structures")  # the same kind first
+	return links
+
+
 def add_algebra(catalogue: Catalogue, key: str, entry: dict, where: str) -> None:
 	parts = key.split("/")
 	if len(parts) != 3 or parts[0] not in KINDS:

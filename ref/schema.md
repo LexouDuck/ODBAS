@@ -26,7 +26,7 @@ Starting point: `/ref/database-schema.ts`. Structure, Operation, Property, Defin
 
 **`language: "math"` next to a definition.** The formula in ordinary notation is a field of the property; the formal definitions are cut out of the proof libraries, so they cannot drift from what is actually proved.
 
-Not carried over: `see_also`, for lack of data.
+`see_also` is a list of groups, in `data/see_also.toml`, rather than a list in each entry: a link then always goes both ways.
 
 ## The proofs cannot be the only source
 

@@ -1,6 +1,7 @@
 import { useQuery } from "../db";
 import { KINDS, type Algebra, type Kind } from "../model";
 import { href } from "../router";
+import { SeeAlso } from "../seealso";
 import { AlgebraLink, Aliases, article, indices, Loading, Missing, Sym, Wikipedia } from "../ui";
 import { KindTabs } from "./TablePage";
 
@@ -73,6 +74,7 @@ export function OperationPage({ kind, slug }: { kind: Kind; slug: string }) {
 					</section>
 				);
 			})}
+			<SeeAlso type="operation" id={o.id} />
 		</main>
 	);
 }

@@ -84,6 +84,14 @@ class Data(unittest.TestCase):
 		with self.assertRaises(DataError):
 			catalogue.add_algebra(c, "pair/s/f-g", {}, "test")
 
+	def test_see_also_goes_both_ways(self):
+		c = small(PROPERTIES, [])
+		c.structures.update(t={}, u={})
+		links = catalogue.see_also(c, {"structures": [["s", "t"], ["u", "s", "t"]]})["structures"]
+		self.assertEqual(links, {"s": ["t", "u"], "t": ["s", "u"], "u": ["s", "t"]})
+		with self.assertRaises(DataError):
+			catalogue.see_also(c, {"structures": [["s", "nonsense"]]})
+
 	def test_rule_names(self):
 		self.assertEqual(catalogue.rule_name("2.commutative & !left-x => y"), "second_commutative_and_not_left_x_imp_y")
 

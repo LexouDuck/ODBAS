@@ -1,6 +1,7 @@
 import { useQuery } from "../db";
 import { KINDS, type Algebra, type Kind } from "../model";
 import { href } from "../router";
+import { SeeAlso } from "../seealso";
 import { AlgebraLink, indices, Loading, Missing, Sym, Wikipedia } from "../ui";
 
 interface Structure {
@@ -72,6 +73,7 @@ export function StructurePage({ slug }: { slug: string }) {
 					</section>
 				);
 			})}
+			<SeeAlso type="structure" id={s.id} />
 		</main>
 	);
 }

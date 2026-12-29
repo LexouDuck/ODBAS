@@ -17,7 +17,7 @@ CREATE TABLE structure (
 	name              TEXT NOT NULL,
 	description       TEXT,
 	kind              TEXT NOT NULL CHECK (kind IN ('set', 'class')),
-	cardinality       TEXT,           -- as written: "2", "ℵ₀", "2^ℵ₀", "n!"
+	cardinality       TEXT,           -- as written: "2", "ℵ₀", "2^{ℵ₀}", "n!"
 	cardinality_class TEXT CHECK (cardinality_class IN ('finite', 'countable', 'continuum', 'larger', 'proper-class')),
 	wikipedia         TEXT,           -- page title
 	mathworld         TEXT,           -- page name
@@ -36,6 +36,15 @@ CREATE TABLE operation (
 	mathworld   TEXT,
 	UNIQUE (kind, slug)
 );
+
+-- What is worth comparing with what, both ways. From data/see_also.toml.
+CREATE TABLE see_also (
+	type     TEXT NOT NULL CHECK (type IN ('structure', 'operation', 'property')),
+	id       INTEGER NOT NULL,           -- of a row of that table
+	position INTEGER NOT NULL,           -- 1 for the closest
+	other_id INTEGER NOT NULL,           -- of the same type
+	PRIMARY KEY (type, id, position)
+) WITHOUT ROWID;
 
 -- A structure together with its operation(s): (ℕ, +), (ℤ, +, ×, ≤). Properties are about these.
 CREATE TABLE algebra (

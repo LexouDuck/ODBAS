@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import drafts
-from catalogue import KINDS, ROOT, Catalogue, DataError, load, parse_literal, part, part_of, pascal, snake, variables
+from catalogue import KINDS, ROOT, Catalogue, DataError, load, parse_literal, part, part_of, pascal, read_toml, see_also, snake, variables
 
 BUILD = ROOT / "build"
 Fact = tuple[str, str]  # (algebra, property)
@@ -311,6 +311,11 @@ def build(target: Path) -> None:
 			"requires": " & ".join(entry.get("requires", [])),
 			**common(entry, "name", "description", "definition", "wikipedia", "mathworld", "note")})
 		aliases("property_id", number, entry)
+	links = see_also(catalogue, read_toml("see_also.toml"))
+	for kind, name, numbers in (("structure", "structures", structure_id), ("operation", "operations", operation_id), ("property", "properties", property_id)):
+		for key, others in links[name].items():
+			for position, other in enumerate(others, 1):
+				insert("see_also", {"type": kind, "id": numbers[key], "position": position, "other_id": numbers[other]})
 	order = {kind: i for i, kind in enumerate(KINDS)}
 	ranked = sorted(catalogue.algebras, key=lambda k: (order[k.split("/")[0]], structure_id[k.split("/")[1]]))
 	for number, key in enumerate(ranked, 1):

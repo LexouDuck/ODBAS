@@ -4,6 +4,7 @@ import { href } from "../router";
 import { Curve } from "../curve";
 import { CayleyTable, Graph, TruthTable } from "../figure";
 import { Surface } from "../surface";
+import { SeeAlsoAlgebra } from "../seealso";
 import { algebraHref, Aliases, article, EvidenceTag, indices, Loading, lower, Mark, Missing, Sym, Wikipedia } from "../ui";
 
 interface Head {
@@ -16,6 +17,7 @@ interface Head {
 	elements: string;
 	structure: string;
 	structure_name: string;
+	structure_symbol: string;
 }
 interface Operation {
 	slug: string;
@@ -37,7 +39,7 @@ const GROUPS: [string, (r: Row) => boolean][] = [
 
 export function AlgebraPage({ slug }: { slug: string }) {
 	const heads = useQuery<Head>(
-		`SELECT a.id, a.symbol, a.kind, a.note, a.truth_table, a.cayley_table, s.elements, s.slug AS structure, s.name AS structure_name
+		`SELECT a.id, a.symbol, a.kind, a.note, a.truth_table, a.cayley_table, s.elements, s.slug AS structure, s.name AS structure_name, s.symbol AS structure_symbol
 		 FROM algebra a JOIN structure s ON s.id = a.structure_id WHERE a.slug = ?`, [slug]);
 	const operations = useQuery<Operation>(
 		`SELECT o.slug, o.kind, o.name, o.symbol, o.description, o.wikipedia FROM algebra a JOIN algebra_operation ao ON ao.algebra_id = a.id
@@ -100,6 +102,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 					</dl>
 				</section>
 			)}
+			<SeeAlsoAlgebra slug={slug} structure={head.structure_symbol} />
 		</main>
 	);
 }

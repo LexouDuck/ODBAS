@@ -1,5 +1,6 @@
 import { useQuery } from "../db";
 import { ALIASES, KINDS, LANGUAGE, sourceUrl, type Algebra, type Assertion, type Kind, type Language, type Property } from "../model";
+import { SeeAlso } from "../seealso";
 import { algebraHref, article, Aliases, Code, Definition, indices, Loading, Mark, Missing, PropertyLink, Rule, Sym, Wikipedia } from "../ui";
 import { KindTabs } from "./TablePage";
 
@@ -100,6 +101,7 @@ function PropertyDetails({ p }: { p: Details }) {
 					{formal.map((f) => <div key={f.language}><h3><a href={sourceUrl(f.path)}>{LANGUAGE[f.language]}</a></h3><Code source={f.source} language={f.language} /></div>)}
 				</section>
 			)}
+			<SeeAlso type="property" id={p.id} />
 		</main>
 	);
 }
