@@ -9,6 +9,8 @@
 #                   ∃(e ∈ S), ∀(a ∈ S) is not the same as ∀(a ∈ S), ∃(e ∈ S).
 # variables         those variables, when tools/catalogue.py cannot tell them from the formula.
 # where             the names in the formula that are neither: { e = "the neutral element of ○" }.
+# structures        the only structures where it makes sense, when it takes more than the operation
+#                   itself: an even function needs −x. All of them, if this is not given.
 # requires          the properties without which it would make no sense. Each needs a rule too, such
 #                   as "inversible => unital" in rules.toml.
 # note              why the definition differs from the original spreadsheet.
@@ -545,12 +547,14 @@ aliases = ["weakly increasing"]
 description = "The function respects the order. It may stay level, as ⌊x⌋ does."
 definition = "a ≤ b ⇒ f(a) ≤ f(b)"
 where = { "≤" = "an order on S" }
+structures = ["empty", "unit", "bool", "nat", "int", "rat", "real"]
 
 [unary.strictly-increasing]
 name = "strictly increasing"
 description = "The function respects the order and never stays level."
 definition = "a < b ⇒ f(a) < f(b)"
 where = { "<" = "a strict order on S" }
+structures = ["empty", "unit", "bool", "nat", "int", "rat", "real"]
 
 [unary.decreasing]
 name = "decreasing"
@@ -558,18 +562,21 @@ aliases = ["weakly decreasing"]
 description = "The function reverses the order. It may stay level."
 definition = "a ≤ b ⇒ f(a) ≥ f(b)"
 where = { "≤" = "an order on S" }
+structures = ["empty", "unit", "bool", "nat", "int", "rat", "real"]
 
 [unary.strictly-decreasing]
 name = "strictly decreasing"
 description = "The function reverses the order and never stays level."
 definition = "a < b ⇒ f(a) > f(b)"
 where = { "<" = "a strict order on S" }
+structures = ["empty", "unit", "bool", "nat", "int", "rat", "real"]
 
 [unary.monotonic]
 name = "monotonic"
 aliases = ["weakly monotonic"]
 description = "The function always goes in the same direction, up or down."
 definition = "increasing ∨ decreasing"
+structures = ["empty", "unit", "bool", "nat", "int", "rat", "real"]
 any_of = ["increasing", "decreasing"]
 wikipedia = "Monotonic function"
 
@@ -577,6 +584,7 @@ wikipedia = "Monotonic function"
 name = "strictly monotonic"
 description = "The function always goes in the same direction, up or down, and never stays level."
 definition = "strictly increasing ∨ strictly decreasing"
+structures = ["empty", "unit", "bool", "nat", "int", "rat", "real"]
 any_of = ["strictly-increasing", "strictly-decreasing"]
 
 [unary.continuous]
@@ -591,6 +599,7 @@ name = "differentiable"
 description = "The curve has a tangent at each point, which is not vertical."
 definition = "lim_{x→a} (f(x) − f(a)) / (x − a) ∈ S"
 where = { lim = "the limit for a topology on S, which also has − and /" }
+structures = ["empty", "unit", "rat", "real", "complex"]
 wikipedia = "Differentiable function"
 
 [unary.continuously-differentiable]
@@ -598,6 +607,7 @@ name = "continuously differentiable"
 description = "The curve has a tangent at each point, whose slope changes without jumps."
 definition = "f ∈ C¹(S,S)"
 where = { "C¹(S,S)" = "the set of functions from S to S with a continuous derivative" }
+structures = ["empty", "unit", "rat", "real", "complex"]
 
 [unary.vertically-asymptotic]
 name = "vertically asymptotic"

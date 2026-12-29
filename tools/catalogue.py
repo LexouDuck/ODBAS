@@ -156,7 +156,13 @@ def load() -> Catalogue:
 	for kind in KINDS:
 		catalogue.rules[kind] = [
 			parse_rule(catalogue, kind, text) for text in read_toml("rules.toml").get(kind, [])]
+	for claim in catalogue.claims:
+		if not makes_sense(catalogue, claim.algebra, claim.property) and claim.status != "not-applicable":
+			raise DataError(f"data/tables: {claim.algebra} cannot be {claim.property}: see the `structures` of this property")
 	for key, prop in properties.items():
+		for structure in prop.get("structures", []):
+			if structure not in structures:
+				raise DataError(f"properties.toml: {key}: unknown structure {structure!r}")
 		for name in ("all_of", "any_of", "requires"):
 			for literal in prop.get(name, []):
 				check_literal(catalogue, key.split("/")[0], parse_literal(literal)[0], f"properties.toml: {key}")
@@ -166,6 +172,12 @@ def load() -> Catalogue:
 			if f"{key.split('/')[1]} => {needed}" not in known:
 				raise DataError(f"properties.toml: {key} requires {needed}, so rules.toml needs that rule, with its proof")
 	return catalogue
+
+
+def makes_sense(catalogue: Catalogue, algebra: str, prop: str) -> bool:
+	"""Whether the structure has what the property is about, such as −x for "even"."""
+	structures = catalogue.properties[f"{algebra.split('/')[0]}/{prop}"].get("structures")
+	return structures is None or algebra.split("/")[1] in structures
 
 
 def see_also(catalogue: Catalogue, groups: dict[str, list[list[str]]]) -> dict[str, dict[str, list[str]]]:

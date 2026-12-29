@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from catalogue import KINDS, ROOT, Catalogue, DataError, load, parse_literal, part, part_of, pascal, read_toml, see_also, snake, variables
+from catalogue import KINDS, ROOT, Catalogue, DataError, load, makes_sense, parse_literal, part, part_of, pascal, read_toml, see_also, snake, variables
 
 BUILD = ROOT / "build"
 Fact = tuple[str, str]  # (algebra, property)
@@ -85,6 +85,8 @@ class Deduction:
 			for rule in by_kind[entry["kind"]]:
 				for clause in rule.clauses:
 					literals = [(about(p), v) for p, v in clause]
+					if not all(makes_sense(catalogue, *fact) for fact, _ in literals):
+						continue
 					for fact, _ in literals:
 						self.using[fact].append(len(self.clauses))
 					self.clauses.append((rule, algebra, literals))
@@ -283,6 +285,11 @@ def build(target: Path) -> None:
 	for fact, claim in claims.items():
 		if fact not in assertions:
 			assertions[fact] = (claim.status, "claimed", claim.detail)
+	for algebra, entry in catalogue.algebras.items():
+		for key in catalogue.properties:
+			kind, prop = key.split("/")
+			if kind == entry["kind"] and not makes_sense(catalogue, algebra, prop):
+				assertions[(algebra, prop)] = ("not-applicable", "claimed", None)
 
 	target.parent.mkdir(parents=True, exist_ok=True)
 	target.unlink(missing_ok=True)

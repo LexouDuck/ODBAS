@@ -109,7 +109,9 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 				{head.parameters && (head.status === "holds" || head.status === "fails") && (
 					<p>{head.status === "holds" ? "For every" : "Not for every"} <Sym>{head.parameters}</Sym>.</p>
 				)}
-				{head.evidence && <p>{EVIDENCE[head.evidence].meaning}</p>}
+				{head.status === "not-applicable"
+					? <p>It is about something that <Sym>{head.structure}</Sym> does not have.</p>
+					: head.evidence && <p>{EVIDENCE[head.evidence].meaning}</p>}
 			</div>
 			{head.definition && (
 				<Definition {...head} definition={head.definition} operations={operations}
@@ -133,12 +135,14 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 					</ul>
 				</section>
 			))}
-			<section>
-				<h2>Proofs</h2>
-				{!proofs ? <Loading /> : proofs.length === 0
-					? <p>{rules?.length ? "None written directly; none needed." : "None yet."}</p>
-					: proofs.map((p, i) => <ProofItem key={p.id} proof={p} open={i === 0} />)}
-			</section>
+			{head.status !== "not-applicable" && (
+				<section>
+					<h2>Proofs</h2>
+					{!proofs ? <Loading /> : proofs.length === 0
+						? <p>{rules?.length ? "None written directly; none needed." : "None yet."}</p>
+						: proofs.map((p, i) => <ProofItem key={p.id} proof={p} open={i === 0} />)}
+				</section>
+			)}
 			<SeeAlsoAlgebra slug={algebra} structure={head.structure} property={property} />
 		</main>
 	);

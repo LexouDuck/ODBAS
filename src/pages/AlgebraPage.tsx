@@ -34,7 +34,8 @@ type Row = Property & Partial<Assertion> & {
 const GROUPS: [string, (r: Row) => boolean][] = [
 	["Holds", (r) => r.status === "holds"],
 	["Fails", (r) => r.status === "fails" || r.status === "partial"],
-	["Not known", (r) => !r.status || r.status === "unknown" || r.status === "not-applicable"],
+	["Not known", (r) => !r.status || r.status === "unknown"],
+	["Does not apply", (r) => r.status === "not-applicable"],
 ];
 
 export function AlgebraPage({ slug }: { slug: string }) {
@@ -77,6 +78,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 			<div className="columns">
 				{GROUPS.map(([title, test]) => {
 					const group = rows.filter(test);
+					if (title === "Does not apply" && !group.length) return null;
 					return (
 						<section key={title}>
 							<h2>{title} <span className="count">{group.length}</span></h2>
@@ -86,7 +88,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 										<a href={algebraHref(slug, r.slug)}><Mark status={r.status} evidence={r.evidence} /> <span>{r.name}</span></a>
 										<Aliases names={r.aliases} />
 										{r.detail && <span className="detail math">{r.detail}</span>}
-										{r.evidence && <EvidenceTag evidence={r.evidence} />}
+										{r.evidence && r.status !== "not-applicable" && <EvidenceTag evidence={r.evidence} />}
 									</li>
 								))}
 							</ul>
