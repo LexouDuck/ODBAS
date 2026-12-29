@@ -159,7 +159,7 @@ description = "Numbers with 8 real parts, built from pairs of quaternions. Their
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 wikipedia = "Octonion"
-lean_imports = ["Mathlib.Basic.Real.Basic"]
+lean_imports = ["Odbas.Octonions"]
 
 [sedenion]
 symbol = "𝕊"
@@ -169,7 +169,7 @@ description = "Numbers with 16 real parts, built from pairs of octonions. Their 
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 wikipedia = "Sedenion"
-lean_imports = ["Mathlib.Basic.Real.Basic"]
+lean_imports = ["Odbas.Octonions"]
 
 [plane]
 symbol = "ℒ(ℝ²)"
@@ -311,6 +311,7 @@ symbol = "𝕆*"
 name = "Non-zero octonions"
 kind = "set"
 description = "The octonions without 0. They form a loop for ×, and not a group, as × is not associative."
+lean_imports = ["Odbas.Octonions"]
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 
@@ -319,6 +320,7 @@ symbol = "𝕊*"
 name = "Non-zero sedenions"
 kind = "set"
 description = "The sedenions without 0. They are not even closed for ×, as a product can be 0."
+lean_imports = ["Odbas.Octonions"]
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 

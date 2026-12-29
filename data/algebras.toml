@@ -327,9 +327,11 @@ operations = ["add", "mul"]
 lean = "((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) (· * ·)"
 
 ["pair/octonion/add-mul"]
+lean = "((· + ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) (· * ·)"
 operations = ["add", "mul"]
 
 ["pair/sedenion/add-mul"]
+lean = "((· + ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) (· * ·)"
 operations = ["add", "mul"]
 
 ["pair/fp/add-mul"]
@@ -384,16 +386,16 @@ lean = "((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ)"
 lean = "((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ)"
 
 ["binary/octonion/add"]
-lean = "((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ))"
+lean = "((· + ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion)"
 
 ["binary/octonion/sub"]
-lean = "((· - ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ))"
+lean = "((· - ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion)"
 
 ["binary/sedenion/add"]
-lean = "((· + ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ))"
+lean = "((· + ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion)"
 
 ["binary/sedenion/sub"]
-lean = "((· - ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ))"
+lean = "((· - ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion)"
 
 ["binary/zmod/add"]
 lean = "((· + ·) : ZMod n → ZMod n → ZMod n)"
@@ -1019,3 +1021,26 @@ lean = "(fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d =
 
 ["binary/nat/pow"]
 lean = "Nat.pow"
+
+# Octonions and sedenions
+
+["binary/octonion/mul"]
+lean = "((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion)"
+
+["binary/octonion/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop)"
+
+["binary/sedenion/mul"]
+lean = "((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion)"
+
+["binary/sedenion/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop)"
+
+["binary/octonion-nonzero/mul"]
+lean = "(fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0})"
+
+["binary/sedenion-nonzero/mul"]
+partial = true
+lean = "(fun a b c => a.1 * b.1 = c.1 : {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → Prop)"
