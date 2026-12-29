@@ -4,7 +4,13 @@ import { href } from "../router";
 import { AlgebraLink, Aliases, article, Loading, Missing, Sym, Wikipedia } from "../ui";
 import { KindTabs } from "./TablePage";
 
-interface Operation { id: number; symbol: string; name: string; description: string | null; wikipedia: string | null }
+interface Operation {
+	id: number;
+	symbol: string;
+	name: string;
+	description: string | null;
+	wikipedia: string | null;
+}
 
 // a pair, or an operation with an order, is made of operations of these kinds
 const SINGLE = (Object.keys(KINDS) as Kind[]).filter((kind) => KINDS[kind].parts.length === 1);

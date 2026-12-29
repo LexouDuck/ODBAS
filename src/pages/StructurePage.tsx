@@ -3,7 +3,17 @@ import { KINDS, type Algebra, type Kind } from "../model";
 import { href } from "../router";
 import { AlgebraLink, Loading, Missing, Sym, Wikipedia } from "../ui";
 
-interface Structure { id: number; slug: string; symbol: string; name: string; description: string | null; kind: string; cardinality: string | null; cardinality_class: string | null; wikipedia: string | null }
+interface Structure {
+	id: number;
+	slug: string;
+	symbol: string;
+	name: string;
+	description: string | null;
+	kind: string;
+	cardinality: string | null;
+	cardinality_class: string | null;
+	wikipedia: string | null;
+}
 
 export function StructuresPage() {
 	const rows = useQuery<Structure & { algebras: number }>(

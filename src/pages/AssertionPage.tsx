@@ -4,9 +4,39 @@ import { ALIASES, EVIDENCE, LANGUAGE, sourceUrl, STATUS, type Assertion, type Ev
 import { href } from "../router";
 import { algebraHref, AlgebraLink, Code, Definition, Loading, Mark, Missing, PropertyLink, Rule, Sym } from "../ui";
 
-interface Head extends Partial<Assertion> { algebra_id: number; property_id: number; symbol: string; kind: Kind; name: string; aliases: string | null; definition: string | null; variables: string | null; context: string | null; note: string | null; structure: string; parameters: string | null }
-interface Proof { id: number; language: Language; state: "checked" | "incomplete" | "written" | "draft"; verdict: Status | null; path: string; line: number | null; end_line: number | null; axioms: string | null; updated: string | null }
-interface Premise { algebra: string; symbol: string; slug: string; name: string; status: Status; evidence: Evidence }
+interface Head extends Partial<Assertion> {
+	algebra_id: number;
+	property_id: number;
+	symbol: string;
+	kind: Kind;
+	name: string;
+	aliases: string | null;
+	definition: string | null;
+	variables: string | null;
+	context: string | null;
+	note: string | null;
+	structure: string;
+	parameters: string | null;
+}
+interface Proof {
+	id: number;
+	language: Language;
+	state: "checked" | "incomplete" | "written" | "draft";
+	verdict: Status | null;
+	path: string;
+	line: number | null;
+	end_line: number | null;
+	axioms: string | null;
+	updated: string | null;
+}
+interface Premise {
+	algebra: string;
+	symbol: string;
+	slug: string;
+	name: string;
+	status: Status;
+	evidence: Evidence;
+}
 
 const STATE = {
 	checked: "Checked",

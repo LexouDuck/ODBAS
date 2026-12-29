@@ -3,7 +3,15 @@ import { ALIASES, KINDS, LANGUAGE, sourceUrl, type Algebra, type Assertion, type
 import { algebraHref, article, Aliases, Code, Definition, Loading, Mark, Missing, PropertyLink, Rule, Sym, Wikipedia } from "../ui";
 import { KindTabs } from "./TablePage";
 
-interface Details extends Property { description: string | null; definition: string | null; variables: string | null; context: string | null; wikipedia: string | null; requires: string | null; note: string | null }
+interface Details extends Property {
+	description: string | null;
+	definition: string | null;
+	variables: string | null;
+	context: string | null;
+	wikipedia: string | null;
+	requires: string | null;
+	note: string | null;
+}
 
 export function PropertiesPage({ kind }: { kind: Kind }) {
 	const rows = useQuery<Details & { holds: number; fails: number }>(
@@ -63,6 +71,14 @@ function PropertyDetails({ p }: { p: Details }) {
 			{p.requires && <p>It requires: <Rule text={p.requires} kind={p.kind} />.</p>}
 			{p.note && <p className="hint">{p.note}</p>}
 			<p className="links"><Wikipedia title={p.wikipedia} /></p>
+			{rules && rules.length > 0 && (
+				<section>
+					<h2>Relations to other properties</h2>
+					<ul className="rules">
+						{rules.map((r) => <li key={r.id}><Rule {...r} here={`${p.kind}/${p.slug}`} />{r.path && <> (<a href={sourceUrl(r.path, r.line)}>proof</a>)</>}</li>)}
+					</ul>
+				</section>
+			)}
 			{groups.map(([title, statuses]) => {
 				const group = algebras?.filter((a) => statuses.includes(a.status));
 				return (
@@ -78,14 +94,6 @@ function PropertyDetails({ p }: { p: Details }) {
 					</section>
 				);
 			})}
-			{rules && rules.length > 0 && (
-				<section>
-					<h2>Relations to other properties</h2>
-					<ul className="rules">
-						{rules.map((r) => <li key={r.id}><Rule {...r} here={`${p.kind}/${p.slug}`} />{r.path && <> (<a href={sourceUrl(r.path, r.line)}>proof</a>)</>}</li>)}
-					</ul>
-				</section>
-			)}
 			{formal && formal.length > 0 && (
 				<section>
 					<h2>In proofs</h2>

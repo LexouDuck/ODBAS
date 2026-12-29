@@ -4,9 +4,28 @@ import { href } from "../router";
 import { CayleyTable, Curve, Graph, TruthTable } from "../figure";
 import { algebraHref, Aliases, article, EvidenceTag, Loading, lower, Mark, Missing, Sym, Wikipedia } from "../ui";
 
-interface Head { id: number; symbol: string; kind: Kind; note: string | null; truth_table: string | null; cayley_table: string | null; elements: string; structure: string; structure_name: string }
-interface Operation { slug: string; kind: Kind; name: string; symbol: string; description: string | null; wikipedia: string | null }
-type Row = Property & Partial<Assertion> & { composite: number };
+interface Head {
+	id: number;
+	symbol: string;
+	kind: Kind;
+	note: string | null;
+	truth_table: string | null;
+	cayley_table: string | null;
+	elements: string;
+	structure: string;
+	structure_name: string;
+}
+interface Operation {
+	slug: string;
+	kind: Kind;
+	name: string;
+	symbol: string;
+	description: string | null;
+	wikipedia: string | null;
+}
+type Row = Property & Partial<Assertion> & {
+	composite: number;
+};
 
 const GROUPS: [string, (r: Row) => boolean][] = [
 	["Holds", (r) => r.status === "holds"],

@@ -4,9 +4,32 @@ import { ALIASES, KINDS, type Evidence, type Kind, type Status } from "../model"
 import { href } from "../router";
 import { algebraHref, Aliases, Loading, Mark, Missing, PropertyLink, spoken, Sym } from "../ui";
 
-interface Column { id: number; slug: string; structure: string; structure_symbol: string; structure_name: string; signs: string; names: string; known: number }
-interface Row { id: number; slug: string; name: string; aliases: string | null; definition: string | null; variables: string | null; composite: number }
-interface Cell { algebra_id: number; property_id: number; status: Status; evidence: Evidence; detail: string | null }
+interface Column {
+	id: number;
+	slug: string;
+	structure: string;
+	structure_symbol: string;
+	structure_name: string;
+	signs: string;
+	names: string;
+	known: number;
+}
+interface Row {
+	id: number;
+	slug: string;
+	name: string;
+	aliases: string | null;
+	definition: string | null;
+	variables: string | null;
+	composite: number; }
+interface Cell
+{
+	algebra_id: number;
+	property_id: number;
+	status: Status;
+	evidence: Evidence;
+	detail: string | null;
+}
 
 export function KindTabs({ page, kind, kinds = Object.keys(KINDS) as Kind[] }: { page: string; kind: Kind; kinds?: Kind[] }) {
 	return (
