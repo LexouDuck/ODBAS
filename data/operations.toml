@@ -188,37 +188,60 @@ name = "Right angle"
 description = "The two lines meet at a right angle."
 wikipedia = "Perpendicular"
 
-[endorelation.angle]
+[endorelation.oblique]
 symbol = "∠"
-name = "Angle"
-description = "The two lines meet at an angle."
-todo = "As a relation, which angle between the two lines?"
+name = "Oblique"
+description = "The two lines meet, but not at a right angle: they are neither perpendicular nor parallel."
 
 [endorelation.acute]
 symbol = "⦟"
 name = "Acute angle"
-description = "The angle between the two lines is acute: less than 90°."
+description = "The directions of the two lines make an acute angle: more than 0° and less than 90°."
+wikipedia = "Angle"
 
 [endorelation.obtuse]
 symbol = "⦦"
 name = "Obtuse angle"
-description = "The angle between the two lines is obtuse: more than 90°."
+description = "The directions of the two lines make an obtuse angle: more than 90° and less than 180°."
+wikipedia = "Angle"
 
 [endorelation.parallel]
 symbol = "∥"
 name = "Parallel"
-description = "The two lines have the same direction. Whether a line is parallel to itself is a matter of convention."
+description = "The two lines never meet, or are the same line. Whether a line is parallel to itself is a matter of convention: here it is, which makes this an equivalence relation in the Euclidean plane. Their directions, if they have one, may be opposite."
 wikipedia = "Parallel (geometry)"
 
 [endorelation.not-parallel]
 symbol = "∦"
 name = "Not parallel"
-description = "The two lines have different directions."
+description = "The two lines meet in exactly one point."
 
-[endorelation.coincident]
-symbol = "≏"
-name = "≏"
-todo = "Meaning of ≏?"
+[endorelation.limiting-parallel]
+symbol = "⫴"
+name = "Limiting parallel"
+aliases = ["Asymptotic parallel", "Horoparallel"]
+description = "The two lines of the hyperbolic plane do not meet, but get closer and closer on one side: they meet at infinity. Among the lines through a point, these two separate the ones that meet the other line from the ones that are ultraparallel to it. Here, a line is also limiting parallel to itself, as it has the same ends."
+wikipedia = "Limiting parallel"
+
+[endorelation.not-limiting-parallel]
+symbol = "⫴̸"
+name = "Not limiting parallel"
+description = "The two lines have no end in common: they meet inside of the hyperbolic plane, or are ultraparallel."
+
+[endorelation.ultraparallel]
+symbol = "∥"
+name = "Ultraparallel"
+aliases = ["Hyperparallel", "Divergently parallel"]
+description = "The two lines meet neither inside of the hyperbolic plane nor at infinity: they get further and further apart on both sides. Two different lines have a common perpendicular exactly in that case."
+wikipedia = "Ultraparallel theorem"
+only_on = ["plane-hyperbolic", "plane-hyperbolic-oriented"]
+
+[endorelation.not-ultraparallel]
+symbol = "∦"
+name = "Not ultraparallel"
+aliases = ["Not hyperparallel"]
+description = "The two lines meet, inside of the plane or at infinity, or are the same line."
+only_on = ["plane-hyperbolic", "plane-hyperbolic-oriented"]
 
 [endorelation.beats]
 symbol = "beats"
