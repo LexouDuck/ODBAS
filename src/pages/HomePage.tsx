@@ -61,9 +61,9 @@ export function HomePage() {
 					{EXAMPLES.map(([link, text]) => <li key={link}><a href={link}>{text}</a></li>)}
 				</ul>
 				<p>
-					Everything is open:
-					<a href={REPOSITORY}>add a proof or correct a mistake on GitHub</a>,
-					<a href="odbas.db" download>download the database</a> (SQLite), or
+					Everything is open:{" "}
+					<a href={REPOSITORY}>add a proof or correct a mistake on GitHub</a>,{" "}
+					<a href="odbas.db" download>download the database</a> (SQLite), or{" "}
 					<a href="#/sql">query it here in SQL</a>.
 				</p>
 				<h2>The table</h2>
