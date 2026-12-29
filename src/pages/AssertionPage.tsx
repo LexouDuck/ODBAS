@@ -23,8 +23,8 @@ interface Head extends Partial<Assertion> {
 interface Proof {
 	id: number;
 	language: Language;
-	state: "checked" | "incomplete" | "written" | "draft";
-	verdict: Status | null;
+	state: "checked" | "incomplete" | "written";
+	verdict: Status;
 	path: string;
 	line: number | null;
 	end_line: number | null;
@@ -44,7 +44,6 @@ const STATE = {
 	checked: "Checked",
 	incomplete: "Incomplete: it relies on an unproved step",
 	written: "Not machine-checked",
-	draft: "Draft, never checked; it may prove something else",
 };
 
 function Source({ id, language }: Proof) {
@@ -57,7 +56,7 @@ function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) 
 	return (
 		<details className={`proof ${proof.state}`} open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
 			<summary>
-				{proof.verdict && <Mark status={proof.verdict} evidence={proof.state === "checked" ? "proved" : "claimed"} />}
+				<Mark status={proof.verdict} evidence={proof.state === "checked" ? "proved" : "claimed"} />
 				<strong>{LANGUAGE[proof.language]}</strong> <span>{STATE[proof.state]}</span>
 			</summary>
 			{open && <Source {...proof} />}
@@ -90,7 +89,7 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 	const key = [head.algebra_id, head.property_id];
 	const proofs = useQuery<Proof>(
 		`SELECT id, language, state, verdict, path, line, end_line, axioms, updated FROM proof WHERE algebra_id = ? AND property_id = ?
-		 ORDER BY CASE state WHEN 'checked' THEN 1 WHEN 'incomplete' THEN 2 WHEN 'written' THEN 3 ELSE 4 END, language = 'lean' DESC, id`, key);
+		 ORDER BY CASE state WHEN 'checked' THEN 1 WHEN 'incomplete' THEN 2 ELSE 3 END, language = 'lean' DESC, id`, key);
 	const rules = useQuery<{ kind: Kind; text: string; origin: string; path: string | null; line: number | null }>(
 		"SELECT r.kind, r.text, r.origin, r.path, r.line FROM derivation d JOIN rule r ON r.id = d.rule_id WHERE d.algebra_id = ? AND d.property_id = ?", key);
 	const premises = useQuery<Premise>(
@@ -138,7 +137,7 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 				<h2>Proofs</h2>
 				{!proofs ? <Loading /> : proofs.length === 0
 					? <p>{rules?.length ? "None written directly; none needed." : "None yet."}</p>
-					: proofs.map((p, i) => <ProofItem key={p.id} proof={p} open={i === 0 && p.state !== "draft"} />)}
+					: proofs.map((p, i) => <ProofItem key={p.id} proof={p} open={i === 0} />)}
 			</section>
 			<SeeAlsoAlgebra slug={algebra} structure={head.structure} property={property} />
 		</main>

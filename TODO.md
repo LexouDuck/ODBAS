@@ -10,7 +10,3 @@ The `todo` fields of `data/properties.toml`.
 |---|---|---|
 | `endorelation/trichotomous` | trichotomous | x ⊻ y ⊻ z is also true when all three hold; read here as "exactly one". |
 | `endorelation/has-increasing-pair` | has increasing pair | Name to be confirmed. |
-
-## Drafts that fit no algebra and property
-
-- `proofs/drafts/Operations-Binary/𝔽ₙ/𝔽ₙ{+}/bulk**`

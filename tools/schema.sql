@@ -176,17 +176,15 @@ CREATE TABLE proof (
 	-- checked:    accepted by its prover, as a proof of exactly this
 	-- incomplete: accepted, but it rests on sorry, admit or an unusual axiom
 	-- written:    on paper; nobody but its readers checked it
-	-- draft:      from proofs/drafts, never checked
-	state       TEXT NOT NULL CHECK (state IN ('checked', 'incomplete', 'written', 'draft')),
-	verdict     TEXT CHECK (verdict IN ('holds', 'fails')),  -- null for a draft
+	state       TEXT NOT NULL CHECK (state IN ('checked', 'incomplete', 'written')),
+	verdict     TEXT NOT NULL CHECK (verdict IN ('holds', 'fails')),
 	statement   TEXT,
 	axioms      TEXT,                    -- space-separated
 	path        TEXT NOT NULL,
 	line        INTEGER,
 	end_line    INTEGER,
 	created     TEXT,                    -- when its file appeared
-	updated     TEXT,                    -- when its own lines last changed
-	CHECK (state = 'draft' OR verdict IS NOT NULL)
+	updated     TEXT                     -- when its own lines last changed
 );
 CREATE INDEX proof_by_assertion ON proof (algebra_id, property_id);
 -- Kept apart so that listing proofs does not download their text.

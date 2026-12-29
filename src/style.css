@@ -193,7 +193,7 @@ sub sub, sup sub { font-size: .8em; }
 .proof summary { padding: .5rem 0; cursor: pointer; }
 .proof summary .mark { margin-right: .375rem; }
 .proof summary span { color: var(--soft); }
-.proof.incomplete summary span, .proof.draft summary span { color: var(--doubt); }
+.proof.incomplete summary span { color: var(--doubt); }
 .list { border-collapse: collapse; width: 100%; margin-bottom: 1.5rem; }
 .list th, .list td { padding: .3125rem 1.5rem .3125rem 0; text-align: left; vertical-align: baseline; border-bottom: 1px solid var(--rule); }
 .list th { font-weight: 500; }

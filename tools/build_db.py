@@ -18,7 +18,6 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-import drafts
 from catalogue import KINDS, ROOT, Catalogue, DataError, load, parse_literal, part, part_of, pascal, read_toml, see_also, snake, variables
 
 BUILD = ROOT / "build"
@@ -361,13 +360,10 @@ def build(target: Path) -> None:
 			b, q = ids(premise)
 			insert("derivation_premise", {"algebra_id": a, "property_id": p, "premise_algebra_id": b, "premise_property_id": q})
 
-	found, lost = drafts.find(catalogue, ROOT / "proofs" / "drafts")
-	unchecked = [{"algebra": key, "property": prop, "language": "lean", "state": "draft", "path": path.relative_to(ROOT).as_posix(),
-		"source": path.read_text(encoding="utf-8").rstrip()} for key, prop, path in found]
 	dates = commit_dates()
 	lines: dict[str, list[str]] = {}
 	numbers = {}
-	proofs = sorted([*checked, *written, *unchecked], key=lambda p: ids((p["algebra"], p["property"])))
+	proofs = sorted([*checked, *written], key=lambda p: ids((p["algebra"], p["property"])))
 	for number, proof in enumerate(proofs, 1):
 		a, p = ids((proof["algebra"], proof["property"]))
 		created, updated = dates.get(proof["path"], (None, None))
@@ -390,7 +386,7 @@ def build(target: Path) -> None:
 	possible = sum(1 for a in catalogue.algebras for p in catalogue.properties if p.split("/")[0] == a.split("/")[0])
 	evidence = Counter(e for _, e, _ in assertions.values())
 	counts = {"structures": len(structure_id), "operations": len(operation_id), "properties": len(property_id), "algebras": len(algebra_id),
-		"assertions": len(assertions), "questions": possible, "drafts": len(unchecked),
+		"assertions": len(assertions), "questions": possible,
 		**{name: evidence[name] for name in ("proved", "derived", "claimed", "inferred")}}
 	for key, value in {"commit": git("rev-parse", "HEAD").strip(), **counts}.items():
 		db.execute("INSERT INTO meta VALUES (?, ?)", (key, str(value)))
@@ -410,11 +406,11 @@ def build(target: Path) -> None:
 		print(f"warning: no checked {', '.join(sorted(missing))} proofs; run `make proofs` first. TODO.md is left as it was.", file=sys.stderr)
 	else:
 		conflicts.sort(key=lambda c: (c[1], ids(c[0])))
-		(ROOT / "TODO.md").write_text(todo_list(catalogue, conflicts, lost), encoding="utf-8")
+		(ROOT / "TODO.md").write_text(todo_list(catalogue, conflicts), encoding="utf-8")
 	print(f"{len(conflicts)} cells to correct" + (": see TODO.md" if conflicts and not missing else ""))
 
 
-def todo_list(catalogue: Catalogue, conflicts: list, lost: list[Path]) -> str:
+def todo_list(catalogue: Catalogue, conflicts: list) -> str:
 	lines = ["# To do", "", "What is wrong or doubtful in the data. This file is written by `make db`: do not edit it, but what it is about.", ""]
 
 	def table(title: str, about: str, head: list[str], rows: list[list[str]]) -> None:
@@ -430,8 +426,6 @@ def todo_list(catalogue: Catalogue, conflicts: list, lost: list[Path]) -> str:
 	for file, entries in (("structures", catalogue.structures), ("operations", catalogue.operations), ("properties", catalogue.properties)):
 		table(f"To confirm: {file}", f"The `todo` fields of `data/{file}.toml`.", ["Entry", "", "Question"],
 			[[f"`{key}`", entry.get("symbol", entry["name"]), entry["todo"]] for key, entry in entries.items() if "todo" in entry])
-	if lost:
-		lines.extend(["## Drafts that fit no algebra and property", "", *(f"- `{p.relative_to(ROOT)}`" for p in lost), ""])
 	return "\n".join(lines)
 
 

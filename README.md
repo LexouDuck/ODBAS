@@ -31,7 +31,7 @@ The Lean proofs use [Mathlib](https://github.com/leanprover-community/mathlib4).
 - `data/see_also.toml`: groups of similar structures, operations and properties
 - `data/rules.toml`: implications between properties, each proved in Lean
 - `data/tables/`: claims; PropertyTable.xlsx is the original, no longer read
-- `proofs/`: proofs/drafts holds old Lean files which are not checked
+- `proofs/`: one folder for each prover
 - `tools/`: schema.sql, build_db.py, check.py, scaffold.py
 - `src/`: the website source code
 - `ref/`: reference material and outdated/deprecated code
