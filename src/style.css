@@ -169,11 +169,11 @@ sub sub, sup sub { font-size: .8em; }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .875rem; color: var(--soft); overflow-wrap: anywhere; }
 .updated { margin-left: auto; }
 .count { font: 400 1rem var(--sans); color: var(--soft); }
-.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 0 3rem; }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1.5rem 3rem; }
 .columns h2 { margin-top: .5rem; }
 .facts, .algebras, .conditions, .rules { margin: 0; padding: 0; list-style: none; }
 .facts li { display: flex; align-items: baseline; gap: .75rem; padding: .1875rem 0; border-bottom: 1px solid var(--tint); }
-.facts li > a { color: var(--ink); text-decoration: none; }
+.facts li > a { flex: none; max-width: 75%; color: var(--ink); text-decoration: none; }
 .facts li > a:hover span { text-decoration: underline; }
 .facts .detail { color: var(--soft); }
 .aliases { color: var(--soft); font-size: .8125rem; }
