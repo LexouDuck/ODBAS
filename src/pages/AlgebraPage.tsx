@@ -3,6 +3,7 @@ import { ALIASES, KINDS, LANGUAGE, type Assertion, type Kind, type Language, typ
 import { href } from "../router";
 import { Curve } from "../curve";
 import { CayleyTable, Graph, TruthTable } from "../figure";
+import { Surface } from "../surface";
 import { algebraHref, Aliases, article, EvidenceTag, indices, Loading, lower, Mark, Missing, Sym, Wikipedia } from "../ui";
 
 interface Head {
@@ -64,6 +65,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 					? <Graph rows={head.cayley_table} elements={head.elements} name={head.symbol} />
 					: <CayleyTable rows={head.cayley_table} elements={head.elements} symbol={operations[0].symbol} />)}
 				<Curve kind={head.kind} structure={head.structure} operation={operations[0].slug} name={head.symbol} />
+				<Surface kind={head.kind} structure={head.structure} operation={operations[0].slug} symbol={operations[0].symbol} />
 				{rows.some((r) => r.slug === "closed" && (r.status === "fails" || r.status === "partial")) && (
 					<p>It is not defined everywhere. What follows is about the elements for which it is.</p>
 				)}
