@@ -49,4 +49,8 @@ theorem right_zero : ¬ Binary.RightZero ((· + ·) : ℚ → ℚ → ℚ) :=
 theorem conservative : ¬ Binary.Conservative ((· + ·) : ℚ → ℚ → ℚ) :=
   fun h => absurd (h 1 1) (by norm_num)
 
+theorem periodic : ¬ Binary.Periodic ((· + ·) : ℚ → ℚ → ℚ) :=
+  Generic.add_not_periodic (x := 1) fun n => by
+    rw [nsmul_eq_mul, mul_one]; exact Nat.cast_ne_zero.mpr n.succ_ne_zero
+
 end binary.rat.add

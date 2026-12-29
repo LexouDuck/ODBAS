@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Field.Rat
+import Mathlib.Tactic.NormNum
 import Odbas.Generic
 
 /-! (ℚ, +, ×) -/
@@ -23,5 +24,11 @@ theorem non_trivial : Pair.NonTrivial ((· + ·) : ℚ → ℚ → ℚ) (· * ·
 
 theorem no_zero_divisors : Pair.NoZeroDivisors ((· + ·) : ℚ → ℚ → ℚ) (· * ·) :=
   Generic.noZeroDivisors
+
+theorem anticommutative : ¬ Pair.Anticommutative ((· + ·) : ℚ → ℚ → ℚ) (· * ·) :=
+  Generic.not_anticommutative (by norm_num)
+
+theorem complemented : ¬ Pair.Complemented ((· + ·) : ℚ → ℚ → ℚ) (· * ·) :=
+  Generic.not_complemented (by norm_num)
 
 end pair.rat.add_mul

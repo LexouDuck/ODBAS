@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Quaternion
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.NormNum
 import Odbas.Generic
 
 /-! (ℍ, +, ×) -/
@@ -34,5 +35,13 @@ theorem non_trivial :
 theorem no_zero_divisors :
     Pair.NoZeroDivisors ((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) (· * ·) :=
   Generic.noZeroDivisors
+
+theorem anticommutative :
+    ¬ Pair.Anticommutative ((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) (· * ·) :=
+  Generic.not_anticommutative fun h => absurd (congrArg QuaternionAlgebra.re h) (by norm_num)
+
+theorem complemented :
+    ¬ Pair.Complemented ((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) (· * ·) :=
+  Generic.not_complemented fun h => absurd (congrArg QuaternionAlgebra.re h) (by norm_num)
 
 end pair.quaternion.add_mul

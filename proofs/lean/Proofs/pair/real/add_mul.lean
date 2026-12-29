@@ -1,4 +1,5 @@
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.NormNum
 import Odbas.Generic
 
 /-! (ℝ, +, ×) -/
@@ -23,5 +24,11 @@ theorem non_trivial : Pair.NonTrivial ((· + ·) : ℝ → ℝ → ℝ) (· * ·
 
 theorem no_zero_divisors : Pair.NoZeroDivisors ((· + ·) : ℝ → ℝ → ℝ) (· * ·) :=
   Generic.noZeroDivisors
+
+theorem anticommutative : ¬ Pair.Anticommutative ((· + ·) : ℝ → ℝ → ℝ) (· * ·) :=
+  Generic.not_anticommutative (by norm_num)
+
+theorem complemented : ¬ Pair.Complemented ((· + ·) : ℝ → ℝ → ℝ) (· * ·) :=
+  Generic.not_complemented (by norm_num)
 
 end pair.real.add_mul

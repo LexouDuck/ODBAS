@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.Generic
 
 /-! (ℤ, +) -/
 
@@ -40,6 +42,9 @@ theorem left_absorbant : ¬ LeftAbsorbant Int.add :=
 theorem left_zero : ¬ LeftZero Int.add := fun h => absurd (h 0 1) (by decide)
 theorem right_zero : ¬ RightZero Int.add := fun h => absurd (h 1 0) (by decide)
 theorem conservative : ¬ Conservative Int.add := fun h => absurd (h 1 1) (by decide)
+
+theorem periodic : ¬ Binary.Periodic Int.add := Generic.add_not_periodic (x := 1) fun n => by
+    rw [nsmul_eq_mul, mul_one]; exact Nat.cast_ne_zero.mpr n.succ_ne_zero
 
 -- Not proved here, though the rules may settle it: left-unital, right-unital, left-inversible, right-inversible, absorbant, right-absorbant, left-divisible, right-divisible
 

@@ -52,4 +52,8 @@ theorem left_autodistributive :
     ¬ Binary.LeftAutodistributive ((· + ·) : PadicInt p → PadicInt p → PadicInt p) :=
   Generic.add_not_leftAutodistributive one_ne_zero
 
+theorem periodic : ¬ Binary.Periodic ((· + ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.add_not_periodic (x := 1) fun n => by
+    rw [nsmul_eq_mul, mul_one]; exact Nat.cast_ne_zero.mpr n.succ_ne_zero
+
 end binary.padic_int.add

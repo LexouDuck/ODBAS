@@ -1,4 +1,5 @@
 import Mathlib.Basic.Complex.Basic
+import Mathlib.Tactic.NormNum
 import Odbas.Generic
 
 /-! (ℂ, +, ×) -/
@@ -23,5 +24,11 @@ theorem non_trivial : Pair.NonTrivial ((· + ·) : ℂ → ℂ → ℂ) (· * ·
 
 theorem no_zero_divisors : Pair.NoZeroDivisors ((· + ·) : ℂ → ℂ → ℂ) (· * ·) :=
   Generic.noZeroDivisors
+
+theorem anticommutative : ¬ Pair.Anticommutative ((· + ·) : ℂ → ℂ → ℂ) (· * ·) :=
+  Generic.not_anticommutative (by norm_num)
+
+theorem complemented : ¬ Pair.Complemented ((· + ·) : ℂ → ℂ → ℂ) (· * ·) :=
+  Generic.not_complemented (by norm_num)
 
 end pair.complex.add_mul
