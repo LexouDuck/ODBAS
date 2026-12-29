@@ -19,9 +19,15 @@ decreasing | weakly decreasing	a ≤ b ⇒ f(a) ≥ f(b)	-		-		-		x	x	o	x	x	x	x	
 strictly decreasing	a < b ⇒ f(a) > f(b)	-		-		-		x	x	o	x	x	x	x	x		x	x	o	x	x	x	x	x		x	o	x : -1,1	x	x	x	x	x	x	x	x	x	x		x	o	x : -1,1	x	x	x	x	x	x	x	x	x	x																																		
 monotonic | weakly monotonic	increasing ∨ decreasing	x		x		x		o	o	o	x	o	o	o	o		o	o	o	x	o	o	o	o		o	o	o	x	o	o	o	o	o	o	o	o	x		o	o	o	x	o	o	o	o	o	o	o	o	x																																		
 strictly monotonic	strictly increasing ∨ strictly decreasing	x		x		x		o	o	o	x	x	o	o	o		o	o	o	x	x	o	o	o		o	o	o	x	x	o	o	o	x	x	x	x	x		o	o	o	x	x	o	o	o	x	x	x	x	x																																		
-continuous	f ∈ C(S,S)	x		o				o	o	o	o	o	o	o	o		o	o	o	o	o	o	o	o		o	o	x = 0	o	x = 0	x ∈ ℤ⁻	x < 0	o	x ∈ ℤ	x ∈ ℤ	x = (2·k+1)/2	x ∈ ℤ*	x ∈ ℤ*		o	o	x = 0	o	x = 0	x ∈ ℤ⁻	x < 0	o	x ∈ ℤ	x ∈ ℤ	x = (2·k+1)/2	x ∈ ℤ*	x ∈ ℤ*																																		
+even	f(−a) = f(a)																																									x			x	x	x							x	x			x	x	o	x	x	x		x	x	x				x						x	x			x					
+odd	f(−a) = −f(a)																																									o			x	x	o							x	o			o	o	x	o	o	x		x	x	o				o						x	x			x					
+periodic	∃(p ∈ S | p ≠ 0), ∀(a ∈ S), f(a + p) = f(a)																																									x			x	x	x							x	x			o	o	o	o	x	x		x	x	x				x						x	x			x					
+additive	f(a + b) = f(a) + f(b)																																									x			x	x	x							x	x			x	x	x	x	x	x		x	x	x				x						x	x			x					
+multiplicative | totally multiplicative | completely multiplicative	f(a × b) = f(a) × f(b)																																									o			x	~ : a,b≥0	o							x	x			x	x	x	x	x	x		x	x	x				o						x	x			x					
+continuous	f ∈ C(S,S)	o		o				o	o	o	o	o	o	o	o		o	o	o	o	o	o	o	o		o	o	x = 0	o	x = 0	x ∈ ℤ⁻	x < 0	o	x ∈ ℤ	x ∈ ℤ	x = (2·k+1)/2	x ∈ ℤ*	x ∈ ℤ*		o	o	x = 0	o	x = 0	x ∈ ℤ⁻	x < 0	o	x ∈ ℤ	x ∈ ℤ	x = (2·k+1)/2	x ∈ ℤ*	x ∈ ℤ*																																		
 differentiable	∃(f'(x) ∈ S→S), f'(x) = lim_{a→x} (f(a) - f(x)) / (a - x)	x		o																						o	o	x = 0												o	o	x = 0																																												
 continuously differentiable	f ∈ C¹(S,S)	x		o																						o	o	x = 0												o	o	x = 0																																												
+analytic	f ∈ C^ω(S,S)																																														x = 0								o																															
 vertically asymptotic	lim_{x→a±} f(x) = ±∞																																																																																					
 horizontally asymptotic	lim_{x→±∞} f(x) = y																																																																																					
 obliquely asymptotic	lim_{x→±∞} f(x) = m·x+n																																																																																					

@@ -576,16 +576,72 @@ name = "monotonic"
 aliases = ["weakly monotonic"]
 description = "The function always goes in the same direction, up or down."
 definition = "increasing ∨ decreasing"
-structures = ["empty", "unit", "bool", "nat", "int", "rat", "real"]
 any_of = ["increasing", "decreasing"]
+structures = ["empty", "unit", "bool", "nat", "int", "rat", "real"]
 wikipedia = "Monotonic function"
 
 [unary.strictly-monotonic]
 name = "strictly monotonic"
 description = "The function always goes in the same direction, up or down, and never stays level."
 definition = "strictly increasing ∨ strictly decreasing"
-structures = ["empty", "unit", "bool", "nat", "int", "rat", "real"]
 any_of = ["strictly-increasing", "strictly-decreasing"]
+structures = ["empty", "unit", "bool", "nat", "int", "rat", "real"]
+
+[unary.even]
+name = "even"
+description = "The function gives the same for a number and its opposite: the curve is its own reflection in the vertical axis."
+definition = "f(−a) = f(a)"
+where = { "−" = "the opposite, for an addition on S" }
+structures = ["int", "rat", "real", "complex"]
+wikipedia = "Even and odd functions"
+
+[unary.odd]
+name = "odd"
+description = "The function gives opposite results for opposite numbers: the curve looks the same once turned upside down."
+definition = "f(−a) = −f(a)"
+where = { "−" = "the opposite, for an addition on S" }
+structures = ["int", "rat", "real", "complex"]
+wikipedia = "Even and odd functions"
+
+[unary.periodic]
+name = "periodic"
+description = "The curve repeats itself: moving by some step p, which is not 0, changes nothing."
+definition = "∃(p ∈ S | p ≠ 0), ∀(a ∈ S), f(a + p) = f(a)"
+structures = ["nat", "int", "rat", "real", "complex"]
+wikipedia = "Periodic function"
+
+[unary.additive]
+name = "additive"
+description = "The function can be applied before or after adding."
+definition = "f(a + b) = f(a) + f(b)"
+structures = ["nat", "int", "rat", "real", "complex"]
+wikipedia = "Additive map"
+
+[unary.multiplicative]
+name = "multiplicative"
+aliases = ["totally multiplicative", "completely multiplicative"]
+description = "The function can be applied before or after multiplying, as with |x|."
+definition = "f(a × b) = f(a) × f(b)"
+structures = ["nat", "int", "rat", "real", "complex"]
+wikipedia = "Completely multiplicative function"
+note = "In number theory, a “multiplicative” function is only required to do this for a and b without a common divisor."
+
+[unary.subadditive]
+name = "subadditive"
+description = "Applied to a sum, the function gives at most the sum of what it gives for each part. For |x|, this is the triangle inequality."
+definition = "f(a + b) ≤ f(a) + f(b)"
+where = { "≤" = "an order on S" }
+structures = ["nat", "int", "rat", "real"]
+wikipedia = "Subadditivity"
+
+[unary.convex]
+name = "convex"
+description = "Between any two points of the curve, the straight line that joins them is never below it."
+definition = "0 ≤ t ≤ 1 ⇒ f(t·a + (1−t)·b) ≤ t·f(a) + (1−t)·f(b)"
+variables = "a, b, t"
+where = { "≤" = "an order on S" }
+structures = ["rat", "real"]
+wikipedia = "Convex function"
 
 [unary.continuous]
 name = "continuous"
@@ -608,6 +664,23 @@ description = "The curve has a tangent at each point, whose slope changes withou
 definition = "f ∈ C¹(S,S)"
 where = { "C¹(S,S)" = "the set of functions from S to S with a continuous derivative" }
 structures = ["empty", "unit", "rat", "real", "complex"]
+
+[unary.smooth]
+name = "smooth"
+aliases = ["infinitely differentiable"]
+description = "The derivative has a derivative, which has a derivative, and so on without end."
+definition = "f ∈ C^∞(S,S)"
+where = { "C^∞(S,S)" = "the set of functions from S to S that can be differentiated as many times as one wants" }
+structures = ["rat", "real", "complex"]
+wikipedia = "Smoothness"
+
+[unary.analytic]
+name = "analytic"
+description = "Around each point, the function is the sum of a power series, like a polynomial that goes on without end."
+definition = "f ∈ C^ω(S,S)"
+where = { "C^ω(S,S)" = "the set of functions from S to S that are the sum of their Taylor series around each point" }
+structures = ["rat", "real", "complex"]
+wikipedia = "Analytic function"
 
 [unary.vertically-asymptotic]
 name = "vertically asymptotic"

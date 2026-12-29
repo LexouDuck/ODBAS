@@ -85,9 +85,27 @@ def lean_literal(kind: str, literal: tuple[str, bool]) -> str:
 	return f"{'' if value else '¬ '}Odbas.{pascal(kind)}.{pascal(prop)} {arguments}"
 
 
+def lean_classes(body: str) -> str:
+	"""What S needs for a rule between these properties to be true. The rules are only applied to the
+	`structures` of each property, which must all be like that."""
+	has = lambda *names: re.search(rf"\.Unary\.({'|'.join(names)})\b", body)
+	order = has("Increasing", "Decreasing", "Monotonic", "Subadditive")
+	if has("Differentiable", "ContinuouslyDifferentiable", "Smooth", "Analytic"):
+		return "[NontriviallyNormedField S] "
+	if has("Convex"):
+		return "[Field S] [LinearOrder S] [IsStrictOrderedRing S] "
+	if has("Even", "Odd", "Periodic", "Additive", "Multiplicative", "Subadditive"):
+		numbers = "[CommRing S] [IsDomain S] " if has("Even", "Odd") else "[CommSemiring S] [IsCancelAdd S] "
+		return numbers + ("[LinearOrder S] [IsStrictOrderedRing S] [ExistsAddOfLE S] [Archimedean S] " if order else "[CharZero S] ")
+	if has("Continuous"):
+		return "[TopologicalSpace S] "
+	if has("StrictlyIncreasing", "StrictlyDecreasing") and has("Injective"):
+		return "[LinearOrder S] "
+	return ("[LE S] " if order else "") + ("[LT S] " if has("StrictlyIncreasing", "StrictlyDecreasing", "StrictlyMonotonic") else "")
+
+
 def lean_quantified(kind: str, body: str) -> str:
-	classes = ("[LE S] " if re.search(r"\.(Increasing|Decreasing|Monotonic)\b", body) else "") \
-		+ ("[LT S] " if re.search(r"\.Strictly", body) else "")
+	classes = lean_classes(body)
 	return f"∀ {{S : Type}} {LEAN_VARIABLES[kind][0]} {classes}, {body}".replace(" ,", ",")
 
 

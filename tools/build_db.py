@@ -222,6 +222,8 @@ def formal_definitions(catalogue: Catalogue) -> list[tuple[str, str, str, str, b
 		names = [(language, pascal(kind), False) for language in patterns]
 		if kind == "binary":
 			names.append(("lean", "Partial", True))
+		if kind == "unary":
+			names.append(("lean", "Analysis", False))
 		for language, name, partial in names:
 			pattern, path = patterns[language]
 			path = path.format(kind=name)
