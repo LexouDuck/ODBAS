@@ -3,7 +3,7 @@ import { useQuery } from "../db";
 import { ALIASES, EVIDENCE, LANGUAGE, sourceUrl, STATUS, type Assertion, type Evidence, type Kind, type Language, type Status } from "../model";
 import { href } from "../router";
 import { SeeAlsoAlgebra } from "../seealso";
-import { algebraHref, AlgebraLink, Code, Definition, Loading, Mark, Missing, PropertyLink, Rule, Sym } from "../ui";
+import { algebraHref, AlgebraLink, Code, Definition, Loading, Mark, Missing, PartialOperation, PropertyLink, Rule, Sym } from "../ui";
 
 interface Head extends Partial<Assertion> {
 	algebra_id: number;
@@ -18,6 +18,7 @@ interface Head extends Partial<Assertion> {
 	note: string | null;
 	structure: string;
 	parameters: string | null;
+	partial: number;
 }
 interface Proof {
 	id: number;
@@ -73,7 +74,8 @@ export function AssertionPage({ algebra, property }: { algebra: string; property
 	const kind = algebra.split("/")[0] as Kind;
 	const heads = useQuery<Head>(
 		`SELECT a.id AS algebra_id, p.id AS property_id, a.symbol, a.kind, p.name, ${ALIASES}, p.definition, p.variables, p.context, p.note, s.symbol AS structure,
-			(SELECT group_concat(value, ', ') FROM alias WHERE structure_id = s.id AND type = 'parameter') AS parameters, x.status, x.evidence, x.detail
+			(SELECT group_concat(value, ', ') FROM alias WHERE structure_id = s.id AND type = 'parameter') AS parameters, x.status, x.evidence, x.detail,
+			EXISTS (SELECT 1 FROM assertion y JOIN property c ON c.id = y.property_id AND c.kind = 'binary' AND c.slug = 'closed' WHERE y.algebra_id = a.id AND y.status IN ('fails', 'partial')) AS partial
 		 FROM algebra a JOIN structure s ON s.id = a.structure_id JOIN property p ON p.kind = ? AND p.slug = ? LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
 		 WHERE a.slug = ?`, [kind, property, algebra]);
 	const operations = useQuery<{ symbol: string }>(
@@ -114,6 +116,7 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 				<Definition {...head} definition={head.definition} operations={operations}
 					link={(k, slug) => k === head.kind ? algebraHref(algebra, slug) : href(`property/${k}/${slug}`)} />
 			)}
+			{head.partial > 0 && property !== "closed" && <PartialOperation />}
 			{rules?.map((r) => (
 				<section key={r.text}>
 					<h2>Why</h2>

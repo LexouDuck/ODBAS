@@ -95,7 +95,8 @@ def lean_question(catalogue: Catalogue, key: str, prop: str) -> str:
 	"""What a proof about this algebra may state. For a structure with parameters, a property
 	holds if it does for all their values, and otherwise fails."""
 	algebra = catalogue.algebras[key]
-	statement = f"Odbas.{pascal(key.split('/')[0])}.{pascal(prop)} {algebra['lean']}"
+	kind = "Partial" if algebra.get("partial") else pascal(key.split("/")[0])
+	statement = f"Odbas.{kind}.{pascal(prop)} {algebra['lean']}"
 	parameters = catalogue.structures[algebra["structure"]].get("lean_parameters")
 	if not parameters:
 		return f"{statement} fails ¬ {statement}"

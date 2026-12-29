@@ -49,8 +49,8 @@ export function PropertyPage({ kind, slug }: { kind: Kind; slug: string }) {
 
 function PropertyDetails({ p }: { p: Details }) {
 	const aliases = useQuery<{ value: string }>("SELECT value FROM alias WHERE property_id = ?", [p.id]);
-	const formal = useQuery<{ language: Language; source: string; path: string }>(
-		"SELECT language, source, path FROM property_definition WHERE property_id = ? ORDER BY language = 'lean' DESC", [p.id]);
+	const formal = useQuery<{ language: Language; source: string; path: string; partial: number }>(
+		"SELECT language, source, path, partial FROM property_definition WHERE property_id = ? ORDER BY partial, language = 'lean' DESC", [p.id]);
 	const rules = useQuery<{ id: number; kind: Kind; text: string; origin: string; path: string | null; line: number | null }>(
 		`SELECT DISTINCT r.id, r.kind, r.text, r.origin, r.path, r.line FROM rule_property rp JOIN rule r ON r.id = rp.rule_id
 		 WHERE rp.property_id = ? ORDER BY r.origin, r.id`, [p.id]);
@@ -98,7 +98,7 @@ function PropertyDetails({ p }: { p: Details }) {
 			{formal && formal.length > 0 && (
 				<section>
 					<h2>In proofs</h2>
-					{formal.map((f) => <div key={f.language}><h3><a href={sourceUrl(f.path)}>{LANGUAGE[f.language]}</a></h3><Code source={f.source} language={f.language} /></div>)}
+					{formal.map((f) => <div key={f.path}><h3><a href={sourceUrl(f.path)}>{LANGUAGE[f.language]}</a>{f.partial > 0 && ", for an operation that is not defined everywhere"}</h3><Code source={f.source} language={f.language} /></div>)}
 				</section>
 			)}
 			<SeeAlso type="property" id={p.id} />

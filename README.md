@@ -47,7 +47,7 @@ The database is described in [tools/schema.sql](tools/schema.sql), and the reaso
 | A cell typed into a table | `data/tables/*.tsv` | claimed |
 | Whatever would follow from claims | computed | inferred |
 
-Some operations are not defined everywhere: 1 ÷ 0, or 2 − 3 in ℕ. They are not “closed”, and their other properties are about the elements for which every side of the formula is defined. To be more precise, use a set where the operation is total: division on ℝ* rather than ℝ.
+Some operations are not defined everywhere: 1 ÷ 0, or 2 − 3 in ℕ. They are not “closed”. Two sides of an equation count as equal when both are defined and are the same, or when neither is defined. So − is not commutative on ℕ: 3 − 2 is 1, but 2 − 3 is nothing. An element that is said to exist, such as a neutral one, has to be defined with all the others. To avoid all this, use a set where the operation is total: division on ℝ* rather than ℝ.
 
 A proof always wins over a claim. When they disagree, `make db` lists the cell in [TODO.md](TODO.md), along with whatever else needs correcting or confirming.
 

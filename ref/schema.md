@@ -34,7 +34,9 @@ The names, the formulas and 2,303 claims have no proof to live in, so `data/` is
 
 A proof only counts if it is about the right thing. Among the old files, `𝔹{⊤}/asymmetric.lean` defines ⊤ as equality. That is why proofs are compared with `data/algebras.toml` instead of being trusted for compiling.
 
-**Partial operations.** `Nat.sub 2 3` is 0 in Lean. A proof about `Nat.sub` says nothing of subtraction on ℕ, which is not closed. Partial operations therefore have no Lean expression yet, and stay claims. They need a definition over `Option`, or as a graph.
+**Partial operations.** `Nat.sub 2 3` is 0 in Lean. A proof about `Nat.sub` says nothing of subtraction on ℕ, which is not closed. Partial operations are therefore given to Lean by their results: `fun a b c => b ≠ 0 ∧ a / b = c` says that a ÷ b is defined and is c. Each property has a second definition for these, in `proofs/lean/Odbas/Partial.lean`, along with a proof that it says the same as the usual one when the operation is defined everywhere.
+
+There were two ways to read “a ○ b = b ○ a” when one side has no value: ignore such a and b, or say that it fails. The second is what most cells of the tables meant. With the first, an operation would be associative merely for being rarely defined. So two sides are equal when both are defined and are the same, or when neither is.
 
 ## Changes to the definitions
 

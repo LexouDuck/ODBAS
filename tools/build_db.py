@@ -208,8 +208,9 @@ def read_written(catalogue: Catalogue) -> list[dict]:
 	return proofs
 
 
-def formal_definitions(catalogue: Catalogue) -> list[tuple[str, str, str, str]]:
-	"""(property, language, source, path), cut out of the shared definition files."""
+def formal_definitions(catalogue: Catalogue) -> list[tuple[str, str, str, str, bool]]:
+	"""(property, language, source, path, partial), cut out of the shared definition files.
+	`partial` tells the ones for operations that are not defined everywhere."""
 	patterns = {
 		"lean": (r"((?:/--(?:(?!-/).)*-/\n)?^abbrev {name}\b.*?)(?=\n\n|\nabbrev|\n/--|\Z)", "proofs/lean/Odbas/{kind}.lean"),
 		"rocq": (r"(^Definition {name}\b.*?\.)$", "proofs/rocq/{kind}.v"),
@@ -217,12 +218,18 @@ def formal_definitions(catalogue: Catalogue) -> list[tuple[str, str, str, str]]:
 	found = []
 	for key in catalogue.properties:
 		kind, prop = key.split("/")
-		for language, (pattern, path) in patterns.items():
-			file = ROOT / path.format(kind=pascal(kind))
+		names = [(language, pascal(kind), False) for language in patterns]
+		if kind == "binary":
+			names.append(("lean", "Partial", True))
+		for language, name, partial in names:
+			pattern, path = patterns[language]
+			path = path.format(kind=name)
+			file = ROOT / path
 			if file.exists():
 				match = re.search(pattern.format(name=pascal(prop)), file.read_text(encoding="utf-8"), re.M | re.S)
 				if match:
-					found.append((key, language, re.sub(r"^  ", "", match[1], flags=re.M) if language == "agda" else match[1], path.format(kind=pascal(kind))))
+					source = re.sub(r"^  ", "", match[1], flags=re.M) if language == "agda" else match[1]
+					found.append((key, language, source, path, partial))
 	return found
 
 
@@ -330,8 +337,8 @@ def build(target: Path) -> None:
 		for language in ("lean", "rocq", "agda"):
 			if language in entry:
 				insert("algebra_expression", {"algebra_id": number, "language": language, "expression": entry[language]})
-	for key, language, source, path in formal_definitions(catalogue):
-		insert("property_definition", {"property_id": property_id[key], "language": language, "source": source, "path": path})
+	for key, language, source, path, partial in formal_definitions(catalogue):
+		insert("property_definition", {"property_id": property_id[key], "language": language, "source": source, "path": path, "partial": int(partial)})
 	for rule in rules:
 		proof = rule.proof or {}
 		insert("rule", {"id": rule.id, "kind": rule.kind, "origin": rule.origin, "text": rule.text, **common(proof, "path", "line", "source")})

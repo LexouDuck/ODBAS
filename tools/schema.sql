@@ -98,7 +98,8 @@ CREATE TABLE property_definition (
 	language    TEXT NOT NULL CHECK (language IN ('lean', 'rocq', 'agda')),
 	source      TEXT NOT NULL,
 	path        TEXT NOT NULL,
-	PRIMARY KEY (property_id, language)
+	partial     INTEGER NOT NULL,        -- 1: the one for operations that are not defined everywhere
+	PRIMARY KEY (property_id, language, partial)
 ) WITHOUT ROWID;
 
 -- Other names and notations. Exactly one of the three ids is set.

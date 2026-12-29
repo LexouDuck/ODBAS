@@ -108,9 +108,9 @@ class Definitions(unittest.TestCase):
 	def test_as_many_variables_as_in_lean(self):
 		"""The definitions in ordinary notation must not lose a quantifier."""
 		c = catalogue.load()
-		for key, language, source, _ in build_db.formal_definitions(c):
+		for key, language, source, _, partial in build_db.formal_definitions(c):
 			entry = c.properties[key]
-			if language == "lean" and "all_of" not in entry and "any_of" not in entry and not {"variables", "where"} & entry.keys():
+			if language == "lean" and not partial and "all_of" not in entry and "any_of" not in entry and not {"variables", "where"} & entry.keys():
 				first = re.search(r":=\s*∀ ([a-z ]+),", source)
 				expected = len(first[1].split()) if first else 0
 				found = catalogue.variables(entry)

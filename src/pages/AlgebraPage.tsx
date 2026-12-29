@@ -5,7 +5,7 @@ import { Curve } from "../curve";
 import { CayleyTable, Graph, TruthTable } from "../figure";
 import { Surface } from "../surface";
 import { SeeAlsoAlgebra } from "../seealso";
-import { algebraHref, Aliases, article, Code, EvidenceTag, indices, Loading, lower, Mark, Missing, Sym, Wikipedia } from "../ui";
+import { algebraHref, Aliases, article, Code, EvidenceTag, indices, Loading, lower, Mark, Missing, PartialOperation, Sym, Wikipedia } from "../ui";
 
 interface Head {
 	id: number;
@@ -69,7 +69,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 				<Curve kind={head.kind} structure={head.structure} operation={operations[0].slug} name={head.symbol} />
 				<Surface kind={head.kind} structure={head.structure} operation={operations[0].slug} symbol={operations[0].symbol} />
 				{rows.some((r) => r.slug === "closed" && (r.status === "fails" || r.status === "partial")) && (
-					<p>It is not defined everywhere. What follows is about the elements for which it is.</p>
+					<PartialOperation />
 				)}
 				{head.note && <p>{indices(head.note)}</p>}
 				<p className="links">{operations.map((o) => <Wikipedia key={o.symbol} title={o.wikipedia} />)}</p>

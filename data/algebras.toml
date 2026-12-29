@@ -11,7 +11,9 @@
 #   note               free text.
 #
 # Never point a partial operation at a totalised one (Nat.sub, Int.div…): the proofs
-# would be about a different operation.
+# would be about a different operation. For an operation that is not defined everywhere:
+#   partial = true     `lean` is then a function that takes a, b and c, and says that a ○ b is
+#                      defined and equal to c. Its properties are those of Odbas/Partial.lean.
 
 ["endorelation/empty/empty"]
 lean = "Odbas.Empty.rel"

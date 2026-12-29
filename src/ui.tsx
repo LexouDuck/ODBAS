@@ -55,6 +55,11 @@ export function Wikipedia({ title }: { title: string | null }) {
 	return title ? <a href={wikipediaUrl(title)}>{title} on Wikipedia</a> : null;
 }
 
+/** For ÷, or − on ℕ. What Odbas/Partial.lean says, in words. */
+export function PartialOperation() {
+	return <p>It is not defined everywhere. Two sides of an equation count as equal when both are defined and are the same, or when neither is defined.</p>;
+}
+
 export function EvidenceTag({ evidence }: { evidence: Assertion["evidence"] }) {
 	return <span className={`evidence ${evidence}`} title={EVIDENCE[evidence].meaning}>{EVIDENCE[evidence].name}</span>;
 }
