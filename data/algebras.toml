@@ -768,3 +768,62 @@ cayley_table = [
 	"T F T F F",
 	"F T F T F",
 ]
+
+# Vectors, matrices and tensors. ⊙ multiplies the entries one by one.
+
+["binary/vector/oplus"]
+lean = "((· + ·) : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))"
+
+["binary/vector/hadamard"]
+lean = "((· * ·) : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))"
+
+["pair/vector/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (· * ·)"
+
+["binary/tensor-3/oplus"]
+lean = "((· + ·) : (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ))"
+
+["binary/tensor-3/hadamard"]
+lean = "((· * ·) : (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ))"
+
+["pair/tensor-3/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ)) (· * ·)"
+
+["binary/tensor-n/oplus"]
+lean = "((· + ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ))"
+
+["binary/tensor-n/hadamard"]
+lean = "((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ))"
+
+["pair/tensor-n/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) (· * ·)"
+
+["binary/matrix/oplus"]
+lean = "((· + ·) : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ)"
+
+["binary/matrix/hadamard"]
+lean = "(Odbas.Matrices.hadamard : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ)"
+
+["pair/matrix/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ) (Odbas.Matrices.hadamard : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ)"
+
+["binary/square-matrix/oplus"]
+lean = "((· + ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ)"
+
+["binary/square-matrix/otimes"]
+lean = "((· * ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ)"
+
+["pair/square-matrix/oplus-otimes"]
+operations = ["oplus", "otimes"]
+lean = "((· + ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) (· * ·)"
+
+["binary/square-matrix/hadamard"]
+lean = "(Odbas.Matrices.hadamard : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ)"
+
+["pair/square-matrix/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) (Odbas.Matrices.hadamard : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ)"

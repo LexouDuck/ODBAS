@@ -2,14 +2,6 @@
 
 What is wrong or doubtful in the data. This file is written by `make db`: do not edit it, but what it is about.
 
-## To confirm: operations
-
-The `todo` fields of `data/operations.toml`.
-
-| Entry |  | Question |
-|---|---|---|
-| `binary/otimes` | ⊗ | The product of two m×n matrices exists only when m = n, so (ℝᵐˣⁿ, ⊗) is not closed: add the square matrices ℝⁿˣⁿ? And what is the product of vectors, or of tensors? |
-
 ## To confirm: properties
 
 The `todo` fields of `data/properties.toml`.

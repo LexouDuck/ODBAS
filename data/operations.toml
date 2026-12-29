@@ -759,16 +759,23 @@ wikipedia = "Concatenation"
 
 [binary.oplus]
 symbol = "⊕"
-name = "Matrix addition"
-description = "Adds the entries at the same place. The two must have the same size."
+name = "Entrywise addition"
+aliases = ["Matrix addition"]
+description = "Adds the entries at the same place. The two vectors, matrices or tensors must have the same size."
 wikipedia = "Matrix addition"
 
 [binary.otimes]
 symbol = "⊗"
 name = "Matrix multiplication"
 description = "The entry in row i and column j of the result combines row i of a with column j of b: the products of their entries, added together. It amounts to applying the linear function b, then a. Elsewhere, ⊗ often means the tensor product."
-todo = "The product of two m×n matrices exists only when m = n, so (ℝᵐˣⁿ, ⊗) is not closed: add the square matrices ℝⁿˣⁿ? And what is the product of vectors, or of tensors?"
 wikipedia = "Matrix multiplication"
+
+[binary.hadamard]
+symbol = "⊙"
+name = "Hadamard product"
+aliases = ["Entrywise product", "Schur product"]
+description = "Multiplies the entries at the same place. The two vectors, matrices or tensors must have the same size. Unlike the multiplication of matrices, it does not depend on the order of the two, but it means nothing for the linear functions that the matrices stand for."
+wikipedia = "Hadamard product (matrices)"
 
 [binary.vs]
 symbol = "vs"

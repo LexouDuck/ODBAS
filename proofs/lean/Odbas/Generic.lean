@@ -43,6 +43,14 @@ theorem add_not_leftUnar (h : x ≠ 0) : ¬ LeftUnar ((· + ·) : G → G → G)
 theorem add_not_leftAutodistributive (h : x ≠ 0) :
     ¬ LeftAutodistributive ((· + ·) : G → G → G) :=
   fun d => h (by simpa using d x 0 0)
+theorem add_power (x : G) (n : ℕ) : power ((· + ·) : G → G → G) x n = (n + 1) • x := by
+  induction n with
+  | zero => exact (one_nsmul x).symm
+  | succ n ih => exact (congrArg (· + x) ih).trans (succ_nsmul x (n + 1)).symm
+theorem add_not_periodic (h : ∀ n : ℕ, (n + 1) • x ≠ 0) :
+    ¬ Periodic ((· + ·) : G → G → G) := fun ⟨e, he, p⟩ => by
+  obtain ⟨n, hn⟩ := p x
+  exact h n ((add_power x n).symm.trans (hn.trans ((zero_add e).symm.trans (he 0).1)))
 
 end Add
 
@@ -173,6 +181,33 @@ theorem noZeroDivisors [_root_.NoZeroDivisors R] :
   ⟨0, fun a => ⟨add_zero a, zero_add a⟩, fun _ _ => mul_eq_zero.mp⟩
 theorem not_absorptive [Nontrivial R] : ¬ Absorptive ((· + ·) : R → R → R) (· * ·) :=
   fun h => one_ne_zero (α := R) (by simpa using (h 1 1).1)
+theorem not_anticommutative (h : (1 : R) + 1 ≠ 0) :
+    ¬ Pair.Anticommutative ((· + ·) : R → R → R) (· * ·) := fun ⟨z, hz, ha⟩ => by
+  have z0 : z = 0 := (zero_add z).symm.trans (hz 0).1
+  exact h (by simpa [z0] using ha 1 1)
+theorem not_complemented (h : (1 : R) + 1 ≠ 0) :
+    ¬ Complemented ((· + ·) : R → R → R) (· * ·) := fun ⟨z, e, hz, he, hc⟩ => by
+  have z0 : z = 0 := (zero_add z).symm.trans (hz 0).1
+  have e1 : e = 1 := (one_mul e).symm.trans (he 1).1
+  -- nothing goes with a = 1 + 1: b would be −1, and a × b = −(1 + 1)
+  obtain ⟨b, h1, h2⟩ := hc (1 + 1)
+  have hb : b = -1 := by
+    have : b = 1 - (1 + 1) := eq_sub_of_add_eq' (h1.trans e1)
+    simpa using this
+  exact h (neg_eq_zero.mp (by simpa [hb, z0] using h2))
+theorem not_noZeroDivisors {x y : R} (hx : x ≠ 0) (hy : y ≠ 0) (h : x * y = 0) :
+    ¬ Pair.NoZeroDivisors ((· + ·) : R → R → R) (· * ·) := fun ⟨z, hz, hd⟩ => by
+  have z0 : z = 0 := (zero_add z).symm.trans (hz 0).1
+  subst z0
+  exact (hd x y h).elim hx hy
+theorem not_nonZeroInversible {x y : R} (hx : x ≠ 0) (hy : y ≠ 0) (h : x * y = 0) :
+    ¬ NonZeroInversible ((· + ·) : R → R → R) (· * ·) := fun ⟨z, e, _, hz, he, hi⟩ => by
+  have z0 : z = 0 := (add_zero z).symm.trans (hz 0).1
+  have e1 : e = 1 := (mul_one e).symm.trans (he 1).1
+  subst z0 e1
+  obtain ⟨b, _, hb⟩ := hi x hx
+  replace hb : b * x = 1 := hb
+  exact hy (by rw [← one_mul y, ← hb, mul_assoc, h, mul_zero])
 
 end Mul
 

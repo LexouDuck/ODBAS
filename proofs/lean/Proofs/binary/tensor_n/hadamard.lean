@@ -1,0 +1,84 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.NormNum
+import Odbas.Generic
+
+/-! (ℝ^{i₁×…×iₙ}, ⊙) -/
+
+namespace binary.tensor_n.hadamard
+open Odbas
+variable (n : ℕ) (i : Fin n → ℕ) [∀ k, NeZero (i k)]
+set_option linter.unusedSectionVars false
+
+theorem closed :
+    Binary.Closed ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  Generic.mul_closed (R := (∀ k, Fin (i k)) → ℝ)
+
+theorem unital :
+    Binary.Unital ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  Generic.mul_unital (R := (∀ k, Fin (i k)) → ℝ)
+
+theorem left_inversible :
+    ¬ Binary.LeftInversible ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  Generic.mul_not_leftInversible (R := (∀ k, Fin (i k)) → ℝ)
+
+theorem right_inversible :
+    ¬ Binary.RightInversible ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  Generic.mul_not_rightInversible (R := (∀ k, Fin (i k)) → ℝ)
+
+theorem left_cancellative :
+    ¬ Binary.LeftCancellative ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  Generic.mul_not_leftCancellative (R := (∀ k, Fin (i k)) → ℝ)
+
+theorem right_cancellative :
+    ¬ Binary.RightCancellative ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  Generic.mul_not_rightCancellative (R := (∀ k, Fin (i k)) → ℝ)
+
+theorem associative :
+    Binary.Associative ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  Generic.mul_associative (R := (∀ k, Fin (i k)) → ℝ)
+
+theorem commutative :
+    Binary.Commutative ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  Generic.mul_commutative (R := (∀ k, Fin (i k)) → ℝ)
+
+theorem absorbant :
+    Binary.Absorbant ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  Generic.mul_absorbant (R := (∀ k, Fin (i k)) → ℝ)
+
+theorem idempotent :
+    ¬ Binary.Idempotent ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  Generic.mul_not_idempotent (R := (∀ k, Fin (i k)) → ℝ) (x := fun _ => 2) fun h => absurd (congrFun h fun _ => 0) (by norm_num)
+
+theorem unipotent :
+    ¬ Binary.Unipotent ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  Generic.mul_not_unipotent (R := (∀ k, Fin (i k)) → ℝ)
+
+theorem left_zeropotent :
+    ¬ Binary.LeftZeropotent ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  Generic.mul_not_leftZeropotent (R := (∀ k, Fin (i k)) → ℝ)
+
+theorem right_zeropotent :
+    ¬ Binary.RightZeropotent ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  Generic.mul_not_rightZeropotent (R := (∀ k, Fin (i k)) → ℝ)
+
+theorem well_defined :
+    Binary.WellDefined ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  Generic.mul_wellDefined (R := (∀ k, Fin (i k)) → ℝ)
+
+theorem left_unar :
+    ¬ Binary.LeftUnar ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  Generic.mul_not_leftUnar (R := (∀ k, Fin (i k)) → ℝ)
+
+theorem right_unar :
+    ¬ Binary.RightUnar ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  Generic.mul_not_rightUnar (R := (∀ k, Fin (i k)) → ℝ)
+
+theorem left_autodistributive :
+    ¬ Binary.LeftAutodistributive ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  Generic.mul_not_leftAutodistributive (R := (∀ k, Fin (i k)) → ℝ) (x := fun _ => 2) fun h => absurd (congrFun h fun _ => 0) (by norm_num)
+
+theorem right_autodistributive :
+    ¬ Binary.RightAutodistributive ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  Generic.mul_not_rightAutodistributive (R := (∀ k, Fin (i k)) → ℝ) (x := fun _ => 2) fun h => absurd (congrFun h fun _ => 0) (by norm_num)
+
+end binary.tensor_n.hadamard

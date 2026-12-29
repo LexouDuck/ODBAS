@@ -488,6 +488,8 @@ symbol = "ℝⁿ"
 name = "Real vectors"
 kind = "set"
 description = "Lists of n real numbers: the points, or the arrows, of a space with n dimensions."
+lean_imports = ["Mathlib.Basic.Real.Basic"]
+lean_parameters = "(n : ℕ) [NeZero n]"
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 parameters = ["n ≥ 1"]
@@ -498,16 +500,33 @@ symbol = "ℝ^{m×n}"
 name = "Real matrices"
 kind = "set"
 description = "Tables of real numbers with m rows and n columns. They describe the linear functions from ℝⁿ to ℝᵐ."
+lean_imports = ["Mathlib.Basic.Real.Basic", "Mathlib.Data.Matrix.Mul", "Odbas.Matrices"]
+lean_parameters = "(m n : ℕ) [NeZero m] [NeZero n]"
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 parameters = ["m, n ≥ 1"]
 wikipedia = "Matrix (mathematics)"
+
+[square-matrix]
+symbol = "ℝ^{n×n}"
+name = "Real square matrices"
+notations = ["Mₙ(ℝ)"]
+kind = "set"
+description = "Tables of real numbers with as many rows as columns. They describe the linear functions from ℝⁿ to itself, so any two of them can be multiplied: this is to apply one function after the other."
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+parameters = ["n ≥ 1"]
+lean_parameters = "(n : ℕ) [NeZero n]"
+lean_imports = ["Mathlib.Basic.Real.Basic", "Mathlib.Data.Matrix.Mul", "Odbas.Matrices"]
+wikipedia = "Square matrix"
 
 [tensor-3]
 symbol = "ℝ^{m×n×o}"
 name = "Real order-3 tensors"
 kind = "set"
 description = "Blocks of real numbers with three indices: a matrix has rows and columns, and this has layers as well."
+lean_imports = ["Mathlib.Basic.Real.Basic"]
+lean_parameters = "(m n o : ℕ) [NeZero m] [NeZero n] [NeZero o]"
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 parameters = ["m, n, o ≥ 1"]
@@ -518,6 +537,8 @@ symbol = "ℝ^{i₁×…×iₙ}"
 name = "Real order-n tensors"
 kind = "set"
 description = "Arrays of real numbers with any number n of indices. Vectors are the case n = 1, and matrices n = 2."
+lean_imports = ["Mathlib.Basic.Real.Basic"]
+lean_parameters = "(n : ℕ) (i : Fin n → ℕ) [∀ k, NeZero (i k)]"
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 parameters = ["i₁, …, iₙ ≥ 1"]
