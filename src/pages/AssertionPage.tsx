@@ -115,7 +115,7 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 				<Definition {...head} definition={head.definition} operations={operations}
 					link={(k, slug) => k === head.kind ? algebraHref(algebra, slug) : href(`property/${k}/${slug}`)} />
 			)}
-			{head.partial > 0 && property !== "closed" && <PartialOperation />}
+			{head.partial > 0 && property !== "closed" && <PartialOperation symbol={operations[0]} />}
 			{rules?.map((r) => (
 				<section key={r.text}>
 					<h2>Why</h2>

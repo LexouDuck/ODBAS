@@ -69,7 +69,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 				<Curve kind={head.kind} structure={head.structure} operation={operations[0].slug} name={head.symbol} />
 				<Surface kind={head.kind} structure={head.structure} operation={operations[0].slug} symbol={operations[0].symbol} />
 				{rows.some((r) => r.slug === "closed" && (r.status === "fails" || r.status === "partial")) && (
-					<PartialOperation />
+					<PartialOperation symbol={operations[0].symbol} />
 				)}
 				{head.note && <p>{indices(head.note)}</p>}
 				<p className="links">{operations.map((o) => <Wikipedia key={o.symbol} title={o.wikipedia} />)}</p>

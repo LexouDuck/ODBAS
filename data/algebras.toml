@@ -942,6 +942,7 @@ lean = "(fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop)"
 ["binary/quaternion/div"]
 partial = true
 lean = "(fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop)"
+note = "a ÷ b is a × b⁻¹ here. As × is not commutative, b⁻¹ × a is another number."
 
 ["binary/padic-rat/div"]
 partial = true
@@ -1030,6 +1031,7 @@ lean = "((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion)"
 ["binary/octonion/div"]
 partial = true
 lean = "(fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop)"
+note = "a ÷ b is a × b⁻¹ here. As × is not commutative, b⁻¹ × a is another number."
 
 ["binary/sedenion/mul"]
 lean = "((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion)"
@@ -1037,6 +1039,7 @@ lean = "((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion)"
 ["binary/sedenion/div"]
 partial = true
 lean = "(fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop)"
+note = "a ÷ b is a × b⁻¹ here. As × is not commutative, b⁻¹ × a is another number. And a ÷ b × b is not always a: when a × b⁻¹ is 0, it is 0."
 
 ["binary/octonion-nonzero/mul"]
 lean = "(fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0})"
