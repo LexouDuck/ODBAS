@@ -79,8 +79,10 @@ wikipedia = "Symmetric relation"
 
 [endorelation.asymmetric]
 name = "asymmetric"
+aliases = ["orderable"]
 description = "The relation never goes both ways, as in “is a parent of” or <."
 definition = "(a ○ b) ⇒ ¬(b ○ a)"
+note = "Also written ¬((a ○ b) ∧ (b ○ a)): saying that P rules out Q is saying that P and Q never hold together."
 wikipedia = "Asymmetric relation"
 
 [endorelation.anti-symmetric]
@@ -232,9 +234,10 @@ wikipedia = "Dense order"
 
 [endorelation.complete]
 name = "complete"
-aliases = ["connected"]
+aliases = ["connected", "pseudo-antisymmetry"]
 description = "Any two different elements are related, in one direction or the other."
 definition = "(a ≠ b) ⇒ (a ○ b) ∨ (b ○ a)"
+note = "Also written ¬((a ○ b) ∨ (b ○ a)) ⇒ a = b: two elements that are not related, either way, are the same."
 
 [endorelation.comparable]
 name = "comparable"
@@ -265,18 +268,6 @@ aliases = ["local"]
 description = "The elements related to a given one are few enough to form a set. This only matters on proper classes."
 definition = "{x ∈ S | x ○ a} is a set, not a proper class"
 variables = "a"
-
-[endorelation.orderable]
-name = "orderable"
-description = "The relation never goes both ways."
-definition = "¬(a ○ b ∧ b ○ a)"
-todo = "Same formula as asymmetric."
-
-[endorelation.pseudo-antisymmetry]
-name = "pseudo-antisymmetry"
-description = "Two elements that are not related, either way, are equal."
-definition = "¬(a ○ b ∨ b ○ a) ⇒ a = b"
-todo = "Same formula as complete."
 
 [endorelation.ferrers]
 name = "Ferrers"

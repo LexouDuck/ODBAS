@@ -78,4 +78,14 @@ abbrev WellQuasiOrder : Prop := Preorder R ∧ HasIncreasingPair R
 abbrev WellPartialOrder : Prop := PartialOrder R ∧ HasIncreasingPair R
 abbrev Prewellordering : Prop := WeakOrder R ∧ SubsetsHaveLeast R
 
+/-! Two properties that were listed twice, under other names and written otherwise. -/
+
+/-- "orderable" is asymmetric: P ⇒ ¬Q says that P and Q are not both true. -/
+example : Asymmetric R ↔ ∀ a b, ¬ (R a b ∧ R b a) :=
+  ⟨fun h a b ⟨ab, ba⟩ => h a b ab ba, fun h a b ab ba => h a b ⟨ab, ba⟩⟩
+/-- "pseudo-antisymmetry" is complete: each statement is the contrapositive of the other. -/
+example : Complete R ↔ ∀ a b, ¬ (R a b ∨ R b a) → a = b :=
+  ⟨fun h a b n => Classical.byContradiction fun e => n (h a b e),
+    fun h a b e => Classical.byContradiction fun n => e (h a b n)⟩
+
 end Odbas.Endorelation

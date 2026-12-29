@@ -12,7 +12,7 @@ quasi-reflexive	(a ○ b) ⇒ (a ○ a) ∧ (b ○ b)	x		o	x		o	?	o	x	x	o	x	o
 left-quasi-reflexive	(a ○ b) ⇒ (a ○ a)	o		o	o		o	?	o	x	x	o	x	o																																																																																																																																														
 right-quasi-reflexive	(a ○ b) ⇒ (b ○ b)	o		o	o		o	?	o	x	x	o	x	o																																																																																																																																														
 symmetric	(a ○ b) ⇒ (b ○ a)	o		o	o		o	o	o	o	o	o	o	o																																																																																																																																														
-asymmetric	(a ○ b) ⇒ ¬(b ○ a)	o		x	o		x	o	x	x	x	x	x	x																																																																																																																																														
+asymmetric | orderable	(a ○ b) ⇒ ¬(b ○ a)	o		x	o		x	o	x	x	x	x	x	x																																																																																																																																														
 anti-symmetric	(a ○ b) ∧ (b ○ a) ⇒ (a = b)	o		o	o		x	?	o	x	x	o	x	o																																																																																																																																														
 anti-asymmetric	(a ○ b) ∧ (b ○ a) ⇒ (a ≠ b)	o		x	o		x	?	x	x	x	x	o	x																																																																																																																																														
 transitive	(a ○ b) ∧ (b ○ c) ⇒ (a ○ c)	o		o	o		o	o	o	x	x	o	x	o																																																																																																																																														
@@ -38,14 +38,12 @@ bijection	function ∧ injective ∧ surjective	x		o	x		x	x
 downward directed	∃(x ∈ S) | x ○ a ∧ x ○ b																																																																																																																																																											
 upward closure	∀(p ∈ P), (a ○ p) ⇒ (p ∈ S)																																																																																																																																																											
 dense	(a ○ b) ⇒ ∃(x ∈ S) | ((a ○ x) ∧ (x ○ b))																																																																																																																																																											
-complete | connected	(a ≠ b) ⇒ (a ○ b) ∨ (b ○ a)																																																																																																																																																											
+complete | connected | pseudo-antisymmetry	(a ≠ b) ⇒ (a ○ b) ∨ (b ○ a)																																																																																																																																																											
 comparable | strongly connected	(a ○ b) ∨ (b ○ a)																																																																																																																																																											
 incomparable	¬((a ○ b) ∨ (b ○ a))																																																																																																																																																											
 trichotomous	(a ○ b) ⊻ (b ○ a) ⊻ (a = b)																																																																																																																																																											
 compatible	∀(n ∈ ℕ) ∀(μ ∈ Sⁿ→?), (a₁ ○ a'₁) ∧ … ∧ (aₙ ○ a'ₙ) ⇒ μ(a₁,…,aₙ) ○ μ(a'₁,…,a'ₙ)																																																																																																																																																											
 set-like | local	the class of all x | (x ○ a) in obj(Set)																																																																																																																																																											
-orderable ?	¬(a ○ b ∧ b ○ a)																																																																																																																																																											
-pseudo-antisymmetry ?	¬(a ○ b ∨ b ○ a) ⇒ a = b																																																																																																																																																											
 Ferrers | biorder	(a ○ b) ∧ (c ○ d) ⇒ (a ○ d) ∨ (c ○ b)																																																																																																																																																											
 semitransitive	(a ○ b) ∧ (b ○ c) ⇒ (a ○ d) ∨ (d ○ c)																																																																																																																																																											
 has increasing pair ?	∀(x₀,x₁,x₂,… ∈ S) ∀(i,j ∈ ℕ) (i < j) ⇒ (xᵢ < xⱼ)																																																																																																																																																											
