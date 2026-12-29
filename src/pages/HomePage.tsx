@@ -69,7 +69,7 @@ export function HomePage() {
 				<h2>The table</h2>
 				<p>Each column is an operation on a structure, and each row a property. Click on a mark to see the proof.</p>
 			</div>
-			<Table kind="binary" only={null} />
+			<Table kind="binary" />
 		</main>
 	);
 }

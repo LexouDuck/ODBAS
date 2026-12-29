@@ -86,13 +86,16 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .examples { margin: 0 0 1rem; padding-left: 1.25rem; }
 
 /* the table */
-.tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: .75rem 2rem; margin-bottom: 1rem; }
-.chips { display: flex; flex-wrap: wrap; gap: .25rem; max-width: 60rem; }
-.chips a { min-width: 2rem; padding: .0625rem .5rem; text-align: center; text-decoration: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 3px; }
+.tools { display: grid; gap: .75rem; margin-bottom: 1rem; }
+.filter { display: grid; grid-template-columns: 6rem 1fr; align-items: start; }
+.filter .label { padding-top: .125rem; font-size: .875rem; color: var(--soft); }
+.filter .label a { display: block; width: max-content; }
+.chips { display: flex; flex-wrap: wrap; gap: .25rem; }
+.chips > * { min-width: 2rem; padding: .0625rem .5rem; text-align: center; text-decoration: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 3px; }
 .chips a:hover { border-color: var(--ink); }
 .chips a[aria-current] { background: var(--ink); color: var(--page); border-color: var(--ink); }
 .chips .blank:not([aria-current]) { color: var(--soft); border-style: dashed; }
-.chips .clear { border-color: transparent; color: var(--link); text-decoration: underline; }
+.chips .off { opacity: .35; border-color: transparent; }
 .legend { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; padding: 0; list-style: none; font-size: .875rem; color: var(--soft); }
 .matrix { overflow: auto; max-height: calc(100vh - 5rem); border-block: 1px solid var(--rule); }
 .matrix table { border-collapse: separate; border-spacing: 0; font-size: .875rem; }
@@ -200,6 +203,10 @@ button:hover { border-color: var(--ink); }
 	h1 { font-size: 1.75rem; }
 	.search, .search input { width: 100%; }
 	.certainty div { grid-template-columns: 1fr; }
+	.filter { grid-template-columns: minmax(0, 1fr); }
+	/* four lines that scroll sideways, or they would fill the screen */
+	.chips { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; }
+	.filter .label a { display: inline; margin-left: .75rem; }
 	.matrix .aliases { display: none; }
 	.matrix tbody th { max-width: 9.5rem; white-space: normal; line-height: 1.1; }
 	.list th, .list td { padding-right: .75rem; }

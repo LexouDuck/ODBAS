@@ -22,7 +22,7 @@ function Page({ path, search }: Route) {
 	const [page = "home", a, b, c, d] = path;
 	switch (page) {
 		case "home": return <HomePage />;
-		case "table": return <TablePage kind={(a ?? "binary") as Kind} only={search.get("on")} />;
+		case "table": return <TablePage kind={(a ?? "binary") as Kind} structures={search.get("on")} operations={search.get("op")} />;
 		case "find": return <FindPage kind={(a ?? "binary") as Kind} search={search} />;
 		case "structures": return <StructuresPage />;
 		case "structure": return <StructurePage slug={a ?? ""} />;
