@@ -1,4 +1,7 @@
+import Mathlib.Topology.Instances.Int
+import Mathlib.Topology.Order.Basic
 import Odbas
+import Odbas.Analysis
 
 /-! (ℤ, +…) -/
 
@@ -20,6 +23,8 @@ theorem decreasing : ¬ Decreasing (id : Int → Int) := fun h => absurd (h 0 1)
 theorem strictly_decreasing : ¬ StrictlyDecreasing (id : Int → Int) :=
   fun h => absurd (h 0 1) (by decide)
 theorem constant : ¬ Constant (id : Int → Int) := fun h => absurd (h 0 1) (by decide)
+
+theorem continuous : Unary.Continuous (id : Int → Int) := continuous_of_discreteTopology
 
 -- Not proved here, though the rules may settle it: has-fixed-point
 

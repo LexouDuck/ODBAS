@@ -1,4 +1,7 @@
+import Mathlib.Topology.Instances.Int
+import Mathlib.Topology.Order.Basic
 import Odbas
+import Odbas.Analysis
 
 /-! ({∗}, +…) -/
 
@@ -16,6 +19,8 @@ theorem well_defined : WellDefined (id : Unit → Unit) := by decide
 theorem injective : Injective (id : Unit → Unit) := by decide
 theorem surjective : Surjective (id : Unit → Unit) := by decide
 theorem constant : Constant (id : Unit → Unit) := by decide
+
+theorem continuous : Unary.Continuous (id : Unit → Unit) := continuous_of_discreteTopology
 
 -- Not proved here, though the rules may settle it: increasing, strictly-increasing, decreasing, strictly-decreasing
 

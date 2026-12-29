@@ -1,0 +1,59 @@
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Odbas.Analysis
+
+/-! (ℝ, exp) -/
+
+namespace unary.real.exp
+open Odbas
+
+theorem closed : Odbas.Unary.Closed Real.exp := fun _ => ⟨_, rfl⟩
+
+theorem anti_identity : Odbas.Unary.AntiIdentity Real.exp :=
+  fun a => ((lt_add_one a).trans_le (Real.add_one_le_exp a)).ne'
+
+theorem unipotent : ¬ Odbas.Unary.Unipotent Real.exp := fun h => by
+  have := Real.exp_injective (Real.exp_injective (h 0 1)); norm_num at this
+
+theorem potent : ¬ Odbas.Unary.Potent Real.exp := fun h => by
+  -- from 0: 1, e, e^e… is never 1 again
+  have up : ∀ n, 0 ≤ Unary.power Real.exp 0 n := fun n => by
+    cases n with
+    | zero => exact le_rfl
+    | succ n => exact (Real.exp_pos _).le
+  obtain ⟨n, hn⟩ := h 0
+  have h1 : Real.exp (Unary.power Real.exp 0 (n + 1)) = Real.exp 0 := hn
+  have h2 : (1 : ℝ) ≤ Unary.power Real.exp 0 (n + 1) := Real.one_le_exp (up n)
+  linarith [Real.exp_injective h1]
+
+theorem well_defined : Odbas.Unary.WellDefined Real.exp := fun _ _ h => by rw [h]
+
+theorem surjective : ¬ Odbas.Unary.Surjective Real.exp := fun h => by
+  obtain ⟨x, hx⟩ := h 0; exact (Real.exp_pos x).ne' hx
+
+theorem increasing : Odbas.Unary.Increasing Real.exp := fun _ _ => Real.exp_le_exp.mpr
+
+theorem strictly_increasing : Odbas.Unary.StrictlyIncreasing Real.exp :=
+  fun _ _ => Real.exp_lt_exp.mpr
+
+theorem decreasing : ¬ Odbas.Unary.Decreasing Real.exp :=
+  fun h => by have := Real.exp_le_exp.mp (h 0 1 zero_le_one); linarith
+
+theorem multiplicative : ¬ Odbas.Unary.Multiplicative Real.exp := fun h => by
+  have := h 1 0; simp at this; exact (Real.one_lt_exp_iff.mpr one_pos).ne this
+
+theorem subadditive : ¬ Odbas.Unary.Subadditive Real.exp := fun h => by
+  have h := h 1 1
+  rw [Real.exp_add] at h
+  nlinarith [Real.exp_one_gt_d9]
+
+theorem convex : Odbas.Unary.Convex Real.exp := fun a b t ⟨h, g⟩ => by
+  simpa using convexOn_exp.2 (Set.mem_univ a) (Set.mem_univ b) h (sub_nonneg.mpr g) (by ring)
+
+theorem analytic : Odbas.Unary.Analytic Real.exp := fun _ => analyticAt_rexp
+
+theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing Real.exp :=
+  fun h => by have := Real.exp_lt_exp.mp (h 0 1 one_pos); linarith
+
+end unary.real.exp

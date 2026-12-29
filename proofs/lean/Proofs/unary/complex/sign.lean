@@ -1,0 +1,57 @@
+import Odbas.Functions
+
+/-! (ℂ, sgn) -/
+
+namespace unary.complex.sign
+open Odbas
+
+theorem closed : Odbas.Unary.Closed (fun z : ℂ => z / (‖z‖ : ℂ)) := fun _ => ⟨_, rfl⟩
+
+theorem has_fixed_point : Odbas.Unary.HasFixedPoint (fun z : ℂ => z / (‖z‖ : ℂ)) := ⟨0, by simp⟩
+
+theorem identity : ¬ Odbas.Unary.Identity (fun z : ℂ => z / (‖z‖ : ℂ)) := fun h => by
+  have := congrArg Complex.re (h 2); norm_num at this
+
+theorem constant : ¬ Odbas.Unary.Constant (fun z : ℂ => z / (‖z‖ : ℂ)) := fun h => by
+  have := congrArg Complex.re (h 0 1); norm_num at this
+
+theorem idempotent : Odbas.Unary.Idempotent (fun z : ℂ => z / (‖z‖ : ℂ)) := fun a => by
+  rcases eq_or_ne a 0 with rfl | h
+  · simp
+  · simp [h]
+
+theorem unipotent : ¬ Odbas.Unary.Unipotent (fun z : ℂ => z / (‖z‖ : ℂ)) := fun h => by
+  have := congrArg Complex.re (h 0 1); norm_num at this
+
+theorem well_defined : Odbas.Unary.WellDefined (fun z : ℂ => z / (‖z‖ : ℂ)) :=
+  fun _ _ h => by rw [h]
+
+theorem even : ¬ Odbas.Unary.Even (fun z : ℂ => z / (‖z‖ : ℂ)) := fun h => by
+  have := congrArg Complex.re (h 1); norm_num at this
+
+theorem odd : Odbas.Unary.Odd (fun z : ℂ => z / (‖z‖ : ℂ)) := fun a => by simp [neg_div]
+
+theorem periodic : ¬ Odbas.Unary.Periodic (fun z : ℂ => z / (‖z‖ : ℂ)) :=
+  fun ⟨p, n, h⟩ => n (by simpa using h 0)
+
+theorem additive : ¬ Odbas.Unary.Additive (fun z : ℂ => z / (‖z‖ : ℂ)) := fun h => by
+  have := congrArg Complex.re (h 1 1); norm_num at this
+
+theorem multiplicative : Odbas.Unary.Multiplicative (fun z : ℂ => z / (‖z‖ : ℂ)) :=
+  fun a b => by simp [mul_div_mul_comm]
+
+theorem continuous : ¬ Odbas.Unary.Continuous (fun z : ℂ => z / (‖z‖ : ℂ)) := fun h => by
+  -- it is 1 at every 1/n, but not at 0
+  have l : Filter.Tendsto (fun n : ℕ => (1 / ((n : ℂ) + 1))) Filter.atTop (nhds 0) :=
+    tendsto_one_div_add_atTop_nhds_zero_nat
+  have := (h.tendsto 0).comp l
+  have one : (fun z : ℂ => z / (‖z‖ : ℂ)) ∘ (fun n : ℕ => (1 / ((n : ℂ) + 1))) = fun _ => 1 := by
+    ext n
+    have e : ‖(n : ℂ) + 1‖ = n + 1 := by exact_mod_cast Complex.norm_natCast (n + 1)
+    have : (n : ℂ) + 1 ≠ 0 := by exact_mod_cast n.succ_ne_zero
+    simp [e, this]
+  rw [one] at this
+  have := tendsto_nhds_unique this tendsto_const_nhds
+  simp at this
+
+end unary.complex.sign

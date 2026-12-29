@@ -1,0 +1,44 @@
+import Odbas.Functions
+
+/-! (ℂ, re) -/
+
+namespace unary.complex.re
+open Odbas
+
+theorem closed : Odbas.Unary.Closed (fun z : ℂ => (z.re : ℂ)) := fun _ => ⟨_, rfl⟩
+
+theorem has_fixed_point : Odbas.Unary.HasFixedPoint (fun z : ℂ => (z.re : ℂ)) := ⟨0, by simp⟩
+
+theorem identity : ¬ Odbas.Unary.Identity (fun z : ℂ => (z.re : ℂ)) := fun h => by
+  have := congrArg Complex.im (h Complex.I); norm_num at this
+
+theorem constant : ¬ Odbas.Unary.Constant (fun z : ℂ => (z.re : ℂ)) := fun h => by
+  have := congrArg Complex.re (h 0 1); norm_num at this
+
+theorem idempotent : Odbas.Unary.Idempotent (fun z : ℂ => (z.re : ℂ)) := fun a => by simp
+
+theorem unipotent : ¬ Odbas.Unary.Unipotent (fun z : ℂ => (z.re : ℂ)) := fun h => by
+  have := congrArg Complex.re (h 0 1); norm_num at this
+
+theorem well_defined : Odbas.Unary.WellDefined (fun z : ℂ => (z.re : ℂ)) :=
+  fun _ _ h => by rw [h]
+
+theorem even : ¬ Odbas.Unary.Even (fun z : ℂ => (z.re : ℂ)) := fun h => by
+  have := congrArg Complex.re (h 1); norm_num at this
+
+theorem periodic : Odbas.Unary.Periodic (fun z : ℂ => (z.re : ℂ)) :=
+  ⟨Complex.I, Complex.I_ne_zero, fun a => by simp⟩
+
+theorem additive : Odbas.Unary.Additive (fun z : ℂ => (z.re : ℂ)) := fun a b => by simp
+
+theorem multiplicative : ¬ Odbas.Unary.Multiplicative (fun z : ℂ => (z.re : ℂ)) := fun h => by
+  have := congrArg Complex.re (h Complex.I Complex.I); norm_num at this
+
+theorem continuous : Odbas.Unary.Continuous (fun z : ℂ => (z.re : ℂ)) :=
+  Complex.continuous_ofReal.comp Complex.continuous_re
+
+theorem differentiable : ¬ Odbas.Unary.Differentiable (fun z : ℂ => (z.re : ℂ)) :=
+  Odbas.Functions.two_slopes (by simp) one_ne_zero Complex.I_ne_zero
+    (c := 1) (d := 0) (fun r _ => by simp) (fun r _ => by simp) (by norm_num)
+
+end unary.complex.re

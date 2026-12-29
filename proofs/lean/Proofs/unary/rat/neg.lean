@@ -1,8 +1,12 @@
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Analysis.Analytic.Constructions
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Mathlib.Topology.Instances.Rat
 import Odbas
+import Odbas.Analysis
 
 /-! (ℚ, −…) -/
 
@@ -28,5 +32,15 @@ theorem well_defined : Unary.WellDefined ((- ·) : ℚ → ℚ) := fun _ _ => co
 theorem decreasing : Unary.Decreasing ((- ·) : ℚ → ℚ) := fun _ _ => neg_le_neg
 
 theorem strictly_decreasing : Unary.StrictlyDecreasing ((- ·) : ℚ → ℚ) := fun _ _ => neg_lt_neg
+
+theorem additive : Unary.Additive ((- ·) : ℚ → ℚ) := neg_add
+
+theorem multiplicative : ¬ Unary.Multiplicative ((- ·) : ℚ → ℚ) :=
+  fun h => absurd (h 1 1) (by norm_num)
+
+theorem convex : Unary.Convex ((- ·) : ℚ → ℚ) := fun a b t _ => by
+  show -(t * a + (1 - t) * b) ≤ t * -a + (1 - t) * -b; linarith
+
+theorem analytic : Unary.Analytic ((- ·) : ℚ → ℚ) := fun _ => analyticAt_id.neg
 
 end unary.rat.neg

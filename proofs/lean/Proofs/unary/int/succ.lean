@@ -1,4 +1,7 @@
+import Mathlib.Topology.Instances.Int
+import Mathlib.Topology.Order.Basic
 import Odbas
+import Odbas.Analysis
 
 /-! (ℤ, S) -/
 
@@ -22,5 +25,23 @@ theorem strictly_decreasing : ¬ StrictlyDecreasing ((· + 1) : Int → Int) :=
 
 theorem surjective : Surjective ((· + 1) : Int → Int) := fun a => ⟨a - 1, Int.sub_add_cancel a 1⟩
 theorem constant : ¬ Constant ((· + 1) : Int → Int) := fun h => absurd (h 0 1) (by decide)
+
+theorem multiplicative : ¬ Unary.Multiplicative ((· + 1) : Int → Int) :=
+  fun h => absurd (h 1 1) (by decide)
+
+theorem subadditive : Unary.Subadditive ((· + 1) : Int → Int) :=
+  fun a b => by show a + b + 1 ≤ a + 1 + (b + 1); omega
+
+theorem continuous : Unary.Continuous ((· + 1) : Int → Int) := continuous_of_discreteTopology
+
+theorem potent : ¬ Unary.Potent ((· + 1) : Int → Int) := fun h => by
+  have up : ∀ n : Nat, Unary.power (· + 1 : Int → Int) 0 n = n := fun n => by
+    induction n with
+    | zero => rfl
+    | succ n ih => exact congrArg (· + 1) ih
+  obtain ⟨n, hn⟩ := h 0
+  rw [up] at hn
+  have hn : ((n + 2 : Nat) : Int) = 0 + 1 := hn
+  omega
 
 end unary.int.succ

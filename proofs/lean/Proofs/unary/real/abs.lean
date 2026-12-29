@@ -1,0 +1,61 @@
+import Mathlib.Basic.Real.Basic
+import Odbas.Functions
+
+/-! (ℝ, |…|) -/
+
+namespace unary.real.abs
+open Odbas
+
+theorem closed : Odbas.Unary.Closed (fun x : ℝ => |x|) := fun _ => ⟨_, rfl⟩
+
+theorem has_fixed_point : Odbas.Unary.HasFixedPoint (fun x : ℝ => |x|) := ⟨0, by norm_num⟩
+
+theorem identity : ¬ Odbas.Unary.Identity (fun x : ℝ => |x|) :=
+  fun h => by have := h (-1); norm_num at this
+
+theorem constant : ¬ Odbas.Unary.Constant (fun x : ℝ => |x|) :=
+  fun h => by have := h 0 1; norm_num at this
+
+theorem involutive : ¬ Odbas.Unary.Involutive (fun x : ℝ => |x|) :=
+  fun h => by have := h (-1); norm_num at this
+
+theorem idempotent : Odbas.Unary.Idempotent (fun x : ℝ => |x|) := fun a => by simp
+
+theorem unipotent : ¬ Odbas.Unary.Unipotent (fun x : ℝ => |x|) :=
+  fun h => by have := h 0 1; norm_num at this
+
+theorem well_defined : Odbas.Unary.WellDefined (fun x : ℝ => |x|) := fun _ _ h => by rw [h]
+
+theorem injective : ¬ Odbas.Unary.Injective (fun x : ℝ => |x|) :=
+  fun h => by have := h (-1) 1; norm_num at this
+
+theorem surjective : ¬ Odbas.Unary.Surjective (fun x : ℝ => |x|) := fun h => by
+  obtain ⟨x, hx⟩ := h (-1); exact absurd hx (by have := abs_nonneg x; intro h; simp only at h; linarith)
+
+theorem increasing : ¬ Odbas.Unary.Increasing (fun x : ℝ => |x|) :=
+  fun h => by have := h (-1) 0; norm_num at this
+
+theorem decreasing : ¬ Odbas.Unary.Decreasing (fun x : ℝ => |x|) :=
+  fun h => by have := h 0 1; norm_num at this
+
+theorem even : Odbas.Unary.Even (fun x : ℝ => |x|) := fun a => abs_neg a
+
+theorem odd : ¬ Odbas.Unary.Odd (fun x : ℝ => |x|) := fun h => by have := h 1; norm_num at this
+
+theorem periodic : ¬ Odbas.Unary.Periodic (fun x : ℝ => |x|) := Odbas.Functions.abs_not_periodic
+
+theorem additive : ¬ Odbas.Unary.Additive (fun x : ℝ => |x|) :=
+  fun h => by have := h 1 (-1); norm_num at this
+
+theorem multiplicative : Odbas.Unary.Multiplicative (fun x : ℝ => |x|) := fun a b => abs_mul a b
+
+theorem subadditive : Odbas.Unary.Subadditive (fun x : ℝ => |x|) := fun a b => abs_add_le a b
+
+theorem convex : Odbas.Unary.Convex (fun x : ℝ => |x|) := Odbas.Functions.abs_convex
+
+theorem continuous : Odbas.Unary.Continuous (fun x : ℝ => |x|) := _root_.continuous_abs
+
+theorem differentiable : ¬ Odbas.Unary.Differentiable (fun x : ℝ => |x|) :=
+  Odbas.Functions.abs_not_differentiable
+
+end unary.real.abs

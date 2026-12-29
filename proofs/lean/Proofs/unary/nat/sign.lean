@@ -1,0 +1,55 @@
+import Mathlib.Topology.Instances.Int
+import Mathlib.Topology.Order.Basic
+import Odbas
+import Odbas.Analysis
+
+/-! (ℕ, sgn) -/
+
+namespace unary.nat.sign
+open Odbas
+
+theorem closed : Odbas.Unary.Closed (fun n : Nat => if 0 < n then 1 else 0) := fun _ => ⟨_, rfl⟩
+
+theorem has_fixed_point : Odbas.Unary.HasFixedPoint (fun n : Nat => if 0 < n then 1 else 0) :=
+  ⟨0, rfl⟩
+
+theorem identity : ¬ Odbas.Unary.Identity (fun n : Nat => if 0 < n then 1 else 0) :=
+  fun h => absurd (h 2) (by decide)
+
+theorem constant : ¬ Odbas.Unary.Constant (fun n : Nat => if 0 < n then 1 else 0) :=
+  fun h => absurd (h 0 1) (by decide)
+
+theorem idempotent : Odbas.Unary.Idempotent (fun n : Nat => if 0 < n then 1 else 0) :=
+  fun a => by dsimp only; split <;> rfl
+
+theorem unipotent : ¬ Odbas.Unary.Unipotent (fun n : Nat => if 0 < n then 1 else 0) :=
+  fun h => absurd (h 0 1) (by decide)
+
+theorem well_defined : Odbas.Unary.WellDefined (fun n : Nat => if 0 < n then 1 else 0) :=
+  fun _ _ h => by rw [h]
+
+theorem increasing : Odbas.Unary.Increasing (fun n : Nat => if 0 < n then 1 else 0) :=
+  fun a b h => by dsimp only; split <;> split <;> omega
+
+theorem decreasing : ¬ Odbas.Unary.Decreasing (fun n : Nat => if 0 < n then 1 else 0) :=
+  fun h => absurd (h 0 1) (by decide)
+
+theorem additive : ¬ Odbas.Unary.Additive (fun n : Nat => if 0 < n then 1 else 0) :=
+  fun h => absurd (h 1 1) (by decide)
+
+theorem multiplicative : Odbas.Unary.Multiplicative (fun n : Nat => if 0 < n then 1 else 0) :=
+  fun a b => by
+  dsimp only
+  rcases Nat.eq_zero_or_pos a with rfl | h
+  · simp
+  rcases Nat.eq_zero_or_pos b with rfl | g
+  · simp
+  simp [h, g, Nat.mul_pos h g]
+
+theorem subadditive : Odbas.Unary.Subadditive (fun n : Nat => if 0 < n then 1 else 0) :=
+  fun a b => by dsimp only; split <;> split <;> split <;> omega
+
+theorem continuous : Unary.Continuous (fun n : Nat => if 0 < n then 1 else 0) :=
+  continuous_of_discreteTopology
+
+end unary.nat.sign

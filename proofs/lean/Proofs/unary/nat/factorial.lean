@@ -1,4 +1,7 @@
+import Mathlib.Topology.Instances.Int
+import Mathlib.Topology.Order.Basic
 import Odbas
+import Odbas.Analysis
 
 /-! (ℕ, …!) -/
 
@@ -27,5 +30,44 @@ theorem increasing : Increasing Odbas.Nat.factorial := fun a b h => by
   induction h with
   | refl => exact Nat.le_refl _
   | step _ ih => exact Nat.le_trans ih (le_next _)
+
+theorem additive : ¬ Unary.Additive Odbas.Nat.factorial := fun h => absurd (h 0 0) (by decide)
+
+theorem multiplicative : ¬ Unary.Multiplicative Odbas.Nat.factorial :=
+  fun h => absurd (h 2 2) (by decide)
+
+theorem subadditive : ¬ Unary.Subadditive Odbas.Nat.factorial :=
+  fun h => absurd (h 2 2) (by decide)
+
+theorem continuous : Unary.Continuous Odbas.Nat.factorial := continuous_of_discreteTopology
+
+theorem surjective : ¬ Unary.Surjective Odbas.Nat.factorial := fun h => by
+  -- 3 is between 2! and 3!
+  obtain ⟨x, hx⟩ := h 3
+  rcases Nat.lt_or_ge x 3 with l | l
+  · have : ∀ x < 3, Odbas.Nat.factorial x ≠ 3 := by decide
+    exact this x l hx
+  · have : Odbas.Nat.factorial 3 ≤ Odbas.Nat.factorial x := increasing 3 x l
+    rw [hx] at this; exact absurd this (by decide)
+
+theorem potent : ¬ Unary.Potent Odbas.Nat.factorial := fun h => by
+  -- from 3: 6, 720… only goes up, as n < n! above 2
+  have grow : ∀ n, 3 ≤ n → n < Odbas.Nat.factorial n := fun n h => by
+    induction n, h using Nat.le_induction with
+    | base => decide
+    | succ n h ih =>
+      have : (n + 1) * 2 ≤ (n + 1) * Odbas.Nat.factorial n := Nat.mul_le_mul_left _ (by omega)
+      show n + 1 < (n + 1) * Odbas.Nat.factorial n
+      omega
+  have up : ∀ n, 6 ≤ Unary.power Odbas.Nat.factorial 3 (n + 1) := fun n => by
+    induction n with
+    | zero => decide
+    | succ n ih => exact ih.trans (grow _ (by omega)).le
+  obtain ⟨n, hn⟩ := h 3
+  have := grow _ (by have := up n; omega : 3 ≤ Unary.power Odbas.Nat.factorial 3 (n + 1))
+  have six : Odbas.Nat.factorial 3 = 6 := by decide
+  have := up n
+  have e : Odbas.Nat.factorial (Unary.power Odbas.Nat.factorial 3 (n + 1)) = Odbas.Nat.factorial 3 := hn
+  omega
 
 end unary.nat.factorial

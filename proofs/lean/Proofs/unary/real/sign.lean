@@ -1,0 +1,71 @@
+import Mathlib.Basic.Real.Basic
+import Odbas.Functions
+
+/-! (ℝ, sgn) -/
+
+namespace unary.real.sign
+open Odbas
+
+theorem closed : Odbas.Unary.Closed (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  fun _ => ⟨_, rfl⟩
+
+theorem has_fixed_point :
+    Odbas.Unary.HasFixedPoint (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  ⟨0, by norm_num⟩
+
+theorem identity :
+    ¬ Odbas.Unary.Identity (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  fun h => by have := h 2; norm_num at this
+
+theorem constant :
+    ¬ Odbas.Unary.Constant (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  fun h => by have := h 0 1; norm_num at this
+
+theorem idempotent :
+    Odbas.Unary.Idempotent (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  Odbas.Functions.sign_idempotent
+
+theorem unipotent :
+    ¬ Odbas.Unary.Unipotent (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  fun h => by have := h 0 1; norm_num at this
+
+theorem well_defined :
+    Odbas.Unary.WellDefined (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  fun _ _ h => by rw [h]
+
+theorem increasing :
+    Odbas.Unary.Increasing (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  Odbas.Functions.sign_increasing
+
+theorem decreasing :
+    ¬ Odbas.Unary.Decreasing (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  fun h => by have := h 0 1; norm_num at this
+
+theorem even : ¬ Odbas.Unary.Even (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  fun h => by have := h 1; norm_num at this
+
+theorem odd : Odbas.Unary.Odd (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  Odbas.Functions.sign_odd
+
+theorem additive :
+    ¬ Odbas.Unary.Additive (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  fun h => by have := h 1 1; norm_num at this
+
+theorem multiplicative :
+    Odbas.Unary.Multiplicative (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  Odbas.Functions.sign_multiplicative
+
+theorem subadditive :
+    ¬ Odbas.Unary.Subadditive (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  fun h => by have := h 2 (-1); norm_num at this
+
+theorem convex :
+    ¬ Odbas.Unary.Convex (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  fun h => by have := h (-1) 2 (1/2); norm_num at this
+
+theorem continuous :
+    ¬ Odbas.Unary.Continuous (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  Odbas.Functions.jump_above (fun _ => 1) one_pos (fun x h _ => by simp [h])
+    continuous_const (by norm_num)
+
+end unary.real.sign

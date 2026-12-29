@@ -1,0 +1,58 @@
+import Odbas.Functions
+
+/-! (ℚ, frac) -/
+
+namespace unary.rat.frac
+open Odbas
+
+theorem closed : Odbas.Unary.Closed (fun x : ℚ => Int.fract x) := fun _ => ⟨_, rfl⟩
+
+theorem has_fixed_point : Odbas.Unary.HasFixedPoint (fun x : ℚ => Int.fract x) :=
+  ⟨0, by norm_num⟩
+
+theorem identity : ¬ Odbas.Unary.Identity (fun x : ℚ => Int.fract x) :=
+  fun h => by have := h 1; norm_num at this
+
+theorem constant : ¬ Odbas.Unary.Constant (fun x : ℚ => Int.fract x) :=
+  fun h => by have := h 0 (1/2); norm_num at this
+
+theorem idempotent : Odbas.Unary.Idempotent (fun x : ℚ => Int.fract x) := fun a => by simp
+
+theorem unipotent : ¬ Odbas.Unary.Unipotent (fun x : ℚ => Int.fract x) :=
+  fun h => by have := h 0 (1/2); norm_num at this
+
+theorem well_defined : Odbas.Unary.WellDefined (fun x : ℚ => Int.fract x) :=
+  fun _ _ h => by rw [h]
+
+theorem increasing : ¬ Odbas.Unary.Increasing (fun x : ℚ => Int.fract x) :=
+  fun h => by have := h (1/2) 1; norm_num at this
+
+theorem decreasing : ¬ Odbas.Unary.Decreasing (fun x : ℚ => Int.fract x) :=
+  fun h => by have := h 0 (1/2); norm_num at this
+
+theorem even : ¬ Odbas.Unary.Even (fun x : ℚ => Int.fract x) :=
+  fun h => by have := h (1/4); norm_num at this
+
+theorem odd : ¬ Odbas.Unary.Odd (fun x : ℚ => Int.fract x) :=
+  fun h => by have := h (1/2); norm_num at this
+
+theorem periodic : Odbas.Unary.Periodic (fun x : ℚ => Int.fract x) :=
+  ⟨1, one_ne_zero, fun a => Int.fract_add_one a⟩
+
+theorem additive : ¬ Odbas.Unary.Additive (fun x : ℚ => Int.fract x) :=
+  fun h => by have := h (1/2) (1/2); norm_num at this
+
+theorem multiplicative : ¬ Odbas.Unary.Multiplicative (fun x : ℚ => Int.fract x) :=
+  fun h => by have := h (1/2) 3; norm_num at this
+
+theorem subadditive : Odbas.Unary.Subadditive (fun x : ℚ => Int.fract x) :=
+  fun a b => Int.fract_add_le a b
+
+theorem convex : ¬ Odbas.Unary.Convex (fun x : ℚ => Int.fract x) :=
+  fun h => by have := h (1/2) 1 (1/2); norm_num at this
+
+theorem continuous : ¬ Odbas.Unary.Continuous (fun x : ℚ => Int.fract x) :=
+  Odbas.Functions.jump_below (fun x => x) (a := 1) one_pos
+    (fun x h g => Int.fract_eq_self.mpr ⟨h.le, g⟩) continuous_id (by norm_num)
+
+end unary.rat.frac
