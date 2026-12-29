@@ -148,11 +148,24 @@ sub sub, sup sub { font-size: .8em; }
 .graph line { stroke: var(--link); stroke-width: 1.5; }
 .graph marker { fill: var(--link); }
 .graph text { fill: var(--ink); font-size: 1rem; }
-.curve { display: block; width: 26rem; max-width: 100%; margin: 1rem 0; overflow: hidden; }
+.plot { width: 30rem; max-width: 100%; margin: 1rem 0; }
+.plot svg, .plot canvas { display: block; width: 100%; overflow: hidden; border: 1px solid var(--rule); border-radius: 3px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.plot canvas { aspect-ratio: 4 / 3; }
+.plot :active { cursor: grabbing; }
+.plot figcaption { display: flex; align-items: center; gap: .25rem; margin-top: .25rem; font-size: .8125rem; }
+.plot button { min-width: 2rem; padding: .0625rem .5rem; cursor: pointer; }
+.plot button:disabled { opacity: .4; cursor: default; }
+.plot .hint { margin-left: .5rem; }
+.for-fingers { display: none; }
+@media (hover: none) {
+	.for-mouse { display: none; }
+	.for-fingers { display: inline; }
+}
+.curve .grid { stroke: var(--tint); fill: none; }
 .curve .axes { stroke: var(--soft); fill: none; }
 .curve .line { stroke: var(--link); stroke-width: 2.25; stroke-linejoin: round; fill: none; }
 .curve circle { fill: var(--link); }
-.curve text { fill: var(--soft); font-size: .8125rem; }
+.curve text { fill: var(--soft); font-size: .75rem; paint-order: stroke; stroke: var(--page); stroke-width: 3; }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .875rem; color: var(--soft); overflow-wrap: anywhere; }
 .updated { margin-left: auto; }
 .count { font: 400 1rem var(--sans); color: var(--soft); }

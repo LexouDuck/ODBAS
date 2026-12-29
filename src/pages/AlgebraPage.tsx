@@ -1,7 +1,8 @@
 import { useQuery } from "../db";
 import { ALIASES, KINDS, LANGUAGE, type Assertion, type Kind, type Language, type Property } from "../model";
 import { href } from "../router";
-import { CayleyTable, Curve, Graph, TruthTable } from "../figure";
+import { Curve } from "../curve";
+import { CayleyTable, Graph, TruthTable } from "../figure";
 import { algebraHref, Aliases, article, EvidenceTag, indices, Loading, lower, Mark, Missing, Sym, Wikipedia } from "../ui";
 
 interface Head {
