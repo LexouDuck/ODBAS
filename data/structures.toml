@@ -177,6 +177,7 @@ name = "Lines of the Euclidean plane"
 notations = ["AGr₁(ℝ²)"]
 kind = "set"
 description = "The straight lines of the flat plane of school geometry. For each line, exactly one parallel goes through each point outside of it. The lines have no direction: from A to B is the same line as from B to A."
+lean_imports = ["Odbas.LineFacts"]
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 wikipedia = "Euclidean plane"
@@ -190,6 +191,7 @@ description = "The straight lines of the plane, each with a direction: the same 
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 kind = "set"
+lean_imports = ["Odbas.LineFacts"]
 
 [plane-elliptic]
 symbol = "ℒ(ℝP²)"
@@ -197,6 +199,7 @@ name = "Lines of the elliptic plane"
 notations = ["Gr₂(ℝ³)"]
 kind = "set"
 description = "The lines of a plane where any two of them meet, so there are no parallels: the great circles of a sphere, on which each point is made one with the opposite point."
+lean_imports = ["Odbas.LineFacts"]
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 wikipedia = "Elliptic geometry"
@@ -210,6 +213,7 @@ description = "The lines of the elliptic plane, each with a direction: great cir
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 kind = "set"
+lean_imports = ["Odbas.LineFacts"]
 
 [plane-hyperbolic]
 symbol = "ℒ(H²)"
@@ -217,6 +221,7 @@ name = "Lines of the hyperbolic plane"
 notations = ["ℒ(ℍ²)"]
 kind = "set"
 description = "The lines of a plane curved like a saddle, where infinitely many lines go through each point outside of a line without ever meeting it. Drawn inside of a disc, they are arcs that meet its edge at right angles, and two lines may meet inside, on the edge, or not at all."
+lean_imports = ["Odbas.LineFacts"]
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 wikipedia = "Hyperbolic geometry"
@@ -230,6 +235,7 @@ description = "The lines of the hyperbolic plane, each with a direction: the sam
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 kind = "set"
+lean_imports = ["Odbas.LineFacts"]
 
 [interval-01]
 symbol = "[0;1]"

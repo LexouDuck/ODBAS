@@ -1,0 +1,83 @@
+import Odbas.LineFacts
+
+/-! (ℒ(ℝ²), ∠) -/
+
+namespace endorelation.plane.oblique
+open Odbas Odbas.Lines
+
+private noncomputable def m :=
+  Lines.undirected (κ := 0) Lines.oblique_comm Lines.oblique_reverse
+
+theorem anti_reflexive :
+    Endorelation.AntiReflexive (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Lines.antiReflexive m Lines.oblique_irrefl
+
+theorem coreflexive :
+    ¬ Endorelation.Coreflexive (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Lines.not_coreflexive m east steep (by lines) (by distinct) (by distinct)
+
+theorem anti_identity :
+    ¬ Endorelation.AntiIdentity (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Lines.not_antiIdentity m east north (by lines) (by distinct) (by distinct)
+
+theorem left_quasi_reflexive :
+    ¬ Endorelation.LeftQuasiReflexive (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Lines.not_leftQuasiReflexive m Lines.oblique_irrefl east steep (by lines)
+
+theorem symmetric :
+    Endorelation.Symmetric (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Lines.symmetric m
+
+theorem transitive :
+    ¬ Endorelation.Transitive (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Lines.not_transitive m east steep east (by lines) (by lines) (by lines)
+
+theorem anti_transitive :
+    ¬ Endorelation.AntiTransitive (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Lines.not_antiTransitive m east steep shallow (by lines) (by lines) (by lines)
+
+theorem cotransitive :
+    Endorelation.Cotransitive (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Lines.cotransitive m Lines.oblique_cotrans
+
+theorem transitivity_of_incomparability :
+    Endorelation.TransitivityOfIncomparability (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Lines.transitivityOfIncomparability m Lines.oblique_cotrans
+
+theorem left_total :
+    Endorelation.LeftTotal (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Lines.leftTotal m Lines.oblique_exists
+
+theorem left_unique :
+    ¬ Endorelation.LeftUnique (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Lines.not_leftUnique m east steep north (by lines) (by lines) (by distinct) (by distinct)
+
+theorem dense :
+    Endorelation.Dense (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Lines.dense m Lines.oblique_between
+
+theorem complete :
+    ¬ Endorelation.Complete (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Lines.not_complete m east north (by lines) (by distinct) (by distinct)
+
+theorem ferrers :
+    ¬ Endorelation.Ferrers (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Lines.not_ferrers m east steep steep east (by lines) (by lines) (by lines) (by lines)
+
+theorem semitransitive :
+    ¬ Endorelation.Semitransitive (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Lines.not_semitransitive m east steep east east (by lines) (by lines) (by lines) (by lines)
+
+theorem has_increasing_pair :
+    ¬ Endorelation.HasIncreasingPair (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Lines.not_hasIncreasingPair m Lines.oblique_irrefl east
+
+theorem has_least :
+    ¬ Endorelation.HasLeast (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Lines.not_hasLeast m fun a => ⟨a, Lines.oblique_irrefl a⟩
+
+theorem has_greatest :
+    ¬ Endorelation.HasGreatest (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Lines.not_hasGreatest m fun a => ⟨a, Lines.oblique_irrefl a⟩
+
+end endorelation.plane.oblique

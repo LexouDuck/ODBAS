@@ -827,3 +827,92 @@ lean = "(Odbas.Matrices.hadamard : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n)
 ["pair/square-matrix/oplus-hadamard"]
 operations = ["oplus", "hadamard"]
 lean = "((· + ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) (Odbas.Matrices.hadamard : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ)"
+
+# The lines of three planes, by the product of two of them: see proofs/lean/Odbas/Lines.lean.
+
+["endorelation/plane/perpendicular"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Perpendicular : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop)"
+
+["endorelation/plane/oblique"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop)"
+
+["endorelation/plane/parallel"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Parallel : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop)"
+
+["endorelation/plane/not-parallel"]
+lean = "(Odbas.Undirected.rel Odbas.Line.NotParallel : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop)"
+
+["endorelation/plane-oriented/perpendicular"]
+lean = "(Odbas.Line.Perpendicular : Odbas.Line 0 → Odbas.Line 0 → Prop)"
+
+["endorelation/plane-oriented/acute"]
+lean = "(Odbas.Line.Acute : Odbas.Line 0 → Odbas.Line 0 → Prop)"
+
+["endorelation/plane-oriented/obtuse"]
+lean = "(Odbas.Line.Obtuse : Odbas.Line 0 → Odbas.Line 0 → Prop)"
+
+["endorelation/plane-oriented/parallel"]
+lean = "(Odbas.Line.Parallel : Odbas.Line 0 → Odbas.Line 0 → Prop)"
+
+["endorelation/plane-oriented/not-parallel"]
+lean = "(Odbas.Line.NotParallel : Odbas.Line 0 → Odbas.Line 0 → Prop)"
+
+["endorelation/plane-elliptic/perpendicular"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Perpendicular : Odbas.Undirected 1 → Odbas.Undirected 1 → Prop)"
+
+["endorelation/plane-elliptic/oblique"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 1 → Odbas.Undirected 1 → Prop)"
+
+["endorelation/plane-elliptic/parallel"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Parallel : Odbas.Undirected 1 → Odbas.Undirected 1 → Prop)"
+
+["endorelation/plane-elliptic/not-parallel"]
+lean = "(Odbas.Undirected.rel Odbas.Line.NotParallel : Odbas.Undirected 1 → Odbas.Undirected 1 → Prop)"
+
+["endorelation/plane-elliptic-oriented/perpendicular"]
+lean = "(Odbas.Line.Perpendicular : Odbas.Line 1 → Odbas.Line 1 → Prop)"
+
+["endorelation/plane-elliptic-oriented/acute"]
+lean = "(Odbas.Line.Acute : Odbas.Line 1 → Odbas.Line 1 → Prop)"
+
+["endorelation/plane-elliptic-oriented/obtuse"]
+lean = "(Odbas.Line.Obtuse : Odbas.Line 1 → Odbas.Line 1 → Prop)"
+
+["endorelation/plane-hyperbolic/perpendicular"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Perpendicular : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop)"
+
+["endorelation/plane-hyperbolic/oblique"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop)"
+
+["endorelation/plane-hyperbolic/limiting-parallel"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Parallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop)"
+
+["endorelation/plane-hyperbolic/not-limiting-parallel"]
+lean = "(Odbas.Undirected.rel Odbas.Line.NotParallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop)"
+
+["endorelation/plane-hyperbolic/ultraparallel"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Ultraparallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop)"
+
+["endorelation/plane-hyperbolic/not-ultraparallel"]
+lean = "(Odbas.Undirected.rel Odbas.Line.NotUltraparallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop)"
+
+["endorelation/plane-hyperbolic-oriented/perpendicular"]
+lean = "(Odbas.Line.Perpendicular : Odbas.Line (-1) → Odbas.Line (-1) → Prop)"
+
+["endorelation/plane-hyperbolic-oriented/acute"]
+lean = "(Odbas.Line.Acute : Odbas.Line (-1) → Odbas.Line (-1) → Prop)"
+
+["endorelation/plane-hyperbolic-oriented/obtuse"]
+lean = "(Odbas.Line.Obtuse : Odbas.Line (-1) → Odbas.Line (-1) → Prop)"
+
+["endorelation/plane-hyperbolic-oriented/limiting-parallel"]
+lean = "(Odbas.Line.Parallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop)"
+
+["endorelation/plane-hyperbolic-oriented/not-limiting-parallel"]
+lean = "(Odbas.Line.NotParallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop)"
+
+["endorelation/plane-hyperbolic-oriented/ultraparallel"]
+lean = "(Odbas.Line.Ultraparallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop)"
+
+["endorelation/plane-hyperbolic-oriented/not-ultraparallel"]
+lean = "(Odbas.Line.NotUltraparallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop)"
