@@ -2,7 +2,7 @@ import { useQuery } from "../db";
 import { ALIASES, KINDS, LANGUAGE, type Assertion, type Kind, type Language, type Property } from "../model";
 import { href } from "../router";
 import { CayleyTable, Curve, Graph, TruthTable } from "../figure";
-import { algebraHref, Aliases, article, EvidenceTag, Loading, lower, Mark, Missing, Sym, Wikipedia } from "../ui";
+import { algebraHref, Aliases, article, EvidenceTag, indices, Loading, lower, Mark, Missing, Sym, Wikipedia } from "../ui";
 
 interface Head {
 	id: number;
@@ -57,7 +57,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 					{operations.map((o, i) => <span key={o.slug}>{i > 0 && (i === operations.length - 1 ? " and " : ", ")}<a href={href(`operation/${o.kind}/${o.slug}`)}>{i ? lower(o.name) : o.name}</a></span>)}
 					{" "}on the <a href={href(`structure/${head.structure}`)}>{lower(head.structure_name)}</a>, {article(KINDS[head.kind].name)}.
 				</p>
-				{operations.map((o) => o.description && <p key={o.slug} className={operations.length === 1 ? "lead" : ""}>{operations.length > 1 && <Sym>{o.symbol}: </Sym>}{o.description}</p>)}
+				{operations.map((o) => o.description && <p key={o.slug} className={operations.length === 1 ? "lead" : ""}>{operations.length > 1 && <Sym>{o.symbol}: </Sym>}{indices(o.description)}</p>)}
 				{head.truth_table && <TruthTable values={head.truth_table} symbol={operations[0].symbol} />}
 				{head.cayley_table && (head.kind === "endorelation"
 					? <Graph rows={head.cayley_table} elements={head.elements} name={head.symbol} />
@@ -66,7 +66,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 				{rows.some((r) => r.slug === "closed" && (r.status === "fails" || r.status === "partial")) && (
 					<p>It is not defined everywhere. What follows is about the elements for which it is.</p>
 				)}
-				{head.note && <p>{head.note}</p>}
+				{head.note && <p>{indices(head.note)}</p>}
 				<p className="links">{operations.map((o) => <Wikipedia key={o.symbol} title={o.wikipedia} />)}</p>
 			</div>
 			<div className="columns">

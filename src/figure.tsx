@@ -1,5 +1,6 @@
 import type { Kind } from "./model";
 import { Sym } from "./ui";
+import { plain } from "./notation";
 
 // What an operation looks like: its table of results, its arrows, or its curve.
 
@@ -48,7 +49,7 @@ export function Graph({ rows, elements, name }: { rows: string; elements: string
 		return { x: 120 * Math.cos(angle), y: 105 * Math.sin(angle) };
 	});
 	return (
-		<svg className="graph" viewBox="-170 -130 340 250" role="img" aria-label={`Arrows between the related elements: ${name}`}>
+		<svg className="graph" viewBox="-170 -130 340 250" role="img" aria-label={`Arrows between the related elements: ${plain(name)}`}>
 			<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" /></marker></defs>
 			{related.flatMap((row, i) => row.map((is, j) => {
 				if (!is || i === j) return null;
@@ -144,7 +145,7 @@ export function Curve({ kind, structure, operation, name }: { kind: Kind; struct
 	}
 	const ticks = Array.from({ length: 13 }, (_, i) => i - 6).filter(Boolean);
 	return (
-		<svg className="curve" viewBox={`${-WIDTH * UNIT} ${-HEIGHT * UNIT} ${2 * WIDTH * UNIT} ${2 * HEIGHT * UNIT}`} role="img" aria-label={`Curve: ${name}`}>
+		<svg className="curve" viewBox={`${-WIDTH * UNIT} ${-HEIGHT * UNIT} ${2 * WIDTH * UNIT} ${2 * HEIGHT * UNIT}`} role="img" aria-label={`Curve: ${plain(name)}`}>
 			<path className="axes" d={`M${at(-WIDTH, 0)}H${WIDTH * UNIT}M${at(0, -HEIGHT)}V${-HEIGHT * UNIT}`
 				+ ticks.map((i) => `M${at(i, -0.08)}V${0.08 * -UNIT}${Math.abs(i) < HEIGHT ? `M${at(-0.08, i)}H${0.08 * UNIT}` : ""}`).join("")} />
 			<text x={UNIT} y={UNIT * 0.6} textAnchor="middle">1</text>

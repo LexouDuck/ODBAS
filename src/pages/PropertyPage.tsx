@@ -1,6 +1,6 @@
 import { useQuery } from "../db";
 import { ALIASES, KINDS, LANGUAGE, sourceUrl, type Algebra, type Assertion, type Kind, type Language, type Property } from "../model";
-import { algebraHref, article, Aliases, Code, Definition, Loading, Mark, Missing, PropertyLink, Rule, Sym, Wikipedia } from "../ui";
+import { algebraHref, article, Aliases, Code, Definition, indices, Loading, Mark, Missing, PropertyLink, Rule, Sym, Wikipedia } from "../ui";
 import { KindTabs } from "./TablePage";
 
 interface Details extends Property {
@@ -65,11 +65,11 @@ function PropertyDetails({ p }: { p: Details }) {
 					A property of {article(KINDS[p.kind].name)}.
 					{aliases && aliases.length > 0 && <> Other names: {aliases.map((a) => a.value).join(", ")}.</>}
 				</p>
-				{p.description && <p className="lead">{p.description}</p>}
+				{p.description && <p className="lead">{indices(p.description)}</p>}
 			</div>
 			{p.definition && <Definition {...p} definition={p.definition} />}
 			{p.requires && <p>It requires: <Rule text={p.requires} kind={p.kind} />.</p>}
-			{p.note && <p className="hint">{p.note}</p>}
+			{p.note && <p className="hint">{indices(p.note)}</p>}
 			<p className="links"><Wikipedia title={p.wikipedia} /></p>
 			{rules && rules.length > 0 && (
 				<section>

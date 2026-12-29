@@ -94,7 +94,7 @@ class Definitions(unittest.TestCase):
 		self.assertEqual(say("(a ○ b) ○ c = a ○ (b ○ c)"), "a, b, c")
 		self.assertEqual(say("∃!(e ∈ S), ∀(a ∈ S), a ○ e = a"), "")
 		self.assertEqual(say("∃(n ∈ ℕ), aⁿ = e", where={"e": "neutral"}), "a")
-		self.assertEqual(say("lim[x→a] f(x) = f(a)"), "a")
+		self.assertEqual(say("lim_{x→a} f(x) = f(a)"), "a")
 		self.assertEqual(say("reflexive ∧ transitive"), "")
 
 	def test_as_many_variables_as_in_lean(self):

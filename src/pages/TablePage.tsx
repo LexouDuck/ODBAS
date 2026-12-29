@@ -3,6 +3,7 @@ import { useQuery } from "../db";
 import { ALIASES, KINDS, type Evidence, type Kind, type Status } from "../model";
 import { href } from "../router";
 import { algebraHref, Aliases, Loading, Mark, Missing, PropertyLink, spoken, Sym } from "../ui";
+import { plain } from "../notation";
 
 interface Column {
 	id: number;
@@ -142,7 +143,7 @@ export function Table({ kind, only }: { kind: Kind; only: string | null }) {
 									return (
 										<td key={c.id} className={starts.has(c.id) ? "start" : ""}>
 											{cell && (
-												<a href={algebraHref(c.slug, r.slug)} title={`(${c.structure_symbol}, ${c.signs}) ${r.name}: ${cell.status}${cell.detail ? `, ${cell.detail}` : ""} (${cell.evidence})`}>
+												<a href={algebraHref(c.slug, r.slug)} title={`${plain(`(${c.structure_symbol}, ${c.signs})`)} ${r.name}: ${cell.status}${cell.detail ? `, ${cell.detail}` : ""} (${cell.evidence})`}>
 													<Mark {...cell} />
 												</a>
 											)}

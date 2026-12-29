@@ -20,8 +20,8 @@ strictly decreasing	a < b ⇒ f(a) > f(b)	-		-		-		x	x	o	x	x	x	x	x		x	x	o	x	x	x	
 monotonic | weakly monotonic	increasing ∨ decreasing	x		x		x		o	o	o	x	o	o	o	o		o	o	o	x	o	o	o	o		o	o	o	x	o	o	o	o	o	o	o	o	x		o	o	o	x	o	o	o	o	o	o	o	o	x																																		
 strictly monotonic	strictly increasing ∨ strictly decreasing	x		x		x		o	o	o	x	x	o	o	o		o	o	o	x	x	o	o	o		o	o	o	x	x	o	o	o	x	x	x	x	x		o	o	o	x	x	o	o	o	x	x	x	x	x																																		
 continuous	f ∈ C(S,S)	x		o				o	o	o	o	o	o	o	o		o	o	o	o	o	o	o	o		o	o	x = 0	o	x = 0	x ∈ ℤ⁻	x < 0	o	x ∈ ℤ	x ∈ ℤ	x = (2·k+1)/2	x ∈ ℤ*	x ∈ ℤ*		o	o	x = 0	o	x = 0	x ∈ ℤ⁻	x < 0	o	x ∈ ℤ	x ∈ ℤ	x = (2·k+1)/2	x ∈ ℤ*	x ∈ ℤ*																																		
-differentiable	∃(f'(x) ∈ S→S), f'(x) = lim[a→x] (f(a) - f(x)) / (a - x)	x		o																						o	o	x = 0												o	o	x = 0																																												
+differentiable	∃(f'(x) ∈ S→S), f'(x) = lim_{a→x} (f(a) - f(x)) / (a - x)	x		o																						o	o	x = 0												o	o	x = 0																																												
 continuously differentiable	f ∈ C¹(S,S)	x		o																						o	o	x = 0												o	o	x = 0																																												
-vertically asymptotic	lim[x→a±] f(x) = ±∞																																																																																					
-horizontally asymptotic	lim[x→±∞] f(x) = y																																																																																					
-obliquely asymptotic	lim[x→±∞] f(x) = m·x+n																																																																																					
+vertically asymptotic	lim_{x→a±} f(x) = ±∞																																																																																					
+horizontally asymptotic	lim_{x→±∞} f(x) = y																																																																																					
+obliquely asymptotic	lim_{x→±∞} f(x) = m·x+n																																																																																					

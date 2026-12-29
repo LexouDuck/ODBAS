@@ -1,7 +1,7 @@
 import { useQuery } from "../db";
 import { KINDS, type Algebra, type Kind } from "../model";
 import { href } from "../router";
-import { AlgebraLink, Aliases, article, Loading, Missing, Sym, Wikipedia } from "../ui";
+import { AlgebraLink, Aliases, article, indices, Loading, Missing, Sym, Wikipedia } from "../ui";
 import { KindTabs } from "./TablePage";
 
 interface Operation {
@@ -32,7 +32,7 @@ export function OperationsPage({ kind }: { kind: Kind }) {
 							<tr key={o.id}>
 								<td className="big"><a href={href(`operation/${kind}/${o.slug}`)}><Sym>{o.symbol}</Sym></a></td>
 								<td><a href={href(`operation/${kind}/${o.slug}`)}>{o.name}</a> <Aliases names={o.aliases} /></td>
-								<td>{o.description}</td>
+								<td>{indices(o.description)}</td>
 								<td>{o.structures}</td>
 							</tr>
 						))}
@@ -61,7 +61,7 @@ export function OperationPage({ kind, slug }: { kind: Kind; slug: string }) {
 					{article(KINDS[kind].name).replace(/^a/, "A")}.
 					{aliases.length > 0 && <> Other names: {aliases.map((a) => a.value).join(", ")}.</>}
 				</p>
-				{o.description && <p className="lead">{o.description}</p>}
+				{o.description && <p className="lead">{indices(o.description)}</p>}
 			</div>
 			<p className="links"><Wikipedia title={o.wikipedia} /></p>
 			{(Object.keys(KINDS) as Kind[]).map((k) => {

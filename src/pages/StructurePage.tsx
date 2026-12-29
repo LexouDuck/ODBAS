@@ -1,7 +1,7 @@
 import { useQuery } from "../db";
 import { KINDS, type Algebra, type Kind } from "../model";
 import { href } from "../router";
-import { AlgebraLink, Loading, Missing, Sym, Wikipedia } from "../ui";
+import { AlgebraLink, indices, Loading, Missing, Sym, Wikipedia } from "../ui";
 
 interface Structure {
 	id: number;
@@ -54,7 +54,7 @@ export function StructurePage({ slug }: { slug: string }) {
 		<main>
 			<div className="title">
 				<h1><Sym>{s.symbol}</Sym> {s.name}</h1>
-				{s.description && <p className="lead">{s.description}</p>}
+				{s.description && <p className="lead">{indices(s.description)}</p>}
 			</div>
 			<dl className="expressions">
 				{s.cardinality && <div><dt>Size</dt><dd><Sym>{s.cardinality}</Sym></dd></div>}

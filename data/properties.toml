@@ -584,7 +584,7 @@ wikipedia = "Continuous function"
 [unary.differentiable]
 name = "differentiable"
 description = "The curve has a tangent at each point, which is not vertical."
-definition = "lim[x→a] (f(x) − f(a)) / (x − a) ∈ S"
+definition = "lim_{x→a} (f(x) − f(a)) / (x − a) ∈ S"
 where = { lim = "the limit for a topology on S, which also has − and /" }
 wikipedia = "Differentiable function"
 
@@ -597,17 +597,17 @@ where = { "C¹(S,S)" = "the set of functions from S to S with a continuous deriv
 [unary.vertically-asymptotic]
 name = "vertically asymptotic"
 description = "The curve goes to infinity along a vertical line, as 1/x does at 0."
-definition = "∃(a ∈ S), lim[x→a±] f(x) = ±∞"
+definition = "∃(a ∈ S), lim_{x→a±} f(x) = ±∞"
 
 [unary.horizontally-asymptotic]
 name = "horizontally asymptotic"
 description = "Far away, the curve gets as close as one wants to a horizontal line, as arctan does."
-definition = "∃(y ∈ S), lim[x→±∞] f(x) = y"
+definition = "∃(y ∈ S), lim_{x→±∞} f(x) = y"
 
 [unary.obliquely-asymptotic]
 name = "obliquely asymptotic"
 description = "Far away, the curve gets as close as one wants to a slanted line."
-definition = "∃(m,n ∈ S | m ≠ 0), lim[x→±∞] f(x) − (m·x + n) = 0"
+definition = "∃(m,n ∈ S | m ≠ 0), lim_{x→±∞} f(x) − (m·x + n) = 0"
 
 [binary.closed]
 name = "closed"

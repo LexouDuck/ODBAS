@@ -113,7 +113,7 @@ def variables(entry: dict) -> str:
 	if re.search(r"[a-z]{4,}", definition):
 		return ""  # made of the names of other properties
 	bound = {"f", *entry.get("where", {})}
-	for names in re.findall(r"[∀∃]!?\(([^∈⊆]+)[∈⊆]|lim\[(.)", definition):
+	for names in re.findall(r"[∀∃]!?\(([^∈⊆]+)[∈⊆]|lim_\{(.)", definition):
 		bound |= {name.strip() for name in "".join(names).split(",")}
 	# a letter alone, or with an exponent: the a of "aⁿ", but not of "aₙ" or "lim"
 	letters = re.findall(r"(?<!\w)[a-z](?!['’]|(?!ⁿ)\w)", definition)
