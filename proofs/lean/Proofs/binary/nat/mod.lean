@@ -1,0 +1,193 @@
+import Odbas.Remainders
+
+/-! (ℕ, mod) -/
+
+namespace binary.nat.mod
+open Odbas
+
+private theorem small :
+    Remainders.Small (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) where
+  distinct := by decide
+  no _ _ h := h.1 rfl
+  zero b _ h := h.2.symm.trans (Nat.zero_mod b)
+  self a _ h := h.2.symm.trans (Nat.mod_self a)
+  zero_one c := by simp [eq_comm]
+  zero_two c := by simp [eq_comm]
+  one_one c := by simp [eq_comm]
+  one_two c := by simp [eq_comm]
+  two_one c := by simp [eq_comm]
+  two_two c := by simp [eq_comm]
+
+theorem closed : ¬ Partial.Closed (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_closed small.no
+
+theorem unital : ¬ Partial.Unital (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.unital_of_no_neutral (Partial.no_neutral small.no)
+
+theorem left_unital :
+    ¬ Partial.LeftUnital (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_leftUnital small.no
+
+theorem right_unital :
+    ¬ Partial.RightUnital (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Remainders.not_rightUnital small
+
+theorem inversible :
+    ¬ Partial.Inversible (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.inversible_of_no_neutral (Partial.no_neutral small.no)
+
+theorem left_inversible :
+    ¬ Partial.LeftInversible (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.leftInversible_of_no_neutral (Partial.no_neutral small.no)
+
+theorem right_inversible :
+    ¬ Partial.RightInversible (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.rightInversible_of_no_neutral (Partial.no_neutral small.no)
+
+theorem weakly_inversible :
+    ¬ Partial.WeaklyInversible (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_weaklyInversible small.no
+
+theorem regular : ¬ Partial.Regular (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_regular small.no
+
+theorem uniquely_regular :
+    ¬ Partial.UniquelyRegular (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_uniquelyRegular small.no
+
+theorem left_cancellative :
+    ¬ Partial.LeftCancellative (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Remainders.not_leftCancellative small
+
+theorem right_cancellative :
+    ¬ Partial.RightCancellative (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Remainders.not_rightCancellative small
+
+theorem associative :
+    ¬ Partial.Associative (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Remainders.not_associative small
+
+theorem flexible : ¬ Partial.Flexible (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Remainders.not_flexible small
+
+theorem commutative :
+    ¬ Partial.Commutative (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_commutative small.no ((small.zero_one _).mpr rfl)
+
+theorem anticommutative :
+    ¬ Partial.Anticommutative (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.anticommutative_of_no_neutral (Partial.no_neutral small.no)
+
+theorem left_anticommutative :
+    ¬ Partial.LeftAnticommutative (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.leftAnticommutative_of_no_neutral (Partial.no_neutral small.no)
+
+theorem right_anticommutative :
+    ¬ Partial.RightAnticommutative (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.rightAnticommutative_of_no_neutral (Partial.no_neutral small.no)
+
+theorem absorbant :
+    ¬ Partial.Absorbant (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_absorbant small.no
+
+theorem left_absorbant :
+    ¬ Partial.LeftAbsorbant (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_leftAbsorbant small.no
+
+theorem right_absorbant :
+    ¬ Partial.RightAbsorbant (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Remainders.not_rightAbsorbant small
+
+theorem idempotent :
+    ¬ Partial.Idempotent (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_idempotent small.no
+
+theorem conservative :
+    ¬ Partial.Conservative (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_conservative small.no
+
+theorem unipotent :
+    ¬ Partial.Unipotent (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_unipotent small.no ((small.one_one _).mpr rfl)
+
+theorem periodic : ¬ Partial.Periodic (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.periodic_of_no_neutral (Partial.no_neutral small.no)
+
+theorem left_zeropotent :
+    ¬ Partial.LeftZeropotent (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Remainders.not_leftZeropotent small
+
+theorem right_zeropotent :
+    ¬ Partial.RightZeropotent (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_rightZeropotent small.no ((small.one_one _).mpr rfl)
+
+theorem well_defined :
+    Partial.WellDefined (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) := by
+  rintro a b c d x y rfl rfl ⟨_, h⟩ ⟨_, g⟩; exact h.symm.trans g
+
+theorem left_unar :
+    ¬ Partial.LeftUnar (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_leftUnar small.no ((small.one_two _).mpr rfl)
+
+theorem right_unar :
+    ¬ Partial.RightUnar (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Remainders.not_rightUnar small
+
+theorem left_zero :
+    ¬ Partial.LeftZero (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_leftZero small.no
+
+theorem right_zero :
+    ¬ Partial.RightZero (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_rightZero small.no
+
+theorem left_autodistributive :
+    ¬ Partial.LeftAutodistributive (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Remainders.not_leftAutodistributive small
+
+theorem right_autodistributive :
+    ¬ Partial.RightAutodistributive (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Remainders.not_rightAutodistributive small
+
+theorem power_associative :
+    ¬ Partial.PowerAssociative (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Remainders.not_powerAssociative small
+
+theorem moufang : ¬ Partial.Moufang (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Remainders.not_moufang small
+
+theorem left_alternative :
+    ¬ Partial.LeftAlternative (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Remainders.not_leftAlternative small
+
+theorem right_alternative :
+    ¬ Partial.RightAlternative (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Remainders.not_rightAlternative small
+
+theorem left_semimedial :
+    ¬ Partial.LeftSemimedial (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Remainders.not_leftSemimedial small
+
+theorem right_semimedial :
+    ¬ Partial.RightSemimedial (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Remainders.not_rightSemimedial small
+
+theorem medial : ¬ Partial.Medial (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Remainders.not_medial small
+
+theorem jordan_identity :
+    Partial.JordanIdentity (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Remainders.jordanIdentity small
+
+theorem central : ¬ Partial.Central (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_central small.no
+
+theorem left_divisible :
+    ¬ Partial.LeftDivisible (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_leftDivisible small.no
+
+theorem right_divisible :
+    ¬ Partial.RightDivisible (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Remainders.not_rightDivisible small
+
+end binary.nat.mod

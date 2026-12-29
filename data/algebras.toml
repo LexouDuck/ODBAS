@@ -551,6 +551,8 @@ lean = "(Odbas.Residues.lift Nat.lcm : ZMod n → ZMod n → ZMod n)"
 note = "ℤ/nℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, n−1. The result can be larger than n−1, and is reduced modulo n again."
 
 ["binary/zmod/mod"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod n) = c : ZMod n → ZMod n → ZMod n → Prop)"
 note = "Computed in ℕ, on the remainders 0, …, n−1. It is not defined when b is 0."
 
 ["binary/fp/min"]
@@ -570,6 +572,8 @@ lean = "(Odbas.Residues.lift Nat.lcm : ZMod p → ZMod p → ZMod p)"
 note = "ℤ/pℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, p−1. The result can be larger than p−1, and is reduced modulo p again."
 
 ["binary/fp/mod"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop)"
 note = "Computed in ℕ, on the remainders 0, …, p−1. It is not defined when b is 0."
 
 ["binary/rat-nonzero/mul"]
@@ -918,3 +922,100 @@ lean = "(Odbas.Line.Ultraparallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop
 
 ["endorelation/plane-hyperbolic-oriented/not-ultraparallel"]
 lean = "(Odbas.Line.NotUltraparallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop)"
+
+# Operations that are not defined everywhere, by their results: see proofs/lean/Odbas/Partial.lean.
+
+["binary/rat/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a / b = c : ℚ → ℚ → ℚ → Prop)"
+
+["binary/real/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a / b = c : ℝ → ℝ → ℝ → Prop)"
+
+["binary/complex/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop)"
+
+["binary/quaternion/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop)"
+
+["binary/padic-rat/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a / b = c : Padic p → Padic p → Padic p → Prop)"
+
+["binary/fp/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop)"
+
+["binary/zmod/div"]
+partial = true
+lean = "(fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop)"
+
+["binary/nat/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop)"
+
+["binary/nat/mod"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop)"
+
+["binary/int/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop)"
+
+["binary/int/mod"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a % b = c : Int → Int → Int → Prop)"
+
+["binary/int/rem"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop)"
+
+["binary/nat/sub"]
+partial = true
+lean = "(fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop)"
+
+["binary/nat/root"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop)"
+
+["binary/int/root"]
+partial = true
+lean = "(fun a b c => 0 < b ∧ c ^ b.toNat = a ∧ (0 ≤ c ∨ b % 2 = 1) : Int → Int → Int → Prop)"
+
+["binary/rat/root"]
+partial = true
+lean = "(fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℚ → ℚ → ℚ → Prop)"
+
+["binary/int/pow"]
+partial = true
+lean = "(fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c : Int → Int → Int → Prop)"
+
+["binary/rat/mod"]
+partial = true
+lean = "(fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop)"
+
+["binary/rat/rem"]
+partial = true
+lean = "(fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop)"
+
+["binary/real/mod"]
+partial = true
+lean = "(fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop)"
+
+["binary/real/rem"]
+partial = true
+lean = "(fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop)"
+
+["binary/zmod/root"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod n → ZMod n → ZMod n → Prop)"
+
+["binary/fp/root"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop)"
+
+["binary/nat/pow"]
+lean = "Nat.pow"

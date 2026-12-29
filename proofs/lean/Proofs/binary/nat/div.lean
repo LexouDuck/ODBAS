@@ -1,0 +1,204 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.DivMod
+import Odbas.Partial
+
+/-! (ℕ, ÷) -/
+
+namespace binary.nat.div
+open Odbas
+
+private theorem no (a c : Nat) : ¬ (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) a 0 c := fun h => h.1 rfl
+private theorem o : (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) 1 1 1 := by norm_num
+private theorem o0 : (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) 0 1 0 := by norm_num
+
+theorem closed :
+    ¬ Partial.Closed (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_closed no
+
+theorem unital :
+    ¬ Partial.Unital (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.unital_of_no_neutral (Partial.no_neutral no)
+
+theorem left_unital :
+    ¬ Partial.LeftUnital (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_leftUnital no
+
+theorem right_unital :
+    Partial.RightUnital (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  ⟨1, fun a => ⟨by decide, one_dvd a, Nat.div_one a⟩, fun e h => by
+    have ⟨h, _, g⟩ := h e; exact g.symm.trans (Nat.div_self (Nat.pos_of_ne_zero h))⟩
+
+theorem inversible :
+    ¬ Partial.Inversible (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.inversible_of_no_neutral (Partial.no_neutral no)
+
+theorem left_inversible :
+    ¬ Partial.LeftInversible (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.leftInversible_of_no_neutral (Partial.no_neutral no)
+
+theorem right_inversible :
+    ¬ Partial.RightInversible (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.rightInversible_of_no_neutral (Partial.no_neutral no)
+
+theorem weakly_inversible :
+    ¬ Partial.WeaklyInversible (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_weaklyInversible no
+
+theorem regular :
+    ¬ Partial.Regular (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_regular no
+
+theorem uniquely_regular :
+    ¬ Partial.UniquelyRegular (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_uniquelyRegular no
+
+theorem left_cancellative :
+    ¬ Partial.LeftCancellative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun h => absurd (h 0 1 2 0 (by norm_num) (by norm_num)) (by norm_num)
+
+theorem right_cancellative :
+    Partial.RightCancellative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  by
+  rintro a b c x ⟨_, hb, rfl⟩ ⟨_, hc, e⟩
+  rw [← Nat.div_mul_cancel hb, ← e, Nat.div_mul_cancel hc]
+
+theorem associative :
+    ¬ Partial.Associative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun h => absurd (h 0 1 2 0) (by norm_num)
+
+theorem flexible :
+    ¬ Partial.Flexible (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun h => absurd (h 2 1 1) (by norm_num)
+
+theorem commutative :
+    ¬ Partial.Commutative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_commutative no o0
+
+theorem anticommutative :
+    ¬ Partial.Anticommutative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.anticommutative_of_no_neutral (Partial.no_neutral no)
+
+theorem left_anticommutative :
+    ¬ Partial.LeftAnticommutative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.leftAnticommutative_of_no_neutral (Partial.no_neutral no)
+
+theorem right_anticommutative :
+    ¬ Partial.RightAnticommutative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.rightAnticommutative_of_no_neutral (Partial.no_neutral no)
+
+theorem absorbant :
+    ¬ Partial.Absorbant (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_absorbant no
+
+theorem left_absorbant :
+    ¬ Partial.LeftAbsorbant (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_leftAbsorbant no
+
+theorem right_absorbant :
+    ¬ Partial.RightAbsorbant (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun ⟨z, h⟩ => by have ⟨h0, _, e⟩ := h 0; exact h0 (by simpa using e.symm)
+
+theorem idempotent :
+    ¬ Partial.Idempotent (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_idempotent no
+
+theorem conservative :
+    ¬ Partial.Conservative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_conservative no
+
+theorem unipotent :
+    ¬ Partial.Unipotent (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_unipotent no o
+
+theorem periodic :
+    ¬ Partial.Periodic (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.periodic_of_no_neutral (Partial.no_neutral no)
+
+theorem left_zeropotent :
+    ¬ Partial.LeftZeropotent (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun h => absurd (h 1 0 0) (by norm_num)
+
+theorem right_zeropotent :
+    ¬ Partial.RightZeropotent (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_rightZeropotent no o
+
+theorem well_defined :
+    Partial.WellDefined (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  by rintro a b c d x y rfl rfl ⟨_, _, h⟩ ⟨_, _, g⟩; exact h.symm.trans g
+
+theorem left_unar :
+    ¬ Partial.LeftUnar (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_leftUnar no o
+
+theorem right_unar :
+    ¬ Partial.RightUnar (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun h => absurd (h 1 0 1 0) (by norm_num)
+
+theorem left_zero :
+    ¬ Partial.LeftZero (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_leftZero no
+
+theorem right_zero :
+    ¬ Partial.RightZero (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_rightZero no
+
+theorem left_autodistributive :
+    ¬ Partial.LeftAutodistributive (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun h => absurd (h 0 1 1 0) (by norm_num)
+
+theorem right_autodistributive :
+    ¬ Partial.RightAutodistributive (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun h => absurd (h 2 0 1 0) (by norm_num)
+
+theorem power_associative :
+    ¬ Partial.PowerAssociative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun h => absurd (h 2 0 1 2) (by norm_num [Partial.Power])
+
+theorem moufang :
+    ¬ Partial.Moufang (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun h => absurd (h 2 1 1 1) (by norm_num)
+
+theorem left_alternative :
+    ¬ Partial.LeftAlternative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun h => absurd (h 2 2 2) (by norm_num)
+
+theorem right_alternative :
+    ¬ Partial.RightAlternative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun h => absurd (h 2 1 1) (by norm_num)
+
+theorem left_semimedial :
+    ¬ Partial.LeftSemimedial (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun h => absurd (h 1 2 2 1) (by norm_num)
+
+theorem right_semimedial :
+    ¬ Partial.RightSemimedial (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun h => absurd (h 2 0 1 0) (by norm_num)
+
+theorem medial :
+    ¬ Partial.Medial (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun h => absurd (h 0 1 2 2 0) (by norm_num)
+
+theorem jordan_identity :
+    Partial.JordanIdentity (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun a b v => by
+  constructor
+  · rintro ⟨x, y, ⟨hb, d, rfl⟩, ⟨ha, _, rfl⟩, ⟨_, _, rfl⟩⟩
+    exact ⟨1, b, ⟨ha, dvd_refl a, Nat.div_self (Nat.pos_of_ne_zero ha)⟩, ⟨one_ne_zero, one_dvd b, Nat.div_one b⟩, hb, d,
+      by rw [Nat.div_self (Nat.pos_of_ne_zero ha), Nat.div_one]⟩
+  · rintro ⟨x, y, ⟨ha, _, rfl⟩, ⟨_, _, rfl⟩, ⟨hb, d, rfl⟩⟩
+    rw [Nat.div_self (Nat.pos_of_ne_zero ha), Nat.div_one] at *
+    exact ⟨a / b, 1, ⟨hb, d, rfl⟩, ⟨ha, dvd_refl a, Nat.div_self (Nat.pos_of_ne_zero ha)⟩, one_ne_zero, one_dvd _, Nat.div_one _⟩
+
+theorem central :
+    ¬ Partial.Central (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_central no
+
+theorem left_divisible :
+    ¬ Partial.LeftDivisible (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_leftDivisible no
+
+theorem right_divisible :
+    ¬ Partial.RightDivisible (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun h => by obtain ⟨y, ⟨_, _, e⟩, _⟩ := h 0 1; simp at e
+
+end binary.nat.div

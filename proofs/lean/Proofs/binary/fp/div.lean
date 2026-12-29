@@ -1,0 +1,193 @@
+import Mathlib.Algebra.Field.ZMod
+import Odbas.Division
+
+/-! (𝔽ₚ, ÷) -/
+
+namespace binary.fp.div
+open Odbas
+variable (p : ℕ) [Fact p.Prime]
+set_option linter.unusedSectionVars false
+
+private instance : Fact (Nat.Prime 5) := ⟨by decide⟩
+
+theorem closed :
+    ¬ Partial.Closed (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.not_closed Division.no
+
+theorem unital :
+    ¬ Partial.Unital (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.unital_of_no_neutral (Partial.no_neutral Division.no)
+
+theorem left_unital :
+    ¬ Partial.LeftUnital (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.not_leftUnital Division.no
+
+theorem right_unital :
+    Partial.RightUnital (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Division.rightUnital
+
+theorem inversible :
+    ¬ Partial.Inversible (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.inversible_of_no_neutral (Partial.no_neutral Division.no)
+
+theorem left_inversible :
+    ¬ Partial.LeftInversible (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.leftInversible_of_no_neutral (Partial.no_neutral Division.no)
+
+theorem right_inversible :
+    ¬ Partial.RightInversible (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.rightInversible_of_no_neutral (Partial.no_neutral Division.no)
+
+theorem weakly_inversible :
+    ¬ Partial.WeaklyInversible (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.not_weaklyInversible Division.no
+
+theorem regular :
+    ¬ Partial.Regular (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.not_regular Division.no
+
+theorem uniquely_regular :
+    ¬ Partial.UniquelyRegular (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.not_uniquelyRegular Division.no
+
+theorem left_cancellative :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.LeftCancellative (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => absurd (h 5 0 1 2 0) (by simp only [Division.by_mul]; decide)
+
+theorem right_cancellative :
+    Partial.RightCancellative (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Division.rightCancellative
+
+theorem associative :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Associative (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => absurd (h 5 1 1 2 3) (by simp only [Division.by_mul]; decide)
+
+theorem flexible :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Flexible (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => absurd (h 5 2 1 1) (by simp only [Division.by_mul]; decide)
+
+theorem commutative :
+    ¬ Partial.Commutative (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.not_commutative Division.no (Division.at_one 0)
+
+theorem anticommutative :
+    ¬ Partial.Anticommutative (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.anticommutative_of_no_neutral (Partial.no_neutral Division.no)
+
+theorem left_anticommutative :
+    ¬ Partial.LeftAnticommutative (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.leftAnticommutative_of_no_neutral (Partial.no_neutral Division.no)
+
+theorem right_anticommutative :
+    ¬ Partial.RightAnticommutative (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.rightAnticommutative_of_no_neutral (Partial.no_neutral Division.no)
+
+theorem absorbant :
+    ¬ Partial.Absorbant (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.not_absorbant Division.no
+
+theorem left_absorbant :
+    ¬ Partial.LeftAbsorbant (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.not_leftAbsorbant Division.no
+
+theorem right_absorbant :
+    ¬ Partial.RightAbsorbant (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Division.not_rightAbsorbant
+
+theorem idempotent :
+    ¬ Partial.Idempotent (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.not_idempotent Division.no
+
+theorem conservative :
+    ¬ Partial.Conservative (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.not_conservative Division.no
+
+theorem unipotent :
+    ¬ Partial.Unipotent (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.not_unipotent Division.no (Division.at_one 1)
+
+theorem periodic :
+    ¬ Partial.Periodic (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.periodic_of_no_neutral (Partial.no_neutral Division.no)
+
+theorem left_zeropotent :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.LeftZeropotent (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => absurd (h 5 1 0 0) (by simp only [Division.by_mul]; decide)
+
+theorem right_zeropotent :
+    ¬ Partial.RightZeropotent (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.not_rightZeropotent Division.no (Division.at_one 1)
+
+theorem well_defined :
+    Partial.WellDefined (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Division.wellDefined
+
+theorem left_unar :
+    ¬ Partial.LeftUnar (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.not_leftUnar Division.no (Division.at_one 1)
+
+theorem right_unar :
+    ¬ Partial.RightUnar (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Division.not_rightUnar
+
+theorem left_zero :
+    ¬ Partial.LeftZero (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.not_leftZero Division.no
+
+theorem right_zero :
+    ¬ Partial.RightZero (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.not_rightZero Division.no
+
+theorem left_autodistributive :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.LeftAutodistributive (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => absurd (h 5 0 1 1 0) (by simp only [Division.by_mul]; decide)
+
+theorem right_autodistributive :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.RightAutodistributive (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => absurd (h 5 2 1 1 3) (by simp only [Division.by_mul]; decide)
+
+theorem power_associative :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.PowerAssociative (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => absurd (h 5 2 0 1 2) (by simp only [Partial.Power, Division.by_mul]; decide)
+
+theorem moufang :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Moufang (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => absurd (h 5 2 1 1 4) (by simp only [Division.by_mul]; decide)
+
+theorem left_alternative :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.LeftAlternative (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => absurd (h 5 1 2 3) (by simp only [Division.by_mul]; decide)
+
+theorem right_alternative :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.RightAlternative (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => absurd (h 5 2 1 4) (by simp only [Division.by_mul]; decide)
+
+theorem left_semimedial :
+    Partial.LeftSemimedial (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Division.leftSemimedial
+
+theorem right_semimedial :
+    Partial.RightSemimedial (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Division.rightSemimedial
+
+theorem medial :
+    Partial.Medial (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Division.medial
+
+theorem jordan_identity :
+    Partial.JordanIdentity (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Division.jordanIdentity
+
+theorem central :
+    ¬ Partial.Central (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.not_central Division.no
+
+theorem left_divisible :
+    ¬ Partial.LeftDivisible (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Partial.not_leftDivisible Division.no
+
+theorem right_divisible :
+    ¬ Partial.RightDivisible (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  Division.not_rightDivisible
+
+end binary.fp.div
