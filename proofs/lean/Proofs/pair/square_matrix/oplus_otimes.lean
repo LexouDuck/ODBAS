@@ -57,4 +57,9 @@ theorem no_zero_divisors :
     (fun h => absurd (congrFun (congrFun h 0) 0) (by simp)) (fun h => absurd (congrFun (congrFun h 1) 1) (by simp))
     (by ext i j; fin_cases i <;> fin_cases j <;> simp) (h 2)
 
+theorem modular :
+    ¬ Pair.Modular ((· + ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) (· * ·) :=
+  Generic.mul_not_modular (x := Matrix.diagonal fun _ => 2)
+    fun h => absurd (congrFun (congrFun h 0) 0) (by simp)
+
 end pair.square_matrix.oplus_otimes

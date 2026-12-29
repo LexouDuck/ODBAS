@@ -42,6 +42,11 @@ theorem has_greatest : HasGreatest ((· = ·) : Unit → Unit → Prop) := by de
 theorem subsets_have_least : SubsetsHaveLeast ((· = ·) : Unit → Unit → Prop) := by intros; grind
 theorem ferrers : Ferrers ((· = ·) : Unit → Unit → Prop) := by decide
 theorem semitransitive : Semitransitive ((· = ·) : Unit → Unit → Prop) := by decide
+theorem difunctional : Difunctional ((· = ·) : Unit → Unit → Prop) := by decide
+theorem upward_directed : UpwardDirected ((· = ·) : Unit → Unit → Prop) := by decide
+
+theorem has_increasing_pair : Endorelation.HasIncreasingPair ((· = ·) : Unit → Unit → Prop) :=
+  fun _ => ⟨0, 1, by decide, rfl⟩
 
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair
 

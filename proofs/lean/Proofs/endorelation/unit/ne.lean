@@ -42,6 +42,9 @@ theorem has_least : ¬ HasLeast ((· ≠ ·) : Unit → Unit → Prop) := by dec
 theorem has_greatest : ¬ HasGreatest ((· ≠ ·) : Unit → Unit → Prop) := by decide
 theorem ferrers : Ferrers ((· ≠ ·) : Unit → Unit → Prop) := by decide
 theorem semitransitive : Semitransitive ((· ≠ ·) : Unit → Unit → Prop) := by decide
+theorem difunctional : Difunctional ((· ≠ ·) : Unit → Unit → Prop) := by decide
+theorem upward_directed : ¬ UpwardDirected ((· ≠ ·) : Unit → Unit → Prop) := by decide
+theorem well_founded : Endorelation.WellFounded ((· ≠ ·) : Unit → Unit → Prop) := by intros; grind
 
 -- Not proved here, though the rules may settle it: well-founded, subsets-have-least
 

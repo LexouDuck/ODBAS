@@ -130,4 +130,13 @@ theorem left_divisible : Binary.LeftDivisible ((· - ·) : Padic p → Padic p �
 theorem right_divisible : Binary.RightDivisible ((· - ·) : Padic p → Padic p → Padic p) :=
   Generic.sub_rightDivisible
 
+theorem uniquely_regular : Binary.UniquelyRegular ((· - ·) : Padic p → Padic p → Padic p) :=
+  Generic.sub_uniquelyRegular
+
+theorem power_associative : ¬ Binary.PowerAssociative ((· - ·) : Padic p → Padic p → Padic p) :=
+  Generic.sub_not_powerAssociative (x := 1) (by norm_num)
+
+theorem moufang : ¬ Binary.Moufang ((· - ·) : Padic p → Padic p → Padic p) :=
+  Generic.sub_not_moufang (x := 1) (by norm_num)
+
 end binary.padic_rat.sub

@@ -52,4 +52,10 @@ theorem left_unar : ¬ Binary.LeftUnar ((· * ·) : ℂˣ → ℂˣ → ℂˣ) :
 theorem left_autodistributive : ¬ Binary.LeftAutodistributive ((· * ·) : ℂˣ → ℂˣ → ℂˣ) :=
   Generic.add_not_leftAutodistributive (G := Additive ℂˣ) two_ne
 
+theorem periodic : ¬ Binary.Periodic ((· * ·) : ℂˣ → ℂˣ → ℂˣ) :=
+  Generic.add_not_periodic (G := Additive ℂˣ) (x := two) fun n h => by
+  have e : (2 : ℂ) ^ (n + 1) = 1 := congrArg (fun x : ℂˣ => (x : ℂ)) h
+  have : (2 : ℕ) ^ (n + 1) = 1 := by exact_mod_cast e
+  exact absurd this (Nat.one_lt_two_pow n.succ_ne_zero).ne'
+
 end binary.complex_nonzero.mul

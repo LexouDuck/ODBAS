@@ -86,4 +86,9 @@ theorem has_greatest :
     ¬ Endorelation.HasGreatest (Odbas.Line.Perpendicular : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
   Lines.not_hasGreatest m fun a => ⟨a, Lines.perp_irrefl a⟩
 
+theorem difunctional :
+    ¬ Endorelation.Difunctional (Odbas.Line.Perpendicular : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
+  Lines.not_difunctional m ⟨0, 5/3, 4/3, by norm_num⟩ east north far
+    (by lines) (by lines) (by lines) (by lines)
+
 end endorelation.plane_hyperbolic_oriented.perpendicular

@@ -85,4 +85,13 @@ theorem left_divisible : Binary.LeftDivisible ((· / ·) : ℂˣ → ℂˣ → �
 theorem right_divisible : Binary.RightDivisible ((· / ·) : ℂˣ → ℂˣ → ℂˣ) :=
   Generic.sub_rightDivisible (G := Additive ℂˣ)
 
+theorem uniquely_regular : Binary.UniquelyRegular ((· / ·) : ℂˣ → ℂˣ → ℂˣ) :=
+  Generic.sub_uniquelyRegular (G := Additive ℂˣ)
+
+theorem power_associative : ¬ Binary.PowerAssociative ((· / ·) : ℂˣ → ℂˣ → ℂˣ) :=
+  Generic.sub_not_powerAssociative (G := Additive ℂˣ) four_ne
+
+theorem moufang : ¬ Binary.Moufang ((· / ·) : ℂˣ → ℂˣ → ℂˣ) :=
+  Generic.sub_not_moufang (G := Additive ℂˣ) four_ne
+
 end binary.complex_nonzero.div

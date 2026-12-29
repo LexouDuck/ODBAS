@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
 
 /-! (ℚ, ×) -/
@@ -60,5 +61,12 @@ theorem right_zero : ¬ Binary.RightZero ((· * ·) : ℚ → ℚ → ℚ) :=
 
 theorem conservative : ¬ Binary.Conservative ((· * ·) : ℚ → ℚ → ℚ) :=
   fun h => absurd (h 2 2) (by norm_num)
+
+theorem uniquely_regular : Binary.UniquelyRegular ((· * ·) : ℚ → ℚ → ℚ) :=
+  Generic.mul_uniquelyRegular
+
+theorem central : ¬ Binary.Central ((· * ·) : ℚ → ℚ → ℚ) := fun h => absurd (h 0 1) (by norm_num)
+
+theorem moufang : Binary.Moufang ((· * ·) : ℚ → ℚ → ℚ) := by (repeat intro); beta_reduce; ring
 
 end binary.rat.mul

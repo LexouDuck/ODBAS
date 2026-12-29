@@ -86,4 +86,8 @@ theorem has_greatest :
     ¬ Endorelation.HasGreatest (Odbas.Line.Perpendicular : Odbas.Line 0 → Odbas.Line 0 → Prop) :=
   Lines.not_hasGreatest m fun a => ⟨a, Lines.perp_irrefl a⟩
 
+theorem difunctional :
+    Endorelation.Difunctional (Odbas.Line.Perpendicular : Odbas.Line 0 → Odbas.Line 0 → Prop) :=
+  Lines.difunctional m Lines.perp_difunctional
+
 end endorelation.plane_oriented.perpendicular

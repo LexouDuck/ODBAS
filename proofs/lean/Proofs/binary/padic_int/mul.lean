@@ -71,4 +71,11 @@ theorem right_autodistributive :
     ¬ Binary.RightAutodistributive ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
   Generic.mul_not_rightAutodistributive (x := 2) (by norm_num)
 
+theorem regular : ¬ Binary.Regular ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  fun h => by
+  obtain ⟨x, hx⟩ := h p
+  have p0 : (p : PadicInt p) ≠ 0 := NeZero.ne _
+  have e : (p : PadicInt p) * x = 1 := mul_right_cancel₀ p0 (hx.trans (one_mul _).symm)
+  exact PadicInt.p_nonunit (IsUnit.of_mul_eq_one x e)
+
 end binary.padic_int.mul

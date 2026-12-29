@@ -46,6 +46,8 @@ theorem conservative : ¬ Conservative Int.add := fun h => absurd (h 1 1) (by de
 theorem periodic : ¬ Binary.Periodic Int.add := Generic.add_not_periodic (x := 1) fun n => by
     rw [nsmul_eq_mul, mul_one]; exact Nat.cast_ne_zero.mpr n.succ_ne_zero
 
+theorem central : ¬ Binary.Central Int.add := fun h => absurd (h 0 0 1) (by norm_num)
+
 -- Not proved here, though the rules may settle it: left-unital, right-unital, left-inversible, right-inversible, absorbant, right-absorbant, left-divisible, right-divisible
 
 end binary.int.add

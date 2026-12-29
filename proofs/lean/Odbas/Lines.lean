@@ -189,6 +189,14 @@ theorem transitivityOfIncomparability (h : ∀ a b c, ¬ R a b → ¬ R b c → 
   obtain ⟨a, rfl⟩ := m.all s; obtain ⟨b, rfl⟩ := m.all t; obtain ⟨c, rfl⟩ := m.all u
   simp only [m.rel]
   exact fun x y => ⟨h a b c x.1 y.1, fun ca => h a b c x.1 y.1 (m.comm c a ca)⟩
+theorem difunctional (h : ∀ a b c d, R a b → R c b → R c d → R a d) : Difunctional R' :=
+  fun s t u v => by
+    obtain ⟨a, rfl⟩ := m.all s; obtain ⟨b, rfl⟩ := m.all t
+    obtain ⟨c, rfl⟩ := m.all u; obtain ⟨d, rfl⟩ := m.all v
+    simp only [m.rel]; exact h a b c d
+theorem not_difunctional (a b c d : Line κ) (ab : R a b) (cb : R c b) (cd : R c d) (ad : ¬ R a d) :
+    ¬ Difunctional R' := fun g =>
+  ad ((m.rel a d).mp (g _ _ _ _ ((m.rel a b).mpr ab) ((m.rel c b).mpr cb) ((m.rel c d).mpr cd)))
 theorem leftTotal (h : ∀ a, ∃ x, R a x) : LeftTotal R' := fun s => by
   obtain ⟨a, rfl⟩ := m.all s; obtain ⟨x, hx⟩ := h a; exact ⟨m.of x, (m.rel a x).mpr hx⟩
 theorem dense (h : ∀ a b, R a b → ∃ x, R a x ∧ R x b) : Dense R' := fun s t g => by

@@ -1,4 +1,5 @@
 import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic.NormNum
 import Odbas.Generic
 
 /-! (ℤ/nℤ, −) -/
@@ -91,5 +92,15 @@ theorem left_divisible : Binary.LeftDivisible ((· - ·) : ZMod n → ZMod n →
 
 theorem right_divisible : Binary.RightDivisible ((· - ·) : ZMod n → ZMod n → ZMod n) :=
   Generic.sub_rightDivisible
+
+theorem uniquely_regular : Binary.UniquelyRegular ((· - ·) : ZMod n → ZMod n → ZMod n) :=
+  Generic.sub_uniquelyRegular
+
+theorem power_associative :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.PowerAssociative ((· - ·) : ZMod n → ZMod n → ZMod n) :=
+  fun h => absurd (h 3 1 0 1) (by decide)
+
+theorem moufang : ¬ ∀ (n : ℕ) [NeZero n], Binary.Moufang ((· - ·) : ZMod n → ZMod n → ZMod n) :=
+  fun h => absurd (h 3 1 0 0) (by decide)
 
 end binary.zmod.sub

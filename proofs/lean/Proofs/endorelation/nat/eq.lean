@@ -50,6 +50,22 @@ theorem ferrers : ¬ Ferrers ((· = ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 0 1 1) (by decide)
 theorem semitransitive : ¬ Semitransitive ((· = ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 0 0 1) (by decide)
+theorem difunctional : Difunctional ((· = ·) : Nat → Nat → Prop) := by intros; grind
+
+theorem downward_directed : ¬ Endorelation.DownwardDirected ((· = ·) : Nat → Nat → Prop) :=
+  fun h => by obtain ⟨x, h0, h1⟩ := h 0 1; omega
+
+theorem upward_directed : ¬ Endorelation.UpwardDirected ((· = ·) : Nat → Nat → Prop) :=
+  fun h => by obtain ⟨x, h0, h1⟩ := h 0 1; omega
+
+theorem has_least : ¬ Endorelation.HasLeast ((· = ·) : Nat → Nat → Prop) :=
+  fun ⟨m, h⟩ => by have := h 0; have := h 1; omega
+
+theorem has_greatest : ¬ Endorelation.HasGreatest ((· = ·) : Nat → Nat → Prop) :=
+  fun ⟨m, h⟩ => by have := h 0; have := h 1; omega
+
+theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair ((· = ·) : Nat → Nat → Prop) :=
+  fun h => by obtain ⟨i, j, l, e⟩ := h id; exact absurd e (Nat.ne_of_lt l)
 
 -- Not proved here, though the rules may settle it: well-founded, downward-directed, has-increasing-pair, has-least, has-greatest, subsets-have-least
 

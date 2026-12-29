@@ -48,6 +48,8 @@ theorem left_divisible : ¬ LeftDivisible (min : Int → Int → Int) :=
 theorem left_zero : ¬ LeftZero (min : Int → Int → Int) := fun h => absurd (h 1 0) (by decide)
 theorem right_zero : ¬ RightZero (min : Int → Int → Int) := fun h => absurd (h 0 1) (by decide)
 theorem conservative : Conservative (min : Int → Int → Int) := by intros; grind
+theorem central : ¬ Central (min : Int → Int → Int) := fun h => absurd (h 0 1 0) (by decide)
+theorem moufang : Moufang (min : Int → Int → Int) := by intros; grind
 
 -- Not proved here, though the rules may settle it: unital, right-unital, inversible, right-inversible, absorbant, right-absorbant, right-divisible
 

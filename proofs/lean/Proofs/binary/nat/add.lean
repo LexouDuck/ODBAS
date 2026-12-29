@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.Generic
 
 /-! (ℕ, +) -/
 
@@ -45,6 +47,13 @@ theorem left_divisible : ¬ LeftDivisible Nat.add :=
 theorem left_zero : ¬ LeftZero Nat.add := fun h => absurd (h 0 1) (by decide)
 theorem right_zero : ¬ RightZero Nat.add := fun h => absurd (h 1 0) (by decide)
 theorem conservative : ¬ Conservative Nat.add := fun h => absurd (h 1 1) (by decide)
+
+theorem regular : ¬ Binary.Regular Nat.add :=
+  fun h => by have ⟨x, hx⟩ := h 1; have : 1 + x + 1 = 1 := hx; omega
+
+theorem central : ¬ Binary.Central Nat.add := fun h => absurd (h 0 1) (by norm_num)
+
+theorem uniquely_regular : ¬ Binary.UniquelyRegular Nat.add := fun h => absurd (h 1) (by norm_num)
 
 -- Not proved here, though the rules may settle it: left-unital, right-unital, inversible, right-inversible, absorbant, right-absorbant, right-divisible
 

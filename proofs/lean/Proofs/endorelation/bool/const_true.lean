@@ -42,7 +42,10 @@ theorem has_greatest : HasGreatest (Odbas.rel Odbas.Bool.constTrue) := by decide
 theorem subsets_have_least : SubsetsHaveLeast (Odbas.rel Odbas.Bool.constTrue) := by intros; grind
 theorem ferrers : Ferrers (Odbas.rel Odbas.Bool.constTrue) := by decide
 theorem semitransitive : Semitransitive (Odbas.rel Odbas.Bool.constTrue) := by decide
+theorem difunctional : Difunctional (Odbas.rel Odbas.Bool.constTrue) := by decide
+theorem upward_directed : UpwardDirected (Odbas.rel Odbas.Bool.constTrue) := by decide
 
--- Not proved here, though the rules may settle it: well-founded, has-increasing-pair
+theorem has_increasing_pair : Endorelation.HasIncreasingPair (Odbas.rel Odbas.Bool.constTrue) :=
+  fun _ => ⟨0, 1, by decide, rfl⟩
 
 end endorelation.bool.const_true

@@ -49,4 +49,7 @@ theorem complemented :
     ¬ Pair.Complemented ((· + ·) : PadicInt p → PadicInt p → PadicInt p) (· * ·) :=
   Generic.not_complemented (by norm_num)
 
+theorem modular : ¬ Pair.Modular ((· + ·) : PadicInt p → PadicInt p → PadicInt p) (· * ·) :=
+  Generic.mul_not_modular (x := 2) (by norm_num)
+
 end pair.padic_int.add_mul

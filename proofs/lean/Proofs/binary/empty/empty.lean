@@ -44,5 +44,10 @@ theorem right_divisible : RightDivisible Odbas.Empty.op := by decide
 theorem left_zero : LeftZero Odbas.Empty.op := by decide
 theorem right_zero : RightZero Odbas.Empty.op := by decide
 theorem conservative : Conservative Odbas.Empty.op := by decide
+theorem central : Central Odbas.Empty.op := by decide
+theorem regular : Regular Odbas.Empty.op := by decide
+theorem uniquely_regular : UniquelyRegular Odbas.Empty.op := by decide
+theorem power_associative : PowerAssociative Odbas.Empty.op := by decide
+theorem moufang : Moufang Odbas.Empty.op := by decide
 
 end binary.empty.empty

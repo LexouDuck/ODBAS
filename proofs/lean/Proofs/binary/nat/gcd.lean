@@ -44,6 +44,8 @@ theorem left_divisible : ¬ LeftDivisible Nat.gcd :=
 theorem left_zero : ¬ LeftZero Nat.gcd := fun h => absurd (h 0 1) (by decide)
 theorem right_zero : ¬ RightZero Nat.gcd := fun h => absurd (h 1 0) (by decide)
 theorem conservative : ¬ Conservative Nat.gcd := fun h => absurd (h 4 6) (by decide)
+theorem central : ¬ Central Nat.gcd := fun h => absurd (h 0 0 1) (by decide)
+theorem moufang : Moufang Nat.gcd := by intros; grind
 
 -- Not proved here, though the rules may settle it: left-unital, right-unital, inversible, right-inversible, left-absorbant, right-absorbant, right-divisible
 

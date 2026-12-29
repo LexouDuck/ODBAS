@@ -41,6 +41,16 @@ theorem has_least : ¬ HasLeast (Odbas.rel Odbas.Bool.iff) := by decide
 theorem has_greatest : ¬ HasGreatest (Odbas.rel Odbas.Bool.iff) := by decide
 theorem ferrers : ¬ Ferrers (Odbas.rel Odbas.Bool.iff) := by decide
 theorem semitransitive : ¬ Semitransitive (Odbas.rel Odbas.Bool.iff) := by decide
+theorem difunctional : Difunctional (Odbas.rel Odbas.Bool.iff) := by decide
+theorem upward_directed : ¬ UpwardDirected (Odbas.rel Odbas.Bool.iff) := by decide
+
+theorem has_increasing_pair : Endorelation.HasIncreasingPair (Odbas.rel Odbas.Bool.iff) :=
+  fun x => by
+  -- two of the first three are the same
+  cases h0 : x 0 <;> cases h1 : x 1 <;> cases h2 : x 2 <;> first
+    | exact ⟨0, 1, by decide, by rw [h0, h1]; decide⟩
+    | exact ⟨0, 2, by decide, by rw [h0, h2]; decide⟩
+    | exact ⟨1, 2, by decide, by rw [h1, h2]; decide⟩
 
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair, subsets-have-least
 

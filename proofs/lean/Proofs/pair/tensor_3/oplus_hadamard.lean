@@ -55,4 +55,8 @@ theorem no_zero_divisors :
     (fun h => absurd (congrFun (congrFun (congrFun h 0) 0) 0) (by simp)) (fun h => absurd (congrFun (congrFun (congrFun h 0) 0) 1) (by simp))
     (by ext _ _ i; fin_cases i <;> simp) (h 1 1 2)
 
+theorem modular :
+    ¬ Pair.Modular ((· + ·) : (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ)) (· * ·) :=
+  Generic.mul_not_modular (R := Fin m → Fin n → Fin o → ℝ) (x := fun _ _ _ => 2) fun h => absurd (congrFun (congrFun (congrFun h 0) 0) 0) (by norm_num)
+
 end pair.tensor_3.oplus_hadamard

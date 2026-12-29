@@ -59,11 +59,19 @@ abbrev Autodistributive : Prop := LeftAutodistributive op ∧ RightAutodistribut
 abbrev LeftAlternative : Prop := ∀ a b, op (op a a) b = op a (op a b)
 abbrev RightAlternative : Prop := ∀ a b, op (op b a) a = op b (op a a)
 abbrev Alternative : Prop := LeftAlternative op ∧ RightAlternative op
+/-- With `power op a m` for `aᵐ⁺¹`: aᵐ⁺¹ ○ aⁿ⁺¹ = aᵐ⁺ⁿ⁺². -/
+abbrev PowerAssociative : Prop :=
+  ∀ a m n, op (power op a m) (power op a n) = power op a (m + n + 1)
+abbrev Moufang : Prop := ∀ a b c, op a (op b (op a c)) = op (op (op a b) a) c
 abbrev LeftSemimedial : Prop := ∀ a b c, op (op a a) (op b c) = op (op a b) (op a c)
 abbrev RightSemimedial : Prop := ∀ a b c, op (op b c) (op a a) = op (op b a) (op c a)
 abbrev Semimedial : Prop := LeftSemimedial op ∧ RightSemimedial op
 abbrev Medial : Prop := ∀ a b c d, op (op a b) (op c d) = op (op a c) (op b d)
 abbrev JordanIdentity : Prop := ∀ a b, op (op a b) (op a a) = op a (op b (op a a))
+abbrev Central : Prop := ∀ a b c, op (op a b) (op b c) = b
+abbrev Regular : Prop := ∀ a, ∃ x, op (op a x) a = a
+abbrev UniquelyRegular : Prop :=
+  ∀ a, Unique fun x => op (op a x) a = a ∧ op (op x a) x = x
 abbrev LeftDivisible : Prop := ∀ a b, Unique fun x => op x a = b
 abbrev RightDivisible : Prop := ∀ a b, Unique fun y => op a y = b
 abbrev Divisible : Prop := LeftDivisible op ∧ RightDivisible op
@@ -84,8 +92,14 @@ abbrev UnitalMagma : Prop := Magma op ∧ Unital op
 abbrev CommutativeUnitalMagma : Prop := UnitalMagma op ∧ Commutative op
 abbrev Loop : Prop := Quasigroup op ∧ Unital op
 abbrev CommutativeLoop : Prop := Loop op ∧ Commutative op
+abbrev MoufangLoop : Prop := Loop op ∧ Moufang op
 abbrev Semigroup : Prop := Magma op ∧ Associative op
 abbrev CommutativeSemigroup : Prop := Semigroup op ∧ Commutative op
+abbrev NullSemigroup : Prop := Semigroup op ∧ Unar op
+abbrev LeftZeroSemigroup : Prop := Semigroup op ∧ LeftZero op
+abbrev RightZeroSemigroup : Prop := Semigroup op ∧ RightZero op
+abbrev RegularSemigroup : Prop := Semigroup op ∧ Regular op
+abbrev InverseSemigroup : Prop := Semigroup op ∧ UniquelyRegular op
 abbrev Band : Prop := Semigroup op ∧ Idempotent op
 abbrev Semilattice : Prop := Band op ∧ Commutative op
 abbrev Monoid : Prop := Semigroup op ∧ Unital op
@@ -94,5 +108,7 @@ abbrev BoundedSemilattice : Prop := Semilattice op ∧ Unital op
 abbrev Group : Prop := Monoid op ∧ Inversible op
 abbrev CommutativeGroup : Prop := Group op ∧ Commutative op
 abbrev BooleanGroup : Prop := Group op ∧ Unipotent op
+abbrev Rack : Prop := Magma op ∧ LeftAutodistributive op ∧ RightDivisible op
+abbrev Quandle : Prop := Rack op ∧ Idempotent op
 
 end Odbas.Binary

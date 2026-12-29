@@ -1,4 +1,5 @@
 import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic.NormNum
 import Odbas.Generic
 
 /-! (ℤ/nℤ, +, ×) -/
@@ -37,5 +38,13 @@ theorem no_zero_divisors :
 theorem complemented :
     ¬ ∀ (n : ℕ) [NeZero n], Pair.Complemented ((· + ·) : ZMod n → ZMod n → ZMod n) (· * ·) :=
   fun h => absurd (h 4) (by decide)
+
+theorem modular :
+    ¬ ∀ (n : ℕ) [NeZero n], Pair.Modular ((· + ·) : ZMod n → ZMod n → ZMod n) (· * ·) :=
+  fun h => absurd (h 3 2 0 1) (by decide)
+
+theorem anticommutative :
+    ¬ ∀ (n : ℕ) [NeZero n], Pair.Anticommutative ((· + ·) : ZMod n → ZMod n → ZMod n) (· * ·) :=
+  fun h => absurd (h 3) (by decide)
 
 end pair.zmod.add_mul

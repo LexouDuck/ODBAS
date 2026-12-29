@@ -44,6 +44,10 @@ theorem medial : ¬ Medial Odbas.Hand5.vs := by decide
 theorem jordan_identity : JordanIdentity Odbas.Hand5.vs := by decide
 theorem left_divisible : ¬ LeftDivisible Odbas.Hand5.vs := by decide
 theorem right_divisible : ¬ RightDivisible Odbas.Hand5.vs := by decide
+theorem central : ¬ Central Odbas.Hand5.vs := by decide
+theorem regular : Regular Odbas.Hand5.vs := by decide
+theorem uniquely_regular : UniquelyRegular Odbas.Hand5.vs := by decide
+theorem moufang : ¬ Moufang Odbas.Hand5.vs := by decide
 
 -- Not proved here, though the rules may settle it: periodic
 

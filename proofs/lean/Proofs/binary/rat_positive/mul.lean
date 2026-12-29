@@ -69,4 +69,11 @@ theorem left_autodistributive :
     ¬ Binary.LeftAutodistributive ((· * ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x}) :=
   Generic.add_not_leftAutodistributive (G := Additive {x : ℚ // 0 < x}) two_ne
 
+theorem periodic :
+    ¬ Binary.Periodic ((· * ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x}) :=
+  Generic.add_not_periodic (G := Additive {x : ℚ // 0 < x}) (x := two) fun n h => by
+  have e : (2 : ℚ) ^ (n + 1) = 1 := congrArg (fun x : {x : ℚ // 0 < x} => (x : ℚ)) h
+  have : (2 : ℕ) ^ (n + 1) = 1 := by exact_mod_cast e
+  exact absurd this (Nat.one_lt_two_pow n.succ_ne_zero).ne'
+
 end binary.rat_positive.mul

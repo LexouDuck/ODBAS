@@ -57,4 +57,8 @@ theorem no_zero_divisors :
     (fun h => absurd (congrFun (congrFun h 0) 0) (by simp)) (fun h => absurd (congrFun (congrFun h 0) 1) (by simp))
     (by ext _ i; fin_cases i <;> simp) (h 2)
 
+theorem modular :
+    ¬ Pair.Modular ((· + ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) (Odbas.Matrices.hadamard : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) :=
+  Generic.mul_not_modular (R := Fin n → Fin n → ℝ) (x := fun _ _ => 2) fun h => absurd (congrFun (congrFun h 0) 0) (by norm_num)
+
 end pair.square_matrix.oplus_hadamard

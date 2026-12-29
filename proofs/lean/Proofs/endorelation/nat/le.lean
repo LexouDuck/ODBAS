@@ -71,6 +71,8 @@ theorem has_increasing_pair : HasIncreasingPair ((· ≤ ·) : Nat → Nat → P
   exact ⟨i, i + 1, Nat.lt_succ_self i, by rw [hi]; exact least _ ⟨i + 1, rfl⟩⟩
 theorem ferrers : Ferrers ((· ≤ ·) : Nat → Nat → Prop) := by intros; grind
 theorem semitransitive : Semitransitive ((· ≤ ·) : Nat → Nat → Prop) := by intros; grind
+theorem difunctional : ¬ Difunctional ((· ≤ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 1 1 0 0) (by decide)
 
 -- Not proved here, though the rules may settle it: well-founded, left-total, right-total, dense
 

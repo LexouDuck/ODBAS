@@ -13,5 +13,6 @@ theorem non_zero_inversible : NonZeroInversible Bool.xor Bool.and := by decide
 theorem non_trivial : NonTrivial Bool.xor Bool.and := by decide
 theorem no_zero_divisors : NoZeroDivisors Bool.xor Bool.and := by decide
 theorem complemented : Complemented Bool.xor Bool.and := by decide
+theorem anticommutative : Anticommutative Bool.xor Bool.and := by decide
 
 end pair.bool.xor_and

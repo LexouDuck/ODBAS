@@ -99,4 +99,14 @@ theorem right_semimedial :
   fun h =>
   absurd (congrFun (congrFun (h 2 !![0, 1; 0, 0] !![0, 0; 1, 0] !![0, 0; 1, 0]) 1) 1) (by simp)
 
+theorem uniquely_regular :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.UniquelyRegular ((· * ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) :=
+  fun h => by
+  -- these are two pseudo-inverses of the same matrix
+  obtain ⟨x, _, u⟩ := h 2 !![1, 0; 0, 0]
+  have e := (u !![1, 0; 0, 0] (by
+    constructor <;> (ext i j; fin_cases i <;> fin_cases j <;> simp))).trans (u !![1, 1; 0, 0] (by
+    constructor <;> (ext i j; fin_cases i <;> fin_cases j <;> simp))).symm
+  exact absurd (congrFun (congrFun e 0) 1) (by simp)
+
 end binary.square_matrix.otimes

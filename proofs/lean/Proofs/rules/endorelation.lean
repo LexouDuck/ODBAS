@@ -287,4 +287,115 @@ theorem empty_imp_semitransitive :
     Endorelation.Empty R → Semitransitive R := by
   grind
 
+theorem symmetric_and_transitive_imp_difunctional :
+    Symmetric R → Transitive R → Difunctional R := by
+  grind
+
+theorem left_unique_imp_difunctional :
+    LeftUnique R → Difunctional R := by
+  grind
+
+theorem right_unique_imp_difunctional :
+    RightUnique R → Difunctional R := by
+  grind
+
+theorem reflexive_and_difunctional_imp_symmetric :
+    Reflexive R → Difunctional R → Symmetric R := by
+  intro r d a b ab
+  exact d b b a a (r b) ab (r a)
+
+theorem reflexive_and_difunctional_imp_transitive :
+    Reflexive R → Difunctional R → Transitive R := by
+  intro r d a b c ab bc
+  exact d a b b c ab (r b) bc
+
+theorem symmetric_and_downward_directed_imp_upward_directed :
+    Symmetric R → DownwardDirected R → UpwardDirected R := by
+  intro s d a b
+  have ⟨x, xa, xb⟩ := d a b
+  exact ⟨x, s _ _ xa, s _ _ xb⟩
+
+theorem symmetric_and_upward_directed_imp_downward_directed :
+    Symmetric R → UpwardDirected R → DownwardDirected R := by
+  intro s d a b
+  have ⟨x, ax, bx⟩ := d a b
+  exact ⟨x, s _ _ ax, s _ _ bx⟩
+
+theorem upward_directed_imp_left_total :
+    UpwardDirected R → LeftTotal R := by
+  intro d a
+  have ⟨x, ax, _⟩ := d a a
+  exact ⟨x, ax⟩
+
+theorem downward_directed_imp_right_total :
+    DownwardDirected R → RightTotal R := by
+  intro d a
+  have ⟨x, xa, _⟩ := d a a
+  exact ⟨x, xa⟩
+
+theorem has_greatest_imp_upward_directed :
+    HasGreatest R → UpwardDirected R := by
+  intro ⟨m, h⟩ a b
+  exact ⟨m, h a, h b⟩
+
+theorem has_least_imp_downward_directed :
+    HasLeast R → DownwardDirected R := by
+  intro ⟨m, h⟩ a b
+  exact ⟨m, h a, h b⟩
+
+theorem comparable_imp_upward_directed :
+    Comparable R → UpwardDirected R := by
+  intro h a b
+  rcases h a b with ab | ba
+  · exact ⟨b, ab, (h b b).elim id id⟩
+  · exact ⟨a, (h a a).elim id id, ba⟩
+
+theorem comparable_imp_downward_directed :
+    Comparable R → DownwardDirected R := by
+  intro h a b
+  rcases h a b with ab | ba
+  · exact ⟨a, (h a a).elim id id, ab⟩
+  · exact ⟨b, ba, (h b b).elim id id⟩
+
+theorem anti_reflexive_and_has_increasing_pair_imp_empty :
+    AntiReflexive R → HasIncreasingPair R → Endorelation.Empty R := by
+  intro n h a b _
+  have ⟨_, _, _, r⟩ := h fun _ => a
+  exact n a r
+
+theorem symmetric_and_anti_reflexive_and_difunctional_imp_anti_transitive :
+    Symmetric R → AntiReflexive R → Difunctional R → AntiTransitive R := by
+  intro s n d a b c ab bc ac
+  exact n a (d a b c a ab (s _ _ bc) (s _ _ ac))
+
+theorem reflexive_and_anti_reflexive_imp_empty :
+    Reflexive R → AntiReflexive R → Endorelation.Empty R := by
+  intro r n a b _
+  exact n a (r a)
+
+theorem reflexive_and_anti_asymmetric_imp_empty :
+    Reflexive R → AntiAsymmetric R → Endorelation.Empty R := by
+  intro r n a b _
+  exact n a a (r a) (r a) rfl
+
+theorem comparable_and_transitive_imp_cotransitive :
+    Comparable R → Transitive R → Cotransitive R := by
+  intro c t a b d ad
+  exact (c a b).imp id fun ba => t _ _ _ ba ad
+
+theorem comparable_imp_transitivity_of_incomparability :
+    Comparable R → TransitivityOfIncomparability R := by
+  intro c a b d h _
+  exact ((c a b).elim h.1 h.2).elim
+
+theorem reflexive_and_left_euclidean_imp_symmetric :
+    Reflexive R → LeftEuclidean R → Symmetric R := by
+  intro r e a b ab
+  exact e b b a (r b) ab
+
+theorem reflexive_and_right_euclidean_imp_symmetric :
+    Reflexive R → RightEuclidean R → Symmetric R := by
+  intro r e a b ab
+  exact e a b a ab (r a)
+
 end rules.endorelation

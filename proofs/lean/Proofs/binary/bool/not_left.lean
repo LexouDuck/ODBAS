@@ -44,5 +44,12 @@ theorem right_divisible : ¬ RightDivisible Odbas.Bool.notLeft := by decide
 theorem left_zero : ¬ LeftZero Odbas.Bool.notLeft := by decide
 theorem right_zero : ¬ RightZero Odbas.Bool.notLeft := by decide
 theorem conservative : ¬ Conservative Odbas.Bool.notLeft := by decide
+theorem central : ¬ Central Odbas.Bool.notLeft := by decide
+theorem regular : Regular Odbas.Bool.notLeft := by decide
+theorem uniquely_regular : ¬ UniquelyRegular Odbas.Bool.notLeft := by decide
+theorem moufang : Moufang Odbas.Bool.notLeft := by decide
+
+theorem power_associative : ¬ Binary.PowerAssociative Odbas.Bool.notLeft :=
+  fun h => absurd (h true 0 1) (by decide)
 
 end binary.bool.not_left

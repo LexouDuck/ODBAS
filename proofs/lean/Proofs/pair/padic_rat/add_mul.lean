@@ -40,4 +40,7 @@ theorem anticommutative :
 theorem complemented : ¬ Pair.Complemented ((· + ·) : Padic p → Padic p → Padic p) (· * ·) :=
   Generic.not_complemented (by norm_num)
 
+theorem modular : ¬ Pair.Modular ((· + ·) : Padic p → Padic p → Padic p) (· * ·) :=
+  Generic.mul_not_modular (x := 2) (by norm_num)
+
 end pair.padic_rat.add_mul

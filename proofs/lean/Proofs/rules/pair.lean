@@ -59,4 +59,20 @@ theorem non_zero_inversible_imp_second_unital :
     NonZeroInversible add mul → Binary.Unital mul :=
   fun ⟨_, e, _, _, n, _⟩ => ⟨e, fun a => ⟨(n a).2, (n a).1⟩, fun y h => by rw [← (n y).1, (h e).1]⟩
 
+theorem absorptive_imp_first_idempotent :
+    Absorptive add mul → Binary.Idempotent add := by
+  intro h a
+  have h1 := (h a (add a a)).1
+  rwa [(h a a).2] at h1
+
+theorem absorptive_imp_second_idempotent :
+    Absorptive add mul → Binary.Idempotent mul := by
+  intro h a
+  have h1 := (h a (mul a a)).2
+  rwa [(h a a).1] at h1
+
+theorem left_distributive_and_second_associative_and_second_idempotent_imp_modular :
+    LeftDistributive add mul → Binary.Associative mul → Binary.Idempotent mul → Modular add mul := by
+  grind
+
 end rules.pair

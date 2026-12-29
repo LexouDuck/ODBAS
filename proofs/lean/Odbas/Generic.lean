@@ -111,6 +111,24 @@ theorem sub_not_leftAutodistributive (h : x ≠ 0) :
 theorem sub_not_rightAutodistributive (h : x ≠ 0) :
     ¬ RightAutodistributive ((· - ·) : G → G → G) :=
   fun d => h (by simpa using (d x 0 0).symm)
+theorem sub_uniquelyRegular : UniquelyRegular ((· - ·) : G → G → G) := fun a =>
+  ⟨-a, ⟨by simp, by simp⟩, fun y ⟨h, _⟩ => by simpa [sub_right_comm] using congrArg (- ·) h⟩
+theorem sub_not_powerAssociative (h : x + x ≠ 0) : ¬ PowerAssociative ((· - ·) : G → G → G) :=
+  fun p => h (by have : x - (x - x) = x - x - x := p x 0 1; simpa [eq_neg_iff_add_eq_zero] using this)
+theorem sub_not_moufang (h : x + x ≠ 0) : ¬ Moufang ((· - ·) : G → G → G) :=
+  fun p => h (by simpa using p x 0 0)
+theorem add_sub_not_modular (h : x + x ≠ 0) : ¬ Pair.Modular ((· + ·) : G → G → G) (· - ·) :=
+  fun p => h (by simpa [eq_neg_iff_add_eq_zero] using p 0 0 x)
+theorem add_sub_not_noZeroDivisors (h : x ≠ 0) :
+    ¬ Pair.NoZeroDivisors ((· + ·) : G → G → G) (· - ·) := fun ⟨z, n, d⟩ => by
+  obtain rfl : z = 0 := (zero_add z).symm.trans (n 0).1
+  exact (d x x (sub_self x)).elim h h
+theorem add_sub_not_leftDistributive (h : x ≠ 0) :
+    ¬ Pair.LeftDistributive ((· + ·) : G → G → G) (· - ·) :=
+  fun d => h (by simpa using d x 0 0)
+theorem add_sub_not_rightDistributive (h : x ≠ 0) :
+    ¬ Pair.RightDistributive ((· + ·) : G → G → G) (· - ·) :=
+  fun d => h (by simpa using d x 0 0)
 
 end Sub
 
@@ -118,12 +136,13 @@ end Sub
 and − on `Additive G`, so these lemmas are used with `(G := Additive ℚˣ)`. -/
 
 section Mul
-variable {R : Type*} [Ring R]
+-- not all of these need an associative multiplication, so that they also work for 𝕆 and 𝕊
+variable {R : Type*} [NonAssocRing R]
 
 theorem mul_closed : Closed ((· * ·) : R → R → R) := fun _ _ => ⟨_, rfl⟩
 theorem mul_wellDefined : WellDefined ((· * ·) : R → R → R) := by
   rintro a b c d rfl rfl; rfl
-theorem mul_associative : Associative ((· * ·) : R → R → R) := mul_assoc
+theorem mul_associative {R : Type*} [Ring R] : Associative ((· * ·) : R → R → R) := mul_assoc
 theorem mul_unital : Unital ((· * ·) : R → R → R) :=
   ⟨1, fun a => ⟨mul_one a, one_mul a⟩, fun e h => (mul_one e).symm.trans (h 1).2⟩
 theorem mul_absorbant : Absorbant ((· * ·) : R → R → R) :=
@@ -157,6 +176,13 @@ theorem mul_not_leftUnar [Nontrivial R] : ¬ LeftUnar ((· * ·) : R → R → R
   fun u => zero_ne_one (α := R) (by simpa using u 1 0 1)
 theorem mul_not_rightUnar [Nontrivial R] : ¬ RightUnar ((· * ·) : R → R → R) :=
   fun u => zero_ne_one (α := R) (by simpa using u 1 0 1)
+theorem mul_not_periodic [Nontrivial R] : ¬ Periodic ((· * ·) : R → R → R) := fun ⟨e, h, p⟩ => by
+  obtain ⟨n, hn⟩ := p 0
+  have z : power ((· * ·) : R → R → R) 0 n = 0 := by
+    induction n with
+    | zero => rfl
+    | succ => exact mul_zero _
+  exact zero_ne_one ((zero_mul 1).symm.trans ((z.symm.trans hn) ▸ (h 1).2))
 theorem mul_not_idempotent {x : R} (h : x * x ≠ x) : ¬ Idempotent ((· * ·) : R → R → R) :=
   fun i => h (i x)
 theorem mul_not_leftAutodistributive {x : R} (h : x * x ≠ x) :
@@ -181,6 +207,8 @@ theorem noZeroDivisors [_root_.NoZeroDivisors R] :
   ⟨0, fun a => ⟨add_zero a, zero_add a⟩, fun _ _ => mul_eq_zero.mp⟩
 theorem not_absorptive [Nontrivial R] : ¬ Absorptive ((· + ·) : R → R → R) (· * ·) :=
   fun h => one_ne_zero (α := R) (by simpa using (h 1 1).1)
+theorem mul_not_modular {x : R} (h : x * x ≠ x) : ¬ Pair.Modular ((· + ·) : R → R → R) (· * ·) :=
+  fun m => h (by simpa using m x 0 1)
 theorem not_anticommutative (h : (1 : R) + 1 ≠ 0) :
     ¬ Pair.Anticommutative ((· + ·) : R → R → R) (· * ·) := fun ⟨z, hz, ha⟩ => by
   have z0 : z = 0 := (zero_add z).symm.trans (hz 0).1
@@ -200,7 +228,7 @@ theorem not_noZeroDivisors {x y : R} (hx : x ≠ 0) (hy : y ≠ 0) (h : x * y = 
   have z0 : z = 0 := (zero_add z).symm.trans (hz 0).1
   subst z0
   exact (hd x y h).elim hx hy
-theorem not_nonZeroInversible {x y : R} (hx : x ≠ 0) (hy : y ≠ 0) (h : x * y = 0) :
+theorem not_nonZeroInversible {R : Type*} [Ring R] {x y : R} (hx : x ≠ 0) (hy : y ≠ 0) (h : x * y = 0) :
     ¬ NonZeroInversible ((· + ·) : R → R → R) (· * ·) := fun ⟨z, e, _, hz, he, hi⟩ => by
   have z0 : z = 0 := (add_zero z).symm.trans (hz 0).1
   have e1 : e = 1 := (mul_one e).symm.trans (he 1).1
@@ -212,6 +240,13 @@ theorem not_nonZeroInversible {x y : R} (hx : x ≠ 0) (hy : y ≠ 0) (h : x * y
 end Mul
 
 theorem mul_commutative {R : Type*} [CommRing R] : Commutative ((· * ·) : R → R → R) := mul_comm
+
+theorem mul_uniquelyRegular {K : Type*} [DivisionRing K] :
+    UniquelyRegular ((· * ·) : K → K → K) := fun a => by
+  rcases eq_or_ne a 0 with rfl | h
+  · exact ⟨0, ⟨by simp, by simp⟩, fun y ⟨_, g⟩ => by simpa using g.symm⟩
+  · refine ⟨a⁻¹, ⟨by simp [h], by simp [h]⟩, fun y ⟨g, _⟩ => ?_⟩
+    exact eq_inv_of_mul_eq_one_right (mul_right_cancel₀ h (g.trans (one_mul a).symm))
 
 theorem nonZeroInversible {K : Type*} [DivisionRing K] :
     NonZeroInversible ((· + ·) : K → K → K) (· * ·) :=

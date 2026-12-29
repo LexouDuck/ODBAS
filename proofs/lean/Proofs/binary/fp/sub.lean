@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Field.ZMod
+import Mathlib.Tactic.NormNum
 import Odbas.Generic
 
 /-! (𝔽ₚ, −) -/
@@ -85,5 +86,16 @@ theorem left_divisible : Binary.LeftDivisible ((· - ·) : ZMod p → ZMod p →
 
 theorem right_divisible : Binary.RightDivisible ((· - ·) : ZMod p → ZMod p → ZMod p) :=
   Generic.sub_rightDivisible
+
+theorem uniquely_regular : Binary.UniquelyRegular ((· - ·) : ZMod p → ZMod p → ZMod p) :=
+  Generic.sub_uniquelyRegular
+
+theorem power_associative :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Binary.PowerAssociative ((· - ·) : ZMod p → ZMod p → ZMod p) :=
+  fun h => absurd (h 3 1 0 1) (by decide)
+
+theorem moufang :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Binary.Moufang ((· - ·) : ZMod p → ZMod p → ZMod p) :=
+  fun h => absurd (h 3 1 0 0) (by decide)
 
 end binary.fp.sub

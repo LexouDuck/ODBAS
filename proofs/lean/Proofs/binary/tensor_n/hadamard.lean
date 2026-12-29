@@ -81,4 +81,11 @@ theorem right_autodistributive :
     ¬ Binary.RightAutodistributive ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
   Generic.mul_not_rightAutodistributive (R := (∀ k, Fin (i k)) → ℝ) (x := fun _ => 2) fun h => absurd (congrFun h fun _ => 0) (by norm_num)
 
+theorem regular :
+    Binary.Regular ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  fun a =>
+  ⟨fun i => (a i)⁻¹, funext fun i => by
+    show a i * (a i)⁻¹ * a i = a i
+    by_cases h : a i = 0 <;> simp [h]⟩
+
 end binary.tensor_n.hadamard

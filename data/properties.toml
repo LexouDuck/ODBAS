@@ -167,6 +167,13 @@ description = "Two elements that the same one is related to are related to each 
 definition = "(a ○ b) ∧ (a ○ c) ⇒ (b ○ c)"
 wikipedia = "Euclidean relation"
 
+[endorelation.difunctional]
+name = "difunctional"
+aliases = ["regular relation"]
+description = "If a and c have one thing in common, they have everything in common. Such a relation cuts S into classes on both sides, and links each class on the left with at most one on the right."
+definition = "(a ○ b) ∧ (c ○ b) ∧ (c ○ d) ⇒ (a ○ d)"
+wikipedia = "Heterogeneous relation"
+
 [endorelation.one-to-one]
 name = "one-to-one"
 description = "Each element is related to one at most, and each has one at most related to it."
@@ -220,6 +227,13 @@ wikipedia = "Bijection"
 name = "downward directed"
 description = "Any two elements have a common one that is related to both, such as a common divisor."
 definition = "∃(x ∈ S), (x ○ a) ∧ (x ○ b)"
+
+[endorelation.upward-directed]
+name = "upward directed"
+aliases = ["directed"]
+description = "Any two elements have one that comes after both."
+definition = "∃(x ∈ S), (a ○ x) ∧ (b ○ x)"
+wikipedia = "Directed set"
 
 [endorelation.upward-closure]
 name = "upward closure"
@@ -658,6 +672,20 @@ description = "As inversible, but the neutral element need only be neutral on on
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e = a⁻¹ ○ a"
 where = { e = "an element that is neutral on at least one side" }
 
+[binary.regular]
+name = "regular"
+aliases = ["von Neumann regular"]
+description = "Every element has a pseudo-inverse x, which undoes enough of a for a ○ x ○ a to be a again. There is no need for a neutral element: matrices that cannot be inverted have one too."
+definition = "∃(x ∈ S), (a ○ x) ○ a = a"
+wikipedia = "Regular semigroup"
+
+[binary.uniquely-regular]
+name = "uniquely regular"
+aliases = ["has unique pseudo-inverses"]
+description = "Every element has exactly one x such that each undoes the other: a ○ x ○ a = a, and x ○ a ○ x = x."
+definition = "∃!(x ∈ S), ((a ○ x) ○ a = a) ∧ ((x ○ a) ○ x = x)"
+wikipedia = "Inverse semigroup"
+
 [binary.cancellative]
 name = "cancellative"
 description = "What is common to two sides of an equation can be removed: from a + b = a + c follows b = c."
@@ -838,6 +866,22 @@ definition = "((a ○ a) ○ b = a ○ (a ○ b)) ∧ ((b ○ a) ○ a = b ○ (
 all_of = ["left-alternative", "right-alternative"]
 wikipedia = "Alternative algebra"
 
+[binary.power-associative]
+name = "power-associative"
+description = "The powers of an element do not depend on where the parentheses are: a ○ (a ○ a) = (a ○ a) ○ a, and so on. This is what gives aⁿ a meaning. It is much less than associative: only one element is involved."
+definition = "aᵐ ○ aⁿ = aᵐ⁺ⁿ"
+variables = "a"
+where = { "aⁿ" = "((a ○ a) ○ …) ○ a, with a written n times, for n ≥ 1" }
+wikipedia = "Power associativity"
+
+[binary.moufang]
+name = "Moufang"
+aliases = ["Moufang identity"]
+description = "A little less than associative, but enough for any two elements to be used without parentheses when there are inverses. The octonions, which are not associative, have it."
+definition = "a ○ (b ○ (a ○ c)) = ((a ○ b) ○ a) ○ c"
+wikipedia = "Moufang loop"
+note = "There are three more ways to write it, which are all the same thing for a loop."
+
 [binary.left-alternative]
 name = "left-alternative"
 description = "The parentheses do not matter when the first two elements are the same."
@@ -875,6 +919,12 @@ name = "jordan identity"
 description = "A weak form of associative, which the product (ab + ba) / 2 of matrices has. It comes from quantum mechanics."
 definition = "(a ○ b) ○ (a ○ a) = a ○ (b ○ (a ○ a))"
 wikipedia = "Jordan algebra"
+
+[binary.central]
+name = "central"
+description = "b can be found from a ○ b and b ○ c: they have b in the middle in common. For the pairs (x, y), (x, y) ○ (z, t) = (y, z) does it. A finite set needs a square number of elements for that."
+definition = "(a ○ b) ○ (b ○ c) = b"
+wikipedia = "Central groupoid"
 
 [binary.divisible]
 name = "divisible"
@@ -990,6 +1040,13 @@ description = "A loop where the order of a and b does not matter."
 definition = "loop ∧ commutative"
 all_of = ["loop", "commutative"]
 
+[binary.moufang-loop]
+name = "Moufang loop"
+description = "Almost a group: it is only associative as long as two elements at most are involved. The octonions without 0, for ×, are the most famous one that is not a group."
+definition = "loop ∧ Moufang"
+all_of = ["loop", "moufang"]
+wikipedia = "Moufang loop"
+
 [binary.semigroup]
 name = "semigroup"
 description = "An operation that is defined everywhere and where the parentheses do not matter."
@@ -1002,6 +1059,44 @@ name = "commutative semigroup"
 description = "A semigroup where the order of a and b does not matter."
 definition = "total ∧ associative ∧ commutative"
 all_of = ["semigroup", "commutative"]
+
+[binary.null-semigroup]
+name = "null semigroup"
+aliases = ["zero semigroup"]
+description = "Every result is the same element."
+definition = "semigroup ∧ unar"
+all_of = ["semigroup", "unar"]
+wikipedia = "Null semigroup"
+
+[binary.left-zero-semigroup]
+name = "left zero semigroup"
+aliases = ["left zero band"]
+description = "The result is always the element on the left."
+definition = "semigroup ∧ left-zero"
+all_of = ["semigroup", "left-zero"]
+wikipedia = "Null semigroup"
+
+[binary.right-zero-semigroup]
+name = "right zero semigroup"
+aliases = ["right zero band"]
+description = "The result is always the element on the right."
+definition = "semigroup ∧ right-zero"
+all_of = ["semigroup", "right-zero"]
+wikipedia = "Null semigroup"
+
+[binary.regular-semigroup]
+name = "regular semigroup"
+description = "A semigroup where every element has a pseudo-inverse: all functions from a set to itself, for instance."
+definition = "semigroup ∧ regular"
+all_of = ["semigroup", "regular"]
+wikipedia = "Regular semigroup"
+
+[binary.inverse-semigroup]
+name = "inverse semigroup"
+description = "A semigroup where every element has exactly one pseudo-inverse. They are to partial symmetries what groups are to symmetries."
+definition = "semigroup ∧ uniquely regular"
+all_of = ["semigroup", "uniquely-regular"]
+wikipedia = "Inverse semigroup"
 
 [binary.band]
 name = "band"
@@ -1062,6 +1157,21 @@ description = "A group where each element is its own inverse. It is always commu
 definition = "group ∧ unipotent"
 all_of = ["group", "unipotent"]
 wikipedia = "Elementary abelian group"
+
+[binary.rack]
+name = "rack"
+description = "Each element acts on all of them, as a symmetry which respects the operation itself. Racks and quandles are used to tell knots apart."
+definition = "total ∧ left-autodistributive ∧ right-divisible"
+all_of = ["magma", "left-autodistributive", "right-divisible"]
+wikipedia = "Racks and quandles"
+note = "The left racks. In the right ones, it is the element on the right that acts."
+
+[binary.quandle]
+name = "quandle"
+description = "A rack where each element leaves itself in place. In a group, a ○ b = a · b · a⁻¹ makes one."
+definition = "rack ∧ idempotent"
+all_of = ["rack", "idempotent"]
+wikipedia = "Racks and quandles"
 
 [nary.closed]
 name = "closed"
@@ -1132,6 +1242,12 @@ description = "Each operation undoes the other when the same element comes back,
 definition = "(a ⊕ (a ⊗ b) = a) ∧ (a ⊗ (a ⊕ b) = a)"
 wikipedia = "Absorption law"
 
+[pair.modular]
+name = "modular"
+description = "What is left of the distributive law when one of the elements is below another. Subspaces of a vector space have it, and are not distributive."
+definition = "a ⊗ (b ⊕ (a ⊗ c)) = (a ⊗ b) ⊕ (a ⊗ c)"
+wikipedia = "Modular lattice"
+
 [pair.annihilating]
 name = "annihilating"
 description = "The neutral element of ⊕ is absorbing for ⊗: 0 + a = a, and 0 × a = 0."
@@ -1199,6 +1315,21 @@ definition = "(S,⊕) commutative group ∧ (S,⊗) semigroup ∧ distributive"
 all_of = ["1.commutative-group", "2.semigroup", "distributive"]
 wikipedia = "Rng (algebra)"
 
+[pair.nonassociative-ring]
+name = "nonassociative ring"
+description = "A ring where multiplication does not have to be associative, nor to have a neutral element: the octonions, or vectors in space with the cross product."
+definition = "(S,⊕) commutative group ∧ (S,⊗) magma ∧ distributive"
+all_of = ["1.commutative-group", "2.magma", "distributive"]
+wikipedia = "Non-associative algebra"
+
+[pair.near-ring]
+name = "near-ring"
+description = "A ring where addition does not have to be commutative, and multiplication is distributive on one side only. Functions from a group to itself, with + and composition, are one."
+definition = "(S,⊕) group ∧ (S,⊗) semigroup ∧ right-distributive"
+all_of = ["1.group", "2.semigroup", "right-distributive"]
+wikipedia = "Near-ring"
+note = "A right near-ring. The left ones are left-distributive."
+
 [pair.ring]
 name = "ring"
 description = "Addition, subtraction and multiplication, with the usual rules, except that a ⊗ b may differ from b ⊗ a. The integers and square matrices are examples."
@@ -1262,6 +1393,13 @@ description = "A lattice with a least and a greatest element."
 definition = "lattice ∧ (S,⊕) unital ∧ (S,⊗) unital"
 all_of = ["lattice", "1.unital", "2.unital"]
 wikipedia = "Lattice (order)"
+
+[pair.modular-lattice]
+name = "modular lattice"
+description = "A lattice where ⊕ and ⊗ distribute over each other as soon as one of the elements is below another: more than a lattice, less than a distributive one."
+definition = "lattice ∧ modular"
+all_of = ["lattice", "modular"]
+wikipedia = "Modular lattice"
 
 [pair.distributive-lattice]
 name = "distributive lattice"

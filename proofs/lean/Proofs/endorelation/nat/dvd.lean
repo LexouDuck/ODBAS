@@ -62,6 +62,8 @@ theorem ferrers : ¬ Ferrers ((· ∣ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 2 2 3 3 (by decide) (by decide)) (by decide)
 theorem semitransitive : ¬ Semitransitive ((· ∣ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 2 2 2 3 (by decide) (by decide)) (by decide)
+theorem difunctional : ¬ Difunctional ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 0 1 1) (by decide)
 
 -- Not proved here, though the rules may settle it: left-quasi-reflexive, right-quasi-reflexive, quasi-transitive, well-founded, left-total, right-total, dense, comparable, has-increasing-pair, subsets-have-least
 

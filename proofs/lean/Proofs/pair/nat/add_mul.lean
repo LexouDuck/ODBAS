@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.Generic
 
 /-! (ℕ, +, ×) -/
 
@@ -22,5 +24,18 @@ theorem non_trivial : NonTrivial Nat.add Nat.mul :=
   ⟨0, 1, fun a => ⟨Nat.add_zero a, Nat.zero_add a⟩, fun a => ⟨Nat.mul_one a, Nat.one_mul a⟩, by decide⟩
 theorem no_zero_divisors : NoZeroDivisors Nat.add Nat.mul :=
   ⟨0, fun a => ⟨Nat.add_zero a, Nat.zero_add a⟩, fun _ _ => Nat.mul_eq_zero.mp⟩
+
+theorem modular : ¬ Pair.Modular Nat.add Nat.mul := fun h => absurd (h 2 0 1) (by decide)
+
+theorem anticommutative : ¬ Pair.Anticommutative Nat.add Nat.mul := fun ⟨z, h, g⟩ => by
+  have h0 : z + 0 = 0 := (h 0).2
+  have h1 : 1 * 1 + 1 * 1 = z := g 1 1
+  omega
+
+theorem complemented : ¬ Pair.Complemented Nat.add Nat.mul := fun ⟨z, e, _, he, h⟩ => by
+  have e1 : 1 * e = 1 := (he 1).1
+  obtain ⟨b, h1, _⟩ := h 2
+  have : 2 + b = e := h1
+  omega
 
 end pair.nat.add_mul

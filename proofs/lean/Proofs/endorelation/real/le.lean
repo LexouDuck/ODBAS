@@ -1,6 +1,7 @@
 import Mathlib.Basic.Real.Basic
-import Odbas.Orders
+import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Orders
 
 /-! (ℝ, ≤) -/
 
@@ -25,5 +26,8 @@ theorem has_greatest : ¬ Endorelation.HasGreatest ((· ≤ ·) : ℝ → ℝ �
 
 theorem subsets_have_least : ¬ Endorelation.SubsetsHaveLeast ((· ≤ ·) : ℝ → ℝ → Prop) :=
   Orders.le_not_subsetsHaveLeast
+
+theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair ((· ≤ ·) : ℝ → ℝ → Prop) :=
+  Orders.le_not_hasIncreasingPair
 
 end endorelation.real.le

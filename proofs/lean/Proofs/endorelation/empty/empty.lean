@@ -42,6 +42,12 @@ theorem has_greatest : ¬ HasGreatest Odbas.Empty.rel := by decide
 theorem subsets_have_least : SubsetsHaveLeast Odbas.Empty.rel := by intros; grind
 theorem ferrers : Ferrers Odbas.Empty.rel := by decide
 theorem semitransitive : Semitransitive Odbas.Empty.rel := by decide
+theorem difunctional : Difunctional Odbas.Empty.rel := by decide
+theorem upward_directed : UpwardDirected Odbas.Empty.rel := by decide
+theorem well_founded : Endorelation.WellFounded Odbas.Empty.rel := by intros; grind
+
+theorem has_increasing_pair : Endorelation.HasIncreasingPair Odbas.Empty.rel :=
+  fun x => nomatch x 0
 
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair
 

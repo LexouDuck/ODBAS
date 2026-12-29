@@ -1,5 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
 
 /-! (ℝ, +) -/
@@ -52,5 +53,10 @@ theorem conservative : ¬ Binary.Conservative ((· + ·) : ℝ → ℝ → ℝ) 
 theorem periodic : ¬ Binary.Periodic ((· + ·) : ℝ → ℝ → ℝ) :=
   Generic.add_not_periodic (x := 1) fun n => by
     rw [nsmul_eq_mul, mul_one]; exact Nat.cast_ne_zero.mpr n.succ_ne_zero
+
+theorem central : ¬ Binary.Central ((· + ·) : ℝ → ℝ → ℝ) :=
+  fun h => absurd (h 0 0 1) (by norm_num)
+
+theorem moufang : Binary.Moufang ((· + ·) : ℝ → ℝ → ℝ) := by (repeat intro); beta_reduce; ring
 
 end binary.real.add

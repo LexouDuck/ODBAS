@@ -53,4 +53,9 @@ theorem periodic : ¬ Binary.Periodic ((· + ·) : ℂ → ℂ → ℂ) :=
   Generic.add_not_periodic (x := 1) fun n => by
     rw [nsmul_eq_mul, mul_one]; exact Nat.cast_ne_zero.mpr n.succ_ne_zero
 
+theorem central : ¬ Binary.Central ((· + ·) : ℂ → ℂ → ℂ) :=
+  fun h => absurd (h 0 0 1) (by norm_num)
+
+theorem moufang : Binary.Moufang ((· + ·) : ℂ → ℂ → ℂ) := by (repeat intro); beta_reduce; ring
+
 end binary.complex.add

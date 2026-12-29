@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Field.ZMod
+import Mathlib.Tactic.NormNum
 import Odbas.Generic
 
 /-! (𝔽_q, ×) -/
@@ -55,5 +56,8 @@ theorem left_autodistributive :
 theorem right_autodistributive :
     ¬ ∀ (F : Type) [Field F] [Finite F], Binary.RightAutodistributive ((· * ·) : F → F → F) :=
   fun h => absurd (@h (ZMod 3) (@ZMod.instField 3 ⟨by decide⟩) inferInstance) (by decide)
+
+theorem uniquely_regular : Binary.UniquelyRegular ((· * ·) : F → F → F) :=
+  Generic.mul_uniquelyRegular
 
 end binary.fq.mul

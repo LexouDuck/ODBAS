@@ -1,8 +1,8 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic.NormNum
-import Odbas.Matrices
 import Odbas.Generic
+import Odbas.Matrices
 
 /-! (ℝ^{n×n}, ⊙) -/
 
@@ -82,5 +82,12 @@ theorem left_autodistributive :
 theorem right_autodistributive :
     ¬ Binary.RightAutodistributive (Odbas.Matrices.hadamard : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) :=
   Generic.mul_not_rightAutodistributive (R := Fin n → Fin n → ℝ) (x := fun _ _ => 2) fun h => absurd (congrFun (congrFun h 0) 0) (by norm_num)
+
+theorem regular :
+    Binary.Regular (Odbas.Matrices.hadamard : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) :=
+  fun a =>
+  ⟨Matrix.of fun i j => (a i j)⁻¹, funext fun i => funext fun j => by
+    show a i j * (a i j)⁻¹ * a i j = a i j
+    by_cases h : a i j = 0 <;> simp [h]⟩
 
 end binary.square_matrix.hadamard

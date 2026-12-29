@@ -41,6 +41,9 @@ theorem has_least : ¬ HasLeast (Odbas.rel Odbas.Bool.nimp) := by decide
 theorem has_greatest : ¬ HasGreatest (Odbas.rel Odbas.Bool.nimp) := by decide
 theorem ferrers : Ferrers (Odbas.rel Odbas.Bool.nimp) := by decide
 theorem semitransitive : Semitransitive (Odbas.rel Odbas.Bool.nimp) := by decide
+theorem difunctional : Difunctional (Odbas.rel Odbas.Bool.nimp) := by decide
+theorem upward_directed : ¬ UpwardDirected (Odbas.rel Odbas.Bool.nimp) := by decide
+theorem well_founded : Endorelation.WellFounded (Odbas.rel Odbas.Bool.nimp) := by intros; grind
 
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair, subsets-have-least
 

@@ -31,4 +31,6 @@ theorem anticommutative : ¬ Pair.Anticommutative Int.add Int.mul :=
 theorem complemented : ¬ Pair.Complemented Int.add Int.mul :=
   Generic.not_complemented (by norm_num)
 
+theorem modular : ¬ Pair.Modular Int.add Int.mul := fun h => absurd (h 2 0 1) (by decide)
+
 end pair.int.add_mul

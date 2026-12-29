@@ -82,4 +82,16 @@ theorem right_zero : ¬ Binary.RightZero ((· - ·) : ℂ → ℂ → ℂ) :=
 theorem conservative : ¬ Binary.Conservative ((· - ·) : ℂ → ℂ → ℂ) :=
   fun h => absurd (h 0 1) (by norm_num)
 
+theorem uniquely_regular : Binary.UniquelyRegular ((· - ·) : ℂ → ℂ → ℂ) :=
+  Generic.sub_uniquelyRegular
+
+theorem power_associative : ¬ Binary.PowerAssociative ((· - ·) : ℂ → ℂ → ℂ) :=
+  Generic.sub_not_powerAssociative (x := 1) (by norm_num)
+
+theorem moufang : ¬ Binary.Moufang ((· - ·) : ℂ → ℂ → ℂ) :=
+  Generic.sub_not_moufang (x := 1) (by norm_num)
+
+theorem central : ¬ Binary.Central ((· - ·) : ℂ → ℂ → ℂ) :=
+  fun h => absurd (h 0 0 1) (by norm_num)
+
 end binary.complex.sub

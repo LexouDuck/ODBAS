@@ -50,6 +50,25 @@ theorem ferrers : ¬ Ferrers ((· = ·) : Int → Int → Prop) :=
   fun h => absurd (h 0 0 1 1) (by decide)
 theorem semitransitive : ¬ Semitransitive ((· = ·) : Int → Int → Prop) :=
   fun h => absurd (h 0 0 0 1) (by decide)
+theorem difunctional : Difunctional ((· = ·) : Int → Int → Prop) := by intros; grind
+
+theorem downward_directed : ¬ Endorelation.DownwardDirected ((· = ·) : Int → Int → Prop) :=
+  fun h => by obtain ⟨x, h0, h1⟩ := h 0 1; omega
+
+theorem upward_directed : ¬ Endorelation.UpwardDirected ((· = ·) : Int → Int → Prop) :=
+  fun h => by obtain ⟨x, h0, h1⟩ := h 0 1; omega
+
+theorem has_least : ¬ Endorelation.HasLeast ((· = ·) : Int → Int → Prop) :=
+  fun ⟨m, h⟩ => by have := h 0; have := h 1; omega
+
+theorem has_greatest : ¬ Endorelation.HasGreatest ((· = ·) : Int → Int → Prop) :=
+  fun ⟨m, h⟩ => by have := h 0; have := h 1; omega
+
+theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair ((· = ·) : Int → Int → Prop) :=
+  fun h => by
+  obtain ⟨i, j, l, e⟩ := h Int.ofNat
+  have : (i : Int) = j := e
+  omega
 
 -- Not proved here, though the rules may settle it: well-founded, downward-directed, has-increasing-pair, has-least, has-greatest, subsets-have-least
 

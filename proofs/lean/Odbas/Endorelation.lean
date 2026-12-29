@@ -36,6 +36,8 @@ abbrev RightUnique : Prop := ∀ a b c, R a b → R a c → b = c
 abbrev LeftEuclidean : Prop := ∀ a b c, R b a → R c a → R b c
 abbrev RightEuclidean : Prop := ∀ a b c, R a b → R a c → R b c
 abbrev DownwardDirected : Prop := ∀ a b, ∃ x, R x a ∧ R x b
+abbrev UpwardDirected : Prop := ∀ a b, ∃ x, R a x ∧ R b x
+abbrev Difunctional : Prop := ∀ a b c d, R a b → R c b → R c d → R a d
 abbrev Dense : Prop := ∀ a b, R a b → ∃ x, R a x ∧ R x b
 abbrev Complete : Prop := ∀ a b, a ≠ b → R a b ∨ R b a
 abbrev Comparable : Prop := ∀ a b, R a b ∨ R b a

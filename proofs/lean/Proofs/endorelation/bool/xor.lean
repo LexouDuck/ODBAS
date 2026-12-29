@@ -41,6 +41,8 @@ theorem has_least : ¬ HasLeast (Odbas.rel Bool.xor) := by decide
 theorem has_greatest : ¬ HasGreatest (Odbas.rel Bool.xor) := by decide
 theorem ferrers : ¬ Ferrers (Odbas.rel Bool.xor) := by decide
 theorem semitransitive : ¬ Semitransitive (Odbas.rel Bool.xor) := by decide
+theorem difunctional : Difunctional (Odbas.rel Bool.xor) := by decide
+theorem upward_directed : ¬ UpwardDirected (Odbas.rel Bool.xor) := by decide
 
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair, subsets-have-least
 

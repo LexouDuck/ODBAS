@@ -31,4 +31,7 @@ theorem anticommutative : ¬ Pair.Anticommutative ((· + ·) : ℂ → ℂ → �
 theorem complemented : ¬ Pair.Complemented ((· + ·) : ℂ → ℂ → ℂ) (· * ·) :=
   Generic.not_complemented (by norm_num)
 
+theorem modular : ¬ Pair.Modular ((· + ·) : ℂ → ℂ → ℂ) (· * ·) :=
+  Generic.mul_not_modular (x := 2) (by norm_num)
+
 end pair.complex.add_mul

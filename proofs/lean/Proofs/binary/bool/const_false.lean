@@ -44,5 +44,10 @@ theorem right_divisible : ¬ RightDivisible Odbas.Bool.constFalse := by decide
 theorem left_zero : ¬ LeftZero Odbas.Bool.constFalse := by decide
 theorem right_zero : ¬ RightZero Odbas.Bool.constFalse := by decide
 theorem conservative : ¬ Conservative Odbas.Bool.constFalse := by decide
+theorem central : ¬ Central Odbas.Bool.constFalse := by decide
+theorem regular : ¬ Regular Odbas.Bool.constFalse := by decide
+theorem uniquely_regular : ¬ UniquelyRegular Odbas.Bool.constFalse := by decide
+theorem power_associative : PowerAssociative Odbas.Bool.constFalse := by intros; grind
+theorem moufang : Moufang Odbas.Bool.constFalse := by decide
 
 end binary.bool.const_false

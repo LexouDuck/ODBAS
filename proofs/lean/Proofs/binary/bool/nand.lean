@@ -44,5 +44,12 @@ theorem right_divisible : ¬ RightDivisible Odbas.Bool.nand := by decide
 theorem left_zero : ¬ LeftZero Odbas.Bool.nand := by decide
 theorem right_zero : ¬ RightZero Odbas.Bool.nand := by decide
 theorem conservative : ¬ Conservative Odbas.Bool.nand := by decide
+theorem central : ¬ Central Odbas.Bool.nand := by decide
+theorem regular : ¬ Regular Odbas.Bool.nand := by decide
+theorem uniquely_regular : ¬ UniquelyRegular Odbas.Bool.nand := by decide
+theorem moufang : ¬ Moufang Odbas.Bool.nand := by decide
+
+theorem power_associative : ¬ Binary.PowerAssociative Odbas.Bool.nand :=
+  fun h => absurd (h true 1 1) (by decide)
 
 end binary.bool.nand

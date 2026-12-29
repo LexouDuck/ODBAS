@@ -279,6 +279,19 @@ theorem oblique_cotrans (a b c : Line 0) (ab : ¬ Oblique a b) (bc : ¬ Oblique 
       have : a.dot c * a.dot c = 1 := by rw [this]; linear_combination b.dot c * b.dot c * p + q
       linarith
 
+/-- In the Euclidean plane, what is at a right angle to one of two parallels is to the other. -/
+theorem perp_difunctional (a b c d : Line 0) (ab : Perpendicular a b) (cb : Perpendicular c b)
+    (cd : Perpendicular c d) : Perpendicular a d := by
+  have hb := b.unit; have hc := c.unit
+  simp only [Perpendicular, dot, zero_mul, add_zero] at *
+  have size : (c.x * b.y - c.y * b.x) * (c.x * b.y - c.y * b.x) = 1 := by
+    linear_combination (c.x * c.x + c.y * c.y) * hb + hc - (c.x * b.x + c.y * b.y) * cb
+  have : (c.x * b.y - c.y * b.x) * (a.x * d.x + a.y * d.y) = 0 := by
+    linear_combination -((c.x * b.y - c.y * b.x) * (a.x * d.x + a.y * d.y) - (a.x * b.y - a.y * b.x) * (c.x * d.x + c.y * d.y)) * hb
+      + (c.x * b.y - c.y * b.x) * (b.x * d.x + b.y * d.y) * ab - (a.x * b.y - a.y * b.x) * (b.x * d.x + b.y * d.y) * cb
+      + (a.x * b.y - a.y * b.x) * cd
+  exact (mul_eq_zero.mp this).resolve_left fun z => by rw [z, zero_mul] at size; exact zero_ne_one size
+
 /-! ### The elliptic plane -/
 
 /-- Without a direction, a line of the elliptic plane is parallel to itself only. -/

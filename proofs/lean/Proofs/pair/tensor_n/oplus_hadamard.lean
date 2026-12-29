@@ -59,4 +59,8 @@ theorem no_zero_divisors :
       ext j; show ![1, 0] (j 0) * ![0, 1] (j 0) = (0 : ℝ)
       generalize j 0 = i; fin_cases i <;> simp) (h 1 (fun _ => 2))
 
+theorem modular :
+    ¬ Pair.Modular ((· + ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) (· * ·) :=
+  Generic.mul_not_modular (R := (∀ k, Fin (i k)) → ℝ) (x := fun _ => 2) fun h => absurd (congrFun h fun _ => 0) (by norm_num)
+
 end pair.tensor_n.oplus_hadamard

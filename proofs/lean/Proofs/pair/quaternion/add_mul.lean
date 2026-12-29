@@ -44,4 +44,7 @@ theorem complemented :
     ¬ Pair.Complemented ((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) (· * ·) :=
   Generic.not_complemented fun h => absurd (congrArg QuaternionAlgebra.re h) (by norm_num)
 
+theorem modular : ¬ Pair.Modular ((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) (· * ·) :=
+  Generic.mul_not_modular (x := 2) fun h => absurd (congrArg QuaternionAlgebra.re h) (by norm_num)
+
 end pair.quaternion.add_mul
