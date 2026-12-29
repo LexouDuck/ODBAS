@@ -5,7 +5,7 @@ import { Curve } from "../curve";
 import { CayleyTable, Graph, TruthTable } from "../figure";
 import { Surface } from "../surface";
 import { SeeAlsoAlgebra } from "../seealso";
-import { algebraHref, Aliases, article, EvidenceTag, indices, Loading, lower, Mark, Missing, Sym, Wikipedia } from "../ui";
+import { algebraHref, Aliases, article, Code, EvidenceTag, indices, Loading, lower, Mark, Missing, Sym, Wikipedia } from "../ui";
 
 interface Head {
 	id: number;
@@ -45,7 +45,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 		`SELECT o.slug, o.kind, o.name, o.symbol, o.description, o.wikipedia FROM algebra a JOIN algebra_operation ao ON ao.algebra_id = a.id
 		 JOIN operation o ON o.id = ao.operation_id WHERE a.slug = ? ORDER BY ao.position`, [slug]);
 	const expressions = useQuery<{ language: Language; expression: string }>(
-		"SELECT e.language, e.expression FROM algebra a JOIN algebra_expression e ON e.algebra_id = a.id WHERE a.slug = ?", [slug]);
+		"SELECT e.language, e.expression FROM algebra a JOIN algebra_expression e ON e.algebra_id = a.id WHERE a.slug = ? ORDER BY e.language = 'lean' DESC, e.language", [slug]);
 	const rows = useQuery<Row>(
 		`SELECT p.id, p.slug, p.name, p.kind, ${ALIASES}, p.composite, x.status, x.evidence, x.detail
 		 FROM algebra a JOIN property p ON p.kind = a.kind LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
@@ -97,9 +97,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 			{expressions.length > 0 && (
 				<section>
 					<h2>In proofs</h2>
-					<dl className="expressions">
-						{expressions.map((e) => <div key={e.language}><dt>{LANGUAGE[e.language]}</dt><dd><code>{e.expression}</code></dd></div>)}
-					</dl>
+					{expressions.map((e) => <div key={e.language}><h3>{LANGUAGE[e.language]}</h3><Code source={e.expression} language={e.language} /></div>)}
 				</section>
 			)}
 			<SeeAlsoAlgebra slug={slug} structure={head.structure_symbol} />
