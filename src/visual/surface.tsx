@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Controls, useGestures } from "./gestures";
 import type { Kind } from "../model";
 import { plain } from "../notation";
 import { label, multiples, round } from "./plane";
 
 // A binary operation on numbers, seen from the side: a and b on the floor, and the result as the
-// height. It is a surface, or a point for each pair when the numbers are whole.
+// height. It is a surface, or a point for each pair when the numbers are whole. The higher, the
+// darker, unless the shade is used to show something else.
 
 const gcd = (a: number, b: number): number => b ? gcd(b, a % b) : Math.abs(a);
 const root = (a: number, b: number) => a < 0 && Math.abs(b % 2) === 1 ? -((-a) ** (1 / b)) : a ** (1 / b);
@@ -29,7 +30,7 @@ const FUNCTIONS: Record<string, (a: number, b: number) => number> = {
 	lcm: (a, b) => a && b ? Math.abs(a * b) / gcd(a, b) : 0,
 };
 
-interface Numbers { whole?: boolean; min: number; max: number; zero?: false }
+export interface Numbers { whole?: boolean; min: number; max: number; zero?: false }
 
 // by the slug of the structure, in data/structures.toml. On ℚ, ^ and √ are only defined here and
 // there, which cannot be drawn.
@@ -50,17 +51,25 @@ const NUMBERS: Record<string, Numbers> = {
 	"interval-11": { min: -1, max: 1 },
 };
 
+const STEPS = 30;
+
+/** The first round number that is not below x: finer than for the marks of an axis. */
+const near = (x: number) => { const unit = round(x) / 10; return Math.ceil(x / unit - 1e-9) * unit; };
+
 type Point = [a: number, b: number, height: number]; // each from −1 to 1 when it is in the box
-interface Shape { points: Point[]; height: number }
-interface Scene { from: number; to: number; low: number; high: number; shapes: Shape[] }
+interface Shape { points: Point[]; shade: number } // from −1 to 1 too
+interface Scene { from: number; to: number; low: number; high: number; limit: number; shapes: Shape[] }
+
+/** What the shade shows, from −limit to limit. */
+export interface Tone { of: (a: number, b: number) => number; name: string; limit?: number; ends?: [low: string, high: string] }
 
 /** What there is to see for a and b up to `range`. */
-function build(f: (a: number, b: number) => number, numbers: Numbers, range: number): Scene {
+function build(f: (a: number, b: number) => number, numbers: Numbers, range: number, tone?: Tone): Scene {
 	const from = Math.max(-range, numbers.min), to = Math.min(range, numbers.max);
 	const { whole } = numbers;
 	const inside = (x: number) => Number.isFinite(x) && (!whole || Math.abs(x - Math.round(x)) < 1e-9)
 		&& x >= numbers.min && x <= numbers.max && (numbers.zero !== false || x !== 0);
-	const axis = whole ? multiples(1, from, to).filter(inside) : Array.from({ length: 31 }, (_, i) => from + (to - from) * i / 30);
+	const axis = whole ? multiples(1, from, to).filter(inside) : Array.from({ length: STEPS + 1 }, (_, i) => from + (to - from) * i / STEPS);
 	// off the grid, where many operations jump or have no value
 	const hair = whole ? 0 : (to - from) * 1e-6;
 	const value = (a: number, b: number) => f(a + hair, b + hair * 2);
@@ -73,14 +82,17 @@ function build(f: (a: number, b: number) => number, numbers: Numbers, range: num
 	const mark = Math.max(round((Math.max(most, 0) - Math.min(least, 0) || 1) / 6), whole ? 1 : 0);
 	const low = Math.floor(Math.min(least, 0) / mark + 1e-6) * mark, high = Math.ceil(Math.max(most, 0) / mark - 1e-6) * mark;
 
+	// what is shown by the shade is often as large, but for a few places
+	const tones = tone && !tone.limit ? axis.flatMap((a) => axis.map((b) => Math.abs(tone.of(a + hair, b + hair * 2)))).filter(Number.isFinite).sort((x, y) => x - y) : [];
+	const usualTone = tones[Math.round(0.92 * (tones.length - 1))] ?? 0, limit = tone?.limit ?? (usualTone > 1e-9 ? near(usualTone) : 0);
 	const across = (x: number) => 2 * (x - from) / (to - from) - 1, up = (x: number) => 2 * (x - low) / (high - low) - 1;
 	const shapes: Shape[] = [];
 	if (whole) {
 		for (const a of axis) for (const b of axis) {
 			const y = value(a, b);
-			if (inside(y) && y >= low && y <= high) shapes.push({ points: [[across(a), across(b), up(y)], [across(a), across(b), up(0)]], height: up(y) });
+			if (inside(y) && y >= low && y <= high) shapes.push({ points: [[across(a), across(b), up(y)], [across(a), across(b), up(0)]], shade: up(y) });
 		}
-		return { from, to, low, high, shapes };
+		return { from, to, low, high, limit, shapes };
 	}
 	/** Whether the results jump between two places: they stay as far apart however near one looks. */
 	const jumps = (a0: number, b0: number, a1: number, b1: number) => {
@@ -105,11 +117,14 @@ function build(f: (a: number, b: number) => number, numbers: Numbers, range: num
 		}
 		let points = corners.map(([a, b], i): Point => [across(a), across(b), up(heights[i])]);
 		points = cut(cut(points, 1), -1);
-		if (points.length > 2) shapes.push({ points, height: points.reduce((sum, p) => sum + p[2], 0) / points.length });
+		if (points.length < 3) return;
+		// in the middle of the patch, as there may be a jump along its edge
+		const shade = limit ? tone!.of(a0 + size / 2, b0 + size / 2) / limit : points.reduce((sum, p) => sum + p[2], 0) / points.length;
+		shapes.push({ points, shade: Number.isFinite(shade) ? Math.min(Math.max(shade, -1), 1) : 0 });
 	};
-	const size = (to - from) / 30;
+	const size = (to - from) / STEPS;
 	for (const a of axis.slice(0, -1)) for (const b of axis.slice(0, -1)) patch(a, b, size, 2);
-	return { from, to, low, high, shapes };
+	return { from, to, low, high, limit, shapes };
 }
 
 /** What is left of a polygon under the top of the box (side 1), or above its bottom (side −1). */
@@ -123,7 +138,7 @@ function cut(points: Point[], side: 1 | -1): Point[] {
 
 interface View { turn: number; tilt: number; range: number }
 
-function draw(canvas: HTMLCanvasElement, scene: Scene, view: View, whole: boolean, name: string) {
+function draw(canvas: HTMLCanvasElement, scene: Scene, view: View, whole: boolean, names: string[], tone?: Tone) {
 	const ctx = canvas.getContext("2d")!;
 	const { width, height } = canvas.getBoundingClientRect(), dots = devicePixelRatio || 1;
 	canvas.width = width * dots;
@@ -131,8 +146,13 @@ function draw(canvas: HTMLCanvasElement, scene: Scene, view: View, whole: boolea
 	ctx.scale(dots, dots);
 	const style = getComputedStyle(canvas), color = (variable: string) => style.getPropertyValue(variable).trim();
 	const rgb = (variable: string) => color(variable).match(/[0-9a-f]{1,2}/gi)!.slice(0, 3).map((x) => parseInt(x.padEnd(2, x), 16));
-	const pale = rgb("--rule"), strong = rgb("--link");
-	const shade = (h: number) => `rgb(${pale.map((c, i) => Math.round(c + (strong[i] - c) * (0.15 + 0.425 * (h + 1)))).join()})`;
+	// a shade that has something to say of its own goes further, from almost white to almost black
+	const stops = (tone && scene.limit ? ["--tint", "--link", "--ink"] : ["--rule", "--link"]).map(rgb);
+	const shade = (h: number) => {
+		const place = (tone && scene.limit ? Math.max(h, -1) + 1 : 0.3 + 0.85 * (h + 1)) / 2 * (stops.length - 1);
+		const i = Math.min(Math.floor(place), stops.length - 2);
+		return `rgb(${stops[i].map((c, j) => Math.round(c + (stops[i + 1][j] - c) * (place - i))).join()})`;
+	};
 
 	const scale = Math.min(width / 3.4, height / 3.15), sin = Math.sin(view.turn), cos = Math.cos(view.turn), rise = Math.cos(view.tilt), fall = Math.sin(view.tilt);
 	const away = ([a, b]: Point) => a * sin + b * cos;
@@ -145,7 +165,7 @@ function draw(canvas: HTMLCanvasElement, scene: Scene, view: View, whole: boolea
 
 	// the floor and the two walls at the back, with the marks of the axes
 	const backA = sin >= 0 ? 1 : -1, backB = cos >= 0 ? 1 : -1;
-	const { from, to, low, high } = scene, along = round((to - from) / 5), upward = Math.max(round((high - low) / 5), whole ? 1 : 0);
+	const { from, to, low, high, limit } = scene, along = round((to - from) / 5), upward = Math.max(round((high - low) / 5), whole ? 1 : 0);
 	const marks = multiples(whole ? Math.max(along, 1) : along, from, to), levels = multiples(upward, low, high);
 	const across = (x: number) => 2 * (x - from) / (to - from) - 1, up = (x: number) => 2 * (x - low) / (high - low) - 1;
 	ctx.lineWidth = 1;
@@ -177,15 +197,15 @@ function draw(canvas: HTMLCanvasElement, scene: Scene, view: View, whole: boolea
 			ctx.stroke();
 			ctx.beginPath();
 			ctx.arc(x, y, size, 0, 2 * Math.PI);
-			ctx.fillStyle = shade(shape.height);
+			ctx.fillStyle = shade(shape.shade);
 			ctx.fill();
 			ctx.strokeStyle = color("--page");
 			ctx.stroke();
 		} else {
 			ctx.closePath();
-			ctx.fillStyle = shade(shape.height);
+			ctx.fillStyle = shade(shape.shade);
 			ctx.fill();
-			ctx.strokeStyle = shade(shape.height - 0.35);
+			ctx.strokeStyle = shade(shape.shade - 0.35);
 			ctx.lineWidth = 0.75;
 			ctx.stroke();
 		}
@@ -217,7 +237,20 @@ function draw(canvas: HTMLCanvasElement, scene: Scene, view: View, whole: boolea
 	write("b", [-backA * 1.35, 0, -1], "--ink");
 	ctx.textAlign = "left";
 	ctx.fillStyle = color("--ink");
-	ctx.fillText(name, 10, 16);
+	names.forEach((name, i) => ctx.fillText(name, 10, 16 + 19 * i));
+	if (!tone || !limit) return;
+	// which shade is what
+	const bar = 72, left = width - bar - 26, ends = tone.ends ?? [`−${+limit.toPrecision(3)}`, `${+limit.toPrecision(3)}`];
+	ctx.textAlign = "center";
+	ctx.fillText(tone.name, Math.min(left + bar / 2, width - 8 - ctx.measureText(tone.name).width / 2), 16);
+	for (let x = 0; x < bar; x++) {
+		ctx.fillStyle = shade(2 * x / (bar - 1) - 1);
+		ctx.fillRect(left + x, 28, 1.5, 10);
+	}
+	ctx.font = `12px ${style.getPropertyValue("--serif")}`;
+	ctx.fillStyle = color("--soft");
+	ctx.fillText(ends[0], left, 47);
+	ctx.fillText(ends[1], left + bar, 47);
 }
 
 /** Nothing for operations on something else than numbers. */
@@ -229,7 +262,14 @@ export function Surface({ kind, structure, operation, symbol }: { kind: Kind; st
 }
 
 /** At first, a and b go up to `reach`. */
-function Plot({ f, numbers, name, reach }: { f: (a: number, b: number) => number; numbers: Numbers; name: string; reach: number }) {
+export function Plot({ f, numbers, name, axes, tone, reach, children }: {
+	f: (a: number, b: number) => number; numbers: Numbers; name: string; reach: number;
+	/** What a and b are, if it has to be said. */
+	axes?: string;
+	tone?: Tone;
+	/** More controls. */
+	children?: ReactNode;
+}) {
 	const whole = numbers.whole ?? false, bounded = numbers.max < Infinity;
 	const [start] = useState<View>({ turn: 0.6, tilt: 0.45, range: bounded ? numbers.max : numbers.min >= 0 && whole ? 10 : reach });
 	const [view, setView] = useState(start);
@@ -242,8 +282,8 @@ function Plot({ f, numbers, name, reach }: { f: (a: number, b: number) => number
 		reset: () => setView(start),
 	});
 	const range = whole ? Math.round(view.range) : view.range;
-	const scene = useMemo(() => build(f, numbers, range), [f, numbers, range]);
-	useEffect(() => draw(canvas.current!, scene, view, whole, name), [scene, view, whole, name, redraw]);
+	const scene = useMemo(() => build(f, numbers, range, tone), [f, numbers, range, tone]);
+	useEffect(() => draw(canvas.current!, scene, view, whole, axes ? [axes, name] : [name], tone), [scene, view, whole, name, axes, tone, redraw]);
 	useEffect(() => {
 		const again = () => setRedraw((n) => n + 1);
 		const size = new ResizeObserver(again), dark = matchMedia("(prefers-color-scheme: dark)");
@@ -255,8 +295,8 @@ function Plot({ f, numbers, name, reach }: { f: (a: number, b: number) => number
 	return (
 		<figure className="plot">
 			<canvas ref={canvas} role="img" tabIndex={0} {...gestures}
-				aria-label={`${whole ? "Points" : "Surface"} whose height is ${name}, for a and b from ${label(scene.from, 1)} to ${label(scene.to, 1)}`} />
-			<Controls zoom={zoom} reset={view === start ? undefined : () => setView(start)} verb="turn" />
+				aria-label={`${whole ? "Points" : "Surface"} whose height is ${name.replace("height: ", "")}${tone ? `, and whose shade is ${tone.name}` : ""}, for a and b from ${label(scene.from, 1)} to ${label(scene.to, 1)}`} />
+			<Controls zoom={zoom} reset={view === start ? undefined : () => setView(start)} verb="turn">{children}</Controls>
 		</figure>
 	);
 }

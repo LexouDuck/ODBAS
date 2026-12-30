@@ -1,5 +1,6 @@
 import type { Kind } from "../model";
 import { plain } from "../notation";
+import { gamma } from "./complex";
 import { HEIGHT, Plane, WIDTH, type Seen, type View } from "./plane";
 
 /** ∫ from 0 to x of the bell curve, by Simpson's rule. */
@@ -8,14 +9,6 @@ function erf(x: number): number {
 	let sum = bell(0) + bell(x);
 	for (let i = 1; i < steps; i++) sum += (i % 2 ? 4 : 2) * bell(i * h);
 	return sum * h / 3 * 2 / Math.sqrt(Math.PI);
-}
-
-/** Lanczos approximation. */
-function gamma(x: number): number {
-	if (x < 0.5) return Math.PI / (Math.sin(Math.PI * x) * gamma(1 - x));
-	const c = [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
-	const t = x + 6.5, sum = c.reduce((s, value, i) => s + value / (x + i), 0.99999999999980993);
-	return Math.sqrt(2 * Math.PI) * t ** (x - 0.5) * Math.exp(-t) * sum;
 }
 
 // by the slug of the operation, in data/operations.toml
@@ -27,8 +20,8 @@ const CURVES: Record<string, (x: number) => number> = {
 	abs: Math.abs,
 	sign: Math.sign,
 	inv: (x) => 1 / x,
-	factorial: (n) => gamma(n + 1),
-	gamma,
+	factorial: (n) => gamma([n + 1, 0])[0],
+	gamma: (x) => gamma([x, 0])[0],
 	sqrt: Math.sqrt,
 	cbrt: Math.cbrt,
 	exp: Math.exp,

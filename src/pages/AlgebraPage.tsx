@@ -3,6 +3,7 @@ import { ALIASES, KINDS, LANGUAGE, STATUS, STATUSES, type Assertion, type Kind, 
 import { href } from "../router";
 import { Curve } from "../visual/curve";
 import { CayleyTable, Graph, TruthTable } from "../visual/figure";
+import { Landscape } from "../visual/landscape";
 import { Relation } from "../visual/relation";
 import { Surface } from "../visual/surface";
 import { Venn } from "../visual/venn";
@@ -119,6 +120,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 				<Curve kind={head.kind} structure={head.structure} operation={operations[0].slug} name={head.symbol} />
 				<Relation kind={head.kind} structure={head.structure} relation={operations[0].slug} name={head.symbol} symbol={operations[0].symbol} />
 				<Surface kind={head.kind} structure={head.structure} operation={operations[0].slug} symbol={operations[0].symbol} />
+				<Landscape kind={head.kind} structure={head.structure} operation={operations[0].slug} symbol={operations[0].symbol} />
 				<Venn kind={head.kind} structure={head.structure} operations={operations} />
 				{rows.some((r) => r.slug === "closed" && (r.status === "fails" || r.status === "nearly")) && (
 					<PartialOperation symbol={operations[0].symbol} kind={head.kind} />
