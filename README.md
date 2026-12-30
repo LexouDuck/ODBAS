@@ -64,7 +64,7 @@ theorem idempotent : ¬ Idempotent Nat.add := fun h => absurd (h 1) (by decide)
 
 The statement decides whether the property holds or fails; there is nothing else to fill in. The build compares it with what the path and the name announce, so a proof about the wrong operation is an error, and one that uses `sorry` does not count. Mark helper lemmas `private`.
 
-Theorems about structures from Mathlib write `Binary.Commutative` in full, since Mathlib has a `Commutative` of its own. For a structure with parameters, such as 𝔽ₚ, a proof is about all their values: see `proofs/lean/Proofs/binary/fp/add.lean`. Most of these take one line, using the lemmas of `proofs/lean/Odbas/Generic.lean`.
+Theorems about structures from Mathlib write `Binary.Commutative` in full, since Mathlib has a `Commutative` of its own. For a structure with parameters, such as 𝔽ₚ, or an operation with parameters, such as σ_φ, a proof is about all their values: see `proofs/lean/Proofs/binary/fp/add.lean`. Most of these take one line, using the lemmas of `proofs/lean/Odbas/Generic.lean`.
 
 For a new algebra, first say which Lean expression it is in `data/algebras.toml`, then let the scaffolder write what it can prove by itself:
 

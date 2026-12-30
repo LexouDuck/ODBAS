@@ -62,6 +62,12 @@ class Deduction(unittest.TestCase):
 		self.assertIs(self.learn({"closed": True, "a": True, "c": False}, c=c)[0]["b"], False)
 		self.assertIs(self.learn({"a": False}, c=c)[0]["both"], False)
 
+	def test_an_operation_can_have_parameters(self):
+		c = small(PROPERTIES, [], {F: {"operations": ["f"], "parameters": ["condition φ"]}})
+		self.assertNotIn("either", self.learn({"a": False, "b": False}, c=c)[0])
+		c.structures["s"]["parameters"] = ["n ≥ 1"]
+		self.assertEqual(c.parameters(F), ["n ≥ 1", "condition φ"])
+
 	def test_contradiction_is_reported(self):
 		_, broken = self.learn({"closed": True, "a": True, "c": False}, ["a => c"])
 		self.assertEqual([rule.text for rule, _, _ in broken], ["a => c"])

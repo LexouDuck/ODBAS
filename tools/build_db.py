@@ -71,7 +71,7 @@ class Deduction:
 		self.why: dict[Fact, tuple[RuleRow, list[Fact]]] = {}
 		self.clauses: list[tuple[RuleRow, str, list[tuple[Fact, bool]]]] = []
 		self.using: dict[Fact, list[int]] = defaultdict(list)
-		self.families = {key for key, entry in catalogue.algebras.items() if catalogue.structures[entry["structure"]].get("parameters")}
+		self.families = {key for key in catalogue.algebras if catalogue.parameters(key)}
 		by_kind = defaultdict(list)
 		for rule in rules:
 			by_kind[rule.kind].append(rule)
@@ -339,6 +339,7 @@ def build(target: Path) -> None:
 		signs = [catalogue.operations[o]["symbol"] for o in entry["operations"]]
 		insert("algebra", {"id": number, "slug": key, "kind": entry["kind"], "structure_id": structure_id[entry["structure"]],
 			"symbol": f"({', '.join([catalogue.structures[entry['structure']]['symbol'], *signs])})", "cayley_table": "\n".join(entry.get("cayley_table", [])),
+			"parameters": ", ".join(catalogue.parameters(key)),
 			**common(entry, "truth_table", "note")})
 		for position, operation in enumerate(entry["operations"], 1):
 			insert("algebra_operation", {"algebra_id": number, "position": position, "operation_id": operation_id[operation]})

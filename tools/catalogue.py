@@ -59,6 +59,15 @@ class Catalogue:
 	rules: dict[str, list[Rule]]    # by kind
 	claims: list[Claim] = field(default_factory=list)
 
+	def parameters(self, algebra: str) -> list[str]:
+		"""The values that an algebra depends on: those of its structure, then its own."""
+		entry = self.algebras[algebra]
+		return self.structures[entry["structure"]].get("parameters", []) + entry.get("parameters", [])
+
+	def lean_parameters(self, algebra: str) -> str:
+		entry = self.algebras[algebra]
+		return " ".join(x["lean_parameters"] for x in (self.structures[entry["structure"]], entry) if "lean_parameters" in x)
+
 
 def pascal(slug: str) -> str:
 	return "".join(word.capitalize() for word in slug.split("-"))
@@ -216,6 +225,8 @@ def add_algebra(catalogue: Catalogue, key: str, entry: dict, where: str) -> None
 			raise DataError(f"{where}: unknown operation {name!r}")
 	known = catalogue.algebras.setdefault(key, {"kind": kind, "structure": structure, "operations": keys})
 	known.update({k: v for k, v in entry.items() if k != "operations"})
+	if "lean_parameters" in entry and not entry.get("parameters"):
+		raise DataError(f"{where}: {key!r} has lean_parameters, so it also needs parameters, to say it in ordinary words")
 	# its parts exist as algebras in their own right: of (ℤ, +, ×, ≤), (ℤ, +), (ℤ, +, ×) and (ℤ, +, ≤)
 	parts = {"pair": ("1", "2"), "operation-order": ("1", "2"), "pair-order": ("12", "13")}
 	for numbers in parts.get(kind, ()):

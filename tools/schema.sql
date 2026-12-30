@@ -46,6 +46,7 @@ CREATE TABLE algebra (
 	symbol       TEXT NOT NULL,          -- "(ℕ, +)"
 	truth_table  TEXT,                   -- "TFFF": its values for (T,T), (T,F), (F,T), (F,F), on 𝔹
 	cayley_table TEXT,                   -- its values: a line for each a, with a word for each b
+	parameters   TEXT,                   -- "n ≥ 1": what the structure or the operation depends on. A property holds if it does for all their values
 	note         TEXT
 );
 CREATE INDEX algebra_by_structure ON algebra (structure_id);

@@ -103,8 +103,8 @@ def main() -> None:
 			sys.exit(f'{key}: say in data/algebras.toml which Lean expression it is')
 		kind = algebra["kind"]
 		structure = catalogue.structures[algebra["structure"]]
-		if "lean_parameters" in structure:
-			sys.exit(f"{key}: a structure with parameters needs a human; see proofs/lean/Odbas/Generic.lean")
+		if catalogue.lean_parameters(key):
+			sys.exit(f"{key}: an algebra with parameters needs a human; see proofs/lean/Odbas/Generic.lean")
 		imports = structure.get("lean_imports", [])
 		if imports:
 			imports = [*imports, "Mathlib.Tactic.NormNum", "Mathlib.Tactic.Ring"]

@@ -8,6 +8,10 @@
 #                      The Lean expression is checked to give the same.
 #   cayley_table       the results, one row for each a and one word for each b, in the order of
 #                      the `elements` of the structure. Checked too.
+#   parameters         the values that the operation depends on, when it does: σ_φ is one function
+#                      for each condition φ. As for a structure with parameters, a property holds
+#                      if it does for all of them.
+#   lean_parameters    the same, as binders in Lean.
 #   note               free text.
 #
 # Never point a partial operation at a totalised one (Nat.sub, Int.div…): the proofs
