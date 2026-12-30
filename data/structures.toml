@@ -50,6 +50,18 @@ elements = ["T", "U", "F"]
 lean_elements = "Odbas.Kleene."
 wikipedia = "Three-valued logic"
 
+[trit]
+symbol = "𝕋"
+name = "Ternary digits"
+aliases = ["Trits"]
+kind = "set"
+description = "The digits of base 3: 0, 1 and 2. They also serve as truth values: 0 for false, 1 for undecided, 2 for true. Some computers were built to count with them, such as the Setun in 1958."
+cardinality = "3"
+cardinality_class = "finite"
+elements = ["0", "1", "2"]
+lean_elements = "Odbas.Trit."
+wikipedia = "Ternary numeral system"
+
 [set]
 symbol = "Set"
 name = "Sets"

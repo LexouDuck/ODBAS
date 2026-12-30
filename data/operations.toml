@@ -271,6 +271,13 @@ name = "Logical negation"
 description = "Turns true into false, and false into true."
 wikipedia = "Negation"
 
+[unary.cycle]
+symbol = "↻"
+name = "Cyclic negation"
+aliases = ["Post's negation"]
+description = "Goes to the next value, and back to the first one after the last. With more than two truth values, there are several ways to negate: this one, together with the maximum, is enough to write all the operations."
+wikipedia = "Many-valued logic"
+
 [unary.compl]
 symbol = "…ᶜ"
 name = "Complement"
@@ -550,6 +557,18 @@ name = "Implication"
 description = "False only when a is true and b is false. Anything follows from a false premise."
 wikipedia = "Material conditional"
 
+[binary.imp-luk]
+symbol = "⇒_Ł"
+name = "Implication of Łukasiewicz"
+description = "Loses as much truth as b lacks compared to a: 2 − a + b for the values 0, 1 and 2, and never more than 2. Unlike in the logic of Kleene, p ⇒ p is always true."
+wikipedia = "Łukasiewicz logic"
+
+[binary.iff-luk]
+symbol = "⇔_Ł"
+name = "Biconditional of Łukasiewicz"
+description = "True exactly when both are the same, even when they are undecided. The further apart they are, the less true it is."
+wikipedia = "Łukasiewicz logic"
+
 [binary.nimp]
 symbol = "⤃"
 name = "Non-implication"
@@ -567,6 +586,12 @@ symbol = "⤂"
 name = "Converse non-implication"
 description = "True only when a is false and b is true."
 wikipedia = "Converse nonimplication"
+
+[binary.crz]
+symbol = "crz"
+name = "Crazy operation"
+description = "An operation of Malbolge, a programming language that was made to be as hard to use as possible. It is applied to each digit of two numbers in base 3, and its table was chosen not to follow any rule."
+wikipedia = "Malbolge"
 
 [binary.right]
 symbol = "⊢"

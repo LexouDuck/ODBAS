@@ -8,6 +8,8 @@
 # A page about an operation on a structure combines the lists of both.
 
 structures = [
+	["kleene", "trit"],
+	["trit", "fp"],
 	["bool", "kleene"],
 	["kleene", "relation"],
 	["set", "powerset"],
@@ -56,6 +58,10 @@ structures = [
 ]
 
 operations = [
+	["binary/imp", "binary/imp-luk"],
+	["binary/iff", "binary/iff-luk"],
+	["unary/not", "unary/cycle"],
+	["unary/cycle", "unary/succ"],
 	["unary/not", "unary/compl"],
 	["unary/compl", "binary/diff"],
 	["binary/xor", "binary/bit-xor"],

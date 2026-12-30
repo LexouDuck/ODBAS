@@ -1693,3 +1693,72 @@ cayley_table = [
 	"T T F",
 	"T T T",
 ]
+
+# The digits of base 3
+
+["unary/trit/not"]
+lean = "Odbas.Trit.not"
+cayley_table = [
+	"2 1 0",
+]
+
+["unary/trit/cycle"]
+lean = "Odbas.Trit.cycle"
+cayley_table = [
+	"1 2 0",
+]
+
+["unary/trit/id"]
+lean = "(id : Odbas.Trit → Odbas.Trit)"
+
+["binary/trit/crz"]
+lean = "Odbas.Trit.crz"
+cayley_table = [
+	"1 1 2",
+	"0 0 2",
+	"0 2 1",
+]
+
+["binary/trit/min"]
+lean = "Odbas.Trit.min"
+cayley_table = [
+	"0 0 0",
+	"0 1 1",
+	"0 1 2",
+]
+
+["binary/trit/max"]
+lean = "Odbas.Trit.max"
+cayley_table = [
+	"0 1 2",
+	"1 1 2",
+	"2 2 2",
+]
+
+["binary/trit/imp-luk"]
+lean = "Odbas.Trit.imp"
+cayley_table = [
+	"2 2 2",
+	"1 2 2",
+	"0 1 2",
+]
+
+["binary/trit/iff-luk"]
+lean = "Odbas.Trit.iff"
+cayley_table = [
+	"2 1 0",
+	"1 2 1",
+	"0 1 2",
+]
+
+["pair/trit/max-min"]
+operations = ["max", "min"]
+lean = "Odbas.Trit.max Odbas.Trit.min"
+
+["endorelation/trit/le"]
+lean = "(Odbas.rel Odbas.Trit.le)"
+cayley_table = [
+	"T T T",
+	"F T T",
+	"F F T",
+]
