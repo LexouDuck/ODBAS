@@ -3,7 +3,8 @@
 # several groups: the first ones listed here come first on its page.
 #
 # Operations and properties that have the same slug for another kind ("commutative" for binary
-# operations and for n-ary ones) find each other by themselves, after these.
+# operations and for n-ary ones) find each other by themselves, after these. On a page, those of
+# the same kind come first.
 # A page about an operation on a structure combines the lists of both.
 
 structures = [
@@ -122,6 +123,23 @@ operations = [
 	["binary/mod", "binary/rem"],
 	["binary/mod", "binary/div"],
 	["binary/rem", "binary/div"],
+	# a boolean operation, and the relation that holds where its result is true
+	["binary/const-true", "endorelation/const-true"],
+	["binary/const-false", "endorelation/const-false"],
+	["binary/and", "endorelation/and"],
+	["binary/nand", "endorelation/nand"],
+	["binary/or", "endorelation/or"],
+	["binary/nor", "endorelation/nor"],
+	["binary/xor", "endorelation/xor"],
+	["binary/iff", "endorelation/iff"],
+	["binary/imp", "endorelation/imp"],
+	["binary/nimp", "endorelation/nimp"],
+	["binary/conv", "endorelation/conv"],
+	["binary/nconv", "endorelation/nconv"],
+	["binary/right", "endorelation/right"],
+	["binary/not-right", "endorelation/not-right"],
+	["binary/left", "endorelation/left"],
+	["binary/not-left", "endorelation/not-left"],
 	["binary/const-true", "binary/const-false"],
 	["binary/and", "binary/or", "binary/xor"],
 	["binary/and", "binary/nand"],

@@ -101,7 +101,7 @@ function PropertyDetails({ p }: { p: Details }) {
 					{formal.map((f) => <div key={f.path}><h3><a href={sourceUrl(f.path)}>{LANGUAGE[f.language]}</a>{f.partial > 0 && ", for an operation that is not defined everywhere"}</h3><Code source={f.source} language={f.language} /></div>)}
 				</section>
 			)}
-			<SeeAlso type="property" id={p.id} />
+			<SeeAlso type="property" id={p.id} kind={p.kind} />
 		</main>
 	);
 }
