@@ -1958,6 +1958,80 @@ lean = "((· + ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0
 ["binary/real-positive/pow"]
 lean = "(fun a b => ⟨a.1 ^ b.1, Real.rpow_pos_of_pos a.2 b.1⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x})"
 
+# Squares, cubes and fourth powers
+
+["unary/nat/square"]
+lean = "(fun a => a ^ 2 : ℕ → ℕ)"
+
+["unary/nat/cube"]
+lean = "(fun a => a ^ 3 : ℕ → ℕ)"
+
+["unary/nat/fourth-power"]
+lean = "(fun a => a ^ 4 : ℕ → ℕ)"
+
+["unary/int/square"]
+lean = "(fun a => a ^ 2 : ℤ → ℤ)"
+
+["unary/int/cube"]
+lean = "(fun a => a ^ 3 : ℤ → ℤ)"
+
+["unary/int/fourth-power"]
+lean = "(fun a => a ^ 4 : ℤ → ℤ)"
+
+["unary/rat/square"]
+lean = "(fun a => a ^ 2 : ℚ → ℚ)"
+
+["unary/rat/cube"]
+lean = "(fun a => a ^ 3 : ℚ → ℚ)"
+
+["unary/rat/fourth-power"]
+lean = "(fun a => a ^ 4 : ℚ → ℚ)"
+
+["unary/real/square"]
+lean = "(fun a => a ^ 2 : ℝ → ℝ)"
+
+["unary/real/cube"]
+lean = "(fun a => a ^ 3 : ℝ → ℝ)"
+
+["unary/real/fourth-power"]
+lean = "(fun a => a ^ 4 : ℝ → ℝ)"
+
+["unary/complex/square"]
+lean = "(fun a => a ^ 2 : ℂ → ℂ)"
+
+["unary/complex/cube"]
+lean = "(fun a => a ^ 3 : ℂ → ℂ)"
+
+["unary/complex/fourth-power"]
+lean = "(fun a => a ^ 4 : ℂ → ℂ)"
+
+["unary/quaternion/square"]
+lean = "(fun a => a ^ 2 : Quaternion ℝ → Quaternion ℝ)"
+
+["unary/quaternion/cube"]
+lean = "(fun a => a ^ 3 : Quaternion ℝ → Quaternion ℝ)"
+
+["unary/quaternion/fourth-power"]
+lean = "(fun a => a ^ 4 : Quaternion ℝ → Quaternion ℝ)"
+
+["unary/octonion/square"]
+lean = "(Odbas.Hypercomplex.second : Odbas.Octonion → Odbas.Octonion)"
+
+["unary/octonion/cube"]
+lean = "(Odbas.Hypercomplex.third : Odbas.Octonion → Odbas.Octonion)"
+
+["unary/octonion/fourth-power"]
+lean = "(Odbas.Hypercomplex.fourth : Odbas.Octonion → Odbas.Octonion)"
+
+["unary/sedenion/square"]
+lean = "(Odbas.Hypercomplex.second : Odbas.Sedenion → Odbas.Sedenion)"
+
+["unary/sedenion/cube"]
+lean = "(Odbas.Hypercomplex.third : Odbas.Sedenion → Odbas.Sedenion)"
+
+["unary/sedenion/fourth-power"]
+lean = "(Odbas.Hypercomplex.fourth : Odbas.Sedenion → Odbas.Sedenion)"
+
 # The divisors of a number
 
 ["binary/divisors/gcd"]

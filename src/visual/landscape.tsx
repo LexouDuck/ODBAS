@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { Kind } from "../model";
 import { plain } from "../notation";
-import { exp, gamma, inv, ln, root, scale, type Complex } from "./complex";
+import { exp, gamma, inv, ln, power, root, scale, type Complex } from "./complex";
 import { Plot, type Tone } from "./surface";
 
 // A function on ℂ. Each result has two parts, but there is only one height: the real part is the
@@ -22,6 +22,9 @@ const FUNCTIONS: Record<string, (z: Complex) => Complex> = {
 	exp,
 	ln,
 	gamma,
+	square: (z) => power(z, 2),
+	cube: (z) => power(z, 3),
+	"fourth-power": (z) => power(z, 4),
 	sqrt: (z) => root(z, 2),
 	cbrt: (z) => root(z, 3),
 };

@@ -1,0 +1,83 @@
+import Mathlib.Analysis.Analytic.Constructions
+import Mathlib.Analysis.Convex.Mul
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.Analysis
+import Odbas.NumberPowers
+import Odbas.Reals
+import Odbas.UnaryPart
+import Proofs.unary.nat.cube
+
+/-! (ℝ, …³) -/
+
+namespace unary.real.cube
+open Odbas
+
+private theorem part : UnaryPart.Of (fun a => a ^ 3 : ℝ → ℝ) (fun a : ℕ => a ^ 3) Nat.cast :=
+  ⟨fun h => Nat.cast_injective h, fun m => (Nat.cast_pow m 3).symm⟩
+
+theorem well_defined : Unary.WellDefined (fun a => a ^ 3 : ℝ → ℝ) := fun _ _ h => by rw [h]
+
+theorem closed : Unary.Closed (fun a => a ^ 3 : ℝ → ℝ) := fun _ => ⟨_, rfl⟩
+
+theorem has_fixed_point : Unary.HasFixedPoint (fun a => a ^ 3 : ℝ → ℝ) := ⟨0, by simp⟩
+
+theorem identity : ¬ Unary.Identity (fun a => a ^ 3 : ℝ → ℝ) :=
+  UnaryPart.identity part unary.nat.cube.identity
+
+theorem constant : ¬ Unary.Constant (fun a => a ^ 3 : ℝ → ℝ) :=
+  UnaryPart.constant part unary.nat.cube.constant
+
+theorem involutive : ¬ Unary.Involutive (fun a => a ^ 3 : ℝ → ℝ) :=
+  UnaryPart.involutive part unary.nat.cube.involutive
+
+theorem idempotent : ¬ Unary.Idempotent (fun a => a ^ 3 : ℝ → ℝ) :=
+  UnaryPart.idempotent part unary.nat.cube.idempotent
+
+theorem unipotent : ¬ Unary.Unipotent (fun a => a ^ 3 : ℝ → ℝ) :=
+  UnaryPart.unipotent part unary.nat.cube.unipotent
+
+theorem potent : ¬ Unary.Potent (fun a => a ^ 3 : ℝ → ℝ) :=
+  UnaryPart.potent part unary.nat.cube.potent
+
+theorem additive : ¬ Unary.Additive (fun a => a ^ 3 : ℝ → ℝ) :=
+  UnaryPart.additive part Nat.cast_add unary.nat.cube.additive
+
+theorem multiplicative : Unary.Multiplicative (fun a => a ^ 3 : ℝ → ℝ) := fun a b => mul_pow a b 3
+
+theorem periodic : ¬ Unary.Periodic (fun a => a ^ 3 : ℝ → ℝ) := fun ⟨p, n, h⟩ => n <| by
+  have h : (0 + p) ^ 3 = 0 ^ 3 := h 0
+  rw [zero_add, zero_pow (by decide)] at h; exact pow_eq_zero_iff (by decide) |>.mp h
+
+theorem odd : Unary.Odd (fun a => a ^ 3 : ℝ → ℝ) := fun a => (by decide : Odd 3).neg_pow a
+
+theorem even : ¬ Unary.Even (fun a => a ^ 3 : ℝ → ℝ) := fun h => absurd (h 1) (by norm_num)
+
+theorem injective : Unary.Injective (fun a => a ^ 3 : ℝ → ℝ) :=
+  fun _ _ n h => n ((by decide : Odd 3).strictMono_pow.injective h)
+
+theorem increasing : Unary.Increasing (fun a => a ^ 3 : ℝ → ℝ) :=
+  fun _ _ h => (by decide : Odd 3).strictMono_pow.monotone h
+
+theorem strictly_increasing : Unary.StrictlyIncreasing (fun a => a ^ 3 : ℝ → ℝ) :=
+  fun _ _ h => (by decide : Odd 3).strictMono_pow h
+
+theorem decreasing : ¬ Unary.Decreasing (fun a => a ^ 3 : ℝ → ℝ) :=
+  fun h => absurd (h 0 1 (by norm_num)) (by norm_num)
+
+theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing (fun a => a ^ 3 : ℝ → ℝ) :=
+  fun h => absurd (h 0 1 (by norm_num)) (by norm_num)
+
+theorem subadditive : ¬ Unary.Subadditive (fun a => a ^ 3 : ℝ → ℝ) :=
+  fun h => absurd (h 1 1) (by norm_num)
+
+theorem analytic : Unary.Analytic (fun a => a ^ 3 : ℝ → ℝ) := fun _ => analyticAt_id.pow 3
+
+theorem convex : ¬ Unary.Convex (fun a => a ^ 3 : ℝ → ℝ) :=
+  fun h => absurd (h (-2) 0 (1 / 2) (by norm_num)) (by norm_num)
+
+theorem surjective : Unary.Surjective (fun a => a ^ 3 : ℝ → ℝ) :=
+  fun a => ⟨Reals.cbrt a, Reals.cube_cbrt a⟩
+
+end unary.real.cube

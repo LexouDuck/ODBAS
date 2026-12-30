@@ -304,6 +304,24 @@ name = "Sign"
 description = "1 for a positive number, −1 for a negative one, and 0 for 0. On ℂ, z / |z|, the point of the circle in the same direction."
 wikipedia = "Sign function"
 
+[unary.square]
+symbol = "…²"
+name = "Square"
+description = "A number times itself: the area of a square whose side is that number."
+wikipedia = "Square (algebra)"
+
+[unary.cube]
+symbol = "…³"
+name = "Cube"
+description = "A number times itself, and once more: the volume of a cube whose side is that number."
+wikipedia = "Cube (algebra)"
+
+[unary.fourth-power]
+symbol = "…⁴"
+name = "Fourth power"
+description = "The square of the square."
+wikipedia = "Fourth power"
+
 [unary.sqrt]
 symbol = "²√…"
 name = "Square root"

@@ -8,6 +8,7 @@ export const inv = ([a, b]: Complex): Complex => [a / (a * a + b * b), -b / (a *
 export const scale = (r: number, [a, b]: Complex): Complex => [r * a, r * b];
 export const exp = ([a, b]: Complex): Complex => [Math.exp(a) * Math.cos(b), Math.exp(a) * Math.sin(b)];
 export const ln = ([a, b]: Complex): Complex => [Math.log(Math.hypot(a, b)), Math.atan2(b, a)];
+export const power = (z: Complex, n: number): Complex => n === 1 ? z : mul(z, power(z, n - 1));
 export const root = (z: Complex, n: number): Complex => z[0] || z[1] ? exp(scale(1 / n, ln(z))) : [0, 0];
 export const sin = ([a, b]: Complex): Complex => [Math.sin(a) * Math.cosh(b), Math.cos(a) * Math.sinh(b)];
 

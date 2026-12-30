@@ -1,0 +1,67 @@
+import Mathlib.Algebra.Order.Ring.Nat
+import Mathlib.Tactic.NormNum
+import Mathlib.Topology.Instances.Nat
+import Odbas.Analysis
+import Odbas.NumberPowers
+
+/-! (ℕ, …⁴) -/
+
+namespace unary.nat.fourth_power
+open Odbas
+
+theorem well_defined : Unary.WellDefined (fun a => a ^ 4 : ℕ → ℕ) := fun _ _ h => by rw [h]
+
+theorem closed : Unary.Closed (fun a => a ^ 4 : ℕ → ℕ) := fun _ => ⟨_, rfl⟩
+
+theorem has_fixed_point : Unary.HasFixedPoint (fun a => a ^ 4 : ℕ → ℕ) := ⟨0, rfl⟩
+
+theorem potent : ¬ Unary.Potent (fun a => a ^ 4 : ℕ → ℕ) := NumberPowers.not_potent (by decide)
+
+theorem injective : Unary.Injective (fun a => a ^ 4 : ℕ → ℕ) :=
+  fun _ _ n h => n (Nat.pow_left_injective (by decide) h)
+
+theorem surjective : ¬ Unary.Surjective (fun a => a ^ 4 : ℕ → ℕ) := fun h => by
+  obtain ⟨x, h⟩ := h 2
+  exact NumberPowers.not_two (n := 4) (by decide) x h
+
+theorem increasing : Unary.Increasing (fun a => a ^ 4 : ℕ → ℕ) :=
+  fun _ _ h => Nat.pow_le_pow_left h 4
+
+theorem strictly_increasing : Unary.StrictlyIncreasing (fun a => a ^ 4 : ℕ → ℕ) :=
+  fun _ _ h => Nat.pow_lt_pow_left h (by decide)
+
+theorem decreasing : ¬ Unary.Decreasing (fun a => a ^ 4 : ℕ → ℕ) :=
+  fun h => absurd (h 0 1) (by decide)
+
+theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing (fun a => a ^ 4 : ℕ → ℕ) :=
+  fun h => absurd (h 0 1) (by decide)
+
+theorem subadditive : ¬ Unary.Subadditive (fun a => a ^ 4 : ℕ → ℕ) :=
+  fun h => absurd (h 1 1) (by decide)
+
+theorem additive : ¬ Unary.Additive (fun a => a ^ 4 : ℕ → ℕ) :=
+  fun h => absurd (h 1 1) (by decide)
+
+theorem multiplicative : Unary.Multiplicative (fun a => a ^ 4 : ℕ → ℕ) := fun a b => mul_pow a b 4
+
+theorem periodic : ¬ Unary.Periodic (fun a => a ^ 4 : ℕ → ℕ) :=
+  fun ⟨p, n, h⟩ => n (Nat.eq_zero_of_add_eq_zero_left
+    (Nat.pow_left_injective (by decide) (h 0)))
+
+theorem continuous : Unary.Continuous (fun a => a ^ 4 : ℕ → ℕ) := continuous_of_discreteTopology
+
+theorem identity : ¬ Unary.Identity (fun a => a ^ 4 : ℕ → ℕ) := fun h => absurd (h 2) (by decide)
+
+theorem constant : ¬ Unary.Constant (fun a => a ^ 4 : ℕ → ℕ) :=
+  fun h => absurd (h 0 1) (by decide)
+
+theorem involutive : ¬ Unary.Involutive (fun a => a ^ 4 : ℕ → ℕ) :=
+  fun h => absurd (h 2) (by decide)
+
+theorem idempotent : ¬ Unary.Idempotent (fun a => a ^ 4 : ℕ → ℕ) :=
+  fun h => absurd (h 2) (by decide)
+
+theorem unipotent : ¬ Unary.Unipotent (fun a => a ^ 4 : ℕ → ℕ) :=
+  fun h => absurd (h 0 1) (by decide)
+
+end unary.nat.fourth_power
