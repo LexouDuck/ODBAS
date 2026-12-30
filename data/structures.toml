@@ -669,3 +669,15 @@ parameters = ["n ≥ 1"]
 wikipedia = "Divisor"
 lean_parameters = "(n : ℕ) [NeZero n]"
 lean_imports = ["Odbas.Divisors"]
+
+[partition]
+symbol = "Part(X)"
+name = "Partitions of a set"
+aliases = ["Equivalence relations", "Partition lattice"]
+kind = "set"
+description = "The ways to split a set X into parts, or, what is the same, the equivalence relations on X: two elements are equivalent when they are in the same part. a ≤ b means that each part of a is inside a part of b. Below all is the partition where every element is alone, and above all the one where they are all together. Every finite lattice is found inside one of these."
+cardinality = "the Bell number of |X|: 1, 1, 2, 5, 15, 52…"
+parameters = ["set X"]
+wikipedia = "Partition of a set"
+lean_parameters = "(X : Type)"
+lean_imports = ["Mathlib.Order.Setoid.Basic"]

@@ -1976,6 +1976,24 @@ lean = "(Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop)"
 ["unary/divisors/id"]
 lean = "(id : Odbas.Divisors n → Odbas.Divisors n)"
 
+# The partitions of a set
+
+["binary/partition/meet"]
+lean = "((· ⊓ ·) : Setoid X → Setoid X → Setoid X)"
+
+["binary/partition/join"]
+lean = "((· ⊔ ·) : Setoid X → Setoid X → Setoid X)"
+
+["pair/partition/join-meet"]
+operations = ["join", "meet"]
+lean = "((· ⊔ ·) : Setoid X → Setoid X → Setoid X) (· ⊓ ·)"
+
+["endorelation/partition/le"]
+lean = "((· ≤ ·) : Setoid X → Setoid X → Prop)"
+
+["unary/partition/id"]
+lean = "(id : Setoid X → Setoid X)"
+
 # ---------------------------------------------------- without an expression in Lean, so without proofs
 
 # Relations
