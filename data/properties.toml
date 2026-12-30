@@ -467,6 +467,11 @@ name = "every subset has a least element"
 description = "Every non-empty subset has an element that is related to all of it."
 definition = "∀(Z ⊆ S | Z ≠ ∅), ∃(m ∈ Z), ∀(n ∈ Z), (m ○ n)"
 
+[unary.well-defined]
+name = "well-defined"
+description = "Equal elements have equal images. This is part of what a function is; it only needs a proof when f is defined on classes, by way of representatives."
+definition = "a = b ⇒ f(a) = f(b)"
+
 [unary.closed]
 name = "closed"
 description = "The function gives a result for every element of S, and this result is in S."
@@ -517,11 +522,6 @@ name = "potent"
 description = "Applied again and again, the function comes back to its first result."
 definition = "∃(n ∈ ℕ | n ≥ 2), fⁿ(a) = f(a)"
 note = "Was called nilpotent, which usually means that fⁿ is 0. An element with xᵏ = x is called k-potent: 2-potent is idempotent, and 3-potent, or tripotent, includes the involutive functions. (A “potent group” is something else.)"
-
-[unary.well-defined]
-name = "well-defined"
-description = "Equal elements have equal images. This is part of what a function is; it only needs a proof when f is defined on classes, by way of representatives."
-definition = "a = b ⇒ f(a) = f(b)"
 
 [unary.injective]
 name = "injective"
@@ -697,6 +697,11 @@ definition = "∃(y ∈ S), lim_{x→±∞} f(x) = y"
 name = "obliquely asymptotic"
 description = "Far away, the curve gets as close as one wants to a slanted line."
 definition = "∃(m,n ∈ S | m ≠ 0), lim_{x→±∞} f(x) − (m·x + n) = 0"
+
+[binary.well-defined]
+name = "well-defined"
+description = "Equal elements give equal results. This is part of what an operation is; it only needs a proof when the operation is defined on classes, by way of representatives."
+definition = "(a = c ∧ b = d) ⇒ (a ○ b = c ○ d)"
 
 [binary.closed]
 name = "closed"
@@ -888,11 +893,6 @@ definition = "b ○ (a ○ a) = (a ○ a)"
 name = "right-zeropotent"
 description = "The square of any element swallows whatever is on its right."
 definition = "(a ○ a) ○ b = (a ○ a)"
-
-[binary.well-defined]
-name = "well-defined"
-description = "Equal elements give equal results. This is part of what an operation is; it only needs a proof when the operation is defined on classes, by way of representatives."
-definition = "(a = c ∧ b = d) ⇒ (a ○ b = c ○ d)"
 
 [binary.unar]
 name = "unar"
