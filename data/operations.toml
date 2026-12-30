@@ -332,7 +332,7 @@ wikipedia = "Floor and ceiling functions"
 [unary.round]
 symbol = "round"
 name = "Rounding"
-description = "The nearest integer. For a number halfway between two, there are several conventions."
+description = "The nearest integer. A number halfway between two is rounded up: ⌊x + ½⌋. So 0.5 becomes 1 but −0.5 becomes 0, and there is no symmetry around 0. Other conventions round halves away from 0, or to the even number."
 wikipedia = "Rounding"
 
 [unary.trunc]

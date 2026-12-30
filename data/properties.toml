@@ -1006,7 +1006,9 @@ wikipedia = "Jordan algebra"
 [binary.central]
 name = "central"
 description = "b can be found from a ○ b and b ○ c: they have b in the middle in common. For the pairs (x, y), (x, y) ○ (z, t) = (y, z) does it. A finite set needs a square number of elements for that."
+aliases = ["central groupoid"]
 definition = "(a ○ b) ○ (b ○ c) = b"
+note = "Not to be confused with a central element, which commutes with all the others. These make the center of a structure."
 wikipedia = "Central groupoid"
 
 [binary.divisible]
