@@ -36,16 +36,18 @@ interface Props {
 	whole: boolean;
 	/** On ℕ, there is nothing to see below 0, in either direction. */
 	from?: number;
+	/** How many pixels there are to 1 at first. */
+	unit?: number;
 	least?: number;
 	names?: [across: string, up: string];
 	children: (seen: Seen) => ReactNode;
 }
 
-export function Plane({ title, whole, from = -Infinity, least = whole ? 1.5 : 1e-3, names, children }: Props) {
+export function Plane({ title, whole, from = -Infinity, unit: initial = START, least = whole ? 1.5 : 1e-3, names, children }: Props) {
 	// some room is left for the numbers beside the axes
 	const bound = (v: View): View => ({ ...v,
 		x: Math.max(v.x, from + (WIDTH / 2 - 36) / v.unit), y: Math.max(v.y, from + (HEIGHT / 2 - 24) / v.unit) });
-	const start = bound({ x: 0, y: 0, unit: START });
+	const start = bound({ x: 0, y: 0, unit: initial });
 	const [view, setView] = useState(start);
 	const svg = useRef<SVGSVGElement>(null);
 	const move = (dx: number, dy: number) => setView((v) => bound({ ...v, x: v.x - dx * WIDTH / v.unit, y: v.y + dy * HEIGHT / v.unit }));

@@ -237,6 +237,10 @@ has-fixed-point = "0"
 ["unary/real/artanh"]
 has-fixed-point = "0"
 
+["unary/real/dirichlet"]
+has-fixed-point = "1"
+multiplicative = "√2 × √2 = 2"
+
 ["unary/complex/sinh"]
 periodic = "2πi"
 

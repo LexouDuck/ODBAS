@@ -2,6 +2,7 @@ import type { Kind } from "../model";
 import { plain } from "../notation";
 import { gamma } from "./complex";
 import { HEIGHT, multiples, Plane, WIDTH, type Seen, type View } from "./plane";
+import { STRANGE } from "./strange";
 
 /** ∫ from 0 to x of the bell curve, by Simpson's rule. */
 function erf(x: number): number {
@@ -59,6 +60,9 @@ const CURVES: Record<string, (x: number) => number> = {
 	artanh: Math.atanh,
 };
 
+/** Those that are first seen from closer than the others, as they are small: the pixels that there are to 1. */
+const CLOSER: Record<string, number> = { dirichlet: 110 };
+
 /** The functions that only have a value for some of the numbers, away from each other. On ℚ, 2ˣ has no
  *  value between two whole numbers: 2^(1/2) is not a fraction. */
 const POINTS: Record<string, (seen: Seen) => [x: number, y: number][]> = {
@@ -92,13 +96,13 @@ function path(f: (x: number) => number, view: View): string {
 
 /** The curve of a function on numbers, or its points on ℕ and ℤ. Nothing for other functions. */
 export function Curve({ kind, structure, operation, name }: { kind: Kind; structure: string; operation: string; name: string }) {
-	const f = CURVES[operation];
-	if (kind !== "unary" || !f || !["nat", "int", "rat", "real"].includes(structure)) return null;
+	const f = CURVES[operation], strange = structure === "real" && STRANGE[operation];
+	if (kind !== "unary" || !(f || strange) || !["nat", "int", "rat", "real"].includes(structure)) return null;
 	const whole = structure === "nat" || structure === "int", from = structure === "nat" ? 0 : undefined;
 	const some = whole ? (seen: Seen) => points(f, seen, from) : POINTS[`${structure}/${operation}`];
 	return (
-		<Plane key={name} title={`Curve: ${plain(name)}`} whole={whole} from={from}>
-			{(seen) => some ? some(seen).map(([x, y]) => <circle key={`${x} ${y}`} cx={seen.px(x)} cy={seen.py(y)} r={Math.min(4, 2 + seen.view.unit / 10)} />)
+		<Plane key={name} title={`Curve: ${plain(name)}`} whole={whole} from={from} unit={CLOSER[operation]}>
+			{(seen) => strange ? strange(seen) : some ? some(seen).map(([x, y]) => <circle key={`${x} ${y}`} cx={seen.px(x)} cy={seen.py(y)} r={Math.min(4, 2 + seen.view.unit / 10)} />)
 				: <path className="line" d={path(f, seen.view)} />}
 		</Plane>
 	);

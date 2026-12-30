@@ -525,6 +525,12 @@ aliases = ["argth"]
 description = "The number whose hyperbolic tangent is the given one: ln((1 + x) / (1 − x)) / 2. It is defined between −1 and 1, both excluded."
 wikipedia = "Inverse hyperbolic functions"
 
+[unary.dirichlet]
+symbol = "1_{ℚ}"
+name = "Dirichlet's function"
+description = "1 for the numbers that are fractions, and 0 for the others. It is not continuous anywhere: next to each number, there are fractions and other numbers."
+wikipedia = "Dirichlet function"
+
 [unary.re]
 symbol = "re"
 name = "Real part"
