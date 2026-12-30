@@ -20,7 +20,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from catalogue import ROOT, Catalogue, DataError, load, parse_literal, part, pascal, snake
+from catalogue import PARTIAL, ROOT, Catalogue, DataError, load, parse_literal, part, pascal, snake
 
 PROOFS = ROOT / "proofs"
 BUILD = ROOT / "build" / "proofs"
@@ -113,7 +113,9 @@ def lean_question(catalogue: Catalogue, key: str, prop: str) -> str:
 	"""What a proof about this algebra may state. With parameters, a property holds if it does
 	for all their values, and otherwise fails."""
 	algebra = catalogue.algebras[key]
-	kind = "Partial" if algebra.get("partial") else pascal(key.split("/")[0])
+	kind = pascal(key.split("/")[0])
+	if algebra.get("partial"):
+		kind = PARTIAL[kind]
 	statement = f"Odbas.{kind}.{pascal(prop)} {algebra['lean']}"
 	parameters = catalogue.lean_parameters(key)
 	if not parameters:

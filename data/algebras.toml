@@ -18,6 +18,8 @@
 # would be about a different operation. For an operation that is not defined everywhere:
 #   partial = true     `lean` is then a function that takes a, b and c, and says that a ○ b is
 #                      defined and equal to c. Its properties are those of Odbas/Partial.lean.
+#                      For a function, it takes a and b, and says that f(a) is defined and equal
+#                      to b: see Odbas/PartialUnary.lean.
 
 ["endorelation/empty/empty"]
 lean = "Odbas.Empty.rel"

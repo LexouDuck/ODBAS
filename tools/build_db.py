@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from catalogue import KINDS, ROOT, Catalogue, DataError, load, makes_sense, parse_literal, part, part_of, pascal, read_toml, see_also, snake, variables
+from catalogue import KINDS, PARTIAL, ROOT, Catalogue, DataError, load, makes_sense, parse_literal, part, part_of, pascal, read_toml, see_also, snake, variables
 
 BUILD = ROOT / "build"
 Fact = tuple[str, str]  # (algebra, property)
@@ -220,10 +220,10 @@ def formal_definitions(catalogue: Catalogue) -> list[tuple[str, str, str, str, b
 	for key in catalogue.properties:
 		kind, prop = key.split("/")
 		names = [(language, pascal(kind), False) for language in patterns]
-		if kind == "binary":
-			names.append(("lean", "Partial", True))
 		if kind == "unary":
 			names.append(("lean", "Analysis", False))
+		if pascal(kind) in PARTIAL:
+			names.append(("lean", PARTIAL[pascal(kind)], True))
 		for language, name, partial in names:
 			pattern, path = patterns[language]
 			path = path.format(kind=name)

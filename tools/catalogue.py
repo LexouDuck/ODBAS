@@ -23,6 +23,8 @@ KINDS = {
 	"pair-order": ("binary", "binary", "endorelation"),
 }
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+# the Lean definitions for operations that are not defined everywhere
+PARTIAL = {"Unary": "PartialUnary", "Binary": "Partial"}
 STATUS = {"o": "holds", "x": "fails", "~": "partial", "?": "unknown", "-": "not-applicable"}
 
 
