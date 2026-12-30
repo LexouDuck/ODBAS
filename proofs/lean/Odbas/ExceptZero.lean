@@ -19,7 +19,7 @@ structure Inverses (K : Type u) [MulZeroOneClass K] [Inv K] : Prop where
   mul_inv_right {a : K} : a ≠ 0 → ∀ b, b * a * a⁻¹ = b
   inv_mul_right {a : K} : a ≠ 0 → ∀ b, b * a⁻¹ * a = b
 
-theorem ofField {K : Type u} [DivisionRing K] : Inverses K where
+theorem ofField {K : Type u} [GroupWithZero K] : Inverses K where
   one_ne := one_ne_zero
   product_ne := mul_ne_zero
   mul_inv := mul_inv_cancel₀

@@ -1,0 +1,244 @@
+import Odbas.Powers
+import Proofs.binary.nat.pow
+
+/-! (ℝ, ^) -/
+
+namespace binary.real.pow
+open Odbas
+
+/-- The operation, to be written shorter. -/
+private abbrev op : ℝ → ℝ → ℝ → Prop := (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop)
+private theorem part : Part.Among op Nat.pow Nat.cast where
+  injective h := Nat.cast_injective h
+  same m n c := by
+    have e : ((m : ℕ) : ℝ) ^ ((n : ℕ) : ℝ) = ((m ^ n : ℕ) : ℝ) := by rw [Real.rpow_natCast]; push_cast; rfl
+    constructor
+    · rintro ⟨_, h⟩
+      have h : (m : ℝ) ^ (n : ℝ) = c := h
+      exact h.symm.trans e
+    · rintro rfl
+      exact ⟨by exact Powers.defined_nat m n, by exact e⟩
+private theorem one_left (a c : ℝ) (h : op 1 a c) : c = 1 := by
+  have h := h.2; rwa [Real.one_rpow, eq_comm] at h
+private theorem to_one (a : ℝ) : op a 1 a := ⟨by
+    rcases eq_or_ne a 0 with rfl | h
+    · exact .inr (.inl ⟨by simp, by simp⟩)
+    · exact .inr (.inr ⟨by exact h, 1, by simp⟩), by simp⟩
+private theorem zero (a c : ℝ) (h : op a 0 c) : c = 1 := by
+  have h := h.2; rwa [Real.rpow_zero, eq_comm] at h
+private theorem no_left (e : ℝ) : ¬ ∀ a, op e a a := fun h => zero_ne_one (zero e 0 (h 0))
+private theorem no (e : ℝ) : ¬ Partial.Neutral op e := fun n => no_left e fun a => (n a).2
+/-- 2 is the only b such that 2 ^ b is 4, and so on. -/
+private theorem only (n : ℕ) (b : ℝ) (h : op 2 b (2 ^ n)) : b = n := by
+  have h := h.2
+  have h : (2 : ℝ) ^ (b : ℝ) = 2 ^ (n : ℝ) := by rw [Real.rpow_natCast]; exact h
+  have := (Real.strictMono_rpow_of_base_gt_one one_lt_two).injective h
+  exact_mod_cast this
+
+theorem left_cancellative :
+    ¬ Partial.LeftCancellative (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.leftCancellative_among part binary.nat.pow.left_cancellative
+
+theorem right_cancellative :
+    ¬ Partial.RightCancellative (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.rightCancellative_among part binary.nat.pow.right_cancellative
+
+theorem associative :
+    ¬ Partial.Associative (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.associative_among part binary.nat.pow.associative
+
+theorem flexible :
+    ¬ Partial.Flexible (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.flexible_among part binary.nat.pow.flexible
+
+theorem commutative :
+    ¬ Partial.Commutative (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.commutative_among part binary.nat.pow.commutative
+
+theorem idempotent :
+    ¬ Partial.Idempotent (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.idempotent_among part binary.nat.pow.idempotent
+
+theorem conservative :
+    ¬ Partial.Conservative (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.conservative_among part binary.nat.pow.conservative
+
+theorem unipotent :
+    ¬ Partial.Unipotent (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.unipotent_among part binary.nat.pow.unipotent
+
+theorem left_zeropotent :
+    ¬ Partial.LeftZeropotent (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.leftZeropotent_among part binary.nat.pow.left_zeropotent
+
+theorem right_zeropotent :
+    ¬ Partial.RightZeropotent (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.rightZeropotent_among part binary.nat.pow.right_zeropotent
+
+theorem left_unar :
+    ¬ Partial.LeftUnar (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.leftUnar_among part binary.nat.pow.left_unar
+
+theorem right_unar :
+    ¬ Partial.RightUnar (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.rightUnar_among part binary.nat.pow.right_unar
+
+theorem left_zero :
+    ¬ Partial.LeftZero (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.leftZero_among part binary.nat.pow.left_zero
+
+theorem right_zero :
+    ¬ Partial.RightZero (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.rightZero_among part binary.nat.pow.right_zero
+
+theorem left_autodistributive :
+    ¬ Partial.LeftAutodistributive (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.leftAutodistributive_among part binary.nat.pow.left_autodistributive
+
+theorem right_autodistributive :
+    ¬ Partial.RightAutodistributive (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.rightAutodistributive_among part binary.nat.pow.right_autodistributive
+
+theorem power_associative :
+    ¬ Partial.PowerAssociative (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.powerAssociative_among part binary.nat.pow.power_associative
+
+theorem moufang :
+    ¬ Partial.Moufang (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.moufang_among part binary.nat.pow.moufang
+
+theorem left_alternative :
+    ¬ Partial.LeftAlternative (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.leftAlternative_among part binary.nat.pow.left_alternative
+
+theorem right_alternative :
+    ¬ Partial.RightAlternative (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.rightAlternative_among part binary.nat.pow.right_alternative
+
+theorem left_semimedial :
+    ¬ Partial.LeftSemimedial (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.leftSemimedial_among part binary.nat.pow.left_semimedial
+
+theorem right_semimedial :
+    ¬ Partial.RightSemimedial (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.rightSemimedial_among part binary.nat.pow.right_semimedial
+
+theorem medial :
+    ¬ Partial.Medial (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.medial_among part binary.nat.pow.medial
+
+theorem jordan_identity :
+    ¬ Partial.JordanIdentity (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.jordanIdentity_among part binary.nat.pow.jordan_identity
+
+theorem central :
+    ¬ Partial.Central (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Part.central_among part binary.nat.pow.central
+
+theorem unital :
+    ¬ Partial.Unital (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Partial.unital_of_no_neutral no
+
+theorem centerless :
+    ¬ Partial.Centerless (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Partial.centerless_of_no_neutral no
+
+theorem inversible :
+    ¬ Partial.Inversible (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Partial.inversible_of_no_neutral no
+
+theorem left_inversible :
+    ¬ Partial.LeftInversible (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Partial.leftInversible_of_no_neutral no
+
+theorem right_inversible :
+    ¬ Partial.RightInversible (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Partial.rightInversible_of_no_neutral no
+
+theorem anticommutative :
+    ¬ Partial.Anticommutative (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Partial.anticommutative_of_no_neutral no
+
+theorem left_anticommutative :
+    ¬ Partial.LeftAnticommutative (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Partial.leftAnticommutative_of_no_neutral no
+
+theorem right_anticommutative :
+    ¬ Partial.RightAnticommutative (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Partial.rightAnticommutative_of_no_neutral no
+
+theorem periodic :
+    ¬ Partial.Periodic (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Partial.periodic_of_no_neutral no
+
+theorem left_unital :
+    ¬ Partial.LeftUnital (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  fun ⟨e, h, _⟩ => no_left e h
+
+theorem closed :
+    ¬ Partial.Closed (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  fun h => by
+  obtain ⟨c, h, _⟩ := h 0 (-1)
+  rcases h with h | ⟨_, h⟩ | ⟨h, _⟩
+  · exact lt_irrefl (0 : ℝ) (by simpa using h)
+  · norm_num at h
+  · exact h (by simp)
+
+theorem well_defined :
+    Partial.WellDefined (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  by
+  rintro a b c d x y rfl rfl ⟨_, h⟩ ⟨_, k⟩
+  exact h.symm.trans k
+
+theorem right_unital :
+    Partial.RightUnital (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  ⟨1, to_one, fun e h => by
+  have := only 1 e (by rw [pow_one]; exact h 2); simpa using this⟩
+
+theorem weakly_inversible :
+    ¬ Partial.WeaklyInversible (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  fun ⟨e, h, i⟩ => by
+  rcases h with h | h
+  · exact no_left e h
+  · obtain rfl : e = 1 := by have := only 1 e (by rw [pow_one]; exact h 2); simpa using this
+    obtain ⟨b, h1, h2⟩ := i 2
+    obtain rfl : b = 0 := by have := only 0 b (by rw [pow_zero]; exact h1); simpa using this
+    have h2 := h2.2; norm_num at h2
+
+theorem regular :
+    ¬ Partial.Regular (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  fun h => by
+  obtain ⟨x, y, _, h⟩ := h 0; exact zero_ne_one (zero y 0 h)
+
+theorem uniquely_regular :
+    ¬ Partial.UniquelyRegular (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  fun h => by
+  obtain ⟨x, ⟨⟨y, _, h⟩, _⟩, _⟩ := h 0; exact zero_ne_one (zero y 0 h)
+
+theorem left_absorbant :
+    Partial.LeftAbsorbant (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  ⟨1, fun a => ⟨.inl (by simp), by simp⟩⟩
+
+theorem absorbant :
+    ¬ Partial.Absorbant (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  fun ⟨z, h⟩ => by
+  obtain rfl := one_left z z (h 1).1
+  have h := (h 2).1.2; norm_num at h
+
+theorem right_absorbant :
+    ¬ Partial.RightAbsorbant (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  fun ⟨z, h⟩ => by
+  obtain rfl := one_left z z (h 1)
+  have h := (h 2).2; norm_num at h
+
+theorem left_divisible :
+    ¬ Partial.LeftDivisible (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  fun h => by
+  obtain ⟨x, h, _⟩ := h 0 0; exact zero_ne_one (zero x 0 h)
+
+theorem right_divisible :
+    ¬ Partial.RightDivisible (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  fun h => by
+  obtain ⟨x, h, _⟩ := h 1 0; exact zero_ne_one (one_left x 0 h)
+
+end binary.real.pow

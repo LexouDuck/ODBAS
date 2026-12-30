@@ -1885,6 +1885,79 @@ partial = true
 lean = "(fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop)"
 note = "The logarithm whose imaginary part is above −π, and at most π."
 
+# Powers and roots, and operations on parts of a set of numbers
+
+["binary/rat/pow"]
+partial = true
+lean = "(fun a b c => Odbas.Powers.Defined a b ∧ (a : ℝ) ^ (b : ℝ) = c : ℚ → ℚ → ℚ → Prop)"
+note = "A negative a only has powers when b is a whole number, and 0 when b ≥ 0. Here, 0 ^ 0 = 1. Many powers of rational numbers are not rational: 2 ^ (1/2)."
+
+["binary/real/pow"]
+partial = true
+lean = "(fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop)"
+note = "A negative a only has powers when b is a whole number, and 0 when b ≥ 0. Here, 0 ^ 0 = 1."
+
+["binary/real/root"]
+partial = true
+lean = "(fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℝ → ℝ → ℝ → Prop)"
+note = "Defined when b is 1, 2, 3… If b is even, a must not be negative, and neither is the result."
+
+["binary/complex/pow"]
+partial = true
+lean = "(fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c : ℂ → ℂ → ℂ → Prop)"
+note = "a ^ b is exp(b × ln(a)), where ln(a) is the logarithm with the smallest angle. The only powers of 0 are those with b = 0 or Re(b) > 0. Here, 0 ^ 0 = 1."
+
+["binary/complex/root"]
+partial = true
+lean = "(fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop)"
+note = "Defined when b is 1, 2, 3… Of the b numbers whose b-th power is a, it is the one with the smallest angle."
+
+["binary/interval-01/add"]
+partial = true
+lean = "(fun a b c => a.1 + b.1 = c.1 : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop)"
+note = "Defined when the sum is at most 1."
+
+["binary/interval-01/mul"]
+lean = "(fun a b => ⟨a.1 * b.1, ⟨mul_nonneg a.2.1 b.2.1, mul_le_one₀ a.2.2 b.2.1 b.2.2⟩⟩ : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1})"
+
+["binary/interval-11/add"]
+partial = true
+lean = "(fun a b c => a.1 + b.1 = c.1 : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop)"
+note = "Defined when the sum is between −1 and 1."
+
+["binary/interval-11/mul"]
+lean = "(fun a b => ⟨a.1 * b.1, abs_le.mp ((abs_mul a.1 b.1).trans_le (mul_le_one₀ (abs_le.mpr a.2) (abs_nonneg _) (abs_le.mpr b.2)))⟩ : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1})"
+
+["binary/nat-nonzero/mul"]
+lean = "(fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0})"
+
+["binary/int-nonzero/mul"]
+lean = "(fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0})"
+
+["binary/quaternion-nonzero/mul"]
+lean = "((· * ·) : (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ)"
+
+["binary/rat-nonneg/add"]
+lean = "((· + ·) : ℚ≥0 → ℚ≥0 → ℚ≥0)"
+
+["binary/rat-nonneg/mul"]
+lean = "((· * ·) : ℚ≥0 → ℚ≥0 → ℚ≥0)"
+
+["binary/real-nonneg/add"]
+lean = "((· + ·) : NNReal → NNReal → NNReal)"
+
+["binary/real-nonneg/mul"]
+lean = "((· * ·) : NNReal → NNReal → NNReal)"
+
+["binary/rat-positive/add"]
+lean = "((· + ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x})"
+
+["binary/real-positive/add"]
+lean = "((· + ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x})"
+
+["binary/real-positive/pow"]
+lean = "(fun a b => ⟨a.1 ^ b.1, Real.rpow_pos_of_pos a.2 b.1⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x})"
+
 # ---------------------------------------------------- without an expression in Lean, so without proofs
 
 # Relations
@@ -2018,44 +2091,6 @@ note = "The logarithm whose imaginary part is above −π, and at most π."
 ["endorelation/sedenion/not-dvd"]
 
 # Operations
-
-["binary/rat/pow"]
-
-["binary/real/pow"]
-
-["binary/real/root"]
-
-["binary/complex/pow"]
-
-["binary/complex/root"]
-
-["binary/interval-01/add"]
-
-["binary/interval-01/mul"]
-
-["binary/interval-11/add"]
-
-["binary/interval-11/mul"]
-
-["binary/nat-nonzero/mul"]
-
-["binary/int-nonzero/mul"]
-
-["binary/quaternion-nonzero/mul"]
-
-["binary/rat-nonneg/add"]
-
-["binary/rat-nonneg/mul"]
-
-["binary/real-nonneg/add"]
-
-["binary/real-nonneg/mul"]
-
-["binary/rat-positive/add"]
-
-["binary/real-positive/add"]
-
-["binary/real-positive/pow"]
 
 ["binary/fp/pow"]
 
