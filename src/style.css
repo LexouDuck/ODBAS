@@ -164,6 +164,18 @@ sub sub, sup sub { font-size: .8em; }
 .curve .grid { stroke: var(--tint); fill: none; }
 .curve .axes { stroke: var(--soft); fill: none; }
 .curve .line { stroke: var(--link); stroke-width: 2.25; stroke-linejoin: round; fill: none; }
+.curve .dots { stroke: var(--link); stroke-linecap: round; fill: none; }
+.curve .region { fill: var(--link); opacity: .22; }
+.curve .line.excluded { stroke-width: 1.5; stroke-dasharray: 5 5; }
+.curve circle.excluded { fill: var(--page); stroke: var(--link); stroke-width: 2; }
+.curve text.name { font: italic 1rem var(--serif); fill: var(--ink); }
+.lines { display: block; width: 20rem; max-width: 100%; margin: 1rem 0 .5rem; }
+.lines path { fill: none; stroke: var(--link); stroke-width: 1.4; }
+.lines .a path { stroke: var(--ink); stroke-width: 3; }
+.lines .back { stroke-dasharray: 2 3; opacity: .55; }
+.lines .edge { fill: var(--tint); stroke: var(--rule); }
+.lines marker path.direction { fill: var(--link); stroke: none; }
+.lines marker path.direction-a { fill: var(--ink); stroke: none; }
 .curve circle { fill: var(--link); }
 .curve text { fill: var(--soft); font-size: .75rem; paint-order: stroke; stroke: var(--page); stroke-width: 3; }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .875rem; color: var(--soft); overflow-wrap: anywhere; }

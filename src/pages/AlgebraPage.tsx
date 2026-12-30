@@ -3,6 +3,7 @@ import { ALIASES, KINDS, LANGUAGE, type Assertion, type Kind, type Language, typ
 import { href } from "../router";
 import { Curve } from "../curve";
 import { CayleyTable, Graph, TruthTable } from "../figure";
+import { Relation } from "../relation";
 import { Surface } from "../surface";
 import { SeeAlsoAlgebra } from "../seealso";
 import { algebraHref, Aliases, article, Code, EvidenceTag, indices, Loading, lower, Mark, Missing, PartialOperation, Sym, Wikipedia } from "../ui";
@@ -117,6 +118,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 					? <Graph rows={head.cayley_table} elements={head.elements} name={head.symbol} />
 					: <CayleyTable rows={head.cayley_table} elements={head.elements} symbol={operations[0].symbol} />)}
 				<Curve kind={head.kind} structure={head.structure} operation={operations[0].slug} name={head.symbol} />
+				<Relation kind={head.kind} structure={head.structure} relation={operations[0].slug} name={head.symbol} symbol={operations[0].symbol} />
 				<Surface kind={head.kind} structure={head.structure} operation={operations[0].slug} symbol={operations[0].symbol} />
 				{rows.some((r) => r.slug === "closed" && (r.status === "fails" || r.status === "partial")) && (
 					<PartialOperation symbol={operations[0].symbol} />
