@@ -224,6 +224,29 @@ surjective = "+i, −i"
 ["unary/complex/exp"]
 periodic = "2πi"
 
+["unary/real/sinh"]
+has-fixed-point = "0"
+
+["unary/real/tanh"]
+has-fixed-point = "0"
+surjective = "∉ ]−1, 1["
+
+["unary/real/arsinh"]
+has-fixed-point = "0"
+
+["unary/real/artanh"]
+has-fixed-point = "0"
+
+["unary/complex/sinh"]
+periodic = "2πi"
+
+["unary/complex/cosh"]
+periodic = "2πi"
+
+["unary/complex/tanh"]
+periodic = "πi"
+surjective = "+1, −1"
+
 ["binary/bool/const-true"]
 absorbant = "T"
 left-absorbant = "T"

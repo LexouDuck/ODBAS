@@ -48,6 +48,12 @@ const CURVES: Record<string, (x: number) => number> = {
 	arccot: (x) => Math.PI / 2 - Math.atan(x),
 	arcsec: (x) => Math.acos(1 / x),
 	arccsc: (x) => Math.asin(1 / x),
+	sinh: Math.sinh,
+	cosh: Math.cosh,
+	tanh: Math.tanh,
+	arsinh: Math.asinh,
+	arcosh: Math.acosh,
+	artanh: Math.atanh,
 };
 
 /** The curve on the picture, going from left to right in small steps, smaller still where it is

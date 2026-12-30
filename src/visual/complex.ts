@@ -13,6 +13,10 @@ export const root = (z: Complex, n: number): Complex => z[0] || z[1] ? exp(scale
 export const sin = ([a, b]: Complex): Complex => [Math.sin(a) * Math.cosh(b), Math.cos(a) * Math.sinh(b)];
 export const cos = ([a, b]: Complex): Complex => [Math.cos(a) * Math.cosh(b), -Math.sin(a) * Math.sinh(b)];
 export const tan = (z: Complex): Complex => mul(sin(z), inv(cos(z)));
+// sinh(z) = −i sin(i z), and cosh(z) = cos(i z)
+export const sinh = ([a, b]: Complex): Complex => { const [x, y] = sin([-b, a]); return [y, -x]; };
+export const cosh = ([a, b]: Complex): Complex => cos([-b, a]);
+export const tanh = (z: Complex): Complex => mul(sinh(z), inv(cosh(z)));
 
 const LANCZOS = [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
 /** Lanczos approximation. */

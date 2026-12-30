@@ -466,6 +466,45 @@ symbol = "arccsc"
 name = "Arccosecant"
 description = "The angle between −π/2 and π/2 with the given cosecant, for numbers outside of ]−1;1[."
 
+[unary.sinh]
+symbol = "sinh"
+name = "Hyperbolic sine"
+description = "(eˣ − e⁻ˣ) / 2: the odd part of the exponential. The point (cosh x, sinh x) is on a hyperbola, as (cos x, sin x) is on a circle."
+wikipedia = "Hyperbolic functions"
+
+[unary.cosh]
+symbol = "cosh"
+name = "Hyperbolic cosine"
+description = "(eˣ + e⁻ˣ) / 2: the even part of the exponential. It is the shape of a hanging chain."
+wikipedia = "Hyperbolic functions"
+
+[unary.tanh]
+symbol = "tanh"
+name = "Hyperbolic tangent"
+description = "sinh / cosh. For a real number, it is always between −1 and 1."
+wikipedia = "Hyperbolic functions"
+
+[unary.arsinh]
+symbol = "arsinh"
+name = "Inverse hyperbolic sine"
+aliases = ["argsh"]
+description = "The number whose hyperbolic sine is the given one: ln(x + √(x² + 1))."
+wikipedia = "Inverse hyperbolic functions"
+
+[unary.arcosh]
+symbol = "arcosh"
+name = "Inverse hyperbolic cosine"
+aliases = ["argch"]
+description = "The number, not under 0, whose hyperbolic cosine is the given one: ln(x + √(x² − 1)). It is defined from 1 onwards."
+wikipedia = "Inverse hyperbolic functions"
+
+[unary.artanh]
+symbol = "artanh"
+name = "Inverse hyperbolic tangent"
+aliases = ["argth"]
+description = "The number whose hyperbolic tangent is the given one: ln((1 + x) / (1 − x)) / 2. It is defined between −1 and 1, both excluded."
+wikipedia = "Inverse hyperbolic functions"
+
 [unary.re]
 symbol = "re"
 name = "Real part"

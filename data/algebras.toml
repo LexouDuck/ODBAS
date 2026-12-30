@@ -2134,6 +2134,38 @@ partial = true
 lean = "(Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop)"
 note = "b is how many times a is written: a whole number that is not negative. The powers are those of ^ on ℂ."
 
+# Hyperbolic functions
+
+["unary/real/sinh"]
+lean = "Real.sinh"
+
+["unary/real/cosh"]
+lean = "Real.cosh"
+
+["unary/real/tanh"]
+lean = "Real.tanh"
+
+["unary/real/arsinh"]
+lean = "Real.arsinh"
+
+["unary/real/arcosh"]
+partial = true
+lean = "(fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop)"
+
+["unary/real/artanh"]
+partial = true
+lean = "(fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop)"
+
+["unary/complex/sinh"]
+lean = "Complex.sinh"
+
+["unary/complex/cosh"]
+lean = "Complex.cosh"
+
+["unary/complex/tanh"]
+partial = true
+lean = "(fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop)"
+
 # The divisors of a number
 
 ["binary/divisors/gcd"]
