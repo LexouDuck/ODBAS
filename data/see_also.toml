@@ -54,6 +54,8 @@ structures = [
 	["symmetric", "alternating"],
 	["symmetric", "dihedral", "cyclic", "dicyclic"],
 	["circle", "cyclic"],
+	["prufer", "cyclic", "circle"],
+	["prufer", "padic-int"],
 	["general-linear", "square-matrix", "special-orthogonal"],
 	["special-orthogonal", "circle", "quaternion-nonzero"],
 	["free-group", "string-2", "int"],

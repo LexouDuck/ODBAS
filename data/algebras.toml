@@ -2018,6 +2018,14 @@ lean = "((· * ·) : FreeGroup Bool → FreeGroup Bool → FreeGroup Bool)"
 ["unary/free-group/id"]
 lean = "(id : FreeGroup Bool → FreeGroup Bool)"
 
+# Prüfer groups
+
+["binary/prufer/mul"]
+lean = "((· * ·) : Odbas.Prufer p → Odbas.Prufer p → Odbas.Prufer p)"
+
+["unary/prufer/id"]
+lean = "(id : Odbas.Prufer p → Odbas.Prufer p)"
+
 # ---------------------------------------------------- without an expression in Lean, so without proofs
 
 # Relations
