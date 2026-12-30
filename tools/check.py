@@ -257,7 +257,9 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 			found["algebra"], found["property"], sort = subject[found["name"]]
 			if sort and found["verdict"] in ("holds", "fails"):
 				found["verdict"] = NEAR_MISSES[sort]
-				found["detail"] = f"except {NAMES.get(found['exception'], found['exception'])}" if sort == "except" else "not unique" if sort == "not-unique" else None
+				# 0 among the numbers from 0 to 1 is ⟨0, …⟩, with a proof that it is one of them
+				exception = re.sub(r"^⟨(.+?), .*⟩$", r"\1", found["exception"] or "")
+				found["detail"] = f"except {NAMES.get(exception, exception)}" if sort == "except" else "not unique" if sort == "not-unique" else None
 			proofs.append(found)
 	return {"proofs": proofs, "rules": proved_rules, "definitions": operations}
 

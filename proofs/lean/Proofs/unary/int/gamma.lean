@@ -1,0 +1,148 @@
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Topology.Instances.Int
+import Odbas.Domains
+import Odbas.NearMisses
+
+/-! (ℤ, Γ) -/
+
+namespace unary.int.gamma
+open Odbas Odbas.Domains
+
+theorem well_defined :
+    PartialUnary.WellDefined (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  wellDefined
+
+theorem closed :
+    ¬ PartialUnary.Closed (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  not_closed (a := 0) (by decide)
+
+theorem identity :
+    ¬ PartialUnary.Identity (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  not_identity (a := 0) (by decide)
+
+theorem involutive :
+    ¬ PartialUnary.Involutive (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  not_involutive (a := 0) (by decide)
+
+theorem has_fixed_point :
+    PartialUnary.HasFixedPoint (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  ⟨1, by decide⟩
+
+theorem anti_identity :
+    ¬ PartialUnary.AntiIdentity (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  not_antiIdentity (a := 1) (by decide)
+
+theorem constant :
+    ¬ PartialUnary.Constant (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  not_constant (a := 1) (b := 3) (x := 1) (by decide) (by decide)
+
+theorem idempotent :
+    ¬ PartialUnary.Idempotent (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  not_idempotent (a := 4) (x := 6) (by decide) (by decide)
+
+theorem unipotent :
+    ¬ PartialUnary.Unipotent (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  not_unipotent (a := 1) (x := 1) (y := 1) (b := 0) (by decide) (by decide) (by decide)
+
+theorem potent :
+    ¬ PartialUnary.Potent (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  fun h => by
+  -- 4, 6, 120… never goes back down
+  have up : ∀ n v, PartialUnary.Power (Domains.on (fun a : ℤ => 0 < a) fun a => ((a - 1).toNat.factorial : ℤ)) 4 (n + 2) v →
+      7 ≤ v := fun n => by
+    have step {v w : ℤ} (l : 6 ≤ v) (e : ((v - 1).toNat.factorial : ℤ) = w) : 7 ≤ w := by
+      have : Nat.factorial 5 ≤ (v - 1).toNat.factorial := Nat.factorial_le (by omega)
+      have k : Nat.factorial 5 = 120 := by decide
+      omega
+    induction n with
+    | zero =>
+      rintro v ⟨y, ⟨x, rfl, _, k⟩, _, l⟩
+      exact step (by rw [← k]; decide) l
+    | succ n ih => rintro v ⟨y, k, _, l⟩; exact step (by linarith [ih y k]) l
+  obtain ⟨n, h⟩ := h 4
+  exact absurd (up n 6 ((h 6).mpr (by decide))) (by decide)
+
+theorem strictly_increasing_except :
+    PartialUnary.Except.StrictlyIncreasing (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) 1 :=
+  by
+  rintro a b _ _ na nb ⟨ha, rfl⟩ ⟨hb, rfl⟩ l
+  exact_mod_cast (Nat.factorial_lt (by omega)).mpr (show (a - 1).toNat < (b - 1).toNat by omega)
+
+theorem injective :
+    ¬ PartialUnary.Injective (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  fun h => absurd (h 1 2 1 (by decide) (by decide)) (by decide)
+
+theorem injective_except :
+    PartialUnary.Except.Injective (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) 1 :=
+  by
+  -- 0! = 1! is the only factorial that comes twice
+  rintro a b _ na nb ⟨ha, rfl⟩ ⟨hb, e⟩
+  rcases lt_trichotomy a b with l | l | l
+  · exact absurd e.symm (strictly_increasing_except a b _ _ na nb ⟨ha, rfl⟩ ⟨hb, rfl⟩ l).ne
+  · exact l
+  · exact absurd e (strictly_increasing_except b a _ _ nb na ⟨hb, rfl⟩ ⟨ha, rfl⟩ l).ne
+
+theorem surjective :
+    ¬ PartialUnary.Surjective (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  fun h => by
+  -- 3 is not a factorial: 2! = 2, and 3! = 6
+  obtain ⟨a, _, e⟩ := h 3
+  have e : (a - 1).toNat.factorial = 3 := by exact_mod_cast e
+  rcases Nat.lt_or_ge (a - 1).toNat 3 with l | l
+  · interval_cases h : (a - 1).toNat <;> simp_all [Nat.factorial]
+  · have := Nat.factorial_le l; have k : Nat.factorial 3 = 6 := by decide
+    omega
+
+theorem increasing :
+    PartialUnary.Increasing (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  fun a b x y ⟨h, e⟩ ⟨k, i⟩ l => by
+  subst e i; exact_mod_cast Nat.factorial_le (by omega)
+
+theorem strictly_increasing :
+    ¬ PartialUnary.StrictlyIncreasing (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  not_strictlyIncreasing (a := 1) (b := 2) (x := 1) (y := 1) (by decide) (by decide) (by decide) (by decide)
+
+theorem decreasing :
+    ¬ PartialUnary.Decreasing (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  not_decreasing (a := 1) (b := 3) (x := 1) (y := 2) (by decide) (by decide) (by decide) (by decide)
+
+theorem strictly_decreasing :
+    ¬ PartialUnary.StrictlyDecreasing (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  not_strictlyDecreasing (a := 1) (b := 3) (x := 1) (y := 2) (by decide) (by decide) (by decide) (by decide)
+
+theorem even :
+    ¬ PartialUnary.Even (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  not_even (a := 1) (x := 1) (by decide) (by decide)
+
+theorem odd :
+    ¬ PartialUnary.Odd (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  not_odd (a := 1) (x := 1) (by decide) (by decide)
+
+theorem periodic :
+    ¬ PartialUnary.Periodic (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  fun ⟨p, n, h⟩ => by
+  have a := ((h 0 1).not.mp (by decide))
+  have b := (h (-p) 1).mpr.mt
+  have k := (h 1 1).mp (by decide)
+  rcases lt_or_gt_of_ne n with l | l
+  · have := k.1; omega
+  · have := ((h (1 - p) 1).mpr (by rw [sub_add_cancel]; decide)).1; omega
+
+theorem additive :
+    ¬ PartialUnary.Additive (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  not_additive (a := 1) (b := 1) (x := 1) (y := 1) (by decide) (by decide) (by decide)
+
+theorem subadditive :
+    ¬ PartialUnary.Subadditive (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  not_subadditive (a := 2) (b := 2) (x := 1) (y := 1) (by decide) (by decide) (by decide)
+
+theorem multiplicative :
+    ¬ PartialUnary.Multiplicative (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  not_multiplicative (a := 2) (b := 2) (x := 1) (y := 1) (by decide) (by decide) (by decide)
+
+theorem continuous :
+    PartialUnary.Continuous (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  Domains.continuous continuous_of_discreteTopology.continuousOn
+
+end unary.int.gamma

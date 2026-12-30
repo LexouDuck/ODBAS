@@ -1,0 +1,160 @@
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Topology.Order.IntermediateValue
+import Odbas.Domains
+
+/-! (ℝ, arccos) -/
+
+namespace unary.real.arccos
+open Odbas Odbas.Domains
+
+private theorem one : (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) 1 0 := ⟨by norm_num, Real.arccos_one⟩
+private theorem zero : (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) 0 (Real.pi / 2) := ⟨by norm_num, Real.arccos_zero⟩
+private theorem minus : (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) (-1) Real.pi := ⟨by norm_num, Real.arccos_neg_one⟩
+private theorem no : ¬ (-1 ≤ (2 : ℝ) ∧ (2 : ℝ) ≤ 1) := by norm_num
+private theorem far : ¬ (-1 ≤ Real.pi ∧ Real.pi ≤ 1) := fun h => by linarith [Real.pi_gt_three, h.2]
+/-- Between 0 and 1, cos(x) = x somewhere. -/
+private theorem fixed : ∃ x, (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) x x := by
+  have c : ContinuousOn (fun x => Real.cos x - x) (Set.Icc 0 1) := by fun_prop
+  obtain ⟨x, ⟨x0, x1⟩, h⟩ := intermediate_value_Icc' zero_le_one c
+    (show (0 : ℝ) ∈ Set.Icc _ _ from ⟨by linarith [Real.cos_le_one 1], by simp⟩)
+  have h : Real.cos x - x = 0 := h
+  refine ⟨x, ⟨by linarith, x1⟩, ?_⟩
+  have e : Real.arccos (Real.cos x) = x := Real.arccos_cos x0 (by linarith [Real.pi_gt_three])
+  rwa [show Real.cos x = x by linarith] at e
+/-- At 1, the slope is infinite. -/
+private theorem steep : ¬ DifferentiableWithinAt ℝ Real.arccos {a : ℝ | -1 ≤ a ∧ a ≤ 1} 1 := fun h =>
+  absurd (h.mono_of_mem_nhdsWithin (t := Set.Iic 1) (by
+    rw [mem_nhdsWithin]
+    exact ⟨Set.Ioi 0, isOpen_Ioi, Set.mem_Ioi.mpr one_pos, fun x ⟨p, q⟩ => ⟨by linarith [Set.mem_Ioi.mp p], q⟩⟩))
+    (mt Real.differentiableWithinAt_arccos_Iic.mp (not_not.mpr rfl))
+
+theorem well_defined :
+    PartialUnary.WellDefined (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  wellDefined
+
+theorem closed :
+    ¬ PartialUnary.Closed (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_closed no
+
+theorem identity :
+    ¬ PartialUnary.Identity (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_identity no
+
+theorem involutive :
+    ¬ PartialUnary.Involutive (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_involutive no
+
+theorem has_fixed_point :
+    PartialUnary.HasFixedPoint (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  fixed
+
+theorem anti_identity :
+    ¬ PartialUnary.AntiIdentity (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  fun h => by obtain ⟨x, k⟩ := fixed; exact h x k
+
+theorem constant :
+    ¬ PartialUnary.Constant (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_constant one (b := -1) fun h => by
+  have := h.2; rw [Real.arccos_neg_one] at this; exact Real.pi_ne_zero this
+
+theorem idempotent :
+    ¬ PartialUnary.Idempotent (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_idempotent minus fun h => far h.1
+
+theorem unipotent :
+    ¬ PartialUnary.Unipotent (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_unipotent one zero no
+
+theorem potent :
+    ¬ PartialUnary.Potent (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_potent minus far
+
+theorem injective :
+    PartialUnary.Injective (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  fun a b x ⟨h, e⟩ ⟨k, i⟩ => Real.strictAntiOn_arccos.injOn h k (e.trans i.symm)
+
+theorem surjective :
+    ¬ PartialUnary.Surjective (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  fun h => by obtain ⟨x, _, h⟩ := h (-1); linarith [Real.arccos_nonneg x]
+
+theorem decreasing :
+    PartialUnary.Decreasing (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  fun a b x y ⟨h, e⟩ ⟨k, i⟩ l => by
+  subst e i; exact Real.antitone_arccos l
+
+theorem strictly_decreasing :
+    PartialUnary.StrictlyDecreasing (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  fun a b x y ⟨h, e⟩ ⟨k, i⟩ l => by
+  subst e i; exact Real.strictAntiOn_arccos h k l
+
+theorem increasing :
+    ¬ PartialUnary.Increasing (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_increasing zero one zero_le_one (by linarith [Real.pi_pos])
+
+theorem strictly_increasing :
+    ¬ PartialUnary.StrictlyIncreasing (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_strictlyIncreasing zero one zero_lt_one (by linarith [Real.pi_pos])
+
+theorem even :
+    ¬ PartialUnary.Even (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_even one fun h => by
+  have := h.2; rw [Real.arccos_neg_one] at this; exact Real.pi_ne_zero this
+
+theorem odd :
+    ¬ PartialUnary.Odd (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_odd one fun h => by
+  have := h.2; rw [Real.arccos_neg_one] at this; linarith [Real.pi_pos]
+
+theorem periodic :
+    ¬ PartialUnary.Periodic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_periodic injective one
+
+theorem additive :
+    ¬ PartialUnary.Additive (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_additive one one fun h => no (by have h := h.1; norm_num at h)
+
+theorem subadditive :
+    ¬ PartialUnary.Subadditive (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_subadditive one one fun h => absurd (by norm_num at h) no
+
+theorem multiplicative :
+    ¬ PartialUnary.Multiplicative (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_multiplicative zero zero fun h => by
+  have := h.2; rw [mul_zero, Real.arccos_zero] at this; nlinarith [Real.pi_gt_three]
+
+theorem convex :
+    ¬ PartialUnary.Convex (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_convex zero one (t := 1 / 2) (by norm_num) fun _ => by
+  have : Real.arccos (1 / 2 * 0 + (1 - 1 / 2) * 1) = Real.pi / 3 := by
+    rw [show (1 / 2 * 0 + (1 - 1 / 2) * 1 : ℝ) = 1 / 2 by norm_num, ← Real.cos_pi_div_three,
+      Real.arccos_cos (by positivity) (by linarith [Real.pi_pos])]
+  rw [this]; linarith [Real.pi_pos]
+
+theorem continuous :
+    PartialUnary.Continuous (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  Domains.continuous Real.continuous_arccos.continuousOn
+
+theorem differentiable :
+    ¬ PartialUnary.Differentiable (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_differentiable (a := 1) (by norm_num) steep
+
+theorem continuously_differentiable :
+    ¬ PartialUnary.ContinuouslyDifferentiable (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_continuouslyDifferentiable (a := 1) (by norm_num) steep
+
+theorem smooth :
+    ¬ PartialUnary.Smooth (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_smooth (a := 1) (by norm_num) steep
+
+theorem analytic :
+    ¬ PartialUnary.Analytic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  not_analytic (a := 1) (by norm_num) steep
+
+end unary.real.arccos

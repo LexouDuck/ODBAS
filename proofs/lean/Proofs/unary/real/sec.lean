@@ -1,0 +1,155 @@
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Topology.Order.IntermediateValue
+import Odbas.Domains
+
+/-! (ℝ, sec) -/
+
+namespace unary.real.sec
+open Odbas Odbas.Domains
+
+private theorem zero : (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) 0 1 := by simp
+private theorem turn : (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) Real.pi (-1) := by simp
+private theorem whole : (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) (2 * Real.pi) 1 := by simp
+private theorem third : (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) (Real.pi / 3) 2 := by
+  beta_reduce; rw [Real.cos_pi_div_three]; norm_num
+private theorem no : ¬ Real.cos (Real.pi / 2) ≠ 0 := not_not.mpr Real.cos_pi_div_two
+private theorem one : (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) 1 (Real.cos 1)⁻¹ := ⟨Real.cos_one_pos.ne', rfl⟩
+/-- π/2 is more than 1, so it is the secant of something, but it has none. -/
+private theorem reach : (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) (Real.arccos (Real.pi / 2)⁻¹) (Real.pi / 2) := by
+  have h : Real.cos (Real.arccos (Real.pi / 2)⁻¹) = (Real.pi / 2)⁻¹ := Real.cos_arccos
+    (le_trans (by norm_num) (inv_nonneg.mpr (by positivity)))
+    (inv_le_one_of_one_le₀ (by linarith [Real.pi_gt_three]))
+  beta_reduce; rw [h, inv_inv]; exact ⟨by positivity, rfl⟩
+/-- Between 3π/2 and 2π, x × cos(x) = 1 somewhere. -/
+private theorem fixed : ∃ x, (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) x x := by
+  have c : ContinuousOn (fun x => x * Real.cos x) (Set.Icc (3 * Real.pi / 2) (2 * Real.pi)) := by fun_prop
+  have z : Real.cos (3 * Real.pi / 2) = 0 := by
+    rw [show 3 * Real.pi / 2 = Real.pi / 2 + Real.pi by ring, Real.cos_add_pi]; simp
+  obtain ⟨x, _, h⟩ := intermediate_value_Icc (by linarith [Real.pi_pos]) c
+    (show (1 : ℝ) ∈ Set.Icc _ _ from ⟨by simp [z], by simp; linarith [Real.pi_gt_three]⟩)
+  have h : x * Real.cos x = 1 := h
+  have s : Real.cos x ≠ 0 := fun s => by rw [s] at h; norm_num at h
+  exact ⟨x, s, (eq_inv_of_mul_eq_one_left h).symm⟩
+private theorem regular : Regular (fun a : ℝ => Real.cos a ≠ 0) (fun a => (Real.cos a)⁻¹) :=
+  ⟨fun _ h => Real.contDiff_cos.contDiffAt.inv h⟩
+
+theorem well_defined :
+    PartialUnary.WellDefined (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  wellDefined
+
+theorem closed :
+    ¬ PartialUnary.Closed (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  not_closed no
+
+theorem identity :
+    ¬ PartialUnary.Identity (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  not_identity no
+
+theorem involutive :
+    ¬ PartialUnary.Involutive (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  not_involutive no
+
+theorem has_fixed_point :
+    PartialUnary.HasFixedPoint (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  fixed
+
+theorem anti_identity :
+    ¬ PartialUnary.AntiIdentity (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => by obtain ⟨x, k⟩ := fixed; exact h x k
+
+theorem constant :
+    ¬ PartialUnary.Constant (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  not_constant zero (b := Real.pi) (by simp; norm_num)
+
+theorem idempotent :
+    ¬ PartialUnary.Idempotent (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  not_idempotent reach fun h => no h.1
+
+theorem unipotent :
+    ¬ PartialUnary.Unipotent (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  not_unipotent zero one no
+
+theorem potent :
+    ¬ PartialUnary.Potent (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  not_potent reach no
+
+theorem injective :
+    ¬ PartialUnary.Injective (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  have := h (2 * Real.pi) 0 1 whole zero; linarith [Real.pi_pos]
+
+theorem surjective :
+    ¬ PartialUnary.Surjective (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => by obtain ⟨x, d, h⟩ := h 0; exact inv_ne_zero d h
+
+theorem increasing :
+    ¬ PartialUnary.Increasing (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  not_increasing zero turn Real.pi_pos.le (by norm_num)
+
+theorem strictly_increasing :
+    ¬ PartialUnary.StrictlyIncreasing (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  not_strictlyIncreasing zero turn Real.pi_pos (by norm_num)
+
+theorem decreasing :
+    ¬ PartialUnary.Decreasing (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  not_decreasing zero third (by positivity) (by norm_num)
+
+theorem strictly_decreasing :
+    ¬ PartialUnary.StrictlyDecreasing (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  not_strictlyDecreasing zero third (by positivity) (by norm_num)
+
+theorem even : PartialUnary.Even (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun a x h => by beta_reduce; rwa [Real.cos_neg]
+
+theorem odd : ¬ PartialUnary.Odd (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  not_odd zero (by simp; norm_num)
+
+theorem periodic :
+    PartialUnary.Periodic (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  ⟨2 * Real.pi, by positivity, fun a x => by simp only [Real.cos_add_two_pi]⟩
+
+theorem additive :
+    ¬ PartialUnary.Additive (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  not_additive zero zero (by simp)
+
+theorem multiplicative :
+    ¬ PartialUnary.Multiplicative (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  not_multiplicative zero turn (by simp; norm_num)
+
+theorem subadditive :
+    ¬ PartialUnary.Subadditive (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  not_subadditive turn turn fun _ => by
+  rw [← two_mul]; simp; norm_num
+
+theorem convex :
+    ¬ PartialUnary.Convex (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  not_convex zero turn (t := 1 / 2) (by norm_num) fun h => absurd (by rw [show 1 / 2 * (0 : ℝ) + (1 - 1 / 2) * Real.pi = Real.pi / 2 by ring]; exact Real.cos_pi_div_two) h
+
+theorem continuous :
+    PartialUnary.Continuous (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  regular.continuous
+
+theorem differentiable :
+    PartialUnary.Differentiable (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  regular.differentiable
+
+theorem continuously_differentiable :
+    PartialUnary.ContinuouslyDifferentiable (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  regular.continuouslyDifferentiable
+
+theorem smooth :
+    PartialUnary.Smooth (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  regular.smooth
+
+theorem analytic :
+    PartialUnary.Analytic (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  regular.analytic
+
+end unary.real.sec
