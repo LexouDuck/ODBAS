@@ -2002,6 +2002,14 @@ lean = "((· * ·) : Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLin
 ["unary/general-linear/id"]
 lean = "(id : Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ)"
 
+# Rotations
+
+["binary/special-orthogonal/mul"]
+lean = "((· * ·) : Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ)"
+
+["unary/special-orthogonal/id"]
+lean = "(id : Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ)"
+
 # ---------------------------------------------------- without an expression in Lean, so without proofs
 
 # Relations

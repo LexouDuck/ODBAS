@@ -496,6 +496,18 @@ wikipedia = "General linear group"
 lean_parameters = "(n : ℕ) [NeZero n]"
 lean_imports = ["Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs", "Mathlib.Basic.Real.Basic"]
 
+[special-orthogonal]
+symbol = "SO(n)"
+name = "Special orthogonal group"
+aliases = ["Rotation group"]
+kind = "set"
+description = "The ways to turn ℝⁿ around the point 0, as matrices. For n = 2 it is the circle group, and rotations commute. From n = 3 on they do not: turning a book along two axes, in one order or the other, does not leave it in the same position."
+cardinality = "2^{ℵ₀}, or 1 for n = 1"
+parameters = ["n ≥ 1"]
+wikipedia = "Orthogonal group"
+lean_parameters = "(n : ℕ) [NeZero n]"
+lean_imports = ["Mathlib.LinearAlgebra.UnitaryGroup", "Mathlib.Basic.Real.Basic"]
+
 [klein]
 symbol = "V₄"
 name = "Klein four-group"
