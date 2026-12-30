@@ -50,6 +50,7 @@ structures = [
 ]
 
 operations = [
+	["binary/xor", "binary/bit-xor"],
 	["endorelation/eq", "endorelation/ne"],
 	["endorelation/const-true", "endorelation/const-false", "endorelation/empty"],
 	["endorelation/and", "endorelation/or", "endorelation/xor"],

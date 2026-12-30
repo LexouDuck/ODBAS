@@ -524,6 +524,14 @@ name = "Exclusive OR"
 description = "True when exactly one of them is true, that is, when they differ. It is also the addition of the integers modulo 2."
 wikipedia = "Exclusive or"
 
+[binary.bit-xor]
+symbol = "⊕"
+name = "Bitwise XOR"
+aliases = ["Nim-sum"]
+description = "Writes both numbers in base 2, and compares them digit by digit: 1 where they differ, 0 where they are the same. So 5 ⊕ 3 is 101 ⊕ 011 = 110, which is 6. Whoever leaves piles with a sum of 0 wins the game of Nim."
+wikipedia = "Nim"
+only_on = ["nat"]
+
 [binary.iff]
 symbol = "⇔"
 name = "Biconditional"

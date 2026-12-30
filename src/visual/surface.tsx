@@ -25,6 +25,7 @@ const FUNCTIONS: Record<string, (a: number, b: number) => number> = {
 	meet: Math.min,
 	join: Math.max,
 	gcd,
+	"bit-xor": (a, b) => a ^ b,
 	lcm: (a, b) => a && b ? Math.abs(a * b) / gcd(a, b) : 0,
 };
 

@@ -1494,3 +1494,9 @@ cayley_table = [
 
 ["unary/klein/id"]
 lean = "(id : Odbas.Klein → Odbas.Klein)"
+
+# Digit by digit
+
+["binary/nat/bit-xor"]
+lean = "Nat.xor"
+note = "Each number undoes itself: a ⊕ a is 0. It is an infinite group in which every element has order 2 at most."
