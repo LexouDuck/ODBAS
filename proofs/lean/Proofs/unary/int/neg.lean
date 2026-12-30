@@ -21,6 +21,9 @@ theorem strictly_increasing : ¬ StrictlyIncreasing Int.neg := fun h => absurd (
 theorem decreasing : Decreasing Int.neg := by intros; grind
 theorem strictly_decreasing : StrictlyDecreasing Int.neg := by intros; grind
 
+theorem anti_identity_except : Unary.Except.AntiIdentity Int.neg 0 :=
+  fun a h e => h (by change -a = a at e; omega)
+
 theorem has_fixed_point : HasFixedPoint Int.neg := ⟨0, rfl⟩
 theorem constant : ¬ Constant Int.neg := fun h => absurd (h 0 1) (by decide)
 

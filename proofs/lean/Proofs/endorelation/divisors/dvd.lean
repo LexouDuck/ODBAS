@@ -1,0 +1,86 @@
+import Mathlib.Tactic.IntervalCases
+import Odbas.Divisors
+
+/-! (Div(n), ∣) -/
+
+namespace endorelation.divisors.dvd
+open Odbas
+
+private theorem ne : (⊥ : Divisors 2) ≠ ⊤ := Divisors.bot_ne_top (by decide)
+private abbrev two : Divisors 6 := ⟨2, by decide⟩
+private abbrev three : Divisors 6 := ⟨3, by decide⟩
+private abbrev two' : Divisors 12 := ⟨2, by decide⟩
+private abbrev three' : Divisors 12 := ⟨3, by decide⟩
+private abbrev four : Divisors 12 := ⟨4, by decide⟩
+
+theorem reflexive :
+    ∀ (n : ℕ) [NeZero n], Endorelation.Reflexive (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun _ _ => Bounded.Order.reflexive
+
+theorem anti_symmetric :
+    ∀ (n : ℕ) [NeZero n], Endorelation.AntiSymmetric (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun _ _ => Bounded.Order.antiSymmetric
+
+theorem transitive :
+    ∀ (n : ℕ) [NeZero n], Endorelation.Transitive (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun _ _ => Bounded.Order.transitive
+
+theorem has_least :
+    ∀ (n : ℕ) [NeZero n], Endorelation.HasLeast (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun _ _ => Bounded.Order.hasLeast
+
+theorem has_greatest :
+    ∀ (n : ℕ) [NeZero n], Endorelation.HasGreatest (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun _ _ => Bounded.Order.hasGreatest
+
+theorem has_increasing_pair :
+    ∀ (n : ℕ) [NeZero n], Endorelation.HasIncreasingPair (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun _ _ => Bounded.Order.hasIncreasingPair
+
+theorem set_like :
+    ∀ (n : ℕ) [NeZero n], Endorelation.SetLike (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun _ _ => Endorelation.setLike _
+
+theorem symmetric :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Symmetric (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun h => Bounded.Order.not_symmetric ne (h 2)
+
+theorem left_unique :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.LeftUnique (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun h => Bounded.Order.not_leftUnique ne (h 2)
+
+theorem right_unique :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.RightUnique (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun h => Bounded.Order.not_rightUnique ne (h 2)
+
+theorem difunctional :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Difunctional (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun h => Bounded.Order.not_difunctional ne (h 2)
+
+theorem compatible :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Compatible (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun h => Bounded.Order.not_compatible ne (h 2)
+
+theorem comparable :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Comparable (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun h => Bounded.Order.not_comparable (a := two) (b := three) (by decide) (by decide) (h 6)
+
+theorem cotransitive :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Cotransitive (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun h => Bounded.Order.not_cotransitive (a := two) (b := three) (by decide) (by decide) (h 6)
+
+theorem ferrers :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Ferrers (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun h => Bounded.Order.not_ferrers (a := two) (b := three) (by decide) (by decide) (h 6)
+
+theorem semitransitive :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Semitransitive (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun h => Bounded.Order.not_semitransitive (a := two) (b := three) (by decide) (by decide) (h 6)
+
+theorem transitivity_of_incomparability :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.TransitivityOfIncomparability (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun h => Bounded.Order.not_transitivityOfIncomparability
+    (a := two') (b := three') (c := four) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (h 12)
+
+end endorelation.divisors.dvd

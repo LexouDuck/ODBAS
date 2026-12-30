@@ -1,3 +1,4 @@
+import Odbas.NearMisses
 import Odbas.Partial
 
 /-! The remainder of a division. There are several, which differ for negative numbers, and none
@@ -91,6 +92,13 @@ theorem jordanIdentity : JordanIdentity op := fun a b v => by
   constructor
   · rintro ⟨x, y, _, h2, h3⟩; obtain rfl := s.self _ _ h2; exact (s.no _ _ h3).elim
   · rintro ⟨x, y, h1, h2, _⟩; obtain rfl := s.self _ _ h1; exact (s.no _ _ h2).elim
+
+theorem unipotent : WhereDefined.Unipotent op := fun a b u v h k =>
+  (s.self a u h).trans (s.self b v k).symm
+theorem rightZeropotent : WhereDefined.RightZeropotent op := fun a b x v h k => by
+  cases s.self a x h; exact s.zero b v k
+theorem leftAbsorbant : WhereDefined.LeftAbsorbant op := ⟨0, ⟨1, 0, (s.zero_one 0).mpr rfl⟩, s.zero⟩
+
 
 end
 end Odbas.Remainders

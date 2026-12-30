@@ -345,4 +345,12 @@ theorem right_divisible :
   fun h => by
   obtain ⟨x, _, u⟩ := h y y; exact w_one ((u w y_w).trans (u one (at_one y)).symm)
 
+theorem centerless :
+    ¬ Partial.Centerless (fun a b c => a.1 * b.1 = c.1 : {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → Prop) :=
+  fun ⟨e, n, h⟩ => two_one ((h two fun a v => by
+    have : two.1 * a.1 = a.1 * two.1 := (Hypercomplex.scale_left 2 1 a.1).trans (by
+      rw [one_mul]; exact ((Hypercomplex.scale_right 2 a.1 1).trans (by rw [mul_one])).symm)
+    show two.1 * a.1 = v.1 ↔ a.1 * two.1 = v.1
+    rw [this]).trans (only n))
+
 end binary.sedenion_nonzero.mul

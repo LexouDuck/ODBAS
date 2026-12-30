@@ -31,6 +31,14 @@ theorem right_semimedial : RightSemimedial Nat.mul := by intros; grind
 theorem medial : Medial Nat.mul := by intros; grind
 theorem jordan_identity : JordanIdentity Nat.mul := by intros; grind
 
+theorem right_cancellative_except : Binary.Except.RightCancellative Nat.mul 0 :=
+  fun _ _ _ h _ _ e =>
+  Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero h) e
+
+theorem left_cancellative_except : Binary.Except.LeftCancellative Nat.mul 0 :=
+  fun _ _ _ h _ _ e =>
+  Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero h) e
+
 theorem unital : Unital Nat.mul :=
   ⟨1, fun a => ⟨Nat.mul_one a, Nat.one_mul a⟩, fun y h => (Nat.mul_one y).symm.trans (h 1).2⟩
 

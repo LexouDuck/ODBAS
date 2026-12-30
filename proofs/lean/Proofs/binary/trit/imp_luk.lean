@@ -1,0 +1,60 @@
+import Odbas
+
+/-! (𝕋, ⇒_Ł) -/
+
+namespace binary.trit.imp_luk
+open Odbas Odbas.Binary
+
+theorem well_defined : WellDefined Odbas.Trit.imp := by decide
+theorem closed : Closed Odbas.Trit.imp := by decide
+theorem unital : ¬ Unital Odbas.Trit.imp := by decide
+theorem left_unital : LeftUnital Odbas.Trit.imp := by decide
+theorem right_unital : ¬ RightUnital Odbas.Trit.imp := by decide
+theorem inversible : ¬ Inversible Odbas.Trit.imp := by decide
+theorem left_inversible : ¬ LeftInversible Odbas.Trit.imp := by decide
+theorem right_inversible : ¬ RightInversible Odbas.Trit.imp := by decide
+theorem weakly_inversible : WeaklyInversible Odbas.Trit.imp := by decide
+theorem regular : Regular Odbas.Trit.imp := by decide
+theorem uniquely_regular : ¬ UniquelyRegular Odbas.Trit.imp := by decide
+theorem left_cancellative : ¬ LeftCancellative Odbas.Trit.imp := by decide
+theorem right_cancellative : ¬ RightCancellative Odbas.Trit.imp := by decide
+theorem associative : ¬ Associative Odbas.Trit.imp := by decide
+theorem flexible : ¬ Flexible Odbas.Trit.imp := by decide
+theorem commutative : ¬ Commutative Odbas.Trit.imp := by decide
+theorem centerless : ¬ Centerless Odbas.Trit.imp := by decide
+theorem anticommutative : ¬ Anticommutative Odbas.Trit.imp := by decide
+theorem left_anticommutative : ¬ LeftAnticommutative Odbas.Trit.imp := by decide
+theorem right_anticommutative : ¬ RightAnticommutative Odbas.Trit.imp := by decide
+theorem absorbant : ¬ Absorbant Odbas.Trit.imp := by decide
+theorem left_absorbant : ¬ LeftAbsorbant Odbas.Trit.imp := by decide
+theorem right_absorbant : RightAbsorbant Odbas.Trit.imp := by decide
+theorem idempotent : ¬ Idempotent Odbas.Trit.imp := by decide
+theorem conservative : ¬ Conservative Odbas.Trit.imp := by decide
+theorem unipotent : Unipotent Odbas.Trit.imp := by decide
+theorem left_zeropotent : LeftZeropotent Odbas.Trit.imp := by decide
+theorem right_zeropotent : ¬ RightZeropotent Odbas.Trit.imp := by decide
+theorem left_unar : ¬ LeftUnar Odbas.Trit.imp := by decide
+theorem right_unar : ¬ RightUnar Odbas.Trit.imp := by decide
+theorem left_zero : ¬ LeftZero Odbas.Trit.imp := by decide
+theorem right_zero : ¬ RightZero Odbas.Trit.imp := by decide
+theorem left_autodistributive : ¬ LeftAutodistributive Odbas.Trit.imp := by decide
+theorem right_autodistributive : ¬ RightAutodistributive Odbas.Trit.imp := by decide
+theorem moufang : ¬ Moufang Odbas.Trit.imp := by decide
+theorem left_alternative : ¬ LeftAlternative Odbas.Trit.imp := by decide
+theorem right_alternative : ¬ RightAlternative Odbas.Trit.imp := by decide
+theorem left_semimedial : ¬ LeftSemimedial Odbas.Trit.imp := by decide
+theorem right_semimedial : ¬ RightSemimedial Odbas.Trit.imp := by decide
+theorem medial : ¬ Medial Odbas.Trit.imp := by decide
+theorem jordan_identity : JordanIdentity Odbas.Trit.imp := by decide
+theorem central : ¬ Central Odbas.Trit.imp := by decide
+theorem left_divisible : ¬ LeftDivisible Odbas.Trit.imp := by decide
+theorem right_divisible : ¬ RightDivisible Odbas.Trit.imp := by decide
+
+theorem uniquely_regular_not_unique : Binary.NotUnique.UniquelyRegular Odbas.Trit.imp := by decide
+
+theorem power_associative : ¬ Binary.PowerAssociative Odbas.Trit.imp :=
+  fun h => absurd (h .«0» 0 1) (by decide)
+
+-- Not proved here, though the rules may settle it: periodic, power-associative
+
+end binary.trit.imp_luk

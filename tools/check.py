@@ -20,12 +20,19 @@ import subprocess
 import sys
 from pathlib import Path
 
-from catalogue import ROOT, Catalogue, DataError, load, parse_literal, part, pascal, snake
+import definitions
+from catalogue import PARTIAL, ROOT, Catalogue, DataError, load, parse_literal, part, pascal, snake
 
 PROOFS = ROOT / "proofs"
 BUILD = ROOT / "build" / "proofs"
 PROVERS = {"lean": "lake", "rocq": "coqc", "agda": "agda"}
 AGDA_STDLIB = os.environ.get("AGDA_STDLIB", "/usr/share/agda-stdlib")
+
+# What a theorem with such an ending says of a property that fails, and the verdict that it is.
+NEAR_MISSES = {"except": "nearly", "not-unique": "nearly", "where-defined": "where-defined"}
+
+# In ordinary notation, when Lean has a name of its own for an exception.
+NAMES = {"Set.univ": "X"}
 
 # A proof that rests on any other axiom (sorry, admit, native_decide…) does not count.
 AXIOMS = {
@@ -63,6 +70,14 @@ def property_names(catalogue: Catalogue, key: str) -> dict[str, str]:
 	return {snake(p.split("/")[1]): p.split("/")[1] for p in catalogue.properties if p.startswith(kind + "/")}
 
 
+def near_miss(name: str, names: dict[str, str]) -> tuple[str, str] | None:
+	"""The property that a theorem is named after, and the sort of near miss, if it is about one:
+	right_cancellative, or right_cancellative_except."""
+	if name in names:
+		return names[name], ""
+	return next(((names[start], sort) for sort in NEAR_MISSES if (start := name.removesuffix("_" + snake(sort))) != name and start in names), None)
+
+
 def excerpt(path: Path, first: int, last: int) -> str:
 	return "\n".join(path.read_text(encoding="utf-8").split("\n")[first - 1:last]).rstrip()
 
@@ -71,7 +86,7 @@ def excerpt(path: Path, first: int, last: int) -> str:
 
 LEAN_VARIABLES = {
 	"endorelation": ("(x : S → S → Prop)", "x"), "unary": ("(x : S → S)", "x"),
-	"binary": ("(x : S → S → S)", "x"), "pair": ("(x y : S → S → S)", "x y"),
+	"binary": ("(x : S → S → S)", "x"), "nary": ("(x : List S → S)", "x"), "pair": ("(x y : S → S → S)", "x y"),
 	"operation-order": ("(x : S → S → S) (r : S → S → Prop)", "x r"),
 	"pair-order": ("(x y : S → S → S) (r : S → S → Prop)", "x y r")}
 
@@ -109,16 +124,40 @@ def lean_quantified(kind: str, body: str) -> str:
 	return f"∀ {{S : Type}} {LEAN_VARIABLES[kind][0]} {classes}, {body}".replace(" ,", ",")
 
 
+def lean_kind(catalogue: Catalogue, key: str) -> str:
+	"""Which Lean definitions its properties have."""
+	kind = pascal(key.split("/")[0])
+	return PARTIAL[kind] if catalogue.algebras[key].get("partial") else kind
+
+
 def lean_question(catalogue: Catalogue, key: str, prop: str) -> str:
-	"""What a proof about this algebra may state. For a structure with parameters, a property
-	holds if it does for all their values, and otherwise fails."""
+	"""What a proof about this algebra may state. With parameters, a property holds if it does
+	for all their values, and otherwise fails."""
 	algebra = catalogue.algebras[key]
-	kind = "Partial" if algebra.get("partial") else pascal(key.split("/")[0])
+	kind = lean_kind(catalogue, key)
 	statement = f"Odbas.{kind}.{pascal(prop)} {algebra['lean']}"
-	parameters = catalogue.structures[algebra["structure"]].get("lean_parameters")
+	parameters = catalogue.lean_parameters(key)
 	if not parameters:
 		return f"{statement} fails ¬ {statement}"
 	return f"∀ {parameters}, {statement} fails (∀ {parameters}, ¬ {statement}), (¬ ∀ {parameters}, {statement})"
+
+
+def lean_near_miss(catalogue: Catalogue, key: str, prop: str, sort: str) -> str:
+	"""The same for what can still be said of a property that fails: see proofs/lean/Odbas/NearMisses.lean."""
+	expression = f"{pascal(prop)} {catalogue.algebras[key]['lean']}"
+	kind = lean_kind(catalogue, key)
+	parameters = catalogue.lean_parameters(key)
+	over = f"∀ {parameters}, " if parameters else ""
+	if sort != "except":
+		return f"{over}Odbas.{kind}.{pascal(sort)}.{expression}"
+	# some properties are never said to hold for all elements but one, as that would say nothing
+	questions = [f"{over}Odbas.{kind}.Except.{expression} _"] if f"Odbas.{kind}.Except.{pascal(prop)}" in definitions.of_properties() else []
+	if parameters:
+		# or: for all n but one, for all sets X but the empty one
+		name, sort_of_name = re.match(r"[(]([^ :]+)[^:]*: ([^)]+)[)]", parameters).groups()
+		besides = f"[Nonempty {name}], " if sort_of_name == "Type" else f"{name} ≠ _ → "
+		questions.append(f"∀ {parameters}{' ' if sort_of_name == 'Type' else ', '}{besides}Odbas.{kind}.{expression}")
+	return " fails ".join(questions)
 
 
 def fetch_mathlib(top: Path) -> None:
@@ -159,10 +198,11 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 			kind, rule = rules[name]
 			body = " → ".join(lean_literal(kind, x) for x in (*rule.premises, rule.conclusion))
 			lines.append(f"#odbas_check {name} : {lean_quantified(kind, body)}")
-		elif namespace in namespaces and last in (names := property_names(catalogue, namespaces[namespace])):
+		elif namespace in namespaces and (about := near_miss(last, property_names(catalogue, namespaces[namespace]))):
 			key = namespaces[namespace]
-			lines.append(f"#odbas_check {name} : {lean_question(catalogue, key, names[last])}")
-			subject[name] = (key, names[last])
+			question = lean_near_miss(catalogue, key, *about) if about[1] else lean_question(catalogue, key, about[0])
+			lines.append(f"#odbas_check {name} : {question}")
+			subject[name] = (key, *about)
 		else:
 			errors.append(f"Lean: {name} is named after no property or rule. Mark helper lemmas `private`.")
 	for name in rules.keys() - set(theorems):
@@ -175,6 +215,10 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 			if entry.get(field) and re.search(rf"^abbrev {pascal(prop)}\b", defined, re.M) and kind in LEAN_VARIABLES:
 				body = f"{lean_literal(kind, (prop, True))} ↔ ({sign.join(lean_literal(kind, parse_literal(x)) for x in entry[field])})"
 				lines.append(f"example : {lean_quantified(kind, body)} := by intros; first | exact Iff.rfl | grind")
+	for key in files:
+		parameters = catalogue.lean_parameters(key)
+		lines.append(f'#odbas_define "{key}" : {f"fun {parameters} => " if parameters else ""}'
+			f"Odbas.Export.{lean_kind(catalogue, key)} {catalogue.algebras[key]['lean']}")
 	for key, algebra in catalogue.algebras.items():
 		if "truth_table" in algebra:
 			count = 1 if algebra["kind"] == "unary" else 2
@@ -182,15 +226,27 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 				lines.append(f"example : {algebra['lean']} {' '.join(values)} = {'true' if result == 'T' else 'false'} := by decide")
 		if "cayley_table" in algebra:
 			structure = catalogue.structures[algebra["structure"]]
-			say = lambda word: {"T": "True", "F": "False"}.get(word, structure["lean_elements"] + word)
+			relation = algebra["kind"] == "endorelation"
+			# « » for names such as 0 and 1
+			element = lambda word: f"{structure['lean_elements']}«{word}»"
+			say = lambda word: {"T": "True", "F": "False"}[word] if relation else element(word)
+			if algebra["kind"] == "unary":
+				for a, result in zip(structure["elements"], algebra["cayley_table"][0].split(), strict=True):
+					lines.append(f"example : {algebra['lean']} {element(a)} = {element(result)} := by decide")
+				continue
 			for a, row in zip(structure["elements"], algebra["cayley_table"], strict=True):
 				for b, result in zip(structure["elements"], row.split(), strict=True):
-					equals = "↔" if algebra["kind"] == "endorelation" else "="
-					lines.append(f"example : {algebra['lean']} {say(a)} {say(b)} {equals} {say(result)} := by decide")
+					lines.append(f"example : {algebra['lean']} {element(a)} {element(b)} {'↔' if relation else '='} {say(result)} := by decide")
 	scratch.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-	proofs, proved_rules = [], []
+	proofs, proved_rules, operations = [], [], {}
+	libraries = definitions.LeanLibraries()
 	for found in lean_output(scratch, errors):
+		if "definitions" in found:
+			# + and × on ℚ_[p] come from the same lines
+			known = {d["source"]: d for d in reversed(list(map(libraries.definition, found["definitions"]))) if d}
+			operations[found["algebra"]] = list(reversed(known.values()))
+			continue
 		path = top / (found["module"].replace(".", "/") + ".lean")
 		found |= {"path": path.relative_to(ROOT).as_posix(), "source": excerpt(path, found["line"], found["end_line"])}
 		if found["name"] in rules:
@@ -198,9 +254,14 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 				errors.append(f"{found['path']}:{found['line']}: {found['name']} does not prove the rule {rules[found['name']][1].text!r}")
 			proved_rules.append(found)
 		else:
-			found["algebra"], found["property"] = subject[found["name"]]
+			found["algebra"], found["property"], sort = subject[found["name"]]
+			if sort and found["verdict"] in ("holds", "fails"):
+				found["verdict"] = NEAR_MISSES[sort]
+				# 0 among the numbers from 0 to 1 is ⟨0, …⟩, with a proof that it is one of them
+				exception = re.sub(r"^⟨(.+?), .*⟩$", r"\1", found["exception"] or "")
+				found["detail"] = f"except {NAMES.get(exception, exception)}" if sort == "except" else "not unique" if sort == "not-unique" else None
 			proofs.append(found)
-	return {"proofs": proofs, "rules": proved_rules}
+	return {"proofs": proofs, "rules": proved_rules, "definitions": operations}
 
 
 def lean_output(scratch: Path, errors: list[str]) -> list[dict]:
@@ -255,7 +316,15 @@ def check_rocq(catalogue: Catalogue, errors: list[str]) -> dict:
 	for part in log.split("ODBAS ")[1:]:
 		name, verdict = part.split()[:2]
 		proofs[name] |= {"verdict": verdict, "axioms": re.findall(r"^([\w.]+)\s*:", part.partition("Axioms:")[2], re.M)}
-	return {"proofs": list(proofs.values()), "rules": []}
+	operations = {}
+	for key in [key for key, algebra in catalogue.algebras.items() if "rocq" in algebra]:
+		scratch.write_text(f"{lines[0]}\nPrint {catalogue.algebras[key]['rocq']}.\n", encoding="utf-8")
+		code, log = run(["coqc", "-q", "-R", ".", "Odbas", str(scratch)], top)
+		if not code:
+			# "Nat.add = …", then its type, which is said already, and remarks after a blank line
+			source = re.split(r"\n\s+: |\n\n", log.strip())[0]
+			operations[key] = [{"name": catalogue.algebras[key]["rocq"], "used": False, "source": source}]
+	return {"proofs": list(proofs.values()), "rules": [], "definitions": operations}
 
 
 # ------------------------------------------------------------------ Agda
@@ -295,7 +364,17 @@ def check_agda(catalogue: Catalogue, errors: list[str]) -> dict:
 	if code:
 		errors.append(f"Agda refuses the proofs, or they do not prove what their name says:\n" + "\n".join(log.rstrip().split("\n")[-12:]))
 		return {"proofs": [], "rules": []}
-	return {"proofs": proofs, "rules": []}
+	built_in = Path(run(["agda", "--print-agda-dir"], top)[1].strip()) / "lib" / "prim" / "Agda" / "Builtin"
+	operations = {}
+	for key in [key for key, algebra in catalogue.algebras.items() if "agda" in algebra]:
+		name = catalogue.algebras[key]["agda"]
+		for path in (built_in / "Nat.agda", library / "Data" / "Nat" / "Base.agda", library / "Data" / "Bool" / "Base.agda"):
+			found = path.exists() and re.search(rf"^{re.escape(name)} : .*\n(?:.+\n?)*", path.read_text(encoding="utf-8"), re.M)
+			if found and key.split("/")[1] in path.as_posix().lower():
+				source = re.sub(r"\n?\{-#.*?#-\}", "", found[0].rstrip())
+				operations[key] = [{"name": name, "used": False, "source": source}]
+				break
+	return {"proofs": proofs, "rules": [], "definitions": operations}
 
 
 def main() -> int:
@@ -313,7 +392,7 @@ def main() -> int:
 		result = {"lean": check_lean, "rocq": check_rocq, "agda": check_agda}[language](catalogue, errors)
 		for proof in result["proofs"]:
 			proof["trusted"] = not set(a.split(".")[-1] if language == "rocq" else a for a in proof["axioms"]) - AXIOMS[language]
-			if proof["verdict"] not in ("holds", "fails"):
+			if proof["verdict"] not in ("holds", "fails", *NEAR_MISSES.values()):
 				errors.append(f"{proof['path']}:{proof['line']}: {proof['name']} is not a proof about {proof['algebra']}: "
 					f"expected “{proof['property']}” or its negation, found “{proof['statement']}”")
 			elif not proof["trusted"]:

@@ -137,6 +137,7 @@ unary = [
   "decreasing & periodic => constant",
   "constant => convex",
   "identity => convex",
+  "identity => continuous",
   "constant => analytic",
   "identity => analytic",
   "analytic => smooth",
@@ -195,6 +196,9 @@ binary = [
   "right-zero => associative",
   "right-zero => idempotent",
   "right-zero => right-unar",
+  "centerless => unital",
+  "commutative & centerless => idempotent",
+  "commutative & centerless => unipotent",
   "commutative & left-unital => right-unital",
   "commutative & right-unital => left-unital",
   "commutative & left-inversible => inversible",
@@ -234,6 +238,12 @@ binary = [
   "central & left-absorbant => unar",
   "central & right-absorbant => unar",
   "commutative & idempotent => jordan-identity",
+]
+
+nary = [
+  "associative => flexible",
+  "inversible => unital",
+  "anticommutative => unital",
 ]
 
 pair = [

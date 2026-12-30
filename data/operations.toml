@@ -1,6 +1,5 @@
 # Operations and relations, as [kind.slug]. An operation is abstract here ("addition");
 # what it means on a given structure is an algebra, see algebras.toml.
-# only_on settles which operation a symbol stands for when two share it.
 
 [endorelation.empty]
 symbol = "∅"
@@ -211,14 +210,12 @@ name = "Ultraparallel"
 aliases = ["Hyperparallel", "Divergently parallel"]
 description = "The two lines meet neither inside of the hyperbolic plane nor at infinity: they get further and further apart on both sides. Two different lines have a common perpendicular exactly in that case."
 wikipedia = "Ultraparallel theorem"
-only_on = ["plane-hyperbolic", "plane-hyperbolic-oriented"]
 
 [endorelation.not-ultraparallel]
 symbol = "∦"
 name = "Not ultraparallel"
 aliases = ["Not hyperparallel"]
 description = "The two lines meet, inside of the plane or at infinity, or are the same line."
-only_on = ["plane-hyperbolic", "plane-hyperbolic-oriented"]
 
 [endorelation.perpendicular]
 symbol = "∟"
@@ -253,16 +250,36 @@ symbol = "∅"
 name = "Empty function"
 description = "The only function from ∅ to ∅, which is never given anything."
 
+[unary.id]
+symbol = "id"
+name = "Identity"
+aliases = ["Identity function"]
+description = "Leaves everything as it is. Every set has one."
+wikipedia = "Identity function"
+
 [unary.pos]
 symbol = "+…"
-name = "Identity (unary plus)"
-description = "Leaves everything as it is."
+name = "Unary plus"
+description = "Leaves a number as it is: +a is a. It is the identity, and only there to go with −a."
 
 [unary.not]
 symbol = "¬…"
 name = "Logical negation"
 description = "Turns true into false, and false into true."
 wikipedia = "Negation"
+
+[unary.cycle]
+symbol = "↻"
+name = "Cyclic negation"
+aliases = ["Post's negation"]
+description = "Goes to the next value, and back to the first one after the last. With more than two truth values, there are several ways to negate: this one, together with the maximum, is enough to write all the operations."
+wikipedia = "Many-valued logic"
+
+[unary.compl]
+symbol = "…ᶜ"
+name = "Complement"
+description = "All the elements that are not in the subset. It only makes sense inside of a larger set, X."
+wikipedia = "Complement (set theory)"
 
 [unary.succ]
 symbol = "S"
@@ -332,7 +349,7 @@ wikipedia = "Floor and ceiling functions"
 [unary.round]
 symbol = "round"
 name = "Rounding"
-description = "The nearest integer. For a number halfway between two, there are several conventions."
+description = "The nearest integer. A number halfway between two is rounded away from 0: 0.5 becomes 1, and −0.5 becomes −1. Other conventions round halves up, or to the even number."
 wikipedia = "Rounding"
 
 [unary.trunc]
@@ -517,6 +534,13 @@ name = "Exclusive OR"
 description = "True when exactly one of them is true, that is, when they differ. It is also the addition of the integers modulo 2."
 wikipedia = "Exclusive or"
 
+[binary.bit-xor]
+symbol = "⊕"
+name = "Bitwise XOR"
+aliases = ["Nim-sum"]
+description = "Writes both numbers in base 2, and compares them digit by digit: 1 where they differ, 0 where they are the same. So 5 ⊕ 3 is 101 ⊕ 011 = 110, which is 6. Whoever leaves piles with a sum of 0 wins the game of Nim."
+wikipedia = "Nim"
+
 [binary.iff]
 symbol = "⇔"
 name = "Biconditional"
@@ -528,6 +552,18 @@ symbol = "⇒"
 name = "Implication"
 description = "False only when a is true and b is false. Anything follows from a false premise."
 wikipedia = "Material conditional"
+
+[binary.imp-luk]
+symbol = "⇒_Ł"
+name = "Implication of Łukasiewicz"
+description = "Loses as much truth as b lacks compared to a: 2 − a + b for the values 0, 1 and 2, and never more than 2. Unlike in the logic of Kleene, p ⇒ p is always true."
+wikipedia = "Łukasiewicz logic"
+
+[binary.iff-luk]
+symbol = "⇔_Ł"
+name = "Biconditional of Łukasiewicz"
+description = "True exactly when both are the same, even when they are undecided. The further apart they are, the less true it is."
+wikipedia = "Łukasiewicz logic"
 
 [binary.nimp]
 symbol = "⤃"
@@ -546,6 +582,12 @@ symbol = "⤂"
 name = "Converse non-implication"
 description = "True only when a is false and b is true."
 wikipedia = "Converse nonimplication"
+
+[binary.crz]
+symbol = "crz"
+name = "Crazy operation"
+description = "An operation of Malbolge, a programming language that was made to be as hard to use as possible. It is applied to each digit of two numbers in base 3, and its table was chosen not to follow any rule."
+wikipedia = "Malbolge"
 
 [binary.right]
 symbol = "⊢"
@@ -604,14 +646,12 @@ symbol = "×"
 name = "Cartesian product"
 description = "The pairs made of an element of a and an element of b."
 wikipedia = "Cartesian product"
-only_on = ["set", "relation"]
 
 [binary.relational-division]
 symbol = "÷"
 name = "Relational division"
 description = "The rows that are in a together with every row of b: from the table of who can play what, and a list of instruments, those who can play them all. SQL has no word for it."
 wikipedia = "Relational algebra"
-only_on = ["relation"]
 
 [binary.natural-join]
 symbol = "⋈"
@@ -692,6 +732,18 @@ name = "Division"
 description = "What must be multiplied by b to get a: it undoes multiplication. There is no division by 0."
 wikipedia = "Division (mathematics)"
 
+[binary.right-div]
+symbol = "/"
+name = "Right division"
+description = "What must be multiplied by b to get a, as in x × b = a: a / b is a × b⁻¹, read “a over b”. When × is not commutative, there is a left division too, which gives something else."
+wikipedia = "Quasigroup"
+
+[binary.left-div]
+symbol = "\\"
+name = "Left division"
+description = "What a must be multiplied by to get b, as in a × x = b: a \\ b is a⁻¹ × b, read “a under b”. When × is commutative, it is just b ÷ a."
+wikipedia = "Quasigroup"
+
 [binary.pow]
 symbol = "^"
 name = "Exponentiation"
@@ -742,14 +794,12 @@ symbol = "∧"
 name = "Meet"
 aliases = ["Infimum"]
 description = "The greatest element that is below both, for some order. A set where any two elements have one, and a join too, is a lattice."
-only_on = ["rat", "real", "complex"]
 
 [binary.join]
 symbol = "∨"
 name = "Join"
 aliases = ["Supremum"]
 description = "The least element that is above both, for some order. A set where any two elements have one, and a meet too, is a lattice."
-only_on = ["rat", "real", "complex"]
 
 [binary.concat]
 symbol = "&"

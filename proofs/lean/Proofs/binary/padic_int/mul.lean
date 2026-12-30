@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib.Tactic.NormNum
+import Odbas.ExceptZero
 import Odbas.Generic
 
 /-! (ℤₚ, ×) -/
@@ -27,9 +28,17 @@ theorem left_cancellative :
     ¬ Binary.LeftCancellative ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
   Generic.mul_not_leftCancellative
 
+theorem left_cancellative_except :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Except.LeftCancellative ((· * ·) : PadicInt p → PadicInt p → PadicInt p) 0 :=
+  fun _ _ _ _ _ h _ _ => mul_left_cancel₀ h
+
 theorem right_cancellative :
     ¬ Binary.RightCancellative ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
   Generic.mul_not_rightCancellative
+
+theorem right_cancellative_except :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Except.RightCancellative ((· * ·) : PadicInt p → PadicInt p → PadicInt p) 0 :=
+  fun _ _ _ _ _ h _ _ => mul_right_cancel₀ h
 
 theorem associative : Binary.Associative ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
   Generic.mul_associative

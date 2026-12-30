@@ -49,6 +49,9 @@ theorem regular : Regular Odbas.Bool.notLeft := by decide
 theorem uniquely_regular : ¬ UniquelyRegular Odbas.Bool.notLeft := by decide
 theorem moufang : Moufang Odbas.Bool.notLeft := by decide
 
+theorem uniquely_regular_not_unique : Binary.NotUnique.UniquelyRegular Odbas.Bool.notLeft :=
+  by decide
+
 theorem power_associative : ¬ Binary.PowerAssociative Odbas.Bool.notLeft :=
   fun h => absurd (h true 0 1) (by decide)
 

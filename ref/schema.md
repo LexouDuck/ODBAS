@@ -8,15 +8,13 @@ Starting point: `/ref/database-schema.ts`. Structure, Operation, Property, Defin
 
 **Properties of two operations.** Distributivity needs both + and ×, so the first schema could not say “ring”, “field” or “lattice”. An algebra now has a list of operations, and the `pair` kind has properties of its own. A third operation, or an order next to an operation (ordered groups), would be another kind.
 
-**How we know.** `value: boolean` made a typed-in “o” and a Lean proof look the same. Every assertion now has an `evidence`: proved, derived, claimed or inferred.
+**How we know.** `value: boolean` made a typed-in “o” and a Lean proof look the same. Every assertion now has an `evidence`: proved or derived. For a time there were also `claimed` and `inferred`, for what was typed into the tables and had no proof. Now that proofs cover more than the tables did, only they count.
 
 **Links between properties.** “A group is a monoid with inverses” and “associative implies flexible” are data (`rule`), and the build uses them to fill in values. Each implication is proved in Lean, so a derived value is as reliable as a proved one.
 
-**Conflicts.** A table for claims that contradict a proof or each other.
-
 ## What was wrong
 
-**`value: boolean`.** The tables already had six answers: `o`, `x`, `~`, `?`, `-` and blank. They are now `status`: holds, fails, partial, unknown, not-applicable, or no row. Logically, *partial* is a case of *fails* with a description of where the property does hold.
+**`value: boolean`.** The tables already had six answers: `o`, `x`, `~`, `?`, `-` and blank. They are now `status`. Between *holds* and *fails*, there are *where-defined* and *nearly*, as each proof tells. *nearly* takes a proof of its own, in addition to the one that the property is false, and the rules of deduction still treat it as false. *open* is for the unsolved problems of mathematics, and no row for what this database has no proof of.
 
 **Embedded objects.** `proofs: list[Proof]`, `structure: Structure` and so on become foreign keys, as the comments in the file suspected. `depends` is filled in from Lean itself, not by hand.
 
@@ -30,7 +28,7 @@ Starting point: `/ref/database-schema.ts`. Structure, Operation, Property, Defin
 
 ## The proofs cannot be the only source
 
-The names, the formulas and 2,303 claims have no proof to live in, so `data/` is a second source. The rule is that anything a proof can say is never typed: whether a property holds comes from the statement that the prover accepted.
+The names, the formulas and the remarks have no proof to live in, so `data/` is a second source. The rule is that anything a proof can say is never typed: whether a property holds comes from the statement that the prover accepted.
 
 A proof only counts if it is about the right thing. Among the old files, `𝔹{⊤}/asymmetric.lean` defines ⊤ as equality. That is why proofs are compared with `data/algebras.toml` instead of being trusted for compiling.
 

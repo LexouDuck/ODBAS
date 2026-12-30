@@ -1,3 +1,5 @@
+import Odbas.ExceptZero
+import Odbas.Generic
 import Odbas.Octonions
 
 /-! (𝕆, ×) -/
@@ -15,9 +17,17 @@ theorem left_inversible :
     ¬ Binary.LeftInversible ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
   Generic.mul_not_leftInversible
 
+theorem left_inversible_except :
+    Binary.Except.LeftInversible ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) 0 :=
+  ExceptZero.mul_leftInversible (fun _ => Hypercomplex.inv_mul)
+
 theorem right_inversible :
     ¬ Binary.RightInversible ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
   Generic.mul_not_rightInversible
+
+theorem right_inversible_except :
+    Binary.Except.RightInversible ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) 0 :=
+  ExceptZero.mul_rightInversible (fun _ => Hypercomplex.mul_inv)
 
 theorem regular : Binary.Regular ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
   Hypercomplex.regular
@@ -30,9 +40,17 @@ theorem left_cancellative :
     ¬ Binary.LeftCancellative ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
   Generic.mul_not_leftCancellative
 
+theorem left_cancellative_except :
+    Binary.Except.LeftCancellative ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) 0 :=
+  ExceptZero.mul_leftCancellative ExceptZero.ofOctonion
+
 theorem right_cancellative :
     ¬ Binary.RightCancellative ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
   Generic.mul_not_rightCancellative
+
+theorem right_cancellative_except :
+    Binary.Except.RightCancellative ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) 0 :=
+  ExceptZero.mul_rightCancellative ExceptZero.ofOctonion
 
 theorem associative :
     ¬ Binary.Associative ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
@@ -133,5 +151,25 @@ theorem central : ¬ Binary.Central ((· * ·) : Odbas.Octonion → Odbas.Octoni
 theorem periodic :
     ¬ Binary.Periodic ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
   Generic.mul_not_periodic
+
+theorem centerless :
+    ¬ Binary.Centerless ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
+  Generic.mul_not_centerless
+
+theorem left_divisible_except :
+    Binary.Except.LeftDivisible ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) 0 :=
+  ExceptZero.mul_leftDivisible ExceptZero.ofOctonion
+
+theorem right_divisible_except :
+    Binary.Except.RightDivisible ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) 0 :=
+  ExceptZero.mul_rightDivisible ExceptZero.ofOctonion
+
+theorem inversible_except :
+    Binary.Except.Inversible ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) 0 :=
+  ExceptZero.mul_inversible (fun _ => Hypercomplex.mul_inv) (fun _ => Hypercomplex.inv_mul)
+
+theorem weakly_inversible_except :
+    Binary.Except.WeaklyInversible ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) 0 :=
+  ExceptZero.mul_weaklyInversible (fun _ => Hypercomplex.mul_inv) (fun _ => Hypercomplex.inv_mul)
 
 end binary.octonion.mul

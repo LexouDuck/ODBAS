@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.Padics.PadicNumbers
 import Mathlib.Tactic.NormNum
+import Odbas.ExceptZero
 import Odbas.Generic
 
 /-! (ℚₚ, ×), partly from the first drafts of these proofs -/
@@ -16,14 +17,30 @@ theorem unital : Binary.Unital ((· * ·) : Padic p → Padic p → Padic p) := 
 theorem left_inversible : ¬ Binary.LeftInversible ((· * ·) : Padic p → Padic p → Padic p) :=
   Generic.mul_not_leftInversible
 
+theorem left_inversible_except :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Except.LeftInversible ((· * ·) : Padic p → Padic p → Padic p) 0 :=
+  fun _ _ => ExceptZero.mul_leftInversible (fun _ => inv_mul_cancel₀)
+
 theorem right_inversible : ¬ Binary.RightInversible ((· * ·) : Padic p → Padic p → Padic p) :=
   Generic.mul_not_rightInversible
+
+theorem right_inversible_except :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Except.RightInversible ((· * ·) : Padic p → Padic p → Padic p) 0 :=
+  fun _ _ => ExceptZero.mul_rightInversible (fun _ => mul_inv_cancel₀)
 
 theorem left_cancellative : ¬ Binary.LeftCancellative ((· * ·) : Padic p → Padic p → Padic p) :=
   Generic.mul_not_leftCancellative
 
+theorem left_cancellative_except :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Except.LeftCancellative ((· * ·) : Padic p → Padic p → Padic p) 0 :=
+  fun _ _ => ExceptZero.mul_leftCancellative ExceptZero.ofField
+
 theorem right_cancellative : ¬ Binary.RightCancellative ((· * ·) : Padic p → Padic p → Padic p) :=
   Generic.mul_not_rightCancellative
+
+theorem right_cancellative_except :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Except.RightCancellative ((· * ·) : Padic p → Padic p → Padic p) 0 :=
+  fun _ _ => ExceptZero.mul_rightCancellative ExceptZero.ofField
 
 theorem associative : Binary.Associative ((· * ·) : Padic p → Padic p → Padic p) :=
   Generic.mul_associative
@@ -69,5 +86,21 @@ theorem right_autodistributive :
 
 theorem uniquely_regular : Binary.UniquelyRegular ((· * ·) : Padic p → Padic p → Padic p) :=
   Generic.mul_uniquelyRegular
+
+theorem left_divisible_except :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Except.LeftDivisible ((· * ·) : Padic p → Padic p → Padic p) 0 :=
+  fun _ _ => ExceptZero.mul_leftDivisible ExceptZero.ofField
+
+theorem right_divisible_except :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Except.RightDivisible ((· * ·) : Padic p → Padic p → Padic p) 0 :=
+  fun _ _ => ExceptZero.mul_rightDivisible ExceptZero.ofField
+
+theorem inversible_except :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Except.Inversible ((· * ·) : Padic p → Padic p → Padic p) 0 :=
+  fun _ _ => ExceptZero.mul_inversible (fun _ => mul_inv_cancel₀) (fun _ => inv_mul_cancel₀)
+
+theorem weakly_inversible_except :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Except.WeaklyInversible ((· * ·) : Padic p → Padic p → Padic p) 0 :=
+  fun _ _ => ExceptZero.mul_weaklyInversible (fun _ => mul_inv_cancel₀) (fun _ => inv_mul_cancel₀)
 
 end binary.padic_rat.mul

@@ -6,9 +6,11 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import build_db
 import catalogue
+import definitions
 from catalogue import Catalogue, DataError
 
 
@@ -62,6 +64,12 @@ class Deduction(unittest.TestCase):
 		self.assertIs(self.learn({"closed": True, "a": True, "c": False}, c=c)[0]["b"], False)
 		self.assertIs(self.learn({"a": False}, c=c)[0]["both"], False)
 
+	def test_an_operation_can_have_parameters(self):
+		c = small(PROPERTIES, [], {F: {"operations": ["f"], "parameters": ["condition φ"]}})
+		self.assertNotIn("either", self.learn({"a": False, "b": False}, c=c)[0])
+		c.structures["s"]["parameters"] = ["n ≥ 1"]
+		self.assertEqual(c.parameters(F), ["n ≥ 1", "condition φ"])
+
 	def test_contradiction_is_reported(self):
 		_, broken = self.learn({"closed": True, "a": True, "c": False}, ["a => c"])
 		self.assertEqual([rule.text for rule, _, _ in broken], ["a => c"])
@@ -72,6 +80,39 @@ class Deduction(unittest.TestCase):
 		deduction = build_db.Deduction(c, build_db.all_rules(c, {}))
 		deduction.learn({("binary/s/f", "a"): True, ("binary/s/g", "b"): True})
 		self.assertIs(deduction.truth["pair/s/f-g", "ring"], True)
+
+
+class Grades(unittest.TestCase):
+	def grade(self, facts: dict[str, bool], near: dict = {}, c: Catalogue | None = None) -> dict[str, tuple]:
+		c = c or small(PROPERTIES | {"binary/all": {"name": "all", "all_of": ["a", "b"]}}, [])
+		rules = build_db.all_rules(c, {})
+		deduction = build_db.Deduction(c, rules)
+		deduction.learn({(F, p): v for p, v in facts.items()})
+		grades = build_db.Grades(c, deduction, rules, {(F, p): v for p, v in near.items()})
+		return {p: grades.of((F, p)) for _, p in deduction.truth}
+
+	def test_the_same_exception_for_all_parts(self):
+		zero, one, several = ("nearly", "except 0"), ("nearly", "except 1"), ("nearly", "not unique")
+		facts = {"closed": True, "a": False, "b": False}
+		self.assertEqual(self.grade(facts, {"a": zero, "b": zero})["all"], zero)
+		self.assertEqual(self.grade(facts | {"b": True}, {"a": zero})["all"], zero)
+		self.assertEqual(self.grade(facts, {"a": zero, "b": one})["all"], ("fails", None))
+		self.assertEqual(self.grade(facts, {"a": zero})["all"], ("fails", None))
+		self.assertEqual(self.grade(facts | {"b": True}, {"a": several})["all"], ("fails", None))
+
+	def test_where_it_is_defined(self):
+		self.assertEqual(self.grade({"closed": False, "a": True, "b": True})["all"], ("where-defined", None))
+		self.assertEqual(self.grade({"closed": True, "a": True, "b": True})["all"], ("holds", None))
+		c = small({**PROPERTIES, "binary/a": {"name": "a", "defined": True}}, [])
+		self.assertEqual(self.grade({"closed": False, "a": True}, c=c)["a"], ("holds", None))
+
+	def test_a_near_miss_is_no_hit(self):
+		with self.assertRaises(DataError):
+			self.grade({"closed": True, "a": True}, {"a": ("nearly", "except 0")})
+		c = small(PROPERTIES, [])
+		c.structures["s"]["cardinality_class"] = "finite"
+		with self.assertRaises(DataError):
+			self.grade({"closed": True, "a": False}, {"a": ("nearly", "except 0")}, c)
 
 
 class Data(unittest.TestCase):
@@ -108,13 +149,35 @@ class Definitions(unittest.TestCase):
 	def test_as_many_variables_as_in_lean(self):
 		"""The definitions in ordinary notation must not lose a quantifier."""
 		c = catalogue.load()
-		for key, language, source, _, partial in build_db.formal_definitions(c):
+		for key, language, source, _, partial, near_miss in build_db.formal_definitions(c):
 			entry = c.properties[key]
-			if language == "lean" and not partial and "all_of" not in entry and "any_of" not in entry and not {"variables", "where"} & entry.keys():
+			if language == "lean" and not partial and not near_miss and "all_of" not in entry and "any_of" not in entry and not {"variables", "where"} & entry.keys():
 				first = re.search(r":=\s*∀ ([a-z ]+),", source)
 				expected = len(first[1].split()) if first else 0
 				found = catalogue.variables(entry)
 				self.assertEqual(len(found.split()), expected, f"{key}: {entry.get('definition')!r} has {found!r}")
+
+
+class DefinitionsInLean(unittest.TestCase):
+	def test_only_what_matters(self):
+		self.assertEqual(definitions.tidy("""/-- The sum.
+
+Implemented in C. -/
+/- Do not touch. -/
+@[extern "lean_add", to_additive /-- as in l[0] -/]
+protected def add : (@& Nat) → @& Nat → Nat
+  | a, 0 => a"""), "/-- The sum. -/\ndef add : Nat → Nat → Nat\n  | a, 0 => a")
+
+	def test_fields_of_an_instance(self):
+		ring = "instance : Ring A where\n  add a b :=\n    a\n  mul a b := b\n  add_comm := by simp"
+		self.assertEqual(definitions.tidy(ring, ["add"]), "instance : Ring A where\n  add a b :=\n    a\n  -- …")
+		self.assertEqual(definitions.tidy(ring, ["lt"]), ring)
+
+	def test_made_by_lean(self):
+		lines = ["", "@[to_additive]", "def mul := 1", "", "def P := 2", "deriving Add, Mul"]
+		self.assertEqual(definitions.declaration(lines, 2, 2), (2, 3))
+		self.assertEqual(definitions.declaration(lines, 6, 6), (5, 6))
+		self.assertEqual(definitions.declaration(lines, 5, 5), (5, 5))
 
 
 class Repository(unittest.TestCase):
@@ -128,7 +191,15 @@ class Repository(unittest.TestCase):
 				self.assertEqual(db.execute("PRAGMA integrity_check").fetchone(), ("ok",))
 				# every deduced value can explain itself
 				self.assertEqual(db.execute("""SELECT count(*) FROM assertion LEFT JOIN derivation USING (algebra_id, property_id)
-					WHERE (evidence IN ('derived', 'inferred')) <> (rule_id IS NOT NULL)""").fetchone(), (0,))
+					WHERE coalesce(evidence, '') = 'derived' <> (rule_id IS NOT NULL)""").fetchone(), (0,))
+
+	def test_builds_before_any_proof_is_checked(self):
+		"""As in a fresh clone, where there is no build/ yet."""
+		with tempfile.TemporaryDirectory() as folder, mock.patch.object(build_db, "BUILD", Path(folder, "build")):
+			build_db.build(Path(folder, "1.db"))
+			with sqlite3.connect(Path(folder, "1.db")) as db:
+				self.assertEqual(db.execute("SELECT count(*) FROM assertion WHERE evidence = 'proved'").fetchone(), (0,))
+				self.assertGreater(db.execute("SELECT count(*) FROM algebra").fetchone()[0], 0)
 
 
 if __name__ == "__main__":

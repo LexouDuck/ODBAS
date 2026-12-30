@@ -1,0 +1,31 @@
+import Mathlib.Algebra.Field.Rat
+import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Tactic.NormNum
+import Odbas
+
+/-! (ℚ, id) -/
+
+namespace unary.rat.id
+open Odbas
+
+private theorem two : (0 : ℚ) ≠ 1 := zero_ne_one
+
+theorem well_defined : Unary.WellDefined (id : ℚ → ℚ) := fun _ _ h => h
+
+theorem closed : Unary.Closed (id : ℚ → ℚ) := fun _ => ⟨_, rfl⟩
+
+theorem has_fixed_point : Unary.HasFixedPoint (id : ℚ → ℚ) := ⟨0, rfl⟩
+
+theorem identity : Unary.Identity (id : ℚ → ℚ) := fun _ => rfl
+
+theorem constant : ¬ Unary.Constant (id : ℚ → ℚ) := fun h => two (h _ _)
+
+theorem unipotent : ¬ Unary.Unipotent (id : ℚ → ℚ) := fun h => two (h _ _)
+
+theorem decreasing : ¬ Unary.Decreasing (id : ℚ → ℚ) :=
+  fun h => absurd (h 0 1 (by norm_num)) (by norm_num)
+
+theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing (id : ℚ → ℚ) :=
+  fun h => absurd (h 0 1 (by norm_num)) (by norm_num)
+
+end unary.rat.id

@@ -49,16 +49,26 @@ theorem incomparable : ¬ Incomparable ((· < ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 1) (by decide)
 theorem trichotomous : Trichotomous ((· < ·) : Nat → Nat → Prop) := by intros; grind
 
+theorem downward_directed_except :
+    Endorelation.Except.DownwardDirected ((· < ·) : Nat → Nat → Prop) 0 :=
+  fun a b h k => ⟨0, Nat.pos_of_ne_zero h, Nat.pos_of_ne_zero k⟩
+
 theorem left_total : LeftTotal ((· < ·) : Nat → Nat → Prop) :=
   fun a => ⟨a + 1, Nat.lt_succ_self a⟩
 
 theorem right_total : ¬ RightTotal ((· < ·) : Nat → Nat → Prop) :=
   fun h => have ⟨x, hx⟩ := h 0; Nat.not_lt_zero x hx
 
+theorem right_total_except : Endorelation.Except.RightTotal ((· < ·) : Nat → Nat → Prop) 0 :=
+  fun a h => ⟨0, Nat.pos_of_ne_zero h⟩
+
 theorem dense : ¬ Dense ((· < ·) : Nat → Nat → Prop) :=
   fun h => have ⟨x, h₀, h₁⟩ := h 0 1 (by decide); by omega
 
 theorem has_least : ¬ HasLeast ((· < ·) : Nat → Nat → Prop) := fun ⟨m, h⟩ => Nat.lt_irrefl m (h m)
+
+theorem has_least_except : Endorelation.Except.HasLeast ((· < ·) : Nat → Nat → Prop) 0 :=
+  ⟨0, fun a h => Nat.pos_of_ne_zero h⟩
 
 theorem has_greatest : ¬ HasGreatest ((· < ·) : Nat → Nat → Prop) :=
   fun ⟨m, h⟩ => Nat.lt_irrefl m (h m)

@@ -1,19 +1,24 @@
 # An algebra is a structure together with an operation (or, for the "pair" kind, two):
-# (ℕ, +), (ℤ, +, ×), (𝔹, ⇒). Every column of data/tables/ is one, without being listed here.
-#
-# List an algebra here, as ["kind/structure/operation"], to say more about it:
+# (ℕ, +), (ℤ, +, ×), (𝔹, ⇒). Each one is listed here, as ["kind/structure/operation"], apart from
+# those that a listed one is made of: (ℤ, +) and (ℤ, ×), for (ℤ, +, ×). What to say about it:
 #   lean, rocq, agda   the exact expression that proofs are checked against. A proof file
 #                      for an algebra without such an expression is an error.
 #   truth_table        for 𝔹: the results for (T,T), (T,F), (F,T) and (F,F), or for T and F.
 #                      The Lean expression is checked to give the same.
 #   cayley_table       the results, one row for each a and one word for each b, in the order of
-#                      the `elements` of the structure. Checked too.
+#                      the `elements` of the structure. For a function, only one row. Checked too.
+#   parameters         the values that the operation depends on, when it does: σ_φ is one function
+#                      for each condition φ. As for a structure with parameters, a property holds
+#                      if it does for all of them.
+#   lean_parameters    the same, as binders in Lean.
 #   note               free text.
 #
 # Never point a partial operation at a totalised one (Nat.sub, Int.div…): the proofs
 # would be about a different operation. For an operation that is not defined everywhere:
 #   partial = true     `lean` is then a function that takes a, b and c, and says that a ○ b is
 #                      defined and equal to c. Its properties are those of Odbas/Partial.lean.
+#                      For a function, it takes a and b, and says that f(a) is defined and equal
+#                      to b: see Odbas/PartialUnary.lean.
 
 ["endorelation/empty/empty"]
 lean = "Odbas.Empty.rel"
@@ -939,10 +944,15 @@ lean = "(fun a b c => b ≠ 0 ∧ a / b = c : ℝ → ℝ → ℝ → Prop)"
 partial = true
 lean = "(fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop)"
 
-["binary/quaternion/div"]
+["binary/quaternion/right-div"]
 partial = true
 lean = "(fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop)"
-note = "a ÷ b is a × b⁻¹ here. As × is not commutative, b⁻¹ × a is another number."
+note = "a / b is a × b⁻¹. As × is not commutative, b \\ a, which is b⁻¹ × a, is another number."
+
+["binary/quaternion/left-div"]
+partial = true
+lean = "(fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop)"
+note = "a \\ b is a⁻¹ × b, and its conjugate is b* / a*. So it is to / what an image in a mirror is: what one has on the left, the other has on the right."
 
 ["binary/padic-rat/div"]
 partial = true
@@ -1028,18 +1038,28 @@ lean = "Nat.pow"
 ["binary/octonion/mul"]
 lean = "((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion)"
 
-["binary/octonion/div"]
+["binary/octonion/right-div"]
 partial = true
 lean = "(fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop)"
-note = "a ÷ b is a × b⁻¹ here. As × is not commutative, b⁻¹ × a is another number."
+note = "a / b is a × b⁻¹. As × is not commutative, b \\ a, which is b⁻¹ × a, is another number."
+
+["binary/octonion/left-div"]
+partial = true
+lean = "(fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop)"
+note = "a \\ b is a⁻¹ × b, and its conjugate is b* / a*. So it is to / what an image in a mirror is: what one has on the left, the other has on the right."
 
 ["binary/sedenion/mul"]
 lean = "((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion)"
 
-["binary/sedenion/div"]
+["binary/sedenion/right-div"]
 partial = true
 lean = "(fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop)"
-note = "a ÷ b is a × b⁻¹ here. As × is not commutative, b⁻¹ × a is another number. And a ÷ b × b is not always a: when a × b⁻¹ is 0, it is 0."
+note = "a / b is a × b⁻¹. As × is not commutative, b \\ a, which is b⁻¹ × a, is another number. And (a / b) × b is not always a: when a × b⁻¹ is 0, it is 0."
+
+["binary/sedenion/left-div"]
+partial = true
+lean = "(fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop)"
+note = "a \\ b is a⁻¹ × b, and its conjugate is b* / a*. So it is to / what an image in a mirror is: what one has on the left, the other has on the right. And a × (a \\ b) is not always b."
 
 ["binary/octonion-nonzero/mul"]
 lean = "(fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0})"
@@ -1063,8 +1083,8 @@ lean = "(fun x : ℚ => (⌊x⌋ : ℚ))"
 lean = "(fun x : ℚ => (⌈x⌉ : ℚ))"
 
 ["unary/rat/round"]
-lean = "(fun x : ℚ => (round x : ℚ))"
-note = "A number halfway between two integers is rounded up here, so that round(−0.5) is 0. Other conventions have other properties: rounding away from 0 would be odd."
+lean = "(fun x : ℚ => (Odbas.Functions.nearest x : ℚ))"
+note = "A number halfway between two integers is rounded away from 0 here, so that round(−x) is −round(x). When halves are rounded up instead, round(−0.5) is 0 and the function is not odd."
 
 ["unary/rat/trunc"]
 lean = "(fun x : ℚ => if 0 ≤ x then (⌊x⌋ : ℚ) else (⌈x⌉ : ℚ))"
@@ -1085,8 +1105,8 @@ lean = "(fun x : ℝ => (⌊x⌋ : ℝ))"
 lean = "(fun x : ℝ => (⌈x⌉ : ℝ))"
 
 ["unary/real/round"]
-lean = "(fun x : ℝ => (round x : ℝ))"
-note = "A number halfway between two integers is rounded up here, so that round(−0.5) is 0. Other conventions have other properties: rounding away from 0 would be odd."
+lean = "(fun x : ℝ => (Odbas.Functions.nearest x : ℝ))"
+note = "A number halfway between two integers is rounded away from 0 here, so that round(−x) is −round(x). When halves are rounded up instead, round(−0.5) is 0 and the function is not odd."
 
 ["unary/real/trunc"]
 lean = "(fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ))"
@@ -1159,3 +1179,1131 @@ note = "The elements of a ⊔ b are pairs here: (∅, x) for each x of a, and ({
 ["binary/set/cartesian"]
 lean = "(ZFSet.prod : ZFSet.{0} → ZFSet.{0} → ZFSet.{0})"
 note = "Results are compared as sets. There is a bijection between a × b and b × a, or between (a × b) × c and a × (b × c), but these sets are not equal: ((x, y), z) is not (x, (y, z))."
+
+# Groups
+
+["binary/symmetric/op"]
+lean = "((· * ·) : Equiv.Perm (Fin n) → Equiv.Perm (Fin n) → Equiv.Perm (Fin n))"
+
+["binary/dihedral/op"]
+lean = "((· * ·) : DihedralGroup n → DihedralGroup n → DihedralGroup n)"
+
+["binary/alternating/op"]
+lean = "((· * ·) : alternatingGroup (Fin n) → alternatingGroup (Fin n) → alternatingGroup (Fin n))"
+
+["binary/dicyclic/op"]
+lean = "((· * ·) : QuaternionGroup n → QuaternionGroup n → QuaternionGroup n)"
+
+["binary/circle/add"]
+lean = "((· + ·) : AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi))"
+
+# Words
+
+["binary/string-1/concat"]
+lean = "((· ++ ·) : List (Fin 1) → List (Fin 1) → List (Fin 1))"
+
+["binary/string-2/concat"]
+lean = "((· ++ ·) : List (Fin 2) → List (Fin 2) → List (Fin 2))"
+
+["binary/string-3/concat"]
+lean = "((· ++ ·) : List (Fin 3) → List (Fin 3) → List (Fin 3))"
+
+["binary/string-n/concat"]
+lean = "((· ++ ·) : List (Fin n) → List (Fin n) → List (Fin n))"
+
+["binary/string-inf/concat"]
+lean = "((· ++ ·) : List A → List A → List A)"
+
+# Tables of data
+
+["binary/relation/natural-join"]
+lean = "(Odbas.Table.join : Odbas.Table → Odbas.Table → Odbas.Table)"
+note = "NULL counts here as a value that is equal to itself. In SQL, it is never equal to anything, so a row with NULL in a shared column has no match."
+
+["binary/relation/semijoin-left"]
+lean = "(Odbas.Table.semijoin : Odbas.Table → Odbas.Table → Odbas.Table)"
+note = "NULL counts here as a value that is equal to itself. In SQL, it is never equal to anything, so a row with NULL in a shared column has no match."
+
+["binary/relation/semijoin-right"]
+lean = "(fun a b => Odbas.Table.semijoin b a : Odbas.Table → Odbas.Table → Odbas.Table)"
+note = "NULL counts here as a value that is equal to itself. In SQL, it is never equal to anything, so a row with NULL in a shared column has no match."
+
+["binary/relation/outer-join-left"]
+lean = "(Odbas.Table.leftJoin : Odbas.Table → Odbas.Table → Odbas.Table)"
+note = "NULL counts here as a value that is equal to itself. In SQL, it is never equal to anything, so a row with NULL in a shared column has no match."
+
+["binary/relation/outer-join-right"]
+lean = "(fun a b => Odbas.Table.leftJoin b a : Odbas.Table → Odbas.Table → Odbas.Table)"
+note = "NULL counts here as a value that is equal to itself. In SQL, it is never equal to anything, so a row with NULL in a shared column has no match."
+
+["binary/relation/outer-join"]
+lean = "(Odbas.Table.fullJoin : Odbas.Table → Odbas.Table → Odbas.Table)"
+note = "NULL counts here as a value that is equal to itself. In SQL, it is never equal to anything, so a row with NULL in a shared column has no match."
+
+["binary/relation/antijoin-left"]
+lean = "(Odbas.Table.antijoin : Odbas.Table → Odbas.Table → Odbas.Table)"
+note = "NULL counts here as a value that is equal to itself. In SQL, it is never equal to anything, so a row with NULL in a shared column has no match."
+
+["binary/relation/antijoin-right"]
+lean = "(fun a b => Odbas.Table.antijoin b a : Odbas.Table → Odbas.Table → Odbas.Table)"
+note = "NULL counts here as a value that is equal to itself. In SQL, it is never equal to anything, so a row with NULL in a shared column has no match."
+
+# Those that only make sense for some tables
+
+["binary/relation/union"]
+partial = true
+lean = "(Odbas.Partial.results Odbas.Table.union)"
+note = "Defined for two tables that have the same columns."
+
+["binary/relation/inter"]
+partial = true
+lean = "(Odbas.Partial.results Odbas.Table.inter)"
+note = "Defined for two tables that have the same columns."
+
+["binary/relation/diff"]
+partial = true
+lean = "(Odbas.Partial.results Odbas.Table.diff)"
+note = "Defined for two tables that have the same columns."
+
+["binary/relation/cartesian"]
+partial = true
+lean = "(Odbas.Partial.results Odbas.Table.product)"
+note = "Defined for two tables that share no column. The pairs are single rows, with the columns of both, so that a × b and b × a are the same table."
+
+["binary/relation/relational-division"]
+partial = true
+lean = "(Odbas.Partial.results Odbas.Table.divide)"
+note = "Defined when a has all the columns of b."
+
+["binary/relation/theta-join"]
+parameters = ["condition θ"]
+lean_parameters = "(θ : Odbas.Row → Bool)"
+partial = true
+lean = "(Odbas.Partial.results (Odbas.Table.thetaJoin θ))"
+note = "Defined for two tables that share no column, as × is. The condition is on the two rows once they are together."
+
+# Functions on tables
+
+["unary/relation/select"]
+parameters = ["condition φ"]
+lean_parameters = "(φ : Odbas.Row → Bool)"
+lean = "(Odbas.Table.select φ)"
+
+["unary/relation/project"]
+parameters = ["set of columns X"]
+lean_parameters = "(X : Finset ℕ)"
+partial = true
+lean = "(Odbas.PartialUnary.results (Odbas.Table.project X))"
+note = "Defined for the tables that have all the columns of X."
+
+["unary/relation/rename"]
+parameters = ["old name x and new name y"]
+lean_parameters = "(x y : ℕ)"
+partial = true
+lean = "(Odbas.PartialUnary.results (Odbas.Table.rename x y))"
+note = "Renames one column, from x to y. Defined for the tables that have a column x and none named y."
+
+["unary/relation/aggregate"]
+parameters = ["set of columns X, new column y and function g of a group"]
+lean_parameters = "(X : Finset ℕ) (y : ℕ) (g : Finset Odbas.Row → Option ℕ)"
+partial = true
+lean = "(Odbas.PartialUnary.results (Odbas.Table.aggregate X y g))"
+note = "Defined for the tables that have all the columns of X. The result has these columns, and a column y with the value of g for each group."
+
+# The identity, on every structure
+
+["unary/empty/id"]
+lean = "(id : Empty → Empty)"
+
+["unary/unit/id"]
+lean = "(id : Unit → Unit)"
+
+["unary/bool/id"]
+lean = "(id : Bool → Bool)"
+
+["unary/set/id"]
+lean = "(id : ZFSet.{0} → ZFSet.{0})"
+
+["unary/relation/id"]
+lean = "(id : Odbas.Table → Odbas.Table)"
+
+["unary/fp/id"]
+lean = "(id : ZMod p → ZMod p)"
+
+["unary/fq/id"]
+lean = "(id : F → F)"
+
+["unary/zmod/id"]
+lean = "(id : ZMod n → ZMod n)"
+
+["unary/nat/id"]
+lean = "(id : Nat → Nat)"
+
+["unary/int/id"]
+lean = "(id : Int → Int)"
+
+["unary/rat/id"]
+lean = "(id : ℚ → ℚ)"
+
+["unary/real/id"]
+lean = "(id : ℝ → ℝ)"
+
+["unary/complex/id"]
+lean = "(id : ℂ → ℂ)"
+
+["unary/quaternion/id"]
+lean = "(id : Quaternion ℝ → Quaternion ℝ)"
+
+["unary/octonion/id"]
+lean = "(id : Odbas.Octonion → Odbas.Octonion)"
+
+["unary/sedenion/id"]
+lean = "(id : Odbas.Sedenion → Odbas.Sedenion)"
+
+["unary/interval-01/id"]
+lean = "(id : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1})"
+
+["unary/interval-11/id"]
+lean = "(id : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1})"
+
+["unary/nat-nonzero/id"]
+lean = "(id : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0})"
+
+["unary/int-nonzero/id"]
+lean = "(id : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0})"
+
+["unary/rat-nonzero/id"]
+lean = "(id : ℚˣ → ℚˣ)"
+
+["unary/real-nonzero/id"]
+lean = "(id : ℝˣ → ℝˣ)"
+
+["unary/complex-nonzero/id"]
+lean = "(id : ℂˣ → ℂˣ)"
+
+["unary/quaternion-nonzero/id"]
+lean = "(id : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0})"
+
+["unary/octonion-nonzero/id"]
+lean = "(id : {x : Odbas.Octonion // x ≠ 0} → {x : Odbas.Octonion // x ≠ 0})"
+
+["unary/sedenion-nonzero/id"]
+lean = "(id : {x : Odbas.Sedenion // x ≠ 0} → {x : Odbas.Sedenion // x ≠ 0})"
+
+["unary/rat-nonneg/id"]
+lean = "(id : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x})"
+
+["unary/real-nonneg/id"]
+lean = "(id : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x})"
+
+["unary/rat-positive/id"]
+lean = "(id : {x : ℚ // 0 < x} → {x : ℚ // 0 < x})"
+
+["unary/real-positive/id"]
+lean = "(id : {x : ℝ // 0 < x} → {x : ℝ // 0 < x})"
+
+["unary/padic-int/id"]
+lean = "(id : PadicInt p → PadicInt p)"
+
+["unary/padic-rat/id"]
+lean = "(id : Padic p → Padic p)"
+
+["unary/plane/id"]
+lean = "(id : Odbas.Undirected 0 → Odbas.Undirected 0)"
+
+["unary/plane-oriented/id"]
+lean = "(id : Odbas.Line 0 → Odbas.Line 0)"
+
+["unary/plane-elliptic/id"]
+lean = "(id : Odbas.Undirected 1 → Odbas.Undirected 1)"
+
+["unary/plane-elliptic-oriented/id"]
+lean = "(id : Odbas.Line 1 → Odbas.Line 1)"
+
+["unary/plane-hyperbolic/id"]
+lean = "(id : Odbas.Undirected (-1) → Odbas.Undirected (-1))"
+
+["unary/plane-hyperbolic-oriented/id"]
+lean = "(id : Odbas.Line (-1) → Odbas.Line (-1))"
+
+["unary/symmetric/id"]
+lean = "(id : Equiv.Perm (Fin n) → Equiv.Perm (Fin n))"
+
+["unary/dihedral/id"]
+lean = "(id : DihedralGroup n → DihedralGroup n)"
+
+["unary/cyclic/id"]
+lean = "(id : ZMod n → ZMod n)"
+
+["unary/alternating/id"]
+lean = "(id : alternatingGroup (Fin n) → alternatingGroup (Fin n))"
+
+["unary/dicyclic/id"]
+lean = "(id : QuaternionGroup n → QuaternionGroup n)"
+
+["unary/circle/id"]
+lean = "(id : AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi))"
+
+["unary/string-1/id"]
+lean = "(id : List (Fin 1) → List (Fin 1))"
+
+["unary/string-2/id"]
+lean = "(id : List (Fin 2) → List (Fin 2))"
+
+["unary/string-3/id"]
+lean = "(id : List (Fin 3) → List (Fin 3))"
+
+["unary/string-n/id"]
+lean = "(id : List (Fin n) → List (Fin n))"
+
+["unary/string-inf/id"]
+lean = "(id : List A → List A)"
+
+["unary/vector/id"]
+lean = "(id : (Fin n → ℝ) → (Fin n → ℝ))"
+
+["unary/matrix/id"]
+lean = "(id : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ)"
+
+["unary/square-matrix/id"]
+lean = "(id : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ)"
+
+["unary/tensor-3/id"]
+lean = "(id : (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ))"
+
+["unary/tensor-n/id"]
+lean = "(id : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ))"
+
+["unary/rps/id"]
+lean = "(id : Odbas.Hand → Odbas.Hand)"
+
+["unary/rpsls/id"]
+lean = "(id : Odbas.Hand5 → Odbas.Hand5)"
+
+# The Klein four-group
+
+["binary/klein/op"]
+lean = "Odbas.Klein.op"
+cayley_table = [
+	"e a b c",
+	"a e c b",
+	"b c e a",
+	"c b a e",
+]
+
+["unary/klein/id"]
+lean = "(id : Odbas.Klein → Odbas.Klein)"
+
+# Digit by digit
+
+["binary/nat/bit-xor"]
+lean = "Nat.xor"
+note = "Each number undoes itself: a ⊕ a is 0. It is an infinite group in which every element has order 2 at most."
+
+# Diamond lattice
+
+["binary/m3/join"]
+lean = "Odbas.Diamond.join"
+cayley_table = [
+	"0 a b c 1",
+	"a a 1 1 1",
+	"b 1 b 1 1",
+	"c 1 1 c 1",
+	"1 1 1 1 1",
+]
+
+["binary/m3/meet"]
+lean = "Odbas.Diamond.meet"
+cayley_table = [
+	"0 0 0 0 0",
+	"0 a 0 0 a",
+	"0 0 b 0 b",
+	"0 0 0 c c",
+	"0 a b c 1",
+]
+
+["pair/m3/join-meet"]
+operations = ["join", "meet"]
+lean = "Odbas.Diamond.join Odbas.Diamond.meet"
+
+["endorelation/m3/le"]
+lean = "(Odbas.rel Odbas.Diamond.le)"
+cayley_table = [
+	"T T T T T",
+	"F T F F T",
+	"F F T F T",
+	"F F F T T",
+	"F F F F T",
+]
+
+["unary/m3/id"]
+lean = "(id : Odbas.Diamond → Odbas.Diamond)"
+
+# Pentagon lattice
+
+["binary/n5/join"]
+lean = "Odbas.Pentagon.join"
+cayley_table = [
+	"0 a b c 1",
+	"a a b 1 1",
+	"b b b 1 1",
+	"c 1 1 c 1",
+	"1 1 1 1 1",
+]
+
+["binary/n5/meet"]
+lean = "Odbas.Pentagon.meet"
+cayley_table = [
+	"0 0 0 0 0",
+	"0 a a 0 a",
+	"0 a b 0 b",
+	"0 0 0 c c",
+	"0 a b c 1",
+]
+
+["pair/n5/join-meet"]
+operations = ["join", "meet"]
+lean = "Odbas.Pentagon.join Odbas.Pentagon.meet"
+
+["endorelation/n5/le"]
+lean = "(Odbas.rel Odbas.Pentagon.le)"
+cayley_table = [
+	"T T T T T",
+	"F T T F T",
+	"F F T F T",
+	"F F F T T",
+	"F F F F T",
+]
+
+["unary/n5/id"]
+lean = "(id : Odbas.Pentagon → Odbas.Pentagon)"
+
+# The subsets of a set
+
+["binary/powerset/union"]
+lean = "((· ∪ ·) : Set X → Set X → Set X)"
+
+["binary/powerset/inter"]
+lean = "((· ∩ ·) : Set X → Set X → Set X)"
+
+["binary/powerset/diff"]
+lean = "((· \\ ·) : Set X → Set X → Set X)"
+
+["binary/powerset/symm-diff"]
+lean = "(symmDiff : Set X → Set X → Set X)"
+
+["pair/powerset/union-inter"]
+operations = ["union", "inter"]
+lean = "((· ∪ ·) : Set X → Set X → Set X) (· ∩ ·)"
+
+["pair/powerset/symm-diff-inter"]
+operations = ["symm-diff", "inter"]
+lean = "(symmDiff : Set X → Set X → Set X) (· ∩ ·)"
+
+["endorelation/powerset/subset"]
+lean = "((· ⊆ ·) : Set X → Set X → Prop)"
+
+["endorelation/powerset/ssubset"]
+lean = "((· ⊂ ·) : Set X → Set X → Prop)"
+
+["unary/powerset/compl"]
+lean = "((·ᶜ) : Set X → Set X)"
+
+["unary/powerset/id"]
+lean = "(id : Set X → Set X)"
+
+# Logic with three truth values
+
+["unary/kleene/not"]
+lean = "Odbas.Kleene.not"
+cayley_table = [
+	"F U T",
+]
+
+["unary/kleene/id"]
+lean = "(id : Odbas.Kleene → Odbas.Kleene)"
+
+["binary/kleene/and"]
+lean = "Odbas.Kleene.and"
+cayley_table = [
+	"T U F",
+	"U U F",
+	"F F F",
+]
+
+["binary/kleene/or"]
+lean = "Odbas.Kleene.or"
+cayley_table = [
+	"T T T",
+	"T U U",
+	"T U F",
+]
+
+["binary/kleene/nand"]
+lean = "Odbas.Kleene.nand"
+cayley_table = [
+	"F U T",
+	"U U T",
+	"T T T",
+]
+
+["binary/kleene/nor"]
+lean = "Odbas.Kleene.nor"
+cayley_table = [
+	"F F F",
+	"F U U",
+	"F U T",
+]
+
+["binary/kleene/xor"]
+lean = "Odbas.Kleene.xor"
+cayley_table = [
+	"F U T",
+	"U U U",
+	"T U F",
+]
+
+["binary/kleene/iff"]
+lean = "Odbas.Kleene.iff"
+cayley_table = [
+	"T U F",
+	"U U U",
+	"F U T",
+]
+note = "This does not say whether two values are the same: U ⇔ U is U, since two unknown things may be different. In the same way, NULL = NULL is NULL in SQL, and not true."
+
+["binary/kleene/imp"]
+lean = "Odbas.Kleene.imp"
+cayley_table = [
+	"T U F",
+	"T U U",
+	"T T T",
+]
+note = "Even p ⇒ p is unknown when p is."
+
+["pair/kleene/or-and"]
+operations = ["or", "and"]
+lean = "Odbas.Kleene.or Odbas.Kleene.and"
+
+["endorelation/kleene/le"]
+lean = "(Odbas.rel Odbas.Kleene.le)"
+cayley_table = [
+	"T F F",
+	"T T F",
+	"T T T",
+]
+
+# The digits of base 3
+
+["unary/trit/not"]
+lean = "Odbas.Trit.not"
+cayley_table = [
+	"2 1 0",
+]
+
+["unary/trit/cycle"]
+lean = "Odbas.Trit.cycle"
+cayley_table = [
+	"1 2 0",
+]
+
+["unary/trit/id"]
+lean = "(id : Odbas.Trit → Odbas.Trit)"
+
+["binary/trit/crz"]
+lean = "Odbas.Trit.crz"
+cayley_table = [
+	"1 1 2",
+	"0 0 2",
+	"0 2 1",
+]
+
+["binary/trit/min"]
+lean = "Odbas.Trit.min"
+cayley_table = [
+	"0 0 0",
+	"0 1 1",
+	"0 1 2",
+]
+
+["binary/trit/max"]
+lean = "Odbas.Trit.max"
+cayley_table = [
+	"0 1 2",
+	"1 1 2",
+	"2 2 2",
+]
+
+["binary/trit/imp-luk"]
+lean = "Odbas.Trit.imp"
+cayley_table = [
+	"2 2 2",
+	"1 2 2",
+	"0 1 2",
+]
+
+["binary/trit/iff-luk"]
+lean = "Odbas.Trit.iff"
+cayley_table = [
+	"2 1 0",
+	"1 2 1",
+	"0 1 2",
+]
+
+["pair/trit/max-min"]
+operations = ["max", "min"]
+lean = "Odbas.Trit.max Odbas.Trit.min"
+
+["endorelation/trit/le"]
+lean = "(Odbas.rel Odbas.Trit.le)"
+cayley_table = [
+	"T T T",
+	"F T T",
+	"F F T",
+]
+
+# Functions, most of which are not defined everywhere
+
+["unary/nat/neg"]
+partial = true
+lean = "(fun a b => a + b = 0 : ℕ → ℕ → Prop)"
+
+["unary/nat/sqrt"]
+partial = true
+lean = "(fun a b => b ^ 2 = a : ℕ → ℕ → Prop)"
+
+["unary/nat/cbrt"]
+partial = true
+lean = "(fun a b => b ^ 3 = a : ℕ → ℕ → Prop)"
+
+["unary/int/gamma"]
+partial = true
+lean = "(fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop)"
+
+["unary/int/sqrt"]
+partial = true
+lean = "(fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop)"
+
+["unary/int/cbrt"]
+partial = true
+lean = "(fun a b => b ^ 3 = a : ℤ → ℤ → Prop)"
+
+["unary/rat/inv"]
+partial = true
+lean = "(fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop)"
+
+["unary/rat/gamma"]
+partial = true
+lean = "(fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop)"
+note = "Defined where Γ gives a rational number. It is known that it does not for the halves, thirds, quarters and sixths that are not whole, and it is expected for all the rational numbers that are not whole, but nobody has proved it: for Γ(1/5) already, it is not known."
+
+["unary/rat/sqrt"]
+partial = true
+lean = "(fun a b => 0 ≤ b ∧ b ^ 2 = a : ℚ → ℚ → Prop)"
+
+["unary/rat/cbrt"]
+partial = true
+lean = "(fun a b => b ^ 3 = a : ℚ → ℚ → Prop)"
+
+["unary/real/inv"]
+partial = true
+lean = "(fun a b => a ≠ 0 ∧ a⁻¹ = b : ℝ → ℝ → Prop)"
+
+["unary/real/gamma"]
+partial = true
+lean = "(fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop)"
+note = "Where Γ is not defined, Mathlib gives it the value 0, that it never has otherwise."
+
+["unary/real/sqrt"]
+partial = true
+lean = "(fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop)"
+
+["unary/real/cbrt"]
+lean = "Odbas.Reals.cbrt"
+
+["unary/real/ln"]
+partial = true
+lean = "(fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop)"
+
+["unary/real/erf"]
+lean = "Odbas.Reals.erf"
+
+["unary/real/tan"]
+partial = true
+lean = "(fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop)"
+
+["unary/real/cot"]
+partial = true
+lean = "(fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop)"
+
+["unary/real/sec"]
+partial = true
+lean = "(fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop)"
+
+["unary/real/csc"]
+partial = true
+lean = "(fun a b => Real.sin a ≠ 0 ∧ (Real.sin a)⁻¹ = b : ℝ → ℝ → Prop)"
+
+["unary/real/arcsin"]
+partial = true
+lean = "(fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop)"
+
+["unary/real/arccos"]
+partial = true
+lean = "(fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop)"
+
+["unary/real/arccot"]
+lean = "Odbas.Reals.arccot"
+
+["unary/real/arcsec"]
+partial = true
+lean = "(fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop)"
+
+["unary/real/arccsc"]
+partial = true
+lean = "(fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop)"
+
+["unary/complex/inv"]
+partial = true
+lean = "(fun a b => a ≠ 0 ∧ a⁻¹ = b : ℂ → ℂ → Prop)"
+
+["unary/complex/gamma"]
+partial = true
+lean = "(fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop)"
+note = "Where Γ is not defined, Mathlib gives it the value 0, that it never has otherwise."
+
+["unary/complex/sqrt"]
+lean = "(fun a => a ^ (1 / 2 : ℂ) : ℂ → ℂ)"
+note = "The square root that is the nearest to the positive numbers."
+
+["unary/complex/cbrt"]
+lean = "(fun a => a ^ (1 / 3 : ℂ) : ℂ → ℂ)"
+note = "The cube root that is the nearest to the positive numbers."
+
+["unary/complex/ln"]
+partial = true
+lean = "(fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop)"
+note = "The logarithm whose imaginary part is above −π, and at most π."
+
+# Powers and roots, and operations on parts of a set of numbers
+
+["binary/rat/pow"]
+partial = true
+lean = "(fun a b c => Odbas.Powers.Defined a b ∧ (a : ℝ) ^ (b : ℝ) = c : ℚ → ℚ → ℚ → Prop)"
+note = "A negative a only has powers when b is a whole number, and 0 when b ≥ 0. Here, 0 ^ 0 = 1. Many powers of rational numbers are not rational: 2 ^ (1/2)."
+
+["binary/real/pow"]
+partial = true
+lean = "(fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop)"
+note = "A negative a only has powers when b is a whole number, and 0 when b ≥ 0. Here, 0 ^ 0 = 1."
+
+["binary/real/root"]
+partial = true
+lean = "(fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℝ → ℝ → ℝ → Prop)"
+note = "Defined when b is 1, 2, 3… If b is even, a must not be negative, and neither is the result."
+
+["binary/complex/pow"]
+partial = true
+lean = "(fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c : ℂ → ℂ → ℂ → Prop)"
+note = "a ^ b is exp(b × ln(a)), where ln(a) is the logarithm with the smallest angle. The only powers of 0 are those with b = 0 or Re(b) > 0. Here, 0 ^ 0 = 1."
+
+["binary/complex/root"]
+partial = true
+lean = "(fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop)"
+note = "Defined when b is 1, 2, 3… Of the b numbers whose b-th power is a, it is the one with the smallest angle."
+
+["binary/interval-01/add"]
+partial = true
+lean = "(fun a b c => a.1 + b.1 = c.1 : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop)"
+note = "Defined when the sum is at most 1."
+
+["binary/interval-01/mul"]
+lean = "(fun a b => ⟨a.1 * b.1, ⟨mul_nonneg a.2.1 b.2.1, mul_le_one₀ a.2.2 b.2.1 b.2.2⟩⟩ : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1})"
+
+["binary/interval-11/add"]
+partial = true
+lean = "(fun a b c => a.1 + b.1 = c.1 : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop)"
+note = "Defined when the sum is between −1 and 1."
+
+["binary/interval-11/mul"]
+lean = "(fun a b => ⟨a.1 * b.1, abs_le.mp ((abs_mul a.1 b.1).trans_le (mul_le_one₀ (abs_le.mpr a.2) (abs_nonneg _) (abs_le.mpr b.2)))⟩ : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1})"
+
+["binary/nat-nonzero/mul"]
+lean = "(fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0})"
+
+["binary/int-nonzero/mul"]
+lean = "(fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0})"
+
+["binary/quaternion-nonzero/mul"]
+lean = "((· * ·) : (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ)"
+
+["binary/rat-nonneg/add"]
+lean = "((· + ·) : ℚ≥0 → ℚ≥0 → ℚ≥0)"
+
+["binary/rat-nonneg/mul"]
+lean = "((· * ·) : ℚ≥0 → ℚ≥0 → ℚ≥0)"
+
+["binary/real-nonneg/add"]
+lean = "((· + ·) : NNReal → NNReal → NNReal)"
+
+["binary/real-nonneg/mul"]
+lean = "((· * ·) : NNReal → NNReal → NNReal)"
+
+["binary/rat-positive/add"]
+lean = "((· + ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x})"
+
+["binary/real-positive/add"]
+lean = "((· + ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x})"
+
+["binary/real-positive/pow"]
+lean = "(fun a b => ⟨a.1 ^ b.1, Real.rpow_pos_of_pos a.2 b.1⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x})"
+
+# The divisors of a number
+
+["binary/divisors/gcd"]
+lean = "(Odbas.Divisors.gcd : Odbas.Divisors n → Odbas.Divisors n → Odbas.Divisors n)"
+
+["binary/divisors/lcm"]
+lean = "(Odbas.Divisors.lcm : Odbas.Divisors n → Odbas.Divisors n → Odbas.Divisors n)"
+
+["pair/divisors/lcm-gcd"]
+operations = ["lcm", "gcd"]
+lean = "(Odbas.Divisors.lcm : Odbas.Divisors n → Odbas.Divisors n → Odbas.Divisors n) Odbas.Divisors.gcd"
+
+["endorelation/divisors/dvd"]
+lean = "(Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop)"
+
+["unary/divisors/id"]
+lean = "(id : Odbas.Divisors n → Odbas.Divisors n)"
+
+# The partitions of a set
+
+["binary/partition/meet"]
+lean = "((· ⊓ ·) : Setoid X → Setoid X → Setoid X)"
+
+["binary/partition/join"]
+lean = "((· ⊔ ·) : Setoid X → Setoid X → Setoid X)"
+
+["pair/partition/join-meet"]
+operations = ["join", "meet"]
+lean = "((· ⊔ ·) : Setoid X → Setoid X → Setoid X) (· ⊓ ·)"
+
+["endorelation/partition/le"]
+lean = "((· ≤ ·) : Setoid X → Setoid X → Prop)"
+
+["unary/partition/id"]
+lean = "(id : Setoid X → Setoid X)"
+
+# Invertible matrices
+
+["binary/general-linear/mul"]
+lean = "((· * ·) : Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ)"
+
+["unary/general-linear/id"]
+lean = "(id : Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ)"
+
+# Rotations
+
+["binary/special-orthogonal/mul"]
+lean = "((· * ·) : Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ)"
+
+["unary/special-orthogonal/id"]
+lean = "(id : Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ)"
+
+# The free group on two letters
+
+["binary/free-group/op"]
+lean = "((· * ·) : FreeGroup Bool → FreeGroup Bool → FreeGroup Bool)"
+
+["unary/free-group/id"]
+lean = "(id : FreeGroup Bool → FreeGroup Bool)"
+
+# Prüfer groups
+
+["binary/prufer/mul"]
+lean = "((· * ·) : Odbas.Prufer p → Odbas.Prufer p → Odbas.Prufer p)"
+
+["unary/prufer/id"]
+lean = "(id : Odbas.Prufer p → Odbas.Prufer p)"
+
+# The Heisenberg group
+
+["binary/heisenberg/mul"]
+lean = "((· * ·) : Odbas.Heisenberg → Odbas.Heisenberg → Odbas.Heisenberg)"
+
+["unary/heisenberg/id"]
+lean = "(id : Odbas.Heisenberg → Odbas.Heisenberg)"
+
+# Octonions of size 1
+
+["binary/octonion-unit/mul"]
+lean = "((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOctonion)"
+
+["unary/octonion-unit/id"]
+lean = "(id : Odbas.UnitOctonion → Odbas.UnitOctonion)"
+
+# Operations on any number of elements, given as a list
+
+["nary/unit/op"]
+lean = "(fun _ => () : List Unit → Unit)"
+
+["nary/bool/const-true"]
+lean = "(fun _ => true : List Bool → Bool)"
+
+["nary/bool/const-false"]
+lean = "(fun _ => false : List Bool → Bool)"
+
+["nary/bool/and"]
+lean = "(List.and : List Bool → Bool)"
+
+["nary/bool/or"]
+lean = "(List.or : List Bool → Bool)"
+
+["nary/set/union"]
+lean = "(fun l => l.foldr (· ∪ ·) ∅ : List ZFSet.{0} → ZFSet.{0})"
+
+["nary/fp/sum"]
+lean = "(List.sum : List (ZMod p) → ZMod p)"
+
+["nary/fp/prod"]
+lean = "(List.prod : List (ZMod p) → ZMod p)"
+
+["nary/zmod/sum"]
+lean = "(List.sum : List (ZMod n) → ZMod n)"
+
+["nary/zmod/prod"]
+lean = "(List.prod : List (ZMod n) → ZMod n)"
+
+["nary/nat/sum"]
+lean = "(List.sum : List ℕ → ℕ)"
+
+["nary/nat/prod"]
+lean = "(List.prod : List ℕ → ℕ)"
+
+["nary/int/sum"]
+lean = "(List.sum : List ℤ → ℤ)"
+
+["nary/int/prod"]
+lean = "(List.prod : List ℤ → ℤ)"
+
+["nary/rat/sum"]
+lean = "(List.sum : List ℚ → ℚ)"
+
+["nary/rat/prod"]
+lean = "(List.prod : List ℚ → ℚ)"
+
+["nary/real/sum"]
+lean = "(List.sum : List ℝ → ℝ)"
+
+["nary/real/prod"]
+lean = "(List.prod : List ℝ → ℝ)"
+
+["nary/complex/sum"]
+lean = "(List.sum : List ℂ → ℂ)"
+
+["nary/complex/prod"]
+lean = "(List.prod : List ℂ → ℂ)"
+
+["nary/octonion/sum"]
+lean = "(List.sum : List Odbas.Octonion → Odbas.Octonion)"
+
+["nary/sedenion/sum"]
+lean = "(List.sum : List Odbas.Sedenion → Odbas.Sedenion)"
+
+["nary/interval-01/prod"]
+lean = "(fun l => l.foldr (fun a b => ⟨a.1 * b.1, ⟨mul_nonneg a.2.1 b.2.1, mul_le_one₀ a.2.2 b.2.1 b.2.2⟩⟩) ⟨1, by norm_num⟩ : List {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1})"
+
+["nary/interval-11/prod"]
+lean = "(fun l => l.foldr (fun a b => ⟨a.1 * b.1, abs_le.mp ((abs_mul a.1 b.1).trans_le (mul_le_one₀ (abs_le.mpr a.2) (abs_nonneg _) (abs_le.mpr b.2)))⟩) ⟨1, by norm_num⟩ : List {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1})"
+
+["nary/padic-int/sum"]
+lean = "(List.sum : List (PadicInt p) → PadicInt p)"
+
+["nary/padic-int/prod"]
+lean = "(List.prod : List (PadicInt p) → PadicInt p)"
+
+["nary/padic-rat/sum"]
+lean = "(List.sum : List (Padic p) → Padic p)"
+
+["nary/padic-rat/prod"]
+lean = "(List.prod : List (Padic p) → Padic p)"
+
+# ---------------------------------------------------- without an expression in Lean, so without proofs
+
+# Relations
+
+["endorelation/fp/eq"]
+
+["endorelation/fp/ne"]
+
+["endorelation/fp/lt"]
+
+["endorelation/fp/gt"]
+
+["endorelation/fp/le"]
+
+["endorelation/fp/ge"]
+
+["endorelation/fp/dvd"]
+
+["endorelation/fp/not-dvd"]
+
+["endorelation/zmod/eq"]
+
+["endorelation/zmod/ne"]
+
+["endorelation/zmod/lt"]
+
+["endorelation/zmod/gt"]
+
+["endorelation/zmod/le"]
+
+["endorelation/zmod/ge"]
+
+["endorelation/zmod/dvd"]
+
+["endorelation/zmod/not-dvd"]
+
+["endorelation/nat/not-dvd"]
+
+["endorelation/int/not-dvd"]
+
+["endorelation/rat/eq"]
+
+["endorelation/rat/ne"]
+
+["endorelation/rat/lt"]
+
+["endorelation/rat/gt"]
+
+["endorelation/rat/ge"]
+
+["endorelation/rat/dvd"]
+
+["endorelation/rat/not-dvd"]
+
+["endorelation/real/eq"]
+
+["endorelation/real/ne"]
+
+["endorelation/real/lt"]
+
+["endorelation/real/gt"]
+
+["endorelation/real/ge"]
+
+["endorelation/real/dvd"]
+
+["endorelation/real/not-dvd"]
+
+["endorelation/complex/eq"]
+
+["endorelation/complex/ne"]
+
+["endorelation/complex/lt"]
+
+["endorelation/complex/gt"]
+
+["endorelation/complex/le"]
+
+["endorelation/complex/ge"]
+
+["endorelation/complex/dvd"]
+
+["endorelation/complex/not-dvd"]
+
+["endorelation/quaternion/eq"]
+
+["endorelation/quaternion/ne"]
+
+["endorelation/quaternion/lt"]
+
+["endorelation/quaternion/gt"]
+
+["endorelation/quaternion/le"]
+
+["endorelation/quaternion/ge"]
+
+["endorelation/quaternion/dvd"]
+
+["endorelation/quaternion/not-dvd"]
+
+["endorelation/octonion/eq"]
+
+["endorelation/octonion/ne"]
+
+["endorelation/octonion/lt"]
+
+["endorelation/octonion/gt"]
+
+["endorelation/octonion/le"]
+
+["endorelation/octonion/ge"]
+
+["endorelation/octonion/dvd"]
+
+["endorelation/octonion/not-dvd"]
+
+["endorelation/sedenion/eq"]
+
+["endorelation/sedenion/ne"]
+
+["endorelation/sedenion/lt"]
+
+["endorelation/sedenion/gt"]
+
+["endorelation/sedenion/le"]
+
+["endorelation/sedenion/ge"]
+
+["endorelation/sedenion/dvd"]
+
+["endorelation/sedenion/not-dvd"]
+
+# Operations
+
+["binary/fp/pow"]
+
+["binary/zmod/pow"]
+
+["binary/int/gcd"]
+
+["binary/int/lcm"]
+
+["binary/quaternion/pow"]
+
+["binary/quaternion/root"]
+
+["binary/octonion/pow"]
+
+["binary/octonion/root"]
+
+["binary/sedenion/pow"]
+
+["binary/sedenion/root"]
+
+["binary/padic-int/div"]
+
+["binary/padic-int/pow"]
+
+["binary/padic-int/root"]
+
+["binary/padic-rat/pow"]
+
+["binary/padic-rat/root"]
+
+# Operations on any number of elements
+
+["nary/empty/empty"]
+
+["nary/set/inter"]
+
+["nary/set/disjoint-union"]
+
+["nary/octonion/prod"]
+
+["nary/sedenion/prod"]
+
+["nary/interval-01/sum"]
+
+["nary/interval-11/sum"]

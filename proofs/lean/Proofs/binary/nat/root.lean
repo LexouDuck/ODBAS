@@ -1,4 +1,5 @@
 import Mathlib.Tactic.IntervalCases
+import Odbas.NearMisses
 import Odbas.Roots
 
 /-! (ℕ, √) -/
@@ -87,6 +88,9 @@ theorem commutative :
     ¬ Partial.Commutative (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
   Partial.not_commutative small.no ((small.first 0 0).mpr rfl)
 
+theorem centerless : ¬ Partial.Centerless (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  Partial.centerless_of_no_neutral (Partial.no_neutral small.no)
+
 theorem anticommutative :
     ¬ Partial.Anticommutative (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
   Partial.anticommutative_of_no_neutral (Partial.no_neutral small.no)
@@ -107,6 +111,10 @@ theorem left_absorbant :
     ¬ Partial.LeftAbsorbant (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
   Partial.not_leftAbsorbant small.no
 
+theorem left_absorbant_where_defined :
+    Partial.WhereDefined.LeftAbsorbant (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  Roots.leftAbsorbant small
+
 theorem right_absorbant :
     ¬ Partial.RightAbsorbant (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
   Roots.not_rightAbsorbant small
@@ -115,6 +123,10 @@ theorem idempotent :
     ¬ Partial.Idempotent (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
   Partial.not_idempotent small.no
 
+theorem idempotent_where_defined :
+    Partial.WhereDefined.Idempotent (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  Roots.idempotent small self
+
 theorem conservative :
     ¬ Partial.Conservative (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
   Partial.not_conservative small.no
@@ -122,6 +134,10 @@ theorem conservative :
 theorem unipotent :
     ¬ Partial.Unipotent (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
   Partial.not_unipotent small.no ((small.first 1 1).mpr rfl)
+
+theorem unipotent_where_defined :
+    Partial.WhereDefined.Unipotent (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  Roots.unipotent small self
 
 theorem periodic : ¬ Partial.Periodic (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
   Partial.periodic_of_no_neutral (Partial.no_neutral small.no)
@@ -133,6 +149,10 @@ theorem left_zeropotent :
 theorem right_zeropotent :
     ¬ Partial.RightZeropotent (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
   Partial.not_rightZeropotent small.no ((small.first 1 1).mpr rfl)
+
+theorem right_zeropotent_where_defined :
+    Partial.WhereDefined.RightZeropotent (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  Roots.rightZeropotent small self
 
 theorem well_defined :
     Partial.WellDefined (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) := by

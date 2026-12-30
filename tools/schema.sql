@@ -46,6 +46,7 @@ CREATE TABLE algebra (
 	symbol       TEXT NOT NULL,          -- "(ℕ, +)"
 	truth_table  TEXT,                   -- "TFFF": its values for (T,T), (T,F), (F,T), (F,F), on 𝔹
 	cayley_table TEXT,                   -- its values: a line for each a, with a word for each b
+	parameters   TEXT,                   -- "n ≥ 1": what the structure or the operation depends on. A property holds if it does for all their values
 	note         TEXT
 );
 CREATE INDEX algebra_by_structure ON algebra (structure_id);
@@ -64,6 +65,25 @@ CREATE TABLE algebra_expression (
 	language   TEXT NOT NULL CHECK (language IN ('lean', 'rocq', 'agda')),
 	expression TEXT NOT NULL,
 	PRIMARY KEY (algebra_id, language)
+) WITHOUT ROWID;
+
+-- The definitions behind it: ours, or those of the library of the language.
+CREATE TABLE definition (
+	id       INTEGER PRIMARY KEY,
+	language TEXT NOT NULL,
+	name     TEXT NOT NULL,              -- "Nat.gcd"
+	source   TEXT NOT NULL,
+	library  TEXT,                       -- "Mathlib", or nothing when it is one of ours
+	path     TEXT,                       -- in this repository, or an address
+	line     INTEGER,
+	end_line INTEGER
+);
+CREATE TABLE algebra_definition (
+	algebra_id    INTEGER NOT NULL REFERENCES algebra,
+	position      INTEGER NOT NULL,
+	definition_id INTEGER NOT NULL REFERENCES definition,
+	used          INTEGER NOT NULL,      -- 1: not in the expression, but in one of the definitions above
+	PRIMARY KEY (algebra_id, position)
 ) WITHOUT ROWID;
 
 CREATE TABLE property (
@@ -90,7 +110,8 @@ CREATE TABLE property_definition (
 	source      TEXT NOT NULL,
 	path        TEXT NOT NULL,
 	partial     INTEGER NOT NULL,        -- 1: the one for operations that are not defined everywhere
-	PRIMARY KEY (property_id, language, partial)
+	near_miss   TEXT NOT NULL CHECK (near_miss IN ('', 'except', 'not-unique', 'where-defined')),
+	PRIMARY KEY (property_id, language, near_miss, partial)
 ) WITHOUT ROWID;
 
 -- Other names and notations. Exactly one of the three ids is set.
@@ -125,23 +146,29 @@ CREATE TABLE rule_property (
 
 ------------------------------------------------------------------ what is known
 
--- The answer: does the algebra have the property? Absent means nobody knows yet.
+-- The answer: does the algebra have the property? Absent means that it is not proved yet, one way
+-- or the other.
+--   holds           always
+--   where-defined   the operation is not defined everywhere, and the property holds where it is
+--   nearly          it fails, but for a single element, for a single n, or only because what exists
+--                   is not unique: the detail says which
+--   fails           none of these
+--   not-applicable  the structure does not have what the property is about
+--   open            an unsolved problem of mathematics, given by the detail
 CREATE TABLE assertion (
 	algebra_id  INTEGER NOT NULL REFERENCES algebra,
 	property_id INTEGER NOT NULL REFERENCES property,
-	-- 'partial' is a special case of 'fails': false in general, true on the part given by detail
-	status      TEXT NOT NULL CHECK (status IN ('holds', 'fails', 'partial', 'unknown', 'not-applicable')),
+	status      TEXT NOT NULL CHECK (status IN ('holds', 'where-defined', 'nearly', 'fails', 'not-applicable', 'open')),
 	-- proved:   a prover has checked a proof of it
 	-- derived:  follows from proved ones by a rule
-	-- claimed:  typed into data/tables, without a checked proof
-	-- inferred: follows by a rule, from at least one claim
-	evidence    TEXT NOT NULL CHECK (evidence IN ('proved', 'derived', 'claimed', 'inferred')),
-	detail      TEXT,                    -- the neutral element, where it fails…
+	-- Nothing for 'not-applicable' and 'open', which are not answers.
+	evidence    TEXT CHECK (evidence IN ('proved', 'derived')),
+	detail      TEXT,                    -- the neutral element, where it fails, what is left aside…
 	PRIMARY KEY (algebra_id, property_id)
 ) WITHOUT ROWID;
 CREATE INDEX assertion_by_property ON assertion (property_id, status, evidence, algebra_id);
 
--- For derived and inferred assertions: the rule, and what it was applied to.
+-- For derived assertions: the rule, and what it was applied to.
 CREATE TABLE derivation (
 	algebra_id  INTEGER NOT NULL,
 	property_id INTEGER NOT NULL,
@@ -168,7 +195,7 @@ CREATE TABLE proof (
 	-- incomplete: accepted, but it rests on sorry, admit or an unusual axiom
 	-- written:    on paper; nobody but its readers checked it
 	state       TEXT NOT NULL CHECK (state IN ('checked', 'incomplete', 'written')),
-	verdict     TEXT NOT NULL CHECK (verdict IN ('holds', 'fails')),
+	verdict     TEXT NOT NULL CHECK (verdict IN ('holds', 'fails', 'nearly', 'where-defined')),
 	statement   TEXT,
 	axioms      TEXT,                    -- space-separated
 	path        TEXT NOT NULL,

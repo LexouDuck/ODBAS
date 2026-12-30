@@ -49,6 +49,9 @@ theorem regular : Regular Odbas.Bool.nconv := by decide
 theorem uniquely_regular : ¬ UniquelyRegular Odbas.Bool.nconv := by decide
 theorem moufang : ¬ Moufang Odbas.Bool.nconv := by decide
 
+theorem uniquely_regular_not_unique : Binary.NotUnique.UniquelyRegular Odbas.Bool.nconv :=
+  by decide
+
 theorem power_associative : ¬ Binary.PowerAssociative Odbas.Bool.nconv :=
   fun h => absurd (h true 0 1) (by decide)
 

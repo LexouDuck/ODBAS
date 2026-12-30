@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useQuery } from "./db";
-import { KINDS, type Evidence, type Kind, type Status } from "./model";
+import { KINDS, type Kind, type Status } from "./model";
 import { href } from "./router";
 import { algebraHref, article, Mark, spoken, Sym } from "./ui";
 
@@ -40,8 +40,8 @@ export function SeeAlso({ type, id, kind: here }: { type: "structure" | "operati
 	);
 }
 
-interface Neighbour { slug: string; kind: Kind; symbol: string; status: Status | null; evidence: Evidence | null; detail: string | null }
-interface Sibling { slug: string; name: string; definition: string | null; variables: string | null; status: Status | null; evidence: Evidence | null }
+interface Neighbour { slug: string; kind: Kind; symbol: string; status: Status | null; detail: string | null }
+interface Sibling { slug: string; name: string; definition: string | null; variables: string | null; status: Status | null }
 
 const ALONE = "('endorelation', 'unary', 'binary', 'nary')"; // the kinds with a single operation
 
@@ -50,13 +50,13 @@ const ALONE = "('endorelation', 'unary', 'binary', 'nary')"; // the kinds with a
 export function SeeAlsoAlgebra({ slug, structure, property }: { slug: string; structure: string; property?: string }) {
 	const facts = "LEFT JOIN property p ON p.kind = b.kind AND p.slug = ?2 LEFT JOIN assertion x ON x.algebra_id = b.id AND x.property_id = p.id";
 	const elsewhere = useQuery<Neighbour>(
-		`SELECT b.slug, b.kind, b.symbol, x.status, x.evidence, x.detail
+		`SELECT b.slug, b.kind, b.symbol, x.status, x.detail
 		 FROM algebra a JOIN see_also s ON s.type = 'structure' AND s.id = a.structure_id
 		 JOIN structure t ON t.id = s.other_id JOIN algebra b ON b.slug = a.kind || '/' || t.slug || '/' || ?3 ${facts}
 		 WHERE a.slug = ?1 ORDER BY s.position`, [slug, property ?? null, slug.split("/")[2]]);
 	// one of the operations is replaced, and the others stay. A relation can also be like an operation.
 	const others = useQuery<Neighbour>(
-		`SELECT b.slug, b.kind, b.symbol, x.status, x.evidence, x.detail
+		`SELECT b.slug, b.kind, b.symbol, x.status, x.detail
 		 FROM algebra a JOIN algebra_operation o ON o.algebra_id = a.id JOIN see_also s ON s.type = 'operation' AND s.id = o.operation_id
 		 JOIN algebra b ON b.structure_id = a.structure_id AND (b.kind = a.kind OR ?2 IS NULL AND a.kind IN ${ALONE} AND b.kind IN ${ALONE})
 		 JOIN algebra_operation r ON r.algebra_id = b.id AND r.position = o.position AND r.operation_id = s.other_id ${facts}
@@ -65,13 +65,12 @@ export function SeeAlsoAlgebra({ slug, structure, property }: { slug: string; st
 			WHERE u.algebra_id = a.id AND u.position <> o.position AND u.operation_id <> v.operation_id)
 		 GROUP BY b.id ORDER BY o.position, min(s.position)`, [slug, property ?? null]);
 	const properties = useQuery<Sibling>(
-		`SELECT q.slug, q.name, q.definition, q.variables, x.status, x.evidence
+		`SELECT q.slug, q.name, q.definition, q.variables, x.status
 		 FROM algebra a JOIN property p ON p.kind = a.kind AND p.slug = ?2 JOIN see_also s ON s.type = 'property' AND s.id = p.id
 		 JOIN property q ON q.id = s.other_id AND q.kind = p.kind LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = q.id
 		 WHERE a.slug = ?1 ORDER BY s.position`, [slug, property ?? null]);
 	if (!elsewhere?.length && !others?.length && !properties?.length) return null;
-	const mark = ({ status, evidence }: { status: Status | null; evidence: Evidence | null }) =>
-		property && <><Mark status={status ?? undefined} evidence={evidence ?? undefined} /> </>;
+	const mark = ({ status }: { status: Status | null }) => property && <><Mark status={status} /> </>;
 	const algebras = (title: ReactNode, list?: Neighbour[]) => list && list.length > 0 && (
 		<>
 			<h3>{title}</h3>

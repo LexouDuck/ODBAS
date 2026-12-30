@@ -50,6 +50,9 @@ theorem trichotomous : Trichotomous ((· > ·) : Nat → Nat → Prop) := by int
 theorem left_total : ¬ LeftTotal ((· > ·) : Nat → Nat → Prop) :=
   fun h => have ⟨x, hx⟩ := h 0; Nat.not_lt_zero x hx
 
+theorem left_total_except : Endorelation.Except.LeftTotal ((· > ·) : Nat → Nat → Prop) 0 :=
+  fun a h => ⟨0, Nat.pos_of_ne_zero h⟩
+
 theorem right_total : RightTotal ((· > ·) : Nat → Nat → Prop) :=
   fun a => ⟨a + 1, Nat.lt_succ_self a⟩
 
@@ -61,6 +64,9 @@ theorem has_least : ¬ HasLeast ((· > ·) : Nat → Nat → Prop) := fun ⟨m, 
 theorem has_greatest : ¬ HasGreatest ((· > ·) : Nat → Nat → Prop) :=
   fun ⟨m, h⟩ => Nat.lt_irrefl m (h m)
 
+theorem has_greatest_except : Endorelation.Except.HasGreatest ((· > ·) : Nat → Nat → Prop) 0 :=
+  ⟨0, fun a h => Nat.pos_of_ne_zero h⟩
+
 theorem well_founded : ¬ Endorelation.WellFounded ((· > ·) : Nat → Nat → Prop) := fun h => by
   have ⟨m, _, hm⟩ := h (fun _ => True) ⟨0, trivial⟩
   exact hm (m + 1) trivial (Nat.lt_succ_self m)
@@ -68,6 +74,10 @@ theorem ferrers : Ferrers ((· > ·) : Nat → Nat → Prop) := by intros; grind
 theorem semitransitive : Semitransitive ((· > ·) : Nat → Nat → Prop) := by intros; grind
 theorem upward_directed : ¬ UpwardDirected ((· > ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 0) (by decide)
+
+theorem upward_directed_except :
+    Endorelation.Except.UpwardDirected ((· > ·) : Nat → Nat → Prop) 0 :=
+  fun a b h k => ⟨0, Nat.pos_of_ne_zero h, Nat.pos_of_ne_zero k⟩
 
 theorem difunctional : ¬ Endorelation.Difunctional ((· > ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 1 0 3 2) (by decide)

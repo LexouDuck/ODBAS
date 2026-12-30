@@ -1,5 +1,6 @@
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.NormNum.DivMod
+import Odbas.NearMisses
 import Odbas.Partial
 
 /-! (ℤ, ÷) -/
@@ -44,6 +45,12 @@ theorem weakly_inversible :
     ¬ Partial.WeaklyInversible (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
   Partial.not_weaklyInversible no
 
+theorem weakly_inversible_except :
+    Partial.Except.WeaklyInversible (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) 0 :=
+  ⟨1,
+  .inr fun a _ => ⟨by decide, Int.one_dvd a, Int.ediv_one a⟩,
+  fun a h => ⟨a, ⟨h, Int.dvd_refl a, Int.ediv_self h⟩, h, Int.dvd_refl a, Int.ediv_self h⟩⟩
+
 theorem regular :
     ¬ Partial.Regular (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
   Partial.not_regular no
@@ -55,6 +62,15 @@ theorem uniquely_regular :
 theorem left_cancellative :
     ¬ Partial.LeftCancellative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
   fun h => absurd (h 0 1 2 0 (by norm_num) (by norm_num)) (by norm_num)
+
+theorem left_cancellative_except :
+    Partial.Except.LeftCancellative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) 0 :=
+  fun a b c x h _ _ ⟨_, d, e⟩ ⟨_, d', f⟩ => by
+  have p := Int.ediv_mul_cancel d
+  have q := Int.ediv_mul_cancel d'
+  rw [e] at p; rw [f] at q
+  have x0 : x ≠ 0 := fun z => h (by rw [← p, z, Int.zero_mul])
+  exact Int.eq_of_mul_eq_mul_left x0 (p.trans q.symm)
 
 theorem right_cancellative :
     Partial.RightCancellative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
@@ -73,6 +89,10 @@ theorem flexible :
 theorem commutative :
     ¬ Partial.Commutative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
   Partial.not_commutative no o0
+
+theorem centerless :
+    ¬ Partial.Centerless (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
+  Partial.centerless_of_no_neutral (Partial.no_neutral no)
 
 theorem anticommutative :
     ¬ Partial.Anticommutative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
@@ -94,6 +114,11 @@ theorem left_absorbant :
     ¬ Partial.LeftAbsorbant (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
   Partial.not_leftAbsorbant no
 
+theorem left_absorbant_where_defined :
+    Partial.WhereDefined.LeftAbsorbant (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
+  ⟨0, ⟨1, 0, by decide⟩, fun a _ ⟨_, _, e⟩ =>
+  e.symm.trans (Int.zero_ediv a)⟩
+
 theorem right_absorbant :
     ¬ Partial.RightAbsorbant (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
   fun ⟨z, h⟩ => by have ⟨h0, _, e⟩ := h 0; exact h0 (by simpa using e.symm)
@@ -109,6 +134,11 @@ theorem conservative :
 theorem unipotent :
     ¬ Partial.Unipotent (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
   Partial.not_unipotent no o
+
+theorem unipotent_where_defined :
+    Partial.WhereDefined.Unipotent (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
+  fun a b _ _ ⟨h, _, e⟩ ⟨k, _, f⟩ =>
+  e.symm.trans ((Int.ediv_self h).trans (Int.ediv_self k).symm |>.trans f)
 
 theorem periodic :
     ¬ Partial.Periodic (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
@@ -196,6 +226,11 @@ theorem central :
 theorem left_divisible :
     ¬ Partial.LeftDivisible (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
   Partial.not_leftDivisible no
+
+theorem left_divisible_except :
+    Partial.Except.LeftDivisible (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) 0 :=
+  fun a b h _ => ⟨b * a, ⟨h, Int.dvd_mul_left b a, Int.mul_ediv_cancel b h⟩,
+  fun x ⟨_, d, e⟩ => by rw [← e]; exact (Int.ediv_mul_cancel d).symm⟩
 
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=

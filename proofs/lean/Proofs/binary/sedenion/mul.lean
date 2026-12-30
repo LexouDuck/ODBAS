@@ -1,3 +1,5 @@
+import Odbas.ExceptZero
+import Odbas.Generic
 import Odbas.Octonions
 
 /-! (𝕊, ×) -/
@@ -15,9 +17,17 @@ theorem left_inversible :
     ¬ Binary.LeftInversible ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
   Generic.mul_not_leftInversible
 
+theorem left_inversible_except :
+    Binary.Except.LeftInversible ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) 0 :=
+  ExceptZero.mul_leftInversible (fun _ => Hypercomplex.inv_mul)
+
 theorem right_inversible :
     ¬ Binary.RightInversible ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
   Generic.mul_not_rightInversible
+
+theorem right_inversible_except :
+    Binary.Except.RightInversible ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) 0 :=
+  ExceptZero.mul_rightInversible (fun _ => Hypercomplex.mul_inv)
 
 theorem regular : Binary.Regular ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
   Hypercomplex.regular
@@ -25,6 +35,13 @@ theorem regular : Binary.Regular ((· * ·) : Odbas.Sedenion → Odbas.Sedenion 
 theorem uniquely_regular :
     ¬ Binary.UniquelyRegular ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
   Sedenion.not_uniquelyRegular
+
+theorem uniquely_regular_not_unique :
+    Binary.NotUnique.UniquelyRegular ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
+  fun a => by
+  rcases eq_or_ne a 0 with rfl | h
+  · exact ⟨0, by simp⟩
+  · exact ⟨a⁻¹, by simp only [Hypercomplex.mul_inv h, one_mul], by simp only [Hypercomplex.inv_mul h, one_mul]⟩
 
 theorem left_cancellative :
     ¬ Binary.LeftCancellative ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
@@ -129,5 +146,21 @@ theorem jordan_identity :
 
 theorem central : ¬ Binary.Central ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
   fun h => one_ne_zero ((h 0 1 1).symm.trans (by simp))
+
+theorem periodic :
+    ¬ Binary.Periodic ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
+  Generic.mul_not_periodic
+
+theorem centerless :
+    ¬ Binary.Centerless ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
+  Generic.mul_not_centerless
+
+theorem inversible_except :
+    Binary.Except.Inversible ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) 0 :=
+  ExceptZero.mul_inversible (fun _ => Hypercomplex.mul_inv) (fun _ => Hypercomplex.inv_mul)
+
+theorem weakly_inversible_except :
+    Binary.Except.WeaklyInversible ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) 0 :=
+  ExceptZero.mul_weaklyInversible (fun _ => Hypercomplex.mul_inv) (fun _ => Hypercomplex.inv_mul)
 
 end binary.sedenion.mul

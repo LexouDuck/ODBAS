@@ -225,4 +225,10 @@ theorem right_divisible :
   Subtype.ext (Hypercomplex.mul_div_left Octonion.leftAlternative a.2 b.1), fun y h => Subtype.ext <| by
     rw [← h]; exact (Hypercomplex.div_mul_left Octonion.leftAlternative a.2 y.1).symm⟩
 
+theorem centerless :
+    ¬ Binary.Centerless (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0}) :=
+  Binary.not_centerless (z := two) neutral
+  (fun a => Subtype.ext ((Hypercomplex.scale_left 2 1 a.1).trans (by
+    rw [one_mul]; exact ((Hypercomplex.scale_right 2 a.1 1).trans (by rw [mul_one])).symm))) two_one
+
 end binary.octonion_nonzero.mul

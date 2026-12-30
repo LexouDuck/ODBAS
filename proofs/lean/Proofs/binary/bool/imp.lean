@@ -49,6 +49,8 @@ theorem regular : Regular Odbas.Bool.imp := by decide
 theorem uniquely_regular : ¬ UniquelyRegular Odbas.Bool.imp := by decide
 theorem moufang : ¬ Moufang Odbas.Bool.imp := by decide
 
+theorem uniquely_regular_not_unique : Binary.NotUnique.UniquelyRegular Odbas.Bool.imp := by decide
+
 theorem power_associative : ¬ Binary.PowerAssociative Odbas.Bool.imp :=
   fun h => absurd (h false 0 1) (by decide)
 

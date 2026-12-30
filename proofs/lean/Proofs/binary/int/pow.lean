@@ -91,6 +91,10 @@ theorem commutative :
     ¬ Partial.Commutative (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c : Int → Int → Int → Prop) :=
   fun h => absurd (h 0 1 0) (by norm_num)
 
+theorem centerless :
+    ¬ Partial.Centerless (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c : Int → Int → Int → Prop) :=
+  Partial.centerless_of_no_neutral neutral
+
 theorem anticommutative :
     ¬ Partial.Anticommutative (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c : Int → Int → Int → Prop) :=
   Partial.anticommutative_of_no_neutral neutral

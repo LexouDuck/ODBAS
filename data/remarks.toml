@@ -1,0 +1,486 @@
+# Short remarks, shown beside a fact: the element that the property is about, such as 0 for (ℤ, +)
+# being unital, or the elements for which it holds or fails. They are free text: nothing checks
+# them, but one about a property that has no proof is an error.
+
+["endorelation/unit/eq"]
+left-total = "a"
+right-total = "a"
+
+["endorelation/bool/xor"]
+left-total = "¬a"
+right-total = "¬a"
+
+["endorelation/bool/iff"]
+left-total = "a"
+right-total = "a"
+
+["endorelation/bool/imp"]
+right-total = "F"
+
+["endorelation/bool/conv"]
+left-total = "F"
+
+["endorelation/bool/right"]
+left-total = "T"
+
+["endorelation/bool/not-right"]
+left-total = "F"
+
+["endorelation/bool/left"]
+right-total = "T"
+
+["endorelation/bool/not-left"]
+right-total = "F"
+
+["unary/unit/pos"]
+potent = "any n"
+
+["unary/bool/not"]
+potent = "n odd"
+
+["unary/relation/select"]
+has-fixed-point = "no row"
+potent = "n ≥ 2"
+
+["unary/relation/project"]
+closed = "only if a has these columns"
+potent = "n ≥ 2"
+
+["unary/relation/rename"]
+closed = "only if a has these columns"
+
+["unary/relation/aggregate"]
+closed = "only if a has these columns"
+
+["unary/nat/pos"]
+potent = "any n"
+
+["unary/nat/abs"]
+potent = "n ≥ 2"
+
+["unary/nat/sign"]
+has-fixed-point = "0, +1"
+identity = "≠ 0, +1"
+anti-identity = "= 0, +1"
+potent = "n ≥ 2"
+injective = "> 1"
+surjective = "≠ 0, -1, +1"
+
+["unary/nat/factorial"]
+has-fixed-point = "1, 2"
+identity = "≠ 1, 2"
+anti-identity = "= 1, 2"
+injective = "0!=1!"
+strictly-increasing = "0!=1!"
+
+["unary/int/neg"]
+has-fixed-point = "0"
+identity = "≠ 0"
+potent = "n odd"
+
+["unary/int/abs"]
+has-fixed-point = "≥ 0"
+identity = "< 0"
+anti-identity = "≥ 0"
+potent = "n ≥ 2"
+surjective = "< 0"
+
+["unary/int/sign"]
+has-fixed-point = "0, -1, +1"
+identity = "≠ 0, -1, +1"
+anti-identity = "= 0, -1, +1"
+potent = "n ≥ 2"
+surjective = "≠ 0, -1, +1"
+
+["unary/rat/neg"]
+has-fixed-point = "0"
+identity = "≠ 0"
+potent = "n odd"
+
+["unary/rat/abs"]
+has-fixed-point = "≥ 0"
+identity = "< 0"
+anti-identity = "≥ 0"
+potent = "n ≥ 2"
+surjective = "< 0"
+
+["unary/rat/sign"]
+has-fixed-point = "0, -1, +1"
+identity = "≠ 0, -1, +1"
+anti-identity = "= 0, -1, +1"
+potent = "n ≥ 2"
+surjective = "≠ 0, -1, +1"
+
+["unary/rat/floor"]
+has-fixed-point = "∈ ℤ"
+identity = "∉ ℤ"
+anti-identity = "∈ ℤ"
+potent = "n ≥ 2"
+continuous = "∈ ℤ"
+
+["unary/rat/ceil"]
+has-fixed-point = "∈ ℤ"
+identity = "∉ ℤ"
+anti-identity = "∈ ℤ"
+potent = "n ≥ 2"
+continuous = "∈ ℤ"
+
+["unary/rat/round"]
+has-fixed-point = "∈ ℤ"
+identity = "∉ ℤ"
+anti-identity = "∈ ℤ"
+potent = "n ≥ 2"
+continuous = "= (2·k+1)/2"
+
+["unary/rat/trunc"]
+has-fixed-point = "∈ ℤ"
+identity = "∉ ℤ"
+anti-identity = "∈ ℤ"
+potent = "n ≥ 2"
+continuous = "∈ ℤ*"
+
+["unary/rat/frac"]
+has-fixed-point = "∈ [0, 1["
+identity = "∉ [0, 1["
+anti-identity = "∈ [0, 1["
+potent = "n ≥ 2"
+continuous = "∈ ℤ*"
+
+["unary/real/neg"]
+has-fixed-point = "0"
+identity = "≠ 0"
+potent = "n odd"
+
+["unary/real/abs"]
+has-fixed-point = "≥ 0"
+identity = "< 0"
+anti-identity = "≥ 0"
+potent = "n ≥ 2"
+surjective = "< 0"
+
+["unary/real/sign"]
+has-fixed-point = "0, -1, +1"
+identity = "≠ 0, -1, +1"
+anti-identity = "= 0, -1, +1"
+potent = "n ≥ 2"
+surjective = "≠ 0, -1, +1"
+
+["unary/real/floor"]
+has-fixed-point = "∈ ℤ"
+identity = "∉ ℤ"
+anti-identity = "∈ ℤ"
+potent = "n ≥ 2"
+continuous = "∈ ℤ"
+
+["unary/real/ceil"]
+has-fixed-point = "∈ ℤ"
+identity = "∉ ℤ"
+anti-identity = "∈ ℤ"
+potent = "n ≥ 2"
+continuous = "∈ ℤ"
+
+["unary/real/round"]
+has-fixed-point = "∈ ℤ"
+identity = "∉ ℤ"
+anti-identity = "∈ ℤ"
+potent = "n ≥ 2"
+continuous = "= (2·k+1)/2"
+
+["unary/real/trunc"]
+has-fixed-point = "∈ ℤ"
+identity = "∉ ℤ"
+anti-identity = "∈ ℤ"
+potent = "n ≥ 2"
+continuous = "∈ ℤ*"
+
+["unary/real/frac"]
+has-fixed-point = "∈ [0, 1["
+identity = "∉ [0, 1["
+anti-identity = "∈ [0, 1["
+potent = "n ≥ 2"
+continuous = "∈ ℤ*"
+
+["binary/bool/const-true"]
+absorbant = "T"
+left-absorbant = "T"
+right-absorbant = "T"
+unipotent = "T"
+
+["binary/bool/const-false"]
+absorbant = "F"
+left-absorbant = "F"
+right-absorbant = "F"
+unipotent = "F"
+
+["binary/bool/and"]
+unital = "T"
+left-unital = "T"
+right-unital = "T"
+absorbant = "F"
+left-absorbant = "F"
+right-absorbant = "F"
+
+["binary/bool/or"]
+unital = "F"
+left-unital = "F"
+right-unital = "F"
+absorbant = "T"
+left-absorbant = "T"
+right-absorbant = "T"
+
+["binary/bool/xor"]
+unital = "F"
+left-unital = "F"
+right-unital = "F"
+inversible = "a"
+left-inversible = "a"
+right-inversible = "a"
+unipotent = "F"
+
+["binary/bool/iff"]
+unital = "T"
+left-unital = "T"
+right-unital = "T"
+inversible = "a"
+left-inversible = "a"
+right-inversible = "a"
+unipotent = "T"
+
+["binary/bool/imp"]
+left-unital = "T"
+weakly-inversible = "a"
+right-absorbant = "T"
+unipotent = "T"
+
+["binary/bool/nimp"]
+right-unital = "F"
+weakly-inversible = "a"
+left-absorbant = "F"
+unipotent = "F"
+
+["binary/bool/conv"]
+right-unital = "T"
+weakly-inversible = "a"
+left-absorbant = "T"
+unipotent = "T"
+
+["binary/bool/nconv"]
+left-unital = "F"
+weakly-inversible = "a"
+right-absorbant = "F"
+unipotent = "F"
+
+["binary/relation/union"]
+closed = "only for the same columns"
+
+["binary/relation/inter"]
+closed = "only for the same columns"
+
+["binary/relation/diff"]
+closed = "only for the same columns"
+
+["binary/relation/cartesian"]
+closed = "only without a shared column"
+unital = "no column, one row"
+
+["binary/relation/relational-division"]
+closed = "only if the columns of b are among those of a"
+
+["binary/relation/natural-join"]
+unital = "no column, one row"
+
+["binary/relation/theta-join"]
+closed = "only without a shared column"
+
+["binary/relation/outer-join"]
+unital = "no column, no row"
+
+["binary/nat/add"]
+unital = "0"
+left-unital = "0"
+right-unital = "0"
+
+["binary/nat/sub"]
+right-unital = "0"
+weakly-inversible = "a"
+unipotent = "0"
+
+["binary/nat/mul"]
+unital = "1"
+left-unital = "1"
+right-unital = "1"
+absorbant = "0"
+left-absorbant = "0"
+right-absorbant = "0"
+
+["binary/nat/div"]
+closed = "some results are only in ℚ"
+right-unital = "1"
+
+["binary/nat/pow"]
+right-unital = "1"
+left-absorbant = "1"
+
+["binary/nat/root"]
+closed = "some results are only in ℝ"
+right-unital = "1"
+
+["binary/int/add"]
+unital = "0"
+left-unital = "0"
+right-unital = "0"
+inversible = "-a"
+left-inversible = "-a"
+right-inversible = "-a"
+
+["binary/int/sub"]
+right-unital = "0"
+weakly-inversible = "a"
+unipotent = "0"
+
+["binary/int/mul"]
+unital = "1"
+left-unital = "1"
+right-unital = "1"
+absorbant = "0"
+left-absorbant = "0"
+right-absorbant = "0"
+
+["binary/int/div"]
+closed = "some results are only in ℚ"
+right-unital = "1"
+
+["binary/int/pow"]
+closed = "some results are only in ℚ"
+right-unital = "1"
+
+["binary/int/root"]
+closed = "some results are only in ℂ"
+right-unital = "1"
+
+["binary/rat/add"]
+unital = "0"
+left-unital = "0"
+right-unital = "0"
+inversible = "-a"
+left-inversible = "-a"
+right-inversible = "-a"
+
+["binary/rat/sub"]
+right-unital = "0"
+weakly-inversible = "a"
+unipotent = "0"
+
+["binary/rat/mul"]
+unital = "1"
+left-unital = "1"
+right-unital = "1"
+
+["binary/rat/div"]
+right-unital = "1"
+
+["binary/rat/root"]
+closed = "some results are only in ℂ"
+right-unital = "1"
+
+["binary/real/add"]
+unital = "0"
+left-unital = "0"
+right-unital = "0"
+inversible = "-a"
+left-inversible = "-a"
+right-inversible = "-a"
+
+["binary/real/sub"]
+right-unital = "0"
+weakly-inversible = "a"
+unipotent = "0"
+
+["binary/real/mul"]
+unital = "1"
+left-unital = "1"
+right-unital = "1"
+
+["binary/real/div"]
+right-unital = "1"
+
+["binary/complex/add"]
+unital = "0"
+left-unital = "0"
+right-unital = "0"
+
+["binary/complex/sub"]
+right-unital = "0"
+
+["binary/complex/mul"]
+unital = "1"
+left-unital = "1"
+right-unital = "1"
+
+["binary/complex/div"]
+right-unital = "1"
+
+["binary/rat-nonzero/mul"]
+unital = "1"
+left-unital = "1"
+right-unital = "1"
+
+["binary/real-nonzero/mul"]
+unital = "1"
+left-unital = "1"
+right-unital = "1"
+
+["binary/complex-nonzero/mul"]
+unital = "1"
+left-unital = "1"
+right-unital = "1"
+
+["binary/symmetric/op"]
+unital = "1ₙ"
+left-unital = "1ₙ"
+right-unital = "1ₙ"
+
+["binary/dihedral/op"]
+unital = "1ₙ"
+left-unital = "1ₙ"
+right-unital = "1ₙ"
+
+["binary/cyclic/op"]
+unital = "1ₙ"
+left-unital = "1ₙ"
+right-unital = "1ₙ"
+
+["binary/alternating/op"]
+unital = "1ₙ"
+left-unital = "1ₙ"
+right-unital = "1ₙ"
+
+["binary/dicyclic/op"]
+unital = "1ₙ"
+left-unital = "1ₙ"
+right-unital = "1ₙ"
+
+["binary/string-1/concat"]
+unital = "ε"
+left-unital = "ε"
+right-unital = "ε"
+
+["binary/string-2/concat"]
+unital = "ε"
+left-unital = "ε"
+right-unital = "ε"
+
+["binary/string-3/concat"]
+unital = "ε"
+left-unital = "ε"
+right-unital = "ε"
+
+["binary/string-n/concat"]
+unital = "ε"
+left-unital = "ε"
+right-unital = "ε"
+
+["binary/string-inf/concat"]
+unital = "ε"
+left-unital = "ε"
+right-unital = "ε"

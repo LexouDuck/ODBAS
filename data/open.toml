@@ -1,0 +1,14 @@
+# Questions that nobody has solved yet, shown as “?” in the tables. An empty cell only says that this
+# database has no proof; this says that mathematics has none. Give the name of the problem:
+#
+#   ["endorelation/…/…"]
+#   well-founded = "Collatz conjecture"
+#
+# Once there is a proof, `make db` asks to remove it from here.
+
+# It increases among the whole numbers. If Γ(1/5) were rational, for instance, this would be false,
+# as Γ(1/5) ≈ 4.59 is above Γ(1) = 1. Γ is only known not to be rational for the halves, thirds,
+# quarters and sixths.
+["unary/rat/gamma"]
+increasing = "Whether Γ(1/5) is rational"
+monotonic = "Whether Γ(1/5) is rational"

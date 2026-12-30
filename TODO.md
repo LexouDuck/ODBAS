@@ -1,6 +1,6 @@
 # To do
 
-What is wrong or doubtful in the data. This file is written by `make db`: do not edit it, but what it is about.
+What is doubtful in the data. This file is written by `make db`: do not edit it, but what it is about.
 
 ## To confirm: properties
 

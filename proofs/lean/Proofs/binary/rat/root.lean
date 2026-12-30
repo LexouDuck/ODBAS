@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Algebra.Ring.Parity
 import Mathlib.Data.Rat.Lemmas
 import Mathlib.Tactic.IntervalCases
+import Odbas.NearMisses
 import Odbas.Roots
 
 /-! (ℚ, √) -/
@@ -131,6 +132,10 @@ theorem commutative :
     ¬ Partial.Commutative (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℚ → ℚ → ℚ → Prop) :=
   Partial.not_commutative small.no ((small.first 0 0).mpr rfl)
 
+theorem centerless :
+    ¬ Partial.Centerless (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℚ → ℚ → ℚ → Prop) :=
+  Partial.centerless_of_no_neutral (Partial.no_neutral small.no)
+
 theorem anticommutative :
     ¬ Partial.Anticommutative (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℚ → ℚ → ℚ → Prop) :=
   Partial.anticommutative_of_no_neutral (Partial.no_neutral small.no)
@@ -151,6 +156,10 @@ theorem left_absorbant :
     ¬ Partial.LeftAbsorbant (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℚ → ℚ → ℚ → Prop) :=
   Partial.not_leftAbsorbant small.no
 
+theorem left_absorbant_where_defined :
+    Partial.WhereDefined.LeftAbsorbant (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℚ → ℚ → ℚ → Prop) :=
+  Roots.leftAbsorbant small
+
 theorem right_absorbant :
     ¬ Partial.RightAbsorbant (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℚ → ℚ → ℚ → Prop) :=
   Roots.not_rightAbsorbant small
@@ -159,6 +168,10 @@ theorem idempotent :
     ¬ Partial.Idempotent (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℚ → ℚ → ℚ → Prop) :=
   Partial.not_idempotent small.no
 
+theorem idempotent_where_defined :
+    Partial.WhereDefined.Idempotent (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℚ → ℚ → ℚ → Prop) :=
+  Roots.idempotent small self
+
 theorem conservative :
     ¬ Partial.Conservative (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℚ → ℚ → ℚ → Prop) :=
   Partial.not_conservative small.no
@@ -166,6 +179,10 @@ theorem conservative :
 theorem unipotent :
     ¬ Partial.Unipotent (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℚ → ℚ → ℚ → Prop) :=
   Partial.not_unipotent small.no ((small.first 1 1).mpr rfl)
+
+theorem unipotent_where_defined :
+    Partial.WhereDefined.Unipotent (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℚ → ℚ → ℚ → Prop) :=
+  Roots.unipotent small self
 
 theorem periodic :
     ¬ Partial.Periodic (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℚ → ℚ → ℚ → Prop) :=
@@ -178,6 +195,10 @@ theorem left_zeropotent :
 theorem right_zeropotent :
     ¬ Partial.RightZeropotent (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℚ → ℚ → ℚ → Prop) :=
   Partial.not_rightZeropotent small.no ((small.first 1 1).mpr rfl)
+
+theorem right_zeropotent_where_defined :
+    Partial.WhereDefined.RightZeropotent (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℚ → ℚ → ℚ → Prop) :=
+  Roots.rightZeropotent small self
 
 theorem well_defined :
     Partial.WellDefined (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℚ → ℚ → ℚ → Prop) :=

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useQuery } from "../db";
-import { FIRST, REPOSITORY } from "../model";
+import { FIRST, REPOSITORY, STATUS, type Status } from "../model";
 import { algebraHref, Mark, Sym } from "../ui";
 import { Table } from "./TablePage";
 
@@ -11,13 +11,21 @@ const EXAMPLES: [string, ReactNode][] = [
 	["#/properties/endorelation", <>What makes a relation a partial order, a preorder, a well-order…</>],
 ];
 
+const MARKS: [Status, ReactNode?][] = [
+	["holds"],
+	["where-defined", <>Division is medial, though there is no <Sym>a ÷ 0</Sym>.</>],
+	["nearly", <>With multiplication, the rational numbers are a group, except for 0.</>],
+	["fails"],
+	["not-applicable"],
+	["open"],
+];
+
 /** Percentages read better than counts, but must not round up to "all". */
 const share = (part: number, whole: number) => `${Math.floor((100 * part) / whole)}%`;
 
 export function HomePage() {
 	const meta = useQuery<{ key: string; value: string }>("SELECT key, value FROM meta");
 	const count = (key: string) => Number(meta?.find((m) => m.key === key)?.value ?? 0);
-	const sure = count("proved") + count("derived");
 	const number = (n: number) => n.toLocaleString("en");
 	return (
 		<main className="full home">
@@ -32,27 +40,26 @@ export function HomePage() {
 					You can use it as a companion for learning set theory, group theory and category theory.
 					It answers one question many times over: does this <a href="#/structures">structure</a>, with this operation, have this <a href="#/properties">property</a>?
 				</p>
-				<h2>How sure is an answer?</h2>
+				<h2>What the marks mean</h2>
+				<p>
+					Every answer is proved: Lean, Rocq or Agda has checked a proof, which you can read, or the answer follows from such proofs.
+					Once <Sym>(ℤ, +)</Sym> is associative, unital and inversible, it is a group.
+				</p>
 				<dl className="certainty">
+					{MARKS.map(([status, example]) => (
+						<div key={status}>
+							<dt><Mark status={status} /> {STATUS[status].title}</dt>
+							<dd>{STATUS[status].meaning} {example}</dd>
+						</div>
+					))}
 					<div>
-						<dt><Mark status="holds" evidence="proved" /> <Mark status="fails" evidence="proved" /> Proved</dt>
-						<dd>
-							Lean, Rocq or Agda has checked a proof, which you can read, or the answer follows from such proofs:
-							once <Sym>(ℤ, +)</Sym> is associative, unital and inversible, it is a group.
-						</dd>
-					</div>
-					<div>
-						<dt><Mark status="holds" evidence="claimed" /> <Mark status="fails" evidence="claimed" /> Claimed</dt>
-						<dd>Someone wrote it down, or it follows from what someone wrote down. It still needs a proof, and may be incorrect.</dd>
-					</div>
-					<div>
-						<dt>Blank</dt>
-						<dd>Nobody has recorded an answer yet.</dd>
+						<dt>Empty</dt>
+						<dd>This database has no proof yet, whether or not the answer is easy.</dd>
 					</div>
 				</dl>
 				{meta && (
 					<p>
-						So far, {number(count("assertions"))} of {number(count("questions"))} questions have an answer, and {share(sure, count("assertions"))} of these answers are proved.
+						So far, {number(count("assertions"))} of {number(count("questions"))} questions have a proved answer, which is {share(count("assertions"), count("questions"))}.
 						They are about {count("algebras")} operations on {count("structures")} structures, and {count("properties")} properties.
 					</p>
 				)}

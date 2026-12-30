@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.NearMisses
 import Odbas.Partial
 
 /-! `a √ b`, the b-th root of a: the number whose b-th power is a. -/
@@ -129,4 +130,21 @@ theorem powerAssociative : PowerAssociative op := fun a m n v => by
     exact ⟨1, 1, (all e _ _).mpr rfl, (all e _ _).mpr rfl, (first _ _).mpr ((all e _ _).mp h)⟩
 
 end
+
+section
+variable {S : Type} [Zero S] [One S] [OfNat S 2] [OfNat S 4] {op : S → S → S → Prop} (s : Small op)
+  (self : ∀ a c, op a a c → a = 1)
+include s self
+/-- Only 1 is its own root, or has a root of its own order. -/
+theorem idempotent : WhereDefined.Idempotent op := fun a v h => by
+  cases self a v h; exact s.one 1 v h
+theorem unipotent : WhereDefined.Unipotent op := fun a b u v h k => by
+  cases self a u h; cases self b v k; exact (s.one 1 u h).trans (s.one 1 v k).symm
+theorem rightZeropotent : WhereDefined.RightZeropotent op := fun a b x v h k => by
+  cases self a x h; cases s.one 1 x h; exact s.one b v k
+end
+theorem leftAbsorbant {S : Type} [Zero S] [One S] [OfNat S 2] [OfNat S 4] {op : S → S → S → Prop}
+    (s : Small op) : WhereDefined.LeftAbsorbant op :=
+  ⟨1, ⟨2, 1, (s.one_two 1).mpr rfl⟩, s.one⟩
+
 end Odbas.Roots

@@ -36,8 +36,36 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [FloorRin
 abbrev trunc (x : K) : K := if 0 ≤ x then (⌊x⌋ : K) else (⌈x⌉ : K)
 abbrev sign (x : K) : K := if 0 < x then 1 else if x < 0 then -1 else 0
 
-theorem round_increasing : Increasing (fun x : K => (round x : K)) := fun a b h => by
-  simp only [round_eq]; exact_mod_cast Int.floor_mono (by linarith)
+/-- The nearest integer. Of a number halfway between two, it is the one further from 0. -/
+def nearest (x : K) : ℤ := if 0 ≤ x then ⌊x + 1 / 2⌋ else ⌈x - 1 / 2⌉
+theorem nearest_nonneg {x : K} (h : 0 ≤ x) : nearest x = ⌊x + 1 / 2⌋ := ite_eq_left h
+theorem nearest_neg (x : K) : nearest (-x) = -nearest x := by
+  have flip (y : K) : ⌈-y - 1 / 2⌉ = -⌊y + 1 / 2⌋ := by rw [← Int.ceil_neg]; congr 1; ring
+  rcases lt_trichotomy x 0 with h | rfl | h
+  · rw [nearest_nonneg (by linarith), nearest, ite_eq_right (by linarith)]
+    have := flip (-x); rw [neg_neg] at this; rw [this, neg_neg]
+  · norm_num [nearest]
+  · rw [nearest_nonneg h.le, nearest, ite_eq_right (by linarith), flip]
+theorem nearest_cast (n : ℤ) : nearest (n : K) = n := by
+  have floor (m : ℤ) : ⌊(m : K) + 1 / 2⌋ = m := by
+    rw [Int.floor_eq_iff]; constructor <;> linarith
+  rcases le_total 0 (n : K) with h | h
+  · rw [nearest_nonneg h, floor]
+  · have := nearest_neg (-(n : K)); rw [neg_neg] at this
+    rw [this, nearest_nonneg (by linarith), ← Int.cast_neg, floor, neg_neg]
+theorem nearest_mono {a b : K} (h : a ≤ b) : nearest a ≤ nearest b := by
+  have up {a b : K} (ha : 0 ≤ a) (h : a ≤ b) : nearest a ≤ nearest b := by
+    rw [nearest_nonneg ha, nearest_nonneg (ha.trans h)]; exact Int.floor_mono (by linarith)
+  have sign {a : K} (ha : 0 ≤ a) : 0 ≤ nearest a := by
+    rw [nearest_nonneg ha]; exact Int.floor_nonneg.mpr (by linarith)
+  have flip (a : K) : nearest a = -nearest (-a) := by rw [nearest_neg, neg_neg]
+  rcases le_total 0 a with ha | ha
+  · exact up ha h
+  rcases le_total 0 b with hb | hb
+  · have := sign (a := -a) (by linarith); have := sign hb; rw [flip a]; linarith
+  · rw [flip a, flip b]; exact neg_le_neg (up (by linarith) (by linarith))
+theorem nearest_increasing : Increasing (fun x : K => (nearest x : K)) := fun _ _ h =>
+  Int.cast_le.mpr (nearest_mono h)
 theorem trunc_idempotent : Idempotent (trunc : K → K) := fun a => by
   by_cases h : 0 ≤ a
   · have : (0 : K) ≤ ⌊a⌋ := by exact_mod_cast Int.floor_nonneg.mpr h

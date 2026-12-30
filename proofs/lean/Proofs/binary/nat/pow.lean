@@ -36,6 +36,10 @@ theorem medial : ¬ Medial Nat.pow := fun h => absurd (h 0 0 1 0) (by decide)
 theorem jordan_identity : ¬ JordanIdentity Nat.pow := fun h => absurd (h 2 1) (by decide)
 theorem central : ¬ Central Nat.pow := fun h => absurd (h 0 0 0) (by decide)
 
+theorem right_cancellative_except : Binary.Except.RightCancellative Nat.pow 0 :=
+  fun _ _ _ h _ _ e =>
+  (Nat.pow_left_inj h).mp e
+
 theorem right_unital : Binary.RightUnital Nat.pow := ⟨1, Nat.pow_one, fun e h => by
     have : 2 ^ e = 2 ^ 1 := h 2
     exact Nat.pow_right_injective (Nat.le_refl 2) this⟩

@@ -1,0 +1,94 @@
+import Mathlib.Tactic.NormNum
+import Odbas.ExactRoots
+
+/-! (ℤ, ²√…) -/
+
+namespace unary.int.sqrt
+open Odbas Odbas.ExactRoots
+
+private theorem roots : Roots (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) (fun b => 0 ≤ b) 2 where
+  iff a b := Iff.rfl
+  mono := fun a h b _ l => pow_lt_pow_left₀ l h two_ne_zero
+  two_le := by decide
+  one := zero_le_one
+  two := zero_le_two
+  mul h k := mul_nonneg h k
+private theorem no (b : ℤ) : ¬ (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) 2 b := fun h =>
+  square_int b (h.2)
+
+theorem well_defined : PartialUnary.WellDefined (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  ExactRoots.wellDefined roots
+
+theorem injective : PartialUnary.Injective (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  ExactRoots.injective roots
+
+theorem has_fixed_point :
+    PartialUnary.HasFixedPoint (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  ExactRoots.hasFixedPoint roots
+
+theorem strictly_increasing :
+    PartialUnary.StrictlyIncreasing (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  ExactRoots.strictlyIncreasing roots
+
+theorem increasing : PartialUnary.Increasing (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  ExactRoots.increasing roots
+
+theorem multiplicative :
+    PartialUnary.Multiplicative (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  ExactRoots.multiplicative roots
+
+theorem identity : ¬ PartialUnary.Identity (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  not_identity roots
+
+theorem anti_identity :
+    ¬ PartialUnary.AntiIdentity (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  not_antiIdentity roots
+
+theorem constant : ¬ PartialUnary.Constant (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  not_constant roots
+
+theorem decreasing : ¬ PartialUnary.Decreasing (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  not_decreasing roots
+
+theorem strictly_decreasing :
+    ¬ PartialUnary.StrictlyDecreasing (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  not_strictlyDecreasing roots
+
+theorem closed : ¬ PartialUnary.Closed (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  not_closed roots no
+
+theorem involutive : ¬ PartialUnary.Involutive (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  not_involutive roots no
+
+theorem idempotent : ¬ PartialUnary.Idempotent (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  not_idempotent roots no
+
+theorem unipotent : ¬ PartialUnary.Unipotent (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  not_unipotent roots no
+
+theorem potent : ¬ PartialUnary.Potent (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  not_potent roots no
+
+theorem additive : ¬ PartialUnary.Additive (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  not_additive roots no
+
+theorem subadditive : ¬ PartialUnary.Subadditive (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  not_subadditive roots no
+
+theorem surjective : ¬ PartialUnary.Surjective (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  fun h => by
+  obtain ⟨a, h, _⟩ := h (-1); exact absurd h (by decide)
+
+theorem periodic : ¬ PartialUnary.Periodic (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  not_periodic roots
+
+theorem even : ¬ PartialUnary.Even (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  fun h => absurd ((roots.iff _ _).mp (h 1 1 (at_one roots))).2 (by norm_num)
+
+theorem odd : ¬ PartialUnary.Odd (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  fun h => absurd ((roots.iff _ _).mp (h 1 1 (at_one roots))).1 (by norm_num)
+
+theorem continuous : PartialUnary.Continuous (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  continuous_of_discrete (ExactRoots.wellDefined roots)
+
+end unary.int.sqrt

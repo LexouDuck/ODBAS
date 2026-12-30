@@ -1,4 +1,4 @@
-"""Reads data/: the catalogue (*.toml) and the claims (tables/*.tsv).
+"""Reads data/: what exists, and what is worth saying about it. Not what is true, which is for proofs.
 
 Everything that needs to know what exists (the database builder, the proof checkers,
 the scaffolder) goes through `load()`, which also refuses inconsistent data.
@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import re
 import tomllib
-import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -23,7 +22,8 @@ KINDS = {
 	"pair-order": ("binary", "binary", "endorelation"),
 }
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
-STATUS = {"o": "holds", "x": "fails", "~": "partial", "?": "unknown", "-": "not-applicable"}
+# the Lean definitions for operations that are not defined everywhere
+PARTIAL = {"Unary": "PartialUnary", "Binary": "Partial"}
 
 
 class DataError(Exception):
@@ -42,22 +42,23 @@ class Rule:
 
 
 @dataclass
-class Claim:
-	algebra: str
-	property: str
-	status: str
-	detail: str
-	raw: str
-
-
-@dataclass
 class Catalogue:
 	structures: dict[str, dict]
 	operations: dict[str, dict]     # "kind/slug"
 	properties: dict[str, dict]     # "kind/slug"
 	algebras: dict[str, dict]       # "kind/structure/operation"
 	rules: dict[str, list[Rule]]    # by kind
-	claims: list[Claim] = field(default_factory=list)
+	remarks: dict[tuple[str, str], str] = field(default_factory=dict)  # (algebra, property) -> text
+	open: dict[tuple[str, str], str] = field(default_factory=dict)     # the same, for unsolved problems
+
+	def parameters(self, algebra: str) -> list[str]:
+		"""The values that an algebra depends on: those of its structure, then its own."""
+		entry = self.algebras[algebra]
+		return self.structures[entry["structure"]].get("parameters", []) + entry.get("parameters", [])
+
+	def lean_parameters(self, algebra: str) -> str:
+		entry = self.algebras[algebra]
+		return " ".join(x["lean_parameters"] for x in (self.structures[entry["structure"]], entry) if "lean_parameters" in x)
 
 
 def pascal(slug: str) -> str:
@@ -120,11 +121,6 @@ def variables(entry: dict) -> str:
 	return ", ".join(sorted(set(letters) - bound))
 
 
-def symbol(text: str) -> str:
-	"""The tables write 𝑚𝑜𝑑 in mathematical italics; the catalogue writes mod."""
-	return "".join(unicodedata.normalize("NFKC", c) if 0x1D400 <= ord(c) <= 0x1D7FF else c for c in text.strip())
-
-
 def read_toml(name: str) -> dict:
 	try:
 		return tomllib.loads((DATA / name).read_text(encoding="utf-8"))
@@ -149,16 +145,16 @@ def load() -> Catalogue:
 
 	algebras: dict[str, dict] = {}
 	catalogue = Catalogue(structures, operations, properties, algebras, {})
-	read_tables(catalogue)
 	for key, entry in read_toml("algebras.toml").items():
 		add_algebra(catalogue, key, entry, "data/algebras.toml")
 
 	for kind in KINDS:
 		catalogue.rules[kind] = [
 			parse_rule(catalogue, kind, text) for text in read_toml("rules.toml").get(kind, [])]
-	for claim in catalogue.claims:
-		if not makes_sense(catalogue, claim.algebra, claim.property) and claim.status != "not-applicable":
-			raise DataError(f"data/tables: {claim.algebra} cannot be {claim.property}: see the `structures` of this property")
+	for file, facts in (("remarks.toml", catalogue.remarks), ("open.toml", catalogue.open)):
+		for key, entries in read_toml(file).items():
+			for prop, text in entries.items():
+				facts[check_fact(catalogue, key, prop, file)] = text
 	for key, prop in properties.items():
 		for structure in prop.get("structures", []):
 			if structure not in structures:
@@ -178,6 +174,12 @@ def makes_sense(catalogue: Catalogue, algebra: str, prop: str) -> bool:
 	"""Whether the structure has what the property is about, such as −x for "even"."""
 	structures = catalogue.properties[f"{algebra.split('/')[0]}/{prop}"].get("structures")
 	return structures is None or algebra.split("/")[1] in structures
+
+
+def check_fact(catalogue: Catalogue, algebra: str, prop: str, file: str) -> tuple[str, str]:
+	if algebra not in catalogue.algebras or f"{algebra.split('/')[0]}/{prop}" not in catalogue.properties:
+		raise DataError(f"data/{file}: nothing is called {algebra} {prop}")
+	return algebra, prop
 
 
 def see_also(catalogue: Catalogue, groups: dict[str, list[list[str]]]) -> dict[str, dict[str, list[str]]]:
@@ -216,6 +218,8 @@ def add_algebra(catalogue: Catalogue, key: str, entry: dict, where: str) -> None
 			raise DataError(f"{where}: unknown operation {name!r}")
 	known = catalogue.algebras.setdefault(key, {"kind": kind, "structure": structure, "operations": keys})
 	known.update({k: v for k, v in entry.items() if k != "operations"})
+	if "lean_parameters" in entry and not entry.get("parameters"):
+		raise DataError(f"{where}: {key!r} has lean_parameters, so it also needs parameters, to say it in ordinary words")
 	# its parts exist as algebras in their own right: of (ℤ, +, ×, ≤), (ℤ, +), (ℤ, +, ×) and (ℤ, +, ≤)
 	parts = {"pair": ("1", "2"), "operation-order": ("1", "2"), "pair-order": ("12", "13")}
 	for numbers in parts.get(kind, ()):
@@ -240,67 +244,7 @@ def parse_rule(catalogue: Catalogue, kind: str, text: str) -> Rule:
 	return Rule(rule_name(text), premises, conclusion, text)
 
 
-def read_tables(catalogue: Catalogue) -> None:
-	"""The wide tables: one row per property, one column per algebra. A cell starts with a
-	marker (see STATUS); whatever follows says where, or gives the witness."""
-	by_symbol = {s["symbol"]: slug for slug, s in catalogue.structures.items()}
-	by_symbol.update({a: slug for slug, s in catalogue.structures.items() for a in s.get("table_symbols", [])})
-	for kind in ("endorelation", "unary", "binary", "nary"):
-		path = DATA / "tables" / f"{kind}.tsv"
-		if not path.exists():
-			continue
-		where = f"data/tables/{kind}.tsv"
-		rows = [line.split("\t") for line in path.read_text(encoding="utf-8").rstrip("\n").split("\n")]
-		names = {p["name"]: key for key, p in catalogue.properties.items() if key.startswith(kind + "/")}
-
-		columns: dict[int, str] = {}
-		for i in range(2, max(map(len, rows))):
-			set_symbol = rows[0][i].strip() if i < len(rows[0]) else ""
-			op_symbol = rows[1][i].strip() if i < len(rows[1]) else ""
-			if not set_symbol:
-				if op_symbol:
-					raise DataError(f"{where}: column {i + 1} has the operation {op_symbol} but no structure")
-				continue
-			structure = by_symbol.get(set_symbol)
-			if structure is None:
-				raise DataError(f"{where}: column {i + 1}: no structure has the symbol {set_symbol!r}")
-			operation = find_operation(catalogue, kind, structure, symbol(op_symbol) or "∅", f"{where}: column {i + 1}")
-			key = f"{kind}/{structure}/{operation}"
-			if key in columns.values():
-				raise DataError(f"{where}: column {i + 1} repeats {key}")
-			columns[i] = key
-			add_algebra(catalogue, key, {}, where)
-
-		for number, row in enumerate(rows[2:], 3):
-			if not row[0].strip():
-				continue
-			name = row[0].rstrip("? ").split("|")[0].strip()
-			if name not in names:
-				raise DataError(f"{where}: line {number}: no {kind} property is named {name!r}")
-			prop = names[name]
-			if "all_of" in catalogue.properties[prop] or "any_of" in catalogue.properties[prop]:
-				continue  # computed: these rows are spreadsheet formulas, not data
-			for i, key in columns.items():
-				raw = row[i].strip() if i < len(row) else ""
-				if not raw:
-					continue
-				if raw[0] not in STATUS:
-					raise DataError(f"{where}: line {number}, {key}: a cell starts with one of {' '.join(STATUS)}, not {raw!r}")
-				detail = raw[1:].strip().removeprefix(":").strip()
-				catalogue.claims.append(Claim(key, prop.split("/")[1], STATUS[raw[0]], detail, raw))
-
-
-def find_operation(catalogue: Catalogue, kind: str, structure: str, sign: str, where: str) -> str:
-	found = [key.split("/")[1] for key, o in catalogue.operations.items()
-		if key.startswith(kind + "/") and o["symbol"] == sign and structure in o.get("only_on", [structure])]
-	specific = [slug for slug in found if "only_on" in catalogue.operations[f"{kind}/{slug}"]]
-	found = specific or found
-	if len(found) != 1:
-		raise DataError(f"{where}: {len(found)} {kind} operations have the symbol {sign!r} on {structure}: {found}")
-	return found[0]
-
-
 if __name__ == "__main__":
 	c = load()
 	print(f"{len(c.structures)} structures, {len(c.operations)} operations, {len(c.properties)} properties, "
-		f"{len(c.algebras)} algebras, {sum(map(len, c.rules.values()))} rules, {len(c.claims)} claims")
+		f"{len(c.algebras)} algebras, {sum(map(len, c.rules.values()))} rules")

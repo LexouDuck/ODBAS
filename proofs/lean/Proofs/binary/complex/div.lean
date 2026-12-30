@@ -1,5 +1,6 @@
 import Mathlib.Basic.Complex.Basic
 import Odbas.Division
+import Odbas.ExceptZero
 
 /-! (ℂ, ÷) -/
 
@@ -8,6 +9,10 @@ open Odbas
 
 theorem closed : ¬ Partial.Closed (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
   Partial.not_closed Division.no
+
+theorem closed_except :
+    Partial.Except.Closed (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) 0 := by
+  rw [ExceptZero.div_eq_over]; exact ExceptZero.over_closed
 
 theorem unital : ¬ Partial.Unital (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
   Partial.unital_of_no_neutral (Partial.no_neutral Division.no)
@@ -33,16 +38,32 @@ theorem weakly_inversible :
     ¬ Partial.WeaklyInversible (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
   Partial.not_weaklyInversible Division.no
 
+theorem weakly_inversible_except :
+    Partial.Except.WeaklyInversible (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) 0 := by
+  rw [ExceptZero.div_eq_over]; exact ExceptZero.over_weaklyInversible one_ne_zero (fun _ => mul_inv_cancel₀)
+
 theorem regular : ¬ Partial.Regular (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
   Partial.not_regular Division.no
+
+theorem regular_except :
+    Partial.Except.Regular (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) 0 := by
+  rw [ExceptZero.div_eq_over]; exact ExceptZero.over_regular ExceptZero.ofField
 
 theorem uniquely_regular :
     ¬ Partial.UniquelyRegular (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
   Partial.not_uniquelyRegular Division.no
 
+theorem uniquely_regular_except :
+    Partial.Except.UniquelyRegular (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) 0 := by
+  rw [ExceptZero.div_eq_over]; exact ExceptZero.over_uniquelyRegular ExceptZero.ofField
+
 theorem left_cancellative :
     ¬ Partial.LeftCancellative (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
   Division.not_leftCancellative
+
+theorem left_cancellative_except :
+    Partial.Except.LeftCancellative (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) 0 := by
+  rw [ExceptZero.div_eq_over]; exact ExceptZero.over_leftCancellative ExceptZero.ofField
 
 theorem right_cancellative :
     Partial.RightCancellative (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
@@ -56,6 +77,9 @@ theorem flexible : ¬ Partial.Flexible (fun a b c => b ≠ 0 ∧ a / b = c : ℂ
 
 theorem commutative : ¬ Partial.Commutative (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
   Partial.not_commutative Division.no (Division.at_one 0)
+
+theorem centerless : ¬ Partial.Centerless (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
+  Partial.centerless_of_no_neutral (Partial.no_neutral Division.no)
 
 theorem anticommutative :
     ¬ Partial.Anticommutative (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
@@ -76,6 +100,10 @@ theorem left_absorbant :
     ¬ Partial.LeftAbsorbant (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
   Partial.not_leftAbsorbant Division.no
 
+theorem left_absorbant_where_defined :
+    Partial.WhereDefined.LeftAbsorbant (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) := by
+  rw [ExceptZero.div_eq_over]; exact ExceptZero.over_leftAbsorbant one_ne_zero
+
 theorem right_absorbant :
     ¬ Partial.RightAbsorbant (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
   Division.not_rightAbsorbant
@@ -89,6 +117,10 @@ theorem conservative :
 
 theorem unipotent : ¬ Partial.Unipotent (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
   Partial.not_unipotent Division.no (Division.at_one 1)
+
+theorem unipotent_where_defined :
+    Partial.WhereDefined.Unipotent (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) := by
+  rw [ExceptZero.div_eq_over]; exact ExceptZero.over_unipotent (fun _ => mul_inv_cancel₀)
 
 theorem periodic : ¬ Partial.Periodic (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
   Partial.periodic_of_no_neutral (Partial.no_neutral Division.no)
@@ -161,8 +193,16 @@ theorem left_divisible :
     ¬ Partial.LeftDivisible (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
   Partial.not_leftDivisible Division.no
 
+theorem left_divisible_except :
+    Partial.Except.LeftDivisible (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) 0 := by
+  rw [ExceptZero.div_eq_over]; exact ExceptZero.over_leftDivisible ExceptZero.ofField
+
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
   Division.not_rightDivisible
+
+theorem right_divisible_except :
+    Partial.Except.RightDivisible (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) 0 := by
+  rw [ExceptZero.div_eq_over]; exact ExceptZero.over_rightDivisible ExceptZero.ofField
 
 end binary.complex.div

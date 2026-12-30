@@ -8,7 +8,7 @@
 	--page: #fff;
 	--true: #0b5c66;
 	--false: #b03052;
-	--doubt: #7a5b00;
+	--doubt: #7a5b00; --near: #b58900;
 	--link: #0b5c66;
 	--code-comment: #5d6e68; --code-keyword: #7a3e9d; --code-operator: #56676f; --code-name: #0b5c66;
 	--code-tactic: #2c5cb0; --code-type: #8a4b08; --code-constant: #a02c4c;
@@ -20,7 +20,7 @@
 @media (prefers-color-scheme: dark) {
 	:root {
 		--ink: #dfe9ec; --soft: #9db0b8; --rule: #34474f; --tint: #1e2d34; --page: #142026;
-		--true: #6cc5cf; --false: #f08aa4; --doubt: #dcb653; --link: #8fd3db;
+		--true: #6cc5cf; --false: #f08aa4; --doubt: #dcb653; --near: #e3b341; --link: #8fd3db;
 		--code-comment: #8fa39b; --code-keyword: #cda2e8; --code-operator: #9db0b8; --code-name: #7fd0d9;
 		--code-tactic: #93b8f5; --code-type: #e3ac72; --code-constant: #f08aa4;
 		color-scheme: dark;
@@ -67,14 +67,14 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .search li[aria-selected=true], .search li:not(.none):hover { background: var(--tint); }
 .search .type, .search .none { color: var(--soft); font-size: .875rem; }
 
-/* marks: solid = proved or derived, thin = claimed or inferred */
-.mark { width: 1em; height: 1em; flex: none; vertical-align: -.125em; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; }
-.mark.holds { color: var(--true); }
+/* marks */
+.mark { width: 1em; height: 1em; flex: none; vertical-align: -.125em; fill: none; stroke: currentColor; stroke-width: 2.75; stroke-linecap: round; }
+.mark.holds { color: var(--true); fill: currentColor; stroke: none; }
+.mark.where-defined { color: var(--true); stroke-width: 1.75; }
+.mark.nearly { color: var(--near); }
 .mark.fails { color: var(--false); }
-.mark.partial, .mark.unknown { color: var(--doubt); }
+.mark.open { color: var(--soft); stroke-width: 1.75; }
 .mark.none, .mark.not-applicable { color: var(--soft); }
-.mark.sure { stroke-width: 2.75; }
-.mark.sure.holds { fill: currentColor; stroke: none; }
 
 /* the main page */
 .lead { font: 1.1875rem/1.45 var(--serif); }
@@ -145,6 +145,8 @@ sub sub, sup sub { font-size: .8em; }
 	.described :is(th, td):last-child { display: none; }
 }
 .graph { display: block; width: 24rem; max-width: 100%; margin: 1rem 0; }
+.order { margin: 1rem 0; }
+.order .graph { margin: 0 0 .25rem; width: 20rem; }
 .graph line { stroke: var(--link); stroke-width: 1.5; }
 .graph marker { fill: var(--link); }
 .graph text { fill: var(--ink); font-size: 1rem; }
@@ -164,6 +166,31 @@ sub sub, sup sub { font-size: .8em; }
 .curve .grid { stroke: var(--tint); fill: none; }
 .curve .axes { stroke: var(--soft); fill: none; }
 .curve .line { stroke: var(--link); stroke-width: 2.25; stroke-linejoin: round; fill: none; }
+.curve .dots { stroke: var(--link); stroke-linecap: round; fill: none; }
+.curve .region { fill: var(--link); opacity: .22; }
+.curve .line.excluded { stroke-width: 1.5; stroke-dasharray: 5 5; }
+.curve circle.excluded { fill: var(--page); stroke: var(--link); stroke-width: 2; }
+.curve text.name { font: italic 1rem var(--serif); fill: var(--ink); }
+.lines { display: block; width: 20rem; max-width: 100%; margin: 1rem 0 .5rem; }
+.lines path { fill: none; stroke: var(--link); stroke-width: 1.4; }
+.lines .a path { stroke: var(--ink); stroke-width: 3; }
+.lines .back { stroke-dasharray: 2 3; opacity: .55; }
+.lines .edge { fill: var(--tint); stroke: var(--rule); }
+.lines marker path.direction { fill: var(--link); stroke: none; }
+.lines marker path.direction-a { fill: var(--ink); stroke: none; }
+.venns { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 1rem 0; }
+.venns figure { flex: 0 1 20rem; margin: 0; }
+.venns figcaption { text-align: center; }
+.venn { display: block; width: 100%; }
+.venn .region, .positions .region { fill: var(--link); opacity: .3; }
+.venn .edge, .positions .edge { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.venn .points { fill: var(--ink); }
+.venn .points.results { fill: var(--link); }
+.venn text, .positions text { font: italic 1.125rem var(--serif); fill: var(--ink); }
+.positions { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 1rem 0; padding: 0; list-style: none; text-align: center; }
+.positions svg { display: block; width: 6rem; }
+.positions .not { color: var(--soft); }
+.positions .not svg { opacity: .45; }
 .curve circle { fill: var(--link); }
 .curve text { fill: var(--soft); font-size: .75rem; paint-order: stroke; stroke: var(--page); stroke-width: 3; }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .875rem; color: var(--soft); overflow-wrap: anywhere; }
@@ -193,18 +220,25 @@ sub sub, sup sub { font-size: .8em; }
 .proof summary .mark { margin-right: .375rem; }
 .proof summary span { color: var(--soft); }
 .proof.incomplete summary span { color: var(--doubt); }
+.written { margin-top: .75rem; }
+.written pre { margin-bottom: .25rem; }
+.written .links { margin-bottom: .5rem; }
+.used summary { padding: .5rem 0; cursor: pointer; }
 .list { border-collapse: collapse; width: 100%; margin-bottom: 1.5rem; }
 .list th, .list td { padding: .3125rem 1.5rem .3125rem 0; text-align: left; vertical-align: baseline; border-bottom: 1px solid var(--rule); }
 .list th { font-weight: 500; }
+.list th button { padding: 0; border: 0; background: none; color: inherit; font: inherit; white-space: nowrap; }
+.list th button:hover { text-decoration: underline; }
+.list th button::after { content: "↕"; margin-left: .25rem; color: var(--soft); opacity: .5; }
+.list th[aria-sort="ascending"] button::after { content: "↑"; opacity: 1; }
+.list th[aria-sort="descending"] button::after { content: "↓"; opacity: 1; }
 .list td:first-child .math { white-space: nowrap; }
 .list .big { font-size: 1.375rem; white-space: nowrap; }
 .list .big a { text-decoration: none; }
 .results td:first-child { font-size: 1.125rem; white-space: nowrap; }
 .results td:first-child a { color: inherit; text-decoration: none; }
 .results tr:hover a { text-decoration: underline; }
-.results .claimed { color: var(--soft); }
 .conditions li { display: flex; align-items: center; gap: .75rem; margin-bottom: .5rem; }
-.check { display: block; margin: 1rem 0; }
 button { cursor: pointer; }
 button:hover { border-color: var(--ink); }
 .sql { margin-bottom: 1.5rem; }

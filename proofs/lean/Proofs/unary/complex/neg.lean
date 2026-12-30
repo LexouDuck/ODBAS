@@ -1,4 +1,5 @@
 import Odbas.Functions
+import Odbas.NearMisses
 
 /-! (ℂ, −…) -/
 
@@ -31,5 +32,8 @@ theorem multiplicative : ¬ Odbas.Unary.Multiplicative ((- ·) : ℂ → ℂ) :=
   have := congrArg Complex.re (h 1 1); norm_num at this
 
 theorem analytic : Odbas.Unary.Analytic ((- ·) : ℂ → ℂ) := fun _ => analyticAt_id.neg
+
+theorem anti_identity_except : Unary.Except.AntiIdentity ((- ·) : ℂ → ℂ) 0 :=
+  fun _ h e => h (neg_eq_self.mp e)
 
 end unary.complex.neg

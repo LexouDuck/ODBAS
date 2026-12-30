@@ -19,6 +19,10 @@ theorem identity : ¬ Odbas.Unary.Identity (fun n : Nat => if 0 < n then 1 else 
 theorem constant : ¬ Odbas.Unary.Constant (fun n : Nat => if 0 < n then 1 else 0) :=
   fun h => absurd (h 0 1) (by decide)
 
+theorem constant_except : Unary.Except.Constant (fun n : Nat => if 0 < n then 1 else 0) 0 :=
+  fun a b h k => by
+  simp only [Nat.pos_of_ne_zero h, Nat.pos_of_ne_zero k, if_true]
+
 theorem idempotent : Odbas.Unary.Idempotent (fun n : Nat => if 0 < n then 1 else 0) :=
   fun a => by dsimp only; split <;> rfl
 

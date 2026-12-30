@@ -1,0 +1,55 @@
+import Odbas
+
+/-! (K₃, ⇔) -/
+
+namespace binary.kleene.iff
+open Odbas Odbas.Binary
+
+theorem well_defined : WellDefined Odbas.Kleene.iff := by decide
+theorem closed : Closed Odbas.Kleene.iff := by decide
+theorem unital : Unital Odbas.Kleene.iff := by decide
+theorem left_unital : LeftUnital Odbas.Kleene.iff := by decide
+theorem right_unital : RightUnital Odbas.Kleene.iff := by decide
+theorem inversible : ¬ Inversible Odbas.Kleene.iff := by decide
+theorem left_inversible : ¬ LeftInversible Odbas.Kleene.iff := by decide
+theorem right_inversible : ¬ RightInversible Odbas.Kleene.iff := by decide
+theorem weakly_inversible : ¬ WeaklyInversible Odbas.Kleene.iff := by decide
+theorem regular : Regular Odbas.Kleene.iff := by decide
+theorem uniquely_regular : UniquelyRegular Odbas.Kleene.iff := by decide
+theorem left_cancellative : ¬ LeftCancellative Odbas.Kleene.iff := by decide
+theorem right_cancellative : ¬ RightCancellative Odbas.Kleene.iff := by decide
+theorem associative : Associative Odbas.Kleene.iff := by decide
+theorem flexible : Flexible Odbas.Kleene.iff := by decide
+theorem commutative : Commutative Odbas.Kleene.iff := by decide
+theorem centerless : ¬ Centerless Odbas.Kleene.iff := by decide
+theorem anticommutative : ¬ Anticommutative Odbas.Kleene.iff := by decide
+theorem left_anticommutative : ¬ LeftAnticommutative Odbas.Kleene.iff := by decide
+theorem right_anticommutative : ¬ RightAnticommutative Odbas.Kleene.iff := by decide
+theorem absorbant : Absorbant Odbas.Kleene.iff := by decide
+theorem left_absorbant : LeftAbsorbant Odbas.Kleene.iff := by decide
+theorem right_absorbant : RightAbsorbant Odbas.Kleene.iff := by decide
+theorem idempotent : ¬ Idempotent Odbas.Kleene.iff := by decide
+theorem conservative : ¬ Conservative Odbas.Kleene.iff := by decide
+theorem unipotent : ¬ Unipotent Odbas.Kleene.iff := by decide
+theorem left_zeropotent : ¬ LeftZeropotent Odbas.Kleene.iff := by decide
+theorem right_zeropotent : ¬ RightZeropotent Odbas.Kleene.iff := by decide
+theorem left_unar : ¬ LeftUnar Odbas.Kleene.iff := by decide
+theorem right_unar : ¬ RightUnar Odbas.Kleene.iff := by decide
+theorem left_zero : ¬ LeftZero Odbas.Kleene.iff := by decide
+theorem right_zero : ¬ RightZero Odbas.Kleene.iff := by decide
+theorem left_autodistributive : ¬ LeftAutodistributive Odbas.Kleene.iff := by decide
+theorem right_autodistributive : ¬ RightAutodistributive Odbas.Kleene.iff := by decide
+theorem moufang : Moufang Odbas.Kleene.iff := by decide
+theorem left_alternative : LeftAlternative Odbas.Kleene.iff := by decide
+theorem right_alternative : RightAlternative Odbas.Kleene.iff := by decide
+theorem left_semimedial : LeftSemimedial Odbas.Kleene.iff := by decide
+theorem right_semimedial : RightSemimedial Odbas.Kleene.iff := by decide
+theorem medial : Medial Odbas.Kleene.iff := by decide
+theorem jordan_identity : JordanIdentity Odbas.Kleene.iff := by decide
+theorem central : ¬ Central Odbas.Kleene.iff := by decide
+theorem left_divisible : ¬ LeftDivisible Odbas.Kleene.iff := by decide
+theorem right_divisible : ¬ RightDivisible Odbas.Kleene.iff := by decide
+
+-- Not proved here, though the rules may settle it: periodic, power-associative
+
+end binary.kleene.iff

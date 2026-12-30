@@ -1,5 +1,7 @@
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Data.Rat.Floor
+import Odbas.NearMisses
 import Odbas.RealRemainders
 
 /-! (ℚ, mod) -/
@@ -10,6 +12,10 @@ open Odbas
 theorem closed :
     ¬ Partial.Closed (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
   Partial.not_closed Remainders.mod_small.no
+
+theorem closed_except :
+    Partial.Except.Closed (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) 0 :=
+  Remainders.mod_closed
 
 theorem unital :
     ¬ Partial.Unital (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
@@ -67,6 +73,10 @@ theorem commutative :
     ¬ Partial.Commutative (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
   Partial.not_commutative Remainders.mod_small.no ((Remainders.mod_small.zero_one _).mpr rfl)
 
+theorem centerless :
+    ¬ Partial.Centerless (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.centerless_of_no_neutral (Partial.no_neutral Remainders.mod_small.no)
+
 theorem anticommutative :
     ¬ Partial.Anticommutative (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
   Partial.anticommutative_of_no_neutral (Partial.no_neutral Remainders.mod_small.no)
@@ -87,6 +97,10 @@ theorem left_absorbant :
     ¬ Partial.LeftAbsorbant (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
   Partial.not_leftAbsorbant Remainders.mod_small.no
 
+theorem left_absorbant_where_defined :
+    Partial.WhereDefined.LeftAbsorbant (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.leftAbsorbant Remainders.mod_small
+
 theorem right_absorbant :
     ¬ Partial.RightAbsorbant (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
   Remainders.not_rightAbsorbant Remainders.mod_small
@@ -103,6 +117,10 @@ theorem unipotent :
     ¬ Partial.Unipotent (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
   Partial.not_unipotent Remainders.mod_small.no ((Remainders.mod_small.one_one _).mpr rfl)
 
+theorem unipotent_where_defined :
+    Partial.WhereDefined.Unipotent (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.unipotent Remainders.mod_small
+
 theorem periodic :
     ¬ Partial.Periodic (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
   Partial.periodic_of_no_neutral (Partial.no_neutral Remainders.mod_small.no)
@@ -114,6 +132,10 @@ theorem left_zeropotent :
 theorem right_zeropotent :
     ¬ Partial.RightZeropotent (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
   Partial.not_rightZeropotent Remainders.mod_small.no ((Remainders.mod_small.one_one _).mpr rfl)
+
+theorem right_zeropotent_where_defined :
+    Partial.WhereDefined.RightZeropotent (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.rightZeropotent Remainders.mod_small
 
 theorem well_defined :
     Partial.WellDefined (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=

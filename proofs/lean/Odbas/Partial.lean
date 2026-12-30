@@ -37,6 +37,7 @@ abbrev Associative : Prop :=
   ∀ a b c v, (∃ x, op a b x ∧ op x c v) ↔ ∃ x, op b c x ∧ op a x v
 abbrev Flexible : Prop := ∀ a b v, (∃ x, op a b x ∧ op x a v) ↔ ∃ x, op b a x ∧ op a x v
 abbrev Commutative : Prop := ∀ a b v, op a b v ↔ op b a v
+abbrev Centerless : Prop := ∃ e, Neutral op e ∧ ∀ z, (∀ a v, op z a v ↔ op a z v) → z = e
 abbrev Anticommutative : Prop :=
   ∃ e, Neutral op e ∧ ∀ a b, ∃ x y, op a b x ∧ op b a y ∧ op x y e
 abbrev LeftAnticommutative : Prop := ∃ e, Neutral op e ∧
@@ -99,6 +100,7 @@ variable {op} (no : ∀ e, ¬ Neutral op e)
 include no
 
 theorem unital_of_no_neutral : ¬ Unital op := fun ⟨e, h, _⟩ => no e h
+theorem centerless_of_no_neutral : ¬ Centerless op := fun ⟨e, h, _⟩ => no e h
 theorem inversible_of_no_neutral : ¬ Inversible op := fun ⟨e, h, _⟩ => no e h
 theorem leftInversible_of_no_neutral : ¬ LeftInversible op := fun ⟨e, h, _⟩ => no e h
 theorem rightInversible_of_no_neutral : ¬ RightInversible op := fun ⟨e, h, _⟩ => no e h
@@ -194,6 +196,8 @@ example : Flexible (graph f) ↔ Binary.Flexible f := by
   simp [Flexible, Binary.Flexible, Neutral, Binary.Neutral]
 example : Commutative (graph f) ↔ Binary.Commutative f := by
   simp [Commutative, Binary.Commutative, Neutral, Binary.Neutral]
+example : Centerless (graph f) ↔ Binary.Centerless f := by
+  simp [Centerless, Binary.Centerless, Neutral, Binary.Neutral]
 example : Anticommutative (graph f) ↔ Binary.Anticommutative f := by
   simp [Anticommutative, Binary.Anticommutative, Neutral, Binary.Neutral]
 example : LeftAnticommutative (graph f) ↔ Binary.LeftAnticommutative f := by

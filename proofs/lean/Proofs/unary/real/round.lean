@@ -4,54 +4,57 @@ import Odbas.Functions
 /-! (ℝ, round) -/
 
 namespace unary.real.round
-open Odbas
+open Odbas Odbas.Functions
 
-theorem closed : Odbas.Unary.Closed (fun x : ℝ => (round x : ℝ)) := fun _ => ⟨_, rfl⟩
+theorem closed : Unary.Closed (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) := fun _ => ⟨_, rfl⟩
 
-theorem has_fixed_point : Odbas.Unary.HasFixedPoint (fun x : ℝ => (round x : ℝ)) :=
-  ⟨0, by norm_num⟩
+theorem has_fixed_point : Unary.HasFixedPoint (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) :=
+  ⟨0, by norm_num [nearest]⟩
 
-theorem identity : ¬ Odbas.Unary.Identity (fun x : ℝ => (round x : ℝ)) :=
-  fun h => by have := h (1/4); norm_num at this
+theorem identity : ¬ Unary.Identity (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) :=
+  fun h => by have := h (1/4); norm_num [nearest] at this
 
-theorem constant : ¬ Odbas.Unary.Constant (fun x : ℝ => (round x : ℝ)) :=
-  fun h => by have := h 0 1; norm_num at this
+theorem constant : ¬ Unary.Constant (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) :=
+  fun h => by have := h 0 1; norm_num [nearest] at this
 
-theorem idempotent : Odbas.Unary.Idempotent (fun x : ℝ => (round x : ℝ)) := fun a => by simp
+theorem idempotent : Unary.Idempotent (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) := fun a => by
+  simp only [nearest_cast]
 
-theorem unipotent : ¬ Odbas.Unary.Unipotent (fun x : ℝ => (round x : ℝ)) :=
-  fun h => by have := h 0 1; norm_num at this
+theorem unipotent : ¬ Unary.Unipotent (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) :=
+  fun h => by have := h 0 1; norm_num [nearest] at this
 
-theorem well_defined : Odbas.Unary.WellDefined (fun x : ℝ => (round x : ℝ)) :=
+theorem well_defined : Unary.WellDefined (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) :=
   fun _ _ h => by rw [h]
 
-theorem increasing : Odbas.Unary.Increasing (fun x : ℝ => (round x : ℝ)) :=
-  Odbas.Functions.round_increasing
+theorem increasing : Unary.Increasing (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) :=
+  nearest_increasing
 
-theorem decreasing : ¬ Odbas.Unary.Decreasing (fun x : ℝ => (round x : ℝ)) :=
-  fun h => by have := h 0 1; norm_num at this
+theorem decreasing : ¬ Unary.Decreasing (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) :=
+  fun h => by have := h 0 1; norm_num [nearest] at this
 
-theorem even : ¬ Odbas.Unary.Even (fun x : ℝ => (round x : ℝ)) :=
-  fun h => by have := h 1; norm_num at this
+theorem even : ¬ Unary.Even (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) :=
+  fun h => by have := h 1; norm_num [nearest] at this
 
-theorem odd : ¬ Odbas.Unary.Odd (fun x : ℝ => (round x : ℝ)) :=
-  fun h => by have := h (1/2); norm_num at this
+theorem odd : Unary.Odd (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) := fun a => by
+  simp only [nearest_neg, Int.cast_neg]
 
-theorem additive : ¬ Odbas.Unary.Additive (fun x : ℝ => (round x : ℝ)) :=
-  fun h => by have := h (1/4) (1/4); norm_num at this
+theorem additive : ¬ Unary.Additive (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) :=
+  fun h => by have := h (1/4) (1/4); norm_num [nearest] at this
 
-theorem multiplicative : ¬ Odbas.Unary.Multiplicative (fun x : ℝ => (round x : ℝ)) :=
-  fun h => by have := h (1/2) 2; norm_num at this
+theorem multiplicative : ¬ Unary.Multiplicative (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) :=
+  fun h => by have := h (1/2) 2; norm_num [nearest] at this
 
-theorem subadditive : ¬ Odbas.Unary.Subadditive (fun x : ℝ => (round x : ℝ)) :=
-  fun h => by have := h (1/4) (1/4); norm_num at this
+theorem subadditive : ¬ Unary.Subadditive (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) :=
+  fun h => by have := h (1/4) (1/4); norm_num [nearest] at this
 
-theorem convex : ¬ Odbas.Unary.Convex (fun x : ℝ => (round x : ℝ)) :=
-  fun h => by have := h (1/4) (3/4) (1/2); norm_num at this
+theorem convex : ¬ Unary.Convex (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) :=
+  fun h => by have := h (1/4) (3/4) (1/2); norm_num [nearest] at this
 
-theorem continuous : ¬ Odbas.Unary.Continuous (fun x : ℝ => (round x : ℝ)) :=
-  Odbas.Functions.jump_below (fun _ => 0) (a := 1/2) (b := 0) (by norm_num)
-    (fun x h g => by have : round x = 0 := by rw [round_eq, Int.floor_eq_zero_iff]; constructor <;> linarith
-                     simp [this]) continuous_const (by norm_num)
+theorem continuous : ¬ Unary.Continuous (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) :=
+  jump_below (fun _ => 0) (a := 1/2) (b := 0) (by norm_num)
+    (fun x h g => by
+      have : nearest x = 0 := by
+        rw [nearest_nonneg h.le, Int.floor_eq_zero_iff]; constructor <;> linarith
+      simp [this]) continuous_const (by norm_num [nearest])
 
 end unary.real.round

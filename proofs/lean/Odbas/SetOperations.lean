@@ -1,4 +1,5 @@
 import Odbas.Binary
+import Odbas.NearMisses
 import Odbas.Sets
 
 /-! What the proofs about ∩, ∪, ∖ and ▵, then those about ⊔ and ×, share. -/
@@ -142,6 +143,18 @@ theorem prod_free : Free ZFSet.prod := by
     exact ZFSet.notMem_empty _ (h ▸ ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩)
   · obtain ⟨x, _, y, _, e⟩ := ZFSet.mem_prod.mp (h.symm ▸ mem_self : ∅ ∈ ZFSet.prod a b)
     exact pair_ne_empty _ _ e.symm
+
+theorem prod_leftCancellative : Binary.Except.LeftCancellative (ZFSet.prod : ZFSet.{0} → _) ∅ := by
+  have sub {a b c : ZFSet.{0}} (ha : a ≠ ∅) (h : ZFSet.prod a b = ZFSet.prod a c) : b ⊆ c := by
+    obtain ⟨x, hx⟩ := nonempty ha
+    exact fun z hz => (ZFSet.pair_mem_prod.mp (h ▸ ZFSet.pair_mem_prod.mpr ⟨hx, hz⟩)).2
+  exact fun a b c h _ _ e => (sub h e).antisymm (sub h e.symm)
+theorem prod_rightCancellative : Binary.Except.RightCancellative (ZFSet.prod : ZFSet.{0} → _) ∅ := by
+  have sub {a b c : ZFSet.{0}} (ha : a ≠ ∅) (h : ZFSet.prod b a = ZFSet.prod c a) : b ⊆ c := by
+    obtain ⟨x, hx⟩ := nonempty ha
+    exact fun z hz => (ZFSet.pair_mem_prod.mp (h ▸ ZFSet.pair_mem_prod.mpr ⟨hz, hx⟩)).1
+  exact fun a b c h _ _ e => (sub h e).antisymm (sub h e.symm)
+
 
 /-- ⊔: the elements of a are marked with ∅, and those of b with {∅}. -/
 abbrev disjointUnion (a b : ZFSet.{0}) : ZFSet.{0} := ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b

@@ -1,4 +1,5 @@
 import Mathlib.SetTheory.ZFC.Basic
+import Odbas.NearMisses
 import Odbas.Sets
 
 /-! (Set, ⊃) -/
@@ -68,6 +69,10 @@ theorem well_founded : ¬ Endorelation.WellFounded ((· ⊃ ·) : ZFSet.{0} → 
 theorem left_total : ¬ Endorelation.LeftTotal ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
   fun h => have ⟨x, hx⟩ := h ∅; not_ssubset_empty x hx
 
+theorem left_total_except :
+    Endorelation.Except.LeftTotal ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) ∅ :=
+  fun a h => ⟨∅, Sets.empty_ssubset h⟩
+
 theorem right_total : Endorelation.RightTotal ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
   fun a => ⟨insert a a, self_ssubset_insert a⟩
 
@@ -125,6 +130,10 @@ theorem has_least : ¬ Endorelation.HasLeast ((· ⊃ ·) : ZFSet.{0} → ZFSet.
 theorem has_greatest : ¬ Endorelation.HasGreatest ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
   fun ⟨m, h⟩ => (h m).2 (h m).1
 
+theorem has_greatest_except :
+    Endorelation.Except.HasGreatest ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) ∅ :=
+  ⟨∅, fun a h => Sets.empty_ssubset h⟩
+
 theorem difunctional : ¬ Endorelation.Difunctional ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
   fun h => by
   simpa using h (of true false false) (of false false false) (of true true false) (of false true false)
@@ -139,5 +148,9 @@ theorem set_like : ¬ Endorelation.SetLike ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0
 theorem semitransitive : ¬ Endorelation.Semitransitive ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
   fun h =>
   (h (of true true true) (of true true false) (of true false false) {of true true true} (by simp) (by simp)).elim outside' outside
+
+theorem upward_directed_except :
+    Endorelation.Except.UpwardDirected ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) ∅ :=
+  fun a b h k => ⟨∅, Sets.empty_ssubset h, Sets.empty_ssubset k⟩
 
 end endorelation.set.ssuperset

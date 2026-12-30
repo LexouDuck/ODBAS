@@ -1,0 +1,156 @@
+import Odbas.PartialTableFacts
+
+/-! (R, ∩) -/
+
+namespace binary.relation.inter
+open Odbas Odbas.Table
+
+private theorem assoc : Partial.Associative (Partial.results Table.inter) :=
+  onRows_associative Finset.inter_assoc
+private theorem comm : Partial.Commutative (Partial.results Table.inter) := onRows_commutative Finset.inter_comm
+private theorem idem : Partial.Idempotent (Partial.results Table.inter) := onRows_idempotent Finset.inter_self
+
+theorem well_defined : Partial.WellDefined (Partial.results Table.inter) :=
+  Partial.wellDefined _
+
+theorem closed : ¬ Partial.Closed (Partial.results Table.inter) :=
+  same_not_closed onRows_same
+
+theorem unital : ¬ Partial.Unital (Partial.results Table.inter) :=
+  Partial.unital_of_no_neutral (same_no_neutral onRows_same)
+
+theorem left_unital : ¬ Partial.LeftUnital (Partial.results Table.inter) :=
+  same_not_leftUnital onRows_same
+
+theorem right_unital : ¬ Partial.RightUnital (Partial.results Table.inter) :=
+  same_not_rightUnital onRows_same
+
+theorem inversible : ¬ Partial.Inversible (Partial.results Table.inter) :=
+  Partial.inversible_of_no_neutral (same_no_neutral onRows_same)
+
+theorem left_inversible : ¬ Partial.LeftInversible (Partial.results Table.inter) :=
+  Partial.leftInversible_of_no_neutral (same_no_neutral onRows_same)
+
+theorem right_inversible : ¬ Partial.RightInversible (Partial.results Table.inter) :=
+  Partial.rightInversible_of_no_neutral (same_no_neutral onRows_same)
+
+theorem weakly_inversible : ¬ Partial.WeaklyInversible (Partial.results Table.inter) :=
+  same_not_weaklyInversible onRows_same
+
+theorem regular : Partial.Regular (Partial.results Table.inter) :=
+  fun a => ⟨a, a, idem a, idem a⟩
+
+theorem uniquely_regular : Partial.UniquelyRegular (Partial.results Table.inter) :=
+  onRows_uniquelyRegular
+    Finset.inter_comm (fun x y => by rw [← Finset.inter_assoc, Finset.inter_self]) Finset.inter_self
+
+theorem left_cancellative : ¬ Partial.LeftCancellative (Partial.results Table.inter) :=
+  fun h =>
+    absurd (h (table [] []) (table [] []) (table [] [[]]) (table [] []) (by decide) (by decide)) (by decide)
+
+theorem right_cancellative : ¬ Partial.RightCancellative (Partial.results Table.inter) :=
+  fun h =>
+    absurd (h (table [] []) (table [] []) (table [] [[]]) (table [] []) (by decide) (by decide)) (by decide)
+
+theorem associative : Partial.Associative (Partial.results Table.inter) := assoc
+
+theorem flexible : Partial.Flexible (Partial.results Table.inter) :=
+  Partial.flexible_of assoc
+
+theorem commutative : Partial.Commutative (Partial.results Table.inter) := comm
+
+theorem centerless : ¬ Partial.Centerless (Partial.results Table.inter) :=
+  Partial.centerless_of_no_neutral (same_no_neutral onRows_same)
+
+theorem anticommutative : ¬ Partial.Anticommutative (Partial.results Table.inter) :=
+  Partial.anticommutative_of_no_neutral (same_no_neutral onRows_same)
+
+theorem left_anticommutative :
+    ¬ Partial.LeftAnticommutative (Partial.results Table.inter) :=
+  Partial.leftAnticommutative_of_no_neutral (same_no_neutral onRows_same)
+
+theorem right_anticommutative :
+    ¬ Partial.RightAnticommutative (Partial.results Table.inter) :=
+  Partial.rightAnticommutative_of_no_neutral (same_no_neutral onRows_same)
+
+theorem absorbant : ¬ Partial.Absorbant (Partial.results Table.inter) :=
+  same_not_absorbant onRows_same
+
+theorem left_absorbant : ¬ Partial.LeftAbsorbant (Partial.results Table.inter) :=
+  same_not_leftAbsorbant onRows_same
+
+theorem right_absorbant : ¬ Partial.RightAbsorbant (Partial.results Table.inter) :=
+  same_not_rightAbsorbant onRows_same
+
+theorem idempotent : Partial.Idempotent (Partial.results Table.inter) := idem
+
+theorem conservative : ¬ Partial.Conservative (Partial.results Table.inter) := fun h =>
+  absurd (h (table [] []) (table [0] [])) (by decide)
+
+theorem unipotent : ¬ Partial.Unipotent (Partial.results Table.inter) := fun h =>
+  absurd ((Partial.unipotent_iff _).mp h (table [] []) (table [0] [])) (by decide)
+
+theorem periodic : ¬ Partial.Periodic (Partial.results Table.inter) :=
+  Partial.periodic_of_no_neutral (same_no_neutral onRows_same)
+
+theorem left_zeropotent : ¬ Partial.LeftZeropotent (Partial.results Table.inter) :=
+  fun h =>
+    absurd ((Partial.leftZeropotent_iff _).mp h (table [] []) (table [0] [])) (by decide)
+
+theorem right_zeropotent : ¬ Partial.RightZeropotent (Partial.results Table.inter) :=
+  fun h =>
+    absurd ((Partial.rightZeropotent_iff _).mp h (table [] []) (table [0] [])) (by decide)
+
+theorem left_unar : ¬ Partial.LeftUnar (Partial.results Table.inter) := fun h =>
+  absurd ((Partial.leftUnar_iff _).mp h (table [] []) (table [] []) (table [0] [])) (by decide)
+
+theorem right_unar : ¬ Partial.RightUnar (Partial.results Table.inter) := fun h =>
+  absurd ((Partial.rightUnar_iff _).mp h (table [] []) (table [] []) (table [0] [])) (by decide)
+
+theorem left_zero : ¬ Partial.LeftZero (Partial.results Table.inter) := fun h =>
+  absurd (h (table [] []) (table [0] [])) (by decide)
+
+theorem right_zero : ¬ Partial.RightZero (Partial.results Table.inter) := fun h =>
+  absurd (h (table [] []) (table [0] [])) (by decide)
+
+theorem left_autodistributive :
+    Partial.LeftAutodistributive (Partial.results Table.inter) :=
+  Partial.leftAutodistributive_of assoc comm idem
+
+theorem right_autodistributive :
+    Partial.RightAutodistributive (Partial.results Table.inter) :=
+  Partial.rightAutodistributive_of assoc comm idem
+
+theorem power_associative : Partial.PowerAssociative (Partial.results Table.inter) :=
+  Partial.powerAssociative_of assoc
+
+theorem moufang : Partial.Moufang (Partial.results Table.inter) := Partial.moufang_of assoc
+
+theorem left_alternative : Partial.LeftAlternative (Partial.results Table.inter) :=
+  Partial.leftAlternative_of assoc
+
+theorem right_alternative : Partial.RightAlternative (Partial.results Table.inter) :=
+  Partial.rightAlternative_of assoc
+
+theorem left_semimedial : Partial.LeftSemimedial (Partial.results Table.inter) :=
+  Partial.leftSemimedial_of assoc comm
+
+theorem right_semimedial : Partial.RightSemimedial (Partial.results Table.inter) :=
+  Partial.rightSemimedial_of assoc comm
+
+theorem medial : Partial.Medial (Partial.results Table.inter) :=
+  Partial.medial_of assoc comm
+
+theorem jordan_identity : Partial.JordanIdentity (Partial.results Table.inter) :=
+  Partial.jordanIdentity_of assoc
+
+theorem central : ¬ Partial.Central (Partial.results Table.inter) := fun h =>
+  absurd ((Partial.central_iff _).mp h (table [] []) (table [] []) (table [0] [])) (by decide)
+
+theorem left_divisible : ¬ Partial.LeftDivisible (Partial.results Table.inter) :=
+  same_not_leftDivisible onRows_same
+
+theorem right_divisible : ¬ Partial.RightDivisible (Partial.results Table.inter) :=
+  same_not_rightDivisible onRows_same
+
+end binary.relation.inter

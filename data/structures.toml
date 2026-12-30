@@ -38,6 +38,30 @@ cardinality = "2"
 cardinality_class = "finite"
 wikipedia = "Boolean domain"
 
+[kleene]
+symbol = "K₃"
+name = "Truth values of Kleene"
+aliases = ["Three-valued logic", "Ternary logic"]
+kind = "set"
+description = "True (T), false (F) and unknown (U), which is what NULL is in SQL. A result is known when it is the same whatever the unknown value turns out to be: F ∧ U is F, but T ∧ U is U. No formula is always true, not even p ∨ ¬p."
+cardinality = "3"
+cardinality_class = "finite"
+elements = ["T", "U", "F"]
+lean_elements = "Odbas.Kleene."
+wikipedia = "Three-valued logic"
+
+[trit]
+symbol = "𝕋"
+name = "Ternary digits"
+aliases = ["Trits"]
+kind = "set"
+description = "The digits of base 3: 0, 1 and 2. They also serve as truth values: 0 for false, 1 for undecided, 2 for true. Some computers were built to count with them, such as the Setun in 1958."
+cardinality = "3"
+cardinality_class = "finite"
+elements = ["0", "1", "2"]
+lean_elements = "Odbas.Trit."
+wikipedia = "Ternary numeral system"
+
 [set]
 symbol = "Set"
 name = "Sets"
@@ -48,11 +72,24 @@ cardinality_class = "proper-class"
 wikipedia = "Class (set theory)"
 lean_imports = ["Mathlib.SetTheory.ZFC.Basic"]
 
+[powerset]
+symbol = "𝒫(X)"
+name = "Subsets of a set"
+aliases = ["Power set"]
+kind = "set"
+description = "All the subsets of a set X, from the empty one to X itself. With ∪, ∩ and the complement, it is the model of all Boolean algebras: a finite one is always the subsets of some set. With one element in X, there are two subsets, and they behave as false and true."
+cardinality = "2^{|X|}"
+parameters = ["set X"]
+lean_parameters = "(X : Type)"
+lean_imports = ["Mathlib.Data.Set.SymmDiff"]
+wikipedia = "Power set"
+
 [relation]
 symbol = "R"
 name = "Database relations"
 description = "Tables of data in the sense of relational algebra, the theory behind SQL: sets of rows which have the same columns."
 kind = "set"
+lean_imports = ["Odbas.Tables"]
 wikipedia = "Relational algebra"
 
 [fp]
@@ -249,6 +286,17 @@ lean_imports = ["Odbas.Octonions"]
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 
+[octonion-unit]
+symbol = "𝕊⁷"
+name = "Unit octonions"
+aliases = ["7-sphere"]
+kind = "set"
+description = "The octonions whose size is 1. As the size of a product is the product of the sizes, × stays among them. The numbers of size 1 are 1 and −1 for ℝ, the circle 𝕊¹ for ℂ and the sphere 𝕊³ for ℍ, which are all groups. This one is only a Moufang loop, and it is the last one: there is no other sphere on which one can divide."
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Octonion"
+lean_imports = ["Odbas.UnitOctonions"]
+
 [sedenion-nonzero]
 symbol = "𝕊*"
 name = "Non-zero sedenions"
@@ -395,6 +443,8 @@ cardinality = "n!"
 cardinality_class = "finite"
 parameters = ["n ≥ 0"]
 wikipedia = "Symmetric group"
+lean_parameters = "(n : ℕ)"
+lean_imports = ["Mathlib.Algebra.Group.End"]
 
 [dihedral]
 symbol = "D₂ₙ"
@@ -405,6 +455,8 @@ cardinality = "2n"
 cardinality_class = "finite"
 parameters = ["n ≥ 1"]
 wikipedia = "Dihedral group"
+lean_parameters = "(n : ℕ) [NeZero n]"
+lean_imports = ["Mathlib.GroupTheory.SpecificGroups.Dihedral"]
 
 [cyclic]
 symbol = "Cₙ"
@@ -418,6 +470,19 @@ lean_parameters = "(n : ℕ) [NeZero n]"
 wikipedia = "Cyclic group"
 lean_imports = ["Mathlib.Data.ZMod.Basic"]
 
+[prufer]
+symbol = "ℤ(p^{∞})"
+name = "Prüfer group"
+aliases = ["Quasi-cyclic group"]
+kind = "set"
+description = "The complex numbers that give 1 when they are raised to p, or to p², p³… for a prime number p. For p = 2, they are the angles that can be made by cutting a circle in two again and again. It is endless, although each of its elements comes back to 1 after some time, and each of its parts that is a group, other than itself, is a finite cyclic group."
+cardinality = "ℵ₀"
+cardinality_class = "countable"
+parameters = ["prime p"]
+wikipedia = "Prüfer group"
+lean_parameters = "(p : ℕ) [Fact p.Prime]"
+lean_imports = ["Odbas.Prufer"]
+
 [alternating]
 symbol = "Aₙ"
 name = "Alternating group"
@@ -427,6 +492,8 @@ cardinality = "n!/2"
 cardinality_class = "finite"
 parameters = ["n ≥ 2"]
 wikipedia = "Alternating group"
+lean_parameters = "(n : ℕ) [Fact (2 ≤ n)]"
+lean_imports = ["Mathlib.GroupTheory.SpecificGroups.Alternating"]
 
 [dicyclic]
 symbol = "Q₄ₙ"
@@ -437,6 +504,65 @@ cardinality = "4n"
 cardinality_class = "finite"
 parameters = ["n ≥ 2"]
 wikipedia = "Dicyclic group"
+lean_parameters = "(n : ℕ) [Fact (2 ≤ n)]"
+lean_imports = ["Mathlib.GroupTheory.SpecificGroups.Quaternion"]
+
+[general-linear]
+symbol = "GL(n,ℝ)"
+name = "General linear group"
+aliases = ["Invertible matrices"]
+kind = "set"
+description = "The square matrices with n rows that have an inverse, that is, whose determinant is not 0. They are the ways to move ℝⁿ around the point 0, by stretching, turning, flipping and shearing it, without flattening it."
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+parameters = ["n ≥ 1"]
+wikipedia = "General linear group"
+lean_parameters = "(n : ℕ) [NeZero n]"
+lean_imports = ["Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs", "Mathlib.Basic.Real.Basic"]
+
+[special-orthogonal]
+symbol = "SO(n)"
+name = "Special orthogonal group"
+aliases = ["Rotation group"]
+kind = "set"
+description = "The ways to turn ℝⁿ around the point 0, as matrices. For n = 2 it is the circle group, and rotations commute. From n = 3 on they do not: turning a book along two axes, in one order or the other, does not leave it in the same position."
+cardinality = "2^{ℵ₀}, or 1 for n = 1"
+parameters = ["n ≥ 1"]
+wikipedia = "Orthogonal group"
+lean_parameters = "(n : ℕ) [NeZero n]"
+lean_imports = ["Mathlib.LinearAlgebra.UnitaryGroup", "Mathlib.Basic.Real.Basic"]
+
+[free-group]
+symbol = "F₂"
+name = "Free group on two letters"
+kind = "set"
+description = "The words made of a, b, a⁻¹ and b⁻¹, where a letter next to its inverse goes away: (a b)(b⁻¹ a) = a a. Nothing else is equal, so that every group with two generators is this one with more equations. The rotations of a sphere contain it, which is how one ball is taken apart and made into two (Banach–Tarski)."
+cardinality = "ℵ₀"
+cardinality_class = "countable"
+wikipedia = "Free group"
+lean_imports = ["Mathlib.GroupTheory.FreeGroup.Basic"]
+
+[heisenberg]
+symbol = "H₃(ℝ)"
+name = "Heisenberg group"
+kind = "set"
+description = "Matrices with 3 rows, that have 1 on the diagonal, 0 below it, and any three real numbers above it. Two of them do not commute in general, but how far they are from it, a × b × a⁻¹ × b⁻¹, commutes with all: no group that is not commutative is closer to being so. It is named after the position and the speed of a particle, that do not commute either in quantum mechanics."
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Heisenberg group"
+lean_imports = ["Odbas.Heisenberg"]
+
+[klein]
+symbol = "V₄"
+name = "Klein four-group"
+aliases = ["Vierergruppe"]
+kind = "set"
+description = "The symmetries of a rectangle that is not a square: leaving it (e), flipping it from left to right (a) or from top to bottom (b), and turning it by half a turn (c). It is the smallest group that is not cyclic, and each of its elements undoes itself."
+cardinality = "4"
+cardinality_class = "finite"
+elements = ["e", "a", "b", "c"]
+lean_elements = "Odbas.Klein."
+wikipedia = "Klein four-group"
 
 [circle]
 symbol = "𝕊¹"
@@ -446,6 +572,7 @@ description = "The angles, or the points of a circle. Adding two angles goes aro
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 wikipedia = "Circle group"
+lean_imports = ["Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic", "Mathlib.Topology.Instances.AddCircle.Defs"]
 
 [string-1]
 symbol = "Σ₁*"
@@ -483,6 +610,7 @@ cardinality = "ℵ₀"
 cardinality_class = "countable"
 parameters = ["n ≥ 1"]
 wikipedia = "Free monoid"
+lean_parameters = "(n : ℕ) [NeZero n]"
 
 [string-inf]
 symbol = "Σ_∞*"
@@ -490,6 +618,8 @@ name = "Strings over an infinite alphabet"
 kind = "set"
 description = "The words, each of finite length, that can be written with infinitely many letters. ε is the empty word."
 wikipedia = "Free monoid"
+parameters = ["infinite Σ"]
+lean_parameters = "(A : Type) [Infinite A]"
 
 [vector]
 symbol = "ℝⁿ"
@@ -573,3 +703,50 @@ cardinality_class = "finite"
 elements = ["rock", "paper", "scissors", "Spock", "lizard"]
 lean_elements = "Odbas.Hand5."
 wikipedia = "Rock paper scissors"
+
+[m3]
+symbol = "M₃"
+name = "Diamond lattice"
+kind = "set"
+description = "Five elements: a, b and c are between 0 and 1, and not comparable with each other. It is the smallest lattice that is modular but not distributive: a ∧ (b ∨ c) is a, but (a ∧ b) ∨ (a ∧ c) is 0. It is also how the lines through 0 lie in a plane."
+cardinality = "5"
+cardinality_class = "finite"
+elements = ["0", "a", "b", "c", "1"]
+lean_elements = "Odbas.Diamond."
+wikipedia = "Modular lattice"
+
+[n5]
+symbol = "N₅"
+name = "Pentagon lattice"
+kind = "set"
+description = "Five elements: between 0 and 1, a is below b, and c is comparable with neither. It is the smallest lattice that is not modular: although a ≤ b, a ∨ (c ∧ b) is a but (a ∨ c) ∧ b is b. A lattice is modular exactly when there is no such pentagon in it, and distributive when there is no diamond M₃ either."
+cardinality = "5"
+cardinality_class = "finite"
+elements = ["0", "a", "b", "c", "1"]
+lean_elements = "Odbas.Pentagon."
+wikipedia = "Modular lattice"
+
+[divisors]
+symbol = "Div(n)"
+name = "Divisors of a number"
+aliases = ["Divisor lattice"]
+kind = "set"
+description = "The numbers that divide n, such as 1, 2, 3, 4, 6 and 12 for n = 12. With gcd and lcm they are a lattice, where each prime factor is a direction of its own: the divisors of 12 are drawn as a grid of 3 by 2, and those of 30 as a cube. When no prime number divides n twice, it is the lattice of the subsets of its prime factors."
+cardinality = "number of divisors of n"
+cardinality_class = "finite"
+parameters = ["n ≥ 1"]
+wikipedia = "Divisor"
+lean_parameters = "(n : ℕ) [NeZero n]"
+lean_imports = ["Odbas.Divisors"]
+
+[partition]
+symbol = "Part(X)"
+name = "Partitions of a set"
+aliases = ["Equivalence relations", "Partition lattice"]
+kind = "set"
+description = "The ways to split a set X into parts, or, what is the same, the equivalence relations on X: two elements are equivalent when they are in the same part. a ≤ b means that each part of a is inside a part of b. Below all is the partition where every element is alone, and above all the one where they are all together. Every finite lattice is found inside one of these."
+cardinality = "the Bell number of |X|: 1, 1, 2, 5, 15, 52…"
+parameters = ["set X"]
+wikipedia = "Partition of a set"
+lean_parameters = "(X : Type)"
+lean_imports = ["Mathlib.Order.Setoid.Basic"]

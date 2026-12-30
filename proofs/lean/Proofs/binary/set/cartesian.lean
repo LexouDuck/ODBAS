@@ -1,3 +1,4 @@
+import Odbas.NearMisses
 import Odbas.SetOperations
 
 /-! (Set, ×) -/
@@ -33,10 +34,18 @@ theorem left_cancellative :
   fun h => singleton_ne_empty ∅ <| h ∅ _ _ <| ZFSet.ext fun x => by
   simp [ZFSet.mem_prod]
 
+theorem left_cancellative_except :
+    Binary.Except.LeftCancellative (ZFSet.prod : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) ∅ :=
+  prod_leftCancellative
+
 theorem right_cancellative :
     ¬ Binary.RightCancellative (ZFSet.prod : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
   fun h => singleton_ne_empty ∅ <| h ∅ _ _ <| ZFSet.ext fun x => by
   simp [ZFSet.mem_prod]
+
+theorem right_cancellative_except :
+    Binary.Except.RightCancellative (ZFSet.prod : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) ∅ :=
+  prod_rightCancellative
 
 theorem associative : ¬ Binary.Associative (ZFSet.prod : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
   prod_free.not_associative

@@ -31,6 +31,14 @@ theorem right_semimedial : RightSemimedial Int.mul := by intros; grind
 theorem medial : Medial Int.mul := by intros; grind
 theorem jordan_identity : JordanIdentity Int.mul := by intros; grind
 
+theorem right_cancellative_except : Binary.Except.RightCancellative Int.mul 0 :=
+  fun _ _ _ h _ _ e =>
+  Int.eq_of_mul_eq_mul_right h e
+
+theorem left_cancellative_except : Binary.Except.LeftCancellative Int.mul 0 :=
+  fun _ _ _ h _ _ e =>
+  Int.eq_of_mul_eq_mul_left h e
+
 theorem unital : Unital Int.mul :=
   ⟨1, fun a => ⟨Int.mul_one a, Int.one_mul a⟩, fun y h => (Int.mul_one y).symm.trans (h 1).2⟩
 

@@ -1,8 +1,9 @@
 import { useQuery } from "../db";
-import { ALIASES, KINDS, LANGUAGE, sourceUrl, type Algebra, type Assertion, type Kind, type Language, type Property } from "../model";
+import { ALIASES, KINDS, LANGUAGE, sourceUrl, STATUS, STATUSES, type Algebra, type Assertion, type Kind, type Language, type Property } from "../model";
 import { SeeAlso } from "../seealso";
 import { algebraHref, article, Aliases, Code, Definition, indices, Loading, Mark, Missing, PropertyLink, Rule, Sym, Wikipedia } from "../ui";
 import { KindTabs } from "./TablePage";
+import { useSorted, type Column } from "../sort";
 
 interface Details extends Property {
 	description: string | null;
@@ -14,23 +15,43 @@ interface Details extends Property {
 	note: string | null;
 }
 
+/** What a definition says, when it is not that the property holds. */
+const NEAR_MISS = {
+	"": "",
+	except: ": it holds for all but one element",
+	"not-unique": ": it holds but for the uniqueness",
+	"where-defined": ": it holds where the operation is defined",
+};
+
+type Listed = Details & { holds: number; nearly: number; fails: number };
+
+const COLUMNS: Record<string, Column<Listed>> = {
+	name: { title: "Property", value: (p) => p.name },
+	definition: { title: "Definition", value: (p) => p.definition },
+	holds: { title: "Holds", value: (p) => p.holds, largest: true },
+	nearly: { title: "Nearly", value: (p) => p.nearly, largest: true },
+	fails: { title: "Fails", value: (p) => p.fails, largest: true },
+};
+
 export function PropertiesPage({ kind }: { kind: Kind }) {
-	const rows = useQuery<Details & { holds: number; fails: number }>(
+	const rows = useQuery<Listed>(
 		`SELECT p.id, p.slug, p.name, p.kind, ${ALIASES}, p.definition, p.variables,
-			(SELECT count(*) FROM assertion x WHERE x.property_id = p.id AND x.status = 'holds') AS holds,
-			(SELECT count(*) FROM assertion x WHERE x.property_id = p.id AND x.status IN ('fails', 'partial')) AS fails
+			(SELECT count(*) FROM assertion x WHERE x.property_id = p.id AND x.status IN ('holds', 'where-defined')) AS holds,
+			(SELECT count(*) FROM assertion x WHERE x.property_id = p.id AND x.status = 'nearly') AS nearly,
+			(SELECT count(*) FROM assertion x WHERE x.property_id = p.id AND x.status = 'fails') AS fails
 		 FROM property p WHERE p.kind = ? ORDER BY p.id`, [kind]);
+	const { sorted, head } = useSorted(rows, COLUMNS);
 	if (!(kind in KINDS)) return <Missing what={`kind “${kind}”`} />;
 	return (
 		<main>
 			<KindTabs page="properties" kind={kind} />
-			{!rows ? <Loading /> : (
+			{!sorted ? <Loading /> : (
 				<table className="list">
-					<thead><tr><th scope="col">Property</th><th scope="col">Definition</th><th scope="col">Holds</th><th scope="col">Fails</th></tr></thead>
+					<thead><tr>{Object.keys(COLUMNS).map(head)}</tr></thead>
 					<tbody>
-						{rows.map((p) => (
+						{sorted.map((p) => (
 							<tr key={p.id}>
-								<td><PropertyLink {...p} /> <Aliases names={p.aliases} /></td><td><Sym>{p.variables && <span className="hint">∀ {p.variables}: </span>}{p.definition}</Sym></td><td>{p.holds}</td><td>{p.fails}</td>
+								<td><PropertyLink {...p} /> <Aliases names={p.aliases} /></td><td><Sym>{p.variables && <span className="hint">∀ {p.variables}: </span>}{p.definition}</Sym></td><td>{p.holds}</td><td>{p.nearly}</td><td>{p.fails}</td>
 							</tr>
 						))}
 					</tbody>
@@ -49,15 +70,14 @@ export function PropertyPage({ kind, slug }: { kind: Kind; slug: string }) {
 
 function PropertyDetails({ p }: { p: Details }) {
 	const aliases = useQuery<{ value: string }>("SELECT value FROM alias WHERE property_id = ?", [p.id]);
-	const formal = useQuery<{ language: Language; source: string; path: string; partial: number }>(
-		"SELECT language, source, path, partial FROM property_definition WHERE property_id = ? ORDER BY partial, language = 'lean' DESC", [p.id]);
+	const formal = useQuery<{ language: Language; source: string; path: string; partial: number; near_miss: keyof typeof NEAR_MISS }>(
+		"SELECT language, source, path, partial, near_miss FROM property_definition WHERE property_id = ? ORDER BY near_miss, partial, language = 'lean' DESC", [p.id]);
 	const rules = useQuery<{ id: number; kind: Kind; text: string; origin: string; path: string | null; line: number | null }>(
 		`SELECT DISTINCT r.id, r.kind, r.text, r.origin, r.path, r.line FROM rule_property rp JOIN rule r ON r.id = rp.rule_id
 		 WHERE rp.property_id = ? ORDER BY r.origin, r.id`, [p.id]);
 	const algebras = useQuery<Algebra & Assertion>(
 		`SELECT a.id, a.slug, a.symbol, a.kind, x.status, x.evidence, x.detail FROM assertion x JOIN algebra a ON a.id = x.algebra_id
 		 WHERE x.property_id = ? ORDER BY a.id`, [p.id]);
-	const groups: [string, string[]][] = [["Holds for", ["holds"]], ["Fails for", ["fails", "partial"]]];
 	return (
 		<main>
 			<div className="title">
@@ -80,25 +100,23 @@ function PropertyDetails({ p }: { p: Details }) {
 					</ul>
 				</section>
 			)}
-			{groups.map(([title, statuses]) => {
-				const group = algebras?.filter((a) => statuses.includes(a.status));
-				return (
-					<section key={title}>
-						<h2>{title} <span className="count">{group?.length}</span></h2>
-						{!group ? <Loading /> : (
-							<ul className="algebras">
-								{group.map((a) => (
-									<li key={a.id}><a href={algebraHref(a.slug, p.slug)} title={a.detail ?? undefined}><Mark {...a} /> <Sym>{a.symbol}</Sym></a></li>
-								))}
-							</ul>
-						)}
+			{!algebras ? <Loading /> : STATUSES.map((status) => {
+				const group = algebras.filter((a) => a.status === status);
+				return group.length > 0 && (
+					<section key={status}>
+						<h2>{STATUS[status].title} <span className="count">{group.length}</span></h2>
+						<ul className="algebras">
+							{group.map((a) => (
+								<li key={a.id}><a href={algebraHref(a.slug, p.slug)} title={a.detail ?? undefined}><Mark {...a} /> <Sym>{a.symbol}</Sym></a>{status === "nearly" && a.detail && <span className="hint"> <Sym>{a.detail}</Sym></span>}</li>
+							))}
+						</ul>
 					</section>
 				);
 			})}
 			{formal && formal.length > 0 && (
 				<section>
 					<h2>In proofs</h2>
-					{formal.map((f) => <div key={f.path}><h3><a href={sourceUrl(f.path)}>{LANGUAGE[f.language]}</a>{f.partial > 0 && ", for an operation that is not defined everywhere"}</h3><Code source={f.source} language={f.language} /></div>)}
+					{formal.map((f) => <div key={f.path + f.near_miss + f.partial}><h3><a href={sourceUrl(f.path)}>{LANGUAGE[f.language]}</a>{NEAR_MISS[f.near_miss]}{f.partial > 0 && f.near_miss !== "where-defined" && ", for an operation that is not defined everywhere"}</h3><Code source={f.source} language={f.language} /></div>)}
 				</section>
 			)}
 			<SeeAlso type="property" id={p.id} kind={p.kind} />

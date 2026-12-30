@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "../db";
-import { ALIASES, EVIDENCE, LANGUAGE, sourceUrl, STATUS, type Assertion, type Evidence, type Kind, type Language, type Status } from "../model";
+import { ALIASES, EVIDENCE, LANGUAGE, sourceUrl, STATUS, type Assertion, type Kind, type Language, type Status } from "../model";
 import { href } from "../router";
 import { SeeAlsoAlgebra } from "../seealso";
 import { algebraHref, AlgebraLink, Code, Definition, Loading, Mark, Missing, PartialOperation, PropertyLink, Rule, Sym } from "../ui";
@@ -37,7 +37,7 @@ interface Premise {
 	slug: string;
 	name: string;
 	status: Status;
-	evidence: Evidence;
+	detail: string | null;
 }
 
 const STATE = {
@@ -56,8 +56,8 @@ function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) 
 	return (
 		<details className={`proof ${proof.state}`} open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
 			<summary>
-				<Mark status={proof.verdict} evidence={proof.state === "checked" ? "proved" : "claimed"} />
-				<strong>{LANGUAGE[proof.language]}</strong> <span>{STATE[proof.state]}</span>
+				<Mark status={proof.verdict} />
+				<strong>{LANGUAGE[proof.language]}</strong> <span>{STATE[proof.state]}{proof.verdict === "nearly" || proof.verdict === "where-defined" ? `: it ${STATUS[proof.verdict].name}` : ""}</span>
 			</summary>
 			{open && <Source {...proof} />}
 			<p className="links">
@@ -72,9 +72,9 @@ function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) 
 export function AssertionPage({ algebra, property }: { algebra: string; property: string }) {
 	const kind = algebra.split("/")[0] as Kind;
 	const heads = useQuery<Head>(
-		`SELECT a.id AS algebra_id, p.id AS property_id, a.symbol, a.kind, p.name, ${ALIASES}, p.definition, p.variables, p.context, p.note, s.symbol AS structure,
-			(SELECT group_concat(value, ', ') FROM alias WHERE structure_id = s.id AND type = 'parameter') AS parameters, x.status, x.evidence, x.detail,
-			EXISTS (SELECT 1 FROM assertion y JOIN property c ON c.id = y.property_id AND c.kind = 'binary' AND c.slug = 'closed' WHERE y.algebra_id = a.id AND y.status IN ('fails', 'partial')) AS partial
+		`SELECT a.id AS algebra_id, p.id AS property_id, a.symbol, a.kind, p.name, ${ALIASES}, p.definition, p.variables, p.context, p.note, s.symbol AS structure, a.parameters,
+			x.status, x.evidence, x.detail,
+			EXISTS (SELECT 1 FROM assertion y JOIN property c ON c.id = y.property_id AND c.kind = a.kind AND c.kind IN ('unary', 'binary') AND c.slug = 'closed' WHERE y.algebra_id = a.id AND y.status IN ('fails', 'nearly')) AS partial
 		 FROM algebra a JOIN structure s ON s.id = a.structure_id JOIN property p ON p.kind = ? AND p.slug = ? LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
 		 WHERE a.slug = ?`, [kind, property, algebra]);
 	const operations = useQuery<{ symbol: string }>(
@@ -89,11 +89,11 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 	const key = [head.algebra_id, head.property_id];
 	const proofs = useQuery<Proof>(
 		`SELECT id, language, state, verdict, path, line, end_line, axioms, updated FROM proof WHERE algebra_id = ? AND property_id = ?
-		 ORDER BY CASE state WHEN 'checked' THEN 1 WHEN 'incomplete' THEN 2 ELSE 3 END, language = 'lean' DESC, id`, key);
+		 ORDER BY CASE state WHEN 'checked' THEN 1 WHEN 'incomplete' THEN 2 ELSE 3 END, verdict IN ('nearly', 'where-defined') DESC, language = 'lean' DESC, id`, key);
 	const rules = useQuery<{ kind: Kind; text: string; origin: string; path: string | null; line: number | null }>(
 		"SELECT r.kind, r.text, r.origin, r.path, r.line FROM derivation d JOIN rule r ON r.id = d.rule_id WHERE d.algebra_id = ? AND d.property_id = ?", key);
 	const premises = useQuery<Premise>(
-		`SELECT a.slug AS algebra, a.symbol, p.slug, p.name, x.status, x.evidence FROM derivation_premise d
+		`SELECT a.slug AS algebra, a.symbol, p.slug, p.name, x.status, x.detail FROM derivation_premise d
 		 JOIN algebra a ON a.id = d.premise_algebra_id JOIN property p ON p.id = d.premise_property_id
 		 JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id WHERE d.algebra_id = ? AND d.property_id = ?`, key);
 	return (
@@ -102,22 +102,22 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 				<h1><AlgebraLink slug={algebra} symbol={head.symbol} /> <PropertyLink kind={head.kind} slug={property} name={head.name} /></h1>
 				{head.aliases && <p className="hint">Other names: {head.aliases}</p>}
 				<p className="answer">
-					<Mark status={head.status} evidence={head.evidence} />
-					{head.status ? <strong>{STATUS[head.status]}</strong> : <strong>Not known yet</strong>}
+					<Mark status={head.status} />
+					{head.status ? <strong>{STATUS[head.status].name}</strong> : <strong>Not proved yet</strong>}
 					{head.detail && <Sym>{head.detail}</Sym>}
 				</p>
 				{head.parameters && (head.status === "holds" || head.status === "fails") && (
 					<p>{head.status === "holds" ? "For every" : "Not for every"} <Sym>{head.parameters}</Sym>.</p>
 				)}
-				{head.status === "not-applicable"
-					? <p>It is about something that <Sym>{head.structure}</Sym> does not have.</p>
-					: head.evidence && <p>{EVIDENCE[head.evidence].meaning}</p>}
+				{head.status === "not-applicable" && <p>It is about something that <Sym>{head.structure}</Sym> does not have.</p>}
+				{(head.status === "where-defined" || head.status === "nearly" || head.status === "open") && <p>{STATUS[head.status].meaning}</p>}
+				{head.evidence && <p>{EVIDENCE[head.evidence].meaning}</p>}
 			</div>
 			{head.definition && (
 				<Definition {...head} definition={head.definition} operations={operations}
 					link={(k, slug) => k === head.kind ? algebraHref(algebra, slug) : href(`property/${k}/${slug}`)} />
 			)}
-			{head.partial > 0 && property !== "closed" && <PartialOperation symbol={operations[0]} />}
+			{head.partial > 0 && property !== "closed" && <PartialOperation symbol={operations[0]} kind={head.kind} />}
 			{rules?.map((r) => (
 				<section key={r.text}>
 					<h2>Why</h2>
@@ -129,7 +129,7 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 					<ul className="facts">
 						{premises?.map((p) => (
 							<li key={p.algebra + p.slug}>
-								<a href={algebraHref(p.algebra, p.slug)}><Mark {...p} /> <span>{p.algebra !== algebra && <Sym>{p.symbol} </Sym>}{p.name} {STATUS[p.status]}</span></a>
+								<a href={algebraHref(p.algebra, p.slug)}><Mark {...p} /> <span>{p.algebra !== algebra && <Sym>{p.symbol} </Sym>}{p.name} {STATUS[p.status].name}{p.detail && <>, <Sym>{p.detail}</Sym></>}</span></a>
 							</li>
 						))}
 					</ul>

@@ -1,5 +1,6 @@
 import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic.NormNum
+import Odbas.ExceptZero
 import Odbas.Generic
 
 /-! (ℂ, ×) -/
@@ -14,14 +15,26 @@ theorem unital : Binary.Unital ((· * ·) : ℂ → ℂ → ℂ) := Generic.mul_
 theorem left_inversible : ¬ Binary.LeftInversible ((· * ·) : ℂ → ℂ → ℂ) :=
   Generic.mul_not_leftInversible
 
+theorem left_inversible_except : Binary.Except.LeftInversible ((· * ·) : ℂ → ℂ → ℂ) 0 :=
+  ExceptZero.mul_leftInversible (fun _ => inv_mul_cancel₀)
+
 theorem right_inversible : ¬ Binary.RightInversible ((· * ·) : ℂ → ℂ → ℂ) :=
   Generic.mul_not_rightInversible
+
+theorem right_inversible_except : Binary.Except.RightInversible ((· * ·) : ℂ → ℂ → ℂ) 0 :=
+  ExceptZero.mul_rightInversible (fun _ => mul_inv_cancel₀)
 
 theorem left_cancellative : ¬ Binary.LeftCancellative ((· * ·) : ℂ → ℂ → ℂ) :=
   Generic.mul_not_leftCancellative
 
+theorem left_cancellative_except : Binary.Except.LeftCancellative ((· * ·) : ℂ → ℂ → ℂ) 0 :=
+  ExceptZero.mul_leftCancellative ExceptZero.ofField
+
 theorem right_cancellative : ¬ Binary.RightCancellative ((· * ·) : ℂ → ℂ → ℂ) :=
   Generic.mul_not_rightCancellative
+
+theorem right_cancellative_except : Binary.Except.RightCancellative ((· * ·) : ℂ → ℂ → ℂ) 0 :=
+  ExceptZero.mul_rightCancellative ExceptZero.ofField
 
 theorem associative : Binary.Associative ((· * ·) : ℂ → ℂ → ℂ) := Generic.mul_associative
 
@@ -67,5 +80,17 @@ theorem uniquely_regular : Binary.UniquelyRegular ((· * ·) : ℂ → ℂ → �
 theorem central : ¬ Binary.Central ((· * ·) : ℂ → ℂ → ℂ) := fun h => absurd (h 0 1) (by norm_num)
 
 theorem moufang : Binary.Moufang ((· * ·) : ℂ → ℂ → ℂ) := by (repeat intro); beta_reduce; ring
+
+theorem left_divisible_except : Binary.Except.LeftDivisible ((· * ·) : ℂ → ℂ → ℂ) 0 :=
+  ExceptZero.mul_leftDivisible ExceptZero.ofField
+
+theorem right_divisible_except : Binary.Except.RightDivisible ((· * ·) : ℂ → ℂ → ℂ) 0 :=
+  ExceptZero.mul_rightDivisible ExceptZero.ofField
+
+theorem inversible_except : Binary.Except.Inversible ((· * ·) : ℂ → ℂ → ℂ) 0 :=
+  ExceptZero.mul_inversible (fun _ => mul_inv_cancel₀) (fun _ => inv_mul_cancel₀)
+
+theorem weakly_inversible_except : Binary.Except.WeaklyInversible ((· * ·) : ℂ → ℂ → ℂ) 0 :=
+  ExceptZero.mul_weaklyInversible (fun _ => mul_inv_cancel₀) (fun _ => inv_mul_cancel₀)
 
 end binary.complex.mul

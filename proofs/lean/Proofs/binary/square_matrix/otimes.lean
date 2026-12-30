@@ -109,4 +109,9 @@ theorem uniquely_regular :
     constructor <;> (ext i j; fin_cases i <;> fin_cases j <;> simp))).symm
   exact absurd (congrFun (congrFun e 0) 1) (by simp)
 
+theorem centerless :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.Centerless ((· * ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) :=
+  fun h =>
+  Generic.mul_not_centerless (h 1)
+
 end binary.square_matrix.otimes

@@ -7,3 +7,9 @@ import Odbas.Pair
 import Odbas.OperationOrder
 import Odbas.PairOrder
 import Odbas.Games
+import Odbas.Klein
+import Odbas.Diamond
+import Odbas.Pentagon
+import Odbas.Kleene
+import Odbas.Ternary
+import Odbas.NearMisses

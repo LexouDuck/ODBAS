@@ -1,0 +1,170 @@
+import Odbas.Domains
+import Odbas.Gamma
+
+/-! (ℝ, Γ) -/
+
+namespace unary.real.gamma
+open Odbas Odbas.Domains
+
+private theorem v1 : (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) 1 1 := ⟨by rw [Gamma.one]; norm_num, Gamma.one⟩
+private theorem v2 : (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) 2 1 := ⟨by rw [Gamma.two]; norm_num, Gamma.two⟩
+private theorem v3 : (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) 3 2 := ⟨by rw [Gamma.three]; norm_num, Gamma.three⟩
+private theorem v4 : (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) 4 6 := ⟨by rw [Gamma.four]; norm_num, Gamma.four⟩
+private theorem no : ¬ Real.Gamma 0 ≠ 0 := not_not.mpr Real.Gamma_zero
+
+theorem well_defined :
+    PartialUnary.WellDefined (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  wellDefined
+
+theorem closed :
+    ¬ PartialUnary.Closed (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  not_closed no
+
+theorem identity :
+    ¬ PartialUnary.Identity (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  not_identity no
+
+theorem involutive :
+    ¬ PartialUnary.Involutive (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  not_involutive no
+
+theorem has_fixed_point :
+    PartialUnary.HasFixedPoint (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  ⟨1, v1⟩
+
+theorem anti_identity :
+    ¬ PartialUnary.AntiIdentity (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  not_antiIdentity v1
+
+theorem constant :
+    ¬ PartialUnary.Constant (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  not_constant v1 (b := 0) fun h => no h.1
+
+theorem idempotent :
+    ¬ PartialUnary.Idempotent (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- Γ(Γ(4)) = Γ(6) = 5!, and Γ(4) = 6
+  have e := ((h 4 6).mpr v4)
+  obtain ⟨x, ⟨_, k⟩, _, l⟩ := e
+  rw [Gamma.four] at k; subst k
+  obtain ⟨m, m7, e⟩ := Gamma.up (le_refl 6)
+  have : m = 6 := by exact_mod_cast e.symm.trans l
+  omega
+
+theorem unipotent :
+    ¬ PartialUnary.Unipotent (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  not_unipotent v1 v1 no
+
+theorem potent :
+    ¬ PartialUnary.Potent (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- 4, 6, 120… never goes back down
+  obtain ⟨n, h⟩ := h 4
+  have up : ∀ n v, PartialUnary.Power (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) 4 (n + 1) v → ∃ m : ℕ, 6 ≤ m ∧ v = m := fun n => by
+    induction n with
+    | zero => rintro v ⟨x, rfl, _, k⟩; exact ⟨6, le_rfl, by rw [← k, Gamma.four]; norm_num⟩
+    | succ n ih =>
+      rintro v ⟨y, k, _, l⟩
+      obtain ⟨m, m6, rfl⟩ := ih y k
+      obtain ⟨q, q7, e⟩ := Gamma.up m6
+      exact ⟨q, by omega, by rw [← l, e]⟩
+  obtain ⟨y, k, _, l⟩ := (h 6).mpr v4
+  obtain ⟨m, m6, rfl⟩ := up n y k
+  obtain ⟨q, q7, e⟩ := Gamma.up m6
+  have : q = 6 := by exact_mod_cast e.symm.trans l
+  omega
+
+theorem injective :
+    ¬ PartialUnary.Injective (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  fun h => absurd (h 1 2 1 v1 v2) (by norm_num)
+
+theorem surjective :
+    ¬ PartialUnary.Surjective (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  fun h => by obtain ⟨x, h, e⟩ := h 0; exact h e
+
+theorem increasing :
+    ¬ PartialUnary.Increasing (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  not_increasing (a := 1 / 2) (b := 1) ⟨(one_pos.trans Gamma.half).ne', rfl⟩ v1 (by norm_num) Gamma.half.not_ge
+
+theorem strictly_increasing :
+    ¬ PartialUnary.StrictlyIncreasing (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  not_strictlyIncreasing v1 v2 (by norm_num) (by norm_num)
+
+theorem decreasing :
+    ¬ PartialUnary.Decreasing (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  not_decreasing v1 v3 (by norm_num) (by norm_num)
+
+theorem strictly_decreasing :
+    ¬ PartialUnary.StrictlyDecreasing (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  not_strictlyDecreasing v1 v2 (by norm_num) (by norm_num)
+
+theorem even :
+    ¬ PartialUnary.Even (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  not_even v1 fun h => h.1 Gamma.minus_one
+
+theorem odd : ¬ PartialUnary.Odd (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  not_odd v1 fun h => h.1 Gamma.minus_one
+
+theorem periodic :
+    ¬ PartialUnary.Periodic (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  fun ⟨p, n, h⟩ => n <| by
+  -- as Γ(0) is not defined, neither would be Γ(p) nor Γ(−p), and one of these numbers is above 0
+  have a : Real.Gamma p = 0 := by
+    by_contra k; exact no ((h 0 _).mpr (by rw [zero_add]; exact ⟨k, rfl⟩)).1
+  have b : Real.Gamma (-p) = 0 := by
+    by_contra k
+    have := ((h (-p) _).mp ⟨k, rfl⟩).1
+    rw [neg_add_cancel] at this; exact no this
+  rcases lt_trichotomy p 0 with l | l | l
+  · exact absurd b (Real.Gamma_pos_of_pos (by linarith)).ne'
+  · exact l
+  · exact absurd a (Real.Gamma_pos_of_pos l).ne'
+
+theorem additive :
+    ¬ PartialUnary.Additive (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  not_additive v2 v2 fun ⟨_, h⟩ => by
+  rw [show (2 + 2 : ℝ) = 4 by norm_num, Gamma.four] at h; norm_num at h
+
+theorem subadditive :
+    ¬ PartialUnary.Subadditive (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  not_subadditive v2 v2 fun _ h => by
+  rw [show (2 + 2 : ℝ) = 4 by norm_num, Gamma.four] at h; norm_num at h
+
+theorem multiplicative :
+    ¬ PartialUnary.Multiplicative (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  not_multiplicative v2 v2 fun ⟨_, h⟩ => by
+  rw [show (2 * 2 : ℝ) = 4 by norm_num, Gamma.four] at h; norm_num at h
+
+theorem convex :
+    ¬ PartialUnary.Convex (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- halfway between −1/2 and 1/2, it is not defined
+  have m : Real.Gamma (-1 / 2) ≠ 0 := fun k => by
+    have := Real.Gamma_add_one (s := -1 / 2) (by norm_num)
+    rw [k, mul_zero, show (-1 / 2 + 1 : ℝ) = 1 / 2 by norm_num] at this
+    exact (one_pos.trans Gamma.half).ne' this
+  obtain ⟨_, ⟨k, _⟩, _⟩ := h (-1 / 2) (1 / 2) (1 / 2) _ _ ⟨m, rfl⟩ ⟨(one_pos.trans Gamma.half).ne', rfl⟩
+    (by norm_num)
+  exact k (by rw [show (1 / 2 * (-1 / 2) + (1 - 1 / 2) * (1 / 2) : ℝ) = 0 by norm_num, Real.Gamma_zero])
+
+theorem continuous :
+    PartialUnary.Continuous (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  Gamma.regular.continuous
+
+theorem differentiable :
+    PartialUnary.Differentiable (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  Gamma.regular.differentiable
+
+theorem continuously_differentiable :
+    PartialUnary.ContinuouslyDifferentiable (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  Gamma.regular.continuouslyDifferentiable
+
+theorem smooth :
+    PartialUnary.Smooth (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  Gamma.regular.smooth
+
+theorem analytic :
+    PartialUnary.Analytic (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  Gamma.regular.analytic
+
+end unary.real.gamma

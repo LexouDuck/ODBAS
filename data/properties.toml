@@ -13,6 +13,8 @@
 #                   itself: an even function needs −x. All of them, if this is not given.
 # requires          the properties without which it would make no sense. Each needs a rule too, such
 #                   as "inversible => unital" in rules.toml.
+# defined           true for a property that is about the results being defined, such as "closed" or
+#                   "a ○ e = a". The others can only hold where the operation is defined.
 # note              why the definition differs from the original spreadsheet.
 
 [endorelation.universal]
@@ -236,11 +238,6 @@ aliases = ["directed"]
 description = "Any two elements have one that comes after both."
 definition = "∃(x ∈ S), (a ○ x) ∧ (b ○ x)"
 wikipedia = "Directed set"
-
-[endorelation.upward-closure]
-name = "upward closure"
-description = "A subset P which contains everything above its own elements."
-definition = "∀(p ∈ P), (a ○ p) ⇒ (p ∈ S)"
 
 [endorelation.dense]
 name = "dense"
@@ -471,22 +468,26 @@ definition = "∀(Z ⊆ S | Z ≠ ∅), ∃(m ∈ Z), ∀(n ∈ Z), (m ○ n)"
 name = "well-defined"
 description = "Equal elements have equal images. This is part of what a function is; it only needs a proof when f is defined on classes, by way of representatives."
 definition = "a = b ⇒ f(a) = f(b)"
+defined = true
 
 [unary.closed]
 name = "closed"
 description = "The function gives a result for every element of S, and this result is in S."
 definition = "∃(x ∈ S), f(a) = x"
+defined = true
 
 [unary.has-fixed-point]
 name = "has fixed point"
 description = "Some element is left as it is."
 definition = "∃(x ∈ S), f(x) = x"
 wikipedia = "Fixed point (mathematics)"
+defined = true
 
 [unary.identity]
 name = "identity"
 description = "The function leaves everything as it is."
 definition = "f(a) = a"
+defined = true
 
 [unary.anti-identity]
 name = "anti-identity"
@@ -505,6 +506,7 @@ aliases = ["self-inverse"]
 description = "Applying the function twice undoes it, as with −x or a reflection in a mirror."
 definition = "f(f(a)) = a"
 wikipedia = "Involution (mathematics)"
+defined = true
 
 [unary.idempotent]
 name = "idempotent"
@@ -534,6 +536,7 @@ name = "surjective"
 description = "Every element is the image of some element."
 definition = "∃(x ∈ S), f(x) = a"
 wikipedia = "Surjective function"
+defined = true
 
 [unary.bijective]
 name = "bijective"
@@ -649,6 +652,7 @@ name = "continuous"
 description = "A small enough change of x changes f(x) as little as one wants: the curve has no jumps."
 definition = "f ∈ C(S,S)"
 where = { "C(S,S)" = "the set of continuous functions from S to S, for a topology on S" }
+structures = ["empty", "unit", "bool", "nat", "int", "rat", "real", "complex"]
 wikipedia = "Continuous function"
 
 [unary.differentiable]
@@ -687,27 +691,32 @@ wikipedia = "Analytic function"
 name = "vertically asymptotic"
 description = "The curve goes to infinity along a vertical line, as 1/x does at 0."
 definition = "∃(a ∈ S), lim_{x→a±} f(x) = ±∞"
+structures = ["nat", "int", "rat", "real", "complex"]
 
 [unary.horizontally-asymptotic]
 name = "horizontally asymptotic"
 description = "Far away, the curve gets as close as one wants to a horizontal line, as arctan does."
 definition = "∃(y ∈ S), lim_{x→±∞} f(x) = y"
+structures = ["nat", "int", "rat", "real", "complex"]
 
 [unary.obliquely-asymptotic]
 name = "obliquely asymptotic"
 description = "Far away, the curve gets as close as one wants to a slanted line."
 definition = "∃(m,n ∈ S | m ≠ 0), lim_{x→±∞} f(x) − (m·x + n) = 0"
+structures = ["nat", "int", "rat", "real", "complex"]
 
 [binary.well-defined]
 name = "well-defined"
 description = "Equal elements give equal results. This is part of what an operation is; it only needs a proof when the operation is defined on classes, by way of representatives."
 definition = "(a = c ∧ b = d) ⇒ (a ○ b = c ○ d)"
+defined = true
 
 [binary.closed]
 name = "closed"
 aliases = ["total"]
 description = "The operation gives a result for any two elements of S, and this result is in S. Subtraction is closed on ℤ, but not on ℕ, where 2 − 3 has no result."
 definition = "∃(c ∈ S), a ○ b = c"
+defined = true
 
 [binary.unital]
 name = "unital"
@@ -715,18 +724,21 @@ aliases = ["has neutral", "has identity"]
 description = "There is a neutral element, which changes nothing when it is combined with another: 0 for +, 1 for ×."
 definition = "∃!(e ∈ S), ∀(a ∈ S), a ○ e = a = e ○ a"
 wikipedia = "Identity element"
+defined = true
 
 [binary.left-unital]
 name = "left-unital"
 aliases = ["has left-identity"]
 description = "There is exactly one element that changes nothing when it is on the left."
 definition = "∃!(e ∈ S), ∀(a ∈ S), e ○ a = a"
+defined = true
 
 [binary.right-unital]
 name = "right-unital"
 aliases = ["has right-identity"]
 description = "There is exactly one element that changes nothing when it is on the right, as 0 in a − 0 = a."
 definition = "∃!(e ∈ S), ∀(a ∈ S), a ○ e = a"
+defined = true
 
 [binary.inversible]
 name = "inversible"
@@ -737,6 +749,7 @@ where = { e = "the neutral element of ○" }
 requires = ["unital"]
 note = "The neutral element must be two-sided. The tables also called subtraction inversible, for which 0 is only neutral on the right: that is now weakly inversible."
 wikipedia = "Inverse element"
+defined = true
 
 [binary.left-inversible]
 name = "left-inversible"
@@ -745,6 +758,7 @@ description = "For every element, some other on its left brings it back to the n
 definition = "∃(a⁻¹ ∈ S), a⁻¹ ○ a = e"
 where = { e = "the neutral element of ○" }
 requires = ["unital"]
+defined = true
 
 [binary.right-inversible]
 name = "right-inversible"
@@ -753,6 +767,7 @@ description = "For every element, some other on its right brings it back to the 
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e"
 where = { e = "the neutral element of ○" }
 requires = ["unital"]
+defined = true
 
 [binary.weakly-inversible]
 name = "weakly inversible"
@@ -760,6 +775,7 @@ aliases = ["weakly invertible"]
 description = "As inversible, but the neutral element need only be neutral on one side. For subtraction, each number is its own inverse: a − a = 0, and a − 0 = a."
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e = a⁻¹ ○ a"
 where = { e = "an element that is neutral on at least one side" }
+defined = true
 
 [binary.regular]
 name = "regular"
@@ -767,6 +783,7 @@ aliases = ["von Neumann regular"]
 description = "Every element has a pseudo-inverse x, which undoes enough of a for a ○ x ○ a to be a again. There is no need for a neutral element: matrices that cannot be inverted have one too."
 definition = "∃(x ∈ S), (a ○ x) ○ a = a"
 wikipedia = "Regular semigroup"
+defined = true
 
 [binary.uniquely-regular]
 name = "uniquely regular"
@@ -774,6 +791,7 @@ aliases = ["has unique pseudo-inverses"]
 description = "Every element has exactly one x such that each undoes the other: a ○ x ○ a = a, and x ○ a ○ x = x."
 definition = "∃!(x ∈ S), ((a ○ x) ○ a = a) ∧ ((x ○ a) ○ x = x)"
 wikipedia = "Inverse semigroup"
+defined = true
 
 [binary.cancellative]
 name = "cancellative"
@@ -810,6 +828,16 @@ description = "The order of the two elements does not matter."
 definition = "a ○ b = b ○ a"
 wikipedia = "Commutative property"
 
+[binary.centerless]
+name = "centerless"
+aliases = ["has trivial center"]
+description = "Only the neutral element commutes with everything, when in a commutative structure all elements do. It is so for the permutations of 3 objects or more: each of them, but the one that moves nothing, gives something else in the other order with some other."
+definition = "(∀(a ∈ S), z ○ a = a ○ z) ⇒ z = e"
+where = { e = "the neutral element of ○" }
+requires = ["unital"]
+wikipedia = "Center (group theory)"
+defined = true
+
 [binary.anticommutative]
 name = "anticommutative"
 description = "Swapping the two elements gives the inverse of the result."
@@ -817,6 +845,7 @@ definition = "a ○ b = (b ○ a)⁻¹"
 where = { "⁻¹" = "the inverse for ○" }
 requires = ["inversible"]
 note = "With an inverse of its own, ○ must make every element its own inverse (take b = e). The usual meaning, as for subtraction or the cross product, takes the inverse of another operation: see anticommutative for a pair of operations."
+defined = true
 
 [binary.left-anticommutative]
 name = "left-anticommutative"
@@ -824,6 +853,7 @@ description = "Swapping the two elements gives the same result once b is replace
 definition = "a ○ b = b⁻¹ ○ a"
 where = { "⁻¹" = "the inverse for ○" }
 requires = ["inversible"]
+defined = true
 
 [binary.right-anticommutative]
 name = "right-anticommutative"
@@ -831,6 +861,7 @@ description = "Swapping the two elements gives the same result once a is replace
 definition = "a ○ b = b ○ a⁻¹"
 where = { "⁻¹" = "the inverse for ○" }
 requires = ["inversible"]
+defined = true
 
 [binary.absorbant]
 name = "absorbant"
@@ -838,30 +869,35 @@ aliases = ["annihilant", "absorbing"]
 description = "There is an element that swallows all others, as 0 for ×."
 definition = "∃(z ∈ S), ∀(a ∈ S), a ○ z = z = z ○ a"
 wikipedia = "Absorbing element"
+defined = true
 
 [binary.left-absorbant]
 name = "left-absorbant"
 aliases = ["left-annihilant", "left-absorbing"]
 description = "There is an element that swallows whatever is on its right."
 definition = "∃(z ∈ S), ∀(a ∈ S), z ○ a = z"
+defined = true
 
 [binary.right-absorbant]
 name = "right-absorbant"
 aliases = ["right-annihilant", "right-absorbing"]
 description = "There is an element that swallows whatever is on its left."
 definition = "∃(z ∈ S), ∀(a ∈ S), a ○ z = z"
+defined = true
 
 [binary.idempotent]
 name = "idempotent"
 description = "Combining an element with itself changes nothing, as with min, max, ∩ or ∪."
 definition = "a ○ a = a"
 wikipedia = "Idempotence"
+defined = true
 
 [binary.conservative]
 name = "conservative"
 aliases = ["selective", "quasitrivial"]
 description = "The result is always one of the two elements, as with min and max, or in a game where one of two players wins."
 definition = "(a ○ b = a) ∨ (a ○ b = b)"
+defined = true
 
 [binary.unipotent]
 name = "unipotent"
@@ -877,6 +913,7 @@ where = { e = "the neutral element of ○" }
 requires = ["unital"]
 note = "Was called nilpotent, which usually means that aⁿ is a zero: an absorbing element, not the neutral one."
 wikipedia = "Torsion group"
+defined = true
 
 [binary.zeropotent]
 name = "zeropotent"
@@ -916,6 +953,7 @@ aliases = ["left projection"]
 description = "The result is always the element on the left."
 definition = "a ○ b = a"
 wikipedia = "Null semigroup"
+defined = true
 
 [binary.right-zero]
 name = "right-zero"
@@ -923,6 +961,7 @@ aliases = ["right projection"]
 description = "The result is always the element on the right."
 definition = "a ○ b = b"
 wikipedia = "Null semigroup"
+defined = true
 
 [binary.autodistributive]
 name = "autodistributive"
@@ -1007,8 +1046,11 @@ wikipedia = "Jordan algebra"
 [binary.central]
 name = "central"
 description = "b can be found from a ○ b and b ○ c: they have b in the middle in common. For the pairs (x, y), (x, y) ○ (z, t) = (y, z) does it. A finite set needs a square number of elements for that."
+aliases = ["central groupoid"]
 definition = "(a ○ b) ○ (b ○ c) = b"
+note = "Not to be confused with a central element, which commutes with all the others. These make the center of a structure."
 wikipedia = "Central groupoid"
+defined = true
 
 [binary.divisible]
 name = "divisible"
@@ -1020,11 +1062,13 @@ all_of = ["left-divisible", "right-divisible"]
 name = "left-divisible"
 description = "The equation x ○ a = b always has exactly one solution."
 definition = "∃!(x ∈ S), x ○ a = b"
+defined = true
 
 [binary.right-divisible]
 name = "right-divisible"
 description = "The equation a ○ y = b always has exactly one solution."
 definition = "∃!(y ∈ S), a ○ y = b"
+defined = true
 
 [binary.partial-magma]
 name = "partial magma"
@@ -1275,40 +1319,60 @@ variables = "a₀, a₁, …, aₙ"
 name = "unital"
 aliases = ["has neutral", "has identity"]
 description = "There is an element that changes nothing wherever it is added to the list."
+definition = "∃!(e ∈ S), ○(…,aᵢ,e,aᵢ₊₁,…) = ○(…,aᵢ,aᵢ₊₁,…)"
+variables = "a₀, …, aₙ"
 
 [nary.inversible]
 name = "inversible"
 aliases = ["has inverse", "invertible"]
 description = "Every element can be undone by another."
+definition = "∃(b ∈ S), ○(a,b) = e ∧ ○(b,a) = e"
+where = { e = "the neutral element of ○" }
+variables = "a"
 
 [nary.cancellative]
 name = "cancellative"
 description = "What is common to two sides of an equation can be removed."
+definition = "○(…,aᵢ,b,aᵢ₊₁,…) = ○(…,aᵢ,c,aᵢ₊₁,…) ⇒ b = c"
+variables = "b, c, a₀, …, aₙ"
 
 [nary.associative]
 name = "associative"
 description = "The list can be cut into parts, each combined on its own first."
+definition = "○(…,aᵢ,○(b₀,…,bₘ),aᵢ₊₁,…) = ○(…,aᵢ,b₀,…,bₘ,aᵢ₊₁,…)"
+variables = "a₀, …, aₙ, b₀, …, bₘ"
 
 [nary.flexible]
 name = "flexible"
 description = "A weak form of associative, for lists that read the same in both directions."
+definition = "○(○(a,b),a) = ○(a,○(b,a))"
+variables = "a, b"
 
 [nary.commutative]
 name = "commutative"
 description = "The order of the list does not matter."
+definition = "○(…,aᵢ,aᵢ₊₁,…) = ○(…,aᵢ₊₁,aᵢ,…)"
+variables = "a₀, …, aₙ"
 
 [nary.anticommutative]
 name = "anticommutative"
 description = "Swapping two elements gives the inverse of the result."
+definition = "○(○(a,b),○(b,a)) = e"
+where = { e = "the neutral element of ○" }
+variables = "a, b"
 
 [nary.absorbant]
 name = "absorbant"
 aliases = ["annihilant", "absorbing"]
 description = "There is an element that swallows all the others."
+definition = "∃(z ∈ S), ○(…,aᵢ,z,aᵢ₊₁,…) = z"
+variables = "a₀, …, aₙ"
 
 [nary.idempotent]
 name = "idempotent"
 description = "A list where all the elements are the same gives that element."
+definition = "○(a,a,…,a) = a"
+variables = "a"
 
 [pair.left-distributive]
 name = "left distributive"

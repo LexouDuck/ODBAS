@@ -1,6 +1,6 @@
 import { useMemo, useRef, type PointerEvent } from "react";
 import { useQuery } from "../db";
-import { ALIASES, KINDS, type Evidence, type Kind, type Status } from "../model";
+import { ALIASES, KINDS, STATUS, STATUSES, type Evidence, type Kind, type Status } from "../model";
 import { href } from "../router";
 import { algebraHref, Aliases, Loading, Mark, Missing, PropertyLink, spoken, Sym } from "../ui";
 import { plain } from "../notation";
@@ -34,7 +34,7 @@ interface Cell
 	algebra_id: number;
 	property_id: number;
 	status: Status;
-	evidence: Evidence;
+	evidence: Evidence | null;
 	detail: string | null;
 }
 
@@ -53,10 +53,8 @@ export function KindTabs({ page, kind, kinds = Object.keys(KINDS) as Kind[] }: {
 export function Legend() {
 	return (
 		<ul className="legend">
-			<li><Mark status="holds" evidence="proved" /> holds</li>
-			<li><Mark status="fails" evidence="proved" /> fails</li>
-			<li><Mark status="partial" evidence="proved" /> holds on a part only</li>
-			<li><Mark status="holds" evidence="claimed" /><Mark status="fails" evidence="claimed" /> thin: no checked proof yet</li>
+			{STATUSES.map((status) => <li key={status} title={STATUS[status].meaning}><Mark status={status} /> {STATUS[status].name}</li>)}
+			<li title="This database has no proof yet, one way or the other.">empty: not proved yet</li>
 		</ul>
 	);
 }
@@ -188,7 +186,7 @@ export function Table({ kind, structures: ofStructures, operations: ofOperations
 									return (
 										<td key={c.id} className={starts.has(c.id) ? "start" : ""}>
 											{cell && (
-												<a href={algebraHref(c.slug, r.slug)} title={`${plain(`(${c.structure_symbol}, ${c.signs})`)} ${r.name}: ${cell.status}${cell.detail ? `, ${cell.detail}` : ""} (${cell.evidence})`}>
+												<a href={algebraHref(c.slug, r.slug)} title={`${plain(`(${c.structure_symbol}, ${c.signs})`)} ${r.name}: ${STATUS[cell.status].name}${cell.detail ? `, ${plain(cell.detail)}` : ""}${cell.evidence ? ` (${cell.evidence})` : ""}`}>
 													<Mark {...cell} />
 												</a>
 											)}

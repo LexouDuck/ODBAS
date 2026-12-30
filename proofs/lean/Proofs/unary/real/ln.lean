@@ -1,0 +1,134 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.Domains
+
+/-! (ℝ, ln) -/
+
+namespace unary.real.ln
+open Odbas Odbas.Domains
+
+private theorem one : (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) 1 0 := ⟨one_pos, Real.log_one⟩
+private theorem e : (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) (Real.exp 1) 1 := ⟨Real.exp_pos 1, Real.log_exp 1⟩
+private theorem ee : (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) (Real.exp 2) 2 := ⟨Real.exp_pos 2, Real.log_exp 2⟩
+private theorem no : ¬ (0 : ℝ) < 0 := lt_irrefl 0
+private theorem lt : (1 : ℝ) < Real.exp 1 := Real.one_lt_exp_iff.mpr one_pos
+private theorem regular : Regular (fun a : ℝ => 0 < a) Real.log :=
+  ⟨fun _ h => Real.contDiffAt_log.mpr h.ne'⟩
+
+theorem well_defined :
+    PartialUnary.WellDefined (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) := wellDefined
+
+theorem closed : ¬ PartialUnary.Closed (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  not_closed no
+
+theorem identity : ¬ PartialUnary.Identity (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  not_identity no
+
+theorem involutive :
+    ¬ PartialUnary.Involutive (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  not_involutive no
+
+theorem has_fixed_point :
+    ¬ PartialUnary.HasFixedPoint (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  fun ⟨x, h, e⟩ => by linarith [Real.log_le_sub_one_of_pos h]
+
+theorem anti_identity :
+    PartialUnary.AntiIdentity (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  fun a ⟨h, e⟩ => by linarith [Real.log_le_sub_one_of_pos h]
+
+theorem constant : ¬ PartialUnary.Constant (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  not_constant e (b := 1) (by simp)
+
+theorem idempotent :
+    ¬ PartialUnary.Idempotent (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  not_idempotent one fun h => no h.1
+
+theorem unipotent : ¬ PartialUnary.Unipotent (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  not_unipotent e one no
+
+theorem potent : ¬ PartialUnary.Potent (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  not_potent one no
+
+theorem injective : PartialUnary.Injective (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  fun a b x ⟨h, e⟩ ⟨k, i⟩ => Real.log_injOn_pos h k (e.trans i.symm)
+
+theorem surjective : PartialUnary.Surjective (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  fun a => ⟨Real.exp a, Real.exp_pos a, Real.log_exp a⟩
+
+theorem increasing : PartialUnary.Increasing (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  fun a b x y ⟨h, e⟩ ⟨_, i⟩ l => by
+  subst e i; exact Real.log_le_log h l
+
+theorem strictly_increasing :
+    PartialUnary.StrictlyIncreasing (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  fun a b x y ⟨h, e⟩ ⟨_, i⟩ l => by
+  subst e i; exact Real.log_lt_log h l
+
+theorem decreasing :
+    ¬ PartialUnary.Decreasing (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  not_decreasing one e lt.le (by norm_num)
+
+theorem strictly_decreasing :
+    ¬ PartialUnary.StrictlyDecreasing (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  not_strictlyDecreasing one e lt (by norm_num)
+
+theorem even : ¬ PartialUnary.Even (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  not_even one (by norm_num)
+
+theorem odd : ¬ PartialUnary.Odd (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  not_odd one (by norm_num)
+
+theorem periodic : ¬ PartialUnary.Periodic (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  not_periodic injective one
+
+theorem additive : ¬ PartialUnary.Additive (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  not_additive one one fun h => by
+  have := h.2; norm_num at this
+
+theorem multiplicative :
+    ¬ PartialUnary.Multiplicative (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  not_multiplicative e one (by simp)
+
+theorem subadditive :
+    ¬ PartialUnary.Subadditive (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  not_subadditive one one fun _ => by
+  have := Real.log_pos one_lt_two; norm_num; exact this
+
+theorem convex : ¬ PartialUnary.Convex (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- on the way from 1 to e², e is reached before the middle
+  have p := Real.exp_pos 1
+  have q : Real.exp 2 = Real.exp 1 * Real.exp 1 := by rw [← Real.exp_add]; norm_num
+  have t1 : Real.exp 1 / (Real.exp 1 + 1) ≤ 1 := by rw [div_le_one (by positivity)]; linarith
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h 1 (Real.exp 2) (Real.exp 1 / (Real.exp 1 + 1)) 0 2 one ee
+    ⟨by positivity, t1⟩
+  have m : Real.exp 1 / (Real.exp 1 + 1) * 1 + (1 - Real.exp 1 / (Real.exp 1 + 1)) * Real.exp 2 =
+      Real.exp 1 := by rw [q]; field_simp; ring
+  rw [m, Real.log_exp] at k
+  have : (1 - Real.exp 1 / (Real.exp 1 + 1)) * 2 < 1 := by
+    rw [show (1 - Real.exp 1 / (Real.exp 1 + 1)) * 2 = 2 / (Real.exp 1 + 1) by field_simp; ring,
+      div_lt_one (by positivity)]
+    linarith [lt]
+  linarith
+
+theorem continuous : PartialUnary.Continuous (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  regular.continuous
+
+theorem differentiable :
+    PartialUnary.Differentiable (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  regular.differentiable
+
+theorem continuously_differentiable :
+    PartialUnary.ContinuouslyDifferentiable (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  regular.continuouslyDifferentiable
+
+theorem smooth : PartialUnary.Smooth (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  regular.smooth
+
+theorem analytic : PartialUnary.Analytic (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  regular.analytic
+
+end unary.real.ln
