@@ -483,6 +483,19 @@ wikipedia = "Dicyclic group"
 lean_parameters = "(n : ℕ) [Fact (2 ≤ n)]"
 lean_imports = ["Mathlib.GroupTheory.SpecificGroups.Quaternion"]
 
+[general-linear]
+symbol = "GL(n,ℝ)"
+name = "General linear group"
+aliases = ["Invertible matrices"]
+kind = "set"
+description = "The square matrices with n rows that have an inverse, that is, whose determinant is not 0. They are the ways to move ℝⁿ around the point 0, by stretching, turning, flipping and shearing it, without flattening it."
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+parameters = ["n ≥ 1"]
+wikipedia = "General linear group"
+lean_parameters = "(n : ℕ) [NeZero n]"
+lean_imports = ["Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs", "Mathlib.Basic.Real.Basic"]
+
 [klein]
 symbol = "V₄"
 name = "Klein four-group"

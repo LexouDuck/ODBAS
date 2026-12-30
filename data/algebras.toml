@@ -1994,6 +1994,14 @@ lean = "((· ≤ ·) : Setoid X → Setoid X → Prop)"
 ["unary/partition/id"]
 lean = "(id : Setoid X → Setoid X)"
 
+# Invertible matrices
+
+["binary/general-linear/mul"]
+lean = "((· * ·) : Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ)"
+
+["unary/general-linear/id"]
+lean = "(id : Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ)"
+
 # ---------------------------------------------------- without an expression in Lean, so without proofs
 
 # Relations
