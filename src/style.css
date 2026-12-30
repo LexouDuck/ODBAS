@@ -178,6 +178,19 @@ sub sub, sup sub { font-size: .8em; }
 .lines .edge { fill: var(--tint); stroke: var(--rule); }
 .lines marker path.direction { fill: var(--link); stroke: none; }
 .lines marker path.direction-a { fill: var(--ink); stroke: none; }
+.venns { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 1rem 0; }
+.venns figure { flex: 0 1 20rem; margin: 0; }
+.venns figcaption { text-align: center; }
+.venn { display: block; width: 100%; }
+.venn .region, .positions .region { fill: var(--link); opacity: .3; }
+.venn .edge, .positions .edge { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.venn .points { fill: var(--ink); }
+.venn .points.results { fill: var(--link); }
+.venn text, .positions text { font: italic 1.125rem var(--serif); fill: var(--ink); }
+.positions { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 1rem 0; padding: 0; list-style: none; text-align: center; }
+.positions svg { display: block; width: 6rem; }
+.positions .not { color: var(--soft); }
+.positions .not svg { opacity: .45; }
 .curve circle { fill: var(--link); }
 .curve text { fill: var(--soft); font-size: .75rem; paint-order: stroke; stroke: var(--page); stroke-width: 3; }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .875rem; color: var(--soft); overflow-wrap: anywhere; }

@@ -5,6 +5,7 @@ import { Curve } from "../visual/curve";
 import { CayleyTable, Graph, TruthTable } from "../visual/figure";
 import { Relation } from "../visual/relation";
 import { Surface } from "../visual/surface";
+import { Venn } from "../visual/venn";
 import { SeeAlsoAlgebra } from "../seealso";
 import { algebraHref, Aliases, article, Code, EvidenceTag, indices, Loading, lower, Mark, Missing, PartialOperation, Sym, Wikipedia } from "../ui";
 
@@ -118,6 +119,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 				<Curve kind={head.kind} structure={head.structure} operation={operations[0].slug} name={head.symbol} />
 				<Relation kind={head.kind} structure={head.structure} relation={operations[0].slug} name={head.symbol} symbol={operations[0].symbol} />
 				<Surface kind={head.kind} structure={head.structure} operation={operations[0].slug} symbol={operations[0].symbol} />
+				<Venn kind={head.kind} structure={head.structure} operations={operations} />
 				{rows.some((r) => r.slug === "closed" && (r.status === "fails" || r.status === "nearly")) && (
 					<PartialOperation symbol={operations[0].symbol} kind={head.kind} />
 				)}
