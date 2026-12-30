@@ -1152,6 +1152,12 @@ lean = "(fun z : ℂ => z / (‖z‖ : ℂ))"
 ["unary/complex/exp"]
 lean = "Complex.exp"
 
+["unary/complex/sin"]
+lean = "Complex.sin"
+
+["unary/complex/cos"]
+lean = "Complex.cos"
+
 ["unary/int/sign"]
 lean = "Int.sign"
 
@@ -1884,6 +1890,10 @@ note = "The cube root that is the nearest to the positive numbers."
 partial = true
 lean = "(fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop)"
 note = "The logarithm whose imaginary part is above −π, and at most π."
+
+["unary/complex/tan"]
+partial = true
+lean = "(fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop)"
 
 # Powers and roots, and operations on parts of a set of numbers
 

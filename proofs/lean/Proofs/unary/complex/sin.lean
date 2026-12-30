@@ -1,0 +1,55 @@
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
+import Odbas.Analysis
+import Odbas.UnaryPart
+import Proofs.unary.real.sin
+
+/-! (ℂ, sin) -/
+
+namespace unary.complex.sin
+open Odbas
+
+/-- For a real number, it is that of ℝ. -/
+private theorem part : UnaryPart.Of Complex.sin Real.sin Complex.ofReal :=
+  ⟨fun h => Complex.ofReal_injective h, fun a => (Complex.ofReal_sin a).symm⟩
+
+theorem well_defined : Unary.WellDefined Complex.sin := fun _ _ h => by rw [h]
+
+theorem closed : Unary.Closed Complex.sin := fun _ => ⟨_, rfl⟩
+
+theorem identity : ¬ Unary.Identity Complex.sin := UnaryPart.identity part unary.real.sin.identity
+
+theorem constant : ¬ Unary.Constant Complex.sin := UnaryPart.constant part unary.real.sin.constant
+
+theorem idempotent : ¬ Unary.Idempotent Complex.sin :=
+  UnaryPart.idempotent part unary.real.sin.idempotent
+
+theorem unipotent : ¬ Unary.Unipotent Complex.sin :=
+  UnaryPart.unipotent part unary.real.sin.unipotent
+
+theorem potent : ¬ Unary.Potent Complex.sin := UnaryPart.potent part unary.real.sin.potent
+
+theorem additive : ¬ Unary.Additive Complex.sin :=
+  UnaryPart.additive part Complex.ofReal_add unary.real.sin.additive
+
+theorem multiplicative : ¬ Unary.Multiplicative Complex.sin :=
+  UnaryPart.multiplicative part Complex.ofReal_mul unary.real.sin.multiplicative
+
+theorem injective : ¬ Unary.Injective Complex.sin :=
+  UnaryPart.injective part unary.real.sin.injective
+
+theorem even : ¬ Unary.Even Complex.sin :=
+  UnaryPart.even part Complex.ofReal_neg unary.real.sin.even
+
+theorem has_fixed_point : Unary.HasFixedPoint Complex.sin := ⟨0, Complex.sin_zero⟩
+
+theorem surjective : Unary.Surjective Complex.sin := Complex.sin_surjective
+
+theorem odd : Unary.Odd Complex.sin := Complex.sin_neg
+
+theorem periodic : Unary.Periodic Complex.sin :=
+  ⟨2 * Real.pi, by simp [Real.pi_ne_zero], Complex.sin_add_two_pi⟩
+
+theorem analytic : Unary.Analytic Complex.sin :=
+  fun _ => (Complex.contDiff_sin (n := ⊤)).contDiffAt.analyticAt
+
+end unary.complex.sin

@@ -1,0 +1,56 @@
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
+import Odbas.Analysis
+import Odbas.UnaryPart
+import Proofs.unary.real.cos
+
+/-! (ℂ, cos) -/
+
+namespace unary.complex.cos
+open Odbas
+
+/-- For a real number, it is that of ℝ. -/
+private theorem part : UnaryPart.Of Complex.cos Real.cos Complex.ofReal :=
+  ⟨fun h => Complex.ofReal_injective h, fun a => (Complex.ofReal_cos a).symm⟩
+
+theorem well_defined : Unary.WellDefined Complex.cos := fun _ _ h => by rw [h]
+
+theorem closed : Unary.Closed Complex.cos := fun _ => ⟨_, rfl⟩
+
+theorem identity : ¬ Unary.Identity Complex.cos := UnaryPart.identity part unary.real.cos.identity
+
+theorem constant : ¬ Unary.Constant Complex.cos := UnaryPart.constant part unary.real.cos.constant
+
+theorem idempotent : ¬ Unary.Idempotent Complex.cos :=
+  UnaryPart.idempotent part unary.real.cos.idempotent
+
+theorem unipotent : ¬ Unary.Unipotent Complex.cos :=
+  UnaryPart.unipotent part unary.real.cos.unipotent
+
+theorem potent : ¬ Unary.Potent Complex.cos := UnaryPart.potent part unary.real.cos.potent
+
+theorem additive : ¬ Unary.Additive Complex.cos :=
+  UnaryPart.additive part Complex.ofReal_add unary.real.cos.additive
+
+theorem multiplicative : ¬ Unary.Multiplicative Complex.cos :=
+  UnaryPart.multiplicative part Complex.ofReal_mul unary.real.cos.multiplicative
+
+theorem injective : ¬ Unary.Injective Complex.cos :=
+  UnaryPart.injective part unary.real.cos.injective
+
+theorem odd : ¬ Unary.Odd Complex.cos := UnaryPart.odd part Complex.ofReal_neg unary.real.cos.odd
+
+theorem has_fixed_point : Unary.HasFixedPoint Complex.cos := by
+  obtain ⟨x, h⟩ := unary.real.cos.has_fixed_point
+  exact ⟨x, by rw [← Complex.ofReal_cos, h]⟩
+
+theorem surjective : Unary.Surjective Complex.cos := Complex.cos_surjective
+
+theorem even : Unary.Even Complex.cos := Complex.cos_neg
+
+theorem periodic : Unary.Periodic Complex.cos :=
+  ⟨2 * Real.pi, by simp [Real.pi_ne_zero], Complex.cos_add_two_pi⟩
+
+theorem analytic : Unary.Analytic Complex.cos :=
+  fun _ => (Complex.contDiff_cos (n := ⊤)).contDiffAt.analyticAt
+
+end unary.complex.cos

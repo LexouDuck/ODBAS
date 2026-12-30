@@ -200,6 +200,30 @@ anti-identity = "∈ [0, 1["
 potent = "n ≥ 2"
 continuous = "∈ ℤ*"
 
+["unary/real/sin"]
+has-fixed-point = "0"
+periodic = "2π"
+
+["unary/real/cos"]
+has-fixed-point = "0.739…"
+periodic = "2π"
+
+["unary/real/tan"]
+periodic = "π"
+
+["unary/complex/sin"]
+periodic = "2π"
+
+["unary/complex/cos"]
+periodic = "2π"
+
+["unary/complex/tan"]
+periodic = "π"
+surjective = "+i, −i"
+
+["unary/complex/exp"]
+periodic = "2πi"
+
 ["binary/bool/const-true"]
 absorbant = "T"
 left-absorbant = "T"
