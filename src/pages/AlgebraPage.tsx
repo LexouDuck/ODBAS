@@ -80,8 +80,8 @@ function InProofs({ language, expression, definitions }: { language: Language; e
 
 const GROUPS: [string, (r: Row) => boolean][] = [
 	["Holds", (r) => r.status === "holds"],
-	["Fails", (r) => r.status === "fails" || r.status === "partial"],
-	["Not known", (r) => !r.status || r.status === "unknown"],
+	["Fails", (r) => r.status === "fails"],
+	["Not known", (r) => !r.status],
 	["Does not apply", (r) => r.status === "not-applicable"],
 ];
 
@@ -120,7 +120,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 				<Curve kind={head.kind} structure={head.structure} operation={operations[0].slug} name={head.symbol} />
 				<Relation kind={head.kind} structure={head.structure} relation={operations[0].slug} name={head.symbol} symbol={operations[0].symbol} />
 				<Surface kind={head.kind} structure={head.structure} operation={operations[0].slug} symbol={operations[0].symbol} />
-				{rows.some((r) => r.slug === "closed" && (r.status === "fails" || r.status === "partial")) && (
+				{rows.some((r) => r.slug === "closed" && r.status === "fails") && (
 					<PartialOperation symbol={operations[0].symbol} />
 				)}
 				{head.note && <p>{indices(head.note)}</p>}
@@ -136,10 +136,10 @@ export function AlgebraPage({ slug }: { slug: string }) {
 							<ul className="facts">
 								{group.map((r) => (
 									<li key={r.id}>
-										<a href={algebraHref(slug, r.slug)}><Mark status={r.status} evidence={r.evidence} /> <span>{r.name}</span></a>
+										<a href={algebraHref(slug, r.slug)}><Mark status={r.status} /> <span>{r.name}</span></a>
 										<Aliases names={r.aliases} />
 										{r.detail && <span className="detail math">{r.detail}</span>}
-										{r.evidence && r.status !== "not-applicable" && <EvidenceTag evidence={r.evidence} />}
+										{r.evidence && <EvidenceTag evidence={r.evidence} />}
 									</li>
 								))}
 							</ul>

@@ -157,7 +157,7 @@ class Repository(unittest.TestCase):
 				self.assertEqual(db.execute("PRAGMA integrity_check").fetchone(), ("ok",))
 				# every deduced value can explain itself
 				self.assertEqual(db.execute("""SELECT count(*) FROM assertion LEFT JOIN derivation USING (algebra_id, property_id)
-					WHERE (evidence IN ('derived', 'inferred')) <> (rule_id IS NOT NULL)""").fetchone(), (0,))
+					WHERE coalesce(evidence, '') = 'derived' <> (rule_id IS NOT NULL)""").fetchone(), (0,))
 
 
 if __name__ == "__main__":

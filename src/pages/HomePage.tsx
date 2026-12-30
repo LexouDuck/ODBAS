@@ -17,7 +17,6 @@ const share = (part: number, whole: number) => `${Math.floor((100 * part) / whol
 export function HomePage() {
 	const meta = useQuery<{ key: string; value: string }>("SELECT key, value FROM meta");
 	const count = (key: string) => Number(meta?.find((m) => m.key === key)?.value ?? 0);
-	const sure = count("proved") + count("derived");
 	const number = (n: number) => n.toLocaleString("en");
 	return (
 		<main className="full home">
@@ -35,24 +34,20 @@ export function HomePage() {
 				<h2>How sure is an answer?</h2>
 				<dl className="certainty">
 					<div>
-						<dt><Mark status="holds" evidence="proved" /> <Mark status="fails" evidence="proved" /> Proved</dt>
+						<dt><Mark status="holds" /> <Mark status="fails" /> Proved</dt>
 						<dd>
 							Lean, Rocq or Agda has checked a proof, which you can read, or the answer follows from such proofs:
 							once <Sym>(ℤ, +)</Sym> is associative, unital and inversible, it is a group.
 						</dd>
 					</div>
 					<div>
-						<dt><Mark status="holds" evidence="claimed" /> <Mark status="fails" evidence="claimed" /> Claimed</dt>
-						<dd>Someone wrote it down, or it follows from what someone wrote down. It still needs a proof, and may be incorrect.</dd>
-					</div>
-					<div>
 						<dt>Blank</dt>
-						<dd>Nobody has recorded an answer yet.</dd>
+						<dd>Nobody has written a proof yet, whether or not the answer is easy.</dd>
 					</div>
 				</dl>
 				{meta && (
 					<p>
-						So far, {number(count("assertions"))} of {number(count("questions"))} questions have an answer, and {share(sure, count("assertions"))} of these answers are proved.
+						So far, {number(count("assertions"))} of {number(count("questions"))} questions have a proved answer, which is {share(count("assertions"), count("questions"))}.
 						They are about {count("algebras")} operations on {count("structures")} structures, and {count("properties")} properties.
 					</p>
 				)}

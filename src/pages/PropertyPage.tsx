@@ -28,7 +28,7 @@ export function PropertiesPage({ kind }: { kind: Kind }) {
 	const rows = useQuery<Listed>(
 		`SELECT p.id, p.slug, p.name, p.kind, ${ALIASES}, p.definition, p.variables,
 			(SELECT count(*) FROM assertion x WHERE x.property_id = p.id AND x.status = 'holds') AS holds,
-			(SELECT count(*) FROM assertion x WHERE x.property_id = p.id AND x.status IN ('fails', 'partial')) AS fails
+			(SELECT count(*) FROM assertion x WHERE x.property_id = p.id AND x.status = 'fails') AS fails
 		 FROM property p WHERE p.kind = ? ORDER BY p.id`, [kind]);
 	const { sorted, head } = useSorted(rows, COLUMNS);
 	if (!(kind in KINDS)) return <Missing what={`kind “${kind}”`} />;
@@ -68,7 +68,7 @@ function PropertyDetails({ p }: { p: Details }) {
 	const algebras = useQuery<Algebra & Assertion>(
 		`SELECT a.id, a.slug, a.symbol, a.kind, x.status, x.evidence, x.detail FROM assertion x JOIN algebra a ON a.id = x.algebra_id
 		 WHERE x.property_id = ? ORDER BY a.id`, [p.id]);
-	const groups: [string, string[]][] = [["Holds for", ["holds"]], ["Fails for", ["fails", "partial"]]];
+	const groups: [string, string[]][] = [["Holds for", ["holds"]], ["Fails for", ["fails"]]];
 	return (
 		<main>
 			<div className="title">

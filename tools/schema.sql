@@ -149,19 +149,17 @@ CREATE TABLE rule_property (
 CREATE TABLE assertion (
 	algebra_id  INTEGER NOT NULL REFERENCES algebra,
 	property_id INTEGER NOT NULL REFERENCES property,
-	-- 'partial' is a special case of 'fails': false in general, true on the part given by detail
-	status      TEXT NOT NULL CHECK (status IN ('holds', 'fails', 'partial', 'unknown', 'not-applicable')),
+	status      TEXT NOT NULL CHECK (status IN ('holds', 'fails', 'not-applicable')),
 	-- proved:   a prover has checked a proof of it
 	-- derived:  follows from proved ones by a rule
-	-- claimed:  typed into data/tables, without a checked proof
-	-- inferred: follows by a rule, from at least one claim
-	evidence    TEXT NOT NULL CHECK (evidence IN ('proved', 'derived', 'claimed', 'inferred')),
-	detail      TEXT,                    -- the neutral element, where it fails…
+	-- Nothing for 'not-applicable', which only says that the question makes no sense.
+	evidence    TEXT CHECK (evidence IN ('proved', 'derived')),
+	detail      TEXT,                    -- the neutral element, where it fails… from data/remarks.toml
 	PRIMARY KEY (algebra_id, property_id)
 ) WITHOUT ROWID;
 CREATE INDEX assertion_by_property ON assertion (property_id, status, evidence, algebra_id);
 
--- For derived and inferred assertions: the rule, and what it was applied to.
+-- For derived assertions: the rule, and what it was applied to.
 CREATE TABLE derivation (
 	algebra_id  INTEGER NOT NULL,
 	property_id INTEGER NOT NULL,

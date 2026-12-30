@@ -30,11 +30,11 @@ The Lean proofs use [Mathlib](https://github.com/leanprover-community/mathlib4).
 - `data/algebras.toml`: what each (structure, operation) is called in Lean, Rocq, Agda
 - `data/see_also.toml`: groups of similar structures, operations and properties
 - `data/rules.toml`: implications between properties, each proved in Lean
-- `data/tables/`: claims; PropertyTable.xlsx is the original, no longer read
+- `data/remarks.toml`: short remarks beside a proved fact, such as what its neutral element is
 - `proofs/`: one folder for each prover
 - `tools/`: schema.sql, build_db.py, check.py, scaffold.py
 - `src/`: the website source code
-- `ref/`: reference material and outdated/deprecated code
+- `ref/`: reference material and outdated/deprecated code. The tables that the first answers were typed into are in `ref/tables/`; nothing reads them any more
 
 The database is described in [tools/schema.sql](tools/schema.sql), and the reasons behind it in [ref/schema.md](ref/schema.md).
 
@@ -44,12 +44,10 @@ The database is described in [tools/schema.sql](tools/schema.sql), and the reaso
 |---|---|---|
 | A proof checked by Lean, Rocq or Agda | `proofs/lean`, `proofs/rocq`, `proofs/agda` | proved |
 | Whatever follows from proved facts | computed, using `data/rules.toml` | derived |
-| A cell typed into a table | `data/tables/*.tsv` | claimed |
-| Whatever would follow from claims | computed | inferred |
 
 Some operations are not defined everywhere: 1 ÷ 0, or 2 − 3 in ℕ. They are not “closed”. Two sides of an equation count as equal when both are defined and are the same, or when neither is defined. So − is not commutative on ℕ: 3 − 2 is 1, but 2 − 3 is nothing. An element that is said to exist, such as a neutral one, has to be defined with all the others. To avoid all this, use a set where the operation is total: division on ℝ* rather than ℝ.
 
-A proof always wins over a claim. When they disagree, `make db` lists the cell in [TODO.md](TODO.md), along with whatever else needs correcting or confirming.
+Nothing else counts: what has no proof is left empty. `make db` lists what needs confirming, such as unclear definitions, in [TODO.md](TODO.md).
 
 ## How to add a proof
 

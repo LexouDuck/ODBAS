@@ -1,6 +1,5 @@
 # Operations and relations, as [kind.slug]. An operation is abstract here ("addition");
 # what it means on a given structure is an algebra, see algebras.toml.
-# only_on settles which operation a symbol stands for when two share it.
 
 [endorelation.empty]
 symbol = "∅"
@@ -211,14 +210,12 @@ name = "Ultraparallel"
 aliases = ["Hyperparallel", "Divergently parallel"]
 description = "The two lines meet neither inside of the hyperbolic plane nor at infinity: they get further and further apart on both sides. Two different lines have a common perpendicular exactly in that case."
 wikipedia = "Ultraparallel theorem"
-only_on = ["plane-hyperbolic", "plane-hyperbolic-oriented"]
 
 [endorelation.not-ultraparallel]
 symbol = "∦"
 name = "Not ultraparallel"
 aliases = ["Not hyperparallel"]
 description = "The two lines meet, inside of the plane or at infinity, or are the same line."
-only_on = ["plane-hyperbolic", "plane-hyperbolic-oriented"]
 
 [endorelation.perpendicular]
 symbol = "∟"
@@ -543,7 +540,6 @@ name = "Bitwise XOR"
 aliases = ["Nim-sum"]
 description = "Writes both numbers in base 2, and compares them digit by digit: 1 where they differ, 0 where they are the same. So 5 ⊕ 3 is 101 ⊕ 011 = 110, which is 6. Whoever leaves piles with a sum of 0 wins the game of Nim."
 wikipedia = "Nim"
-only_on = ["nat"]
 
 [binary.iff]
 symbol = "⇔"
@@ -650,14 +646,12 @@ symbol = "×"
 name = "Cartesian product"
 description = "The pairs made of an element of a and an element of b."
 wikipedia = "Cartesian product"
-only_on = ["set", "relation"]
 
 [binary.relational-division]
 symbol = "÷"
 name = "Relational division"
 description = "The rows that are in a together with every row of b: from the table of who can play what, and a list of instruments, those who can play them all. SQL has no word for it."
 wikipedia = "Relational algebra"
-only_on = ["relation"]
 
 [binary.natural-join]
 symbol = "⋈"
@@ -800,14 +794,12 @@ symbol = "∧"
 name = "Meet"
 aliases = ["Infimum"]
 description = "The greatest element that is below both, for some order. A set where any two elements have one, and a join too, is a lattice."
-only_on = ["rat", "real", "complex"]
 
 [binary.join]
 symbol = "∨"
 name = "Join"
 aliases = ["Supremum"]
 description = "The least element that is above both, for some order. A set where any two elements have one, and a meet too, is a lattice."
-only_on = ["rat", "real", "complex"]
 
 [binary.concat]
 symbol = "&"

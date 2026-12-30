@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "../db";
-import { ALIASES, EVIDENCE, LANGUAGE, sourceUrl, STATUS, type Assertion, type Evidence, type Kind, type Language, type Status } from "../model";
+import { ALIASES, EVIDENCE, LANGUAGE, sourceUrl, STATUS, type Assertion, type Kind, type Language, type Status } from "../model";
 import { href } from "../router";
 import { SeeAlsoAlgebra } from "../seealso";
 import { algebraHref, AlgebraLink, Code, Definition, Loading, Mark, Missing, PartialOperation, PropertyLink, Rule, Sym } from "../ui";
@@ -37,7 +37,6 @@ interface Premise {
 	slug: string;
 	name: string;
 	status: Status;
-	evidence: Evidence;
 }
 
 const STATE = {
@@ -56,7 +55,7 @@ function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) 
 	return (
 		<details className={`proof ${proof.state}`} open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
 			<summary>
-				<Mark status={proof.verdict} evidence={proof.state === "checked" ? "proved" : "claimed"} />
+				<Mark status={proof.verdict} />
 				<strong>{LANGUAGE[proof.language]}</strong> <span>{STATE[proof.state]}</span>
 			</summary>
 			{open && <Source {...proof} />}
@@ -74,7 +73,7 @@ export function AssertionPage({ algebra, property }: { algebra: string; property
 	const heads = useQuery<Head>(
 		`SELECT a.id AS algebra_id, p.id AS property_id, a.symbol, a.kind, p.name, ${ALIASES}, p.definition, p.variables, p.context, p.note, s.symbol AS structure, a.parameters,
 			x.status, x.evidence, x.detail,
-			EXISTS (SELECT 1 FROM assertion y JOIN property c ON c.id = y.property_id AND c.kind = a.kind AND c.kind IN ('unary', 'binary') AND c.slug = 'closed' WHERE y.algebra_id = a.id AND y.status IN ('fails', 'partial')) AS partial
+			EXISTS (SELECT 1 FROM assertion y JOIN property c ON c.id = y.property_id AND c.kind = a.kind AND c.kind IN ('unary', 'binary') AND c.slug = 'closed' WHERE y.algebra_id = a.id AND y.status = 'fails') AS partial
 		 FROM algebra a JOIN structure s ON s.id = a.structure_id JOIN property p ON p.kind = ? AND p.slug = ? LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
 		 WHERE a.slug = ?`, [kind, property, algebra]);
 	const operations = useQuery<{ symbol: string }>(
@@ -93,7 +92,7 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 	const rules = useQuery<{ kind: Kind; text: string; origin: string; path: string | null; line: number | null }>(
 		"SELECT r.kind, r.text, r.origin, r.path, r.line FROM derivation d JOIN rule r ON r.id = d.rule_id WHERE d.algebra_id = ? AND d.property_id = ?", key);
 	const premises = useQuery<Premise>(
-		`SELECT a.slug AS algebra, a.symbol, p.slug, p.name, x.status, x.evidence FROM derivation_premise d
+		`SELECT a.slug AS algebra, a.symbol, p.slug, p.name, x.status FROM derivation_premise d
 		 JOIN algebra a ON a.id = d.premise_algebra_id JOIN property p ON p.id = d.premise_property_id
 		 JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id WHERE d.algebra_id = ? AND d.property_id = ?`, key);
 	return (
@@ -102,7 +101,7 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 				<h1><AlgebraLink slug={algebra} symbol={head.symbol} /> <PropertyLink kind={head.kind} slug={property} name={head.name} /></h1>
 				{head.aliases && <p className="hint">Other names: {head.aliases}</p>}
 				<p className="answer">
-					<Mark status={head.status} evidence={head.evidence} />
+					<Mark status={head.status} />
 					{head.status ? <strong>{STATUS[head.status]}</strong> : <strong>Not known yet</strong>}
 					{head.detail && <Sym>{head.detail}</Sym>}
 				</p>

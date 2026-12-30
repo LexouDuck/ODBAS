@@ -3,7 +3,7 @@
 
 	tools/build_db.py public/odbas.db
 
-Also writes TODO.md: the claims that contradict a proof or each other, and what needs confirming.
+Also writes TODO.md: what needs confirming.
 The same input always gives the same file, byte for byte.
 """
 from __future__ import annotations
@@ -264,41 +264,15 @@ def build(target: Path) -> None:
 	if broken:
 		rule, algebra, _ = broken[0]
 		raise DataError(f"{algebra}: the proofs contradict the rule {rule.text!r}. Do all languages define the properties alike?")
-	certain = dict(deduction.truth)
-
-	# 2. The claims that do not contradict it, and what follows from those.
-	conflicts = []
-	claims = {(c.algebra, c.property): c for c in catalogue.claims}
-	accepted: dict[Fact, bool] = {}
-	for fact, claim in claims.items():
-		if claim.status not in ("holds", "fails", "partial"):
-			continue
-		value = claim.status == "holds"
-		if fact not in certain:
-			accepted[fact] = value
-		elif certain[fact] is not value:
-			how = "a checked proof" if fact in facts else f"the rule “{deduction.why[fact][0].text}”, from checked proofs"
-			conflicts.append((fact, "disproved", claim, None, f"It {SIGN[certain[fact]]}, by {how}."))
-	for rule, algebra, involved in deduction.learn(accepted):
-		names = ", ".join(f"{p} {SIGN[deduction.truth[(a, p)]]}" + (f" on {a}" if a != algebra else "") for a, p in involved)
-		fact = next((f for f in involved if f in accepted and f in claims), involved[0])
-		conflicts.append((fact, "inconsistent", claims.get(fact), rule, f"These cannot all be true: {names}."))
-
-	assertions = {}
-	for fact, value in deduction.truth.items():
-		evidence = "proved" if fact in facts else "derived" if fact in certain else "claimed" if fact in accepted else "inferred"
-		claim = claims.get(fact)
-		agrees = claim is not None and claim.status in ("holds", "fails", "partial") and (claim.status == "holds") is value
-		status = "partial" if agrees and claim.status == "partial" else SIGN[value]
-		assertions[fact] = (status, evidence, claim.detail if agrees else None)
-	for fact, claim in claims.items():
-		if fact not in assertions:
-			assertions[fact] = (claim.status, "claimed", claim.detail)
+	assertions: dict[Fact, tuple] = {fact: (SIGN[value], "proved" if fact in facts else "derived", catalogue.remarks.get(fact))
+		for fact, value in deduction.truth.items()}
+	for algebra, prop in catalogue.remarks.keys() - assertions.keys():
+		raise DataError(f"data/remarks.toml: nothing is proved about {algebra} being {prop}")
 	for algebra, entry in catalogue.algebras.items():
 		for key in catalogue.properties:
 			kind, prop = key.split("/")
 			if kind == entry["kind"] and not makes_sense(catalogue, algebra, prop):
-				assertions[(algebra, prop)] = ("not-applicable", "claimed", None)
+				assertions[(algebra, prop)] = ("not-applicable", None, None)
 
 	target.parent.mkdir(parents=True, exist_ok=True)
 	target.unlink(missing_ok=True)
@@ -339,7 +313,7 @@ def build(target: Path) -> None:
 			for position, other in enumerate(others, 1):
 				insert("see_also", {"type": kind, "id": numbers[key], "position": position, "other_id": numbers[other]})
 	order = {kind: i for i, kind in enumerate(KINDS)}
-	ranked = sorted(catalogue.algebras, key=lambda k: (order[k.split("/")[0]], structure_id[k.split("/")[1]]))
+	ranked = sorted(catalogue.algebras, key=lambda k: (order[k.split("/")[0]], structure_id[k.split("/")[1]], [operation_id[o] for o in catalogue.algebras[k]["operations"]]))
 	for number, key in enumerate(ranked, 1):
 		entry = catalogue.algebras[key]
 		algebra_id[key] = number
@@ -376,7 +350,7 @@ def build(target: Path) -> None:
 		status, evidence, detail = assertions[fact]
 		a, p = ids(fact)
 		insert("assertion", {"algebra_id": a, "property_id": p, "status": status, "evidence": evidence, "detail": detail})
-	explained = [f for f in assertions if assertions[f][1] in ("derived", "inferred")]
+	explained = [f for f in assertions if assertions[f][1] == "derived"]
 	for fact in sorted(explained, key=ids):
 		rule, premises = deduction.why[fact]
 		a, p = ids(fact)
@@ -412,9 +386,10 @@ def build(target: Path) -> None:
 
 	possible = sum(1 for a in catalogue.algebras for p in catalogue.properties if p.split("/")[0] == a.split("/")[0])
 	evidence = Counter(e for _, e, _ in assertions.values())
+	statuses = Counter(s for s, _, _ in assertions.values())
 	counts = {"structures": len(structure_id), "operations": len(operation_id), "properties": len(property_id), "algebras": len(algebra_id),
-		"assertions": len(assertions), "questions": possible,
-		**{name: evidence[name] for name in ("proved", "derived", "claimed", "inferred")}}
+		"assertions": len(assertions) - statuses["not-applicable"],
+		**{name: evidence[name] for name in ("proved", "derived")}, "questions": possible - statuses["not-applicable"]}
 	for key, value in {"commit": git("rev-parse", "HEAD").strip(), **counts}.items():
 		db.execute("INSERT INTO meta VALUES (?, ?)", (key, str(value)))
 	db.commit()
@@ -429,30 +404,18 @@ def build(target: Path) -> None:
 	print(", ".join(f"{value} {name}" for name, value in counts.items()))
 	missing = {"lean", "rocq", "agda"} - {p["language"] for p in checked}
 	if missing:
-		# without them, fewer claims are known to be wrong
-		print(f"warning: no checked {', '.join(sorted(missing))} proofs; run `make proofs` first. TODO.md is left as it was.", file=sys.stderr)
-	else:
-		conflicts.sort(key=lambda c: (c[1], ids(c[0])))
-		(ROOT / "TODO.md").write_text(todo_list(catalogue, conflicts), encoding="utf-8")
-	print(f"{len(conflicts)} cells to correct" + (": see TODO.md" if conflicts and not missing else ""))
+		print(f"warning: no checked {', '.join(sorted(missing))} proofs; run `make proofs` first", file=sys.stderr)
+	(ROOT / "TODO.md").write_text(todo_list(catalogue), encoding="utf-8")
 
 
-def todo_list(catalogue: Catalogue, conflicts: list) -> str:
-	lines = ["# To do", "", "What is wrong or doubtful in the data. This file is written by `make db`: do not edit it, but what it is about.", ""]
-
-	def table(title: str, about: str, head: list[str], rows: list[list[str]]) -> None:
-		if rows:
-			escape = lambda text: text.replace("|", "\\|").replace("\n", " ")
-			lines.extend([f"## {title}", "", about, "", f"| {' | '.join(head)} |", "|---" * len(head) + "|",
-				*(f"| {' | '.join(map(escape, row))} |" for row in rows), ""])
-
-	for title, kind in (("Contradicted by a proof", "disproved"), ("Contradicting each other", "inconsistent")):
-		table(title, "Cells of `data/tables/` that cannot be right.", ["Algebra", "Property", "Cell", "Why"],
-			[[algebra, prop, claim.raw if claim else "", explanation + (f" ({rule.text})" if rule else "")]
-				for (algebra, prop), found, claim, rule, explanation in conflicts if found == kind])
+def todo_list(catalogue: Catalogue) -> str:
+	lines = ["# To do", "", "What is doubtful in the data. This file is written by `make db`: do not edit it, but what it is about.", ""]
+	escape = lambda text: text.replace("|", "\\|").replace("\n", " ")
 	for file, entries in (("structures", catalogue.structures), ("operations", catalogue.operations), ("properties", catalogue.properties)):
-		table(f"To confirm: {file}", f"The `todo` fields of `data/{file}.toml`.", ["Entry", "", "Question"],
-			[[f"`{key}`", entry.get("symbol", entry["name"]), entry["todo"]] for key, entry in entries.items() if "todo" in entry])
+		rows = [[f"`{key}`", entry.get("symbol", entry["name"]), entry["todo"]] for key, entry in entries.items() if "todo" in entry]
+		if rows:
+			lines.extend([f"## To confirm: {file}", "", f"The `todo` fields of `data/{file}.toml`.", "", "| Entry |  | Question |", "|---|---|---|",
+				*(f"| {' | '.join(map(escape, row))} |" for row in rows), ""])
 	return "\n".join(lines)
 
 

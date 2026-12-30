@@ -1,21 +1,16 @@
 import { Children, Component, useEffect, useMemo, useState, type ReactNode } from "react";
 import { formulate } from "./formulation";
 import { parse, plain, type Part } from "./notation";
-import { ALIASES, EVIDENCE, KINDS, partOf, STATUS, wikipediaUrl, type Assertion, type Evidence, type Kind, type Language, type Status } from "./model";
+import { ALIASES, EVIDENCE, KINDS, partOf, STATUS, wikipediaUrl, type Evidence, type Kind, type Language, type Status } from "./model";
 import { useQuery } from "./db";
 import { href } from "./router";
 
-/** The sign for a fact. Its shape says what is true, its weight how well that is known:
- *  solid for proved or derived, outlined for claimed or inferred. */
-export function Mark({ status, evidence }: { status?: Status; evidence?: Evidence }) {
-	const sure = evidence === "proved" || evidence === "derived";
-	const label = status ? `${STATUS[status]}, ${evidence}` : "not known";
+/** The sign for a fact. */
+export function Mark({ status }: { status?: Status | null }) {
 	return (
-		<svg className={`mark ${status ?? "none"} ${sure ? "sure" : "unsure"}`} viewBox="0 0 16 16" role="img" aria-label={label}>
-			{status === "holds" && <circle cx="8" cy="8" r={sure ? 5.5 : 4.75} />}
+		<svg className={`mark ${status ?? "none"}`} viewBox="0 0 16 16" role="img" aria-label={status ? STATUS[status] : "not known"}>
+			{status === "holds" && <circle cx="8" cy="8" r={5.5} />}
 			{status === "fails" && <path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" />}
-			{status === "partial" && <path d="M2.5 9.5C5 5 7 7 8 8S11 11 13.5 6.5" />}
-			{status === "unknown" && <path d="M5.5 6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-.9.7-.9 1.5M8 12.4v.2" />}
 			{status === "not-applicable" && <path d="M4 8H12" />}
 		</svg>
 	);
@@ -60,7 +55,7 @@ export function PartialOperation({ symbol }: { symbol: string }) {
 	return <p><Sym>{symbol}</Sym> is not defined everywhere. Two sides of an equation count as equal when both are defined and are the same, or when neither is defined.</p>;
 }
 
-export function EvidenceTag({ evidence }: { evidence: Assertion["evidence"] }) {
+export function EvidenceTag({ evidence }: { evidence: Evidence }) {
 	return <span className={`evidence ${evidence}`} title={EVIDENCE[evidence].meaning}>{EVIDENCE[evidence].name}</span>;
 }
 
