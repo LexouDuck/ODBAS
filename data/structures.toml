@@ -171,72 +171,6 @@ cardinality_class = "continuum"
 wikipedia = "Sedenion"
 lean_imports = ["Odbas.Octonions"]
 
-[plane]
-symbol = "ℒ(ℝ²)"
-name = "Lines of the Euclidean plane"
-notations = ["AGr₁(ℝ²)"]
-kind = "set"
-description = "The straight lines of the flat plane of school geometry. For each line, exactly one parallel goes through each point outside of it. The lines have no direction: from A to B is the same line as from B to A."
-lean_imports = ["Odbas.LineFacts"]
-cardinality = "2^{ℵ₀}"
-cardinality_class = "continuum"
-wikipedia = "Euclidean plane"
-
-[plane-oriented]
-symbol = "ℒ⁺(ℝ²)"
-name = "Oriented lines of the Euclidean plane"
-notations = ["AGr₁⁺(ℝ²)"]
-wikipedia = "Euclidean plane"
-description = "The straight lines of the plane, each with a direction: the same line, travelled the other way, is another element. Two lines without a direction make both an acute and an obtuse angle where they cross. With one, the angle between them is that between their directions, from 0° to 180°."
-cardinality = "2^{ℵ₀}"
-cardinality_class = "continuum"
-kind = "set"
-lean_imports = ["Odbas.LineFacts"]
-
-[plane-elliptic]
-symbol = "ℒ(ℝP²)"
-name = "Lines of the elliptic plane"
-notations = ["Gr₂(ℝ³)"]
-kind = "set"
-description = "The lines of a plane where any two of them meet, so there are no parallels: the great circles of a sphere, on which each point is made one with the opposite point."
-lean_imports = ["Odbas.LineFacts"]
-cardinality = "2^{ℵ₀}"
-cardinality_class = "continuum"
-wikipedia = "Elliptic geometry"
-
-[plane-elliptic-oriented]
-symbol = "ℒ⁺(ℝP²)"
-name = "Oriented lines of the elliptic plane"
-notations = ["Gr₂⁺(ℝ³)"]
-wikipedia = "Elliptic geometry"
-description = "The lines of the elliptic plane, each with a direction: great circles of a sphere, travelled one way or the other."
-cardinality = "2^{ℵ₀}"
-cardinality_class = "continuum"
-kind = "set"
-lean_imports = ["Odbas.LineFacts"]
-
-[plane-hyperbolic]
-symbol = "ℒ(H²)"
-name = "Lines of the hyperbolic plane"
-notations = ["ℒ(ℍ²)"]
-kind = "set"
-description = "The lines of a plane curved like a saddle, where infinitely many lines go through each point outside of a line without ever meeting it. Drawn inside of a disc, they are arcs that meet its edge at right angles, and two lines may meet inside, on the edge, or not at all."
-lean_imports = ["Odbas.LineFacts"]
-cardinality = "2^{ℵ₀}"
-cardinality_class = "continuum"
-wikipedia = "Hyperbolic geometry"
-
-[plane-hyperbolic-oriented]
-symbol = "ℒ⁺(H²)"
-name = "Oriented lines of the hyperbolic plane"
-notations = ["ℒ⁺(ℍ²)"]
-wikipedia = "Hyperbolic geometry"
-description = "The lines of the hyperbolic plane, each with a direction: the same line, travelled the other way, is another element. This makes it possible to tell an acute angle from an obtuse one."
-cardinality = "2^{ℵ₀}"
-cardinality_class = "continuum"
-kind = "set"
-lean_imports = ["Odbas.LineFacts"]
-
 [interval-01]
 symbol = "[0;1]"
 name = "Unit interval"
@@ -385,6 +319,72 @@ parameters = ["p prime"]
 lean_parameters = "(p : ℕ) [Fact p.Prime]"
 wikipedia = "P-adic number"
 lean_imports = ["Mathlib.NumberTheory.Padics.PadicNumbers"]
+
+[plane]
+symbol = "ℒ(ℝ²)"
+name = "Lines of the Euclidean plane"
+notations = ["AGr₁(ℝ²)"]
+kind = "set"
+description = "The straight lines of the flat plane of school geometry. For each line, exactly one parallel goes through each point outside of it. The lines have no direction: from A to B is the same line as from B to A."
+lean_imports = ["Odbas.LineFacts"]
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Euclidean plane"
+
+[plane-oriented]
+symbol = "ℒ⁺(ℝ²)"
+name = "Oriented lines of the Euclidean plane"
+notations = ["AGr₁⁺(ℝ²)"]
+wikipedia = "Euclidean plane"
+description = "The straight lines of the plane, each with a direction: the same line, travelled the other way, is another element. Two lines without a direction make both an acute and an obtuse angle where they cross. With one, the angle between them is that between their directions, from 0° to 180°."
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+kind = "set"
+lean_imports = ["Odbas.LineFacts"]
+
+[plane-elliptic]
+symbol = "ℒ(ℝP²)"
+name = "Lines of the elliptic plane"
+notations = ["Gr₂(ℝ³)"]
+kind = "set"
+description = "The lines of a plane where any two of them meet, so there are no parallels: the great circles of a sphere, on which each point is made one with the opposite point."
+lean_imports = ["Odbas.LineFacts"]
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Elliptic geometry"
+
+[plane-elliptic-oriented]
+symbol = "ℒ⁺(ℝP²)"
+name = "Oriented lines of the elliptic plane"
+notations = ["Gr₂⁺(ℝ³)"]
+wikipedia = "Elliptic geometry"
+description = "The lines of the elliptic plane, each with a direction: great circles of a sphere, travelled one way or the other."
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+kind = "set"
+lean_imports = ["Odbas.LineFacts"]
+
+[plane-hyperbolic]
+symbol = "ℒ(H²)"
+name = "Lines of the hyperbolic plane"
+notations = ["ℒ(ℍ²)"]
+kind = "set"
+description = "The lines of a plane curved like a saddle, where infinitely many lines go through each point outside of a line without ever meeting it. Drawn inside of a disc, they are arcs that meet its edge at right angles, and two lines may meet inside, on the edge, or not at all."
+lean_imports = ["Odbas.LineFacts"]
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Hyperbolic geometry"
+
+[plane-hyperbolic-oriented]
+symbol = "ℒ⁺(H²)"
+name = "Oriented lines of the hyperbolic plane"
+notations = ["ℒ⁺(ℍ²)"]
+wikipedia = "Hyperbolic geometry"
+description = "The lines of the hyperbolic plane, each with a direction: the same line, travelled the other way, is another element. This makes it possible to tell an acute angle from an obtuse one."
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+kind = "set"
+lean_imports = ["Odbas.LineFacts"]
 
 [symmetric]
 symbol = "Sₙ"
