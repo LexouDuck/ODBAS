@@ -543,6 +543,12 @@ name = "Weierstrass's function"
 description = "cos(πx) + cos(13πx)/2 + cos(13²πx)/4 + … It is continuous, and has no slope anywhere: however near one looks, it is as rough."
 wikipedia = "Weierstrass function"
 
+[unary.flat]
+symbol = "e^{−1/…²}"
+name = "Flat function"
+description = "e^{−1/x²}, and 0 at 0. All its derivatives are 0 at 0, as if it was constant there, so that no power series gives its values."
+wikipedia = "Flat function"
+
 [unary.re]
 symbol = "re"
 name = "Real part"

@@ -58,6 +58,7 @@ const CURVES: Record<string, (x: number) => number> = {
 	arsinh: Math.asinh,
 	arcosh: Math.acosh,
 	artanh: Math.atanh,
+	flat: (x) => Math.exp(-1 / x ** 2),
 };
 
 /** Those that are first seen from closer than the others, as they are small: the pixels that there are to 1. */

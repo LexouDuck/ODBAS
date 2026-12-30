@@ -249,6 +249,9 @@ periodic = "1"
 has-fixed-point = "2, and others"
 periodic = "2"
 
+["unary/real/flat"]
+has-fixed-point = "0"
+
 ["unary/complex/sinh"]
 periodic = "2πi"
 
