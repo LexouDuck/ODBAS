@@ -36,7 +36,7 @@ const CURVES: Record<string, (x: number) => number> = {
 	erf,
 	floor: Math.floor,
 	ceil: Math.ceil,
-	round: Math.round,
+	round: (x) => Math.sign(x) * Math.round(Math.abs(x)),
 	trunc: Math.trunc,
 	frac: (x) => x - Math.floor(x),
 	sin: Math.sin,

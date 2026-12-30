@@ -1084,8 +1084,8 @@ lean = "(fun x : ℚ => (⌊x⌋ : ℚ))"
 lean = "(fun x : ℚ => (⌈x⌉ : ℚ))"
 
 ["unary/rat/round"]
-lean = "(fun x : ℚ => (round x : ℚ))"
-note = "A number halfway between two integers is rounded up here, so that round(−0.5) is 0. Other conventions have other properties: rounding away from 0 would be odd."
+lean = "(fun x : ℚ => (Odbas.Functions.nearest x : ℚ))"
+note = "A number halfway between two integers is rounded away from 0 here, so that round(−x) is −round(x). When halves are rounded up instead, round(−0.5) is 0 and the function is not odd."
 
 ["unary/rat/trunc"]
 lean = "(fun x : ℚ => if 0 ≤ x then (⌊x⌋ : ℚ) else (⌈x⌉ : ℚ))"
@@ -1106,8 +1106,8 @@ lean = "(fun x : ℝ => (⌊x⌋ : ℝ))"
 lean = "(fun x : ℝ => (⌈x⌉ : ℝ))"
 
 ["unary/real/round"]
-lean = "(fun x : ℝ => (round x : ℝ))"
-note = "A number halfway between two integers is rounded up here, so that round(−0.5) is 0. Other conventions have other properties: rounding away from 0 would be odd."
+lean = "(fun x : ℝ => (Odbas.Functions.nearest x : ℝ))"
+note = "A number halfway between two integers is rounded away from 0 here, so that round(−x) is −round(x). When halves are rounded up instead, round(−0.5) is 0 and the function is not odd."
 
 ["unary/real/trunc"]
 lean = "(fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ))"
