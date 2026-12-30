@@ -1578,3 +1578,37 @@ cayley_table = [
 
 ["unary/n5/id"]
 lean = "(id : Odbas.Pentagon → Odbas.Pentagon)"
+
+# The subsets of a set
+
+["binary/powerset/union"]
+lean = "((· ∪ ·) : Set X → Set X → Set X)"
+
+["binary/powerset/inter"]
+lean = "((· ∩ ·) : Set X → Set X → Set X)"
+
+["binary/powerset/diff"]
+lean = "((· \\ ·) : Set X → Set X → Set X)"
+
+["binary/powerset/symm-diff"]
+lean = "(symmDiff : Set X → Set X → Set X)"
+
+["pair/powerset/union-inter"]
+operations = ["union", "inter"]
+lean = "((· ∪ ·) : Set X → Set X → Set X) (· ∩ ·)"
+
+["pair/powerset/symm-diff-inter"]
+operations = ["symm-diff", "inter"]
+lean = "(symmDiff : Set X → Set X → Set X) (· ∩ ·)"
+
+["endorelation/powerset/subset"]
+lean = "((· ⊆ ·) : Set X → Set X → Prop)"
+
+["endorelation/powerset/ssubset"]
+lean = "((· ⊂ ·) : Set X → Set X → Prop)"
+
+["unary/powerset/compl"]
+lean = "((·ᶜ) : Set X → Set X)"
+
+["unary/powerset/id"]
+lean = "(id : Set X → Set X)"

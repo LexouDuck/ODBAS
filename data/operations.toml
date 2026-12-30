@@ -271,6 +271,12 @@ name = "Logical negation"
 description = "Turns true into false, and false into true."
 wikipedia = "Negation"
 
+[unary.compl]
+symbol = "…ᶜ"
+name = "Complement"
+description = "All the elements that are not in the subset. It only makes sense inside of a larger set, X."
+wikipedia = "Complement (set theory)"
+
 [unary.succ]
 symbol = "S"
 name = "Successor"

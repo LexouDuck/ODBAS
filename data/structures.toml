@@ -48,6 +48,18 @@ cardinality_class = "proper-class"
 wikipedia = "Class (set theory)"
 lean_imports = ["Mathlib.SetTheory.ZFC.Basic"]
 
+[powerset]
+symbol = "𝒫(X)"
+name = "Subsets of a set"
+aliases = ["Power set"]
+kind = "set"
+description = "All the subsets of a set X, from the empty one to X itself. With ∪, ∩ and the complement, it is the model of all Boolean algebras: a finite one is always the subsets of some set. With one element in X, there are two subsets, and they behave as false and true."
+cardinality = "2^{|X|}"
+parameters = ["set X"]
+lean_parameters = "(X : Type)"
+lean_imports = ["Mathlib.Data.Set.SymmDiff"]
+wikipedia = "Power set"
+
 [relation]
 symbol = "R"
 name = "Database relations"

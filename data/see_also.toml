@@ -8,6 +8,8 @@
 # A page about an operation on a structure combines the lists of both.
 
 structures = [
+	["set", "powerset"],
+	["bool", "powerset"],
 	["m3", "n5"],
 	["m3", "bool"],
 	["klein", "cyclic", "dihedral"],
@@ -52,6 +54,8 @@ structures = [
 ]
 
 operations = [
+	["unary/not", "unary/compl"],
+	["unary/compl", "binary/diff"],
 	["binary/xor", "binary/bit-xor"],
 	["endorelation/eq", "endorelation/ne"],
 	["endorelation/const-true", "endorelation/const-false", "endorelation/empty"],
