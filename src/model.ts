@@ -52,5 +52,5 @@ export interface Assertion { status: Status; evidence: Evidence; detail: string 
 
 export const REPOSITORY = "https://github.com/LexouDuck/ODBAS";
 export const sourceUrl = (path: string, line?: number | null, end?: number | null) =>
-	`${REPOSITORY}/blob/master/${path.split("/").map(encodeURIComponent).join("/")}${line ? `#L${line}${end && end > line ? `-L${end}` : ""}` : ""}`;
+	`${path.startsWith("https://") ? path : `${REPOSITORY}/blob/master/${path.split("/").map(encodeURIComponent).join("/")}`}${line ? `#L${line}${end && end > line ? `-L${end}` : ""}` : ""}`;
 export const wikipediaUrl = (title: string) => `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(" ", "_"))}`;

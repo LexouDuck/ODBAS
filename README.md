@@ -72,6 +72,8 @@ For a new algebra, first say which Lean expression it is in `data/algebras.toml`
 tools/scaffold.py --write binary/nat/max
 ```
 
+The site shows this expression, along with the definitions that it leads to: ours, or those of Lean and Mathlib. `make proofs` finds them.
+
 Rocq and Agda work the same way (`proofs/rocq/binary/nat/add.v`, `proofs/agda/binary/nat/add.agda`). Their property definitions, `Binary.v` and `Binary.agda`, only cover a few properties so far.
 
 Proofs on paper go in `/proofs/math/`, for example `/proofs/math/binary/bool/and.md`, one `## property: holds` (or `fails`) section each.

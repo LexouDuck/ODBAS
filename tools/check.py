@@ -20,6 +20,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import definitions
 from catalogue import PARTIAL, ROOT, Catalogue, DataError, load, parse_literal, part, pascal, snake
 
 PROOFS = ROOT / "proofs"
@@ -109,13 +110,17 @@ def lean_quantified(kind: str, body: str) -> str:
 	return f"∀ {{S : Type}} {LEAN_VARIABLES[kind][0]} {classes}, {body}".replace(" ,", ",")
 
 
+def lean_kind(catalogue: Catalogue, key: str) -> str:
+	"""Which Lean definitions its properties have."""
+	kind = pascal(key.split("/")[0])
+	return PARTIAL[kind] if catalogue.algebras[key].get("partial") else kind
+
+
 def lean_question(catalogue: Catalogue, key: str, prop: str) -> str:
 	"""What a proof about this algebra may state. With parameters, a property holds if it does
 	for all their values, and otherwise fails."""
 	algebra = catalogue.algebras[key]
-	kind = pascal(key.split("/")[0])
-	if algebra.get("partial"):
-		kind = PARTIAL[kind]
+	kind = lean_kind(catalogue, key)
 	statement = f"Odbas.{kind}.{pascal(prop)} {algebra['lean']}"
 	parameters = catalogue.lean_parameters(key)
 	if not parameters:
@@ -177,6 +182,10 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 			if entry.get(field) and re.search(rf"^abbrev {pascal(prop)}\b", defined, re.M) and kind in LEAN_VARIABLES:
 				body = f"{lean_literal(kind, (prop, True))} ↔ ({sign.join(lean_literal(kind, parse_literal(x)) for x in entry[field])})"
 				lines.append(f"example : {lean_quantified(kind, body)} := by intros; first | exact Iff.rfl | grind")
+	for key in files:
+		parameters = catalogue.lean_parameters(key)
+		lines.append(f'#odbas_define "{key}" : {f"fun {parameters} => " if parameters else ""}'
+			f"Odbas.Export.{lean_kind(catalogue, key)} {catalogue.algebras[key]['lean']}")
 	for key, algebra in catalogue.algebras.items():
 		if "truth_table" in algebra:
 			count = 1 if algebra["kind"] == "unary" else 2
@@ -191,8 +200,14 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 					lines.append(f"example : {algebra['lean']} {say(a)} {say(b)} {equals} {say(result)} := by decide")
 	scratch.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-	proofs, proved_rules = [], []
+	proofs, proved_rules, operations = [], [], {}
+	libraries = definitions.LeanLibraries()
 	for found in lean_output(scratch, errors):
+		if "definitions" in found:
+			# + and × on ℚ_[p] come from the same lines
+			known = {d["source"]: d for d in reversed(list(map(libraries.definition, found["definitions"]))) if d}
+			operations[found["algebra"]] = list(reversed(known.values()))
+			continue
 		path = top / (found["module"].replace(".", "/") + ".lean")
 		found |= {"path": path.relative_to(ROOT).as_posix(), "source": excerpt(path, found["line"], found["end_line"])}
 		if found["name"] in rules:
@@ -202,7 +217,7 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 		else:
 			found["algebra"], found["property"] = subject[found["name"]]
 			proofs.append(found)
-	return {"proofs": proofs, "rules": proved_rules}
+	return {"proofs": proofs, "rules": proved_rules, "definitions": operations}
 
 
 def lean_output(scratch: Path, errors: list[str]) -> list[dict]:
@@ -257,7 +272,15 @@ def check_rocq(catalogue: Catalogue, errors: list[str]) -> dict:
 	for part in log.split("ODBAS ")[1:]:
 		name, verdict = part.split()[:2]
 		proofs[name] |= {"verdict": verdict, "axioms": re.findall(r"^([\w.]+)\s*:", part.partition("Axioms:")[2], re.M)}
-	return {"proofs": list(proofs.values()), "rules": []}
+	operations = {}
+	for key in [key for key, algebra in catalogue.algebras.items() if "rocq" in algebra]:
+		scratch.write_text(f"{lines[0]}\nPrint {catalogue.algebras[key]['rocq']}.\n", encoding="utf-8")
+		code, log = run(["coqc", "-q", "-R", ".", "Odbas", str(scratch)], top)
+		if not code:
+			# "Nat.add = …", then its type, which is said already, and remarks after a blank line
+			source = re.split(r"\n\s+: |\n\n", log.strip())[0]
+			operations[key] = [{"name": catalogue.algebras[key]["rocq"], "used": False, "source": source}]
+	return {"proofs": list(proofs.values()), "rules": [], "definitions": operations}
 
 
 # ------------------------------------------------------------------ Agda
@@ -297,7 +320,17 @@ def check_agda(catalogue: Catalogue, errors: list[str]) -> dict:
 	if code:
 		errors.append(f"Agda refuses the proofs, or they do not prove what their name says:\n" + "\n".join(log.rstrip().split("\n")[-12:]))
 		return {"proofs": [], "rules": []}
-	return {"proofs": proofs, "rules": []}
+	built_in = Path(run(["agda", "--print-agda-dir"], top)[1].strip()) / "lib" / "prim" / "Agda" / "Builtin"
+	operations = {}
+	for key in [key for key, algebra in catalogue.algebras.items() if "agda" in algebra]:
+		name = catalogue.algebras[key]["agda"]
+		for path in (built_in / "Nat.agda", library / "Data" / "Nat" / "Base.agda", library / "Data" / "Bool" / "Base.agda"):
+			found = path.exists() and re.search(rf"^{re.escape(name)} : .*\n(?:.+\n?)*", path.read_text(encoding="utf-8"), re.M)
+			if found and key.split("/")[1] in path.as_posix().lower():
+				source = re.sub(r"\n?\{-#.*?#-\}", "", found[0].rstrip())
+				operations[key] = [{"name": name, "used": False, "source": source}]
+				break
+	return {"proofs": proofs, "rules": [], "definitions": operations}
 
 
 def main() -> int:

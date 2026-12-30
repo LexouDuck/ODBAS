@@ -21,6 +21,7 @@ from pathlib import Path
 from catalogue import KINDS, PARTIAL, ROOT, Catalogue, DataError, load, makes_sense, parse_literal, part, part_of, pascal, read_toml, see_also, snake, variables
 
 BUILD = ROOT / "build"
+LANGUAGES = ("lean", "rocq", "agda")
 Fact = tuple[str, str]  # (algebra, property)
 SIGN = {True: "holds", False: "fails"}
 
@@ -189,6 +190,12 @@ def read_checked() -> tuple[list[dict], dict[str, dict]]:
 	return proofs, rules
 
 
+def read_definitions() -> list[tuple[str, str, list[dict]]]:
+	"""(language, algebra, what its operations are), as tools/check.py found them."""
+	return [(path.stem, algebra, found) for path in sorted((BUILD / "proofs").glob("*.json"))
+		for algebra, found in json.loads(path.read_text(encoding="utf-8")).get("definitions", {}).items()]
+
+
 def read_written(catalogue: Catalogue) -> list[dict]:
 	"""proofs/math: one file per algebra, one section "## property: holds" per proof."""
 	proofs, keys = [], {snake(key): key for key in catalogue.algebras}
@@ -343,9 +350,19 @@ def build(target: Path) -> None:
 			**common(entry, "truth_table", "note")})
 		for position, operation in enumerate(entry["operations"], 1):
 			insert("algebra_operation", {"algebra_id": number, "position": position, "operation_id": operation_id[operation]})
-		for language in ("lean", "rocq", "agda"):
+		for language in LANGUAGES:
 			if language in entry:
 				insert("algebra_expression", {"algebra_id": number, "language": language, "expression": entry[language]})
+	definition_id: dict[tuple, int] = {}
+	for language, algebra, found in read_definitions():
+		for position, definition in enumerate(found, 1) if algebra in algebra_id else ():
+			same = (language, definition["name"], definition["source"])
+			if same not in definition_id:
+				definition_id[same] = len(definition_id) + 1
+				insert("definition", {"id": definition_id[same], "language": language,
+					**common(definition, "name", "source", "library", "path", "line", "end_line")})
+			insert("algebra_definition", {"algebra_id": algebra_id[algebra], "position": 100 * LANGUAGES.index(language) + position,
+				"definition_id": definition_id[same], "used": int(definition["used"])})
 	for key, language, source, path, partial in formal_definitions(catalogue):
 		insert("property_definition", {"property_id": property_id[key], "language": language, "source": source, "path": path, "partial": int(partial)})
 	for rule in rules:

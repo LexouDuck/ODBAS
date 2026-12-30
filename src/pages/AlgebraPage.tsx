@@ -1,5 +1,5 @@
 import { useQuery } from "../db";
-import { ALIASES, KINDS, LANGUAGE, type Assertion, type Kind, type Language, type Property } from "../model";
+import { ALIASES, KINDS, LANGUAGE, type Assertion, type Kind, type Language, type Property, sourceUrl } from "../model";
 import { href } from "../router";
 import { Curve } from "../curve";
 import { CayleyTable, Graph, TruthTable } from "../figure";
@@ -31,6 +31,52 @@ type Row = Property & Partial<Assertion> & {
 	composite: number;
 };
 
+interface Definition {
+	id: number;
+	language: Language;
+	source: string;
+	library: string | null;
+	path: string | null;
+	line: number | null;
+	end_line: number | null;
+	used: number;
+}
+
+function DefinitionItem({ definition: d }: { definition: Definition }) {
+	return (
+		<div className="written">
+			<Code source={d.source} language={d.language} />
+			{d.path && (
+				<p className="links">
+					<a href={sourceUrl(d.path, d.line, d.end_line)}>{d.library ? d.path.replace(/^.*?\/blob\/[^/]+\/(src\/)?/, "") : d.path}</a>
+					{d.library === "Lean" && <span>library of Lean</span>}
+				</p>
+			)}
+		</div>
+	);
+}
+
+/** What the operations are called in a proof language, and how they are defined there. */
+function InProofs({ language, expression, definitions }: { language: Language; expression: string; definitions: Definition[] }) {
+	// an expression such as "fun a b c => 0 ≤ c ∧ c < |b| ∧ …" is the definition already
+	const enough = expression.startsWith("(fun") && definitions.filter((d) => !d.used).length > 3;
+	const shown = enough ? [] : definitions.filter((d) => !d.used);
+	const used = definitions.filter((d) => !shown.includes(d));
+	return (
+		<div>
+			<h3>{LANGUAGE[language]}</h3>
+			<Code source={expression} language={language} />
+			{shown.map((d) => <DefinitionItem key={d.id} definition={d} />)}
+			{used.length > 0 && (
+				<details className="used">
+					<summary>What {shown.length > 1 ? "these definitions use" : "this definition uses"} <span className="count">{used.length}</span></summary>
+					{used.map((d) => <DefinitionItem key={d.id} definition={d} />)}
+				</details>
+			)}
+		</div>
+	);
+}
+
 const GROUPS: [string, (r: Row) => boolean][] = [
 	["Holds", (r) => r.status === "holds"],
 	["Fails", (r) => r.status === "fails" || r.status === "partial"],
@@ -47,11 +93,14 @@ export function AlgebraPage({ slug }: { slug: string }) {
 		 JOIN operation o ON o.id = ao.operation_id WHERE a.slug = ? ORDER BY ao.position`, [slug]);
 	const expressions = useQuery<{ language: Language; expression: string }>(
 		"SELECT e.language, e.expression FROM algebra a JOIN algebra_expression e ON e.algebra_id = a.id WHERE a.slug = ? ORDER BY e.language = 'lean' DESC, e.language", [slug]);
+	const definitions = useQuery<Definition>(
+		`SELECT d.id, d.language, d.source, d.library, d.path, d.line, d.end_line, x.used FROM algebra a JOIN algebra_definition x ON x.algebra_id = a.id
+		 JOIN definition d ON d.id = x.definition_id WHERE a.slug = ? ORDER BY x.position`, [slug]);
 	const rows = useQuery<Row>(
 		`SELECT p.id, p.slug, p.name, p.kind, ${ALIASES}, p.composite, x.status, x.evidence, x.detail
 		 FROM algebra a JOIN property p ON p.kind = a.kind LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
 		 WHERE a.slug = ? ORDER BY p.composite DESC, CASE WHEN p.composite THEN -p.id ELSE p.id END`, [slug]);
-	if (!heads || !operations || !rows || !expressions) return <main><Loading /></main>;
+	if (!heads || !operations || !rows || !expressions || !definitions) return <main><Loading /></main>;
 	const head = heads[0];
 	if (!head) return <Missing what={`algebra “${slug}”`} />;
 	return (
@@ -99,7 +148,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 			{expressions.length > 0 && (
 				<section>
 					<h2>In proofs</h2>
-					{expressions.map((e) => <div key={e.language}><h3>{LANGUAGE[e.language]}</h3><Code source={e.expression} language={e.language} /></div>)}
+					{expressions.map((e) => <InProofs key={e.language} {...e} definitions={definitions.filter((d) => d.language === e.language)} />)}
 				</section>
 			)}
 			<SeeAlsoAlgebra slug={slug} structure={head.structure_symbol} />

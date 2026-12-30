@@ -9,6 +9,7 @@ from pathlib import Path
 
 import build_db
 import catalogue
+import definitions
 from catalogue import Catalogue, DataError
 
 
@@ -121,6 +122,28 @@ class Definitions(unittest.TestCase):
 				expected = len(first[1].split()) if first else 0
 				found = catalogue.variables(entry)
 				self.assertEqual(len(found.split()), expected, f"{key}: {entry.get('definition')!r} has {found!r}")
+
+
+class DefinitionsInLean(unittest.TestCase):
+	def test_only_what_matters(self):
+		self.assertEqual(definitions.tidy("""/-- The sum.
+
+Implemented in C. -/
+/- Do not touch. -/
+@[extern "lean_add", to_additive /-- as in l[0] -/]
+protected def add : (@& Nat) → @& Nat → Nat
+  | a, 0 => a"""), "/-- The sum. -/\ndef add : Nat → Nat → Nat\n  | a, 0 => a")
+
+	def test_fields_of_an_instance(self):
+		ring = "instance : Ring A where\n  add a b :=\n    a\n  mul a b := b\n  add_comm := by simp"
+		self.assertEqual(definitions.tidy(ring, ["add"]), "instance : Ring A where\n  add a b :=\n    a\n  -- …")
+		self.assertEqual(definitions.tidy(ring, ["lt"]), ring)
+
+	def test_made_by_lean(self):
+		lines = ["", "@[to_additive]", "def mul := 1", "", "def P := 2", "deriving Add, Mul"]
+		self.assertEqual(definitions.declaration(lines, 2, 2), (2, 3))
+		self.assertEqual(definitions.declaration(lines, 6, 6), (5, 6))
+		self.assertEqual(definitions.declaration(lines, 5, 5), (5, 5))
 
 
 class Repository(unittest.TestCase):

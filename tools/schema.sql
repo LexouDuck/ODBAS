@@ -67,6 +67,25 @@ CREATE TABLE algebra_expression (
 	PRIMARY KEY (algebra_id, language)
 ) WITHOUT ROWID;
 
+-- The definitions behind it: ours, or those of the library of the language.
+CREATE TABLE definition (
+	id       INTEGER PRIMARY KEY,
+	language TEXT NOT NULL,
+	name     TEXT NOT NULL,              -- "Nat.gcd"
+	source   TEXT NOT NULL,
+	library  TEXT,                       -- "Mathlib", or nothing when it is one of ours
+	path     TEXT,                       -- in this repository, or an address
+	line     INTEGER,
+	end_line INTEGER
+);
+CREATE TABLE algebra_definition (
+	algebra_id    INTEGER NOT NULL REFERENCES algebra,
+	position      INTEGER NOT NULL,
+	definition_id INTEGER NOT NULL REFERENCES definition,
+	used          INTEGER NOT NULL,      -- 1: not in the expression, but in one of the definitions above
+	PRIMARY KEY (algebra_id, position)
+) WITHOUT ROWID;
+
 CREATE TABLE property (
 	id          INTEGER PRIMARY KEY,
 	kind        TEXT NOT NULL CHECK (kind IN ('endorelation', 'unary', 'binary', 'nary', 'pair', 'operation-order', 'pair-order')),
