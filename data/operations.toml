@@ -400,6 +400,26 @@ name = "Natural logarithm"
 description = "The inverse of the exponential, defined for positive numbers. It turns products into sums: ln(a × b) = ln(a) + ln(b)."
 wikipedia = "Natural logarithm"
 
+[unary.exp2]
+symbol = "2^{…}"
+name = "Power of 2"
+description = "How many there are after doubling a times, starting with 1. It turns sums into products."
+wikipedia = "Power of two"
+
+[unary.log2]
+symbol = "log₂"
+name = "Logarithm in base 2"
+aliases = ["Binary logarithm"]
+description = "The exponent that 2 needs to give a number: log₂(8) = 3. It is how many times the number can be halved until it is 1."
+wikipedia = "Binary logarithm"
+
+[unary.log10]
+symbol = "log₁₀"
+name = "Logarithm in base 10"
+aliases = ["Common logarithm"]
+description = "The exponent that 10 needs to give a number: log₁₀(1000) = 3. It is a little less than the number of digits."
+wikipedia = "Common logarithm"
+
 [unary.erf]
 symbol = "erf"
 name = "Error function"

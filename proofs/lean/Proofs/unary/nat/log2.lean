@@ -1,0 +1,76 @@
+import Odbas.ExactRoots
+import Odbas.Exponentials
+
+/-! (ℕ, log₂) -/
+
+namespace unary.nat.log2
+open Odbas
+
+private theorem e : Exponential (fun x a : ℕ => 2 ^ x = a) 2 := Exponential.nat le_rfl
+
+theorem well_defined : PartialUnary.WellDefined (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Exponential.Log.wellDefined e
+
+theorem anti_identity : PartialUnary.AntiIdentity (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Exponential.Log.antiIdentity e
+
+theorem injective : PartialUnary.Injective (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Exponential.Log.injective e
+
+theorem increasing : PartialUnary.Increasing (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Exponential.Log.increasing e
+
+theorem strictly_increasing :
+    PartialUnary.StrictlyIncreasing (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Exponential.Log.strictlyIncreasing e
+
+theorem identity : ¬ PartialUnary.Identity (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Exponential.Log.not_identity e
+
+theorem has_fixed_point : ¬ PartialUnary.HasFixedPoint (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Exponential.Log.not_hasFixedPoint e
+
+theorem involutive : ¬ PartialUnary.Involutive (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Exponential.Log.not_involutive e
+
+theorem constant : ¬ PartialUnary.Constant (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Exponential.Log.not_constant e
+
+theorem idempotent : ¬ PartialUnary.Idempotent (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Exponential.Log.not_idempotent e
+
+theorem unipotent : ¬ PartialUnary.Unipotent (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Exponential.Log.not_unipotent e
+
+theorem potent : ¬ PartialUnary.Potent (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Exponential.Log.not_potent e
+
+theorem surjective : PartialUnary.Surjective (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  fun b => ⟨_, rfl⟩
+
+theorem decreasing : ¬ PartialUnary.Decreasing (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Exponential.Log.not_decreasing e
+
+theorem strictly_decreasing :
+    ¬ PartialUnary.StrictlyDecreasing (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Exponential.Log.not_strictlyDecreasing e
+
+theorem periodic : ¬ PartialUnary.Periodic (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Exponential.Log.not_periodic e
+
+theorem additive : ¬ PartialUnary.Additive (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Exponential.Log.not_additive e
+
+theorem multiplicative : ¬ PartialUnary.Multiplicative (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Exponential.Log.not_multiplicative e
+
+theorem subadditive : ¬ PartialUnary.Subadditive (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Exponential.Log.not_subadditive e
+
+theorem closed : ¬ PartialUnary.Closed (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Exponential.Log.not_closed e
+
+theorem continuous : PartialUnary.Continuous (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  ExactRoots.continuous_of_discrete (Exponential.Log.wellDefined e)
+
+end unary.nat.log2

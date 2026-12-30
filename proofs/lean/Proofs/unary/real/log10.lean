@@ -1,0 +1,120 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.NormNum
+import Odbas.Domains
+import Odbas.RealExponentials
+
+/-! (ℝ, log₁₀) -/
+
+namespace unary.real.log10
+open Odbas
+
+private theorem e : Exponential (fun x a : ℝ => 0 < a ∧ Real.logb 10 a = x) 10 := Exponential.real_log (by norm_num)
+private theorem regular : Domains.Regular (fun a : ℝ => 0 < a) (Real.logb 10) :=
+  ⟨fun _ h => (Real.contDiffAt_log.mpr h.ne').div_const _⟩
+
+theorem well_defined :
+    PartialUnary.WellDefined (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.wellDefined e
+
+theorem anti_identity :
+    PartialUnary.AntiIdentity (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.antiIdentity e
+
+theorem injective :
+    PartialUnary.Injective (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.injective e
+
+theorem increasing :
+    PartialUnary.Increasing (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.increasing e
+
+theorem strictly_increasing :
+    PartialUnary.StrictlyIncreasing (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.strictlyIncreasing e
+
+theorem identity :
+    ¬ PartialUnary.Identity (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.not_identity e
+
+theorem has_fixed_point :
+    ¬ PartialUnary.HasFixedPoint (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.not_hasFixedPoint e
+
+theorem involutive :
+    ¬ PartialUnary.Involutive (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.not_involutive e
+
+theorem constant :
+    ¬ PartialUnary.Constant (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.not_constant e
+
+theorem idempotent :
+    ¬ PartialUnary.Idempotent (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.not_idempotent e
+
+theorem unipotent :
+    ¬ PartialUnary.Unipotent (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.not_unipotent e
+
+theorem potent : ¬ PartialUnary.Potent (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.not_potent e
+
+theorem surjective :
+    PartialUnary.Surjective (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  fun x => ⟨_, (Exponential.logb_iff (by norm_num) _ x).mpr rfl⟩
+
+theorem decreasing :
+    ¬ PartialUnary.Decreasing (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.not_decreasing e
+
+theorem strictly_decreasing :
+    ¬ PartialUnary.StrictlyDecreasing (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.not_strictlyDecreasing e
+
+theorem periodic :
+    ¬ PartialUnary.Periodic (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.not_periodic e
+
+theorem additive :
+    ¬ PartialUnary.Additive (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.not_additive e
+
+theorem multiplicative :
+    ¬ PartialUnary.Multiplicative (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.not_multiplicative e
+
+theorem subadditive :
+    ¬ PartialUnary.Subadditive (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.not_subadditive e
+
+theorem even : ¬ PartialUnary.Even (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.not_even e
+
+theorem odd : ¬ PartialUnary.Odd (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.not_odd e
+
+theorem closed : ¬ PartialUnary.Closed (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.not_closed e
+
+theorem convex : ¬ PartialUnary.Convex (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Exponential.Log.not_convex e
+
+theorem continuous :
+    PartialUnary.Continuous (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  regular.continuous
+
+theorem differentiable :
+    PartialUnary.Differentiable (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  regular.differentiable
+
+theorem continuously_differentiable :
+    PartialUnary.ContinuouslyDifferentiable (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  regular.continuouslyDifferentiable
+
+theorem smooth : PartialUnary.Smooth (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  regular.smooth
+
+theorem analytic : PartialUnary.Analytic (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  regular.analytic
+
+end unary.real.log10

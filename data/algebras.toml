@@ -2192,6 +2192,75 @@ partial = true
 lean = "(fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Odbas.Sedenion → Odbas.Sedenion → Prop)"
 note = "Not defined for 0 and for negative real numbers: ln(−1) could be π i, or π j, or π k… and none of them is better than the others."
 
+# Powers of 2, and logarithms in base 2 and 10
+
+["unary/nat/exp2"]
+lean = "(fun a => 2 ^ a : ℕ → ℕ)"
+
+["unary/int/exp2"]
+partial = true
+lean = "(fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop)"
+note = "Not defined for negative numbers, as 2⁻¹ is not in ℤ."
+
+["unary/rat/exp2"]
+partial = true
+lean = "(fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop)"
+note = "Only defined for whole numbers: 2^(1/2) = √2 is not a fraction, nor is 2 to the power of any other fraction."
+
+["unary/real/exp2"]
+lean = "(fun a => 2 ^ a : ℝ → ℝ)"
+
+["unary/complex/exp2"]
+lean = "(fun a => 2 ^ a : ℂ → ℂ)"
+
+["unary/nat/log2"]
+partial = true
+lean = "(fun a b => 2 ^ b = a : ℕ → ℕ → Prop)"
+note = "Only defined for the powers of 2."
+
+["unary/int/log2"]
+partial = true
+lean = "(fun a b => 0 ≤ b ∧ 2 ^ b.natAbs = a : ℤ → ℤ → Prop)"
+note = "Only defined for the powers of 2."
+
+["unary/rat/log2"]
+partial = true
+lean = "(fun a b => (2 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop)"
+note = "Only defined for the powers of 2, such as 1/4: the logarithm of any other fraction is not a fraction."
+
+["unary/real/log2"]
+partial = true
+lean = "(fun a b => 0 < a ∧ Real.logb 2 a = b : ℝ → ℝ → Prop)"
+
+["unary/complex/log2"]
+partial = true
+lean = "(fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop)"
+note = "ln(a) / ln(2), with the ln whose imaginary part is above −π, and at most π."
+
+["unary/nat/log10"]
+partial = true
+lean = "(fun a b => 10 ^ b = a : ℕ → ℕ → Prop)"
+note = "Only defined for the powers of 10."
+
+["unary/int/log10"]
+partial = true
+lean = "(fun a b => 0 ≤ b ∧ 10 ^ b.natAbs = a : ℤ → ℤ → Prop)"
+note = "Only defined for the powers of 10."
+
+["unary/rat/log10"]
+partial = true
+lean = "(fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop)"
+note = "Only defined for the powers of 10, such as 1/100: the logarithm of any other fraction is not a fraction."
+
+["unary/real/log10"]
+partial = true
+lean = "(fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop)"
+
+["unary/complex/log10"]
+partial = true
+lean = "(fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 10 = b : ℂ → ℂ → Prop)"
+note = "ln(a) / ln(10), with the ln whose imaginary part is above −π, and at most π."
+
 # The divisors of a number
 
 ["binary/divisors/gcd"]

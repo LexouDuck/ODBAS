@@ -1,0 +1,101 @@
+import Odbas.ComplexLogarithms
+import Odbas.NearMisses
+
+/-! (ℂ, log₂) -/
+
+namespace unary.complex.log2
+open Odbas
+
+theorem well_defined :
+    PartialUnary.WellDefined (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  Domains.wellDefined
+
+theorem injective :
+    PartialUnary.Injective (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexLogarithms.injective ComplexLogarithms.two
+
+theorem has_fixed_point :
+    PartialUnary.HasFixedPoint (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexLogarithms.hasFixedPoint ComplexLogarithms.two
+
+theorem closed :
+    ¬ PartialUnary.Closed (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  Domains.not_closed ComplexLogarithms.no
+
+theorem closed_except :
+    PartialUnary.Except.Closed (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) 0 :=
+  fun _ h => ⟨_, h, rfl⟩
+
+theorem identity :
+    ¬ PartialUnary.Identity (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  Domains.not_identity ComplexLogarithms.no
+
+theorem involutive :
+    ¬ PartialUnary.Involutive (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  Domains.not_involutive ComplexLogarithms.no
+
+theorem anti_identity :
+    ¬ PartialUnary.AntiIdentity (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexLogarithms.not_antiIdentity ComplexLogarithms.two
+
+theorem constant :
+    ¬ PartialUnary.Constant (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexLogarithms.not_constant ComplexLogarithms.two
+
+theorem idempotent :
+    ¬ PartialUnary.Idempotent (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexLogarithms.not_idempotent ComplexLogarithms.two
+
+theorem unipotent :
+    ¬ PartialUnary.Unipotent (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexLogarithms.not_unipotent ComplexLogarithms.two
+
+theorem potent :
+    ¬ PartialUnary.Potent (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexLogarithms.not_potent ComplexLogarithms.two
+
+theorem surjective :
+    ¬ PartialUnary.Surjective (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexLogarithms.not_surjective ComplexLogarithms.two
+
+theorem periodic :
+    ¬ PartialUnary.Periodic (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexLogarithms.not_periodic ComplexLogarithms.two
+
+theorem even :
+    ¬ PartialUnary.Even (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexLogarithms.not_even ComplexLogarithms.two
+
+theorem odd :
+    ¬ PartialUnary.Odd (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexLogarithms.not_odd ComplexLogarithms.two
+
+theorem additive :
+    ¬ PartialUnary.Additive (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexLogarithms.not_additive ComplexLogarithms.two
+
+theorem multiplicative :
+    ¬ PartialUnary.Multiplicative (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexLogarithms.not_multiplicative ComplexLogarithms.two
+
+theorem continuous :
+    ¬ PartialUnary.Continuous (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexLogarithms.not_continuous ComplexLogarithms.two
+
+theorem differentiable :
+    ¬ PartialUnary.Differentiable (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexLogarithms.not_differentiable ComplexLogarithms.two
+
+theorem continuously_differentiable :
+    ¬ PartialUnary.ContinuouslyDifferentiable (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexLogarithms.not_continuouslyDifferentiable ComplexLogarithms.two
+
+theorem smooth :
+    ¬ PartialUnary.Smooth (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexLogarithms.not_smooth ComplexLogarithms.two
+
+theorem analytic :
+    ¬ PartialUnary.Analytic (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexLogarithms.not_analytic ComplexLogarithms.two
+
+end unary.complex.log2

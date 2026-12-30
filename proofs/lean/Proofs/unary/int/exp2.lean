@@ -1,0 +1,91 @@
+import Odbas.ExactRoots
+import Odbas.Exponentials
+
+/-! (ℤ, 2^{…}) -/
+
+namespace unary.int.exp2
+open Odbas
+
+private theorem e : Exponential (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) 2 := Exponential.int le_rfl
+
+theorem well_defined :
+    PartialUnary.WellDefined (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) := e.wellDefined
+
+theorem anti_identity :
+    PartialUnary.AntiIdentity (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  e.antiIdentity
+
+theorem injective : PartialUnary.Injective (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  e.injective
+
+theorem increasing :
+    PartialUnary.Increasing (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) := e.increasing
+
+theorem strictly_increasing :
+    PartialUnary.StrictlyIncreasing (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  e.strictlyIncreasing
+
+theorem identity : ¬ PartialUnary.Identity (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  e.not_identity
+
+theorem has_fixed_point :
+    ¬ PartialUnary.HasFixedPoint (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  e.not_hasFixedPoint
+
+theorem involutive :
+    ¬ PartialUnary.Involutive (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  e.not_involutive
+
+theorem constant : ¬ PartialUnary.Constant (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  e.not_constant
+
+theorem idempotent :
+    ¬ PartialUnary.Idempotent (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  e.not_idempotent
+
+theorem unipotent :
+    ¬ PartialUnary.Unipotent (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  e.not_unipotent
+
+theorem potent : ¬ PartialUnary.Potent (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  e.not_potent
+
+theorem surjective :
+    ¬ PartialUnary.Surjective (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  e.not_surjective
+
+theorem decreasing :
+    ¬ PartialUnary.Decreasing (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  e.not_decreasing
+
+theorem strictly_decreasing :
+    ¬ PartialUnary.StrictlyDecreasing (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  e.not_strictlyDecreasing
+
+theorem periodic : ¬ PartialUnary.Periodic (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  e.not_periodic
+
+theorem additive : ¬ PartialUnary.Additive (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  e.not_additive
+
+theorem multiplicative :
+    ¬ PartialUnary.Multiplicative (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  e.not_multiplicative
+
+theorem subadditive :
+    ¬ PartialUnary.Subadditive (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  e.not_subadditive
+
+theorem even : ¬ PartialUnary.Even (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  e.not_even
+
+theorem odd : ¬ PartialUnary.Odd (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) := e.not_odd
+
+theorem closed : ¬ PartialUnary.Closed (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  fun h => by obtain ⟨_, h, _⟩ := h (-1); omega
+
+theorem continuous :
+    PartialUnary.Continuous (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  ExactRoots.continuous_of_discrete e.wellDefined
+
+end unary.int.exp2

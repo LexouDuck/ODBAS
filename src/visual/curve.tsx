@@ -1,7 +1,7 @@
 import type { Kind } from "../model";
 import { plain } from "../notation";
 import { gamma } from "./complex";
-import { HEIGHT, Plane, WIDTH, type Seen, type View } from "./plane";
+import { HEIGHT, multiples, Plane, WIDTH, type Seen, type View } from "./plane";
 
 /** ∫ from 0 to x of the bell curve, by Simpson's rule. */
 function erf(x: number): number {
@@ -30,6 +30,9 @@ const CURVES: Record<string, (x: number) => number> = {
 	"fourth-root": (x) => Math.sqrt(Math.sqrt(x)),
 	exp: Math.exp,
 	ln: Math.log,
+	exp2: (x) => 2 ** x,
+	log2: Math.log2,
+	log10: Math.log10,
 	erf,
 	floor: Math.floor,
 	ceil: Math.ceil,
@@ -56,6 +59,17 @@ const CURVES: Record<string, (x: number) => number> = {
 	artanh: Math.atanh,
 };
 
+/** The functions that only have a value for some of the numbers, away from each other. On ℚ, 2ˣ has no
+ *  value between two whole numbers: 2^(1/2) is not a fraction. */
+const POINTS: Record<string, (seen: Seen) => [x: number, y: number][]> = {
+	"rat/exp2": ({ view, left, right }) => wholes(view, left, right).map((n) => [n, 2 ** n]),
+	"rat/log2": ({ view, bottom, top }) => wholes(view, bottom, top).map((n) => [2 ** n, n]),
+	"rat/log10": ({ view, bottom, top }) => wholes(view, bottom, top).map((n) => [10 ** n, n]),
+};
+
+/** From far away, not all of them: there is no more than one every two pixels. */
+const wholes = ({ unit }: View, from: number, to: number) => multiples(Math.max(1, Math.ceil(2 / unit)), from, to);
+
 /** The curve on the picture, going from left to right in small steps, smaller still where it is
  *  steep. A gap that stays as wide however small the step is a jump, so the pen is lifted. */
 function path(f: (x: number) => number, view: View): string {
@@ -81,9 +95,10 @@ export function Curve({ kind, structure, operation, name }: { kind: Kind; struct
 	const f = CURVES[operation];
 	if (kind !== "unary" || !f || !["nat", "int", "rat", "real"].includes(structure)) return null;
 	const whole = structure === "nat" || structure === "int", from = structure === "nat" ? 0 : undefined;
+	const some = whole ? (seen: Seen) => points(f, seen, from) : POINTS[`${structure}/${operation}`];
 	return (
 		<Plane key={name} title={`Curve: ${plain(name)}`} whole={whole} from={from}>
-			{(seen) => whole ? points(f, seen, from).map(([x, y]) => <circle key={x} cx={seen.px(x)} cy={seen.py(y)} r={Math.min(4, 2 + seen.view.unit / 10)} />)
+			{(seen) => some ? some(seen).map(([x, y]) => <circle key={`${x} ${y}`} cx={seen.px(x)} cy={seen.py(y)} r={Math.min(4, 2 + seen.view.unit / 10)} />)
 				: <path className="line" d={path(f, seen.view)} />}
 		</Plane>
 	);

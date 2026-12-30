@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.NormNum
+import Odbas.ComplexLogarithms
 import Odbas.ComplexRoots
 import Odbas.Domains
 import Odbas.NearMisses
@@ -16,47 +17,8 @@ private theorem e : (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → 
 private theorem no : ¬ (0 : ℂ) ≠ 0 := not_not.mpr rfl
 private theorem injective' : PartialUnary.Injective (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) := fun a b x ⟨h, k⟩ ⟨l, m⟩ => by
   rw [← exp_log h, ← exp_log l, k, m]
-/-- x + i y is a fixed point when x = y cos(y) / sin(y) and eˣ = y / sin(y): there is such a y between
-π/4 and π/2. -/
 private theorem fixed : ∃ z, (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) z z := by
-  let g (y : ℝ) : ℝ := Real.log (y / Real.sin y) - y * Real.cos y / Real.sin y
-  have p := Real.pi_gt_three
-  have sin_pos {y : ℝ} (h : y ∈ Set.Icc (Real.pi / 4) (Real.pi / 2)) : 0 < Real.sin y :=
-    Real.sin_pos_of_pos_of_lt_pi (by linarith [h.1]) (by linarith [h.2])
-  have c : ContinuousOn g (Set.Icc (Real.pi / 4) (Real.pi / 2)) := by
-    refine ContinuousOn.sub (ContinuousOn.log ?_ fun y h => ?_) ?_
-    · exact continuousOn_id.div Real.continuous_sin.continuousOn fun y h => (sin_pos h).ne'
-    · exact (div_pos (by linarith [h.1]) (sin_pos h)).ne'
-    · exact (by fun_prop : Continuous fun y => y * Real.cos y).continuousOn.div Real.continuous_sin.continuousOn
-        fun y h => (sin_pos h).ne'
-  have low : g (Real.pi / 4) ≤ 0 := by
-    have s : (0 : ℝ) < √2 / 2 := by positivity
-    have q : 1.4 < √2 := by rw [Real.lt_sqrt] <;> norm_num
-    have l := Real.log_le_sub_one_of_pos (show 0 < Real.pi / 4 / (√2 / 2) by positivity)
-    have u : Real.pi / 4 / (√2 / 2) ≤ 1.2 := by rw [div_le_iff₀ s]; linarith [Real.pi_lt_d2]
-    show Real.log _ - _ ≤ 0
-    rw [Real.sin_pi_div_four, Real.cos_pi_div_four, mul_div_cancel_right₀ _ s.ne']; linarith
-  have high : 0 ≤ g (Real.pi / 2) := by
-    show 0 ≤ Real.log _ - _
-    rw [Real.sin_pi_div_two, Real.cos_pi_div_two, mul_zero, zero_div, sub_zero, div_one]
-    exact Real.log_nonneg (by linarith)
-  obtain ⟨y, h, k⟩ := intermediate_value_Icc (by linarith) c ⟨low, high⟩
-  have s := sin_pos h
-  have y0 : 0 < y := by linarith [h.1]
-  have k : Real.log (y / Real.sin y) = y * Real.cos y / Real.sin y := sub_eq_zero.mp k
-  have e : Real.exp (y * Real.cos y / Real.sin y) = y / Real.sin y := by
-    rw [← k, Real.exp_log (div_pos y0 s)]
-  have c1 : y / Real.sin y * Real.cos y = y * Real.cos y / Real.sin y := by ring
-  have s1 : y / Real.sin y * Real.sin y = y := div_mul_cancel₀ _ s.ne'
-  rw [← c1] at e
-  generalize y / Real.sin y = r at *
-  have e : exp ((r * Real.cos y : ℝ) + y * I) = (r * Real.cos y : ℝ) + y * I := by
-    rw [exp_add, ← ofReal_exp, e, exp_mul_I, ← ofReal_cos, ← ofReal_sin, mul_add, ← mul_assoc, ← ofReal_mul,
-      ← ofReal_mul, s1]
-  refine ⟨_, e ▸ exp_ne_zero _, ?_⟩
-  have i : ((r * Real.cos y : ℝ) + y * I : ℂ).im = y := by simp only [add_im, ofReal_im, mul_im, I_im, I_re, ofReal_re]; ring
-  have := log_exp (x := (r * Real.cos y : ℝ) + y * I) (by rw [i]; linarith) (by rw [i]; linarith [h.2])
-  rwa [e] at this
+  simpa using ComplexLogarithms.fixed (c := 1) (by norm_num) (by norm_num)
 
 theorem well_defined :
     PartialUnary.WellDefined (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) := wellDefined
@@ -143,5 +105,17 @@ theorem differentiable :
   fun ⟨g, e, c⟩ => log_jumps <| by
   rw [domain_eq] at c
   exact c.continuousOn.congr fun a h => (e a _ ⟨h, rfl⟩).symm
+
+theorem continuously_differentiable :
+    ¬ PartialUnary.ContinuouslyDifferentiable (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) :=
+  fun ⟨g, e, c⟩ => continuous ⟨g, e, c.continuousOn⟩
+
+theorem smooth :
+    ¬ PartialUnary.Smooth (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) :=
+  fun ⟨g, e, c⟩ => continuous ⟨g, e, c.continuousOn⟩
+
+theorem analytic :
+    ¬ PartialUnary.Analytic (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) :=
+  fun ⟨g, e, c⟩ => continuous ⟨g, e, c.continuousOn⟩
 
 end unary.complex.ln
