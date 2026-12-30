@@ -286,6 +286,17 @@ lean_imports = ["Odbas.Octonions"]
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 
+[octonion-unit]
+symbol = "𝕊⁷"
+name = "Unit octonions"
+aliases = ["7-sphere"]
+kind = "set"
+description = "The octonions whose size is 1. As the size of a product is the product of the sizes, × stays among them. The numbers of size 1 are 1 and −1 for ℝ, the circle 𝕊¹ for ℂ and the sphere 𝕊³ for ℍ, which are all groups. This one is only a Moufang loop, and it is the last one: there is no other sphere on which one can divide."
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Octonion"
+lean_imports = ["Odbas.UnitOctonions"]
+
 [sedenion-nonzero]
 symbol = "𝕊*"
 name = "Non-zero sedenions"

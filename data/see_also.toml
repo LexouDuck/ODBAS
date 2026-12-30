@@ -46,6 +46,8 @@ structures = [
 	["complex", "complex-nonzero"],
 	["quaternion", "quaternion-nonzero"],
 	["octonion", "octonion-nonzero"],
+	["octonion-unit", "octonion-nonzero", "octonion"],
+	["octonion-unit", "circle"],
 	["sedenion", "sedenion-nonzero"],
 	["nat-nonzero", "int-nonzero", "rat-nonzero", "real-nonzero", "complex-nonzero"],
 	["real-nonzero", "complex-nonzero", "quaternion-nonzero", "octonion-nonzero", "sedenion-nonzero"],

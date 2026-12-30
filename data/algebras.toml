@@ -2034,6 +2034,14 @@ lean = "((· * ·) : Odbas.Heisenberg → Odbas.Heisenberg → Odbas.Heisenberg)
 ["unary/heisenberg/id"]
 lean = "(id : Odbas.Heisenberg → Odbas.Heisenberg)"
 
+# Octonions of size 1
+
+["binary/octonion-unit/mul"]
+lean = "((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOctonion)"
+
+["unary/octonion-unit/id"]
+lean = "(id : Odbas.UnitOctonion → Odbas.UnitOctonion)"
+
 # ---------------------------------------------------- without an expression in Lean, so without proofs
 
 # Relations
