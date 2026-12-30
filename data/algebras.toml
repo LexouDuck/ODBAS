@@ -2266,6 +2266,9 @@ note = "ln(a) / ln(10), with the ln whose imaginary part is above −π, and at 
 ["unary/real/dirichlet"]
 lean = "Odbas.dirichlet"
 
+["unary/real/thomae"]
+lean = "Odbas.thomae"
+
 # The divisors of a number
 
 ["binary/divisors/gcd"]

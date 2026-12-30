@@ -531,6 +531,12 @@ name = "Dirichlet's function"
 description = "1 for the numbers that are fractions, and 0 for the others. It is not continuous anywhere: next to each number, there are fractions and other numbers."
 wikipedia = "Dirichlet function"
 
+[unary.thomae]
+symbol = "T"
+name = "Thomae's function"
+description = "1/q for a fraction p/q that cannot be simplified, and 0 for the numbers that are not fractions. It is continuous at each number that is not a fraction, and at no fraction."
+wikipedia = "Thomae's function"
+
 [unary.re]
 symbol = "re"
 name = "Real part"
