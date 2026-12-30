@@ -492,6 +492,7 @@ cardinality = "ℵ₀"
 cardinality_class = "countable"
 parameters = ["n ≥ 1"]
 wikipedia = "Free monoid"
+lean_parameters = "(n : ℕ) [NeZero n]"
 
 [string-inf]
 symbol = "Σ_∞*"
@@ -499,6 +500,8 @@ name = "Strings over an infinite alphabet"
 kind = "set"
 description = "The words, each of finite length, that can be written with infinitely many letters. ε is the empty word."
 wikipedia = "Free monoid"
+parameters = ["infinite Σ"]
+lean_parameters = "(A : Type) [Infinite A]"
 
 [vector]
 symbol = "ℝⁿ"

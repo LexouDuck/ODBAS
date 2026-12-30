@@ -1176,3 +1176,20 @@ lean = "((· * ·) : QuaternionGroup n → QuaternionGroup n → QuaternionGroup
 
 ["binary/circle/add"]
 lean = "((· + ·) : AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi))"
+
+# Words
+
+["binary/string-1/concat"]
+lean = "((· ++ ·) : List (Fin 1) → List (Fin 1) → List (Fin 1))"
+
+["binary/string-2/concat"]
+lean = "((· ++ ·) : List (Fin 2) → List (Fin 2) → List (Fin 2))"
+
+["binary/string-3/concat"]
+lean = "((· ++ ·) : List (Fin 3) → List (Fin 3) → List (Fin 3))"
+
+["binary/string-n/concat"]
+lean = "((· ++ ·) : List (Fin n) → List (Fin n) → List (Fin n))"
+
+["binary/string-inf/concat"]
+lean = "((· ++ ·) : List A → List A → List A)"
