@@ -1,3 +1,4 @@
+import Odbas.Generic
 import Odbas.Octonions
 
 /-! (𝕊, ×) -/
@@ -129,5 +130,9 @@ theorem jordan_identity :
 
 theorem central : ¬ Binary.Central ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
   fun h => one_ne_zero ((h 0 1 1).symm.trans (by simp))
+
+theorem periodic :
+    ¬ Binary.Periodic ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
+  Generic.mul_not_periodic
 
 end binary.sedenion.mul
