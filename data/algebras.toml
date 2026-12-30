@@ -2026,6 +2026,14 @@ lean = "((· * ·) : Odbas.Prufer p → Odbas.Prufer p → Odbas.Prufer p)"
 ["unary/prufer/id"]
 lean = "(id : Odbas.Prufer p → Odbas.Prufer p)"
 
+# The Heisenberg group
+
+["binary/heisenberg/mul"]
+lean = "((· * ·) : Odbas.Heisenberg → Odbas.Heisenberg → Odbas.Heisenberg)"
+
+["unary/heisenberg/id"]
+lean = "(id : Odbas.Heisenberg → Odbas.Heisenberg)"
+
 # ---------------------------------------------------- without an expression in Lean, so without proofs
 
 # Relations

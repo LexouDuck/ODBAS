@@ -56,6 +56,8 @@ structures = [
 	["circle", "cyclic"],
 	["prufer", "cyclic", "circle"],
 	["prufer", "padic-int"],
+	["heisenberg", "general-linear"],
+	["heisenberg", "vector"],
 	["general-linear", "square-matrix", "special-orthogonal"],
 	["special-orthogonal", "circle", "quaternion-nonzero"],
 	["free-group", "string-2", "int"],

@@ -531,6 +531,16 @@ cardinality_class = "countable"
 wikipedia = "Free group"
 lean_imports = ["Mathlib.GroupTheory.FreeGroup.Basic"]
 
+[heisenberg]
+symbol = "H₃(ℝ)"
+name = "Heisenberg group"
+kind = "set"
+description = "Matrices with 3 rows, that have 1 on the diagonal, 0 below it, and any three real numbers above it. Two of them do not commute in general, but how far they are from it, a × b × a⁻¹ × b⁻¹, commutes with all: no group that is not commutative is closer to being so. It is named after the position and the speed of a particle, that do not commute either in quantum mechanics."
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Heisenberg group"
+lean_imports = ["Odbas.Heisenberg"]
+
 [klein]
 symbol = "V₄"
 name = "Klein four-group"
