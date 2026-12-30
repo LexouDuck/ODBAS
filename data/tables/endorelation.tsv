@@ -36,7 +36,6 @@ injection	function ∧ injective	x		o	x		x	x
 surjection	function ∧ surjective	x		o	x		x	x																																																																																																																																																				
 bijection	function ∧ injective ∧ surjective	x		o	x		x	x																																																																																																																																																				
 downward directed	∃(x ∈ S) | x ○ a ∧ x ○ b																																																																																																																																																											
-upward closure	∀(p ∈ P), (a ○ p) ⇒ (p ∈ S)																																																																																																																																																											
 dense	(a ○ b) ⇒ ∃(x ∈ S) | ((a ○ x) ∧ (x ○ b))																																																																																																																																																											
 complete | connected | pseudo-antisymmetry	(a ≠ b) ⇒ (a ○ b) ∨ (b ○ a)																																																																																																																																																											
 comparable | strongly connected	(a ○ b) ∨ (b ○ a)																																																																																																																																																											

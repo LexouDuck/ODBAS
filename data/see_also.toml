@@ -195,7 +195,7 @@ properties = [
 	["endorelation/left-unique", "endorelation/right-unique"],
 	["endorelation/one-to-one", "endorelation/one-to-many", "endorelation/many-to-one", "endorelation/many-to-many"],
 	["endorelation/function", "endorelation/injection", "endorelation/surjection", "endorelation/bijection"],
-	["endorelation/downward-directed", "endorelation/upward-directed", "endorelation/upward-closure"],
+	["endorelation/downward-directed", "endorelation/upward-directed"],
 	["endorelation/complete", "endorelation/comparable", "endorelation/trichotomous"],
 	["endorelation/comparable", "endorelation/incomparable"],
 	["endorelation/ferrers", "endorelation/semitransitive"],

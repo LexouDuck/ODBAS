@@ -237,11 +237,6 @@ description = "Any two elements have one that comes after both."
 definition = "∃(x ∈ S), (a ○ x) ∧ (b ○ x)"
 wikipedia = "Directed set"
 
-[endorelation.upward-closure]
-name = "upward closure"
-description = "A subset P which contains everything above its own elements."
-definition = "∀(p ∈ P), (a ○ p) ⇒ (p ∈ S)"
-
 [endorelation.dense]
 name = "dense"
 description = "Between two related elements there is always another, as with < on the rational numbers, and not on the integers."
