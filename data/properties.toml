@@ -1257,6 +1257,13 @@ definition = "rack ∧ idempotent"
 all_of = ["rack", "idempotent"]
 wikipedia = "Racks and quandles"
 
+[nary.well-defined]
+name = "well-defined"
+description = "Equal elements give equal results. This is part of what an operation is; it only needs a proof when the operation is defined on classes, by way of representatives."
+definition = "a₀ = b₀ ∧ a₁ = b₁ ∧ … ∧ aₙ = bₙ ⇒ ○(a₀,a₁,…,aₙ) = ○(b₀,b₁,…,bₙ)"
+variables = "a₀, …, aₙ, b₀, …, bₙ"
+wikipedia = "Well-defined expression"
+
 [nary.closed]
 name = "closed"
 aliases = ["total"]

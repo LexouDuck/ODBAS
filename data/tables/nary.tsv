@@ -1,5 +1,6 @@
 ∀(○ ∈ Sⁿ→S)	Algebraic structures ->	∅		{∗}		𝔹	𝔹	𝔹	𝔹		Set	Set	Set		𝔽ₚ	𝔽ₚ		ℤ/nℤ	ℤ/nℤ		ℕ	ℕ		ℤ	ℤ		ℚ	ℚ		ℝ	ℝ		ℂ	ℂ		𝕆	𝕆		𝕊	𝕊		[0;1]	[0;1]		[-1;1]	[-1;1]		ℤₚ	ℤₚ		ℚₚ	ℚₚ
 Property	Formal definition			·		⊤	⊥	⋀	⋁		⋂	⋃	∐		∑	∏		∑	∏		∑	∏		∑	∏		∑	∏		∑	∏		∑	∏		∑	∏		∑	∏		∑	∏		∑	∏		∑	∏		∑	∏
+well-defined	a₀ = b₀ ∧ a₁ = b₁ ∧ … ∧ aₙ = bₙ ⇒ ○(a₀,a₁,…,aₙ) = ○(b₀,b₁,…,bₙ)	o		o		o	o	o	o		o	o	o		o	o		o	o		o	o		o	o		o	o		o	o		o	o		o	o		o	o		o	o		o	o		o	o		o	o
 closed | total	○ a₀,a₁,…,aₙ = b	x		o		o	o	o	o																																											
 unital | has neutral | has identity	?																																																			
 inversible | has inverse	?																																																			
