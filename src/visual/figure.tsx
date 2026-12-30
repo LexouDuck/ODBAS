@@ -51,9 +51,42 @@ export function CayleyTable({ rows, elements, symbol }: { rows: string; elements
 	);
 }
 
+/** An order on a few elements, from the bottom up. Lines only join those with nothing in between, as the
+ *  rest follows from them (a Hasse diagram). */
+function Order({ names, below, name }: { names: string[]; below: boolean[][]; name: string }) {
+	const all = names.map((_, i) => i), under = (i: number, j: number) => i !== j && below[i][j];
+	// the length of the longest way down, and up
+	const depth = (i: number): number => Math.max(0, ...all.filter((j) => under(j, i)).map((j) => depth(j) + 1));
+	const height = (i: number): number => Math.max(0, ...all.filter((j) => under(i, j)).map((j) => height(j) + 1));
+	const total = Math.max(...all.map(depth)), rank = all.map((i) => (depth(i) + total - height(i)) / 2);
+	// what is comparable with everything is in the middle, and the others are in columns, one above another
+	const columns: number[][] = [];
+	for (const i of all.filter((i) => all.some((j) => !below[i][j] && !below[j][i])).sort((i, j) => rank[i] - rank[j])) {
+		const column = columns.find((c) => under(c[c.length - 1], i));
+		if (column) column.push(i); else columns.push([i]);
+	}
+	const x = all.map((i) => { const c = columns.findIndex((column) => column.includes(i)); return c < 0 ? 0 : (c - (columns.length - 1) / 2) * 80; });
+	const y = rank.map((r) => (total / 2 - r) * 62), top = total * 31 + 20;
+	return (
+		<figure className="order">
+			<svg className="graph" viewBox={`-170 ${-top} 340 ${2 * top}`} role="img" aria-label={`The elements from the smallest to the largest: ${plain(name)}`}>
+				{all.flatMap((i) => all.filter((j) => under(i, j) && !all.some((k) => under(i, k) && under(k, j))).map((j) => {
+					const dx = x[j] - x[i], dy = y[j] - y[i], gap = 15 / Math.hypot(dx, dy);
+					return <line key={`${i} ${j}`} x1={x[i] + dx * gap} y1={y[i] + dy * gap} x2={x[j] - dx * gap} y2={y[j] - dy * gap} />;
+				}))}
+				{names.map((element, i) => <text key={element} x={x[i]} y={y[i]} textAnchor="middle" dominantBaseline="central">{element}</text>)}
+			</svg>
+			<figcaption className="hint">An element is below another when lines go up from it to the other.</figcaption>
+		</figure>
+	);
+}
+
 /** A relation on a few elements: an arrow goes from a to b when they are related. */
 export function Graph({ rows, elements, name }: { rows: string; elements: string; name: string }) {
 	const names = elements.split(" "), related = rows.split("\n").map((row) => row.split(" ").map((value) => value === "T"));
+	const all = names.map((_, i) => i);
+	const isOrder = all.every((i) => related[i][i] && all.every((j) => (i === j || !related[i][j] || !related[j][i]) && all.every((k) => !related[i][j] || !related[j][k] || related[i][k])));
+	if (isOrder) return <Order names={names} below={related} name={name} />;
 	const place = names.map((_, i) => {
 		const angle = 2 * Math.PI * i / names.length - Math.PI / 2;
 		return { x: 120 * Math.cos(angle), y: 105 * Math.sin(angle) };

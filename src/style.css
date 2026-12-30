@@ -145,6 +145,8 @@ sub sub, sup sub { font-size: .8em; }
 	.described :is(th, td):last-child { display: none; }
 }
 .graph { display: block; width: 24rem; max-width: 100%; margin: 1rem 0; }
+.order { margin: 1rem 0; }
+.order .graph { margin: 0 0 .25rem; width: 20rem; }
 .graph line { stroke: var(--link); stroke-width: 1.5; }
 .graph marker { fill: var(--link); }
 .graph text { fill: var(--ink); font-size: 1rem; }
