@@ -346,8 +346,10 @@ def build(target: Path) -> None:
 		assertions[fact] = (status, evidence, detail or catalogue.remarks.get(fact))
 		if fact in catalogue.remarks and detail:
 			raise DataError(f"data/remarks.toml: {' '.join(fact)}: the proof already says “{detail}”")
-	for algebra, prop in catalogue.remarks.keys() - assertions.keys():
-		raise DataError(f"data/remarks.toml: nothing is proved about {algebra} being {prop}")
+	# Before `make proofs`, nothing is proved at all, and that is no mistake in the remarks.
+	if (BUILD / "proofs" / "lean.json").exists():
+		for algebra, prop in sorted(catalogue.remarks.keys() - assertions.keys()):
+			raise DataError(f"data/remarks.toml: nothing is proved about {algebra} being {prop}")
 	for fact, problem in catalogue.open.items():
 		if fact in assertions:
 			raise DataError(f"data/open.toml: {' '.join(fact)} is not an open problem: there is a proof")

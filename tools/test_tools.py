@@ -6,6 +6,7 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import build_db
 import catalogue
@@ -191,6 +192,14 @@ class Repository(unittest.TestCase):
 				# every deduced value can explain itself
 				self.assertEqual(db.execute("""SELECT count(*) FROM assertion LEFT JOIN derivation USING (algebra_id, property_id)
 					WHERE coalesce(evidence, '') = 'derived' <> (rule_id IS NOT NULL)""").fetchone(), (0,))
+
+	def test_builds_before_any_proof_is_checked(self):
+		"""As in a fresh clone, where there is no build/ yet."""
+		with tempfile.TemporaryDirectory() as folder, mock.patch.object(build_db, "BUILD", Path(folder, "build")):
+			build_db.build(Path(folder, "1.db"))
+			with sqlite3.connect(Path(folder, "1.db")) as db:
+				self.assertEqual(db.execute("SELECT count(*) FROM assertion WHERE evidence = 'proved'").fetchone(), (0,))
+				self.assertGreater(db.execute("SELECT count(*) FROM algebra").fetchone()[0], 0)
 
 
 if __name__ == "__main__":
