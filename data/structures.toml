@@ -395,6 +395,8 @@ cardinality = "n!"
 cardinality_class = "finite"
 parameters = ["n ≥ 0"]
 wikipedia = "Symmetric group"
+lean_parameters = "(n : ℕ)"
+lean_imports = ["Mathlib.Algebra.Group.End"]
 
 [dihedral]
 symbol = "D₂ₙ"
@@ -405,6 +407,8 @@ cardinality = "2n"
 cardinality_class = "finite"
 parameters = ["n ≥ 1"]
 wikipedia = "Dihedral group"
+lean_parameters = "(n : ℕ) [NeZero n]"
+lean_imports = ["Mathlib.GroupTheory.SpecificGroups.Dihedral"]
 
 [cyclic]
 symbol = "Cₙ"
@@ -427,6 +431,8 @@ cardinality = "n!/2"
 cardinality_class = "finite"
 parameters = ["n ≥ 2"]
 wikipedia = "Alternating group"
+lean_parameters = "(n : ℕ) [Fact (2 ≤ n)]"
+lean_imports = ["Mathlib.GroupTheory.SpecificGroups.Alternating"]
 
 [dicyclic]
 symbol = "Q₄ₙ"
@@ -437,6 +443,8 @@ cardinality = "4n"
 cardinality_class = "finite"
 parameters = ["n ≥ 2"]
 wikipedia = "Dicyclic group"
+lean_parameters = "(n : ℕ) [Fact (2 ≤ n)]"
+lean_imports = ["Mathlib.GroupTheory.SpecificGroups.Quaternion"]
 
 [circle]
 symbol = "𝕊¹"
@@ -446,6 +454,7 @@ description = "The angles, or the points of a circle. Adding two angles goes aro
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 wikipedia = "Circle group"
+lean_imports = ["Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic", "Mathlib.Topology.Instances.AddCircle.Defs"]
 
 [string-1]
 symbol = "Σ₁*"

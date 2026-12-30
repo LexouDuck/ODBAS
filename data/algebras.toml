@@ -1159,3 +1159,20 @@ note = "The elements of a ⊔ b are pairs here: (∅, x) for each x of a, and ({
 ["binary/set/cartesian"]
 lean = "(ZFSet.prod : ZFSet.{0} → ZFSet.{0} → ZFSet.{0})"
 note = "Results are compared as sets. There is a bijection between a × b and b × a, or between (a × b) × c and a × (b × c), but these sets are not equal: ((x, y), z) is not (x, (y, z))."
+
+# Groups
+
+["binary/symmetric/op"]
+lean = "((· * ·) : Equiv.Perm (Fin n) → Equiv.Perm (Fin n) → Equiv.Perm (Fin n))"
+
+["binary/dihedral/op"]
+lean = "((· * ·) : DihedralGroup n → DihedralGroup n → DihedralGroup n)"
+
+["binary/alternating/op"]
+lean = "((· * ·) : alternatingGroup (Fin n) → alternatingGroup (Fin n) → alternatingGroup (Fin n))"
+
+["binary/dicyclic/op"]
+lean = "((· * ·) : QuaternionGroup n → QuaternionGroup n → QuaternionGroup n)"
+
+["binary/circle/add"]
+lean = "((· + ·) : AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi))"
