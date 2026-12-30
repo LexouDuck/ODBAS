@@ -2166,6 +2166,32 @@ lean = "Complex.cosh"
 partial = true
 lean = "(fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop)"
 
+# The exponential and the logarithm of the quaternions, octonions and sedenions
+
+["unary/quaternion/exp"]
+lean = "(Odbas.Hypercomplex.exp : Quaternion ℝ → Quaternion ℝ)"
+
+["unary/quaternion/ln"]
+partial = true
+lean = "(fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop)"
+note = "Not defined for 0 and for negative real numbers: ln(−1) could be π i, or π j, or π k… and none of them is better than the others."
+
+["unary/octonion/exp"]
+lean = "(Odbas.Hypercomplex.exp : Odbas.Octonion → Odbas.Octonion)"
+
+["unary/octonion/ln"]
+partial = true
+lean = "(fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Odbas.Octonion → Odbas.Octonion → Prop)"
+note = "Not defined for 0 and for negative real numbers: ln(−1) could be π i, or π j, or π k… and none of them is better than the others."
+
+["unary/sedenion/exp"]
+lean = "(Odbas.Hypercomplex.exp : Odbas.Sedenion → Odbas.Sedenion)"
+
+["unary/sedenion/ln"]
+partial = true
+lean = "(fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+note = "Not defined for 0 and for negative real numbers: ln(−1) could be π i, or π j, or π k… and none of them is better than the others."
+
 # The divisors of a number
 
 ["binary/divisors/gcd"]

@@ -146,15 +146,42 @@ theorem second_up (a : A) : second (up a) = up (second a) := by simp only [secon
 theorem third_up (a : A) : third (up a) = up (third a) := by simp only [third, up_mul]
 theorem fourth_up (a : A) : fourth (up a) = up (fourth a) := by simp only [fourth, up_mul]
 
-/-! ### Roots -/
+/-! ### Functions on ℂ -/
 
-/-- The n-th root of a that is the nearest to the positive numbers. With a = p + v, where p is a real
-number and v has no real part, it is the root of p + |v| i, with v / |v| in the place of i. -/
-noncomputable def root (n : ℕ) (a : A) : A :=
+/-- A function on ℂ, extended to more dimensions. With a = p + v, where p is a real number and v has no
+real part, it is the function of p + |v| i, with v / |v| in the place of i. -/
+noncomputable def extend (g : ℂ → ℂ) (a : A) : A :=
   let p := trace a / 2
   let v := a - p • 1
-  let w := (⟨p, √(normSq v)⟩ : ℂ) ^ (1 / n : ℂ)
+  let w := g ⟨p, √(normSq v)⟩
   w.re • 1 + (w.im / √(normSq v)) • v
+
+open ComplexConjugate in
+/-- u and −u are for the same copy of ℂ, where i and −i are swapped. So `g` must not see the difference. -/
+theorem extend_slice {g : ℂ → ℂ} {u : A} (h : u * u = -1) {z : ℂ} (c : g (conj z) = conj (g z)) :
+    extend g (slice u z) = slice u (g z) := by
+  have up {u : A} (h : u * u = -1) {z : ℂ} (c : g (conj z) = conj (g z)) (im : 0 ≤ z.im) :
+      extend g (slice u z) = slice u (g z) := by
+    have t : trace (slice u z) / 2 = z.re := by rw [trace_slice h]; ring
+    have v : slice u z - z.re • 1 = z.im • u := by rw [slice]; abel
+    simp only [extend, t, v, normSq_im h, Real.sqrt_mul_self im]
+    show (g z).re • (1 : A) + ((g z).im / z.im) • z.im • u = _
+    rcases im.eq_or_lt with e | l
+    · have i := congrArg Complex.im c
+      rw [show conj z = z from Complex.ext rfl (by rw [Complex.conj_im, ← e, neg_zero]), Complex.conj_im] at i
+      rw [slice, ← e, zero_smul, smul_zero, show (g z).im = 0 by linarith, zero_smul]
+    · rw [slice, smul_smul, div_mul_cancel₀ _ l.ne']
+  have flip (z : ℂ) : slice u z = slice (-u) (conj z) := by
+    simp only [slice, Complex.conj_re, Complex.conj_im, smul_neg, neg_smul, neg_neg]
+  rcases le_total 0 z.im with im | im
+  · exact up h c im
+  · rw [flip, up (by rw [neg_mul_neg, h]) (by rw [Complex.conj_conj, c, Complex.conj_conj])
+      (by rw [Complex.conj_im]; linarith), c, ← flip]
+
+/-! ### Roots -/
+
+/-- The n-th root of a that is the nearest to the positive numbers. -/
+noncomputable def root (n : ℕ) : A → A := extend fun z => z ^ (1 / n : ℂ)
 
 /-- Not a negative real number: for these there is no nearest root, as −1 has the roots i, j, k… -/
 def NotNegative (a : A) : Prop := ∀ r : ℝ, r < 0 → a ≠ r • 1
@@ -163,7 +190,7 @@ theorem root_slice {u : A} (h : u * u = -1) {n : ℕ} (n0 : n ≠ 0) {z : ℂ} (
     (re : z.im = 0 → 0 ≤ z.re) : root n (slice u z) = slice u (z ^ (1 / n : ℂ)) := by
   have t : trace (slice u z) / 2 = z.re := by rw [trace_slice h]; ring
   have v : slice u z - z.re • 1 = z.im • u := by rw [slice]; abel
-  simp only [root, t, v, normSq_im h, Real.sqrt_mul_self im]
+  simp only [root, extend, t, v, normSq_im h, Real.sqrt_mul_self im]
   show (z ^ (1 / n : ℂ)).re • (1 : A) + ((z ^ (1 / n : ℂ)).im / z.im) • z.im • u = _
   rcases im.eq_or_lt with e | l
   · have r : z = ((z.re ^ (1 / n : ℝ) : ℝ) ^ n : ℝ) := by
