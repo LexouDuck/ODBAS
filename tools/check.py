@@ -86,7 +86,7 @@ def excerpt(path: Path, first: int, last: int) -> str:
 
 LEAN_VARIABLES = {
 	"endorelation": ("(x : S → S → Prop)", "x"), "unary": ("(x : S → S)", "x"),
-	"binary": ("(x : S → S → S)", "x"), "pair": ("(x y : S → S → S)", "x y"),
+	"binary": ("(x : S → S → S)", "x"), "nary": ("(x : List S → S)", "x"), "pair": ("(x y : S → S → S)", "x y"),
 	"operation-order": ("(x : S → S → S) (r : S → S → Prop)", "x r"),
 	"pair-order": ("(x y : S → S → S) (r : S → S → Prop)", "x y r")}
 

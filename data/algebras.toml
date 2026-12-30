@@ -2042,6 +2042,92 @@ lean = "((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOct
 ["unary/octonion-unit/id"]
 lean = "(id : Odbas.UnitOctonion → Odbas.UnitOctonion)"
 
+# Operations on any number of elements, given as a list
+
+["nary/unit/op"]
+lean = "(fun _ => () : List Unit → Unit)"
+
+["nary/bool/const-true"]
+lean = "(fun _ => true : List Bool → Bool)"
+
+["nary/bool/const-false"]
+lean = "(fun _ => false : List Bool → Bool)"
+
+["nary/bool/and"]
+lean = "(List.and : List Bool → Bool)"
+
+["nary/bool/or"]
+lean = "(List.or : List Bool → Bool)"
+
+["nary/set/union"]
+lean = "(fun l => l.foldr (· ∪ ·) ∅ : List ZFSet.{0} → ZFSet.{0})"
+
+["nary/fp/sum"]
+lean = "(List.sum : List (ZMod p) → ZMod p)"
+
+["nary/fp/prod"]
+lean = "(List.prod : List (ZMod p) → ZMod p)"
+
+["nary/zmod/sum"]
+lean = "(List.sum : List (ZMod n) → ZMod n)"
+
+["nary/zmod/prod"]
+lean = "(List.prod : List (ZMod n) → ZMod n)"
+
+["nary/nat/sum"]
+lean = "(List.sum : List ℕ → ℕ)"
+
+["nary/nat/prod"]
+lean = "(List.prod : List ℕ → ℕ)"
+
+["nary/int/sum"]
+lean = "(List.sum : List ℤ → ℤ)"
+
+["nary/int/prod"]
+lean = "(List.prod : List ℤ → ℤ)"
+
+["nary/rat/sum"]
+lean = "(List.sum : List ℚ → ℚ)"
+
+["nary/rat/prod"]
+lean = "(List.prod : List ℚ → ℚ)"
+
+["nary/real/sum"]
+lean = "(List.sum : List ℝ → ℝ)"
+
+["nary/real/prod"]
+lean = "(List.prod : List ℝ → ℝ)"
+
+["nary/complex/sum"]
+lean = "(List.sum : List ℂ → ℂ)"
+
+["nary/complex/prod"]
+lean = "(List.prod : List ℂ → ℂ)"
+
+["nary/octonion/sum"]
+lean = "(List.sum : List Odbas.Octonion → Odbas.Octonion)"
+
+["nary/sedenion/sum"]
+lean = "(List.sum : List Odbas.Sedenion → Odbas.Sedenion)"
+
+["nary/interval-01/prod"]
+lean = "(fun l => l.foldr (fun a b => ⟨a.1 * b.1, ⟨mul_nonneg a.2.1 b.2.1, mul_le_one₀ a.2.2 b.2.1 b.2.2⟩⟩) ⟨1, by norm_num⟩ : List {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1})"
+
+["nary/interval-11/prod"]
+lean = "(fun l => l.foldr (fun a b => ⟨a.1 * b.1, abs_le.mp ((abs_mul a.1 b.1).trans_le (mul_le_one₀ (abs_le.mpr a.2) (abs_nonneg _) (abs_le.mpr b.2)))⟩) ⟨1, by norm_num⟩ : List {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1})"
+
+["nary/padic-int/sum"]
+lean = "(List.sum : List (PadicInt p) → PadicInt p)"
+
+["nary/padic-int/prod"]
+lean = "(List.prod : List (PadicInt p) → PadicInt p)"
+
+["nary/padic-rat/sum"]
+lean = "(List.sum : List (Padic p) → Padic p)"
+
+["nary/padic-rat/prod"]
+lean = "(List.prod : List (Padic p) → Padic p)"
+
 # ---------------------------------------------------- without an expression in Lean, so without proofs
 
 # Relations
@@ -2210,70 +2296,14 @@ lean = "(id : Odbas.UnitOctonion → Odbas.UnitOctonion)"
 
 ["nary/empty/empty"]
 
-["nary/unit/op"]
-
-["nary/bool/const-true"]
-
-["nary/bool/const-false"]
-
-["nary/bool/and"]
-
-["nary/bool/or"]
-
 ["nary/set/inter"]
-
-["nary/set/union"]
 
 ["nary/set/disjoint-union"]
 
-["nary/fp/sum"]
-
-["nary/fp/prod"]
-
-["nary/zmod/sum"]
-
-["nary/zmod/prod"]
-
-["nary/nat/sum"]
-
-["nary/nat/prod"]
-
-["nary/int/sum"]
-
-["nary/int/prod"]
-
-["nary/rat/sum"]
-
-["nary/rat/prod"]
-
-["nary/real/sum"]
-
-["nary/real/prod"]
-
-["nary/complex/sum"]
-
-["nary/complex/prod"]
-
-["nary/octonion/sum"]
-
 ["nary/octonion/prod"]
-
-["nary/sedenion/sum"]
 
 ["nary/sedenion/prod"]
 
 ["nary/interval-01/sum"]
 
-["nary/interval-01/prod"]
-
 ["nary/interval-11/sum"]
-
-["nary/interval-11/prod"]
-
-["nary/padic-int/sum"]
-
-["nary/padic-int/prod"]
-
-["nary/padic-rat/sum"]
-
-["nary/padic-rat/prod"]

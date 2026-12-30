@@ -83,6 +83,7 @@ variable {S : Type u}
 def Endorelation (_ : S → S → Prop) := ()
 def Unary (_ : S → S) := ()
 def Binary (_ : S → S → S) := ()
+def Nary (_ : List S → S) := ()
 def Pair (_ _ : S → S → S) := ()
 def OperationOrder (_ : S → S → S) (_ : S → S → Prop) := ()
 def PairOrder (_ _ : S → S → S) (_ : S → S → Prop) := ()

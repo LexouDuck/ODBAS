@@ -240,6 +240,12 @@ binary = [
   "commutative & idempotent => jordan-identity",
 ]
 
+nary = [
+  "associative => flexible",
+  "inversible => unital",
+  "anticommutative => unital",
+]
+
 pair = [
   "anticommutative => 1.unital",
   "annihilating => 2.absorbant",
