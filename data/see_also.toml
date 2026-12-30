@@ -157,6 +157,8 @@ operations = [
 	["unary/flat", "unary/weierstrass"],
 	["unary/cantor", "unary/weierstrass"],
 	["unary/cantor", "unary/floor"],
+	["unary/totient", "unary/divisor-count"],
+	["unary/divisor-count", "endorelation/dvd"],
 	["unary/re", "unary/im", "unary/conj"],
 	["unary/conj", "unary/abs"],
 	["unary/not", "unary/neg"],

@@ -561,6 +561,12 @@ name = "Euler's totient function"
 description = "How many of the numbers from 1 to n have no divisor in common with n, other than 1. φ(ab) = φ(a)φ(b), but only if a and b have none in common either."
 wikipedia = "Euler's totient function"
 
+[unary.divisor-count]
+symbol = "τ"
+name = "Number of divisors"
+description = "How many numbers divide n, from 1 to n itself. It is 2 for the prime numbers."
+wikipedia = "Divisor function"
+
 [unary.re]
 symbol = "re"
 name = "Real part"
