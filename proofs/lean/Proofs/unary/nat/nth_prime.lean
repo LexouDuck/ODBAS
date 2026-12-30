@@ -1,0 +1,124 @@
+import Mathlib.NumberTheory.PrimeCounting
+import Odbas.Domains
+import Odbas.ExactRoots
+import Odbas.NearMisses
+
+/-! (ℕ, p_{…}) -/
+
+namespace unary.nat.nth_prime
+open Odbas Odbas.Domains
+
+private theorem one : (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) 1 2 := ⟨by decide, Nat.nth_prime_zero_eq_two⟩
+private theorem two : (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) 2 3 := ⟨by decide, Nat.nth_prime_one_eq_three⟩
+private theorem four : (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) 4 7 := ⟨by decide, Nat.nth_prime_three_eq_seven⟩
+private theorem no : ¬ (0 : ℕ) ≠ 0 := by decide
+private theorem same {a x y : ℕ} (h : (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) a x)
+    (k : (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) a y) : x = y := h.2.symm.trans k.2
+private theorem above {a x : ℕ} (h : (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) a x) : a < x := by
+  have := Nat.add_two_le_nth_prime (a - 1); have := h.2; omega
+private theorem climbs {a b x y : ℕ} (h : (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) a x)
+    (k : (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) b y) (l : a < b) : x < y := by
+  rw [← h.2, ← k.2]
+  exact Nat.nth_strictMono Nat.infinite_setOfPred_prime (by have := h.1; omega)
+private theorem injective' : PartialUnary.Injective (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) := fun a b x h k => by
+  rcases lt_trichotomy a b with l | l | l
+  · exact absurd (climbs h k l) (lt_irrefl _)
+  · exact l
+  · exact absurd (climbs k h l) (lt_irrefl _)
+
+theorem well_defined :
+    PartialUnary.WellDefined (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  wellDefined
+
+theorem closed :
+    ¬ PartialUnary.Closed (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  not_closed no
+
+theorem closed_except :
+    PartialUnary.Except.Closed (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) 0 :=
+  fun _ h => ⟨_, h, rfl⟩
+
+theorem identity :
+    ¬ PartialUnary.Identity (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  not_identity no
+
+theorem involutive :
+    ¬ PartialUnary.Involutive (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  not_involutive no
+
+theorem anti_identity :
+    PartialUnary.AntiIdentity (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  fun a h => (above h).false
+
+theorem has_fixed_point :
+    ¬ PartialUnary.HasFixedPoint (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  fun ⟨a, h⟩ => (above h).false
+
+theorem constant :
+    ¬ PartialUnary.Constant (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  not_constant one (b := 0) fun h => no h.1
+
+theorem idempotent :
+    ¬ PartialUnary.Idempotent (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  not_idempotent one fun h => absurd (same h two) (by decide)
+
+theorem unipotent :
+    ¬ PartialUnary.Unipotent (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  not_unipotent one two no
+
+theorem potent :
+    ¬ PartialUnary.Potent (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  not_potent_of_injective injective' one fun y h => by have := above h; exact h.1 (by omega)
+
+theorem injective :
+    PartialUnary.Injective (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  injective'
+
+theorem surjective :
+    ¬ PartialUnary.Surjective (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  fun h => by obtain ⟨y, h⟩ := h 0; exact absurd (above h) (by omega)
+
+theorem increasing :
+    PartialUnary.Increasing (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  fun a b x y h k l => by
+  rcases l.eq_or_lt with rfl | l
+  · exact (same h k).le
+  · exact (climbs h k l).le
+
+theorem strictly_increasing :
+    PartialUnary.StrictlyIncreasing (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  fun _ _ _ _ => climbs
+
+theorem decreasing :
+    ¬ PartialUnary.Decreasing (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  not_decreasing one two (by decide) (by decide)
+
+theorem strictly_decreasing :
+    ¬ PartialUnary.StrictlyDecreasing (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  not_strictlyDecreasing one two (by decide) (by decide)
+
+theorem periodic :
+    ¬ PartialUnary.Periodic (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  fun ⟨p, n, h⟩ => n (by
+  have := injective' _ _ _ ((h 1 2).mp one) one; omega)
+
+theorem additive :
+    ¬ PartialUnary.Additive (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  not_additive one one fun h => absurd (same h two) (by decide)
+
+theorem multiplicative :
+    ¬ PartialUnary.Multiplicative (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  not_multiplicative one one fun h => absurd (same h one) (by decide)
+
+theorem subadditive :
+    ¬ PartialUnary.Subadditive (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  fun h => by
+  -- the second is 3, and the fourth is 7
+  obtain ⟨v, k, l⟩ := h 2 2 3 3 two two
+  rw [same k four] at l; exact absurd l (by decide)
+
+theorem continuous :
+    PartialUnary.Continuous (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  ExactRoots.continuous_of_discrete wellDefined
+
+end unary.nat.nth_prime

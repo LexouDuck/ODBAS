@@ -159,6 +159,7 @@ operations = [
 	["unary/cantor", "unary/floor"],
 	["unary/totient", "unary/divisor-count"],
 	["unary/divisor-count", "endorelation/dvd"],
+	["unary/nth-prime", "unary/divisor-count"],
 	["unary/re", "unary/im", "unary/conj"],
 	["unary/conj", "unary/abs"],
 	["unary/not", "unary/neg"],

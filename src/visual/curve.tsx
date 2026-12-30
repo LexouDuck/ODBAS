@@ -37,6 +37,12 @@ function divisors(n: number): number[] {
 
 const prime = (n: number) => n > 1 && divisors(n).length === 2;
 
+const primes = [2];
+function nthPrime(n: number): number {
+	for (let next = primes.at(-1)! + 1; primes.length < n; next++) if (primes.every((p) => p * p > next || next % p)) primes.push(next);
+	return primes[n - 1];
+}
+
 // by the slug of the operation, in data/operations.toml
 const CURVES: Record<string, (x: number) => number> = {
 	id: (x) => x,
@@ -87,10 +93,11 @@ const CURVES: Record<string, (x: number) => number> = {
 	cantor,
 	totient,
 	"divisor-count": (n) => n ? divisors(n).length : NaN,
+	"nth-prime": nthPrime,
 };
 
 /** Those that are first seen from closer or from further than the others: the pixels that there are to 1. */
-const UNITS: Record<string, number> = { dirichlet: 110, thomae: 110, weierstrass: 64, cantor: 110, totient: 14, "divisor-count": 14 };
+const UNITS: Record<string, number> = { dirichlet: 110, thomae: 110, weierstrass: 64, cantor: 110, totient: 14, "divisor-count": 14, "nth-prime": 14 };
 
 /** The functions that only have a value for some of the numbers, away from each other. On ℚ, 2ˣ has no
  *  value between two whole numbers: 2^(1/2) is not a fraction. */

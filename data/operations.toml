@@ -567,6 +567,12 @@ name = "Number of divisors"
 description = "How many numbers divide n, from 1 to n itself. It is 2 for the prime numbers."
 wikipedia = "Divisor function"
 
+[unary.nth-prime]
+symbol = "p_{…}"
+name = "n-th prime number"
+description = "2, 3, 5, 7, 11… No simple formula is known for it."
+wikipedia = "Prime number"
+
 [unary.re]
 symbol = "re"
 name = "Real part"
