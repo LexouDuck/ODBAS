@@ -31,6 +31,12 @@ theorem non_trivial :
     ¬ ∀ (n : ℕ) [NeZero n], Pair.NonTrivial ((· + ·) : ZMod n → ZMod n → ZMod n) (· * ·) :=
   fun h => absurd (h 1) (by decide)
 
+theorem non_trivial_except :
+    ∀ (n : ℕ) [NeZero n], n ≠ 1 → Pair.NonTrivial ((· + ·) : ZMod n → ZMod n → ZMod n) (· * ·) :=
+  fun n _ h => by
+  have : Fact (1 < n) := ⟨by have := NeZero.ne n; omega⟩
+  exact Generic.nonTrivial
+
 theorem no_zero_divisors :
     ¬ ∀ (n : ℕ) [NeZero n], Pair.NoZeroDivisors ((· + ·) : ZMod n → ZMod n → ZMod n) (· * ·) :=
   fun h => absurd (h 4) (by decide)

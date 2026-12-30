@@ -56,6 +56,9 @@ variable (x y : ZFSet.{0})
 
 theorem self_ssubset_insert : x ⊂ insert x x :=
   ⟨fun _ h => ZFSet.mem_insert_of_mem _ h, fun h => ZFSet.mem_irrefl x (h (ZFSet.mem_insert _ _))⟩
+theorem not_subset_empty {a : ZFSet.{0}} (h : a ≠ ∅) : ¬ a ⊆ ∅ := fun s =>
+  h (s.antisymm (ZFSet.empty_subset a))
+theorem empty_ssubset {a : ZFSet.{0}} (h : a ≠ ∅) : ∅ ⊂ a := ⟨ZFSet.empty_subset a, not_subset_empty h⟩
 theorem not_ssubset_empty : ¬ x ⊂ ∅ := fun h => h.2 (ZFSet.empty_subset x)
 /-- A set that has a as an element is not included in a. -/
 theorem not_subset_self {a : ZFSet.{0}} (h : a ∈ x) : ¬ x ⊆ a :=

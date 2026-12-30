@@ -50,6 +50,8 @@ theorem central : ¬ Central Odbas.Trit.imp := by decide
 theorem left_divisible : ¬ LeftDivisible Odbas.Trit.imp := by decide
 theorem right_divisible : ¬ RightDivisible Odbas.Trit.imp := by decide
 
+theorem uniquely_regular_not_unique : Binary.NotUnique.UniquelyRegular Odbas.Trit.imp := by decide
+
 theorem power_associative : ¬ Binary.PowerAssociative Odbas.Trit.imp :=
   fun h => absurd (h .«0» 0 1) (by decide)
 

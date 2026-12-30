@@ -49,4 +49,9 @@ theorem regular : Regular Odbas.Bool.left := by decide
 theorem uniquely_regular : ¬ UniquelyRegular Odbas.Bool.left := by decide
 theorem moufang : Moufang Odbas.Bool.left := by decide
 
+theorem uniquely_regular_not_unique : Binary.NotUnique.UniquelyRegular Odbas.Bool.left :=
+  by decide
+
+theorem right_unital_not_unique : Binary.NotUnique.RightUnital Odbas.Bool.left := by decide
+
 end binary.bool.left

@@ -32,6 +32,8 @@ theorem continuous : Unary.Continuous Nat.succ := continuous_of_discreteTopology
 
 theorem surjective : ¬ Unary.Surjective Nat.succ := fun h => (h 0).elim fun _ e => nomatch e
 
+theorem surjective_except : Unary.Except.Surjective Nat.succ 0 := fun a h => ⟨a - 1, by omega⟩
+
 theorem potent : ¬ Unary.Potent Nat.succ := fun h => by
   have up : ∀ n, Unary.power Nat.succ 0 n = n := fun n => by
     induction n with

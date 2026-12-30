@@ -21,6 +21,10 @@ theorem anti_identity : ¬ ∀ (X : Type), Unary.AntiIdentity ((·ᶜ) : Set X �
   fun h =>
     h Empty ∅ (Subsingleton.elim _ _)
 
+theorem anti_identity_except :
+    ∀ (X : Type) [Nonempty X], Unary.AntiIdentity ((·ᶜ) : Set X → Set X) :=
+  fun X _ a => compl_ne_self
+
 theorem constant : ¬ ∀ (X : Type), Unary.Constant ((·ᶜ) : Set X → Set X) :=
   fun h => absurd (h Bool) (by subsets)
 

@@ -1,3 +1,4 @@
+import Odbas.ExceptZero
 import Odbas.Octonions
 
 /-! (𝕆, /) -/
@@ -8,6 +9,10 @@ open Odbas
 theorem closed :
     ¬ Partial.Closed (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   Partial.not_closed Hypercomplex.no
+
+theorem closed_except :
+    Partial.Except.Closed (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) 0 :=
+  ExceptZero.over_closed
 
 theorem unital :
     ¬ Partial.Unital (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
@@ -37,17 +42,33 @@ theorem weakly_inversible :
     ¬ Partial.WeaklyInversible (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   Partial.not_weaklyInversible Hypercomplex.no
 
+theorem weakly_inversible_except :
+    Partial.Except.WeaklyInversible (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) 0 :=
+  ExceptZero.over_weaklyInversible one_ne_zero (fun _ => Hypercomplex.mul_inv)
+
 theorem regular :
     ¬ Partial.Regular (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   Partial.not_regular Hypercomplex.no
+
+theorem regular_except :
+    Partial.Except.Regular (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) 0 :=
+  ExceptZero.over_regular ExceptZero.ofOctonion
 
 theorem uniquely_regular :
     ¬ Partial.UniquelyRegular (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   Partial.not_uniquelyRegular Hypercomplex.no
 
+theorem uniquely_regular_except :
+    Partial.Except.UniquelyRegular (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) 0 :=
+  ExceptZero.over_uniquelyRegular ExceptZero.ofOctonion
+
 theorem left_cancellative :
     ¬ Partial.LeftCancellative (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   Hypercomplex.not_leftCancellative
+
+theorem left_cancellative_except :
+    Partial.Except.LeftCancellative (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) 0 :=
+  ExceptZero.over_leftCancellative ExceptZero.ofOctonion
 
 theorem right_cancellative :
     Partial.RightCancellative (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
@@ -89,6 +110,10 @@ theorem left_absorbant :
     ¬ Partial.LeftAbsorbant (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   Partial.not_leftAbsorbant Hypercomplex.no
 
+theorem left_absorbant_where_defined :
+    Partial.WhereDefined.LeftAbsorbant (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
+  ExceptZero.over_leftAbsorbant one_ne_zero
+
 theorem right_absorbant :
     ¬ Partial.RightAbsorbant (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   Hypercomplex.not_rightAbsorbant
@@ -104,6 +129,10 @@ theorem conservative :
 theorem unipotent :
     ¬ Partial.Unipotent (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   Partial.not_unipotent Hypercomplex.no (Hypercomplex.at_one 1)
+
+theorem unipotent_where_defined :
+    Partial.WhereDefined.Unipotent (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
+  ExceptZero.over_unipotent (fun _ => Hypercomplex.mul_inv)
 
 theorem periodic :
     ¬ Partial.Periodic (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
@@ -185,8 +214,16 @@ theorem left_divisible :
     ¬ Partial.LeftDivisible (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   Partial.not_leftDivisible Hypercomplex.no
 
+theorem left_divisible_except :
+    Partial.Except.LeftDivisible (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) 0 :=
+  ExceptZero.over_leftDivisible ExceptZero.ofOctonion
+
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   Hypercomplex.not_rightDivisible
+
+theorem right_divisible_except :
+    Partial.Except.RightDivisible (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) 0 :=
+  ExceptZero.over_rightDivisible ExceptZero.ofOctonion
 
 end binary.octonion.right_div

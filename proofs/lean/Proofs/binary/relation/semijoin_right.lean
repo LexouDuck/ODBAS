@@ -1,3 +1,4 @@
+import Odbas.NearMisses
 import Odbas.TableFacts
 
 /-! (R, ⋊) -/
@@ -32,6 +33,11 @@ theorem uniquely_regular :
   fun h => by
     obtain ⟨x, _, only⟩ := h unit
     exact absurd ((only unit (by decide)).trans (only (table [0] [[0]]) (by decide)).symm) (by decide)
+
+theorem uniquely_regular_not_unique :
+    Binary.NotUnique.UniquelyRegular (fun a b => Odbas.Table.semijoin b a : Odbas.Table → Odbas.Table → Odbas.Table) :=
+  fun a =>
+  ⟨a, by simp only [semijoin_self], by simp only [semijoin_self]⟩
 
 theorem left_cancellative :
     ¬ Binary.LeftCancellative (fun a b => Odbas.Table.semijoin b a : Odbas.Table → Odbas.Table → Odbas.Table) :=

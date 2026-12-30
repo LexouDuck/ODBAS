@@ -172,4 +172,8 @@ theorem centerless :
   have : Fact (2 ≤ 3) := ⟨by decide⟩
   exact absurd (h 3) (by decide)
 
+theorem centerless_except :
+    ∀ (n : ℕ) [Fact (2 ≤ n)], n ≠ 3 → Binary.Centerless ((· * ·) : alternatingGroup (Fin n) → alternatingGroup (Fin n) → alternatingGroup (Fin n)) :=
+  Groups.alternating_centerless
+
 end binary.alternating.op

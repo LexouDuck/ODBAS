@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.NormNum
+import Odbas.ExceptZero
 import Odbas.Generic
 
 /-! (𝔽_q, ×) -/
@@ -16,14 +17,30 @@ theorem unital : Binary.Unital ((· * ·) : F → F → F) := Generic.mul_unital
 theorem left_inversible : ¬ Binary.LeftInversible ((· * ·) : F → F → F) :=
   Generic.mul_not_leftInversible
 
+theorem left_inversible_except :
+    ∀ (F : Type) [Field F] [Finite F], Binary.Except.LeftInversible ((· * ·) : F → F → F) 0 :=
+  fun _ _ _ => ExceptZero.mul_leftInversible (fun _ => inv_mul_cancel₀)
+
 theorem right_inversible : ¬ Binary.RightInversible ((· * ·) : F → F → F) :=
   Generic.mul_not_rightInversible
+
+theorem right_inversible_except :
+    ∀ (F : Type) [Field F] [Finite F], Binary.Except.RightInversible ((· * ·) : F → F → F) 0 :=
+  fun _ _ _ => ExceptZero.mul_rightInversible (fun _ => mul_inv_cancel₀)
 
 theorem left_cancellative : ¬ Binary.LeftCancellative ((· * ·) : F → F → F) :=
   Generic.mul_not_leftCancellative
 
+theorem left_cancellative_except :
+    ∀ (F : Type) [Field F] [Finite F], Binary.Except.LeftCancellative ((· * ·) : F → F → F) 0 :=
+  fun _ _ _ => ExceptZero.mul_leftCancellative ExceptZero.ofField
+
 theorem right_cancellative : ¬ Binary.RightCancellative ((· * ·) : F → F → F) :=
   Generic.mul_not_rightCancellative
+
+theorem right_cancellative_except :
+    ∀ (F : Type) [Field F] [Finite F], Binary.Except.RightCancellative ((· * ·) : F → F → F) 0 :=
+  fun _ _ _ => ExceptZero.mul_rightCancellative ExceptZero.ofField
 
 theorem associative : Binary.Associative ((· * ·) : F → F → F) := Generic.mul_associative
 
@@ -59,5 +76,21 @@ theorem right_autodistributive :
 
 theorem uniquely_regular : Binary.UniquelyRegular ((· * ·) : F → F → F) :=
   Generic.mul_uniquelyRegular
+
+theorem left_divisible_except :
+    ∀ (F : Type) [Field F] [Finite F], Binary.Except.LeftDivisible ((· * ·) : F → F → F) 0 :=
+  fun _ _ _ => ExceptZero.mul_leftDivisible ExceptZero.ofField
+
+theorem right_divisible_except :
+    ∀ (F : Type) [Field F] [Finite F], Binary.Except.RightDivisible ((· * ·) : F → F → F) 0 :=
+  fun _ _ _ => ExceptZero.mul_rightDivisible ExceptZero.ofField
+
+theorem inversible_except :
+    ∀ (F : Type) [Field F] [Finite F], Binary.Except.Inversible ((· * ·) : F → F → F) 0 :=
+  fun _ _ _ => ExceptZero.mul_inversible (fun _ => mul_inv_cancel₀) (fun _ => inv_mul_cancel₀)
+
+theorem weakly_inversible_except :
+    ∀ (F : Type) [Field F] [Finite F], Binary.Except.WeaklyInversible ((· * ·) : F → F → F) 0 :=
+  fun _ _ _ => ExceptZero.mul_weaklyInversible (fun _ => mul_inv_cancel₀) (fun _ => inv_mul_cancel₀)
 
 end binary.fq.mul

@@ -1,5 +1,6 @@
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.NormNum.DivMod
+import Odbas.NearMisses
 import Odbas.Partial
 
 /-! (ℕ, ÷) -/
@@ -44,6 +45,12 @@ theorem weakly_inversible :
     ¬ Partial.WeaklyInversible (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
   Partial.not_weaklyInversible no
 
+theorem weakly_inversible_except :
+    Partial.Except.WeaklyInversible (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) 0 :=
+  ⟨1,
+  .inr fun a _ => ⟨by decide, Nat.one_dvd a, Nat.div_one a⟩,
+  fun a h => ⟨a, ⟨h, Nat.dvd_refl a, Nat.div_self (Nat.pos_of_ne_zero h)⟩, h, Nat.dvd_refl a, Nat.div_self (Nat.pos_of_ne_zero h)⟩⟩
+
 theorem regular :
     ¬ Partial.Regular (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
   Partial.not_regular no
@@ -55,6 +62,15 @@ theorem uniquely_regular :
 theorem left_cancellative :
     ¬ Partial.LeftCancellative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
   fun h => absurd (h 0 1 2 0 (by norm_num) (by norm_num)) (by norm_num)
+
+theorem left_cancellative_except :
+    Partial.Except.LeftCancellative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) 0 :=
+  fun a b c x h _ _ ⟨_, d, e⟩ ⟨_, d', f⟩ => by
+  have p := Nat.div_mul_cancel d
+  have q := Nat.div_mul_cancel d'
+  rw [e] at p; rw [f] at q
+  have x0 : x ≠ 0 := fun z => h (by rw [← p, z, Nat.zero_mul])
+  exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero x0) (p.trans q.symm)
 
 theorem right_cancellative :
     Partial.RightCancellative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
@@ -98,6 +114,11 @@ theorem left_absorbant :
     ¬ Partial.LeftAbsorbant (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
   Partial.not_leftAbsorbant no
 
+theorem left_absorbant_where_defined :
+    Partial.WhereDefined.LeftAbsorbant (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  ⟨0, ⟨1, 0, by decide⟩, fun a _ ⟨_, _, e⟩ =>
+  e.symm.trans (Nat.zero_div a)⟩
+
 theorem right_absorbant :
     ¬ Partial.RightAbsorbant (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
   fun ⟨z, h⟩ => by have ⟨h0, _, e⟩ := h 0; exact h0 (by simpa using e.symm)
@@ -114,6 +135,11 @@ theorem unipotent :
     ¬ Partial.Unipotent (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
   Partial.not_unipotent no o
 
+theorem unipotent_where_defined :
+    Partial.WhereDefined.Unipotent (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun a b _ _ ⟨h, _, e⟩ ⟨k, _, f⟩ =>
+  e.symm.trans ((Nat.div_self (Nat.pos_of_ne_zero h)).trans (Nat.div_self (Nat.pos_of_ne_zero k)).symm |>.trans f)
+
 theorem periodic :
     ¬ Partial.Periodic (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
   Partial.periodic_of_no_neutral (Partial.no_neutral no)
@@ -125,6 +151,12 @@ theorem left_zeropotent :
 theorem right_zeropotent :
     ¬ Partial.RightZeropotent (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
   Partial.not_rightZeropotent no o
+
+theorem right_zeropotent_where_defined :
+    Partial.WhereDefined.RightZeropotent (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun a b x v ⟨h, _, e⟩ ⟨_, d, f⟩ => by
+  rw [Nat.div_self (Nat.pos_of_ne_zero h)] at e
+  subst e; rw [← f, Nat.dvd_one.mp d]
 
 theorem well_defined :
     Partial.WellDefined (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
@@ -200,6 +232,11 @@ theorem central :
 theorem left_divisible :
     ¬ Partial.LeftDivisible (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
   Partial.not_leftDivisible no
+
+theorem left_divisible_except :
+    Partial.Except.LeftDivisible (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) 0 :=
+  fun a b h _ => ⟨b * a, ⟨h, Nat.dvd_mul_left a b, Nat.mul_div_cancel b (Nat.pos_of_ne_zero h)⟩,
+  fun x ⟨_, d, e⟩ => by rw [← e]; exact (Nat.div_mul_cancel d).symm⟩
 
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=

@@ -1,4 +1,5 @@
 import Mathlib.Tactic.Tauto
+import Odbas.NearMisses
 import Odbas.Subsets
 
 /-! (𝒫(X), ⊂) -/
@@ -88,9 +89,17 @@ theorem left_total :
     ¬ ∀ (X : Type), Endorelation.LeftTotal ((· ⊂ ·) : Set X → Set X → Prop) :=
   fun h => absurd (h Bool) (by subsets)
 
+theorem left_total_except :
+    ∀ (X : Type), Endorelation.Except.LeftTotal ((· ⊂ ·) : Set X → Set X → Prop) Set.univ :=
+  fun X a h => ⟨Set.univ, Set.ssubset_univ_iff.mpr h⟩
+
 theorem right_total :
     ¬ ∀ (X : Type), Endorelation.RightTotal ((· ⊂ ·) : Set X → Set X → Prop) :=
   fun h => absurd (h Bool) (by subsets)
+
+theorem right_total_except :
+    ∀ (X : Type), Endorelation.Except.RightTotal ((· ⊂ ·) : Set X → Set X → Prop) ∅ :=
+  fun X a h => ⟨∅, Set.empty_ssubset.mpr (Set.nonempty_iff_ne_empty.mpr h)⟩
 
 theorem left_unique :
     ¬ ∀ (X : Type), Endorelation.LeftUnique ((· ⊂ ·) : Set X → Set X → Prop) :=
@@ -116,9 +125,20 @@ theorem downward_directed :
     ¬ ∀ (X : Type), Endorelation.DownwardDirected ((· ⊂ ·) : Set X → Set X → Prop) :=
   fun h => absurd (h Bool) (by subsets)
 
+theorem downward_directed_except :
+    ∀ (X : Type), Endorelation.Except.DownwardDirected ((· ⊂ ·) : Set X → Set X → Prop) ∅ :=
+  fun X a b h k =>
+  ⟨∅, Set.empty_ssubset.mpr (Set.nonempty_iff_ne_empty.mpr h),
+    Set.empty_ssubset.mpr (Set.nonempty_iff_ne_empty.mpr k)⟩
+
 theorem upward_directed :
     ¬ ∀ (X : Type), Endorelation.UpwardDirected ((· ⊂ ·) : Set X → Set X → Prop) :=
   fun h => absurd (h Bool) (by subsets)
+
+theorem upward_directed_except :
+    ∀ (X : Type), Endorelation.Except.UpwardDirected ((· ⊂ ·) : Set X → Set X → Prop) Set.univ :=
+  fun X a b h k =>
+  ⟨Set.univ, Set.ssubset_univ_iff.mpr h, Set.ssubset_univ_iff.mpr k⟩
 
 theorem dense : ¬ ∀ (X : Type), Endorelation.Dense ((· ⊂ ·) : Set X → Set X → Prop) :=
   fun h => absurd (h Bool) (by subsets)
@@ -164,9 +184,18 @@ theorem has_least :
     ¬ ∀ (X : Type), Endorelation.HasLeast ((· ⊂ ·) : Set X → Set X → Prop) :=
   fun h => absurd (h Bool) (by subsets)
 
+theorem has_least_except :
+    ∀ (X : Type), Endorelation.Except.HasLeast ((· ⊂ ·) : Set X → Set X → Prop) ∅ := fun X =>
+  ⟨∅, fun a h => Set.empty_ssubset.mpr (Set.nonempty_iff_ne_empty.mpr h)⟩
+
 theorem has_greatest :
     ¬ ∀ (X : Type), Endorelation.HasGreatest ((· ⊂ ·) : Set X → Set X → Prop) :=
   fun h => absurd (h Bool) (by subsets)
+
+theorem has_greatest_except :
+    ∀ (X : Type), Endorelation.Except.HasGreatest ((· ⊂ ·) : Set X → Set X → Prop) Set.univ :=
+  fun X =>
+  ⟨Set.univ, fun a h => Set.ssubset_univ_iff.mpr h⟩
 
 theorem subsets_have_least :
     ¬ ∀ (X : Type), Endorelation.SubsetsHaveLeast ((· ⊂ ·) : Set X → Set X → Prop) :=

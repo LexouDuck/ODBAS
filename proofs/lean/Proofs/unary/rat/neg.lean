@@ -25,6 +25,9 @@ theorem increasing : ¬ Unary.Increasing ((- ·) : ℚ → ℚ) := fun h => absu
 theorem strictly_increasing : ¬ Unary.StrictlyIncreasing ((- ·) : ℚ → ℚ) :=
   fun h => absurd (h 0 1) (by norm_num)
 
+theorem anti_identity_except : Unary.Except.AntiIdentity ((- ·) : ℚ → ℚ) 0 :=
+  fun _ h e => h (neg_eq_self.mp e)
+
 theorem has_fixed_point : Unary.HasFixedPoint ((- ·) : ℚ → ℚ) := ⟨0, by simp⟩
 
 theorem well_defined : Unary.WellDefined ((- ·) : ℚ → ℚ) := fun _ _ => congrArg _

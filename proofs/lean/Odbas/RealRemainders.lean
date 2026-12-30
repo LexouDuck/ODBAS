@@ -1,9 +1,11 @@
 import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Data.Int.Cast.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Remainders
 
 /-! The remainders for numbers that are not whole: what is left of a when multiples of b are taken
@@ -76,5 +78,25 @@ theorem rem_small : Small (rem : K → K → K → Prop) where
   one_two := rem_iff ⟨by norm_num, by norm_num, 0, by norm_num⟩
   two_one := rem_iff ⟨by norm_num, by norm_num, 2, by norm_num⟩
   two_two := rem_iff ⟨by norm_num, by norm_num, 1, by norm_num⟩
+
+section
+variable [FloorRing K]
+theorem mod_exists (a : K) {b : K} (h : b ≠ 0) : ∃ c, mod a b c := by
+  have p : 0 < |b| := abs_pos.mpr h
+  refine ⟨a - ⌊a / |b|⌋ * |b|, ?_, ?_, ?_⟩
+  · have := Int.floor_le (a / |b|); rw [le_div_iff₀ p] at this; linarith
+  · have := Int.lt_floor_add_one (a / |b|); rw [div_lt_iff₀ p] at this; linarith
+  · rcases abs_choice b with e | e
+    · exact ⟨⌊a / |b|⌋, by rw [e]; ring⟩
+    · exact ⟨-⌊a / |b|⌋, by rw [e]; push_cast; ring⟩
+theorem mod_closed : Partial.Except.Closed (mod : K → K → K → Prop) 0 := fun a _ _ h => mod_exists a h
+theorem rem_closed : Partial.Except.Closed (rem : K → K → K → Prop) 0 := fun a b _ h => by
+  rcases le_total 0 a with p | p
+  · obtain ⟨c, c0, c1, q⟩ := mod_exists a h
+    exact ⟨c, mul_nonneg p c0, by rwa [abs_of_nonneg c0], q⟩
+  · obtain ⟨c, c0, c1, q, e⟩ := mod_exists (-a) h
+    exact ⟨-c, by nlinarith, by rwa [abs_neg, abs_of_nonneg c0], -q, by push_cast; linarith⟩
+end
+
 
 end Odbas.Remainders

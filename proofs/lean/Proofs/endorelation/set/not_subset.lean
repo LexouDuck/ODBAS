@@ -1,4 +1,5 @@
 import Mathlib.SetTheory.ZFC.Basic
+import Odbas.NearMisses
 import Odbas.Sets
 
 /-! (Set, ⊈) -/
@@ -73,6 +74,9 @@ theorem transitivity_of_incomparability :
 theorem left_total : ¬ Endorelation.LeftTotal (fun a b : ZFSet.{0} => ¬ a ⊆ b) :=
   fun h => have ⟨x, hx⟩ := h ∅; hx (ZFSet.empty_subset x)
 
+theorem left_total_except : Endorelation.Except.LeftTotal (fun a b : ZFSet.{0} => ¬ a ⊆ b) ∅ :=
+  fun a h => ⟨∅, Sets.not_subset_empty h⟩
+
 theorem right_total : Endorelation.RightTotal (fun a b : ZFSet.{0} => ¬ a ⊆ b) :=
   fun a => ⟨{a}, not_subset_self _ (ZFSet.mem_singleton.mpr rfl)⟩
 
@@ -118,6 +122,9 @@ theorem has_least : ¬ Endorelation.HasLeast (fun a b : ZFSet.{0} => ¬ a ⊆ b)
 theorem has_greatest : ¬ Endorelation.HasGreatest (fun a b : ZFSet.{0} => ¬ a ⊆ b) :=
   fun ⟨m, h⟩ => h m subset_rfl
 
+theorem has_greatest_except : Endorelation.Except.HasGreatest (fun a b : ZFSet.{0} => ¬ a ⊆ b) ∅ :=
+  ⟨∅, fun a h => Sets.not_subset_empty h⟩
+
 theorem difunctional : ¬ Endorelation.Difunctional (fun a b : ZFSet.{0} => ¬ a ⊆ b) :=
   fun h => by
   simpa using h (of true false false) (of false false false) (of false true false) (of true false false)
@@ -129,5 +136,9 @@ theorem set_like : ¬ Endorelation.SetLike (fun a b : ZFSet.{0} => ¬ a ⊆ b) :
 theorem semitransitive : ¬ Endorelation.Semitransitive (fun a b : ZFSet.{0} => ¬ a ⊆ b) :=
   fun h => by
   simpa using h (of true false false) (of false true false) (of true false false) (of true false false)
+
+theorem upward_directed_except :
+    Endorelation.Except.UpwardDirected (fun a b : ZFSet.{0} => ¬ a ⊆ b) ∅ :=
+  fun a b h k => ⟨∅, Sets.not_subset_empty h, Sets.not_subset_empty k⟩
 
 end endorelation.set.not_subset

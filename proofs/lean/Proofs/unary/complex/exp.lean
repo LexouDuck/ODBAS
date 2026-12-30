@@ -1,6 +1,8 @@
+import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Odbas.Functions
+import Odbas.NearMisses
 
 /-! (ℂ, exp) -/
 
@@ -55,6 +57,9 @@ theorem well_defined : Odbas.Unary.WellDefined Complex.exp := fun _ _ h => by rw
 
 theorem surjective : ¬ Odbas.Unary.Surjective Complex.exp := fun h => by
   obtain ⟨x, hx⟩ := h 0; exact Complex.exp_ne_zero x hx
+
+theorem surjective_except : Unary.Except.Surjective Complex.exp 0 :=
+  fun a h => ⟨Complex.log a, Complex.exp_log h⟩
 
 theorem even : ¬ Odbas.Unary.Even Complex.exp := fun h => by
   have := h 1; rw [Complex.exp_neg] at this; exact e_ne_inv this.symm

@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.NormNum
+import Odbas.NearMisses
 import Odbas.Partial
 
 /-! (𝔽ₚ, mod) -/
@@ -17,6 +18,10 @@ private theorem o0 : (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod 5) 
 theorem closed :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Closed (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
   fun h => Partial.not_closed no (h 5)
+
+theorem closed_except :
+    ∀ (p : ℕ) [Fact p.Prime], Partial.Except.Closed (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) 0 :=
+  fun _ _ _ _ _ h => ⟨_, h, rfl⟩
 
 theorem unital :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Unital (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
@@ -98,6 +103,11 @@ theorem left_absorbant :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.LeftAbsorbant (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
   fun h => Partial.not_leftAbsorbant no (h 5)
 
+theorem left_absorbant_where_defined :
+    ∀ (p : ℕ) [Fact p.Prime], Partial.WhereDefined.LeftAbsorbant (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun _ _ => ⟨0, ⟨1, 0, one_ne_zero, by simp⟩, fun a v ⟨_, f⟩ => by
+  rw [ZMod.val_zero, Nat.zero_mod, Nat.cast_zero] at f; exact f.symm⟩
+
 theorem right_absorbant :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.RightAbsorbant (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
   fun h => absurd (h 5) (by decide)
@@ -114,6 +124,11 @@ theorem unipotent :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Unipotent (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
   fun h => Partial.not_unipotent no o (h 5)
 
+theorem unipotent_where_defined :
+    ∀ (p : ℕ) [Fact p.Prime], Partial.WhereDefined.Unipotent (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun _ _ a b _ _ ⟨_, e⟩ ⟨_, f⟩ => by
+  rw [Nat.mod_self] at e f; exact e.symm.trans f
+
 theorem periodic :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Periodic (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
   fun h => Partial.periodic_of_no_neutral (Partial.no_neutral no) (h 5)
@@ -125,6 +140,12 @@ theorem left_zeropotent :
 theorem right_zeropotent :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.RightZeropotent (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
   fun h => Partial.not_rightZeropotent no o (h 5)
+
+theorem right_zeropotent_where_defined :
+    ∀ (p : ℕ) [Fact p.Prime], Partial.WhereDefined.RightZeropotent (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun _ _ a b x v ⟨_, e⟩ ⟨_, f⟩ => by
+  rw [Nat.mod_self, Nat.cast_zero] at e; subst e
+  rw [ZMod.val_zero, Nat.zero_mod, Nat.cast_zero] at f; exact f.symm
 
 theorem well_defined :
     Partial.WellDefined (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=

@@ -1,3 +1,4 @@
+import Odbas.NearMisses
 import Odbas.Remainders
 
 /-! (ℤ, rem) -/
@@ -20,6 +21,10 @@ private theorem small :
 
 theorem closed : ¬ Partial.Closed (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
   Partial.not_closed small.no
+
+theorem closed_except :
+    Partial.Except.Closed (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) 0 :=
+  fun _ _ _ h => ⟨_, h, rfl⟩
 
 theorem unital : ¬ Partial.Unital (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
   Partial.unital_of_no_neutral (Partial.no_neutral small.no)
@@ -100,6 +105,10 @@ theorem left_absorbant :
     ¬ Partial.LeftAbsorbant (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
   Partial.not_leftAbsorbant small.no
 
+theorem left_absorbant_where_defined :
+    Partial.WhereDefined.LeftAbsorbant (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
+  Remainders.leftAbsorbant small
+
 theorem right_absorbant :
     ¬ Partial.RightAbsorbant (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
   Remainders.not_rightAbsorbant small
@@ -116,6 +125,10 @@ theorem unipotent :
     ¬ Partial.Unipotent (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
   Partial.not_unipotent small.no ((small.one_one _).mpr rfl)
 
+theorem unipotent_where_defined :
+    Partial.WhereDefined.Unipotent (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
+  Remainders.unipotent small
+
 theorem periodic :
     ¬ Partial.Periodic (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
   Partial.periodic_of_no_neutral (Partial.no_neutral small.no)
@@ -127,6 +140,10 @@ theorem left_zeropotent :
 theorem right_zeropotent :
     ¬ Partial.RightZeropotent (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
   Partial.not_rightZeropotent small.no ((small.one_one _).mpr rfl)
+
+theorem right_zeropotent_where_defined :
+    Partial.WhereDefined.RightZeropotent (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
+  Remainders.rightZeropotent small
 
 theorem well_defined :
     Partial.WellDefined (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) := by

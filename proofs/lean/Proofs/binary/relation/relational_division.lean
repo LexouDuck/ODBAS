@@ -1,3 +1,4 @@
+import Odbas.NearMisses
 import Odbas.PartialTableFacts
 
 /-! (R, ÷) -/
@@ -20,6 +21,10 @@ theorem left_unital : ¬ Partial.LeftUnital (Partial.results Table.divide) :=
 theorem right_unital : ¬ Partial.RightUnital (Partial.results Table.divide) :=
   fun ⟨_, _, h⟩ => absurd
     ((h (blank ∅) (divide_no_column · rfl)).trans (h unit (divide_no_column · rfl)).symm) (by decide)
+
+theorem right_unital_not_unique :
+    Partial.NotUnique.RightUnital (Odbas.Partial.results Odbas.Table.divide) :=
+  ⟨blank ∅, (divide_no_column · rfl)⟩
 
 theorem inversible : ¬ Partial.Inversible (Partial.results Table.divide) :=
   Partial.inversible_of_no_neutral divide_no_neutral

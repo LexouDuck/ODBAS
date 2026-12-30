@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.NormNum
+import Odbas.ExceptZero
 import Odbas.Generic
 
 /-! (𝔽ₚ, ×) -/
@@ -16,14 +17,30 @@ theorem unital : Binary.Unital ((· * ·) : ZMod p → ZMod p → ZMod p) := Gen
 theorem left_inversible : ¬ Binary.LeftInversible ((· * ·) : ZMod p → ZMod p → ZMod p) :=
   Generic.mul_not_leftInversible
 
+theorem left_inversible_except :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Except.LeftInversible ((· * ·) : ZMod p → ZMod p → ZMod p) 0 :=
+  fun _ _ => ExceptZero.mul_leftInversible (fun _ => inv_mul_cancel₀)
+
 theorem right_inversible : ¬ Binary.RightInversible ((· * ·) : ZMod p → ZMod p → ZMod p) :=
   Generic.mul_not_rightInversible
+
+theorem right_inversible_except :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Except.RightInversible ((· * ·) : ZMod p → ZMod p → ZMod p) 0 :=
+  fun _ _ => ExceptZero.mul_rightInversible (fun _ => mul_inv_cancel₀)
 
 theorem left_cancellative : ¬ Binary.LeftCancellative ((· * ·) : ZMod p → ZMod p → ZMod p) :=
   Generic.mul_not_leftCancellative
 
+theorem left_cancellative_except :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Except.LeftCancellative ((· * ·) : ZMod p → ZMod p → ZMod p) 0 :=
+  fun _ _ => ExceptZero.mul_leftCancellative ExceptZero.ofField
+
 theorem right_cancellative : ¬ Binary.RightCancellative ((· * ·) : ZMod p → ZMod p → ZMod p) :=
   Generic.mul_not_rightCancellative
+
+theorem right_cancellative_except :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Except.RightCancellative ((· * ·) : ZMod p → ZMod p → ZMod p) 0 :=
+  fun _ _ => ExceptZero.mul_rightCancellative ExceptZero.ofField
 
 theorem associative : Binary.Associative ((· * ·) : ZMod p → ZMod p → ZMod p) :=
   Generic.mul_associative
@@ -66,5 +83,21 @@ theorem right_autodistributive :
 
 theorem uniquely_regular : Binary.UniquelyRegular ((· * ·) : ZMod p → ZMod p → ZMod p) :=
   Generic.mul_uniquelyRegular
+
+theorem left_divisible_except :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Except.LeftDivisible ((· * ·) : ZMod p → ZMod p → ZMod p) 0 :=
+  fun _ _ => ExceptZero.mul_leftDivisible ExceptZero.ofField
+
+theorem right_divisible_except :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Except.RightDivisible ((· * ·) : ZMod p → ZMod p → ZMod p) 0 :=
+  fun _ _ => ExceptZero.mul_rightDivisible ExceptZero.ofField
+
+theorem inversible_except :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Except.Inversible ((· * ·) : ZMod p → ZMod p → ZMod p) 0 :=
+  fun _ _ => ExceptZero.mul_inversible (fun _ => mul_inv_cancel₀) (fun _ => inv_mul_cancel₀)
+
+theorem weakly_inversible_except :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Except.WeaklyInversible ((· * ·) : ZMod p → ZMod p → ZMod p) 0 :=
+  fun _ _ => ExceptZero.mul_weaklyInversible (fun _ => mul_inv_cancel₀) (fun _ => inv_mul_cancel₀)
 
 end binary.fp.mul

@@ -1,4 +1,5 @@
 import Mathlib.Tactic.NormNum
+import Odbas.NearMisses
 import Odbas.Partial
 
 /-! (ℕ, −) -/
@@ -114,6 +115,10 @@ theorem left_zeropotent :
 theorem right_zeropotent :
     ¬ Partial.RightZeropotent (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
   fun h => absurd (h 0 1 0) (by norm_num)
+
+theorem right_zeropotent_where_defined :
+    Partial.WhereDefined.RightZeropotent (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  fun a b x v ⟨_, e⟩ ⟨_, f⟩ => by omega
 
 theorem well_defined :
     Partial.WellDefined (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=

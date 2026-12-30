@@ -1,5 +1,6 @@
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.NormNum
+import Odbas.NearMisses
 import Odbas.Partial
 
 /-! (ℤ/nℤ, mod) -/
@@ -16,6 +17,10 @@ private theorem o0 : (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod 5) 
 theorem closed :
     ¬ ∀ (n : ℕ) [NeZero n], Partial.Closed (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod n) = c : ZMod n → ZMod n → ZMod n → Prop) :=
   fun h => Partial.not_closed no (h 5)
+
+theorem closed_except :
+    ∀ (n : ℕ) [NeZero n], Partial.Except.Closed (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod n) = c : ZMod n → ZMod n → ZMod n → Prop) 0 :=
+  fun _ _ _ _ _ h => ⟨_, h, rfl⟩
 
 theorem unital :
     ¬ ∀ (n : ℕ) [NeZero n], Partial.Unital (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod n) = c : ZMod n → ZMod n → ZMod n → Prop) :=
@@ -113,6 +118,11 @@ theorem unipotent :
     ¬ ∀ (n : ℕ) [NeZero n], Partial.Unipotent (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod n) = c : ZMod n → ZMod n → ZMod n → Prop) :=
   fun h => Partial.not_unipotent no o (h 5)
 
+theorem unipotent_where_defined :
+    ∀ (n : ℕ) [NeZero n], Partial.WhereDefined.Unipotent (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod n) = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun _ _ a b _ _ ⟨_, e⟩ ⟨_, f⟩ => by
+  rw [Nat.mod_self] at e f; exact e.symm.trans f
+
 theorem periodic :
     ¬ ∀ (n : ℕ) [NeZero n], Partial.Periodic (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod n) = c : ZMod n → ZMod n → ZMod n → Prop) :=
   fun h => Partial.periodic_of_no_neutral (Partial.no_neutral no) (h 5)
@@ -124,6 +134,12 @@ theorem left_zeropotent :
 theorem right_zeropotent :
     ¬ ∀ (n : ℕ) [NeZero n], Partial.RightZeropotent (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod n) = c : ZMod n → ZMod n → ZMod n → Prop) :=
   fun h => Partial.not_rightZeropotent no o (h 5)
+
+theorem right_zeropotent_where_defined :
+    ∀ (n : ℕ) [NeZero n], Partial.WhereDefined.RightZeropotent (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod n) = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun _ _ a b x v ⟨_, e⟩ ⟨_, f⟩ => by
+  rw [Nat.mod_self, Nat.cast_zero] at e; subst e
+  rw [ZMod.val_zero, Nat.zero_mod, Nat.cast_zero] at f; exact f.symm
 
 theorem well_defined :
     Partial.WellDefined (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod n) = c : ZMod n → ZMod n → ZMod n → Prop) :=

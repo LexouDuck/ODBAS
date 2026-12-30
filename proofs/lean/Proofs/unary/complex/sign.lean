@@ -54,4 +54,8 @@ theorem continuous : ¬ Odbas.Unary.Continuous (fun z : ℂ => z / (‖z‖ : �
   have := tendsto_nhds_unique this tendsto_const_nhds
   simp at this
 
+theorem continuous_except : Unary.Except.Continuous (fun z : ℂ => z / (‖z‖ : ℂ)) 0 := fun a h =>
+  continuousAt_id.div (Complex.continuous_ofReal.comp continuous_norm).continuousAt
+    (Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr h))
+
 end unary.complex.sign

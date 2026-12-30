@@ -143,4 +143,12 @@ theorem centerless :
     rw [r, ← List.replicate_succ']; rfl
   exact absurd ((k [0] c).trans (Strings.only n)) (by simp)
 
+theorem centerless_except :
+    ∀ (n : ℕ) [NeZero n], n ≠ 1 → Binary.Centerless ((· ++ ·) : List (Fin n) → List (Fin n) → List (Fin n)) :=
+  fun n _ h => Strings.centerless fun a => by
+  have two : 1 < n := by have := NeZero.ne n; omega
+  by_cases e : a.val = 0
+  · exact ⟨⟨1, two⟩, fun k => by rw [← k] at e; exact absurd e Nat.one_ne_zero⟩
+  · exact ⟨⟨0, by omega⟩, fun k => e (by rw [← k])⟩
+
 end binary.string_n.concat

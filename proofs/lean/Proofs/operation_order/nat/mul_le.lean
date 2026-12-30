@@ -10,6 +10,11 @@ theorem positively_ordered : ¬ PositivelyOrdered Nat.mul ((· ≤ ·) : Nat →
 theorem left_compatible : LeftCompatible Nat.mul ((· ≤ ·) : Nat → Nat → Prop) :=
   fun _ _ c => Nat.mul_le_mul_left c
 
+theorem positively_ordered_except :
+    OperationOrder.Except.PositivelyOrdered Nat.mul ((· ≤ ·) : Nat → Nat → Prop) 0 :=
+  fun a b h k =>
+  ⟨Nat.le_mul_of_pos_right a (Nat.pos_of_ne_zero k), Nat.le_mul_of_pos_left b (Nat.pos_of_ne_zero h)⟩
+
 private theorem power_eq (a n : Nat) : Binary.power Nat.mul a n = a ^ (n + 1) := by
   induction n with
   | zero => exact (Nat.pow_one a).symm

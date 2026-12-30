@@ -2,6 +2,7 @@ import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
+import Odbas.NearMisses
 import Odbas.Partial
 
 /-! (ℤ/nℤ, ÷) -/
@@ -142,6 +143,11 @@ theorem conservative :
 theorem unipotent :
     ¬ ∀ (n : ℕ) [NeZero n], Partial.Unipotent (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
   fun h => Partial.not_unipotent no o (h 5)
+
+theorem unipotent_where_defined :
+    ∀ (n : ℕ) [NeZero n], Partial.WhereDefined.Unipotent (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun _ _ a b _ _ ⟨_, e⟩ ⟨_, f⟩ =>
+  (e 1 (one_mul a)).symm.trans (f 1 (one_mul b))
 
 theorem periodic :
     ¬ ∀ (n : ℕ) [NeZero n], Partial.Periodic (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=

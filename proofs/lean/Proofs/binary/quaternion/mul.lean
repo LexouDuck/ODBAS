@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Quaternion
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
+import Odbas.ExceptZero
 import Odbas.Generic
 
 /-! (ℍ, ×) -/
@@ -18,17 +19,33 @@ theorem left_inversible :
     ¬ Binary.LeftInversible ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   Generic.mul_not_leftInversible
 
+theorem left_inversible_except :
+    Binary.Except.LeftInversible ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) 0 :=
+  ExceptZero.mul_leftInversible (fun _ => inv_mul_cancel₀)
+
 theorem right_inversible :
     ¬ Binary.RightInversible ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   Generic.mul_not_rightInversible
+
+theorem right_inversible_except :
+    Binary.Except.RightInversible ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) 0 :=
+  ExceptZero.mul_rightInversible (fun _ => mul_inv_cancel₀)
 
 theorem left_cancellative :
     ¬ Binary.LeftCancellative ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   Generic.mul_not_leftCancellative
 
+theorem left_cancellative_except :
+    Binary.Except.LeftCancellative ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) 0 :=
+  ExceptZero.mul_leftCancellative ExceptZero.ofField
+
 theorem right_cancellative :
     ¬ Binary.RightCancellative ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   Generic.mul_not_rightCancellative
+
+theorem right_cancellative_except :
+    Binary.Except.RightCancellative ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) 0 :=
+  ExceptZero.mul_rightCancellative ExceptZero.ofField
 
 theorem associative : Binary.Associative ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   Generic.mul_associative
@@ -99,5 +116,21 @@ theorem central : ¬ Binary.Central ((· * ·) : Quaternion ℝ → Quaternion �
 
 theorem centerless : ¬ Binary.Centerless ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   Generic.mul_not_centerless
+
+theorem left_divisible_except :
+    Binary.Except.LeftDivisible ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) 0 :=
+  ExceptZero.mul_leftDivisible ExceptZero.ofField
+
+theorem right_divisible_except :
+    Binary.Except.RightDivisible ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) 0 :=
+  ExceptZero.mul_rightDivisible ExceptZero.ofField
+
+theorem inversible_except :
+    Binary.Except.Inversible ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) 0 :=
+  ExceptZero.mul_inversible (fun _ => mul_inv_cancel₀) (fun _ => inv_mul_cancel₀)
+
+theorem weakly_inversible_except :
+    Binary.Except.WeaklyInversible ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) 0 :=
+  ExceptZero.mul_weaklyInversible (fun _ => mul_inv_cancel₀) (fun _ => inv_mul_cancel₀)
 
 end binary.quaternion.mul

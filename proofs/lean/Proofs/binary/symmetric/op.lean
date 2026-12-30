@@ -167,4 +167,8 @@ theorem centerless :
     ¬ ∀ (n : ℕ), Binary.Centerless ((· * ·) : Equiv.Perm (Fin n) → Equiv.Perm (Fin n) → Equiv.Perm (Fin n)) :=
   fun h => absurd (h 2) (by decide)
 
+theorem centerless_except :
+    ∀ (n : ℕ), n ≠ 2 → Binary.Centerless ((· * ·) : Equiv.Perm (Fin n) → Equiv.Perm (Fin n) → Equiv.Perm (Fin n)) :=
+  Groups.symmetric_centerless
+
 end binary.symmetric.op

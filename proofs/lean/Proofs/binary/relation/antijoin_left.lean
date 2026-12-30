@@ -1,3 +1,4 @@
+import Odbas.NearMisses
 import Odbas.TableFacts
 
 /-! (R, ⊳) -/
@@ -21,6 +22,10 @@ theorem right_unital :
     ¬ Binary.RightUnital (Odbas.Table.antijoin : Odbas.Table → Odbas.Table → Odbas.Table) :=
   fun ⟨_, _, h⟩ => absurd
     ((h (blank ∅) (antijoin_blank · ∅)).trans (h (blank {0}) (antijoin_blank · {0})).symm) (by decide)
+
+theorem right_unital_not_unique :
+    Binary.NotUnique.RightUnital (Odbas.Table.antijoin : Odbas.Table → Odbas.Table → Odbas.Table) :=
+  ⟨blank ∅, (antijoin_blank · ∅)⟩
 
 theorem weakly_inversible :
     ¬ Binary.WeaklyInversible (Odbas.Table.antijoin : Odbas.Table → Odbas.Table → Odbas.Table) :=

@@ -1,5 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Odbas.Functions
+import Odbas.Pieces
 
 /-! (ℝ, |…|) -/
 
@@ -57,5 +58,15 @@ theorem continuous : Odbas.Unary.Continuous (fun x : ℝ => |x|) := _root_.conti
 
 theorem differentiable : ¬ Odbas.Unary.Differentiable (fun x : ℝ => |x|) :=
   Odbas.Functions.abs_not_differentiable
+
+theorem differentiable_except : Unary.Except.Differentiable (fun x : ℝ => |x|) 0 :=
+  Odbas.Pieces.abs_differentiable
+
+theorem continuously_differentiable_except :
+    Unary.Except.ContinuouslyDifferentiable (fun x : ℝ => |x|) 0 := Odbas.Pieces.abs_smooth
+
+theorem smooth_except : Unary.Except.Smooth (fun x : ℝ => |x|) 0 := Odbas.Pieces.abs_smooth
+
+theorem analytic_except : Unary.Except.Analytic (fun x : ℝ => |x|) 0 := Odbas.Pieces.abs_analytic
 
 end unary.real.abs

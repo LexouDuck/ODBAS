@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Tactic.NormNum
+import Odbas.NearMisses
 import Odbas.Partial
 
 /-! (𝔽ₚ, √) -/
@@ -120,6 +121,11 @@ theorem absorbant :
 theorem left_absorbant :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.LeftAbsorbant (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop) :=
   fun h => Partial.not_leftAbsorbant no (h 5)
+
+theorem left_absorbant_where_defined :
+    ∀ (p : ℕ) [Fact p.Prime], Partial.WhereDefined.LeftAbsorbant (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun p _ => ⟨0, ⟨1, 0, one_ne_zero, by simp [ZMod.val_one], fun d h => by simpa [ZMod.val_one] using h⟩,
+  fun a v ⟨h, e, _⟩ => (pow_eq_zero_iff (mt (ZMod.val_eq_zero a).mp h)).mp e⟩
 
 theorem right_absorbant :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.RightAbsorbant (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop) :=

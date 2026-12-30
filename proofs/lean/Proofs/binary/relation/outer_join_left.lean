@@ -1,3 +1,4 @@
+import Odbas.NearMisses
 import Odbas.TableFacts
 
 /-! (R, ⟕) -/
@@ -31,6 +32,10 @@ theorem right_unital :
     ((h (blank ∅) fun _ => leftJoin_absorb (Finset.empty_subset _)).trans
       (h unit fun _ => leftJoin_absorb (Finset.empty_subset _)).symm) (by decide)
 
+theorem right_unital_not_unique :
+    Binary.NotUnique.RightUnital (Odbas.Table.leftJoin : Odbas.Table → Odbas.Table → Odbas.Table) :=
+  ⟨blank ∅, fun _ => leftJoin_absorb (Finset.empty_subset _)⟩
+
 theorem weakly_inversible :
     ¬ Binary.WeaklyInversible (Odbas.Table.leftJoin : Odbas.Table → Odbas.Table → Odbas.Table) :=
   not_weaklyInversible_of_left (fun _ _ => Finset.subset_union_left)
@@ -40,6 +45,11 @@ theorem uniquely_regular :
   fun h => by
     obtain ⟨x, _, only⟩ := h (table [0] [[0]])
     exact absurd ((only (table [0] [[0]]) (by decide)).trans (only (table [0] []) (by decide)).symm) (by decide)
+
+theorem uniquely_regular_not_unique :
+    Binary.NotUnique.UniquelyRegular (Odbas.Table.leftJoin : Odbas.Table → Odbas.Table → Odbas.Table) :=
+  fun a =>
+  ⟨a, by simp only [leftJoin_self], by simp only [leftJoin_self]⟩
 
 theorem left_cancellative :
     ¬ Binary.LeftCancellative (Odbas.Table.leftJoin : Odbas.Table → Odbas.Table → Odbas.Table) :=

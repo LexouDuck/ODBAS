@@ -1,4 +1,6 @@
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Basic.Real.Basic
+import Odbas.NearMisses
 import Odbas.RealRemainders
 
 /-! (ℝ, rem) -/
@@ -9,6 +11,10 @@ open Odbas
 theorem closed :
     ¬ Partial.Closed (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
   Partial.not_closed Remainders.rem_small.no
+
+theorem closed_except :
+    Partial.Except.Closed (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) 0 :=
+  Remainders.rem_closed
 
 theorem unital :
     ¬ Partial.Unital (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
@@ -90,6 +96,10 @@ theorem left_absorbant :
     ¬ Partial.LeftAbsorbant (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
   Partial.not_leftAbsorbant Remainders.rem_small.no
 
+theorem left_absorbant_where_defined :
+    Partial.WhereDefined.LeftAbsorbant (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
+  Remainders.leftAbsorbant Remainders.rem_small
+
 theorem right_absorbant :
     ¬ Partial.RightAbsorbant (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
   Remainders.not_rightAbsorbant Remainders.rem_small
@@ -106,6 +116,10 @@ theorem unipotent :
     ¬ Partial.Unipotent (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
   Partial.not_unipotent Remainders.rem_small.no ((Remainders.rem_small.one_one _).mpr rfl)
 
+theorem unipotent_where_defined :
+    Partial.WhereDefined.Unipotent (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
+  Remainders.unipotent Remainders.rem_small
+
 theorem periodic :
     ¬ Partial.Periodic (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
   Partial.periodic_of_no_neutral (Partial.no_neutral Remainders.rem_small.no)
@@ -117,6 +131,10 @@ theorem left_zeropotent :
 theorem right_zeropotent :
     ¬ Partial.RightZeropotent (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
   Partial.not_rightZeropotent Remainders.rem_small.no ((Remainders.rem_small.one_one _).mpr rfl)
+
+theorem right_zeropotent_where_defined :
+    Partial.WhereDefined.RightZeropotent (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
+  Remainders.rightZeropotent Remainders.rem_small
 
 theorem well_defined :
     Partial.WellDefined (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=

@@ -1,4 +1,5 @@
 import Odbas.Functions
+import Odbas.Pieces
 
 /-! (ℚ, sgn) -/
 
@@ -66,5 +67,25 @@ theorem continuous :
     ¬ Odbas.Unary.Continuous (fun x : ℚ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
   Odbas.Functions.jump_above (fun _ => 1) one_pos (fun x h _ => by simp [h])
     continuous_const (by norm_num)
+
+theorem continuous_except :
+    Unary.Except.Continuous (fun x : ℚ => if 0 < x then 1 else if x < 0 then -1 else 0) 0 :=
+  Odbas.Pieces.sign_continuous
+
+theorem differentiable_except :
+    Unary.Except.Differentiable (fun x : ℚ => if 0 < x then 1 else if x < 0 then -1 else 0) 0 :=
+  Odbas.Pieces.sign_differentiable
+
+theorem continuously_differentiable_except :
+    Unary.Except.ContinuouslyDifferentiable (fun x : ℚ => if 0 < x then 1 else if x < 0 then -1 else 0) 0 :=
+  Odbas.Pieces.sign_smooth
+
+theorem smooth_except :
+    Unary.Except.Smooth (fun x : ℚ => if 0 < x then 1 else if x < 0 then -1 else 0) 0 :=
+  Odbas.Pieces.sign_smooth
+
+theorem analytic_except :
+    Unary.Except.Analytic (fun x : ℚ => if 0 < x then 1 else if x < 0 then -1 else 0) 0 :=
+  Odbas.Pieces.sign_analytic
 
 end unary.rat.sign

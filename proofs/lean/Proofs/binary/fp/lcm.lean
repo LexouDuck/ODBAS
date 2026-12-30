@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.NearMisses
 import Odbas.Residues
 
 /-! (𝔽ₚ, lcm) -/
@@ -90,6 +91,12 @@ theorem periodic :
 theorem uniquely_regular :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Binary.UniquelyRegular (Odbas.Residues.lift Nat.lcm : ZMod p → ZMod p → ZMod p) :=
   fun h => absurd (h 5 2) (by decide)
+
+theorem uniquely_regular_not_unique :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.NotUnique.UniquelyRegular (Odbas.Residues.lift Nat.lcm : ZMod p → ZMod p → ZMod p) :=
+  fun _ _ a =>
+  have h := Residues.idempotent Nat.lcm_self a
+  ⟨a, (congrArg (Residues.lift Nat.lcm · a) h).trans h, (congrArg (Residues.lift Nat.lcm · a) h).trans h⟩
 
 theorem moufang :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Binary.Moufang (Odbas.Residues.lift Nat.lcm : ZMod p → ZMod p → ZMod p) :=

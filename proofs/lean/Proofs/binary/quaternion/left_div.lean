@@ -1,3 +1,4 @@
+import Odbas.ExceptZero
 import Odbas.LeftDivision
 import Proofs.binary.quaternion.right_div
 
@@ -15,6 +16,10 @@ theorem closed :
     ¬ Partial.Closed (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
   (Mirror.closed (conj _) LeftDivision.quaternion).not.mpr
     binary.quaternion.right_div.closed
+
+theorem closed_except :
+    Partial.Except.Closed (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) 0 :=
+  ExceptZero.under_closed
 
 theorem unital :
     ¬ Partial.Unital (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
@@ -51,13 +56,25 @@ theorem weakly_inversible :
   (Mirror.weaklyInversible (conj _) LeftDivision.quaternion).not.mpr
     binary.quaternion.right_div.weakly_inversible
 
+theorem weakly_inversible_except :
+    Partial.Except.WeaklyInversible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) 0 :=
+  ExceptZero.under_weaklyInversible one_ne_zero (fun _ => inv_mul_cancel₀)
+
 theorem regular :
     ¬ Partial.Regular (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
   not_regular
 
+theorem regular_except :
+    Partial.Except.Regular (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) 0 :=
+  ExceptZero.under_regular ExceptZero.ofField
+
 theorem uniquely_regular :
     ¬ Partial.UniquelyRegular (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
   not_uniquelyRegular
+
+theorem uniquely_regular_except :
+    Partial.Except.UniquelyRegular (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) 0 :=
+  ExceptZero.under_uniquelyRegular ExceptZero.ofField
 
 theorem left_cancellative :
     Partial.LeftCancellative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
@@ -68,6 +85,10 @@ theorem right_cancellative :
     ¬ Partial.RightCancellative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
   (Mirror.rightCancellative (conj _) LeftDivision.quaternion).not.mpr
     binary.quaternion.right_div.left_cancellative
+
+theorem right_cancellative_except :
+    Partial.Except.RightCancellative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) 0 :=
+  ExceptZero.under_rightCancellative ExceptZero.ofField
 
 theorem associative :
     ¬ Partial.Associative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
@@ -118,6 +139,10 @@ theorem right_absorbant :
   (Mirror.rightAbsorbant (conj _) LeftDivision.quaternion).not.mpr
     binary.quaternion.right_div.left_absorbant
 
+theorem right_absorbant_where_defined :
+    Partial.WhereDefined.RightAbsorbant (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  ExceptZero.under_rightAbsorbant one_ne_zero
+
 theorem idempotent :
     ¬ Partial.Idempotent (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
   (Mirror.idempotent (conj _) LeftDivision.quaternion).not.mpr
@@ -132,6 +157,10 @@ theorem unipotent :
     ¬ Partial.Unipotent (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
   (Mirror.unipotent (conj _) LeftDivision.quaternion).not.mpr
     binary.quaternion.right_div.unipotent
+
+theorem unipotent_where_defined :
+    Partial.WhereDefined.Unipotent (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  ExceptZero.under_unipotent (fun _ => inv_mul_cancel₀)
 
 theorem periodic :
     ¬ Partial.Periodic (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
@@ -224,9 +253,17 @@ theorem left_divisible :
   (Mirror.leftDivisible (conj _) LeftDivision.quaternion).not.mpr
     binary.quaternion.right_div.right_divisible
 
+theorem left_divisible_except :
+    Partial.Except.LeftDivisible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) 0 :=
+  ExceptZero.under_leftDivisible ExceptZero.ofField
+
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
   (Mirror.rightDivisible (conj _) LeftDivision.quaternion).not.mpr
     binary.quaternion.right_div.left_divisible
+
+theorem right_divisible_except :
+    Partial.Except.RightDivisible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) 0 :=
+  ExceptZero.under_rightDivisible ExceptZero.ofField
 
 end binary.quaternion.left_div

@@ -50,6 +50,9 @@ theorem central : ¬ Central Odbas.Kleene.imp := by decide
 theorem left_divisible : ¬ LeftDivisible Odbas.Kleene.imp := by decide
 theorem right_divisible : ¬ RightDivisible Odbas.Kleene.imp := by decide
 
+theorem uniquely_regular_not_unique : Binary.NotUnique.UniquelyRegular Odbas.Kleene.imp :=
+  by decide
+
 theorem power_associative : ¬ Binary.PowerAssociative Odbas.Kleene.imp :=
   fun h => absurd (h .F 0 1) (by decide)
 

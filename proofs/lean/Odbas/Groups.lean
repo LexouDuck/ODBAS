@@ -1,4 +1,5 @@
 import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.GroupTheory.SpecificGroups.Alternating
 import Odbas.Binary
 
 /-! What holds in every group, and what fails in a group as soon as it has some elements.
@@ -119,5 +120,60 @@ end
 
 /-- When there are none, on the contrary. -/
 theorem medial {G : Type*} [CommGroup G] : Medial ((· * ·) : G → G → G) := mul_mul_mul_comm
+
+/-! ### The permutations that commute with all the others -/
+
+section
+open Equiv
+variable {A : Type*} [DecidableEq A]
+
+/-- If s moves i, then t, which moves s(i) but not i, does not commute with s. -/
+theorem eq_one_of_commute {s : Perm A} (h : ∀ i j : A, i ≠ j → ∃ t : Perm A, s * t = t * s ∧ t i = i ∧ t j ≠ j) :
+    s = 1 := by
+  ext i
+  by_contra m
+  obtain ⟨t, c, hi, hj⟩ := h i (s i) (fun e => m e.symm)
+  have := congrFun (congrArg DFunLike.coe c) i
+  simp only [Perm.mul_apply, hi] at this
+  exact hj this.symm
+
+theorem symmetric_centerless (n : ℕ) (h : n ≠ 2) :
+    Centerless ((· * ·) : Perm (Fin n) → Perm (Fin n) → Perm (Fin n)) := ⟨1, neutral, fun s c => by
+  rcases Nat.lt_or_ge n 3 with l | l
+  · have : Subsingleton (Fin n) := by
+      refine ⟨fun a b => Fin.ext ?_⟩; omega
+    exact Subsingleton.elim _ _
+  refine eq_one_of_commute fun i j n => ?_
+  obtain ⟨k, hk⟩ := Finset.exists_mem_notMem_of_card_lt_card
+    (s := {i, j}) (t := Finset.univ) (by rw [Finset.card_pair n, Finset.card_univ, Fintype.card_fin]; omega)
+  simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton, true_and, not_or] at hk
+  exact ⟨swap j k, c _, swap_apply_of_ne_of_ne n (Ne.symm hk.1), by
+    rw [swap_apply_left]; exact hk.2⟩⟩
+
+theorem alternating_centerless (n : ℕ) [Fact (2 ≤ n)] (h : n ≠ 3) :
+    Centerless ((· * ·) : alternatingGroup (Fin n) → alternatingGroup (Fin n) → alternatingGroup (Fin n)) :=
+  ⟨1, neutral, fun s c => by
+  have two : 2 ≤ n := Fact.out
+  rcases Nat.lt_or_ge n 3 with l | l
+  · obtain rfl : n = 2 := by omega
+    revert s; decide
+  refine Subtype.ext (eq_one_of_commute fun i j n' => ?_)
+  obtain ⟨k, hk⟩ := Finset.exists_mem_notMem_of_card_lt_card
+    (s := {i, j}) (t := Finset.univ) (by rw [Finset.card_pair n', Finset.card_univ, Fintype.card_fin]; omega)
+  simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton, true_and, not_or] at hk
+  obtain ⟨m, hm⟩ := Finset.exists_mem_notMem_of_card_lt_card
+    (s := {i, j, k}) (t := Finset.univ) (by
+      have := Finset.card_le_three (a := i) (b := j) (c := k)
+      rw [Finset.card_univ, Fintype.card_fin]; omega)
+  simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton, true_and, not_or] at hm
+  have even : swap j k * swap k m ∈ alternatingGroup (Fin n) := by
+    rw [Perm.mem_alternatingGroup, map_mul, Perm.sign_swap (Ne.symm hk.2), Perm.sign_swap (Ne.symm hm.2.2)]; rfl
+  refine ⟨swap j k * swap k m, congrArg Subtype.val (c ⟨_, even⟩), ?_, ?_⟩
+  · rw [Perm.mul_apply, swap_apply_of_ne_of_ne (Ne.symm hk.1) (Ne.symm hm.1),
+      swap_apply_of_ne_of_ne n' (Ne.symm hk.1)]
+  · rw [Perm.mul_apply, swap_apply_of_ne_of_ne (Ne.symm hk.2) (Ne.symm hm.2.1), swap_apply_left]
+    exact hk.2⟩
+end
+
 
 end Odbas.Groups

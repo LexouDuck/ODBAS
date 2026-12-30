@@ -1,3 +1,4 @@
+import Odbas.ExceptZero
 import Odbas.LeftDivision
 import Proofs.binary.sedenion.right_div
 
@@ -15,6 +16,10 @@ theorem closed :
     ¬ Partial.Closed (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.closed (conj _) LeftDivision.pairs).not.mpr
     binary.sedenion.right_div.closed
+
+theorem closed_except :
+    Partial.Except.Closed (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) 0 :=
+  ExceptZero.under_closed
 
 theorem unital :
     ¬ Partial.Unital (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
@@ -50,6 +55,10 @@ theorem weakly_inversible :
     ¬ Partial.WeaklyInversible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.weaklyInversible (conj _) LeftDivision.pairs).not.mpr
     binary.sedenion.right_div.weakly_inversible
+
+theorem weakly_inversible_except :
+    Partial.Except.WeaklyInversible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) 0 :=
+  ExceptZero.under_weaklyInversible one_ne_zero (fun _ => Hypercomplex.inv_mul)
 
 theorem regular :
     ¬ Partial.Regular (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
@@ -118,6 +127,10 @@ theorem right_absorbant :
   (Mirror.rightAbsorbant (conj _) LeftDivision.pairs).not.mpr
     binary.sedenion.right_div.left_absorbant
 
+theorem right_absorbant_where_defined :
+    Partial.WhereDefined.RightAbsorbant (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  ExceptZero.under_rightAbsorbant one_ne_zero
+
 theorem idempotent :
     ¬ Partial.Idempotent (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.idempotent (conj _) LeftDivision.pairs).not.mpr
@@ -132,6 +145,10 @@ theorem unipotent :
     ¬ Partial.Unipotent (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.unipotent (conj _) LeftDivision.pairs).not.mpr
     binary.sedenion.right_div.unipotent
+
+theorem unipotent_where_defined :
+    Partial.WhereDefined.Unipotent (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  ExceptZero.under_unipotent (fun _ => Hypercomplex.inv_mul)
 
 theorem periodic :
     ¬ Partial.Periodic (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=

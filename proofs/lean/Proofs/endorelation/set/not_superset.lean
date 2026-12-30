@@ -1,4 +1,5 @@
 import Mathlib.SetTheory.ZFC.Basic
+import Odbas.NearMisses
 import Odbas.Sets
 
 /-! (Set, ⊉) -/
@@ -76,6 +77,9 @@ theorem left_total : Endorelation.LeftTotal (fun a b : ZFSet.{0} => ¬ a ⊇ b) 
 theorem right_total : ¬ Endorelation.RightTotal (fun a b : ZFSet.{0} => ¬ a ⊇ b) :=
   fun h => have ⟨x, hx⟩ := h ∅; hx (ZFSet.empty_subset x)
 
+theorem right_total_except : Endorelation.Except.RightTotal (fun a b : ZFSet.{0} => ¬ a ⊇ b) ∅ :=
+  fun a h => ⟨∅, Sets.not_subset_empty h⟩
+
 theorem left_unique : ¬ Endorelation.LeftUnique (fun a b : ZFSet.{0} => ¬ a ⊇ b) := fun h => by
   simpa using h (of false false false) (of true false false) (of false true false)
 
@@ -92,6 +96,10 @@ theorem right_euclidean : ¬ Endorelation.RightEuclidean (fun a b : ZFSet.{0} =>
 
 theorem downward_directed : ¬ Endorelation.DownwardDirected (fun a b : ZFSet.{0} => ¬ a ⊇ b) :=
   fun h => have ⟨x, hx, _⟩ := h ∅ ∅; hx (ZFSet.empty_subset x)
+
+theorem downward_directed_except :
+    Endorelation.Except.DownwardDirected (fun a b : ZFSet.{0} => ¬ a ⊇ b) ∅ :=
+  fun a b h k => ⟨∅, Sets.not_subset_empty h, Sets.not_subset_empty k⟩
 
 theorem dense : Endorelation.Dense (fun a b : ZFSet.{0} => ¬ a ⊇ b) :=
   fun _ _ h => (exists_between h).imp fun _ h => ⟨h.2, h.1⟩
@@ -115,6 +123,9 @@ theorem trichotomous : ¬ Endorelation.Trichotomous (fun a b : ZFSet.{0} => ¬ a
 
 theorem has_least : ¬ Endorelation.HasLeast (fun a b : ZFSet.{0} => ¬ a ⊇ b) :=
   fun ⟨m, h⟩ => h m subset_rfl
+
+theorem has_least_except : Endorelation.Except.HasLeast (fun a b : ZFSet.{0} => ¬ a ⊇ b) ∅ :=
+  ⟨∅, fun a h => Sets.not_subset_empty h⟩
 
 theorem has_greatest : ¬ Endorelation.HasGreatest (fun a b : ZFSet.{0} => ¬ a ⊇ b) :=
   fun ⟨m, h⟩ => h m subset_rfl
