@@ -2297,6 +2297,9 @@ note = "The first one is 2: there is none for 0."
 ["unary/nat/fibonacci"]
 lean = "Nat.fib"
 
+["unary/nat/collatz"]
+lean = "Odbas.collatz"
+
 # The divisors of a number
 
 ["binary/divisors/gcd"]

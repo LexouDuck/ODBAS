@@ -266,6 +266,9 @@ multiplicative = "a, b with a common divisor"
 ["unary/nat/fibonacci"]
 has-fixed-point = "0, 1, 5"
 
+["unary/nat/collatz"]
+has-fixed-point = "0"
+
 ["unary/complex/sinh"]
 periodic = "2πi"
 

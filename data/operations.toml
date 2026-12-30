@@ -579,6 +579,12 @@ name = "Fibonacci numbers"
 description = "0, 1, 1, 2, 3, 5, 8… Each one is the sum of the two before it."
 wikipedia = "Fibonacci sequence"
 
+[unary.collatz]
+symbol = "C"
+name = "Collatz step"
+description = "Half of an even number, and 3n + 1 for an odd one. Whether every number gets to 1 after enough steps is the Collatz conjecture: nobody knows."
+wikipedia = "Collatz conjecture"
+
 [unary.re]
 symbol = "re"
 name = "Real part"

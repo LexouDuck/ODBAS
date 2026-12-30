@@ -101,10 +101,11 @@ const CURVES: Record<string, (x: number) => number> = {
 	"divisor-count": (n) => n ? divisors(n).length : NaN,
 	"nth-prime": nthPrime,
 	fibonacci,
+	collatz: (n) => n % 2 ? 3 * n + 1 : n / 2,
 };
 
 /** Those that are first seen from closer or from further than the others: the pixels that there are to 1. */
-const UNITS: Record<string, number> = { dirichlet: 110, thomae: 110, weierstrass: 64, cantor: 110, totient: 14, "divisor-count": 14, "nth-prime": 14 };
+const UNITS: Record<string, number> = { dirichlet: 110, thomae: 110, weierstrass: 64, cantor: 110, totient: 14, "divisor-count": 14, "nth-prime": 14, collatz: 14 };
 
 /** The functions that only have a value for some of the numbers, away from each other. On ℚ, 2ˣ has no
  *  value between two whole numbers: 2^(1/2) is not a fraction. */
