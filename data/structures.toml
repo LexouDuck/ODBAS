@@ -53,6 +53,7 @@ symbol = "R"
 name = "Database relations"
 description = "Tables of data in the sense of relational algebra, the theory behind SQL: sets of rows which have the same columns."
 kind = "set"
+lean_imports = ["Odbas.Tables"]
 wikipedia = "Relational algebra"
 
 [fp]

@@ -1199,3 +1199,37 @@ lean = "((· ++ ·) : List (Fin n) → List (Fin n) → List (Fin n))"
 
 ["binary/string-inf/concat"]
 lean = "((· ++ ·) : List A → List A → List A)"
+
+# Tables of data
+
+["binary/relation/natural-join"]
+lean = "(Odbas.Table.join : Odbas.Table → Odbas.Table → Odbas.Table)"
+note = "NULL counts here as a value that is equal to itself. In SQL, it is never equal to anything, so a row with NULL in a shared column has no match."
+
+["binary/relation/semijoin-left"]
+lean = "(Odbas.Table.semijoin : Odbas.Table → Odbas.Table → Odbas.Table)"
+note = "NULL counts here as a value that is equal to itself. In SQL, it is never equal to anything, so a row with NULL in a shared column has no match."
+
+["binary/relation/semijoin-right"]
+lean = "(fun a b => Odbas.Table.semijoin b a : Odbas.Table → Odbas.Table → Odbas.Table)"
+note = "NULL counts here as a value that is equal to itself. In SQL, it is never equal to anything, so a row with NULL in a shared column has no match."
+
+["binary/relation/outer-join-left"]
+lean = "(Odbas.Table.leftJoin : Odbas.Table → Odbas.Table → Odbas.Table)"
+note = "NULL counts here as a value that is equal to itself. In SQL, it is never equal to anything, so a row with NULL in a shared column has no match."
+
+["binary/relation/outer-join-right"]
+lean = "(fun a b => Odbas.Table.leftJoin b a : Odbas.Table → Odbas.Table → Odbas.Table)"
+note = "NULL counts here as a value that is equal to itself. In SQL, it is never equal to anything, so a row with NULL in a shared column has no match."
+
+["binary/relation/outer-join"]
+lean = "(Odbas.Table.fullJoin : Odbas.Table → Odbas.Table → Odbas.Table)"
+note = "NULL counts here as a value that is equal to itself. In SQL, it is never equal to anything, so a row with NULL in a shared column has no match."
+
+["binary/relation/antijoin-left"]
+lean = "(Odbas.Table.antijoin : Odbas.Table → Odbas.Table → Odbas.Table)"
+note = "NULL counts here as a value that is equal to itself. In SQL, it is never equal to anything, so a row with NULL in a shared column has no match."
+
+["binary/relation/antijoin-right"]
+lean = "(fun a b => Odbas.Table.antijoin b a : Odbas.Table → Odbas.Table → Odbas.Table)"
+note = "NULL counts here as a value that is equal to itself. In SQL, it is never equal to anything, so a row with NULL in a shared column has no match."
