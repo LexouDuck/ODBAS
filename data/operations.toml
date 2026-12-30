@@ -304,12 +304,6 @@ name = "Sign"
 description = "1 for a positive number, −1 for a negative one, and 0 for 0. On ℂ, z / |z|, the point of the circle in the same direction."
 wikipedia = "Sign function"
 
-[unary.factorial]
-symbol = "…!"
-name = "Factorial"
-description = "The product of all numbers from 1 to n: how many ways there are to put n objects in order. 0! is 1."
-wikipedia = "Factorial"
-
 [unary.sqrt]
 symbol = "²√…"
 name = "Square root"
@@ -321,6 +315,12 @@ symbol = "³√…"
 name = "Cube root"
 description = "The number whose cube is the given one. Every real number has exactly one."
 wikipedia = "Cube root"
+
+[unary.factorial]
+symbol = "…!"
+name = "Factorial"
+description = "The product of all numbers from 1 to n: how many ways there are to put n objects in order. 0! is 1."
+wikipedia = "Factorial"
 
 [unary.gamma]
 symbol = "Γ"
