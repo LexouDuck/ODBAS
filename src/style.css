@@ -184,7 +184,6 @@ sub sub, sup sub { font-size: .8em; }
 .see-also { margin-top: 2.5rem; border-top: 1px solid var(--rule); }
 .see-also h2 { margin-top: 1rem; }
 .see-also .algebras { font-size: 1.0625rem; }
-.algebras .claimed a { color: var(--soft); }
 .expressions { margin: 0 0 1rem; }
 .expressions div { display: flex; gap: 1rem; }
 .expressions dt { width: 7rem; flex: none; color: var(--soft); }
@@ -200,6 +199,10 @@ sub sub, sup sub { font-size: .8em; }
 .list td:first-child .math { white-space: nowrap; }
 .list .big { font-size: 1.375rem; white-space: nowrap; }
 .list .big a { text-decoration: none; }
+.results td:first-child { font-size: 1.125rem; white-space: nowrap; }
+.results td:first-child a { color: inherit; text-decoration: none; }
+.results tr:hover a { text-decoration: underline; }
+.results .claimed { color: var(--soft); }
 .conditions li { display: flex; align-items: center; gap: .75rem; margin-bottom: .5rem; }
 .check { display: block; margin: 1rem 0; }
 button { cursor: pointer; }
