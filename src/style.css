@@ -199,6 +199,7 @@ sub sub, sup sub { font-size: .8em; }
 .list th { font-weight: 500; }
 .list td:first-child .math { white-space: nowrap; }
 .list .big { font-size: 1.375rem; white-space: nowrap; }
+.list .big a { text-decoration: none; }
 .conditions li { display: flex; align-items: center; gap: .75rem; margin-bottom: .5rem; }
 .check { display: block; margin: 1rem 0; }
 button { cursor: pointer; }
