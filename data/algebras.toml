@@ -1958,6 +1958,24 @@ lean = "((· + ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0
 ["binary/real-positive/pow"]
 lean = "(fun a b => ⟨a.1 ^ b.1, Real.rpow_pos_of_pos a.2 b.1⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x})"
 
+# The divisors of a number
+
+["binary/divisors/gcd"]
+lean = "(Odbas.Divisors.gcd : Odbas.Divisors n → Odbas.Divisors n → Odbas.Divisors n)"
+
+["binary/divisors/lcm"]
+lean = "(Odbas.Divisors.lcm : Odbas.Divisors n → Odbas.Divisors n → Odbas.Divisors n)"
+
+["pair/divisors/lcm-gcd"]
+operations = ["lcm", "gcd"]
+lean = "(Odbas.Divisors.lcm : Odbas.Divisors n → Odbas.Divisors n → Odbas.Divisors n) Odbas.Divisors.gcd"
+
+["endorelation/divisors/dvd"]
+lean = "(Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop)"
+
+["unary/divisors/id"]
+lean = "(id : Odbas.Divisors n → Odbas.Divisors n)"
+
 # ---------------------------------------------------- without an expression in Lean, so without proofs
 
 # Relations

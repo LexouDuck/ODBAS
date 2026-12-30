@@ -16,6 +16,8 @@ structures = [
 	["bool", "powerset"],
 	["m3", "n5"],
 	["m3", "bool"],
+	["divisors", "powerset"],
+	["divisors", "nat"],
 	["klein", "cyclic", "dihedral"],
 	["nat", "int", "rat", "real", "complex"],
 	["real", "complex", "quaternion", "octonion", "sedenion"],

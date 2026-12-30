@@ -656,3 +656,16 @@ cardinality_class = "finite"
 elements = ["0", "a", "b", "c", "1"]
 lean_elements = "Odbas.Pentagon."
 wikipedia = "Modular lattice"
+
+[divisors]
+symbol = "Div(n)"
+name = "Divisors of a number"
+aliases = ["Divisor lattice"]
+kind = "set"
+description = "The numbers that divide n, such as 1, 2, 3, 4, 6 and 12 for n = 12. With gcd and lcm they are a lattice, where each prime factor is a direction of its own: the divisors of 12 are drawn as a grid of 3 by 2, and those of 30 as a cube. When no prime number divides n twice, it is the lattice of the subsets of its prime factors."
+cardinality = "number of divisors of n"
+cardinality_class = "finite"
+parameters = ["n ≥ 1"]
+wikipedia = "Divisor"
+lean_parameters = "(n : ℕ) [NeZero n]"
+lean_imports = ["Odbas.Divisors"]
