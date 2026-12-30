@@ -1295,3 +1295,173 @@ lean_parameters = "(X : Finset ℕ) (y : ℕ) (g : Finset Odbas.Row → Option �
 partial = true
 lean = "(Odbas.PartialUnary.results (Odbas.Table.aggregate X y g))"
 note = "Defined for the tables that have all the columns of X. The result has these columns, and a column y with the value of g for each group."
+
+# The identity, on every structure
+
+["unary/empty/id"]
+lean = "(id : Empty → Empty)"
+
+["unary/unit/id"]
+lean = "(id : Unit → Unit)"
+
+["unary/bool/id"]
+lean = "(id : Bool → Bool)"
+
+["unary/set/id"]
+lean = "(id : ZFSet.{0} → ZFSet.{0})"
+
+["unary/relation/id"]
+lean = "(id : Odbas.Table → Odbas.Table)"
+
+["unary/fp/id"]
+lean = "(id : ZMod p → ZMod p)"
+
+["unary/fq/id"]
+lean = "(id : F → F)"
+
+["unary/zmod/id"]
+lean = "(id : ZMod n → ZMod n)"
+
+["unary/nat/id"]
+lean = "(id : Nat → Nat)"
+
+["unary/int/id"]
+lean = "(id : Int → Int)"
+
+["unary/rat/id"]
+lean = "(id : ℚ → ℚ)"
+
+["unary/real/id"]
+lean = "(id : ℝ → ℝ)"
+
+["unary/complex/id"]
+lean = "(id : ℂ → ℂ)"
+
+["unary/quaternion/id"]
+lean = "(id : Quaternion ℝ → Quaternion ℝ)"
+
+["unary/octonion/id"]
+lean = "(id : Odbas.Octonion → Odbas.Octonion)"
+
+["unary/sedenion/id"]
+lean = "(id : Odbas.Sedenion → Odbas.Sedenion)"
+
+["unary/interval-01/id"]
+lean = "(id : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1})"
+
+["unary/interval-11/id"]
+lean = "(id : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1})"
+
+["unary/nat-nonzero/id"]
+lean = "(id : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0})"
+
+["unary/int-nonzero/id"]
+lean = "(id : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0})"
+
+["unary/rat-nonzero/id"]
+lean = "(id : ℚˣ → ℚˣ)"
+
+["unary/real-nonzero/id"]
+lean = "(id : ℝˣ → ℝˣ)"
+
+["unary/complex-nonzero/id"]
+lean = "(id : ℂˣ → ℂˣ)"
+
+["unary/quaternion-nonzero/id"]
+lean = "(id : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0})"
+
+["unary/octonion-nonzero/id"]
+lean = "(id : {x : Odbas.Octonion // x ≠ 0} → {x : Odbas.Octonion // x ≠ 0})"
+
+["unary/sedenion-nonzero/id"]
+lean = "(id : {x : Odbas.Sedenion // x ≠ 0} → {x : Odbas.Sedenion // x ≠ 0})"
+
+["unary/rat-nonneg/id"]
+lean = "(id : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x})"
+
+["unary/real-nonneg/id"]
+lean = "(id : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x})"
+
+["unary/rat-positive/id"]
+lean = "(id : {x : ℚ // 0 < x} → {x : ℚ // 0 < x})"
+
+["unary/real-positive/id"]
+lean = "(id : {x : ℝ // 0 < x} → {x : ℝ // 0 < x})"
+
+["unary/padic-int/id"]
+lean = "(id : PadicInt p → PadicInt p)"
+
+["unary/padic-rat/id"]
+lean = "(id : Padic p → Padic p)"
+
+["unary/plane/id"]
+lean = "(id : Odbas.Undirected 0 → Odbas.Undirected 0)"
+
+["unary/plane-oriented/id"]
+lean = "(id : Odbas.Line 0 → Odbas.Line 0)"
+
+["unary/plane-elliptic/id"]
+lean = "(id : Odbas.Undirected 1 → Odbas.Undirected 1)"
+
+["unary/plane-elliptic-oriented/id"]
+lean = "(id : Odbas.Line 1 → Odbas.Line 1)"
+
+["unary/plane-hyperbolic/id"]
+lean = "(id : Odbas.Undirected (-1) → Odbas.Undirected (-1))"
+
+["unary/plane-hyperbolic-oriented/id"]
+lean = "(id : Odbas.Line (-1) → Odbas.Line (-1))"
+
+["unary/symmetric/id"]
+lean = "(id : Equiv.Perm (Fin n) → Equiv.Perm (Fin n))"
+
+["unary/dihedral/id"]
+lean = "(id : DihedralGroup n → DihedralGroup n)"
+
+["unary/cyclic/id"]
+lean = "(id : ZMod n → ZMod n)"
+
+["unary/alternating/id"]
+lean = "(id : alternatingGroup (Fin n) → alternatingGroup (Fin n))"
+
+["unary/dicyclic/id"]
+lean = "(id : QuaternionGroup n → QuaternionGroup n)"
+
+["unary/circle/id"]
+lean = "(id : AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi))"
+
+["unary/string-1/id"]
+lean = "(id : List (Fin 1) → List (Fin 1))"
+
+["unary/string-2/id"]
+lean = "(id : List (Fin 2) → List (Fin 2))"
+
+["unary/string-3/id"]
+lean = "(id : List (Fin 3) → List (Fin 3))"
+
+["unary/string-n/id"]
+lean = "(id : List (Fin n) → List (Fin n))"
+
+["unary/string-inf/id"]
+lean = "(id : List A → List A)"
+
+["unary/vector/id"]
+lean = "(id : (Fin n → ℝ) → (Fin n → ℝ))"
+
+["unary/matrix/id"]
+lean = "(id : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ)"
+
+["unary/square-matrix/id"]
+lean = "(id : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ)"
+
+["unary/tensor-3/id"]
+lean = "(id : (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ))"
+
+["unary/tensor-n/id"]
+lean = "(id : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ))"
+
+["unary/rps/id"]
+lean = "(id : Odbas.Hand → Odbas.Hand)"
+
+["unary/rpsls/id"]
+lean = "(id : Odbas.Hand5 → Odbas.Hand5)"

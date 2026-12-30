@@ -253,10 +253,17 @@ symbol = "∅"
 name = "Empty function"
 description = "The only function from ∅ to ∅, which is never given anything."
 
+[unary.id]
+symbol = "id"
+name = "Identity"
+aliases = ["Identity function"]
+description = "Leaves everything as it is. Every set has one."
+wikipedia = "Identity function"
+
 [unary.pos]
 symbol = "+…"
-name = "Identity (unary plus)"
-description = "Leaves everything as it is."
+name = "Unary plus"
+description = "Leaves a number as it is: +a is a. It is the identity, and only there to go with −a."
 
 [unary.not]
 symbol = "¬…"

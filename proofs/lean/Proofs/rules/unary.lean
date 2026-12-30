@@ -182,6 +182,9 @@ theorem identity_imp_convex [Field S] [LinearOrder S] [IsStrictOrderedRing S] :
     Identity f → Convex f := fun h a b t _ => by
   rw [h, h, h]
 
+theorem identity_imp_continuous [TopologicalSpace S] : Identity f → Unary.Continuous f := fun h => by
+  rw [show f = id from funext h]; exact continuous_id
+
 section
 variable [NontriviallyNormedField S]
 

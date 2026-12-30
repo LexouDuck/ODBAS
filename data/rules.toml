@@ -137,6 +137,7 @@ unary = [
   "decreasing & periodic => constant",
   "constant => convex",
   "identity => convex",
+  "identity => continuous",
   "constant => analytic",
   "identity => analytic",
   "analytic => smooth",
