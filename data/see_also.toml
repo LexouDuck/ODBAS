@@ -8,6 +8,7 @@
 # A page about an operation on a structure combines the lists of both.
 
 structures = [
+	["m3", "n5"],
 	["m3", "bool"],
 	["klein", "cyclic", "dihedral"],
 	["nat", "int", "rat", "real", "complex"],

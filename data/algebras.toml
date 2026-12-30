@@ -1539,3 +1539,42 @@ cayley_table = [
 
 ["unary/m3/id"]
 lean = "(id : Odbas.Diamond → Odbas.Diamond)"
+
+# Pentagon lattice
+
+["binary/n5/join"]
+lean = "Odbas.Pentagon.join"
+cayley_table = [
+	"0 a b c 1",
+	"a a b 1 1",
+	"b b b 1 1",
+	"c 1 1 c 1",
+	"1 1 1 1 1",
+]
+
+["binary/n5/meet"]
+lean = "Odbas.Pentagon.meet"
+cayley_table = [
+	"0 0 0 0 0",
+	"0 a a 0 a",
+	"0 a b 0 b",
+	"0 0 0 c c",
+	"0 a b c 1",
+]
+
+["pair/n5/join-meet"]
+operations = ["join", "meet"]
+lean = "Odbas.Pentagon.join Odbas.Pentagon.meet"
+
+["endorelation/n5/le"]
+lean = "(Odbas.rel Odbas.Pentagon.le)"
+cayley_table = [
+	"T T T T T",
+	"F T T F T",
+	"F F T F T",
+	"F F F T T",
+	"F F F F T",
+]
+
+["unary/n5/id"]
+lean = "(id : Odbas.Pentagon → Odbas.Pentagon)"

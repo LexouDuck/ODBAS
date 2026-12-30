@@ -9,3 +9,4 @@ import Odbas.PairOrder
 import Odbas.Games
 import Odbas.Klein
 import Odbas.Diamond
+import Odbas.Pentagon

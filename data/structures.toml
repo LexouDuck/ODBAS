@@ -609,3 +609,14 @@ cardinality_class = "finite"
 elements = ["0", "a", "b", "c", "1"]
 lean_elements = "Odbas.Diamond."
 wikipedia = "Modular lattice"
+
+[n5]
+symbol = "N₅"
+name = "Pentagon lattice"
+kind = "set"
+description = "Five elements: between 0 and 1, a is below b, and c is comparable with neither. It is the smallest lattice that is not modular: although a ≤ b, a ∨ (c ∧ b) is a but (a ∨ c) ∧ b is b. A lattice is modular exactly when there is no such pentagon in it, and distributive when there is no diamond M₃ either."
+cardinality = "5"
+cardinality_class = "finite"
+elements = ["0", "a", "b", "c", "1"]
+lean_elements = "Odbas.Pentagon."
+wikipedia = "Modular lattice"
