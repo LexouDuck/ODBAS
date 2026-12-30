@@ -321,6 +321,10 @@ right-unital = "1"
 right-unital = "1"
 left-absorbant = "1"
 
+["binary/nat/tetration"]
+right-unital = "1"
+left-absorbant = "1"
+
 ["binary/nat/root"]
 closed = "some results are only in ℝ"
 right-unital = "1"

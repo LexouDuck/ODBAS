@@ -19,6 +19,7 @@ const FUNCTIONS: Record<string, (a: number, b: number) => number> = {
 	div: (a, b) => a / b,
 	pow: (a, b) => a ** b,
 	root: (a, b) => b ? root(a, b) : NaN,
+	tetration: (a, b) => b < 0 ? NaN : b ? a ** FUNCTIONS.tetration(a, b - 1) : 1, // b is whole
 	mod: (a, b) => a - Math.abs(b) * Math.floor(a / Math.abs(b)),
 	rem: (a, b) => a % b,
 	min: Math.min,
@@ -33,7 +34,7 @@ const FUNCTIONS: Record<string, (a: number, b: number) => number> = {
 export interface Numbers { whole?: boolean; min: number; max: number; zero?: false }
 
 // by the slug of the structure, in data/structures.toml. On ℚ, ^ and √ are only defined here and
-// there, which cannot be drawn.
+// there, which cannot be drawn. Neither can ↑↑ be when only one of the two numbers has to be whole.
 const NUMBERS: Record<string, Numbers> = {
 	"nat": { whole: true, min: 0, max: Infinity },
 	"nat-nonzero": { whole: true, min: 1, max: Infinity },
@@ -256,9 +257,10 @@ function draw(canvas: HTMLCanvasElement, scene: Scene, view: View, whole: boolea
 /** Nothing for operations on something else than numbers. */
 export function Surface({ kind, structure, operation, symbol }: { kind: Kind; structure: string; operation: string; symbol: string }) {
 	const f = FUNCTIONS[operation], numbers = NUMBERS[structure];
-	if (kind !== "binary" || f === undefined || !numbers || (structure === "rat" && ["pow", "root"].includes(operation))) return null;
+	if (kind !== "binary" || f === undefined || !numbers || (structure === "rat" && ["pow", "root"].includes(operation)) || (operation === "tetration" && !numbers.whole)) return null;
 	const name = plain(operation === "pow" ? "a^{b}" : operation === "root" ? "the b-th root of a" : `a ${symbol} b`);
-	return <Plot key={`${structure}/${operation}`} f={f} numbers={numbers} name={name} reach={operation === "pow" && !numbers.whole ? 3 : 6} />;
+	const reach = operation === "tetration" || operation === "pow" && !numbers.whole ? 3 : numbers.whole && numbers.min >= 0 ? 10 : 6;
+	return <Plot key={`${structure}/${operation}`} f={f} numbers={numbers} name={name} reach={reach} />;
 }
 
 /** At first, a and b go up to `reach`. */
@@ -271,7 +273,7 @@ export function Plot({ f, numbers, name, axes, tone, reach, children }: {
 	children?: ReactNode;
 }) {
 	const whole = numbers.whole ?? false, bounded = numbers.max < Infinity;
-	const [start] = useState<View>({ turn: 0.6, tilt: 0.45, range: bounded ? numbers.max : numbers.min >= 0 && whole ? 10 : reach });
+	const [start] = useState<View>({ turn: 0.6, tilt: 0.45, range: bounded ? numbers.max : reach });
 	const [view, setView] = useState(start);
 	const [redraw, setRedraw] = useState(0);
 	const canvas = useRef<HTMLCanvasElement>(null);

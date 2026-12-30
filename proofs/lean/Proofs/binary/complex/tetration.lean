@@ -1,0 +1,212 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+import Mathlib.Tactic.NormNum
+import Odbas.NearMisses
+import Odbas.Tetration
+import Proofs.binary.nat.tetration
+
+/-! (ℂ, ↑↑) -/
+
+namespace binary.complex.tetration
+open Odbas
+
+private theorem p : Tetration.Powers (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c : ℂ → ℂ → ℂ → Prop) where
+  same m n c := by
+    have e : ((m : ℕ) : ℂ) ^ ((n : ℕ) : ℂ) = ((m ^ n : ℕ) : ℂ) := by rw [Complex.cpow_natCast]; push_cast; rfl
+    refine ⟨fun h => h.2.symm.trans e, fun h => ⟨?_, e.trans h.symm⟩⟩
+    rcases Nat.eq_zero_or_pos n with rfl | l
+    · exact .inr (.inl Nat.cast_zero)
+    · exact .inr (.inr (by simpa using l))
+  func h k := h.2.symm.trans k.2
+  one a := ⟨.inr (.inr (by simp)), Complex.cpow_one a⟩
+  one_left h := h.2.symm.trans (Complex.one_cpow _)
+  zero h := h.2.symm.trans (Complex.cpow_zero _)
+
+theorem left_cancellative :
+    ¬ Partial.LeftCancellative (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.leftCancellative_among p.part binary.nat.tetration.left_cancellative
+
+theorem right_cancellative :
+    ¬ Partial.RightCancellative (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.rightCancellative_among p.part binary.nat.tetration.right_cancellative
+
+theorem associative :
+    ¬ Partial.Associative (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.associative_among p.part binary.nat.tetration.associative
+
+theorem flexible :
+    ¬ Partial.Flexible (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.flexible_among p.part binary.nat.tetration.flexible
+
+theorem commutative :
+    ¬ Partial.Commutative (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.commutative_among p.part binary.nat.tetration.commutative
+
+theorem idempotent :
+    ¬ Partial.Idempotent (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.idempotent_among p.part binary.nat.tetration.idempotent
+
+theorem conservative :
+    ¬ Partial.Conservative (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.conservative_among p.part binary.nat.tetration.conservative
+
+theorem unipotent :
+    ¬ Partial.Unipotent (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.unipotent_among p.part binary.nat.tetration.unipotent
+
+theorem left_zeropotent :
+    ¬ Partial.LeftZeropotent (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.leftZeropotent_among p.part binary.nat.tetration.left_zeropotent
+
+theorem right_zeropotent :
+    ¬ Partial.RightZeropotent (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.rightZeropotent_among p.part binary.nat.tetration.right_zeropotent
+
+theorem left_unar :
+    ¬ Partial.LeftUnar (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.leftUnar_among p.part binary.nat.tetration.left_unar
+
+theorem right_unar :
+    ¬ Partial.RightUnar (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.rightUnar_among p.part binary.nat.tetration.right_unar
+
+theorem left_zero :
+    ¬ Partial.LeftZero (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.leftZero_among p.part binary.nat.tetration.left_zero
+
+theorem right_zero :
+    ¬ Partial.RightZero (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.rightZero_among p.part binary.nat.tetration.right_zero
+
+theorem left_autodistributive :
+    ¬ Partial.LeftAutodistributive (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.leftAutodistributive_among p.part binary.nat.tetration.left_autodistributive
+
+theorem right_autodistributive :
+    ¬ Partial.RightAutodistributive (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.rightAutodistributive_among p.part binary.nat.tetration.right_autodistributive
+
+theorem left_alternative :
+    ¬ Partial.LeftAlternative (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.leftAlternative_among p.part binary.nat.tetration.left_alternative
+
+theorem right_alternative :
+    ¬ Partial.RightAlternative (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.rightAlternative_among p.part binary.nat.tetration.right_alternative
+
+theorem moufang :
+    ¬ Partial.Moufang (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.moufang_among p.part binary.nat.tetration.moufang
+
+theorem left_semimedial :
+    ¬ Partial.LeftSemimedial (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.leftSemimedial_among p.part binary.nat.tetration.left_semimedial
+
+theorem right_semimedial :
+    ¬ Partial.RightSemimedial (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.rightSemimedial_among p.part binary.nat.tetration.right_semimedial
+
+theorem medial :
+    ¬ Partial.Medial (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.medial_among p.part binary.nat.tetration.medial
+
+theorem jordan_identity :
+    ¬ Partial.JordanIdentity (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.jordanIdentity_among p.part binary.nat.tetration.jordan_identity
+
+theorem central :
+    ¬ Partial.Central (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.central_among p.part binary.nat.tetration.central
+
+theorem power_associative :
+    ¬ Partial.PowerAssociative (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Part.powerAssociative_among p.part binary.nat.tetration.power_associative
+
+theorem unital :
+    ¬ Partial.Unital (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Partial.unital_of_no_neutral Tetration.Powers.no_neutral
+
+theorem centerless :
+    ¬ Partial.Centerless (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Partial.centerless_of_no_neutral Tetration.Powers.no_neutral
+
+theorem inversible :
+    ¬ Partial.Inversible (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Partial.inversible_of_no_neutral Tetration.Powers.no_neutral
+
+theorem left_inversible :
+    ¬ Partial.LeftInversible (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Partial.leftInversible_of_no_neutral Tetration.Powers.no_neutral
+
+theorem right_inversible :
+    ¬ Partial.RightInversible (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Partial.rightInversible_of_no_neutral Tetration.Powers.no_neutral
+
+theorem anticommutative :
+    ¬ Partial.Anticommutative (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Partial.anticommutative_of_no_neutral Tetration.Powers.no_neutral
+
+theorem left_anticommutative :
+    ¬ Partial.LeftAnticommutative (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Partial.leftAnticommutative_of_no_neutral Tetration.Powers.no_neutral
+
+theorem right_anticommutative :
+    ¬ Partial.RightAnticommutative (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Partial.rightAnticommutative_of_no_neutral Tetration.Powers.no_neutral
+
+theorem periodic :
+    ¬ Partial.Periodic (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Partial.periodic_of_no_neutral Tetration.Powers.no_neutral
+
+theorem closed :
+    ¬ Partial.Closed (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Partial.not_closed Tetration.Powers.no
+
+theorem left_unital :
+    ¬ Partial.LeftUnital (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Tetration.Powers.not_leftUnital
+
+theorem weakly_inversible :
+    ¬ Partial.WeaklyInversible (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  p.not_weaklyInversible
+
+theorem regular :
+    ¬ Partial.Regular (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Tetration.Powers.not_regular
+
+theorem uniquely_regular :
+    ¬ Partial.UniquelyRegular (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Tetration.Powers.not_uniquelyRegular
+
+theorem absorbant :
+    ¬ Partial.Absorbant (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  p.not_absorbant
+
+theorem right_absorbant :
+    ¬ Partial.RightAbsorbant (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  p.not_rightAbsorbant
+
+theorem left_divisible :
+    ¬ Partial.LeftDivisible (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Tetration.Powers.not_leftDivisible
+
+theorem right_divisible :
+    ¬ Partial.RightDivisible (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  p.not_rightDivisible
+
+theorem left_absorbant :
+    ¬ Partial.LeftAbsorbant (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Tetration.Powers.not_leftAbsorbant
+
+theorem left_absorbant_where_defined :
+    Partial.WhereDefined.LeftAbsorbant (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  p.leftAbsorbant
+
+theorem well_defined :
+    Partial.WellDefined (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  p.wellDefined
+
+theorem right_unital :
+    Partial.RightUnital (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  p.rightUnital
+
+end binary.complex.tetration

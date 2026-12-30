@@ -774,6 +774,13 @@ name = "Exponentiation"
 description = "On whole numbers, repeated multiplication: 2 ^ 3 = 2 × 2 × 2. Contrary to + and ×, the two numbers do not play the same role: 2 ^ 3 is not 3 ^ 2."
 wikipedia = "Exponentiation"
 
+[binary.tetration]
+symbol = "↑↑"
+name = "Tetration"
+aliases = ["Hyper-4", "Power tower"]
+description = "Repeated exponentiation, as ^ is repeated ×: 2 ↑↑ 4 = 2 ^ (2 ^ (2 ^ 2)) = 65536. One starts from the right, as from the left it would only be 2 ^ (2 × 2 × 2)."
+wikipedia = "Tetration"
+
 [binary.root]
 symbol = "√"
 name = "Root extraction"

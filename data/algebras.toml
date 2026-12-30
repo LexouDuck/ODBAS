@@ -2099,6 +2099,31 @@ partial = true
 lean = "(fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop)"
 note = "Not defined for negative real numbers. As on ℂ, the root that is wanted is the nearest to the positive numbers. For −1 that is not −1, but one that is a sixth of a turn away from 1, in any direction."
 
+# Tetration
+
+["binary/nat/tetration"]
+lean = "(Odbas.Tetration.tower : ℕ → ℕ → ℕ)"
+
+["binary/int/tetration"]
+partial = true
+lean = "(Odbas.Tetration.Tetration (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c) : ℤ → ℤ → ℤ → Prop)"
+note = "b is how many times a is written, so it must not be negative. For a negative a, a ↑↑ 2 is only a whole number when a is −1."
+
+["binary/rat/tetration"]
+partial = true
+lean = "(Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ (a : ℝ) ^ (b : ℝ) = c) : ℚ → ℚ → ℚ → Prop)"
+note = "b is how many times a is written: a whole number that is not negative. Each step must be defined on ℚ: (1/2) ↑↑ 2 is not, as √(1/2) is not rational."
+
+["binary/real/tetration"]
+partial = true
+lean = "(Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop)"
+note = "b is how many times a is written: a whole number that is not negative. There are several ways to go on between these numbers, and none that everyone agrees on."
+
+["binary/complex/tetration"]
+partial = true
+lean = "(Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop)"
+note = "b is how many times a is written: a whole number that is not negative. The powers are those of ^ on ℂ."
+
 # The divisors of a number
 
 ["binary/divisors/gcd"]

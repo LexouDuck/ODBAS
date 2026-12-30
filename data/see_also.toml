@@ -158,6 +158,7 @@ operations = [
 	["binary/mul", "binary/left-div"],
 	["binary/add", "binary/mul", "binary/pow"],
 	["binary/pow", "binary/root"],
+	["binary/pow", "binary/tetration"],
 	["binary/min", "binary/max"],
 	["binary/gcd", "binary/lcm"],
 	["binary/min", "binary/gcd", "binary/meet"],
