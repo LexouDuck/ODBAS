@@ -2269,6 +2269,9 @@ lean = "Odbas.dirichlet"
 ["unary/real/thomae"]
 lean = "Odbas.thomae"
 
+["unary/real/weierstrass"]
+lean = "Odbas.weierstrass"
+
 # The divisors of a number
 
 ["binary/divisors/gcd"]

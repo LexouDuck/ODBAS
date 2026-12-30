@@ -171,6 +171,7 @@ sub sub, sup sub { font-size: .8em; }
 .curve .region { fill: var(--link); opacity: .22; }
 .curve .line.excluded { stroke-width: 1.5; stroke-dasharray: 5 5; }
 .curve .line.dense { stroke-dasharray: 0 4.5; stroke-linecap: round; }
+.curve .line.rough { stroke-width: 1.4; stroke-linecap: round; }
 .curve circle.excluded { fill: var(--page); stroke: var(--link); stroke-width: 2; }
 .curve text.name { font: italic 1rem var(--serif); fill: var(--ink); }
 .lines { display: block; width: 20rem; max-width: 100%; margin: 1rem 0 .5rem; }

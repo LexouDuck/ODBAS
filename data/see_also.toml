@@ -152,6 +152,7 @@ operations = [
 	["unary/arsinh", "unary/arcosh", "unary/artanh", "unary/ln"],
 	["unary/tanh", "unary/erf", "unary/arctan"],
 	["unary/dirichlet", "unary/thomae"],
+	["unary/weierstrass", "unary/cos"],
 	["unary/re", "unary/im", "unary/conj"],
 	["unary/conj", "unary/abs"],
 	["unary/not", "unary/neg"],

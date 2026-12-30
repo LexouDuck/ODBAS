@@ -7,6 +7,7 @@ import type { Seen } from "./plane";
 export const STRANGE: Record<string, (seen: Seen) => ReactNode> = {
 	dirichlet: rows,
 	thomae: fractions,
+	weierstrass: (seen) => rough(waves, seen),
 };
 
 /** Both rows have holes everywhere: next to each point of one, there are points of the other. */
@@ -32,4 +33,21 @@ function fractions({ px, py, left, right, view }: Seen) {
 
 function divisor(a: number, b: number): number {
 	return b ? divisor(b, a % b) : Math.abs(a);
+}
+
+/** A line that goes up and down between any two pixels: for each column, all that it goes through. */
+function rough(f: (x: number, smallest: number) => number, { px, py, left, right, view }: Seen) {
+	const columns: string[] = [], width = 1 / view.unit, samples = 40;
+	for (let x = left; x < right; x += width) {
+		const heights = Array.from({ length: samples + 1 }, (_, i) => py(f(x + i / samples * width, width / 4)));
+		columns.push(`M${px(x + width / 2).toFixed(1)} ${Math.min(...heights).toFixed(1)}V${Math.max(...heights).toFixed(1)}`);
+	}
+	return <path className="line rough" d={columns.join("")} />;
+}
+
+/** The sum of the waves that are higher than `smallest`. */
+function waves(x: number, smallest: number): number {
+	let sum = 0;
+	for (let height = 1, turns = Math.PI * x; height > smallest; height /= 2, turns *= 13) sum += height * Math.cos(turns);
+	return sum;
 }

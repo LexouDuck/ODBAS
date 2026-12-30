@@ -61,7 +61,7 @@ const CURVES: Record<string, (x: number) => number> = {
 };
 
 /** Those that are first seen from closer than the others, as they are small: the pixels that there are to 1. */
-const CLOSER: Record<string, number> = { dirichlet: 110, thomae: 110 };
+const CLOSER: Record<string, number> = { dirichlet: 110, thomae: 110, weierstrass: 64 };
 
 /** The functions that only have a value for some of the numbers, away from each other. On ℚ, 2ˣ has no
  *  value between two whole numbers: 2^(1/2) is not a fraction. */
