@@ -56,6 +56,7 @@ structures = [
 	["circle", "cyclic"],
 	["general-linear", "square-matrix", "special-orthogonal"],
 	["special-orthogonal", "circle", "quaternion-nonzero"],
+	["free-group", "string-2", "int"],
 	["circle", "complex-nonzero"],
 	["string-1", "string-2", "string-3", "string-n", "string-inf"],
 	["string-1", "nat"],

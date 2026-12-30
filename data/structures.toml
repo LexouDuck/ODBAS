@@ -508,6 +508,16 @@ wikipedia = "Orthogonal group"
 lean_parameters = "(n : ℕ) [NeZero n]"
 lean_imports = ["Mathlib.LinearAlgebra.UnitaryGroup", "Mathlib.Basic.Real.Basic"]
 
+[free-group]
+symbol = "F₂"
+name = "Free group on two letters"
+kind = "set"
+description = "The words made of a, b, a⁻¹ and b⁻¹, where a letter next to its inverse goes away: (a b)(b⁻¹ a) = a a. Nothing else is equal, so that every group with two generators is this one with more equations. The rotations of a sphere contain it, which is how one ball is taken apart and made into two (Banach–Tarski)."
+cardinality = "ℵ₀"
+cardinality_class = "countable"
+wikipedia = "Free group"
+lean_imports = ["Mathlib.GroupTheory.FreeGroup.Basic"]
+
 [klein]
 symbol = "V₄"
 name = "Klein four-group"

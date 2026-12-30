@@ -2010,6 +2010,14 @@ lean = "((· * ·) : Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specia
 ["unary/special-orthogonal/id"]
 lean = "(id : Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ)"
 
+# The free group on two letters
+
+["binary/free-group/op"]
+lean = "((· * ·) : FreeGroup Bool → FreeGroup Bool → FreeGroup Bool)"
+
+["unary/free-group/id"]
+lean = "(id : FreeGroup Bool → FreeGroup Bool)"
+
 # ---------------------------------------------------- without an expression in Lean, so without proofs
 
 # Relations
