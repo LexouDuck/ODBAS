@@ -108,4 +108,25 @@ theorem has_least : Endorelation.HasLeast (fun a b : ZFSet.{0} => ¬ a ⊃ b) :=
 theorem has_greatest : ¬ Endorelation.HasGreatest (fun a b : ZFSet.{0} => ¬ a ⊃ b) :=
   fun ⟨m, h⟩ => h _ (self_ssubset_insert m)
 
+theorem set_like : ¬ Endorelation.SetLike (fun a b : ZFSet.{0} => ¬ a ⊃ b) :=
+  too_many (a := {∅}) (fun x => {{x}}) double_injective fun x h =>
+  empty_notMem x (h.1 (ZFSet.mem_singleton.mpr rfl))
+
+theorem ferrers : ¬ Endorelation.Ferrers (fun a b : ZFSet.{0} => ¬ a ⊃ b) := fun h => by
+  simpa using h (of true true false) (of false false true) (of false true true) (of true false false)
+
+theorem semitransitive : ¬ Endorelation.Semitransitive (fun a b : ZFSet.{0} => ¬ a ⊃ b) :=
+  fun h =>
+  (h (of true true true) {of true true true} (of true false false) (of true true false) outside' outside).elim (· (by simp)) (· (by simp))
+
+theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair (fun a b : ZFSet.{0} => ¬ a ⊃ b) :=
+  fun h => by
+  obtain ⟨i, j, h, n⟩ := h shrinking; exact n (shrinking_ssubset h)
+
+theorem subsets_have_least : ¬ Endorelation.SubsetsHaveLeast (fun a b : ZFSet.{0} => ¬ a ⊃ b) :=
+  fun h => by
+  -- {0, 1, 2…} ⊃ {1, 2…} ⊃ {2…} … never ends
+  obtain ⟨m, ⟨n, rfl⟩, h⟩ := h (fun x => ∃ n, shrinking n = x) ⟨_, 0, rfl⟩
+  exact h _ ⟨n + 1, rfl⟩ (shrinking_ssubset n.lt_succ_self)
+
 end endorelation.set.not_ssuperset
