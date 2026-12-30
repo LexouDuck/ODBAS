@@ -447,6 +447,18 @@ wikipedia = "Dicyclic group"
 lean_parameters = "(n : ℕ) [Fact (2 ≤ n)]"
 lean_imports = ["Mathlib.GroupTheory.SpecificGroups.Quaternion"]
 
+[klein]
+symbol = "V₄"
+name = "Klein four-group"
+aliases = ["Vierergruppe"]
+kind = "set"
+description = "The symmetries of a rectangle that is not a square: leaving it (e), flipping it from left to right (a) or from top to bottom (b), and turning it by half a turn (c). It is the smallest group that is not cyclic, and each of its elements undoes itself."
+cardinality = "4"
+cardinality_class = "finite"
+elements = ["e", "a", "b", "c"]
+lean_elements = "Odbas.Klein."
+wikipedia = "Klein four-group"
+
 [circle]
 symbol = "𝕊¹"
 name = "Circle group"

@@ -1480,3 +1480,17 @@ lean = "(id : Odbas.Hand → Odbas.Hand)"
 
 ["unary/rpsls/id"]
 lean = "(id : Odbas.Hand5 → Odbas.Hand5)"
+
+# The Klein four-group
+
+["binary/klein/op"]
+lean = "Odbas.Klein.op"
+cayley_table = [
+	"e a b c",
+	"a e c b",
+	"b c e a",
+	"c b a e",
+]
+
+["unary/klein/id"]
+lean = "(id : Odbas.Klein → Odbas.Klein)"
