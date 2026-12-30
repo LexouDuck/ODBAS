@@ -2278,6 +2278,12 @@ lean = "Odbas.flat"
 ["unary/real/cantor"]
 lean = "Odbas.cantor"
 
+# Functions on ℕ from number theory
+
+["unary/nat/totient"]
+lean = "Nat.totient"
+note = "By this definition φ(0) = 0, as there is no number from 1 to 0."
+
 # The divisors of a number
 
 ["binary/divisors/gcd"]

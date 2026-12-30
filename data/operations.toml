@@ -555,6 +555,12 @@ name = "Cantor's staircase"
 description = "0 until 0, and 1 from 1 on. On the middle third between them it is 1/2, and on the thirds at the sides there are two half-size staircases. It goes up without a jump, although it is flat almost everywhere."
 wikipedia = "Cantor function"
 
+[unary.totient]
+symbol = "φ"
+name = "Euler's totient function"
+description = "How many of the numbers from 1 to n have no divisor in common with n, other than 1. φ(ab) = φ(a)φ(b), but only if a and b have none in common either."
+wikipedia = "Euler's totient function"
+
 [unary.re]
 symbol = "re"
 name = "Real part"

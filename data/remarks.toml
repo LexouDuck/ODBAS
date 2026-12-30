@@ -255,6 +255,10 @@ has-fixed-point = "0"
 ["unary/real/cantor"]
 has-fixed-point = "0, 1/2, 1"
 
+["unary/nat/totient"]
+has-fixed-point = "0, 1"
+multiplicative = "a, b with a common divisor"
+
 ["unary/complex/sinh"]
 periodic = "2πi"
 

@@ -24,6 +24,19 @@ function cantor(x: number): number {
 	return height;
 }
 
+function totient(n: number): number {
+	let count = n;
+	for (const p of divisors(n)) if (prime(p)) count = count / p * (p - 1);
+	return count;
+}
+
+function divisors(n: number): number[] {
+	const small = Array.from({ length: Math.floor(Math.sqrt(n)) }, (_, i) => i + 1).filter((d) => n % d === 0);
+	return [...new Set([...small, ...small.map((d) => n / d)])];
+}
+
+const prime = (n: number) => n > 1 && divisors(n).length === 2;
+
 // by the slug of the operation, in data/operations.toml
 const CURVES: Record<string, (x: number) => number> = {
 	id: (x) => x,
@@ -72,10 +85,11 @@ const CURVES: Record<string, (x: number) => number> = {
 	artanh: Math.atanh,
 	flat: (x) => Math.exp(-1 / x ** 2),
 	cantor,
+	totient,
 };
 
-/** Those that are first seen from closer than the others, as they are small: the pixels that there are to 1. */
-const CLOSER: Record<string, number> = { dirichlet: 110, thomae: 110, weierstrass: 64, cantor: 110 };
+/** Those that are first seen from closer or from further than the others: the pixels that there are to 1. */
+const UNITS: Record<string, number> = { dirichlet: 110, thomae: 110, weierstrass: 64, cantor: 110, totient: 14 };
 
 /** The functions that only have a value for some of the numbers, away from each other. On ℚ, 2ˣ has no
  *  value between two whole numbers: 2^(1/2) is not a fraction. */
@@ -115,7 +129,7 @@ export function Curve({ kind, structure, operation, name }: { kind: Kind; struct
 	const whole = structure === "nat" || structure === "int", from = structure === "nat" ? 0 : undefined;
 	const some = whole ? (seen: Seen) => points(f, seen, from) : POINTS[`${structure}/${operation}`];
 	return (
-		<Plane key={name} title={`Curve: ${plain(name)}`} whole={whole} from={from} unit={CLOSER[operation]}>
+		<Plane key={name} title={`Curve: ${plain(name)}`} whole={whole} from={from} unit={UNITS[operation]}>
 			{(seen) => strange ? strange(seen) : some ? some(seen).map(([x, y]) => <circle key={`${x} ${y}`} cx={seen.px(x)} cy={seen.py(y)} r={Math.min(4, 2 + seen.view.unit / 10)} />)
 				: <path className="line" d={path(f, seen.view)} />}
 		</Plane>
