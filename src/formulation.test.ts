@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { formulate } from "./formulation.ts";
+import { KINDS } from "./model.ts";
 
 const say = (definition: string, structure: string, ...operations: string[]) =>
 	formulate(definition, structure, operations).map((part) => part.text).join("");
@@ -31,6 +32,22 @@ test("functions put their argument where their notation says", () => {
 	assert.equal(say("f(f(a)) = f(a)", "ℕ", "…!"), "(a!)! = a!");
 	assert.equal(say("f(f(a)) = f(a)", "ℤ", "|…|"), "||a|| = |a|");
 	assert.equal(say("∃(n ∈ ℕ), fⁿ(a) = f(a)", "ℤ", "−…"), "∃(n ∈ ℕ), (−…)ⁿ(a) = −a");
+});
+
+test("with the signs that the pages give", () => {
+	const page = (definition: string, operation: string) => formulate(definition, "ℝ", [operation], KINDS.unary.signs).map((part) => part.text).join("");
+	assert.equal(page("f(f(a)) = f(a)", "|…|"), "||a|| = |a|");
+	assert.equal(page("f(a + b) = f(a) + f(b)", "⌊…⌋"), "⌊a + b⌋ = ⌊a⌋ + ⌊b⌋");
+	assert.equal(page("f(a + b) = f(a) + f(b)", "sin"), "sin(a + b) = sin(a) + sin(b)");
+	assert.equal(page("a = b ⇒ f(a) = f(b)", "…!"), "a = b ⇒ a! = b!");
+});
+
+test("parentheses only where they are needed", () => {
+	assert.equal(say("f(a + b) = f(a) + f(b)", "ℝ", "−…"), "−(a + b) = −a + (−b)");
+	assert.equal(say("f(a × b) = f(a) × f(b)", "ℝ", "…⁻¹"), "(a × b)⁻¹ = a⁻¹ × b⁻¹");
+	assert.equal(say("f(−a) = −f(a)", "ℝ", "−…"), "−(−a) = −(−a)");
+	assert.equal(say("f(−a) = −f(a)", "ℝ", "…!"), "(−a)! = −a!");
+	assert.equal(say("f(−a) = f(a)", "ℝ", "²√…"), "²√(−a) = ²√a");
 });
 
 test("an order, only when there is one", () => {

@@ -17,7 +17,7 @@ export function formulate(definition: string, structure: string, operations: str
 	const walk = (text: string) => {
 		for (let i = 0; i < text.length;) {
 			const rest = text.slice(i);
-			const sign = signs.indexOf(rest[0]);
+			const sign = rest[0] === "f" ? -1 : signs.indexOf(rest[0]); // f is handled below
 			if (sign >= 0) { add(operations[sign], true); i++; }
 			else if (rest[0] === "S" && isAlone(text, i)) { add(structure, true); i++; }
 			else if (rest[0] === "f" && isAlone(text, i)) {
@@ -36,13 +36,16 @@ export function formulate(definition: string, structure: string, operations: str
 	const apply = (argument: string) => {
 		// "sgn" is applied as sgn(a); "−…", "…!" and "|…|" show where the argument goes
 		const [before, after] = first.includes("…") ? first.split("…") : [`${first}(`, ")"];
-		const enclosed = !first.includes("…") || (before !== "" && after !== "");
-		const simple = !argument.includes("(");
+		const enclosed = before !== "" && after !== "";
+		const inner = !enclosed && !/^[\p{L}\p{N}′']+$/u.test(argument); // −(a + b), (−a)!
+		const outer = /^[+−]$/.test(before) && /[+−×·]\s*$/.test(parts.at(-1)?.text ?? ""); // −a + (−b)
+		if (outer) add("(", false);
 		add(before, true);
-		if (!enclosed && !simple) add("(", false);
+		if (inner) add("(", false);
 		walk(argument);
-		if (!enclosed && !simple) add(")", false);
+		if (inner) add(")", false);
 		add(after, true);
+		if (outer) add(")", false);
 	};
 	walk(definition);
 	return parts;
