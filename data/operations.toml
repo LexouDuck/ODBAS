@@ -549,6 +549,12 @@ name = "Flat function"
 description = "e^{−1/x²}, and 0 at 0. All its derivatives are 0 at 0, as if it was constant there, so that no power series gives its values."
 wikipedia = "Flat function"
 
+[unary.cantor]
+symbol = "c"
+name = "Cantor's staircase"
+description = "0 until 0, and 1 from 1 on. On the middle third between them it is 1/2, and on the thirds at the sides there are two half-size staircases. It goes up without a jump, although it is flat almost everywhere."
+wikipedia = "Cantor function"
+
 [unary.re]
 symbol = "re"
 name = "Real part"

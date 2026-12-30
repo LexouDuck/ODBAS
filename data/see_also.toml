@@ -155,6 +155,8 @@ operations = [
 	["unary/weierstrass", "unary/cos"],
 	["unary/flat", "unary/exp"],
 	["unary/flat", "unary/weierstrass"],
+	["unary/cantor", "unary/weierstrass"],
+	["unary/cantor", "unary/floor"],
 	["unary/re", "unary/im", "unary/conj"],
 	["unary/conj", "unary/abs"],
 	["unary/not", "unary/neg"],

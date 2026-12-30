@@ -252,6 +252,9 @@ periodic = "2"
 ["unary/real/flat"]
 has-fixed-point = "0"
 
+["unary/real/cantor"]
+has-fixed-point = "0, 1/2, 1"
+
 ["unary/complex/sinh"]
 periodic = "2πi"
 

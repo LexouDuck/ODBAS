@@ -12,6 +12,18 @@ function erf(x: number): number {
 	return sum * h / 3 * 2 / Math.sqrt(Math.PI);
 }
 
+/** Going down into one of the two halves of the staircase, until it is too small to matter. */
+function cantor(x: number): number {
+	let height = 0;
+	for (let step = 1 / 2; step > 1e-9; step /= 2) {
+		if (x <= 0) return height;
+		if (x >= 1) return height + 2 * step;
+		if (x > 1 / 3) height += step;
+		x = x > 1 / 3 ? 3 * x - 2 : 3 * x;
+	}
+	return height;
+}
+
 // by the slug of the operation, in data/operations.toml
 const CURVES: Record<string, (x: number) => number> = {
 	id: (x) => x,
@@ -59,10 +71,11 @@ const CURVES: Record<string, (x: number) => number> = {
 	arcosh: Math.acosh,
 	artanh: Math.atanh,
 	flat: (x) => Math.exp(-1 / x ** 2),
+	cantor,
 };
 
 /** Those that are first seen from closer than the others, as they are small: the pixels that there are to 1. */
-const CLOSER: Record<string, number> = { dirichlet: 110, thomae: 110, weierstrass: 64 };
+const CLOSER: Record<string, number> = { dirichlet: 110, thomae: 110, weierstrass: 64, cantor: 110 };
 
 /** The functions that only have a value for some of the numbers, away from each other. On ℚ, 2ˣ has no
  *  value between two whole numbers: 2^(1/2) is not a fraction. */
