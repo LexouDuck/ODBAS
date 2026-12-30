@@ -1233,3 +1233,65 @@ note = "NULL counts here as a value that is equal to itself. In SQL, it is never
 ["binary/relation/antijoin-right"]
 lean = "(fun a b => Odbas.Table.antijoin b a : Odbas.Table → Odbas.Table → Odbas.Table)"
 note = "NULL counts here as a value that is equal to itself. In SQL, it is never equal to anything, so a row with NULL in a shared column has no match."
+
+# Those that only make sense for some tables
+
+["binary/relation/union"]
+partial = true
+lean = "(Odbas.Partial.results Odbas.Table.union)"
+note = "Defined for two tables that have the same columns."
+
+["binary/relation/inter"]
+partial = true
+lean = "(Odbas.Partial.results Odbas.Table.inter)"
+note = "Defined for two tables that have the same columns."
+
+["binary/relation/diff"]
+partial = true
+lean = "(Odbas.Partial.results Odbas.Table.diff)"
+note = "Defined for two tables that have the same columns."
+
+["binary/relation/cartesian"]
+partial = true
+lean = "(Odbas.Partial.results Odbas.Table.product)"
+note = "Defined for two tables that share no column. The pairs are single rows, with the columns of both, so that a × b and b × a are the same table."
+
+["binary/relation/relational-division"]
+partial = true
+lean = "(Odbas.Partial.results Odbas.Table.divide)"
+note = "Defined when a has all the columns of b."
+
+["binary/relation/theta-join"]
+parameters = ["condition θ"]
+lean_parameters = "(θ : Odbas.Row → Bool)"
+partial = true
+lean = "(Odbas.Partial.results (Odbas.Table.thetaJoin θ))"
+note = "Defined for two tables that share no column, as × is. The condition is on the two rows once they are together."
+
+# Functions on tables
+
+["unary/relation/select"]
+parameters = ["condition φ"]
+lean_parameters = "(φ : Odbas.Row → Bool)"
+lean = "(Odbas.Table.select φ)"
+
+["unary/relation/project"]
+parameters = ["set of columns X"]
+lean_parameters = "(X : Finset ℕ)"
+partial = true
+lean = "(Odbas.PartialUnary.results (Odbas.Table.project X))"
+note = "Defined for the tables that have all the columns of X."
+
+["unary/relation/rename"]
+parameters = ["old name x and new name y"]
+lean_parameters = "(x y : ℕ)"
+partial = true
+lean = "(Odbas.PartialUnary.results (Odbas.Table.rename x y))"
+note = "Renames one column, from x to y. Defined for the tables that have a column x and none named y."
+
+["unary/relation/aggregate"]
+parameters = ["set of columns X, new column y and function g of a group"]
+lean_parameters = "(X : Finset ℕ) (y : ℕ) (g : Finset Odbas.Row → Option ℕ)"
+partial = true
+lean = "(Odbas.PartialUnary.results (Odbas.Table.aggregate X y g))"
+note = "Defined for the tables that have all the columns of X. The result has these columns, and a column y with the value of g for each group."
