@@ -113,6 +113,8 @@ operations = [
 	["unary/frac", "binary/mod"],
 	["binary/add", "binary/sub"],
 	["binary/mul", "binary/div"],
+	["binary/div", "binary/left-div"],
+	["binary/mul", "binary/left-div"],
 	["binary/add", "binary/mul", "binary/pow"],
 	["binary/pow", "binary/root"],
 	["binary/min", "binary/max"],

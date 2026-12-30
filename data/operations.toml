@@ -696,8 +696,15 @@ wikipedia = "Multiplication"
 [binary.div]
 symbol = "÷"
 name = "Division"
-description = "What must be multiplied by b to get a: it undoes multiplication. There is no division by 0."
+aliases = ["Right division"]
+description = "What must be multiplied by b to get a, as in x × b = a: it undoes multiplication. There is no division by 0. When × is not commutative, this is the right division, a × b⁻¹, and there is a left one."
 wikipedia = "Division (mathematics)"
+
+[binary.left-div]
+symbol = "\\"
+name = "Left division"
+description = "What a must be multiplied by to get b, as in a × x = b: a \\ b is a⁻¹ × b, read “a under b”. It is only of interest when × is not commutative: otherwise, it is b ÷ a."
+wikipedia = "Quasigroup"
 
 [binary.pow]
 symbol = "^"

@@ -1,0 +1,228 @@
+import Odbas.LeftDivision
+import Proofs.binary.quaternion.div
+
+/-! (ℍ, \) -/
+
+namespace binary.quaternion.left_div
+open Odbas Odbas.LeftDivision
+
+theorem well_defined :
+    Partial.WellDefined (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.wellDefined (conj _) LeftDivision.quaternion).mpr
+    binary.quaternion.div.well_defined
+
+theorem closed :
+    ¬ Partial.Closed (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.closed (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.closed
+
+theorem unital :
+    ¬ Partial.Unital (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.unital (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.unital
+
+theorem left_unital :
+    Partial.LeftUnital (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.leftUnital (conj _) LeftDivision.quaternion).mpr
+    binary.quaternion.div.right_unital
+
+theorem right_unital :
+    ¬ Partial.RightUnital (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.rightUnital (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.left_unital
+
+theorem inversible :
+    ¬ Partial.Inversible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.inversible (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.inversible
+
+theorem left_inversible :
+    ¬ Partial.LeftInversible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.leftInversible (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.right_inversible
+
+theorem right_inversible :
+    ¬ Partial.RightInversible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.rightInversible (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.left_inversible
+
+theorem weakly_inversible :
+    ¬ Partial.WeaklyInversible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.weaklyInversible (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.weakly_inversible
+
+theorem regular :
+    ¬ Partial.Regular (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  not_regular
+
+theorem uniquely_regular :
+    ¬ Partial.UniquelyRegular (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  not_uniquelyRegular
+
+theorem left_cancellative :
+    Partial.LeftCancellative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.leftCancellative (conj _) LeftDivision.quaternion).mpr
+    binary.quaternion.div.right_cancellative
+
+theorem right_cancellative :
+    ¬ Partial.RightCancellative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.rightCancellative (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.left_cancellative
+
+theorem associative :
+    ¬ Partial.Associative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.associative (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.associative
+
+theorem flexible :
+    ¬ Partial.Flexible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.flexible (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.flexible
+
+theorem commutative :
+    ¬ Partial.Commutative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.commutative (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.commutative
+
+theorem anticommutative :
+    ¬ Partial.Anticommutative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.anticommutative (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.anticommutative
+
+theorem left_anticommutative :
+    ¬ Partial.LeftAnticommutative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.leftAnticommutative (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.right_anticommutative
+
+theorem right_anticommutative :
+    ¬ Partial.RightAnticommutative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.rightAnticommutative (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.left_anticommutative
+
+theorem absorbant :
+    ¬ Partial.Absorbant (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.absorbant (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.absorbant
+
+theorem left_absorbant :
+    ¬ Partial.LeftAbsorbant (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.leftAbsorbant (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.right_absorbant
+
+theorem right_absorbant :
+    ¬ Partial.RightAbsorbant (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.rightAbsorbant (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.left_absorbant
+
+theorem idempotent :
+    ¬ Partial.Idempotent (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.idempotent (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.idempotent
+
+theorem conservative :
+    ¬ Partial.Conservative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.conservative (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.conservative
+
+theorem unipotent :
+    ¬ Partial.Unipotent (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.unipotent (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.unipotent
+
+theorem periodic :
+    ¬ Partial.Periodic (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.periodic_of_no_neutral no_neutral
+
+theorem left_zeropotent :
+    ¬ Partial.LeftZeropotent (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.leftZeropotent (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.right_zeropotent
+
+theorem right_zeropotent :
+    ¬ Partial.RightZeropotent (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.rightZeropotent (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.left_zeropotent
+
+theorem left_unar :
+    ¬ Partial.LeftUnar (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.leftUnar (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.right_unar
+
+theorem right_unar :
+    ¬ Partial.RightUnar (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.rightUnar (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.left_unar
+
+theorem left_zero :
+    ¬ Partial.LeftZero (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.leftZero (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.right_zero
+
+theorem right_zero :
+    ¬ Partial.RightZero (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.rightZero (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.left_zero
+
+theorem left_autodistributive :
+    ¬ Partial.LeftAutodistributive (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.leftAutodistributive (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.right_autodistributive
+
+theorem right_autodistributive :
+    ¬ Partial.RightAutodistributive (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.rightAutodistributive (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.left_autodistributive
+
+theorem power_associative :
+    ¬ Partial.PowerAssociative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  not_powerAssociative quaternion_reals
+
+theorem moufang :
+    ¬ Partial.Moufang (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  not_moufang quaternion_reals
+
+theorem left_alternative :
+    ¬ Partial.LeftAlternative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.leftAlternative (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.right_alternative
+
+theorem right_alternative :
+    ¬ Partial.RightAlternative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.rightAlternative (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.left_alternative
+
+theorem left_semimedial :
+    Partial.LeftSemimedial (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.leftSemimedial (conj _) LeftDivision.quaternion).mpr
+    binary.quaternion.div.right_semimedial
+
+theorem right_semimedial :
+    ¬ Partial.RightSemimedial (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.rightSemimedial (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.left_semimedial
+
+theorem medial :
+    ¬ Partial.Medial (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.medial (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.medial
+
+theorem jordan_identity :
+    ¬ Partial.JordanIdentity (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  not_jordanIdentity quaternion_reals
+
+theorem central :
+    ¬ Partial.Central (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.central (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.central
+
+theorem left_divisible :
+    ¬ Partial.LeftDivisible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.leftDivisible (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.right_divisible
+
+theorem right_divisible :
+    ¬ Partial.RightDivisible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (Mirror.rightDivisible (conj _) LeftDivision.quaternion).not.mpr
+    binary.quaternion.div.left_divisible
+
+end binary.quaternion.left_div
