@@ -1137,3 +1137,25 @@ lean = "Int.sign"
 
 ["unary/nat/sign"]
 lean = "(fun n : Nat => if 0 < n then 1 else 0)"
+
+# Operations on sets
+
+["binary/set/inter"]
+lean = "((· ∩ ·) : ZFSet.{0} → ZFSet.{0} → ZFSet.{0})"
+
+["binary/set/union"]
+lean = "((· ∪ ·) : ZFSet.{0} → ZFSet.{0} → ZFSet.{0})"
+
+["binary/set/diff"]
+lean = "((· \\ ·) : ZFSet.{0} → ZFSet.{0} → ZFSet.{0})"
+
+["binary/set/symm-diff"]
+lean = "(fun a b => (a \\ b) ∪ (b \\ a) : ZFSet.{0} → ZFSet.{0} → ZFSet.{0})"
+
+["binary/set/disjoint-union"]
+lean = "(fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0})"
+note = "The elements of a ⊔ b are pairs here: (∅, x) for each x of a, and ({∅}, y) for each y of b. Results are compared as sets, so that a ⊔ b and b ⊔ a differ, even if there is a bijection between them."
+
+["binary/set/cartesian"]
+lean = "(ZFSet.prod : ZFSet.{0} → ZFSet.{0} → ZFSet.{0})"
+note = "Results are compared as sets. There is a bijection between a × b and b × a, or between (a × b) × c and a × (b × c), but these sets are not equal: ((x, y), z) is not (x, (y, z))."

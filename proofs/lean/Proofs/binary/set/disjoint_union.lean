@@ -1,0 +1,159 @@
+import Odbas.SetOperations
+
+/-! (Set, ⊔) -/
+
+namespace binary.set.disjoint_union
+open Odbas Odbas.Sets Odbas.Binary
+
+theorem closed :
+    Binary.Closed (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  fun _ _ => ⟨_, rfl⟩
+
+theorem unital :
+    ¬ Binary.Unital (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_unital
+
+theorem left_unital :
+    ¬ Binary.LeftUnital (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_leftUnital
+
+theorem right_unital :
+    ¬ Binary.RightUnital (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_rightUnital
+
+theorem weakly_inversible :
+    ¬ Binary.WeaklyInversible (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_weaklyInversible
+
+theorem regular :
+    ¬ Binary.Regular (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_regular
+
+theorem uniquely_regular :
+    ¬ Binary.UniquelyRegular (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_uniquelyRegular
+
+theorem left_cancellative :
+    Binary.LeftCancellative (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  fun _ _ _ h => (disjointUnion_inj h).2
+
+theorem right_cancellative :
+    Binary.RightCancellative (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  fun _ _ _ h => (disjointUnion_inj h).1
+
+theorem associative :
+    ¬ Binary.Associative (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_associative
+
+theorem flexible :
+    ¬ Binary.Flexible (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_flexible
+
+theorem commutative :
+    ¬ Binary.Commutative (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_commutative
+
+theorem left_absorbant :
+    ¬ Binary.LeftAbsorbant (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  fun ⟨z, h⟩ =>
+  singleton_ne_empty ∅ (left_cancellative z _ _ ((h {∅}).trans (h ∅).symm))
+
+theorem right_absorbant :
+    ¬ Binary.RightAbsorbant (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  fun ⟨z, h⟩ =>
+  singleton_ne_empty ∅ (right_cancellative z _ _ ((h {∅}).trans (h ∅).symm))
+
+theorem idempotent :
+    ¬ Binary.Idempotent (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_idempotent
+
+theorem conservative :
+    ¬ Binary.Conservative (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_conservative
+
+theorem unipotent :
+    ¬ Binary.Unipotent (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_unipotent
+
+theorem left_zeropotent :
+    ¬ Binary.LeftZeropotent (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_leftZeropotent
+
+theorem right_zeropotent :
+    ¬ Binary.RightZeropotent (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_rightZeropotent
+
+theorem well_defined :
+    Binary.WellDefined (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  by
+  rintro a b c d rfl rfl; rfl
+
+theorem left_unar :
+    ¬ Binary.LeftUnar (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_leftUnar
+
+theorem right_unar :
+    ¬ Binary.RightUnar (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_rightUnar
+
+theorem left_zero :
+    ¬ Binary.LeftZero (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_leftZero
+
+theorem right_zero :
+    ¬ Binary.RightZero (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_rightZero
+
+theorem left_autodistributive :
+    ¬ Binary.LeftAutodistributive (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_leftAutodistributive
+
+theorem right_autodistributive :
+    ¬ Binary.RightAutodistributive (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_rightAutodistributive
+
+theorem power_associative :
+    ¬ Binary.PowerAssociative (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_powerAssociative
+
+theorem moufang :
+    ¬ Binary.Moufang (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_moufang
+
+theorem left_alternative :
+    ¬ Binary.LeftAlternative (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_leftAlternative
+
+theorem right_alternative :
+    ¬ Binary.RightAlternative (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_rightAlternative
+
+theorem left_semimedial :
+    ¬ Binary.LeftSemimedial (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_leftSemimedial
+
+theorem right_semimedial :
+    ¬ Binary.RightSemimedial (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_rightSemimedial
+
+theorem medial :
+    ¬ Binary.Medial (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_medial
+
+theorem jordan_identity :
+    ¬ Binary.JordanIdentity (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_jordanIdentity
+
+theorem central :
+    ¬ Binary.Central (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_central
+
+theorem left_divisible :
+    ¬ Binary.LeftDivisible (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_leftDivisible
+
+theorem right_divisible :
+    ¬ Binary.RightDivisible (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  disjointUnion_free.not_rightDivisible
+
+end binary.set.disjoint_union
