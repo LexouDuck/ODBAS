@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Controls, useGestures } from "./gestures";
-import type { Kind } from "./model";
-import { plain } from "./notation";
+import type { Kind } from "../model";
+import { plain } from "../notation";
 import { label, multiples, round } from "./plane";
 
 // A binary operation on numbers, seen from the side: a and b on the floor, and the result as the

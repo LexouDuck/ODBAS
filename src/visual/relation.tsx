@@ -1,7 +1,7 @@
-import type { Kind } from "./model";
-import { plain } from "./notation";
+import type { Kind } from "../model";
+import { plain } from "../notation";
 import { HEIGHT, Plane, WIDTH, type Seen } from "./plane";
-import { Sym } from "./ui";
+import { Sym } from "../ui";
 import { Lines, RELATIONS_OF_LINES } from "./lines";
 
 // What a relation looks like. Between numbers: the points (a, b) such that a is related to b.

@@ -1,10 +1,10 @@
 import { useQuery } from "../db";
 import { ALIASES, KINDS, LANGUAGE, type Assertion, type Kind, type Language, type Property, sourceUrl } from "../model";
 import { href } from "../router";
-import { Curve } from "../curve";
-import { CayleyTable, Graph, TruthTable } from "../figure";
-import { Relation } from "../relation";
-import { Surface } from "../surface";
+import { Curve } from "../visual/curve";
+import { CayleyTable, Graph, TruthTable } from "../visual/figure";
+import { Relation } from "../visual/relation";
+import { Surface } from "../visual/surface";
 import { SeeAlsoAlgebra } from "../seealso";
 import { algebraHref, Aliases, article, Code, EvidenceTag, indices, Loading, lower, Mark, Missing, PartialOperation, Sym, Wikipedia } from "../ui";
 

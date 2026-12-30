@@ -1,5 +1,5 @@
-import { Sym } from "./ui";
-import { plain } from "./notation";
+import { Sym } from "../ui";
+import { plain } from "../notation";
 
 // What an operation looks like: its table of results, its arrows, or its curve.
 

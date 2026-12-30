@@ -1,5 +1,5 @@
-import { plain } from "./notation";
-import { Sym } from "./ui";
+import { plain } from "../notation";
+import { Sym } from "../ui";
 
 // Relations between the lines of a plane: one line a, and some of the lines b that it is related to.
 //

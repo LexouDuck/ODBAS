@@ -1,5 +1,5 @@
-import type { Kind } from "./model";
-import { plain } from "./notation";
+import type { Kind } from "../model";
+import { plain } from "../notation";
 import { HEIGHT, Plane, WIDTH, type Seen, type View } from "./plane";
 
 /** ∫ from 0 to x of the bell curve, by Simpson's rule. */
