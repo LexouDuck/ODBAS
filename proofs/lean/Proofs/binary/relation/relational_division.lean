@@ -56,6 +56,9 @@ theorem flexible : ¬ Partial.Flexible (Partial.results Table.divide) := fun h =
 theorem commutative : ¬ Partial.Commutative (Partial.results Table.divide) := fun h =>
   absurd ((Partial.commutative_iff _).mp h (table [] []) (table [0] [])) (by decide)
 
+theorem centerless : ¬ Partial.Centerless (Partial.results Table.divide) :=
+  Partial.centerless_of_no_neutral divide_no_neutral
+
 theorem anticommutative : ¬ Partial.Anticommutative (Partial.results Table.divide) :=
   Partial.anticommutative_of_no_neutral divide_no_neutral
 

@@ -84,6 +84,10 @@ theorem commutative :
   (Mirror.commutative (conj _) LeftDivision.pairs).not.mpr
     binary.sedenion.right_div.commutative
 
+theorem centerless :
+    ¬ Partial.Centerless (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Partial.centerless_of_no_neutral no_neutral
+
 theorem anticommutative :
     ¬ Partial.Anticommutative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.anticommutative (conj _) LeftDivision.pairs).not.mpr

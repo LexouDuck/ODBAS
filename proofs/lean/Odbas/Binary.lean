@@ -27,6 +27,7 @@ abbrev Cancellative : Prop := LeftCancellative op ∧ RightCancellative op
 abbrev Associative : Prop := ∀ a b c, op (op a b) c = op a (op b c)
 abbrev Flexible : Prop := ∀ a b, op (op a b) a = op a (op b a)
 abbrev Commutative : Prop := ∀ a b, op a b = op b a
+abbrev Centerless : Prop := ∃ e, Neutral op e ∧ ∀ z, (∀ a, op z a = op a z) → z = e
 /-- `a ○ b = (b ○ a)⁻¹` -/
 abbrev Anticommutative : Prop := ∃ e, Neutral op e ∧ ∀ a b, op (op a b) (op b a) = e
 /-- `a ○ b = b⁻¹ ○ a` -/
@@ -110,5 +111,10 @@ abbrev CommutativeGroup : Prop := Group op ∧ Commutative op
 abbrev BooleanGroup : Prop := Group op ∧ Unipotent op
 abbrev Rack : Prop := Magma op ∧ LeftAutodistributive op ∧ RightDivisible op
 abbrev Quandle : Prop := Rack op ∧ Idempotent op
+
+/-- What it takes to refute it: an element besides the neutral one, which commutes with all. -/
+theorem not_centerless {op : S → S → S} {e z : S} (n : Neutral op e) (c : ∀ a, op z a = op a z)
+    (h : z ≠ e) : ¬ Centerless op := fun ⟨f, m, k⟩ =>
+  h ((k z c).trans ((k e fun a => (n a).2.trans (n a).1.symm).symm))
 
 end Odbas.Binary

@@ -1,3 +1,4 @@
+import Odbas.Generic
 import Odbas.Octonions
 
 /-! (𝕆, ×) -/
@@ -133,5 +134,9 @@ theorem central : ¬ Binary.Central ((· * ·) : Odbas.Octonion → Odbas.Octoni
 theorem periodic :
     ¬ Binary.Periodic ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
   Generic.mul_not_periodic
+
+theorem centerless :
+    ¬ Binary.Centerless ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
+  Generic.mul_not_centerless
 
 end binary.octonion.mul

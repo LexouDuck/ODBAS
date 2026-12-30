@@ -135,4 +135,8 @@ theorem periodic :
     ¬ Binary.Periodic ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
   Generic.mul_not_periodic
 
+theorem centerless :
+    ¬ Binary.Centerless ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
+  Generic.mul_not_centerless
+
 end binary.sedenion.mul

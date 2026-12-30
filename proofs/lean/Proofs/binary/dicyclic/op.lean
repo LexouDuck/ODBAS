@@ -163,4 +163,8 @@ theorem right_divisible :
     Binary.RightDivisible ((· * ·) : QuaternionGroup n → QuaternionGroup n → QuaternionGroup n) :=
   Groups.rightDivisible
 
+theorem centerless :
+    ¬ ∀ (n : ℕ) [Fact (2 ≤ n)], Binary.Centerless ((· * ·) : QuaternionGroup n → QuaternionGroup n → QuaternionGroup n) :=
+  fun h => absurd (h 2) (by decide)
+
 end binary.dicyclic.op

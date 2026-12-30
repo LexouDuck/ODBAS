@@ -122,4 +122,7 @@ theorem right_divisible :
     ¬ Binary.RightDivisible ((· ++ ·) : List (Fin 3) → List (Fin 3) → List (Fin 3)) :=
   Strings.not_rightDivisible 0
 
+theorem centerless : Binary.Centerless ((· ++ ·) : List (Fin 3) → List (Fin 3) → List (Fin 3)) :=
+  Strings.centerless (by decide)
+
 end binary.string_3.concat

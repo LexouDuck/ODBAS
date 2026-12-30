@@ -97,4 +97,7 @@ theorem uniquely_regular :
 theorem central : ¬ Binary.Central ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   fun h => absurd (h 0 1) (by norm_num)
 
+theorem centerless : ¬ Binary.Centerless ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  Generic.mul_not_centerless
+
 end binary.quaternion.mul

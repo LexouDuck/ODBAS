@@ -67,6 +67,10 @@ theorem commutative :
     ¬ Partial.Commutative (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
   Partial.not_commutative Remainders.rem_small.no ((Remainders.rem_small.zero_one _).mpr rfl)
 
+theorem centerless :
+    ¬ Partial.Centerless (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.centerless_of_no_neutral (Partial.no_neutral Remainders.rem_small.no)
+
 theorem anticommutative :
     ¬ Partial.Anticommutative (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
   Partial.anticommutative_of_no_neutral (Partial.no_neutral Remainders.rem_small.no)

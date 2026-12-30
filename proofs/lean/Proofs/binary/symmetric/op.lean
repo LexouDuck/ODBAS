@@ -163,4 +163,8 @@ theorem right_divisible :
     Binary.RightDivisible ((· * ·) : Equiv.Perm (Fin n) → Equiv.Perm (Fin n) → Equiv.Perm (Fin n)) :=
   Groups.rightDivisible
 
+theorem centerless :
+    ¬ ∀ (n : ℕ), Binary.Centerless ((· * ·) : Equiv.Perm (Fin n) → Equiv.Perm (Fin n) → Equiv.Perm (Fin n)) :=
+  fun h => absurd (h 2) (by decide)
+
 end binary.symmetric.op

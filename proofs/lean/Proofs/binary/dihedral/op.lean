@@ -159,4 +159,8 @@ theorem right_divisible :
     Binary.RightDivisible ((· * ·) : DihedralGroup n → DihedralGroup n → DihedralGroup n) :=
   Groups.rightDivisible
 
+theorem centerless :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.Centerless ((· * ·) : DihedralGroup n → DihedralGroup n → DihedralGroup n) :=
+  fun h => absurd (h 1) (by decide)
+
 end binary.dihedral.op

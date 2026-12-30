@@ -58,6 +58,9 @@ theorem flexible : ¬ Partial.Flexible (fun a b c => b ≠ 0 ∧ a / b = c : ℚ
 theorem commutative : ¬ Partial.Commutative (fun a b c => b ≠ 0 ∧ a / b = c : ℚ → ℚ → ℚ → Prop) :=
   Partial.not_commutative Division.no (Division.at_one 0)
 
+theorem centerless : ¬ Partial.Centerless (fun a b c => b ≠ 0 ∧ a / b = c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.centerless_of_no_neutral (Partial.no_neutral Division.no)
+
 theorem anticommutative :
     ¬ Partial.Anticommutative (fun a b c => b ≠ 0 ∧ a / b = c : ℚ → ℚ → ℚ → Prop) :=
   Partial.anticommutative_of_no_neutral (Partial.no_neutral Division.no)

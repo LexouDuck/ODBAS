@@ -61,6 +61,9 @@ theorem flexible : ¬ Partial.Flexible (Partial.results Table.diff) := fun h =>
 theorem commutative : ¬ Partial.Commutative (Partial.results Table.diff) := fun h =>
   absurd ((Partial.commutative_iff _).mp h (table [] []) (table [] [[]])) (by decide)
 
+theorem centerless : ¬ Partial.Centerless (Partial.results Table.diff) :=
+  Partial.centerless_of_no_neutral (same_no_neutral onRows_same)
+
 theorem anticommutative : ¬ Partial.Anticommutative (Partial.results Table.diff) :=
   Partial.anticommutative_of_no_neutral (same_no_neutral onRows_same)
 

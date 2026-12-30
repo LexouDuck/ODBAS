@@ -50,4 +50,6 @@ theorem uniquely_regular : UniquelyRegular Odbas.Unit.op := by decide
 theorem power_associative : PowerAssociative Odbas.Unit.op := by intros; grind
 theorem moufang : Moufang Odbas.Unit.op := by decide
 
+theorem centerless : Binary.Centerless Odbas.Unit.op := by decide
+
 end binary.unit.op

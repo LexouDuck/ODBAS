@@ -128,4 +128,7 @@ theorem right_divisible :
     ¬ ∀ (A : Type) [Infinite A], Binary.RightDivisible ((· ++ ·) : List A → List A → List A) :=
   fun h => Strings.not_rightDivisible 0 (h ℕ)
 
+theorem centerless : Binary.Centerless ((· ++ ·) : List A → List A → List A) :=
+  Strings.centerless fun a => exists_ne a
+
 end binary.string_inf.concat

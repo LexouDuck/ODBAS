@@ -59,6 +59,9 @@ theorem flexible : Partial.Flexible (Partial.results Table.union) :=
 
 theorem commutative : Partial.Commutative (Partial.results Table.union) := comm
 
+theorem centerless : ¬ Partial.Centerless (Partial.results Table.union) :=
+  Partial.centerless_of_no_neutral (same_no_neutral onRows_same)
+
 theorem anticommutative : ¬ Partial.Anticommutative (Partial.results Table.union) :=
   Partial.anticommutative_of_no_neutral (same_no_neutral onRows_same)
 

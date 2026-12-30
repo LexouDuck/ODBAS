@@ -37,6 +37,11 @@ theorem inversible_imp_right_inversible :
 private theorem unital_of {e : S} (n : Neutral op e) : Unital op :=
   ⟨e, n, fun y h => by rw [← (n y).2, (h e).1]⟩
 
+theorem centerless_imp_unital : Centerless op → Unital op := fun ⟨_, n, _⟩ => unital_of op n
+theorem commutative_and_centerless_imp_idempotent : Commutative op → Centerless op → Idempotent op :=
+  fun c ⟨e, n, h⟩ a => by rw [h a (c a), (n e).1]
+theorem commutative_and_centerless_imp_unipotent : Commutative op → Centerless op → Unipotent op :=
+  fun c ⟨_, _, h⟩ a b => by rw [h a (c a), h b (c b)]
 theorem inversible_imp_unital :
     Inversible op → Unital op := fun ⟨_, n, _⟩ => unital_of op n
 theorem left_inversible_imp_unital :

@@ -133,4 +133,14 @@ theorem right_divisible :
     ¬ ∀ (n : ℕ) [NeZero n], Binary.RightDivisible ((· ++ ·) : List (Fin n) → List (Fin n) → List (Fin n)) :=
   fun h => Strings.not_rightDivisible 0 (h 2)
 
+theorem centerless :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.Centerless ((· ++ ·) : List (Fin n) → List (Fin n) → List (Fin n)) :=
+  fun h => by
+  obtain ⟨e, n, k⟩ := h 1
+  have all : ∀ a : Fin 1, a = 0 := by decide
+  have c (a : List (Fin 1)) : [0] ++ a = a ++ [0] := by
+    have r : a = List.replicate a.length 0 := List.eq_replicate_length.mpr fun b _ => all b
+    rw [r, ← List.replicate_succ']; rfl
+  exact absurd ((k [0] c).trans (Strings.only n)) (by simp)
+
 end binary.string_n.concat

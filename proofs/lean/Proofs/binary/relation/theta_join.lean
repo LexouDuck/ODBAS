@@ -203,4 +203,9 @@ theorem right_divisible :
     ¬ ∀ (θ : Row → Bool), Partial.RightDivisible (Partial.results (Odbas.Table.thetaJoin θ)) :=
   fun h => (thetaJoin_apart _).not_rightDivisible (h fun _ => true)
 
+theorem centerless :
+    ¬ ∀ (θ : Row → Bool), Partial.Centerless (Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => by
+    obtain ⟨_, h, _⟩ := h fun _ => false; exact thetaJoin_false (h unit).1
+
 end binary.relation.theta_join

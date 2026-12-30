@@ -65,6 +65,10 @@ theorem commutative :
     ¬ Partial.Commutative (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   Partial.not_commutative Hypercomplex.no (Hypercomplex.at_one 0)
 
+theorem centerless :
+    ¬ Partial.Centerless (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Partial.centerless_of_no_neutral (Partial.no_neutral Hypercomplex.no)
+
 theorem anticommutative :
     ¬ Partial.Anticommutative (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   Partial.anticommutative_of_no_neutral (Partial.no_neutral Hypercomplex.no)

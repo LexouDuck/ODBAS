@@ -166,4 +166,10 @@ theorem right_divisible :
     Binary.RightDivisible ((· * ·) : alternatingGroup (Fin n) → alternatingGroup (Fin n) → alternatingGroup (Fin n)) :=
   Groups.rightDivisible
 
+theorem centerless :
+    ¬ ∀ (n : ℕ) [Fact (2 ≤ n)], Binary.Centerless ((· * ·) : alternatingGroup (Fin n) → alternatingGroup (Fin n) → alternatingGroup (Fin n)) :=
+  fun h => by
+  have : Fact (2 ≤ 3) := ⟨by decide⟩
+  exact absurd (h 3) (by decide)
+
 end binary.alternating.op

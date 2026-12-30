@@ -84,6 +84,10 @@ theorem commutative :
   (Mirror.commutative (conj _) LeftDivision.quaternion).not.mpr
     binary.quaternion.right_div.commutative
 
+theorem centerless :
+    ¬ Partial.Centerless (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.centerless_of_no_neutral no_neutral
+
 theorem anticommutative :
     ¬ Partial.Anticommutative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
   (Mirror.anticommutative (conj _) LeftDivision.quaternion).not.mpr

@@ -151,4 +151,10 @@ theorem left_divisible : ¬ Partial.LeftDivisible (Partial.results Table.product
 theorem right_divisible : ¬ Partial.RightDivisible (Partial.results Table.product) :=
   product_apart.not_rightDivisible
 
+theorem centerless : ¬ Partial.Centerless (Partial.results Table.product) :=
+  fun ⟨e, n, h⟩ => by
+  have all (z : Table) : ∀ a v, product z a = some v ↔ product a z = some v :=
+    product_commutative z
+  exact absurd ((h unit (all _)).trans (h (blank ∅) (all _)).symm) (by decide)
+
 end binary.relation.cartesian

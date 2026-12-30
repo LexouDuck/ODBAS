@@ -66,6 +66,9 @@ theorem commutative :
     ¬ Partial.Commutative (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
   fun h => absurd (h 0 1 1) (by norm_num)
 
+theorem centerless : ¬ Partial.Centerless (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  Partial.centerless_of_no_neutral neutral
+
 theorem anticommutative :
     ¬ Partial.Anticommutative (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
   Partial.anticommutative_of_no_neutral neutral

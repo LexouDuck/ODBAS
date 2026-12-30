@@ -74,6 +74,10 @@ theorem commutative :
     ¬ Partial.Commutative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
   Partial.not_commutative no o0
 
+theorem centerless :
+    ¬ Partial.Centerless (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Partial.centerless_of_no_neutral (Partial.no_neutral no)
+
 theorem anticommutative :
     ¬ Partial.Anticommutative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
   Partial.anticommutative_of_no_neutral (Partial.no_neutral no)

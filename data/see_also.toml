@@ -236,6 +236,7 @@ properties = [
 	["binary/cancellative", "binary/left-cancellative", "binary/right-cancellative"],
 	["binary/associative", "binary/flexible", "binary/alternative", "binary/moufang", "binary/power-associative"],
 	["binary/commutative", "binary/anticommutative"],
+	["binary/commutative", "binary/centerless"],
 	["binary/anticommutative", "binary/left-anticommutative", "binary/right-anticommutative"],
 	["binary/absorbant", "binary/left-absorbant", "binary/right-absorbant"],
 	["binary/unital", "binary/absorbant"],

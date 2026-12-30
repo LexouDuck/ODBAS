@@ -14,6 +14,13 @@ since `a + a = b + b` does hold in 𝔽₂. -/
 namespace Odbas.Generic
 open Binary Pair
 
+/-- 2 commutes with every number, even when × is not commutative, nor associative. -/
+theorem mul_not_centerless {R : Type*} [NonAssocRing R] [Nontrivial R] :
+    ¬ Centerless ((· * ·) : R → R → R) :=
+  not_centerless (e := 1) (z := 1 + 1) (fun a => ⟨mul_one a, one_mul a⟩)
+    (fun a => by show (1 + 1) * a = a * (1 + 1); rw [add_mul, mul_add, one_mul, mul_one])
+    (add_ne_left.mpr one_ne_zero)
+
 section Add
 variable {G : Type*} [AddCommGroup G]
 

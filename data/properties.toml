@@ -809,6 +809,15 @@ description = "The order of the two elements does not matter."
 definition = "a ○ b = b ○ a"
 wikipedia = "Commutative property"
 
+[binary.centerless]
+name = "centerless"
+aliases = ["has trivial center"]
+description = "Only the neutral element commutes with everything, when in a commutative structure all elements do. It is so for the permutations of 3 objects or more: each of them, but the one that moves nothing, gives something else in the other order with some other."
+definition = "(∀(a ∈ S), z ○ a = a ○ z) ⇒ z = e"
+where = { e = "the neutral element of ○" }
+requires = ["unital"]
+wikipedia = "Center (group theory)"
+
 [binary.anticommutative]
 name = "anticommutative"
 description = "Swapping the two elements gives the inverse of the result."

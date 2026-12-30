@@ -18,6 +18,14 @@ theorem neutral : Neutral ((· ++ ·) : List A → List A → List A) [] := fun 
   ⟨List.append_nil a, List.nil_append a⟩
 theorem only {e : List A} (h : Neutral ((· ++ ·) : List A → List A → List A) e) : e = [] :=
   (List.nil_append e).symm.trans (h []).1
+/-- With two letters, a word that commutes with each letter cannot begin. -/
+theorem centerless (h : ∀ a : A, ∃ b, b ≠ a) :
+    Centerless ((· ++ ·) : List A → List A → List A) := ⟨[], neutral, fun z c => by
+  cases z with
+  | nil => rfl
+  | cons a t =>
+    obtain ⟨b, n⟩ := h a
+    exact (n (List.cons.inj (c [b])).1.symm).elim⟩
 theorem unital : Unital ((· ++ ·) : List A → List A → List A) := ⟨[], neutral, fun _ => only⟩
 theorem leftCancellative : LeftCancellative ((· ++ ·) : List A → List A → List A) :=
   fun _ _ _ => List.append_cancel_left

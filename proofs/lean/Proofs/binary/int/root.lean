@@ -116,6 +116,10 @@ theorem commutative :
     ¬ Partial.Commutative (fun a b c => 0 < b ∧ c ^ b.toNat = a ∧ (0 ≤ c ∨ b % 2 = 1) : Int → Int → Int → Prop) :=
   Partial.not_commutative small.no ((small.first 0 0).mpr rfl)
 
+theorem centerless :
+    ¬ Partial.Centerless (fun a b c => 0 < b ∧ c ^ b.toNat = a ∧ (0 ≤ c ∨ b % 2 = 1) : Int → Int → Int → Prop) :=
+  Partial.centerless_of_no_neutral (Partial.no_neutral small.no)
+
 theorem anticommutative :
     ¬ Partial.Anticommutative (fun a b c => 0 < b ∧ c ^ b.toNat = a ∧ (0 ≤ c ∨ b % 2 = 1) : Int → Int → Int → Prop) :=
   Partial.anticommutative_of_no_neutral (Partial.no_neutral small.no)

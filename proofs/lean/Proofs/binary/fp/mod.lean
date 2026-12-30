@@ -74,6 +74,10 @@ theorem commutative :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Commutative (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
   fun h => Partial.not_commutative no o0 (h 5)
 
+theorem centerless :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Centerless (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => Partial.centerless_of_no_neutral (Partial.no_neutral no) (h 5)
+
 theorem anticommutative :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Anticommutative (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
   fun h => Partial.anticommutative_of_no_neutral (Partial.no_neutral no) (h 5)
