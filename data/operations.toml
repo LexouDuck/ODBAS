@@ -573,6 +573,12 @@ name = "n-th prime number"
 description = "2, 3, 5, 7, 11… No simple formula is known for it."
 wikipedia = "Prime number"
 
+[unary.fibonacci]
+symbol = "F"
+name = "Fibonacci numbers"
+description = "0, 1, 1, 2, 3, 5, 8… Each one is the sum of the two before it."
+wikipedia = "Fibonacci sequence"
+
 [unary.re]
 symbol = "re"
 name = "Real part"

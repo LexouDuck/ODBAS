@@ -2294,6 +2294,9 @@ partial = true
 lean = "(fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop)"
 note = "The first one is 2: there is none for 0."
 
+["unary/nat/fibonacci"]
+lean = "Nat.fib"
+
 # The divisors of a number
 
 ["binary/divisors/gcd"]

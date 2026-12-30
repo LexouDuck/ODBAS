@@ -43,6 +43,12 @@ function nthPrime(n: number): number {
 	return primes[n - 1];
 }
 
+function fibonacci(n: number): number {
+	let [a, b] = [0, 1];
+	for (let i = 0; i < n && a < Infinity; i++) [a, b] = [b, a + b];
+	return a;
+}
+
 // by the slug of the operation, in data/operations.toml
 const CURVES: Record<string, (x: number) => number> = {
 	id: (x) => x,
@@ -94,6 +100,7 @@ const CURVES: Record<string, (x: number) => number> = {
 	totient,
 	"divisor-count": (n) => n ? divisors(n).length : NaN,
 	"nth-prime": nthPrime,
+	fibonacci,
 };
 
 /** Those that are first seen from closer or from further than the others: the pixels that there are to 1. */
