@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { label, multiples, round } from "./curve";
 import { Controls, useGestures } from "./gestures";
 import type { Kind } from "./model";
 import { plain } from "./notation";
+import { label, multiples, round } from "./plane";
 
 // A binary operation on numbers, seen from the side: a and b on the floor, and the result as the
 // height. It is a surface, or a point for each pair when the numbers are whole.
