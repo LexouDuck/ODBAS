@@ -110,7 +110,8 @@ CREATE TABLE property_definition (
 	source      TEXT NOT NULL,
 	path        TEXT NOT NULL,
 	partial     INTEGER NOT NULL,        -- 1: the one for operations that are not defined everywhere
-	PRIMARY KEY (property_id, language, partial)
+	near_miss   TEXT NOT NULL CHECK (near_miss IN ('', 'except', 'not-unique', 'where-defined')),
+	PRIMARY KEY (property_id, language, near_miss, partial)
 ) WITHOUT ROWID;
 
 -- Other names and notations. Exactly one of the three ids is set.
@@ -145,16 +146,24 @@ CREATE TABLE rule_property (
 
 ------------------------------------------------------------------ what is known
 
--- The answer: does the algebra have the property? Absent means nobody knows yet.
+-- The answer: does the algebra have the property? Absent means that it is not proved yet, one way
+-- or the other.
+--   holds           always
+--   where-defined   the operation is not defined everywhere, and the property holds where it is
+--   nearly          it fails, but for a single element, for a single n, or only because what exists
+--                   is not unique: the detail says which
+--   fails           none of these
+--   not-applicable  the structure does not have what the property is about
+--   open            an unsolved problem of mathematics, given by the detail
 CREATE TABLE assertion (
 	algebra_id  INTEGER NOT NULL REFERENCES algebra,
 	property_id INTEGER NOT NULL REFERENCES property,
-	status      TEXT NOT NULL CHECK (status IN ('holds', 'fails', 'not-applicable')),
+	status      TEXT NOT NULL CHECK (status IN ('holds', 'where-defined', 'nearly', 'fails', 'not-applicable', 'open')),
 	-- proved:   a prover has checked a proof of it
 	-- derived:  follows from proved ones by a rule
-	-- Nothing for 'not-applicable', which only says that the question makes no sense.
+	-- Nothing for 'not-applicable' and 'open', which are not answers.
 	evidence    TEXT CHECK (evidence IN ('proved', 'derived')),
-	detail      TEXT,                    -- the neutral element, where it fails… from data/remarks.toml
+	detail      TEXT,                    -- the neutral element, where it fails, what is left aside…
 	PRIMARY KEY (algebra_id, property_id)
 ) WITHOUT ROWID;
 CREATE INDEX assertion_by_property ON assertion (property_id, status, evidence, algebra_id);
@@ -186,7 +195,7 @@ CREATE TABLE proof (
 	-- incomplete: accepted, but it rests on sorry, admit or an unusual axiom
 	-- written:    on paper; nobody but its readers checked it
 	state       TEXT NOT NULL CHECK (state IN ('checked', 'incomplete', 'written')),
-	verdict     TEXT NOT NULL CHECK (verdict IN ('holds', 'fails')),
+	verdict     TEXT NOT NULL CHECK (verdict IN ('holds', 'fails', 'nearly', 'where-defined')),
 	statement   TEXT,
 	axioms      TEXT,                    -- space-separated
 	path        TEXT NOT NULL,

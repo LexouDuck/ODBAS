@@ -1,22 +1,35 @@
 import { useQuery, type Value } from "../db";
-import { ALIASES, KINDS, type Algebra, type Kind, type Property } from "../model";
+import { ALIASES, KINDS, type Algebra, type Kind, type Property, type Status } from "../model";
 import { replace } from "../router";
 import { AlgebraLink, Loading, Missing } from "../ui";
 import { KindTabs } from "./TablePage";
 
-interface Condition { slug: string; holds: boolean }
+interface Condition { slug: string; answer: Answer }
+type Answer = keyof typeof ANSWERS;
+
+/** What can be asked, with the sign for it in the address: "associative,!commutative". */
+const ANSWERS = {
+	is:      { name: "is",                  sign: "",  statuses: ["holds"] },
+	defined: { name: "is, where defined",   sign: "~", statuses: ["holds", "where-defined"] },
+	nearly:  { name: "is, or nearly",       sign: "+", statuses: ["holds", "where-defined", "nearly"] },
+	not:     { name: "is not",              sign: "!", statuses: ["fails", "nearly"] },
+} satisfies Record<string, { name: string; sign: string; statuses: Status[] }>;
+const answers = Object.keys(ANSWERS) as Answer[];
 
 function parse(text: string | null): Condition[] {
-	return (text ?? "").split(",").filter(Boolean).map((x) => ({ slug: x.replace("!", ""), holds: !x.startsWith("!") }));
+	return (text ?? "").split(",").filter(Boolean).map((x) => {
+		const answer = answers.find((a) => ANSWERS[a].sign && x.startsWith(ANSWERS[a].sign)) ?? "is";
+		return { slug: x.slice(ANSWERS[answer].sign.length), answer };
+	});
 }
 
 /** An algebra matches when it is known to satisfy every condition. */
 function matching(kind: Kind, conditions: Condition[]): [string, Value[]] {
 	const parameters: Value[] = [kind];
-	const tests = conditions.map(({ slug, holds }) => {
+	const tests = conditions.map(({ slug, answer }) => {
 		parameters.push(slug, kind);
 		return ` AND EXISTS (SELECT 1 FROM assertion x JOIN property p ON p.id = x.property_id
-			WHERE x.algebra_id = a.id AND p.slug = ? AND p.kind = ? AND x.status IN (${holds ? "'holds'" : "'fails'"}))`;
+			WHERE x.algebra_id = a.id AND p.slug = ? AND p.kind = ? AND x.status IN (${ANSWERS[answer].statuses.map((s) => `'${s}'`).join()}))`;
 	});
 	return [`SELECT a.id, a.slug, a.symbol, a.kind, s.name AS structure,
 		(SELECT group_concat(o.name, ' and ') FROM algebra_operation ao JOIN operation o ON o.id = ao.operation_id WHERE ao.algebra_id = a.id) AS operations
@@ -30,7 +43,7 @@ export function FindPage({ kind, search }: { kind: Kind; search: URLSearchParams
 	const found = useQuery<Algebra & { structure: string; operations: string }>(sql, parameters);
 	if (!(kind in KINDS)) return <Missing what={`kind “${kind}”`} />;
 
-	const update = (next: Condition[]) => replace(`find/${kind}`, { is: next.map((c) => (c.holds ? "" : "!") + c.slug).join() });
+	const update = (next: Condition[]) => replace(`find/${kind}`, { is: next.map((c) => ANSWERS[c.answer].sign + c.slug).join() });
 	const names = new Map(properties?.map((p) => [p.slug, p.name]));
 	return (
 		<main>
@@ -40,17 +53,16 @@ export function FindPage({ kind, search }: { kind: Kind; search: URLSearchParams
 				<ul className="conditions">
 					{conditions.map((c, i) => (
 						<li key={c.slug}>
-							<select aria-label={`${names.get(c.slug)}: is or is not`} value={c.holds ? "is" : "not"}
-								onChange={(e) => update(conditions.with(i, { ...c, holds: e.target.value === "is" }))}>
-								<option value="is">is</option>
-								<option value="not">is not</option>
+							<select aria-label={`${names.get(c.slug)}: is or is not`} value={c.answer}
+								onChange={(e) => update(conditions.with(i, { ...c, answer: e.target.value as Answer }))}>
+								{answers.map((a) => <option key={a} value={a}>{ANSWERS[a].name}</option>)}
 							</select>
 							<span>{names.get(c.slug) ?? c.slug}</span>
 							<button type="button" onClick={() => update(conditions.toSpliced(i, 1))} aria-label={`Remove ${names.get(c.slug)}`}>Remove</button>
 						</li>
 					))}
 					<li>
-						<select aria-label="Add a property" value="" onChange={(e) => update([...conditions, { slug: e.target.value, holds: true }])}>
+						<select aria-label="Add a property" value="" onChange={(e) => update([...conditions, { slug: e.target.value, answer: "is" }])}>
 							<option value="">Add a property…</option>
 							{properties?.filter((p) => !conditions.some((c) => c.slug === p.slug)).map((p) => <option key={p.id} value={p.slug}>{p.name}{p.aliases && ` (${p.aliases})`}</option>)}
 						</select>

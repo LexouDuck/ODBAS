@@ -49,6 +49,7 @@ class Catalogue:
 	algebras: dict[str, dict]       # "kind/structure/operation"
 	rules: dict[str, list[Rule]]    # by kind
 	remarks: dict[tuple[str, str], str] = field(default_factory=dict)  # (algebra, property) -> text
+	open: dict[tuple[str, str], str] = field(default_factory=dict)     # the same, for unsolved problems
 
 	def parameters(self, algebra: str) -> list[str]:
 		"""The values that an algebra depends on: those of its structure, then its own."""
@@ -150,9 +151,10 @@ def load() -> Catalogue:
 	for kind in KINDS:
 		catalogue.rules[kind] = [
 			parse_rule(catalogue, kind, text) for text in read_toml("rules.toml").get(kind, [])]
-	for key, entries in read_toml("remarks.toml").items():
-		for prop, text in entries.items():
-			catalogue.remarks[check_fact(catalogue, key, prop, "remarks.toml")] = text
+	for file, facts in (("remarks.toml", catalogue.remarks), ("open.toml", catalogue.open)):
+		for key, entries in read_toml(file).items():
+			for prop, text in entries.items():
+				facts[check_fact(catalogue, key, prop, file)] = text
 	for key, prop in properties.items():
 		for structure in prop.get("structures", []):
 			if structure not in structures:

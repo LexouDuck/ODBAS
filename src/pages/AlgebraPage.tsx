@@ -1,5 +1,5 @@
 import { useQuery } from "../db";
-import { ALIASES, KINDS, LANGUAGE, type Assertion, type Kind, type Language, type Property, sourceUrl } from "../model";
+import { ALIASES, KINDS, LANGUAGE, STATUS, STATUSES, type Assertion, type Kind, type Language, type Property, sourceUrl } from "../model";
 import { href } from "../router";
 import { Curve } from "../visual/curve";
 import { CayleyTable, Graph, TruthTable } from "../visual/figure";
@@ -79,10 +79,8 @@ function InProofs({ language, expression, definitions }: { language: Language; e
 }
 
 const GROUPS: [string, (r: Row) => boolean][] = [
-	["Holds", (r) => r.status === "holds"],
-	["Fails", (r) => r.status === "fails"],
-	["Not known", (r) => !r.status],
-	["Does not apply", (r) => r.status === "not-applicable"],
+	...STATUSES.map((status): [string, (r: Row) => boolean] => [STATUS[status].title, (r) => r.status === status]),
+	["Not proved yet", (r) => !r.status],
 ];
 
 export function AlgebraPage({ slug }: { slug: string }) {
@@ -120,8 +118,8 @@ export function AlgebraPage({ slug }: { slug: string }) {
 				<Curve kind={head.kind} structure={head.structure} operation={operations[0].slug} name={head.symbol} />
 				<Relation kind={head.kind} structure={head.structure} relation={operations[0].slug} name={head.symbol} symbol={operations[0].symbol} />
 				<Surface kind={head.kind} structure={head.structure} operation={operations[0].slug} symbol={operations[0].symbol} />
-				{rows.some((r) => r.slug === "closed" && r.status === "fails") && (
-					<PartialOperation symbol={operations[0].symbol} />
+				{rows.some((r) => r.slug === "closed" && (r.status === "fails" || r.status === "nearly")) && (
+					<PartialOperation symbol={operations[0].symbol} kind={head.kind} />
 				)}
 				{head.note && <p>{indices(head.note)}</p>}
 				<p className="links">{operations.map((o) => <Wikipedia key={o.symbol} title={o.wikipedia} />)}</p>
@@ -129,7 +127,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 			<div className="columns">
 				{GROUPS.map(([title, test]) => {
 					const group = rows.filter(test);
-					if (title === "Does not apply" && !group.length) return null;
+					if (!group.length) return null;
 					return (
 						<section key={title}>
 							<h2>{title} <span className="count">{group.length}</span></h2>

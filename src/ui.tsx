@@ -8,10 +8,13 @@ import { href } from "./router";
 /** The sign for a fact. */
 export function Mark({ status }: { status?: Status | null }) {
 	return (
-		<svg className={`mark ${status ?? "none"}`} viewBox="0 0 16 16" role="img" aria-label={status ? STATUS[status] : "not known"}>
-			{status === "holds" && <circle cx="8" cy="8" r={5.5} />}
+		<svg className={`mark ${status ?? "none"}`} viewBox="0 0 16 16" role="img" aria-label={status ? STATUS[status].name : "not proved yet"}>
+			{status === "holds" && <circle cx="8" cy="8" r="5.5" />}
+			{status === "where-defined" && <circle cx="8" cy="8" r="4.75" />}
+			{status === "nearly" && <path d="M2.5 9.5C4.5 5.5 6.5 6.5 8 8S11.5 10.5 13.5 6.5" />}
 			{status === "fails" && <path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" />}
-			{status === "not-applicable" && <path d="M4 8H12" />}
+			{status === "open" && <path d="M5.5 5.75a2.5 2.5 0 1 1 3.6 2.3c-.8.35-1.1.8-1.1 1.7M8 12.75v.01" />}
+			{status === "not-applicable" && <path d="M4.5 8H11.5" />}
 		</svg>
 	);
 }
@@ -50,9 +53,11 @@ export function Wikipedia({ title }: { title: string | null }) {
 	return title ? <a href={wikipediaUrl(title)}>{title} on Wikipedia</a> : null;
 }
 
-/** For ÷, or − on ℕ. What Odbas/Partial.lean says, in words. */
-export function PartialOperation({ symbol }: { symbol: string }) {
-	return <p><Sym>{symbol}</Sym> is not defined everywhere. Two sides of an equation count as equal when both are defined and are the same, or when neither is defined.</p>;
+/** For ÷, √, or − on ℕ. What Odbas/Partial.lean and Odbas/PartialUnary.lean say, in words. */
+export function PartialOperation({ symbol, kind }: { symbol: string; kind: Kind }) {
+	return kind === "unary"
+		? <p><Sym>{symbol}</Sym> is not defined everywhere. Its properties are about the elements for which it is.</p>
+		: <p><Sym>{symbol}</Sym> is not defined everywhere. Two sides of an equation count as equal when both are defined and are the same, or when neither is defined.</p>;
 }
 
 export function EvidenceTag({ evidence }: { evidence: Evidence }) {

@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
+import definitions
 from catalogue import KINDS, PARTIAL, ROOT, Catalogue, DataError, load, makes_sense, parse_literal, part, part_of, pascal, read_toml, see_also, snake, variables
 
 BUILD = ROOT / "build"
@@ -216,31 +217,99 @@ def read_written(catalogue: Catalogue) -> list[dict]:
 	return proofs
 
 
-def formal_definitions(catalogue: Catalogue) -> list[tuple[str, str, str, str, bool]]:
-	"""(property, language, source, path, partial), cut out of the shared definition files.
-	`partial` tells the ones for operations that are not defined everywhere."""
+NEAR_MISSES = ("except", "not-unique", "where-defined")
+
+
+def formal_definitions(catalogue: Catalogue) -> list[tuple[str, str, str, str, bool, str]]:
+	"""(property, language, source, path, partial, near miss), cut out of the shared definition files.
+	`partial` tells the ones for operations that are not defined everywhere, and the last one is about
+	what can still be said when the property fails, if it is not empty."""
 	patterns = {
-		"lean": (r"((?:/--(?:(?!-/).)*-/\n)?^abbrev {name}\b.*?)(?=\n\n|\nabbrev|\n/--|\Z)", "proofs/lean/Odbas/{kind}.lean"),
 		"rocq": (r"(^Definition {name}\b.*?\.)$", "proofs/rocq/{kind}.v"),
 		"agda": (r"^  ({name} : .*?)(?=\n\n|\Z)", "proofs/agda/{kind}.agda")}
+	lean = definitions.of_properties()
 	found = []
 	for key in catalogue.properties:
 		kind, prop = key.split("/")
-		names = [(language, pascal(kind), False) for language in patterns]
-		if kind == "unary":
-			names.append(("lean", "Analysis", False))
-		if pascal(kind) in PARTIAL:
-			names.append(("lean", PARTIAL[pascal(kind)], True))
-		for language, name, partial in names:
-			pattern, path = patterns[language]
-			path = path.format(kind=name)
-			file = ROOT / path
-			if file.exists():
-				match = re.search(pattern.format(name=pascal(prop)), file.read_text(encoding="utf-8"), re.M | re.S)
-				if match:
-					source = re.sub(r"^  ", "", match[1], flags=re.M) if language == "agda" else match[1]
-					found.append((key, language, source, path, partial))
+		for near_miss in ("", *NEAR_MISSES):
+			for name, partial in ((pascal(kind), False), (PARTIAL.get(pascal(kind)), True)):
+				source, path = lean.get(".".join(["Odbas", str(name), *([pascal(near_miss)] if near_miss else []), pascal(prop)]), ("", ""))
+				if source:
+					found.append((key, "lean", source, path, partial, near_miss))
+		for language, (pattern, path) in patterns.items():
+			path = path.format(kind=pascal(kind))
+			match = (ROOT / path).exists() and re.search(pattern.format(name=pascal(prop)), (ROOT / path).read_text(encoding="utf-8"), re.M | re.S)
+			if match:
+				source = re.sub(r"^  ", "", match[1], flags=re.M) if language == "agda" else match[1]
+				found.append((key, language, source, path, False, ""))
 	return found
+
+
+# ------------------------------------------------------------------ between "holds" and "fails"
+
+class Grades:
+	"""The status of each fact, once it is known whether it is true. What fails can still hold but
+	for one element, or wherever the operation is defined."""
+
+	def __init__(self, catalogue: Catalogue, deduction: Deduction, rules: list[RuleRow], near: dict[Fact, tuple[str, str | None]]):
+		self.catalogue, self.truth, self.near = catalogue, deduction.truth, near
+		self.definitions = {(rule.kind, rule.text.split(" = ")[0]): rule for rule in rules if rule.origin == "definition"}
+		self.families = deduction.families
+		self.known: dict[Fact, tuple[str | None, str | None]] = {}
+		self.why: dict[Fact, tuple[RuleRow, list[Fact]]] = {}
+		for (algebra, prop), (_, detail) in near.items():
+			name = f"{algebra} {prop}"
+			if self.truth.get((algebra, prop)) is not False:
+				raise DataError(f"{name}: there is a proof of a near miss, which also needs one that the property fails")
+			structure = catalogue.structures[catalogue.algebras[algebra]["structure"]]
+			if (detail or "").startswith("except") and structure.get("cardinality_class") == "finite" and algebra not in self.families:
+				raise DataError(f"{name}: on a small set, a single exception is no near miss")
+
+	def everywhere(self, algebra: str) -> bool:
+		return self.truth.get((algebra, "closed")) is not False
+
+	def of(self, fact: Fact) -> tuple[str | None, str | None]:
+		"""The status, and what is left aside."""
+		if fact not in self.known:
+			self.known[fact] = self.near.get(fact) or self.deduced(fact)
+		return self.known[fact]
+
+	def deduced(self, fact: Fact) -> tuple[str | None, str | None]:
+		algebra, prop = fact
+		value = self.truth.get(fact)
+		if value is None:
+			return None, None
+		entry = self.catalogue.algebras[algebra]
+		definition = self.catalogue.properties[f"{entry['kind']}/{prop}"]
+		literals = [parse_literal(x) for x in definition.get("all_of", definition.get("any_of", []))]
+		if value and self.everywhere(algebra) or not literals:
+			if value:
+				return "holds" if self.everywhere(algebra) or definition.get("defined") or "all_of" in definition else "where-defined", None
+			return "fails", None
+		parts, facts = [], []
+		for literal, positive in literals:
+			kind, positions, slug = part(entry["kind"], literal)
+			facts.append((part_of(entry, kind, positions) if positions else algebra, slug))
+			if positive:
+				parts.append(self.of(facts[-1]))
+			else:
+				# of a family, a property may only fail for some n
+				parts.append(("holds" if self.truth.get(facts[-1]) is False and algebra not in self.families else "fails", None))
+		statuses = {status for status, _ in parts}
+		aside = {detail for status, detail in parts if status == "nearly"}
+		found = SIGN[value], None
+		if "any_of" in definition:
+			best = next((p for name in ("holds", "where-defined", "nearly") for p in parts if p[0] == name), found)
+			found = best if not value or best[0] != "holds" else found
+		elif not statuses & {"fails", None}:
+			if aside:
+				# the same element must be left aside each time, and "not unique" is no such thing
+				found = ("nearly", next(iter(aside))) if len(aside) == 1 and "not unique" not in aside else found
+			elif "where-defined" in statuses:
+				found = "where-defined", None
+		if found[0] != SIGN[value]:
+			self.why[fact] = self.definitions[entry["kind"], prop], facts
+		return found
 
 
 # ------------------------------------------------------------------ the database
@@ -253,8 +322,12 @@ def build(target: Path) -> None:
 
 	# 1. What the provers accepted, and what follows from it.
 	facts: dict[Fact, bool] = {}
+	near: dict[Fact, tuple[str, str | None]] = {}
 	for proof in checked:
 		if proof["state"] != "checked":
+			continue
+		if proof["verdict"] not in SIGN.values():
+			near[proof["algebra"], proof["property"]] = proof["verdict"], proof.get("detail")
 			continue
 		fact, value = (proof["algebra"], proof["property"]), proof["verdict"] == "holds"
 		if facts.setdefault(fact, value) is not value:
@@ -264,10 +337,21 @@ def build(target: Path) -> None:
 	if broken:
 		rule, algebra, _ = broken[0]
 		raise DataError(f"{algebra}: the proofs contradict the rule {rule.text!r}. Do all languages define the properties alike?")
-	assertions: dict[Fact, tuple] = {fact: (SIGN[value], "proved" if fact in facts else "derived", catalogue.remarks.get(fact))
-		for fact, value in deduction.truth.items()}
+	# 2. How true or false that is.
+	grades = Grades(catalogue, deduction, rules, near)
+	assertions: dict[Fact, tuple] = {}
+	for fact in deduction.truth:
+		status, detail = grades.of(fact)
+		evidence = "proved" if fact in near or fact in facts and fact not in grades.why else "derived"
+		assertions[fact] = (status, evidence, detail or catalogue.remarks.get(fact))
+		if fact in catalogue.remarks and detail:
+			raise DataError(f"data/remarks.toml: {' '.join(fact)}: the proof already says “{detail}”")
 	for algebra, prop in catalogue.remarks.keys() - assertions.keys():
 		raise DataError(f"data/remarks.toml: nothing is proved about {algebra} being {prop}")
+	for fact, problem in catalogue.open.items():
+		if fact in assertions:
+			raise DataError(f"data/open.toml: {' '.join(fact)} is not an open problem: there is a proof")
+		assertions[fact] = ("open", None, problem)
 	for algebra, entry in catalogue.algebras.items():
 		for key in catalogue.properties:
 			kind, prop = key.split("/")
@@ -337,8 +421,8 @@ def build(target: Path) -> None:
 					**common(definition, "name", "source", "library", "path", "line", "end_line")})
 			insert("algebra_definition", {"algebra_id": algebra_id[algebra], "position": 100 * LANGUAGES.index(language) + position,
 				"definition_id": definition_id[same], "used": int(definition["used"])})
-	for key, language, source, path, partial in formal_definitions(catalogue):
-		insert("property_definition", {"property_id": property_id[key], "language": language, "source": source, "path": path, "partial": int(partial)})
+	for key, language, source, path, partial, near_miss in formal_definitions(catalogue):
+		db.execute("INSERT INTO property_definition VALUES (?, ?, ?, ?, ?, ?)", (property_id[key], language, source, path, int(partial), near_miss))
 	for rule in rules:
 		proof = rule.proof or {}
 		insert("rule", {"id": rule.id, "kind": rule.kind, "origin": rule.origin, "text": rule.text, **common(proof, "path", "line", "source")})
@@ -351,13 +435,14 @@ def build(target: Path) -> None:
 		a, p = ids(fact)
 		insert("assertion", {"algebra_id": a, "property_id": p, "status": status, "evidence": evidence, "detail": detail})
 	explained = [f for f in assertions if assertions[f][1] == "derived"]
+	why = deduction.why | grades.why
 	for fact in sorted(explained, key=ids):
-		rule, premises = deduction.why[fact]
+		rule, premises = why[fact]
 		a, p = ids(fact)
 		insert("derivation", {"algebra_id": a, "property_id": p, "rule_id": rule.id})
 	for fact in sorted(explained, key=ids):
 		a, p = ids(fact)
-		for premise in deduction.why[fact][1]:
+		for premise in why[fact][1]:
 			b, q = ids(premise)
 			insert("derivation_premise", {"algebra_id": a, "property_id": p, "premise_algebra_id": b, "premise_property_id": q})
 

@@ -45,9 +45,20 @@ The database is described in [tools/schema.sql](tools/schema.sql), and the reaso
 | A proof checked by Lean, Rocq or Agda | `proofs/lean`, `proofs/rocq`, `proofs/agda` | proved |
 | Whatever follows from proved facts | computed, using `data/rules.toml` | derived |
 
-Some operations are not defined everywhere: 1 ÷ 0, or 2 − 3 in ℕ. They are not “closed”. Two sides of an equation count as equal when both are defined and are the same, or when neither is defined. So − is not commutative on ℕ: 3 − 2 is 1, but 2 − 3 is nothing. An element that is said to exist, such as a neutral one, has to be defined with all the others. To avoid all this, use a set where the operation is total: division on ℝ* rather than ℝ.
+A property that fails can still nearly hold, and a proof can say so. It comes in addition to the one that the property fails, and is named after it:
 
-Nothing else counts: what has no proof is left empty. `make db` lists what needs confirming, such as unclear definitions, in [TODO.md](TODO.md).
+| Theorem | What it says | Shown as |
+|---|---|---|
+| `inversible_except` | `Binary.Except.Inversible (· * ·) 0`: all elements but 0 have an inverse | ~ except 0 |
+| `centerless_except` | `∀ n, n ≠ 2 → Binary.Centerless …`: every Sₙ is centerless, but for one n | ~ except n = 2 |
+| `right_unital_not_unique` | `Binary.NotUnique.RightUnital …`: there are several neutral elements, rather than exactly one | ~ not unique |
+| `unipotent_where_defined` | `Partial.WhereDefined.Unipotent …`: a ÷ a is always the same, when there is one | ○ |
+
+The definitions are in `proofs/lean/Odbas/NearMisses.lean`. On a small set, one exception is a large part of it, so there `_except` is refused. Properties that are made of others follow by themselves: (ℚ, ×) is a group, except for 0.
+
+Some operations are not defined everywhere: 1 ÷ 0, or 2 − 3 in ℕ. They are not “closed”. Two sides of an equation count as equal when both are defined and are the same, or when neither is defined. So − is not commutative on ℕ: 3 − 2 is 1, but 2 − 3 is nothing. An element that is said to exist, such as a neutral one, has to be defined with all the others. The properties that hold in this sense are shown as ○. To avoid all this, use a set where the operation is total: division on ℝ* rather than ℝ.
+
+Nothing else counts: what has no proof is left empty. A question that no mathematician has solved can be listed in `data/open.toml`. `make db` lists what needs confirming, such as unclear definitions, in [TODO.md](TODO.md).
 
 ## How to add a proof
 

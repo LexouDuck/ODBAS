@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useQuery } from "../db";
-import { FIRST, REPOSITORY } from "../model";
+import { FIRST, REPOSITORY, STATUS, type Status } from "../model";
 import { algebraHref, Mark, Sym } from "../ui";
 import { Table } from "./TablePage";
 
@@ -9,6 +9,15 @@ const EXAMPLES: [string, ReactNode][] = [
 	[algebraHref("endorelation/bool/imp", "total-order"), <>Implication is a total order on the truth values</>],
 	["#/find/binary?is=associative,!commutative", <>Operations that are associative but not commutative</>],
 	["#/properties/endorelation", <>What makes a relation a partial order, a preorder, a well-order…</>],
+];
+
+const MARKS: [Status, ReactNode?][] = [
+	["holds"],
+	["where-defined", <>Division is medial, though there is no <Sym>a ÷ 0</Sym>.</>],
+	["nearly", <>With multiplication, the rational numbers are a group, except for 0.</>],
+	["fails"],
+	["not-applicable"],
+	["open"],
 ];
 
 /** Percentages read better than counts, but must not round up to "all". */
@@ -31,18 +40,21 @@ export function HomePage() {
 					You can use it as a companion for learning set theory, group theory and category theory.
 					It answers one question many times over: does this <a href="#/structures">structure</a>, with this operation, have this <a href="#/properties">property</a>?
 				</p>
-				<h2>How sure is an answer?</h2>
+				<h2>What the marks mean</h2>
+				<p>
+					Every answer is proved: Lean, Rocq or Agda has checked a proof, which you can read, or the answer follows from such proofs.
+					Once <Sym>(ℤ, +)</Sym> is associative, unital and inversible, it is a group.
+				</p>
 				<dl className="certainty">
+					{MARKS.map(([status, example]) => (
+						<div key={status}>
+							<dt><Mark status={status} /> {STATUS[status].title}</dt>
+							<dd>{STATUS[status].meaning} {example}</dd>
+						</div>
+					))}
 					<div>
-						<dt><Mark status="holds" /> <Mark status="fails" /> Proved</dt>
-						<dd>
-							Lean, Rocq or Agda has checked a proof, which you can read, or the answer follows from such proofs:
-							once <Sym>(ℤ, +)</Sym> is associative, unital and inversible, it is a group.
-						</dd>
-					</div>
-					<div>
-						<dt>Blank</dt>
-						<dd>Nobody has written a proof yet, whether or not the answer is easy.</dd>
+						<dt>Empty</dt>
+						<dd>This database has no proof yet, whether or not the answer is easy.</dd>
 					</div>
 				</dl>
 				{meta && (

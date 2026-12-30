@@ -40,6 +40,19 @@ def report (name : Name) (verdict : String) (extra : List (String × Json) := []
     ("end_line", toJson ((range.map (·.range.endPos.line)).getD 0))] ++ extra
   IO.println s!"ODBAS {j.compress}"
 
+/-- What a near miss leaves aside: 0, for a proof of `Except.Cancellative (· * ·) 0`, n = 2, for
+one of `∀ n, n ≠ 2 → …`, and X = ∅, for one of `∀ X [Nonempty X], …`. -/
+def exception (type : Expr) : MetaM (Option String) := forallTelescope type fun xs body => do
+  if body.getAppFn.constName?.any (·.getPrefix matches .str _ "Except") then
+    let kinds := (← getFunInfoNArgs body.getAppFn body.getAppNumArgs).paramInfo
+    let args := (body.getAppArgs.zip kinds).filterMap fun (a, k) => if k.isExplicit then some a else none
+    return ← args.back?.mapM fun a => return (← ppExpr a).pretty
+  for x in xs do
+    if let some (_, n, value) := (← inferType x).ne? then
+      return s!"{(← ppExpr n).pretty} = {(← ppExpr value).pretty}"
+    if let some n := (← inferType x).app1? ``Nonempty then return s!"{(← ppExpr n).pretty} = ∅"
+  return none
+
 /-- `#odbas_check name : P fails Q, R` tells whether the theorem `name` proves `P`, one of
 `Q` and `R`, or neither. -/
 syntax "#odbas_check " ident " : " term (" fails " term,+)? : command
@@ -60,7 +73,7 @@ elab_rules : command
       else if ← proves p then pure "holds"
       else if ← refutations.anyM proves then pure "fails"
       else pure "mismatch"
-    report name verdict [("statement", toJson (← ppExpr info.type).pretty)]
+    report name verdict [("statement", toJson (← ppExpr info.type).pretty), ("exception", toJson (← exception info.type))]
 
 /-! ### What an operation is -/
 

@@ -26,6 +26,29 @@ abbrev Injective : Prop := ∀ a b x, f a x → f b x → a = b
 abbrev Surjective : Prop := ∀ a, ∃ x, f x a
 abbrev Bijective : Prop := Injective f ∧ Surjective f
 
+/-! The properties below are about the elements for which `f` is defined: √ is increasing, even
+though −1 ≤ 4 and √−1 is not defined. -/
+
+abbrev Increasing [LE S] : Prop := ∀ a b x y, f a x → f b y → a ≤ b → x ≤ y
+abbrev Decreasing [LE S] : Prop := ∀ a b x y, f a x → f b y → a ≤ b → y ≤ x
+abbrev StrictlyIncreasing [LT S] : Prop := ∀ a b x y, f a x → f b y → a < b → x < y
+abbrev StrictlyDecreasing [LT S] : Prop := ∀ a b x y, f a x → f b y → a < b → y < x
+abbrev Monotonic [LE S] : Prop := Increasing f ∨ Decreasing f
+abbrev StrictlyMonotonic [LT S] : Prop := StrictlyIncreasing f ∨ StrictlyDecreasing f
+
+/-- With `f(a)`, `f(−a)` must be defined. -/
+abbrev Even [Neg S] : Prop := ∀ a x, f a x → f (-a) x
+abbrev Odd [Neg S] : Prop := ∀ a x, f a x → f (-a) (-x)
+abbrev Periodic [Zero S] [Add S] : Prop := ∃ p : S, p ≠ 0 ∧ ∀ a x, f a x ↔ f (a + p) x
+/-- With `f(a)` and `f(b)`, `f(a + b)` must be defined. -/
+abbrev Additive [Add S] : Prop := ∀ a b x y, f a x → f b y → f (a + b) (x + y)
+abbrev Multiplicative [Mul S] : Prop := ∀ a b x y, f a x → f b y → f (a * b) (x * y)
+abbrev Subadditive [Add S] [LE S] : Prop :=
+  ∀ a b x y, f a x → f b y → ∃ v, f (a + b) v ∧ v ≤ x + y
+abbrev Convex [Zero S] [One S] [Add S] [Sub S] [Mul S] [LE S] : Prop :=
+  ∀ a b t x y : S, f a x → f b y → 0 ≤ t ∧ t ≤ 1 →
+    ∃ v, f (t * a + (1 - t) * b) v ∧ v ≤ t * x + (1 - t) * y
+
 /-- `f(a)` is defined, and is `b`, for a function to `Option S`. -/
 abbrev results (f : S → Option S) (a b : S) : Prop := f a = some b
 
@@ -87,6 +110,24 @@ example : Injective (graph f) ↔ Unary.Injective f := by
   exact ⟨fun h a b n e => n (h a b _ e rfl), fun h a b x p q => Classical.byContradiction
     fun n => h a b n (p.trans q.symm)⟩
 example : Surjective (graph f) ↔ Unary.Surjective f := Iff.rfl
+example [LE S] : Increasing (graph f) ↔ Unary.Increasing f := by simp [Increasing]
+example [LE S] : Decreasing (graph f) ↔ Unary.Decreasing f := by simp [Decreasing]
+example [LT S] : StrictlyIncreasing (graph f) ↔ Unary.StrictlyIncreasing f := by
+  simp [StrictlyIncreasing]
+example [LT S] : StrictlyDecreasing (graph f) ↔ Unary.StrictlyDecreasing f := by
+  simp [StrictlyDecreasing]
+example [Neg S] : Even (graph f) ↔ Unary.Even f := by simp [Even]
+example [Neg S] : Odd (graph f) ↔ Unary.Odd f := by simp [Odd]
+example [Zero S] [Add S] : Periodic (graph f) ↔ Unary.Periodic f := by
+  simp only [Periodic, same_results]
+  exact exists_congr fun p => and_congr_right fun _ => forall_congr' fun a => eq_comm
+example [Add S] : Additive (graph f) ↔ Unary.Additive f := by simp [Additive]
+example [Mul S] : Multiplicative (graph f) ↔ Unary.Multiplicative f := by simp [Multiplicative]
+example [Add S] [LE S] : Subadditive (graph f) ↔ Unary.Subadditive f := by simp [Subadditive]
+example [Zero S] [One S] [Add S] [Sub S] [Mul S] [LE S] :
+    Convex (graph f) ↔ Unary.Convex f := by
+  simp only [Convex, graph, exists_eq_left']
+  exact ⟨fun h a b t k => h a b t _ _ rfl rfl k, fun h a b t _ _ e g k => e ▸ g ▸ h a b t k⟩
 
 end
 

@@ -1,0 +1,7 @@
+# Questions that nobody has solved yet, shown as “?” in the tables. An empty cell only says that this
+# database has no proof; this says that mathematics has none. Give the name of the problem:
+#
+#   ["endorelation/…/…"]
+#   well-founded = "Collatz conjecture"
+#
+# Once there is a proof, `make db` asks to remove it from here.

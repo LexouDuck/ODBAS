@@ -14,7 +14,7 @@ Starting point: `/ref/database-schema.ts`. Structure, Operation, Property, Defin
 
 ## What was wrong
 
-**`value: boolean`.** The tables already had six answers: `o`, `x`, `~`, `?`, `-` and blank. They are now `status`: holds, fails, not-applicable, or no row.
+**`value: boolean`.** The tables already had six answers: `o`, `x`, `~`, `?`, `-` and blank. They are now `status`. Between *holds* and *fails*, there are *where-defined* and *nearly*, as each proof tells. *nearly* takes a proof of its own, in addition to the one that the property is false, and the rules of deduction still treat it as false. *open* is for the unsolved problems of mathematics, and no row for what this database has no proof of.
 
 **Embedded objects.** `proofs: list[Proof]`, `structure: Structure` and so on become foreign keys, as the comments in the file suspected. `depends` is filled in from Lean itself, not by hand.
 

@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+from functools import cache
 from pathlib import Path
 
 from catalogue import ROOT
@@ -114,3 +115,23 @@ class LeanLibraries:
 		if last > found["end_line"]:
 			source = f"-- {TRANSLATED['dual' if 'to_dual' in lines[first - 1] else 'additive']}\n{source}"
 		return {"name": found["name"], "used": found["used"], "source": source, "library": library, "path": address, "line": first, "end_line": last}
+
+
+@cache
+def of_properties() -> dict[str, tuple[str, str]]:
+	"""Every `abbrev` of proofs/lean/Odbas -> its text and its file, by its full name."""
+	found = {}
+	for path in sorted((ROOT / "proofs" / "lean" / "Odbas").glob("*.lean")):
+		text = path.read_text(encoding="utf-8")
+		opened: list[str] = []
+		pattern = r"^(?:namespace (?P<opens>\S+)|end (?P<ends>\S+)|(?P<source>(?:/--(?:(?!-/).)*-/\n)?abbrev (?P<name>\w+)\b.*?)(?=\n\n|\nabbrev|\n/--|\nend|\Z))"
+		for match in re.finditer(pattern, text, re.M | re.S):
+			if match["opens"]:
+				opened.append(match["opens"])
+			elif match["ends"]:
+				# or else it is the end of a section
+				if opened and opened[-1] == match["ends"]:
+					opened.pop()
+			else:
+				found[".".join([*opened, match["name"]])] = (match["source"], path.relative_to(ROOT).as_posix())
+	return found
