@@ -8,6 +8,8 @@
 # A page about an operation on a structure combines the lists of both.
 
 structures = [
+	["bool", "kleene"],
+	["kleene", "relation"],
 	["set", "powerset"],
 	["bool", "powerset"],
 	["m3", "n5"],

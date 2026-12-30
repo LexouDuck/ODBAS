@@ -38,6 +38,18 @@ cardinality = "2"
 cardinality_class = "finite"
 wikipedia = "Boolean domain"
 
+[kleene]
+symbol = "K₃"
+name = "Truth values of Kleene"
+aliases = ["Three-valued logic", "Ternary logic"]
+kind = "set"
+description = "True (T), false (F) and unknown (U), which is what NULL is in SQL. A result is known when it is the same whatever the unknown value turns out to be: F ∧ U is F, but T ∧ U is U. No formula is always true, not even p ∨ ¬p."
+cardinality = "3"
+cardinality_class = "finite"
+elements = ["T", "U", "F"]
+lean_elements = "Odbas.Kleene."
+wikipedia = "Three-valued logic"
+
 [set]
 symbol = "Set"
 name = "Sets"

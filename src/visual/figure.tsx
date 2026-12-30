@@ -6,7 +6,7 @@ import { plain } from "../notation";
 /** `values` are the results for (T,T), (T,F), (F,T), (F,F), or for T and F. */
 export function TruthTable({ values, symbol }: { values: string; symbol: string }) {
 	const letters = values.length === 2 ? ["a"] : ["a", "b"];
-	const say = letters.length === 2 ? `a ${symbol} b` : symbol.includes("…") ? symbol.replace("…", "a") : `${symbol}(a)`;
+	const say = letters.length === 2 ? `a ${symbol} b` : applied(symbol, "a");
 	return (
 		<table className="truth">
 			<thead><tr>{letters.map((x) => <th key={x} scope="col"><Sym>{x}</Sym></th>)}<th scope="col"><Sym>{say}</Sym></th></tr></thead>
@@ -22,9 +22,20 @@ export function TruthTable({ values, symbol }: { values: string; symbol: string 
 	);
 }
 
-/** The results of an operation on a few elements, as a line for each a, with a word for each b. */
+const applied = (symbol: string, to: string) => symbol.includes("…") ? symbol.replace("…", to) : `${symbol}(${to})`;
+
+/** The results of an operation on a few elements, as a line for each a, with a word for each b. Those
+ *  of a function are on a single line. */
 export function CayleyTable({ rows, elements, symbol }: { rows: string; elements: string; symbol: string }) {
 	const names = elements.split(" ");
+	if (!rows.includes("\n") && names.length > 1) {
+		return (
+			<table className="truth">
+				<thead><tr><th scope="col"><Sym>a</Sym></th><th scope="col"><Sym>{applied(symbol, "a")}</Sym></th></tr></thead>
+				<tbody>{rows.split(" ").map((value, i) => <tr key={names[i]}><td>{names[i]}</td><td>{value}</td></tr>)}</tbody>
+			</table>
+		);
+	}
 	return (
 		<table className="cayley">
 			<thead><tr><th scope="col"><Sym>a {symbol} b</Sym></th>{names.map((b) => <th key={b} scope="col">{b}</th>)}</tr></thead>

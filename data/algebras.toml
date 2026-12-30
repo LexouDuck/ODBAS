@@ -7,7 +7,7 @@
 #   truth_table        for 𝔹: the results for (T,T), (T,F), (F,T) and (F,F), or for T and F.
 #                      The Lean expression is checked to give the same.
 #   cayley_table       the results, one row for each a and one word for each b, in the order of
-#                      the `elements` of the structure. Checked too.
+#                      the `elements` of the structure. For a function, only one row. Checked too.
 #   parameters         the values that the operation depends on, when it does: σ_φ is one function
 #                      for each condition φ. As for a structure with parameters, a property holds
 #                      if it does for all of them.
@@ -1612,3 +1612,84 @@ lean = "((·ᶜ) : Set X → Set X)"
 
 ["unary/powerset/id"]
 lean = "(id : Set X → Set X)"
+
+# Logic with three truth values
+
+["unary/kleene/not"]
+lean = "Odbas.Kleene.not"
+cayley_table = [
+	"F U T",
+]
+
+["unary/kleene/id"]
+lean = "(id : Odbas.Kleene → Odbas.Kleene)"
+
+["binary/kleene/and"]
+lean = "Odbas.Kleene.and"
+cayley_table = [
+	"T U F",
+	"U U F",
+	"F F F",
+]
+
+["binary/kleene/or"]
+lean = "Odbas.Kleene.or"
+cayley_table = [
+	"T T T",
+	"T U U",
+	"T U F",
+]
+
+["binary/kleene/nand"]
+lean = "Odbas.Kleene.nand"
+cayley_table = [
+	"F U T",
+	"U U T",
+	"T T T",
+]
+
+["binary/kleene/nor"]
+lean = "Odbas.Kleene.nor"
+cayley_table = [
+	"F F F",
+	"F U U",
+	"F U T",
+]
+
+["binary/kleene/xor"]
+lean = "Odbas.Kleene.xor"
+cayley_table = [
+	"F U T",
+	"U U U",
+	"T U F",
+]
+
+["binary/kleene/iff"]
+lean = "Odbas.Kleene.iff"
+cayley_table = [
+	"T U F",
+	"U U U",
+	"F U T",
+]
+note = "This does not say whether two values are the same: U ⇔ U is U, since two unknown things may be different. In the same way, NULL = NULL is NULL in SQL, and not true."
+
+["binary/kleene/imp"]
+lean = "Odbas.Kleene.imp"
+cayley_table = [
+	"T U F",
+	"T U U",
+	"T T T",
+]
+note = "Even p ⇒ p is unknown when p is."
+
+["pair/kleene/or-and"]
+operations = ["or", "and"]
+lean = "Odbas.Kleene.or Odbas.Kleene.and"
+
+["endorelation/kleene/le"]
+lean = "(Odbas.rel Odbas.Kleene.le)"
+cayley_table = [
+	"T F F",
+	"T T F",
+	"T T T",
+]

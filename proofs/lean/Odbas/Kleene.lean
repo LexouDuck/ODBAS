@@ -1,0 +1,41 @@
+import Odbas.Basic
+
+/-! Kleene's logic with three truth values: true, false, and unknown. A result is known as soon as it
+is the same whatever the unknown values are. -/
+
+namespace Odbas
+
+inductive Kleene | T | U | F
+  deriving DecidableEq
+
+namespace Kleene
+
+private abbrev all : List Kleene := [.T, .U, .F]
+private theorem complete (x : Kleene) : x ∈ all := by cases x <;> decide
+instance (p : Kleene → Prop) [DecidablePred p] : Decidable (∀ x, p x) := decForall all complete p
+instance (p : Kleene → Prop) [DecidablePred p] : Decidable (∃ x, p x) := decExists all complete p
+
+def not : Kleene → Kleene
+  | .T => .F
+  | .U => .U
+  | .F => .T
+def and : Kleene → Kleene → Kleene
+  | .F, _ | _, .F => .F
+  | .T, .T => .T
+  | _, _ => .U
+def or : Kleene → Kleene → Kleene
+  | .T, _ | _, .T => .T
+  | .F, .F => .F
+  | _, _ => .U
+abbrev nand (a b : Kleene) : Kleene := not (and a b)
+abbrev nor (a b : Kleene) : Kleene := not (or a b)
+abbrev imp (a b : Kleene) : Kleene := or (not a) b
+abbrev iff (a b : Kleene) : Kleene := and (imp a b) (imp b a)
+abbrev xor (a b : Kleene) : Kleene := not (iff a b)
+/-- False, then unknown, then true. -/
+def le : Kleene → Kleene → Bool
+  | .F, _ | _, .T | .U, .U => true
+  | _, _ => false
+
+end Kleene
+end Odbas

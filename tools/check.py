@@ -197,6 +197,10 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 			# « » for names such as 0 and 1
 			element = lambda word: f"{structure['lean_elements']}«{word}»"
 			say = lambda word: {"T": "True", "F": "False"}[word] if relation else element(word)
+			if algebra["kind"] == "unary":
+				for a, result in zip(structure["elements"], algebra["cayley_table"][0].split(), strict=True):
+					lines.append(f"example : {algebra['lean']} {element(a)} = {element(result)} := by decide")
+				continue
 			for a, row in zip(structure["elements"], algebra["cayley_table"], strict=True):
 				for b, result in zip(structure["elements"], row.split(), strict=True):
 					lines.append(f"example : {algebra['lean']} {element(a)} {element(b)} {'↔' if relation else '='} {say(result)} := by decide")

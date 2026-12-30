@@ -10,3 +10,4 @@ import Odbas.Games
 import Odbas.Klein
 import Odbas.Diamond
 import Odbas.Pentagon
+import Odbas.Kleene
