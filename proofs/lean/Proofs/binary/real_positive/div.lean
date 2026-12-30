@@ -112,4 +112,16 @@ theorem right_divisible :
     Binary.RightDivisible ((· / ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
   Generic.sub_rightDivisible (G := Additive {x : ℝ // 0 < x})
 
+theorem uniquely_regular :
+    Binary.UniquelyRegular ((· / ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
+  Generic.sub_uniquelyRegular (G := Additive {x : ℝ // 0 < x})
+
+theorem power_associative :
+    ¬ Binary.PowerAssociative ((· / ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
+  Generic.sub_not_powerAssociative (G := Additive {x : ℝ // 0 < x}) four_ne
+
+theorem moufang :
+    ¬ Binary.Moufang ((· / ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
+  Generic.sub_not_moufang (G := Additive {x : ℝ // 0 < x}) four_ne
+
 end binary.real_positive.div

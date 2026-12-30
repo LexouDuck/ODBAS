@@ -91,4 +91,15 @@ theorem right_divisible :
     Binary.RightDivisible ((· - ·) : PadicInt p → PadicInt p → PadicInt p) :=
   Generic.sub_rightDivisible
 
+theorem uniquely_regular :
+    Binary.UniquelyRegular ((· - ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.sub_uniquelyRegular
+
+theorem power_associative :
+    ¬ Binary.PowerAssociative ((· - ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.sub_not_powerAssociative (x := 1) (by norm_num)
+
+theorem moufang : ¬ Binary.Moufang ((· - ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  Generic.sub_not_moufang (x := 1) (by norm_num)
+
 end binary.padic_int.sub

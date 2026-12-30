@@ -1,0 +1,39 @@
+import Odbas.Functions
+
+/-! (ℂ, ¯) -/
+
+namespace unary.complex.conj
+open Odbas
+
+theorem closed : Odbas.Unary.Closed (star : ℂ → ℂ) := fun _ => ⟨_, rfl⟩
+
+theorem has_fixed_point : Odbas.Unary.HasFixedPoint (star : ℂ → ℂ) := ⟨0, star_zero ℂ⟩
+
+theorem identity : ¬ Odbas.Unary.Identity (star : ℂ → ℂ) := fun h => by
+  have := congrArg Complex.im (h Complex.I); norm_num at this
+
+theorem constant : ¬ Odbas.Unary.Constant (star : ℂ → ℂ) := fun h => by
+  have := congrArg Complex.re (h 0 1); norm_num at this
+
+theorem involutive : Odbas.Unary.Involutive (star : ℂ → ℂ) := star_star
+
+theorem idempotent : ¬ Odbas.Unary.Idempotent (star : ℂ → ℂ) := fun h => by
+  have := congrArg Complex.im (h Complex.I); norm_num at this
+
+theorem unipotent : ¬ Odbas.Unary.Unipotent (star : ℂ → ℂ) := fun h => by
+  have := congrArg Complex.re (h 0 1); norm_num at this
+
+theorem well_defined : Odbas.Unary.WellDefined (star : ℂ → ℂ) := fun _ _ h => by rw [h]
+
+theorem additive : Odbas.Unary.Additive (star : ℂ → ℂ) := star_add
+
+theorem multiplicative : Odbas.Unary.Multiplicative (star : ℂ → ℂ) :=
+  fun a b => map_mul (starRingEnd ℂ) a b
+
+theorem continuous : Odbas.Unary.Continuous (star : ℂ → ℂ) := Complex.continuous_conj
+
+theorem differentiable : ¬ Odbas.Unary.Differentiable (star : ℂ → ℂ) :=
+  Odbas.Functions.two_slopes (star_zero ℂ) one_ne_zero Complex.I_ne_zero
+    (c := 1) (d := -1) (fun r _ => by simp) (fun r _ => by simp) (by norm_num)
+
+end unary.complex.conj

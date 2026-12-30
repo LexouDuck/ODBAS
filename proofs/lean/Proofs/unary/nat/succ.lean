@@ -1,4 +1,7 @@
+import Mathlib.Topology.Instances.Int
+import Mathlib.Topology.Order.Basic
 import Odbas
+import Odbas.Analysis
 
 /-! (ℕ, S) -/
 
@@ -19,6 +22,23 @@ theorem strictly_increasing : StrictlyIncreasing Nat.succ := by intros; grind
 theorem decreasing : ¬ Decreasing Nat.succ := fun h => absurd (h 0 1) (by decide)
 theorem strictly_decreasing : ¬ StrictlyDecreasing Nat.succ := fun h => absurd (h 0 1) (by decide)
 theorem constant : ¬ Constant Nat.succ := fun h => absurd (h 0 1) (by decide)
+
+theorem multiplicative : ¬ Unary.Multiplicative Nat.succ := fun h => absurd (h 1 1) (by decide)
+
+theorem subadditive : Unary.Subadditive Nat.succ :=
+  fun a b => by show a + b + 1 ≤ a + 1 + (b + 1); omega
+
+theorem continuous : Unary.Continuous Nat.succ := continuous_of_discreteTopology
+
+theorem surjective : ¬ Unary.Surjective Nat.succ := fun h => (h 0).elim fun _ e => nomatch e
+
+theorem potent : ¬ Unary.Potent Nat.succ := fun h => by
+  have up : ∀ n, Unary.power Nat.succ 0 n = n := fun n => by
+    induction n with
+    | zero => rfl
+    | succ n ih => exact congrArg Nat.succ ih
+  obtain ⟨n, hn⟩ := h 0
+  rw [up] at hn; omega
 
 -- Not proved here, though the rules may settle it: surjective
 

@@ -1,4 +1,5 @@
 import Mathlib.NumberTheory.Padics.PadicNumbers
+import Mathlib.Tactic.NormNum
 import Odbas.Generic
 
 /-! (ℚₚ, +, ×) -/
@@ -31,5 +32,15 @@ theorem non_trivial : Pair.NonTrivial ((· + ·) : Padic p → Padic p → Padic
 
 theorem no_zero_divisors : Pair.NoZeroDivisors ((· + ·) : Padic p → Padic p → Padic p) (· * ·) :=
   Generic.noZeroDivisors
+
+theorem anticommutative :
+    ¬ Pair.Anticommutative ((· + ·) : Padic p → Padic p → Padic p) (· * ·) :=
+  Generic.not_anticommutative (by norm_num)
+
+theorem complemented : ¬ Pair.Complemented ((· + ·) : Padic p → Padic p → Padic p) (· * ·) :=
+  Generic.not_complemented (by norm_num)
+
+theorem modular : ¬ Pair.Modular ((· + ·) : Padic p → Padic p → Padic p) (· * ·) :=
+  Generic.mul_not_modular (x := 2) (by norm_num)
 
 end pair.padic_rat.add_mul

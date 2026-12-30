@@ -1,5 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
 
 /-! (ℝ, ×) -/
@@ -60,5 +61,12 @@ theorem right_zero : ¬ Binary.RightZero ((· * ·) : ℝ → ℝ → ℝ) :=
 
 theorem conservative : ¬ Binary.Conservative ((· * ·) : ℝ → ℝ → ℝ) :=
   fun h => absurd (h 2 2) (by norm_num)
+
+theorem uniquely_regular : Binary.UniquelyRegular ((· * ·) : ℝ → ℝ → ℝ) :=
+  Generic.mul_uniquelyRegular
+
+theorem central : ¬ Binary.Central ((· * ·) : ℝ → ℝ → ℝ) := fun h => absurd (h 0 1) (by norm_num)
+
+theorem moufang : Binary.Moufang ((· * ·) : ℝ → ℝ → ℝ) := by (repeat intro); beta_reduce; ring
 
 end binary.real.mul

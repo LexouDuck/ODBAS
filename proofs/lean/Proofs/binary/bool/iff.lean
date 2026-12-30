@@ -44,5 +44,9 @@ theorem right_divisible : RightDivisible Odbas.Bool.iff := by decide
 theorem left_zero : ¬ LeftZero Odbas.Bool.iff := by decide
 theorem right_zero : ¬ RightZero Odbas.Bool.iff := by decide
 theorem conservative : ¬ Conservative Odbas.Bool.iff := by decide
+theorem central : ¬ Central Odbas.Bool.iff := by decide
+theorem regular : Regular Odbas.Bool.iff := by decide
+theorem uniquely_regular : UniquelyRegular Odbas.Bool.iff := by decide
+theorem moufang : Moufang Odbas.Bool.iff := by decide
 
 end binary.bool.iff

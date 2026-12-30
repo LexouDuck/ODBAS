@@ -1,0 +1,210 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Basic.Real.Basic
+import Odbas.Division
+
+/-! (ℍ, ÷) -/
+
+namespace binary.quaternion.div
+open Odbas
+
+private def i : Quaternion ℝ := ⟨0, 1, 0, 0⟩
+private def j : Quaternion ℝ := ⟨0, 0, 1, 0⟩
+private theorem ij : i * j ≠ j * i := fun h => by
+  have := congrArg QuaternionAlgebra.imK h
+  norm_num [i, j] at this
+private instance : CharZero (Quaternion ℝ) :=
+  ⟨fun a b h => by simpa using congrArg QuaternionAlgebra.re h⟩
+private theorem i0 : i ≠ 0 := fun h => ij (by rw [h, zero_mul, mul_zero])
+private theorem j0 : j ≠ 0 := fun h => ij (by rw [h, zero_mul, mul_zero])
+/-- (i/i) / (1/j) is j, and (i/1) / (i/j) is i j i⁻¹. -/
+private theorem not_leftSemimedial : ¬ Partial.LeftSemimedial (Division.div : Quaternion ℝ → _) := fun h => by
+  have j' : (1 : Quaternion ℝ) / j ≠ 0 := div_ne_zero one_ne_zero j0
+  obtain ⟨x, y, ⟨_, rfl⟩, ⟨_, rfl⟩, _, e⟩ := (h i 1 j (i / i / (1 / j))).mp
+    ⟨_, _, ⟨i0, rfl⟩, ⟨j0, rfl⟩, j', rfl⟩
+  rw [div_self i0, one_div_one_div, div_one, div_eq_mul_inv i j, div_eq_mul_inv, mul_inv_rev, inv_inv,
+    ← mul_assoc, mul_inv_eq_iff_eq_mul₀ i0] at e
+  exact ij e
+private theorem not_medial : ¬ Partial.Medial (Division.div : Quaternion ℝ → _) :=
+  fun h => not_leftSemimedial fun a b c v => h a a b c v
+
+theorem closed :
+    ¬ Partial.Closed (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_closed Division.no
+
+theorem unital :
+    ¬ Partial.Unital (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.unital_of_no_neutral (Partial.no_neutral Division.no)
+
+theorem left_unital :
+    ¬ Partial.LeftUnital (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_leftUnital Division.no
+
+theorem right_unital :
+    Partial.RightUnital (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Division.rightUnital
+
+theorem inversible :
+    ¬ Partial.Inversible (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.inversible_of_no_neutral (Partial.no_neutral Division.no)
+
+theorem left_inversible :
+    ¬ Partial.LeftInversible (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.leftInversible_of_no_neutral (Partial.no_neutral Division.no)
+
+theorem right_inversible :
+    ¬ Partial.RightInversible (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.rightInversible_of_no_neutral (Partial.no_neutral Division.no)
+
+theorem weakly_inversible :
+    ¬ Partial.WeaklyInversible (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_weaklyInversible Division.no
+
+theorem regular :
+    ¬ Partial.Regular (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_regular Division.no
+
+theorem uniquely_regular :
+    ¬ Partial.UniquelyRegular (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_uniquelyRegular Division.no
+
+theorem left_cancellative :
+    ¬ Partial.LeftCancellative (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Division.not_leftCancellative
+
+theorem right_cancellative :
+    Partial.RightCancellative (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Division.rightCancellative
+
+theorem associative :
+    ¬ Partial.Associative (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Division.not_associative
+
+theorem flexible :
+    ¬ Partial.Flexible (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Division.not_flexible
+
+theorem commutative :
+    ¬ Partial.Commutative (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_commutative Division.no (Division.at_one 0)
+
+theorem anticommutative :
+    ¬ Partial.Anticommutative (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.anticommutative_of_no_neutral (Partial.no_neutral Division.no)
+
+theorem left_anticommutative :
+    ¬ Partial.LeftAnticommutative (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.leftAnticommutative_of_no_neutral (Partial.no_neutral Division.no)
+
+theorem right_anticommutative :
+    ¬ Partial.RightAnticommutative (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.rightAnticommutative_of_no_neutral (Partial.no_neutral Division.no)
+
+theorem absorbant :
+    ¬ Partial.Absorbant (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_absorbant Division.no
+
+theorem left_absorbant :
+    ¬ Partial.LeftAbsorbant (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_leftAbsorbant Division.no
+
+theorem right_absorbant :
+    ¬ Partial.RightAbsorbant (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Division.not_rightAbsorbant
+
+theorem idempotent :
+    ¬ Partial.Idempotent (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_idempotent Division.no
+
+theorem conservative :
+    ¬ Partial.Conservative (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_conservative Division.no
+
+theorem unipotent :
+    ¬ Partial.Unipotent (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_unipotent Division.no (Division.at_one 1)
+
+theorem periodic :
+    ¬ Partial.Periodic (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.periodic_of_no_neutral (Partial.no_neutral Division.no)
+
+theorem left_zeropotent :
+    ¬ Partial.LeftZeropotent (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Division.not_leftZeropotent
+
+theorem right_zeropotent :
+    ¬ Partial.RightZeropotent (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_rightZeropotent Division.no (Division.at_one 1)
+
+theorem well_defined :
+    Partial.WellDefined (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Division.wellDefined
+
+theorem left_unar :
+    ¬ Partial.LeftUnar (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_leftUnar Division.no (Division.at_one 1)
+
+theorem right_unar :
+    ¬ Partial.RightUnar (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Division.not_rightUnar
+
+theorem left_zero :
+    ¬ Partial.LeftZero (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_leftZero Division.no
+
+theorem right_zero :
+    ¬ Partial.RightZero (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_rightZero Division.no
+
+theorem left_autodistributive :
+    ¬ Partial.LeftAutodistributive (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Division.not_leftAutodistributive
+
+theorem right_autodistributive :
+    ¬ Partial.RightAutodistributive (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Division.not_rightAutodistributive
+
+theorem power_associative :
+    ¬ Partial.PowerAssociative (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Division.not_powerAssociative
+
+theorem moufang :
+    ¬ Partial.Moufang (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Division.not_moufang
+
+theorem left_alternative :
+    ¬ Partial.LeftAlternative (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Division.not_leftAlternative
+
+theorem right_alternative :
+    ¬ Partial.RightAlternative (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Division.not_rightAlternative
+
+theorem left_semimedial :
+    ¬ Partial.LeftSemimedial (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  not_leftSemimedial
+
+theorem right_semimedial :
+    Partial.RightSemimedial (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Division.rightSemimedial
+
+theorem medial :
+    ¬ Partial.Medial (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  not_medial
+
+theorem jordan_identity :
+    Partial.JordanIdentity (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Division.jordanIdentity
+
+theorem central :
+    ¬ Partial.Central (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_central Division.no
+
+theorem left_divisible :
+    ¬ Partial.LeftDivisible (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_leftDivisible Division.no
+
+theorem right_divisible :
+    ¬ Partial.RightDivisible (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Division.not_rightDivisible
+
+end binary.quaternion.div

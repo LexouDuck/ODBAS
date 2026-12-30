@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Field.ZMod
+import Mathlib.Tactic.NormNum
 import Odbas.Generic
 
 /-! (𝔽ₚ, ×) -/
@@ -62,5 +63,8 @@ theorem left_autodistributive :
 theorem right_autodistributive :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Binary.RightAutodistributive ((· * ·) : ZMod p → ZMod p → ZMod p) :=
   fun h => absurd (h 3) (by decide)
+
+theorem uniquely_regular : Binary.UniquelyRegular ((· * ·) : ZMod p → ZMod p → ZMod p) :=
+  Generic.mul_uniquelyRegular
 
 end binary.fp.mul

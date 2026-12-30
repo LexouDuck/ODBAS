@@ -65,6 +65,10 @@ theorem has_increasing_pair : ¬ HasIncreasingPair ((· ≥ ·) : Nat → Nat �
   exact Nat.not_lt.mpr ge lt
 theorem ferrers : Ferrers ((· ≥ ·) : Nat → Nat → Prop) := by intros; grind
 theorem semitransitive : Semitransitive ((· ≥ ·) : Nat → Nat → Prop) := by intros; grind
+theorem difunctional : ¬ Difunctional ((· ≥ ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 0 1 1) (by decide)
+
+theorem set_like : Endorelation.SetLike ((· ≥ ·) : Nat → Nat → Prop) := Endorelation.setLike _
 
 -- Not proved here, though the rules may settle it: well-founded, left-total, right-total, dense
 

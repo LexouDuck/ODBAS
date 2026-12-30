@@ -55,6 +55,23 @@ theorem ferrers : ¬ Ferrers ((· ≠ ·) : Nat → Nat → Prop) :=
 theorem semitransitive : ¬ Semitransitive ((· ≠ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 1 0 0) (by decide)
 
+theorem left_total : Endorelation.LeftTotal ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun a => ⟨a + 1, by omega⟩
+
+theorem right_total : Endorelation.RightTotal ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun a => ⟨a + 1, by omega⟩
+
+theorem downward_directed : Endorelation.DownwardDirected ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun a b => ⟨a + b + 1, by omega, by omega⟩
+
+theorem upward_directed : Endorelation.UpwardDirected ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun a b => ⟨a + b + 1, by omega, by omega⟩
+
+theorem dense : Endorelation.Dense ((· ≠ ·) : Nat → Nat → Prop) :=
+  fun a b _ => ⟨a + b + 1, by omega, by omega⟩
+
+theorem set_like : Endorelation.SetLike ((· ≠ ·) : Nat → Nat → Prop) := Endorelation.setLike _
+
 -- Not proved here, though the rules may settle it: well-founded, left-total, right-total, downward-directed, dense, has-increasing-pair, subsets-have-least
 
 end endorelation.nat.ne

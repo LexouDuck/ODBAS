@@ -47,4 +47,18 @@ theorem rightAbsorbant (z : ℕ) (hz : z < n) (h : ∀ a < n, f a z = z) :
     RightAbsorbant (lift f : ZMod n → ZMod n → ZMod n) :=
   ⟨(z : ZMod n), fun a => by simp [lift, ZMod.val_cast_of_lt hz, h _ a.val_lt]⟩
 
+theorem one_val (h : 1 < n) : (1 : ZMod n).val = 1 := by
+  have := ZMod.val_cast_of_lt h; rwa [Nat.cast_one] at this
+theorem gcd_absorbant : Absorbant (lift Nat.gcd : ZMod n → ZMod n → ZMod n) := by
+  rcases Nat.lt_or_ge 1 n with h | h
+  · exact ⟨1, fun a => by simp [lift, one_val h]⟩
+  · obtain rfl : n = 1 := le_antisymm h (NeZero.pos n)
+    exact ⟨0, fun a => ⟨Subsingleton.elim _ _, Subsingleton.elim _ _⟩⟩
+theorem lcm_unital : Unital (lift Nat.lcm : ZMod n → ZMod n → ZMod n) := by
+  rcases Nat.lt_or_ge 1 n with h | h
+  · refine ⟨1, fun a => by simp [lift, one_val h], fun y hy => ?_⟩
+    simpa [lift, one_val h] using (hy 1).2
+  · obtain rfl : n = 1 := le_antisymm h (NeZero.pos n)
+    exact ⟨0, fun a => ⟨Subsingleton.elim _ _, Subsingleton.elim _ _⟩, fun y _ => Subsingleton.elim _ _⟩
+
 end Odbas.Residues

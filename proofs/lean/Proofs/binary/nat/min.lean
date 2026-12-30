@@ -43,6 +43,8 @@ theorem left_divisible : ¬ LeftDivisible Nat.min :=
 theorem left_zero : ¬ LeftZero Nat.min := fun h => absurd (h 1 0) (by decide)
 theorem right_zero : ¬ RightZero Nat.min := fun h => absurd (h 0 1) (by decide)
 theorem conservative : Conservative Nat.min := by intros; grind
+theorem central : ¬ Central Nat.min := fun h => absurd (h 0 1 0) (by decide)
+theorem moufang : Moufang Nat.min := by intros; grind
 
 -- Not proved here, though the rules may settle it: unital, right-unital, inversible, right-inversible, left-absorbant, right-absorbant, right-divisible
 

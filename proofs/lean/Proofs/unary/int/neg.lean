@@ -1,4 +1,7 @@
+import Mathlib.Topology.Instances.Int
+import Mathlib.Topology.Order.Basic
 import Odbas
+import Odbas.Analysis
 
 /-! (ℤ, −…) -/
 
@@ -20,6 +23,12 @@ theorem strictly_decreasing : StrictlyDecreasing Int.neg := by intros; grind
 
 theorem has_fixed_point : HasFixedPoint Int.neg := ⟨0, rfl⟩
 theorem constant : ¬ Constant Int.neg := fun h => absurd (h 0 1) (by decide)
+
+theorem additive : Unary.Additive Int.neg := fun _ _ => Int.neg_add
+
+theorem multiplicative : ¬ Unary.Multiplicative Int.neg := fun h => absurd (h 1 1) (by decide)
+
+theorem continuous : Unary.Continuous Int.neg := continuous_of_discreteTopology
 
 -- Not proved here, though the rules may settle it: surjective
 

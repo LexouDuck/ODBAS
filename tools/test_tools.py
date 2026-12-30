@@ -84,6 +84,14 @@ class Data(unittest.TestCase):
 		with self.assertRaises(DataError):
 			catalogue.add_algebra(c, "pair/s/f-g", {}, "test")
 
+	def test_see_also_goes_both_ways(self):
+		c = small(PROPERTIES, [])
+		c.structures.update(t={}, u={})
+		links = catalogue.see_also(c, {"structures": [["s", "t"], ["u", "s", "t"]]})["structures"]
+		self.assertEqual(links, {"s": ["t", "u"], "t": ["s", "u"], "u": ["s", "t"]})
+		with self.assertRaises(DataError):
+			catalogue.see_also(c, {"structures": [["s", "nonsense"]]})
+
 	def test_rule_names(self):
 		self.assertEqual(catalogue.rule_name("2.commutative & !left-x => y"), "second_commutative_and_not_left_x_imp_y")
 
@@ -94,15 +102,15 @@ class Definitions(unittest.TestCase):
 		self.assertEqual(say("(a ○ b) ○ c = a ○ (b ○ c)"), "a, b, c")
 		self.assertEqual(say("∃!(e ∈ S), ∀(a ∈ S), a ○ e = a"), "")
 		self.assertEqual(say("∃(n ∈ ℕ), aⁿ = e", where={"e": "neutral"}), "a")
-		self.assertEqual(say("lim[x→a] f(x) = f(a)"), "a")
+		self.assertEqual(say("lim_{x→a} f(x) = f(a)"), "a")
 		self.assertEqual(say("reflexive ∧ transitive"), "")
 
 	def test_as_many_variables_as_in_lean(self):
 		"""The definitions in ordinary notation must not lose a quantifier."""
 		c = catalogue.load()
-		for key, language, source, _ in build_db.formal_definitions(c):
+		for key, language, source, _, partial in build_db.formal_definitions(c):
 			entry = c.properties[key]
-			if language == "lean" and "all_of" not in entry and "any_of" not in entry and not {"variables", "where"} & entry.keys():
+			if language == "lean" and not partial and "all_of" not in entry and "any_of" not in entry and not {"variables", "where"} & entry.keys():
 				first = re.search(r":=\s*∀ ([a-z ]+),", source)
 				expected = len(first[1].split()) if first else 0
 				found = catalogue.variables(entry)

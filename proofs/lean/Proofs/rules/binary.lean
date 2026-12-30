@@ -348,4 +348,155 @@ theorem commutative_and_right_divisible_imp_left_divisible :
   have ⟨x, h, u⟩ := d a b
   exact ⟨x, (c x a).trans h, fun y hy => u y ((c a y).trans hy)⟩
 
+theorem associative_imp_power_associative :
+    Associative op → PowerAssociative op := by
+  intro h a m n
+  induction n with
+  | zero => rfl
+  | succ n ih => exact (h _ _ _).symm.trans (congrArg (op · a) ih)
+
+theorem associative_imp_moufang :
+    Associative op → Moufang op := by
+  intro h a b c
+  rw [h, h]
+
+theorem idempotent_imp_power_associative :
+    Idempotent op → PowerAssociative op := by
+  intro h a m n
+  have p : ∀ k, power op a k = a := fun k => by
+    induction k with
+    | zero => rfl
+    | succ k ih => exact (congrArg (op · a) ih).trans (h a)
+  rw [p, p, p, h]
+
+theorem unital_and_unipotent_imp_power_associative :
+    Unital op → Unipotent op → PowerAssociative op := by
+  intro ⟨e, n, _⟩ u a m k
+  have ee : op e e = e := (n e).1
+  have aa : op a a = e := (u a e).trans ee
+  -- the powers are a, e, a, e…
+  have two : ∀ k, power op a (k + 2) = power op a k := fun k => by
+    induction k with
+    | zero => exact (congrArg (op · a) aa).trans (n a).2
+    | succ k ih => exact congrArg (op · a) ih
+  have p : ∀ k, (k % 2 = 0 → power op a k = a) ∧ (k % 2 = 1 → power op a k = e) := fun k => by
+    induction k using Nat.strongRecOn with
+    | ind k ih =>
+      match k with
+      | 0 => exact ⟨fun _ => rfl, fun h => absurd h (by decide)⟩
+      | 1 => exact ⟨fun h => absurd h (by decide), fun _ => aa⟩
+      | k + 2 =>
+        rw [two]
+        exact ⟨fun h => (ih k (by omega)).1 (by omega), fun h => (ih k (by omega)).2 (by omega)⟩
+  rcases Nat.mod_two_eq_zero_or_one m with hm | hm <;> rcases Nat.mod_two_eq_zero_or_one k with hk | hk
+  · rw [(p m).1 hm, (p k).1 hk, (p _).2 (by omega), aa]
+  · rw [(p m).1 hm, (p k).2 hk, (p _).1 (by omega), (n a).1]
+  · rw [(p m).2 hm, (p k).1 hk, (p _).1 (by omega), (n a).2]
+  · rw [(p m).2 hm, (p k).2 hk, (p _).2 (by omega), ee]
+
+theorem unital_and_moufang_imp_left_alternative :
+    Unital op → Moufang op → LeftAlternative op := by
+  intro ⟨e, n, _⟩ m a b
+  have := m a e b
+  rw [(n a).1, (n _).2] at this; exact this.symm
+
+theorem unital_and_moufang_imp_flexible :
+    Unital op → Moufang op → Flexible op := by
+  intro ⟨e, n, _⟩ m a b
+  have := m a b e
+  rw [(n a).1, (n _).1] at this; exact this.symm
+
+theorem unar_imp_associative :
+    Unar op → Associative op := by
+  intro ⟨l, r⟩ a b c
+  exact (r c (op a b) a).trans (l a c (op b c))
+
+theorem unar_imp_commutative :
+    Unar op → Commutative op := by
+  intro ⟨l, r⟩ a b
+  exact (l a b a).trans (r a a b)
+
+theorem unar_imp_unipotent :
+    Unar op → Unipotent op := by
+  intro ⟨l, r⟩ a b
+  exact (l a a b).trans (r b a b)
+
+theorem associative_and_inversible_imp_uniquely_regular :
+    Associative op → Inversible op → UniquelyRegular op := by
+  intro h ⟨e, n, i⟩ a
+  obtain ⟨b, ab, ba⟩ := i a
+  refine ⟨b, ⟨by rw [ab]; exact (n a).2, by rw [ba]; exact (n b).2⟩, fun y ⟨h1, _⟩ => ?_⟩
+  -- y = b (a y a) b = b a b
+  have h2 : op b (op (op (op a y) a) b) = op b (op a b) := by rw [h1]
+  rw [h (op a y) a b, ab, (n _).1, ← h b a y, ba, (n y).2, (n b).1] at h2
+  exact h2
+
+theorem uniquely_regular_imp_regular :
+    UniquelyRegular op → Regular op := by
+  intro h a
+  have ⟨x, hx, _⟩ := h a
+  exact ⟨x, hx.1⟩
+
+theorem idempotent_imp_regular :
+    Idempotent op → Regular op := by
+  intro h a
+  exact ⟨a, by rw [h, h]⟩
+
+theorem associative_and_commutative_and_regular_imp_uniquely_regular :
+    Associative op → Commutative op → Regular op → UniquelyRegular op := by
+  intro h c r a
+  obtain ⟨x, hx⟩ := r a
+  haveI : Std.Associative op := ⟨h⟩
+  haveI : Std.Commutative op := ⟨c⟩
+  have e1 : op (op a (op (op x a) x)) a = a := by
+    rw [show op (op a (op (op x a) x)) a = op (op (op (op a x) a) x) a by ac_rfl, hx, hx]
+  have e2 : op (op (op (op x a) x) a) (op (op x a) x) = op (op x a) x := by
+    rw [show op (op (op (op x a) x) a) (op (op x a) x)
+      = op (op x (op (op (op (op a x) a) x) a)) x by ac_rfl, hx, hx]
+  refine ⟨op (op x a) x, ⟨e1, e2⟩, fun y ⟨h1, h2⟩ => ?_⟩
+  -- both are x a y
+  calc y = op (op y a) y := h2.symm
+    _ = op (op y (op (op a x) a)) y := by rw [hx]
+    _ = op (op (op y a) y) (op a x) := by ac_rfl
+    _ = op x (op a y) := by rw [h2]; ac_rfl
+    _ = op x (op (op (op a x) a) y) := by rw [hx]
+    _ = op (op x (op (op a y) a)) x := by ac_rfl
+    _ = op (op x a) x := by rw [h1]
+
+theorem central_and_left_unital_imp_unar :
+    Central op → LeftUnital op → Unar op := by
+  intro h ⟨e, n, _⟩
+  have all : ∀ c, c = e := fun c => by have := h e e c; rwa [n e, n c, n c] at this
+  exact ⟨fun a b c => by rw [all b, all c], fun a b c => by rw [all b, all c]⟩
+
+theorem central_and_right_unital_imp_unar :
+    Central op → RightUnital op → Unar op := by
+  intro h ⟨e, n, _⟩
+  have all : ∀ a, a = e := fun a => by have := h a e e; rwa [n a, n e, n a] at this
+  exact ⟨fun a b c => by rw [all b, all c], fun a b c => by rw [all b, all c]⟩
+
+theorem commutative_and_central_imp_unar :
+    Commutative op → Central op → Unar op := by
+  intro k h
+  -- (b a) (a b) is a, and (a b) (b a) is b
+  have all : ∀ a b, a = b := fun a b => (h b a b).symm.trans ((k _ _).trans (h a b a))
+  exact ⟨fun a b c => by rw [all b c], fun a b c => by rw [all b c]⟩
+
+theorem central_and_left_absorbant_imp_unar :
+    Central op → LeftAbsorbant op → Unar op := by
+  intro h ⟨z, n⟩
+  have all : ∀ b, b = z := fun b => by have := h z b z; rw [n, n] at this; exact this.symm
+  exact ⟨fun a b c => by rw [all b, all c], fun a b c => by rw [all b, all c]⟩
+
+theorem central_and_right_absorbant_imp_unar :
+    Central op → RightAbsorbant op → Unar op := by
+  intro h ⟨z, n⟩
+  have all : ∀ b, b = z := fun b => by have := h z b z; rw [n, n] at this; exact this.symm
+  exact ⟨fun a b c => by rw [all b, all c], fun a b c => by rw [all b, all c]⟩
+
+theorem commutative_and_idempotent_imp_jordan_identity :
+    Commutative op → Idempotent op → JordanIdentity op := by
+  intro c i a b
+  rw [i, c (op a b) a, c a b]
+
 end rules.binary

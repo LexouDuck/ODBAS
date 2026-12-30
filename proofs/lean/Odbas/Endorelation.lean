@@ -36,6 +36,8 @@ abbrev RightUnique : Prop := ∀ a b c, R a b → R a c → b = c
 abbrev LeftEuclidean : Prop := ∀ a b c, R b a → R c a → R b c
 abbrev RightEuclidean : Prop := ∀ a b c, R a b → R a c → R b c
 abbrev DownwardDirected : Prop := ∀ a b, ∃ x, R x a ∧ R x b
+abbrev UpwardDirected : Prop := ∀ a b, ∃ x, R a x ∧ R b x
+abbrev Difunctional : Prop := ∀ a b c d, R a b → R c b → R c d → R a d
 abbrev Dense : Prop := ∀ a b, R a b → ∃ x, R a x ∧ R x b
 abbrev Complete : Prop := ∀ a b, a ≠ b → R a b ∨ R b a
 abbrev Comparable : Prop := ∀ a b, R a b ∨ R b a
@@ -46,6 +48,15 @@ abbrev Trichotomous : Prop := ∀ a b,
 abbrev Ferrers : Prop := ∀ a b c d, R a b → R c d → R a d ∨ R c b
 abbrev Semitransitive : Prop := ∀ a b c d, R a b → R b c → R a d ∨ R d c
 abbrev HasIncreasingPair : Prop := ∀ x : Nat → S, ∃ i j, i < j ∧ R (x i) (x j)
+/-- Whatever operation is applied to elements which are related one by one. -/
+abbrev Compatible : Prop := ∀ (n : Nat) (μ : (Fin n → S) → S) (x y : Fin n → S),
+  (∀ i, R (x i) (y i)) → R (μ x) (μ y)
+/-- What is related to `a` can be numbered by the elements of a set: in Lean, `Type` holds the sets,
+and proper classes such as that of all sets are in `Type 1`. -/
+abbrev SetLike : Prop :=
+  ∀ a, ∃ (T : Type) (f : {x // R x a} → T), ∀ x y, f x = f y → x = y
+/-- This always holds on a set. -/
+theorem setLike {S : Type} (R : S → S → Prop) : SetLike R := fun _ => ⟨_, id, fun _ _ h => h⟩
 abbrev HasLeast : Prop := ∃ m, ∀ a, R m a
 abbrev HasGreatest : Prop := ∃ m, ∀ a, R a m
 abbrev SubsetsHaveLeast : Prop :=
@@ -77,5 +88,15 @@ abbrev WellOrder : Prop := TotalOrder R ∧ SubsetsHaveLeast R
 abbrev WellQuasiOrder : Prop := Preorder R ∧ HasIncreasingPair R
 abbrev WellPartialOrder : Prop := PartialOrder R ∧ HasIncreasingPair R
 abbrev Prewellordering : Prop := WeakOrder R ∧ SubsetsHaveLeast R
+
+/-! Two properties that were listed twice, under other names and written otherwise. -/
+
+/-- "orderable" is asymmetric: P ⇒ ¬Q says that P and Q are not both true. -/
+example : Asymmetric R ↔ ∀ a b, ¬ (R a b ∧ R b a) :=
+  ⟨fun h a b ⟨ab, ba⟩ => h a b ab ba, fun h a b ab ba => h a b ⟨ab, ba⟩⟩
+/-- "pseudo-antisymmetry" is complete: each statement is the contrapositive of the other. -/
+example : Complete R ↔ ∀ a b, ¬ (R a b ∨ R b a) → a = b :=
+  ⟨fun h a b n => Classical.byContradiction fun e => n (h a b e),
+    fun h a b e => Classical.byContradiction fun n => e (h a b n)⟩
 
 end Odbas.Endorelation

@@ -119,4 +119,21 @@ theorem has_least : ¬ Endorelation.HasLeast (fun a b : ZFSet.{0} => ¬ a ⊇ b)
 theorem has_greatest : ¬ Endorelation.HasGreatest (fun a b : ZFSet.{0} => ¬ a ⊇ b) :=
   fun ⟨m, h⟩ => h m subset_rfl
 
+theorem difunctional : ¬ Endorelation.Difunctional (fun a b : ZFSet.{0} => ¬ a ⊇ b) :=
+  fun h => by
+  simpa using h (of true false false) (of false true false) (of false false false) (of true false false)
+
+theorem upward_directed : Endorelation.UpwardDirected (fun a b : ZFSet.{0} => ¬ a ⊇ b) :=
+  fun a b =>
+  ⟨{a ∪ b}, fun h => ZFSet.mem_irrefl _ (subset_union_left a b (h (ZFSet.mem_singleton.mpr rfl))),
+    fun h => ZFSet.mem_irrefl _ (subset_union_right a b (h (ZFSet.mem_singleton.mpr rfl)))⟩
+
+theorem set_like : ¬ Endorelation.SetLike (fun a b : ZFSet.{0} => ¬ a ⊇ b) :=
+  too_many (a := {∅}) (fun x => {{x}}) double_injective fun x h =>
+  empty_notMem x (h (ZFSet.mem_singleton.mpr rfl))
+
+theorem semitransitive : ¬ Endorelation.Semitransitive (fun a b : ZFSet.{0} => ¬ a ⊇ b) :=
+  fun h => by
+  simpa using h (of true false false) (of false true false) (of true false false) (of true false false)
+
 end endorelation.set.not_superset

@@ -61,4 +61,11 @@ theorem left_zero : ¬ Binary.LeftZero ((· + ·) : Quaternion ℝ → Quaternio
 theorem right_zero : ¬ Binary.RightZero ((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   fun h => absurd (h 1) (by norm_num)
 
+theorem periodic : ¬ Binary.Periodic ((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  Generic.add_not_periodic (x := 1) fun n h =>
+  absurd (congrArg QuaternionAlgebra.re h) (by simpa using Nat.cast_add_one_ne_zero n)
+
+theorem central : ¬ Binary.Central ((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  fun h => absurd (h 0 0 1) (by norm_num)
+
 end binary.quaternion.add

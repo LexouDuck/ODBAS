@@ -29,6 +29,11 @@ theorem le_not_hasLeast [NoMinOrder L] : ¬ HasLeast ((· ≤ ·) : L → L → 
 theorem le_not_hasGreatest [NoMaxOrder L] : ¬ HasGreatest ((· ≤ ·) : L → L → Prop) := fun ⟨m, h⟩ =>
   have ⟨a, l⟩ := exists_gt m
   l.not_ge (h a)
+theorem le_not_hasIncreasingPair [NoMinOrder L] [Nonempty L] :
+    ¬ HasIncreasingPair ((· ≤ ·) : L → L → Prop) := fun h => by
+  obtain ⟨f, hf⟩ := Nat.exists_strictAnti L
+  obtain ⟨i, j, l, r⟩ := h f
+  exact absurd (hf l) (not_lt.mpr r)
 theorem le_not_subsetsHaveLeast [NoMinOrder L] : ¬ SubsetsHaveLeast ((· ≤ ·) : L → L → Prop) :=
   fun h =>
     have ⟨m, _, l⟩ := h (fun _ => True) ⟨Classical.arbitrary L, trivial⟩
@@ -79,6 +84,10 @@ theorem mul_archimedean {R : Type*} [Ring R] [LinearOrder R] [IsStrictOrderedRin
   exact h.le.trans (pow_le_pow_right₀ p k.le_succ)
 
 /-! The same for the numbers above 0, which are a group for the multiplication. -/
+instance : NoMinOrder {x : K // 0 < x} :=
+  ⟨fun ⟨x, h⟩ => ⟨⟨x / 2, half_pos h⟩, half_lt_self h⟩⟩
+instance : NoMaxOrder {x : K // 0 < x} :=
+  ⟨fun ⟨x, h⟩ => ⟨⟨x + 1, add_pos h one_pos⟩, lt_add_one x⟩⟩
 theorem positive_not_positivelyOrdered :
     ¬ PositivelyOrdered ((· * ·) : {x : K // 0 < x} → _ → _) (· ≤ ·) := fun h => by
   have : (1 : K) ≤ 1 * (1 / 2) := (h ⟨1, one_pos⟩ ⟨1 / 2, by norm_num⟩).1

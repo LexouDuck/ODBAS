@@ -21,8 +21,10 @@ function matching(kind: Kind, conditions: Condition[], sure: boolean): [string, 
 	});
 	const doubt = `(SELECT count(*) FROM assertion x JOIN property p ON p.id = x.property_id WHERE x.algebra_id = a.id
 		AND p.slug IN (${conditions.map(() => "?").join()}) AND x.evidence IN ('claimed', 'inferred'))`;
-	return [`SELECT a.id, a.slug, a.symbol, a.kind, CASE WHEN ${doubt} THEN 'claimed' ELSE 'proved' END AS evidence
-		FROM algebra a WHERE a.kind = ?${tests.join("")} ORDER BY a.id`, [...conditions.map((c) => c.slug), ...parameters]];
+	return [`SELECT a.id, a.slug, a.symbol, a.kind, s.name AS structure,
+		(SELECT group_concat(o.name, ' and ') FROM algebra_operation ao JOIN operation o ON o.id = ao.operation_id WHERE ao.algebra_id = a.id) AS operations,
+		CASE WHEN ${doubt} THEN 'claimed' ELSE 'proved' END AS evidence
+		FROM algebra a JOIN structure s ON s.id = a.structure_id WHERE a.kind = ?${tests.join("")} ORDER BY a.id`, [...conditions.map((c) => c.slug), ...parameters]];
 }
 
 export function FindPage({ kind, search }: { kind: Kind; search: URLSearchParams }) {
@@ -30,7 +32,7 @@ export function FindPage({ kind, search }: { kind: Kind; search: URLSearchParams
 	const sure = search.get("proved") === "1";
 	const properties = useQuery<Property>(`SELECT p.id, p.slug, p.name, p.kind, ${ALIASES} FROM property p WHERE p.kind = ? ORDER BY p.name`, [kind]);
 	const [sql, parameters] = matching(kind, conditions, sure);
-	const found = useQuery<Algebra & { evidence: Evidence }>(sql, parameters);
+	const found = useQuery<Algebra & { structure: string; operations: string; evidence: Evidence }>(sql, parameters);
 	if (!(kind in KINDS)) return <Missing what={`kind “${kind}”`} />;
 
 	const update = (next: Condition[], onlySure = sure) => replace(`find/${kind}`, {
@@ -69,9 +71,20 @@ export function FindPage({ kind, search }: { kind: Kind; search: URLSearchParams
 					: !found ? <Loading /> : (
 						<>
 							<p>{found.length === 0 ? "None is known to match. Some may match without anyone having recorded it." : `${found.length} known to match`}</p>
-							<ul className="algebras">
-								{found.map((a) => <li key={a.id} className={a.evidence}><AlgebraLink {...a} /></li>)}
-							</ul>
+							{found.length > 0 && (
+								<table className="list results">
+									<thead><tr><th scope="col" /><th scope="col">Structure</th><th scope="col">Operation</th></tr></thead>
+									<tbody>
+										{found.map((a) => (
+											<tr key={a.id} className={a.evidence}>
+												<td><AlgebraLink {...a} /></td>
+												<td>{a.structure}</td>
+												<td>{a.operations}</td>
+											</tr>
+										))}
+									</tbody>
+								</table>
+							)}
 							{found.some((a) => a.evidence === "claimed") && <p className="hint">Faded: relies on a claim without a checked proof.</p>}
 						</>
 					)}

@@ -17,4 +17,10 @@ theorem absorptive : ¬ Pair.Absorptive ((· + ·) : ℂ → ℂ → ℂ) (· - 
 theorem anticommutative : Pair.Anticommutative ((· + ·) : ℂ → ℂ → ℂ) (· - ·) :=
   Generic.sub_anticommutative
 
+theorem modular : ¬ Pair.Modular ((· + ·) : ℂ → ℂ → ℂ) (· - ·) :=
+  Generic.add_sub_not_modular (x := 1) (by norm_num)
+
+theorem no_zero_divisors : ¬ Pair.NoZeroDivisors ((· + ·) : ℂ → ℂ → ℂ) (· - ·) :=
+  Generic.add_sub_not_noZeroDivisors one_ne_zero
+
 end pair.complex.add_sub

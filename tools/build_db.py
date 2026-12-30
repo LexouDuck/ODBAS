@@ -18,8 +18,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-import drafts
-from catalogue import KINDS, ROOT, Catalogue, DataError, load, parse_literal, part, part_of, pascal, snake, variables
+from catalogue import KINDS, ROOT, Catalogue, DataError, load, makes_sense, parse_literal, part, part_of, pascal, read_toml, see_also, snake, variables
 
 BUILD = ROOT / "build"
 Fact = tuple[str, str]  # (algebra, property)
@@ -86,6 +85,8 @@ class Deduction:
 			for rule in by_kind[entry["kind"]]:
 				for clause in rule.clauses:
 					literals = [(about(p), v) for p, v in clause]
+					if not all(makes_sense(catalogue, *fact) for fact, _ in literals):
+						continue
 					for fact, _ in literals:
 						self.using[fact].append(len(self.clauses))
 					self.clauses.append((rule, algebra, literals))
@@ -208,8 +209,9 @@ def read_written(catalogue: Catalogue) -> list[dict]:
 	return proofs
 
 
-def formal_definitions(catalogue: Catalogue) -> list[tuple[str, str, str, str]]:
-	"""(property, language, source, path), cut out of the shared definition files."""
+def formal_definitions(catalogue: Catalogue) -> list[tuple[str, str, str, str, bool]]:
+	"""(property, language, source, path, partial), cut out of the shared definition files.
+	`partial` tells the ones for operations that are not defined everywhere."""
 	patterns = {
 		"lean": (r"((?:/--(?:(?!-/).)*-/\n)?^abbrev {name}\b.*?)(?=\n\n|\nabbrev|\n/--|\Z)", "proofs/lean/Odbas/{kind}.lean"),
 		"rocq": (r"(^Definition {name}\b.*?\.)$", "proofs/rocq/{kind}.v"),
@@ -217,12 +219,20 @@ def formal_definitions(catalogue: Catalogue) -> list[tuple[str, str, str, str]]:
 	found = []
 	for key in catalogue.properties:
 		kind, prop = key.split("/")
-		for language, (pattern, path) in patterns.items():
-			file = ROOT / path.format(kind=pascal(kind))
+		names = [(language, pascal(kind), False) for language in patterns]
+		if kind == "binary":
+			names.append(("lean", "Partial", True))
+		if kind == "unary":
+			names.append(("lean", "Analysis", False))
+		for language, name, partial in names:
+			pattern, path = patterns[language]
+			path = path.format(kind=name)
+			file = ROOT / path
 			if file.exists():
 				match = re.search(pattern.format(name=pascal(prop)), file.read_text(encoding="utf-8"), re.M | re.S)
 				if match:
-					found.append((key, language, re.sub(r"^  ", "", match[1], flags=re.M) if language == "agda" else match[1], path.format(kind=pascal(kind))))
+					source = re.sub(r"^  ", "", match[1], flags=re.M) if language == "agda" else match[1]
+					found.append((key, language, source, path, partial))
 	return found
 
 
@@ -277,6 +287,11 @@ def build(target: Path) -> None:
 	for fact, claim in claims.items():
 		if fact not in assertions:
 			assertions[fact] = (claim.status, "claimed", claim.detail)
+	for algebra, entry in catalogue.algebras.items():
+		for key in catalogue.properties:
+			kind, prop = key.split("/")
+			if kind == entry["kind"] and not makes_sense(catalogue, algebra, prop):
+				assertions[(algebra, prop)] = ("not-applicable", "claimed", None)
 
 	target.parent.mkdir(parents=True, exist_ok=True)
 	target.unlink(missing_ok=True)
@@ -311,6 +326,11 @@ def build(target: Path) -> None:
 			"requires": " & ".join(entry.get("requires", [])),
 			**common(entry, "name", "description", "definition", "wikipedia", "mathworld", "note")})
 		aliases("property_id", number, entry)
+	links = see_also(catalogue, read_toml("see_also.toml"))
+	for kind, name, numbers in (("structure", "structures", structure_id), ("operation", "operations", operation_id), ("property", "properties", property_id)):
+		for key, others in links[name].items():
+			for position, other in enumerate(others, 1):
+				insert("see_also", {"type": kind, "id": numbers[key], "position": position, "other_id": numbers[other]})
 	order = {kind: i for i, kind in enumerate(KINDS)}
 	ranked = sorted(catalogue.algebras, key=lambda k: (order[k.split("/")[0]], structure_id[k.split("/")[1]]))
 	for number, key in enumerate(ranked, 1):
@@ -325,8 +345,8 @@ def build(target: Path) -> None:
 		for language in ("lean", "rocq", "agda"):
 			if language in entry:
 				insert("algebra_expression", {"algebra_id": number, "language": language, "expression": entry[language]})
-	for key, language, source, path in formal_definitions(catalogue):
-		insert("property_definition", {"property_id": property_id[key], "language": language, "source": source, "path": path})
+	for key, language, source, path, partial in formal_definitions(catalogue):
+		insert("property_definition", {"property_id": property_id[key], "language": language, "source": source, "path": path, "partial": int(partial)})
 	for rule in rules:
 		proof = rule.proof or {}
 		insert("rule", {"id": rule.id, "kind": rule.kind, "origin": rule.origin, "text": rule.text, **common(proof, "path", "line", "source")})
@@ -349,13 +369,10 @@ def build(target: Path) -> None:
 			b, q = ids(premise)
 			insert("derivation_premise", {"algebra_id": a, "property_id": p, "premise_algebra_id": b, "premise_property_id": q})
 
-	found, lost = drafts.find(catalogue, ROOT / "proofs" / "drafts")
-	unchecked = [{"algebra": key, "property": prop, "language": "lean", "state": "draft", "path": path.relative_to(ROOT).as_posix(),
-		"source": path.read_text(encoding="utf-8").rstrip()} for key, prop, path in found]
 	dates = commit_dates()
 	lines: dict[str, list[str]] = {}
 	numbers = {}
-	proofs = sorted([*checked, *written, *unchecked], key=lambda p: ids((p["algebra"], p["property"])))
+	proofs = sorted([*checked, *written], key=lambda p: ids((p["algebra"], p["property"])))
 	for number, proof in enumerate(proofs, 1):
 		a, p = ids((proof["algebra"], proof["property"]))
 		created, updated = dates.get(proof["path"], (None, None))
@@ -378,7 +395,7 @@ def build(target: Path) -> None:
 	possible = sum(1 for a in catalogue.algebras for p in catalogue.properties if p.split("/")[0] == a.split("/")[0])
 	evidence = Counter(e for _, e, _ in assertions.values())
 	counts = {"structures": len(structure_id), "operations": len(operation_id), "properties": len(property_id), "algebras": len(algebra_id),
-		"assertions": len(assertions), "questions": possible, "drafts": len(unchecked),
+		"assertions": len(assertions), "questions": possible,
 		**{name: evidence[name] for name in ("proved", "derived", "claimed", "inferred")}}
 	for key, value in {"commit": git("rev-parse", "HEAD").strip(), **counts}.items():
 		db.execute("INSERT INTO meta VALUES (?, ?)", (key, str(value)))
@@ -398,11 +415,11 @@ def build(target: Path) -> None:
 		print(f"warning: no checked {', '.join(sorted(missing))} proofs; run `make proofs` first. TODO.md is left as it was.", file=sys.stderr)
 	else:
 		conflicts.sort(key=lambda c: (c[1], ids(c[0])))
-		(ROOT / "TODO.md").write_text(todo_list(catalogue, conflicts, lost), encoding="utf-8")
+		(ROOT / "TODO.md").write_text(todo_list(catalogue, conflicts), encoding="utf-8")
 	print(f"{len(conflicts)} cells to correct" + (": see TODO.md" if conflicts and not missing else ""))
 
 
-def todo_list(catalogue: Catalogue, conflicts: list, lost: list[Path]) -> str:
+def todo_list(catalogue: Catalogue, conflicts: list) -> str:
 	lines = ["# To do", "", "What is wrong or doubtful in the data. This file is written by `make db`: do not edit it, but what it is about.", ""]
 
 	def table(title: str, about: str, head: list[str], rows: list[list[str]]) -> None:
@@ -418,8 +435,6 @@ def todo_list(catalogue: Catalogue, conflicts: list, lost: list[Path]) -> str:
 	for file, entries in (("structures", catalogue.structures), ("operations", catalogue.operations), ("properties", catalogue.properties)):
 		table(f"To confirm: {file}", f"The `todo` fields of `data/{file}.toml`.", ["Entry", "", "Question"],
 			[[f"`{key}`", entry.get("symbol", entry["name"]), entry["todo"]] for key, entry in entries.items() if "todo" in entry])
-	if lost:
-		lines.extend(["## Drafts that fit no algebra and property", "", *(f"- `{p.relative_to(ROOT)}`" for p in lost), ""])
 	return "\n".join(lines)
 
 

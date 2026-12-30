@@ -11,7 +11,9 @@
 #   note               free text.
 #
 # Never point a partial operation at a totalised one (Nat.sub, Int.div…): the proofs
-# would be about a different operation.
+# would be about a different operation. For an operation that is not defined everywhere:
+#   partial = true     `lean` is then a function that takes a, b and c, and says that a ○ b is
+#                      defined and equal to c. Its properties are those of Odbas/Partial.lean.
 
 ["endorelation/empty/empty"]
 lean = "Odbas.Empty.rel"
@@ -325,9 +327,11 @@ operations = ["add", "mul"]
 lean = "((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) (· * ·)"
 
 ["pair/octonion/add-mul"]
+lean = "((· + ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) (· * ·)"
 operations = ["add", "mul"]
 
 ["pair/sedenion/add-mul"]
+lean = "((· + ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) (· * ·)"
 operations = ["add", "mul"]
 
 ["pair/fp/add-mul"]
@@ -382,16 +386,16 @@ lean = "((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ)"
 lean = "((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ)"
 
 ["binary/octonion/add"]
-lean = "((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ))"
+lean = "((· + ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion)"
 
 ["binary/octonion/sub"]
-lean = "((· - ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ))"
+lean = "((· - ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion)"
 
 ["binary/sedenion/add"]
-lean = "((· + ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ))"
+lean = "((· + ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion)"
 
 ["binary/sedenion/sub"]
-lean = "((· - ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ))"
+lean = "((· - ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion)"
 
 ["binary/zmod/add"]
 lean = "((· + ·) : ZMod n → ZMod n → ZMod n)"
@@ -549,6 +553,8 @@ lean = "(Odbas.Residues.lift Nat.lcm : ZMod n → ZMod n → ZMod n)"
 note = "ℤ/nℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, n−1. The result can be larger than n−1, and is reduced modulo n again."
 
 ["binary/zmod/mod"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod n) = c : ZMod n → ZMod n → ZMod n → Prop)"
 note = "Computed in ℕ, on the remainders 0, …, n−1. It is not defined when b is 0."
 
 ["binary/fp/min"]
@@ -568,6 +574,8 @@ lean = "(Odbas.Residues.lift Nat.lcm : ZMod p → ZMod p → ZMod p)"
 note = "ℤ/pℤ has no order or gcd of its own, so this is computed in ℕ, on the remainders 0, …, p−1. The result can be larger than p−1, and is reduced modulo p again."
 
 ["binary/fp/mod"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop)"
 note = "Computed in ℕ, on the remainders 0, …, p−1. It is not defined when b is 0."
 
 ["binary/rat-nonzero/mul"]
@@ -768,3 +776,386 @@ cayley_table = [
 	"T F T F F",
 	"F T F T F",
 ]
+
+# Vectors, matrices and tensors. ⊙ multiplies the entries one by one.
+
+["binary/vector/oplus"]
+lean = "((· + ·) : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))"
+
+["binary/vector/hadamard"]
+lean = "((· * ·) : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))"
+
+["pair/vector/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (· * ·)"
+
+["binary/tensor-3/oplus"]
+lean = "((· + ·) : (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ))"
+
+["binary/tensor-3/hadamard"]
+lean = "((· * ·) : (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ))"
+
+["pair/tensor-3/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ)) (· * ·)"
+
+["binary/tensor-n/oplus"]
+lean = "((· + ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ))"
+
+["binary/tensor-n/hadamard"]
+lean = "((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ))"
+
+["pair/tensor-n/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) (· * ·)"
+
+["binary/matrix/oplus"]
+lean = "((· + ·) : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ)"
+
+["binary/matrix/hadamard"]
+lean = "(Odbas.Matrices.hadamard : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ)"
+
+["pair/matrix/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ) (Odbas.Matrices.hadamard : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ)"
+
+["binary/square-matrix/oplus"]
+lean = "((· + ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ)"
+
+["binary/square-matrix/otimes"]
+lean = "((· * ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ)"
+
+["pair/square-matrix/oplus-otimes"]
+operations = ["oplus", "otimes"]
+lean = "((· + ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) (· * ·)"
+
+["binary/square-matrix/hadamard"]
+lean = "(Odbas.Matrices.hadamard : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ)"
+
+["pair/square-matrix/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) (Odbas.Matrices.hadamard : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ)"
+
+# The lines of three planes, by the product of two of them: see proofs/lean/Odbas/Lines.lean.
+
+["endorelation/plane/parallel"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Parallel : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop)"
+
+["endorelation/plane/not-parallel"]
+lean = "(Odbas.Undirected.rel Odbas.Line.NotParallel : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop)"
+
+["endorelation/plane/perpendicular"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Perpendicular : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop)"
+
+["endorelation/plane/oblique"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop)"
+
+["endorelation/plane-oriented/parallel"]
+lean = "(Odbas.Line.Parallel : Odbas.Line 0 → Odbas.Line 0 → Prop)"
+
+["endorelation/plane-oriented/not-parallel"]
+lean = "(Odbas.Line.NotParallel : Odbas.Line 0 → Odbas.Line 0 → Prop)"
+
+["endorelation/plane-oriented/perpendicular"]
+lean = "(Odbas.Line.Perpendicular : Odbas.Line 0 → Odbas.Line 0 → Prop)"
+
+["endorelation/plane-oriented/acute"]
+lean = "(Odbas.Line.Acute : Odbas.Line 0 → Odbas.Line 0 → Prop)"
+
+["endorelation/plane-oriented/obtuse"]
+lean = "(Odbas.Line.Obtuse : Odbas.Line 0 → Odbas.Line 0 → Prop)"
+
+["endorelation/plane-elliptic/parallel"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Parallel : Odbas.Undirected 1 → Odbas.Undirected 1 → Prop)"
+
+["endorelation/plane-elliptic/not-parallel"]
+lean = "(Odbas.Undirected.rel Odbas.Line.NotParallel : Odbas.Undirected 1 → Odbas.Undirected 1 → Prop)"
+
+["endorelation/plane-elliptic/perpendicular"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Perpendicular : Odbas.Undirected 1 → Odbas.Undirected 1 → Prop)"
+
+["endorelation/plane-elliptic/oblique"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 1 → Odbas.Undirected 1 → Prop)"
+
+["endorelation/plane-elliptic-oriented/perpendicular"]
+lean = "(Odbas.Line.Perpendicular : Odbas.Line 1 → Odbas.Line 1 → Prop)"
+
+["endorelation/plane-elliptic-oriented/acute"]
+lean = "(Odbas.Line.Acute : Odbas.Line 1 → Odbas.Line 1 → Prop)"
+
+["endorelation/plane-elliptic-oriented/obtuse"]
+lean = "(Odbas.Line.Obtuse : Odbas.Line 1 → Odbas.Line 1 → Prop)"
+
+["endorelation/plane-hyperbolic/limiting-parallel"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Parallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop)"
+
+["endorelation/plane-hyperbolic/not-limiting-parallel"]
+lean = "(Odbas.Undirected.rel Odbas.Line.NotParallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop)"
+
+["endorelation/plane-hyperbolic/ultraparallel"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Ultraparallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop)"
+
+["endorelation/plane-hyperbolic/not-ultraparallel"]
+lean = "(Odbas.Undirected.rel Odbas.Line.NotUltraparallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop)"
+
+["endorelation/plane-hyperbolic/perpendicular"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Perpendicular : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop)"
+
+["endorelation/plane-hyperbolic/oblique"]
+lean = "(Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop)"
+
+["endorelation/plane-hyperbolic-oriented/limiting-parallel"]
+lean = "(Odbas.Line.Parallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop)"
+
+["endorelation/plane-hyperbolic-oriented/not-limiting-parallel"]
+lean = "(Odbas.Line.NotParallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop)"
+
+["endorelation/plane-hyperbolic-oriented/ultraparallel"]
+lean = "(Odbas.Line.Ultraparallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop)"
+
+["endorelation/plane-hyperbolic-oriented/not-ultraparallel"]
+lean = "(Odbas.Line.NotUltraparallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop)"
+
+# Operations that are not defined everywhere, by their results: see proofs/lean/Odbas/Partial.lean.
+
+["endorelation/plane-hyperbolic-oriented/perpendicular"]
+lean = "(Odbas.Line.Perpendicular : Odbas.Line (-1) → Odbas.Line (-1) → Prop)"
+
+["endorelation/plane-hyperbolic-oriented/acute"]
+lean = "(Odbas.Line.Acute : Odbas.Line (-1) → Odbas.Line (-1) → Prop)"
+
+["endorelation/plane-hyperbolic-oriented/obtuse"]
+lean = "(Odbas.Line.Obtuse : Odbas.Line (-1) → Odbas.Line (-1) → Prop)"
+
+["binary/rat/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a / b = c : ℚ → ℚ → ℚ → Prop)"
+
+["binary/real/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a / b = c : ℝ → ℝ → ℝ → Prop)"
+
+["binary/complex/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop)"
+
+["binary/quaternion/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop)"
+note = "a ÷ b is a × b⁻¹ here. As × is not commutative, b⁻¹ × a is another number."
+
+["binary/padic-rat/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a / b = c : Padic p → Padic p → Padic p → Prop)"
+
+["binary/fp/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop)"
+
+["binary/zmod/div"]
+partial = true
+lean = "(fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop)"
+
+["binary/nat/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop)"
+
+["binary/nat/mod"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop)"
+
+["binary/int/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop)"
+
+["binary/int/mod"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a % b = c : Int → Int → Int → Prop)"
+
+["binary/int/rem"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop)"
+
+["binary/nat/sub"]
+partial = true
+lean = "(fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop)"
+
+["binary/nat/root"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop)"
+
+["binary/int/root"]
+partial = true
+lean = "(fun a b c => 0 < b ∧ c ^ b.toNat = a ∧ (0 ≤ c ∨ b % 2 = 1) : Int → Int → Int → Prop)"
+
+["binary/rat/root"]
+partial = true
+lean = "(fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℚ → ℚ → ℚ → Prop)"
+
+["binary/int/pow"]
+partial = true
+lean = "(fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c : Int → Int → Int → Prop)"
+
+["binary/rat/mod"]
+partial = true
+lean = "(fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop)"
+
+["binary/rat/rem"]
+partial = true
+lean = "(fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop)"
+
+["binary/real/mod"]
+partial = true
+lean = "(fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop)"
+
+["binary/real/rem"]
+partial = true
+lean = "(fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop)"
+
+["binary/zmod/root"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod n → ZMod n → ZMod n → Prop)"
+
+["binary/fp/root"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop)"
+
+["binary/nat/pow"]
+lean = "Nat.pow"
+
+# Octonions and sedenions
+
+["binary/octonion/mul"]
+lean = "((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion)"
+
+["binary/octonion/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop)"
+note = "a ÷ b is a × b⁻¹ here. As × is not commutative, b⁻¹ × a is another number."
+
+["binary/sedenion/mul"]
+lean = "((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion)"
+
+["binary/sedenion/div"]
+partial = true
+lean = "(fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop)"
+note = "a ÷ b is a × b⁻¹ here. As × is not commutative, b⁻¹ × a is another number. And a ÷ b × b is not always a: when a × b⁻¹ is 0, it is 0."
+
+["binary/octonion-nonzero/mul"]
+lean = "(fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0})"
+
+["binary/sedenion-nonzero/mul"]
+partial = true
+lean = "(fun a b c => a.1 * b.1 = c.1 : {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → Prop)"
+
+# Functions on ℚ and ℝ
+
+["unary/rat/abs"]
+lean = "(fun x : ℚ => |x|)"
+
+["unary/rat/sign"]
+lean = "(fun x : ℚ => if 0 < x then 1 else if x < 0 then -1 else 0)"
+
+["unary/rat/floor"]
+lean = "(fun x : ℚ => (⌊x⌋ : ℚ))"
+
+["unary/rat/ceil"]
+lean = "(fun x : ℚ => (⌈x⌉ : ℚ))"
+
+["unary/rat/round"]
+lean = "(fun x : ℚ => (round x : ℚ))"
+note = "A number halfway between two integers is rounded up here, so that round(−0.5) is 0. Other conventions have other properties: rounding away from 0 would be odd."
+
+["unary/rat/trunc"]
+lean = "(fun x : ℚ => if 0 ≤ x then (⌊x⌋ : ℚ) else (⌈x⌉ : ℚ))"
+
+["unary/rat/frac"]
+lean = "(fun x : ℚ => Int.fract x)"
+
+["unary/real/abs"]
+lean = "(fun x : ℝ => |x|)"
+
+["unary/real/sign"]
+lean = "(fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0)"
+
+["unary/real/floor"]
+lean = "(fun x : ℝ => (⌊x⌋ : ℝ))"
+
+["unary/real/ceil"]
+lean = "(fun x : ℝ => (⌈x⌉ : ℝ))"
+
+["unary/real/round"]
+lean = "(fun x : ℝ => (round x : ℝ))"
+note = "A number halfway between two integers is rounded up here, so that round(−0.5) is 0. Other conventions have other properties: rounding away from 0 would be odd."
+
+["unary/real/trunc"]
+lean = "(fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ))"
+
+["unary/real/frac"]
+lean = "(fun x : ℝ => Int.fract x)"
+
+["unary/real/exp"]
+lean = "Real.exp"
+
+["unary/real/sin"]
+lean = "Real.sin"
+
+["unary/real/cos"]
+lean = "Real.cos"
+
+["unary/real/arctan"]
+lean = "Real.arctan"
+
+# Functions on ℂ
+
+["unary/complex/neg"]
+lean = "((- ·) : ℂ → ℂ)"
+
+["unary/complex/pos"]
+lean = "(id : ℂ → ℂ)"
+
+["unary/complex/conj"]
+lean = "(star : ℂ → ℂ)"
+
+["unary/complex/re"]
+lean = "(fun z : ℂ => (z.re : ℂ))"
+
+["unary/complex/im"]
+lean = "(fun z : ℂ => (z.im : ℂ))"
+
+["unary/complex/abs"]
+lean = "(fun z : ℂ => (‖z‖ : ℂ))"
+
+["unary/complex/sign"]
+lean = "(fun z : ℂ => z / (‖z‖ : ℂ))"
+
+["unary/complex/exp"]
+lean = "Complex.exp"
+
+["unary/int/sign"]
+lean = "Int.sign"
+
+["unary/nat/sign"]
+lean = "(fun n : Nat => if 0 < n then 1 else 0)"
+
+# Operations on sets
+
+["binary/set/inter"]
+lean = "((· ∩ ·) : ZFSet.{0} → ZFSet.{0} → ZFSet.{0})"
+
+["binary/set/union"]
+lean = "((· ∪ ·) : ZFSet.{0} → ZFSet.{0} → ZFSet.{0})"
+
+["binary/set/diff"]
+lean = "((· \\ ·) : ZFSet.{0} → ZFSet.{0} → ZFSet.{0})"
+
+["binary/set/symm-diff"]
+lean = "(fun a b => (a \\ b) ∪ (b \\ a) : ZFSet.{0} → ZFSet.{0} → ZFSet.{0})"
+
+["binary/set/disjoint-union"]
+lean = "(fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0})"
+note = "The elements of a ⊔ b are pairs here: (∅, x) for each x of a, and ({∅}, y) for each y of b. Results are compared as sets, so that a ⊔ b and b ⊔ a differ, even if there is a bijection between them."
+
+["binary/set/cartesian"]
+lean = "(ZFSet.prod : ZFSet.{0} → ZFSet.{0} → ZFSet.{0})"
+note = "Results are compared as sets. There is a bijection between a × b and b × a, or between (a × b) × c and a × (b × c), but these sets are not equal: ((x, y), z) is not (x, (y, z))."

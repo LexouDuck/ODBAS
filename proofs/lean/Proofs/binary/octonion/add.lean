@@ -1,59 +1,66 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
-import Odbas.Generic
+import Odbas.Octonions
 
-/-! (𝕆, +) as ℝ⁸, which is all that addition needs -/
+/-! (𝕆, +) -/
 
 namespace binary.octonion.add
 open Odbas
 
-theorem closed : Binary.Closed ((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
+theorem closed : Binary.Closed ((· + ·) : Octonion → Octonion → Octonion) :=
   Generic.add_closed
 
-theorem unital : Binary.Unital ((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
+theorem unital : Binary.Unital ((· + ·) : Octonion → Octonion → Octonion) :=
   Generic.add_unital
 
-theorem inversible : Binary.Inversible ((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
+theorem inversible : Binary.Inversible ((· + ·) : Octonion → Octonion → Octonion) :=
   Generic.add_inversible
 
 theorem left_cancellative :
-    Binary.LeftCancellative ((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
+    Binary.LeftCancellative ((· + ·) : Octonion → Octonion → Octonion) :=
   Generic.add_left_cancellative
 
-theorem associative : Binary.Associative ((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
+theorem associative : Binary.Associative ((· + ·) : Octonion → Octonion → Octonion) :=
   Generic.add_associative
 
-theorem commutative : Binary.Commutative ((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
+theorem commutative : Binary.Commutative ((· + ·) : Octonion → Octonion → Octonion) :=
   Generic.add_commutative
 
 theorem left_absorbant :
-    ¬ Binary.LeftAbsorbant ((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
-  Generic.add_not_leftAbsorbant (x := fun _ => 1) fun h => absurd (congrFun h 0) (by norm_num)
+    ¬ Binary.LeftAbsorbant ((· + ·) : Octonion → Octonion → Octonion) :=
+  Generic.add_not_leftAbsorbant (x := 1) one_ne_zero
 
-theorem idempotent : ¬ Binary.Idempotent ((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
-  Generic.add_not_idempotent (x := fun _ => 1) fun h => absurd (congrFun h 0) (by norm_num)
+theorem idempotent : ¬ Binary.Idempotent ((· + ·) : Octonion → Octonion → Octonion) :=
+  Generic.add_not_idempotent (x := 1) one_ne_zero
 
-theorem unipotent : ¬ Binary.Unipotent ((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
-  Generic.add_not_unipotent (x := fun _ => 1) fun h => absurd (congrFun h 0) (by norm_num)
+theorem unipotent : ¬ Binary.Unipotent ((· + ·) : Octonion → Octonion → Octonion) :=
+  Generic.add_not_unipotent (x := 1) Hypercomplex.two_ne
 
 theorem left_zeropotent :
-    ¬ Binary.LeftZeropotent ((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
-  Generic.add_not_leftZeropotent (x := fun _ => 1) fun h => absurd (congrFun h 0) (by norm_num)
+    ¬ Binary.LeftZeropotent ((· + ·) : Octonion → Octonion → Octonion) :=
+  Generic.add_not_leftZeropotent (x := 1) one_ne_zero
 
-theorem well_defined : Binary.WellDefined ((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
+theorem well_defined : Binary.WellDefined ((· + ·) : Octonion → Octonion → Octonion) :=
   Generic.add_wellDefined
 
-theorem left_unar : ¬ Binary.LeftUnar ((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
-  Generic.add_not_leftUnar (x := fun _ => 1) fun h => absurd (congrFun h 0) (by norm_num)
+theorem left_unar : ¬ Binary.LeftUnar ((· + ·) : Octonion → Octonion → Octonion) :=
+  Generic.add_not_leftUnar (x := 1) one_ne_zero
 
 theorem left_autodistributive :
-    ¬ Binary.LeftAutodistributive ((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
-  Generic.add_not_leftAutodistributive (x := fun _ => 1) fun h => absurd (congrFun h 0) (by norm_num)
+    ¬ Binary.LeftAutodistributive ((· + ·) : Octonion → Octonion → Octonion) :=
+  Generic.add_not_leftAutodistributive (x := 1) one_ne_zero
 
-theorem left_zero : ¬ Binary.LeftZero ((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
+theorem left_zero : ¬ Binary.LeftZero ((· + ·) : Octonion → Octonion → Octonion) :=
   fun h => absurd (h 0 1) (by norm_num)
 
-theorem right_zero : ¬ Binary.RightZero ((· + ·) : (Fin 8 → ℝ) → (Fin 8 → ℝ) → (Fin 8 → ℝ)) :=
+theorem right_zero : ¬ Binary.RightZero ((· + ·) : Octonion → Octonion → Octonion) :=
   fun h => absurd (h 1) (by norm_num)
+
+theorem periodic : ¬ Binary.Periodic ((· + ·) : Octonion → Octonion → Octonion) :=
+  Generic.add_not_periodic Hypercomplex.nsmul_ne
+
+theorem central : ¬ Binary.Central ((· + ·) : Octonion → Octonion → Octonion) :=
+  fun h => absurd (h 0 0 1) (by norm_num)
+
+theorem moufang : Binary.Moufang ((· + ·) : Octonion → Octonion → Octonion) :=
+  fun a b c => by show a + (b + (a + c)) = a + b + a + c; abel
 
 end binary.octonion.add

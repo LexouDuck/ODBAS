@@ -2,17 +2,48 @@ import { useState } from "react";
 import { useQuery } from "../db";
 import { ALIASES, EVIDENCE, LANGUAGE, sourceUrl, STATUS, type Assertion, type Evidence, type Kind, type Language, type Status } from "../model";
 import { href } from "../router";
-import { algebraHref, AlgebraLink, Code, Definition, Loading, Mark, Missing, PropertyLink, Rule, Sym } from "../ui";
+import { SeeAlsoAlgebra } from "../seealso";
+import { algebraHref, AlgebraLink, Code, Definition, Loading, Mark, Missing, PartialOperation, PropertyLink, Rule, Sym } from "../ui";
 
-interface Head extends Partial<Assertion> { algebra_id: number; property_id: number; symbol: string; kind: Kind; name: string; aliases: string | null; definition: string | null; variables: string | null; context: string | null; note: string | null; structure: string; parameters: string | null }
-interface Proof { id: number; language: Language; state: "checked" | "incomplete" | "written" | "draft"; verdict: Status | null; path: string; line: number | null; end_line: number | null; axioms: string | null; updated: string | null }
-interface Premise { algebra: string; symbol: string; slug: string; name: string; status: Status; evidence: Evidence }
+interface Head extends Partial<Assertion> {
+	algebra_id: number;
+	property_id: number;
+	symbol: string;
+	kind: Kind;
+	name: string;
+	aliases: string | null;
+	definition: string | null;
+	variables: string | null;
+	context: string | null;
+	note: string | null;
+	structure: string;
+	parameters: string | null;
+	partial: number;
+}
+interface Proof {
+	id: number;
+	language: Language;
+	state: "checked" | "incomplete" | "written";
+	verdict: Status;
+	path: string;
+	line: number | null;
+	end_line: number | null;
+	axioms: string | null;
+	updated: string | null;
+}
+interface Premise {
+	algebra: string;
+	symbol: string;
+	slug: string;
+	name: string;
+	status: Status;
+	evidence: Evidence;
+}
 
 const STATE = {
 	checked: "Checked",
 	incomplete: "Incomplete: it relies on an unproved step",
 	written: "Not machine-checked",
-	draft: "Draft, never checked; it may prove something else",
 };
 
 function Source({ id, language }: Proof) {
@@ -25,7 +56,7 @@ function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) 
 	return (
 		<details className={`proof ${proof.state}`} open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
 			<summary>
-				{proof.verdict && <Mark status={proof.verdict} evidence={proof.state === "checked" ? "proved" : "claimed"} />}
+				<Mark status={proof.verdict} evidence={proof.state === "checked" ? "proved" : "claimed"} />
 				<strong>{LANGUAGE[proof.language]}</strong> <span>{STATE[proof.state]}</span>
 			</summary>
 			{open && <Source {...proof} />}
@@ -42,7 +73,8 @@ export function AssertionPage({ algebra, property }: { algebra: string; property
 	const kind = algebra.split("/")[0] as Kind;
 	const heads = useQuery<Head>(
 		`SELECT a.id AS algebra_id, p.id AS property_id, a.symbol, a.kind, p.name, ${ALIASES}, p.definition, p.variables, p.context, p.note, s.symbol AS structure,
-			(SELECT group_concat(value, ', ') FROM alias WHERE structure_id = s.id AND type = 'parameter') AS parameters, x.status, x.evidence, x.detail
+			(SELECT group_concat(value, ', ') FROM alias WHERE structure_id = s.id AND type = 'parameter') AS parameters, x.status, x.evidence, x.detail,
+			EXISTS (SELECT 1 FROM assertion y JOIN property c ON c.id = y.property_id AND c.kind = 'binary' AND c.slug = 'closed' WHERE y.algebra_id = a.id AND y.status IN ('fails', 'partial')) AS partial
 		 FROM algebra a JOIN structure s ON s.id = a.structure_id JOIN property p ON p.kind = ? AND p.slug = ? LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
 		 WHERE a.slug = ?`, [kind, property, algebra]);
 	const operations = useQuery<{ symbol: string }>(
@@ -57,7 +89,7 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 	const key = [head.algebra_id, head.property_id];
 	const proofs = useQuery<Proof>(
 		`SELECT id, language, state, verdict, path, line, end_line, axioms, updated FROM proof WHERE algebra_id = ? AND property_id = ?
-		 ORDER BY CASE state WHEN 'checked' THEN 1 WHEN 'incomplete' THEN 2 WHEN 'written' THEN 3 ELSE 4 END, language = 'lean' DESC, id`, key);
+		 ORDER BY CASE state WHEN 'checked' THEN 1 WHEN 'incomplete' THEN 2 ELSE 3 END, language = 'lean' DESC, id`, key);
 	const rules = useQuery<{ kind: Kind; text: string; origin: string; path: string | null; line: number | null }>(
 		"SELECT r.kind, r.text, r.origin, r.path, r.line FROM derivation d JOIN rule r ON r.id = d.rule_id WHERE d.algebra_id = ? AND d.property_id = ?", key);
 	const premises = useQuery<Premise>(
@@ -77,12 +109,15 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 				{head.parameters && (head.status === "holds" || head.status === "fails") && (
 					<p>{head.status === "holds" ? "For every" : "Not for every"} <Sym>{head.parameters}</Sym>.</p>
 				)}
-				{head.evidence && <p>{EVIDENCE[head.evidence].meaning}</p>}
+				{head.status === "not-applicable"
+					? <p>It is about something that <Sym>{head.structure}</Sym> does not have.</p>
+					: head.evidence && <p>{EVIDENCE[head.evidence].meaning}</p>}
 			</div>
 			{head.definition && (
 				<Definition {...head} definition={head.definition} operations={operations}
 					link={(k, slug) => k === head.kind ? algebraHref(algebra, slug) : href(`property/${k}/${slug}`)} />
 			)}
+			{head.partial > 0 && property !== "closed" && <PartialOperation symbol={operations[0]} />}
 			{rules?.map((r) => (
 				<section key={r.text}>
 					<h2>Why</h2>
@@ -100,12 +135,15 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 					</ul>
 				</section>
 			))}
-			<section>
-				<h2>Proofs</h2>
-				{!proofs ? <Loading /> : proofs.length === 0
-					? <p>{rules?.length ? "None written directly; none needed." : "None yet."}</p>
-					: proofs.map((p, i) => <ProofItem key={p.id} proof={p} open={i === 0 && p.state !== "draft"} />)}
-			</section>
+			{head.status !== "not-applicable" && (
+				<section>
+					<h2>Proofs</h2>
+					{!proofs ? <Loading /> : proofs.length === 0
+						? <p>{rules?.length ? "None written directly; none needed." : "None yet."}</p>
+						: proofs.map((p, i) => <ProofItem key={p.id} proof={p} open={i === 0} />)}
+				</section>
+			)}
+			<SeeAlsoAlgebra slug={algebra} structure={head.structure} property={property} />
 		</main>
 	);
 }

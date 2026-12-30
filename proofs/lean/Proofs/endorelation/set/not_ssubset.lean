@@ -109,4 +109,24 @@ theorem has_least : ¬ Endorelation.HasLeast (fun a b : ZFSet.{0} => ¬ a ⊂ b)
 theorem has_greatest : Endorelation.HasGreatest (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
   ⟨∅, not_ssubset_empty⟩
 
+theorem set_like : ¬ Endorelation.SetLike (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  too_many (a := ∅) id Function.injective_id not_ssubset_empty
+
+theorem ferrers : ¬ Endorelation.Ferrers (fun a b : ZFSet.{0} => ¬ a ⊂ b) := fun h => by
+  simpa using h (of true false false) (of false true true) (of false false true) (of true true false)
+
+theorem semitransitive : ¬ Endorelation.Semitransitive (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun h =>
+  (h (of true false false) {of true true true} (of true true true) (of true true false) outside outside').elim (· (by simp)) (· (by simp))
+
+theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun h => by
+  obtain ⟨i, j, h, n⟩ := h growing; exact n (growing_ssubset h)
+
+theorem subsets_have_least : ¬ Endorelation.SubsetsHaveLeast (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun h => by
+  -- {} ⊂ {0} ⊂ {0, 1} ⊂ … never ends
+  obtain ⟨m, ⟨n, rfl⟩, h⟩ := h (fun x => ∃ n, growing n = x) ⟨_, 0, rfl⟩
+  exact h _ ⟨n + 1, rfl⟩ (growing_ssubset n.lt_succ_self)
+
 end endorelation.set.not_ssubset

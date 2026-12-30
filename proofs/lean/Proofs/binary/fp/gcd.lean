@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Field.ZMod
-import Odbas.Residues
+import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Residues
 
 /-! (𝔽ₚ, gcd) -/
 
@@ -54,5 +55,8 @@ theorem left_unar :
 theorem conservative :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Binary.Conservative (Odbas.Residues.lift Nat.gcd : ZMod p → ZMod p → ZMod p) :=
   fun h => absurd (@h 5 ⟨by decide⟩) (by decide)
+
+theorem absorbant : Binary.Absorbant (Odbas.Residues.lift Nat.gcd : ZMod p → ZMod p → ZMod p) :=
+  Residues.gcd_absorbant
 
 end binary.fp.gcd

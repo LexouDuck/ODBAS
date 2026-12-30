@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Field.ZMod
+import Mathlib.Tactic.NormNum
 import Odbas.Generic
 
 /-! (𝔽_q, +, ×) -/
@@ -28,6 +29,14 @@ theorem no_zero_divisors : Pair.NoZeroDivisors ((· + ·) : F → F → F) (· *
 
 theorem complemented :
     ¬ ∀ (F : Type) [Field F] [Finite F], Pair.Complemented ((· + ·) : F → F → F) (· * ·) :=
+  fun h => absurd (@h (ZMod 3) (@ZMod.instField 3 ⟨by decide⟩) inferInstance) (by decide)
+
+theorem modular :
+    ¬ ∀ (F : Type) [Field F] [Finite F], Pair.Modular ((· + ·) : F → F → F) (· * ·) :=
+  fun h => absurd (@h (ZMod 3) (@ZMod.instField 3 ⟨by decide⟩) inferInstance 2 0 1) (by decide)
+
+theorem anticommutative :
+    ¬ ∀ (F : Type) [Field F] [Finite F], Pair.Anticommutative ((· + ·) : F → F → F) (· * ·) :=
   fun h => absurd (@h (ZMod 3) (@ZMod.instField 3 ⟨by decide⟩) inferInstance) (by decide)
 
 end pair.fq.add_mul

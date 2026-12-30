@@ -90,4 +90,11 @@ theorem left_zero : ¬ Binary.LeftZero ((· * ·) : Quaternion ℝ → Quaternio
 theorem right_zero : ¬ Binary.RightZero ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   fun h => absurd (h 0 1) (by norm_num)
 
+theorem uniquely_regular :
+    Binary.UniquelyRegular ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  Generic.mul_uniquelyRegular
+
+theorem central : ¬ Binary.Central ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  fun h => absurd (h 0 1) (by norm_num)
+
 end binary.quaternion.mul

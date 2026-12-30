@@ -1,4 +1,7 @@
+import Mathlib.Topology.Instances.Int
+import Mathlib.Topology.Order.Basic
 import Odbas
+import Odbas.Analysis
 
 /-! (𝔹, ¬…) -/
 
@@ -20,5 +23,7 @@ theorem strictly_increasing : ¬ StrictlyIncreasing Bool.not := by decide
 theorem decreasing : Decreasing Bool.not := by decide
 theorem strictly_decreasing : StrictlyDecreasing Bool.not := by decide
 theorem constant : ¬ Constant Bool.not := by decide
+
+theorem continuous : Unary.Continuous Bool.not := continuous_of_discreteTopology
 
 end unary.bool.not

@@ -66,6 +66,13 @@ theorem well_founded : ¬ Endorelation.WellFounded ((· > ·) : Nat → Nat → 
   exact hm (m + 1) trivial (Nat.lt_succ_self m)
 theorem ferrers : Ferrers ((· > ·) : Nat → Nat → Prop) := by intros; grind
 theorem semitransitive : Semitransitive ((· > ·) : Nat → Nat → Prop) := by intros; grind
+theorem upward_directed : ¬ UpwardDirected ((· > ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 0 0) (by decide)
+
+theorem difunctional : ¬ Endorelation.Difunctional ((· > ·) : Nat → Nat → Prop) :=
+  fun h => absurd (h 1 0 3 2) (by decide)
+
+theorem set_like : Endorelation.SetLike ((· > ·) : Nat → Nat → Prop) := Endorelation.setLike _
 
 -- Not proved here, though the rules may settle it: has-increasing-pair, subsets-have-least
 

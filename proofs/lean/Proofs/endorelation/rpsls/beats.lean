@@ -47,5 +47,9 @@ theorem well_founded : ¬ Endorelation.WellFounded (Odbas.rel Odbas.Hand5.beats)
   have ⟨m, _, n⟩ := h (fun _ => True) ⟨.rock, trivial⟩
   have none : ¬ ∃ m, ∀ n, ¬ Odbas.rel Odbas.Hand5.beats n m := by decide
   none ⟨m, fun x => n x trivial⟩
+theorem difunctional : ¬ Difunctional (Odbas.rel Odbas.Hand5.beats) := by decide
+theorem upward_directed : ¬ UpwardDirected (Odbas.rel Odbas.Hand5.beats) := by decide
+
+theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Hand5.beats) := Endorelation.setLike _
 
 end endorelation.rpsls.beats

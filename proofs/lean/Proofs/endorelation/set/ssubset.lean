@@ -118,4 +118,29 @@ theorem has_least : ¬ Endorelation.HasLeast ((· ⊂ ·) : ZFSet.{0} → ZFSet.
 theorem has_greatest : ¬ Endorelation.HasGreatest ((· ⊂ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
   fun ⟨m, h⟩ => (h m).2 (h m).1
 
+theorem well_founded : ¬ Endorelation.WellFounded ((· ⊂ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  -- {0, 1, 2…} ⊃ {1, 2…} ⊃ {2…} … never ends
+  obtain ⟨m, ⟨n, rfl⟩, h⟩ := h (fun x => ∃ n, shrinking n = x) ⟨_, 0, rfl⟩
+  exact h _ ⟨n + 1, rfl⟩ (shrinking_ssubset n.lt_succ_self)
+
+theorem difunctional : ¬ Endorelation.Difunctional ((· ⊂ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  simpa using h (of true false false) (of true true false) (of false false false) (of false true false)
+
+theorem upward_directed : Endorelation.UpwardDirected ((· ⊂ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun a b =>
+  ⟨insert (a ∪ b) (a ∪ b), (subset_union_left a b).trans_ssubset (self_ssubset_insert _),
+    (subset_union_right a b).trans_ssubset (self_ssubset_insert _)⟩
+
+theorem set_like : Endorelation.SetLike ((· ⊂ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  few fun _ _ h => h.1
+
+theorem ferrers : ¬ Endorelation.Ferrers ((· ⊂ ·) : ZFSet.{0} → ZFSet.{0} → Prop) := fun h => by
+  simpa using h (of true false false) (of true false true) (of false true false) (of false true true)
+
+theorem semitransitive : ¬ Endorelation.Semitransitive ((· ⊂ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h =>
+  (h (of true false false) (of true true false) (of true true true) {of true true true} (by simp) (by simp)).elim outside outside'
+
 end endorelation.set.ssubset

@@ -1,0 +1,67 @@
+import Mathlib.Basic.Real.Basic
+import Odbas.Functions
+
+/-! (ℝ, trunc) -/
+
+namespace unary.real.trunc
+open Odbas
+
+theorem closed : Odbas.Unary.Closed (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ)) :=
+  fun _ => ⟨_, rfl⟩
+
+theorem has_fixed_point :
+    Odbas.Unary.HasFixedPoint (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ)) :=
+  ⟨0, by norm_num⟩
+
+theorem identity : ¬ Odbas.Unary.Identity (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ)) :=
+  fun h => by have := h (1/2); norm_num at this
+
+theorem constant : ¬ Odbas.Unary.Constant (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ)) :=
+  fun h => by have := h 0 1; norm_num at this
+
+theorem idempotent :
+    Odbas.Unary.Idempotent (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ)) :=
+  Odbas.Functions.trunc_idempotent
+
+theorem unipotent :
+    ¬ Odbas.Unary.Unipotent (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ)) :=
+  fun h => by have := h 0 1; norm_num at this
+
+theorem well_defined :
+    Odbas.Unary.WellDefined (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ)) :=
+  fun _ _ h => by rw [h]
+
+theorem increasing :
+    Odbas.Unary.Increasing (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ)) :=
+  Odbas.Functions.trunc_increasing
+
+theorem decreasing :
+    ¬ Odbas.Unary.Decreasing (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ)) :=
+  fun h => by have := h 0 1; norm_num at this
+
+theorem even : ¬ Odbas.Unary.Even (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ)) :=
+  fun h => by have := h 1; norm_num at this
+
+theorem odd : Odbas.Unary.Odd (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ)) :=
+  Odbas.Functions.trunc_odd
+
+theorem additive : ¬ Odbas.Unary.Additive (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ)) :=
+  fun h => by have := h (1/2) (1/2); norm_num at this
+
+theorem multiplicative :
+    ¬ Odbas.Unary.Multiplicative (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ)) :=
+  fun h => by have := h (1/2) 2; norm_num at this
+
+theorem subadditive :
+    ¬ Odbas.Unary.Subadditive (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ)) :=
+  fun h => by have := h (1/2) (1/2); norm_num at this
+
+theorem convex : ¬ Odbas.Unary.Convex (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ)) :=
+  fun h => by have := h (1/2) (3/2) (1/2); norm_num at this
+
+theorem continuous :
+    ¬ Odbas.Unary.Continuous (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ)) :=
+  Odbas.Functions.jump_below (fun _ => 0) (a := 1) one_pos
+    (fun x h g => by simp [h.le, Int.floor_eq_zero_iff.mpr ⟨h.le, g⟩]) continuous_const (by norm_num)
+
+end unary.real.trunc

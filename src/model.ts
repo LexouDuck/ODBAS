@@ -8,14 +8,17 @@ export type Language = "math" | "lean" | "rocq" | "agda";
 // In the order of the tabs. `signs` stand for the operations in the definitions of properties,
 // and `parts` are their kinds, as in tools/catalogue.py.
 export const KINDS: Record<Kind, { name: string; plural: string; shape: string; signs: string[]; parts: Kind[] }> = {
-	unary: { name: "function", plural: "Functions", shape: "S → S", signs: ["f"], parts: ["unary"] },
-	binary: { name: "binary operation", plural: "Binary operations", shape: "S × S → S", signs: ["○"], parts: ["binary"] },
-	nary: { name: "n-ary operation", plural: "N-ary operations", shape: "Sⁿ → S", signs: ["○"], parts: ["nary"] },
-	pair: { name: "pair of operations", plural: "Pairs of operations", shape: "(S, ⊕, ⊗)", signs: ["⊕", "⊗"], parts: ["binary", "binary"] },
-	endorelation: { name: "relation", plural: "Relations", shape: "⊆ S × S", signs: ["○"], parts: ["endorelation"] },
-	"operation-order": { name: "operation with an order", plural: "Operations and orders", shape: "(S, ○, ≤)", signs: ["○", "≤"], parts: ["binary", "endorelation"] },
-	"pair-order": { name: "pair of operations with an order", plural: "Pairs and orders", shape: "(S, ⊕, ⊗, ≤)", signs: ["⊕", "⊗", "≤"], parts: ["binary", "binary", "endorelation"] },
+	endorelation:      { name: "relation",                         plural: "Relations",             shape: "⊆ S × S",      signs: ["○"],           parts: ["endorelation"] },
+	unary:             { name: "function",                         plural: "Functions",             shape: "S → S",        signs: ["f"],           parts: ["unary"] },
+	binary:            { name: "binary operation",                 plural: "Binary operations",     shape: "S × S → S",    signs: ["○"],           parts: ["binary"] },
+	nary:              { name: "n-ary operation",                  plural: "N-ary operations",      shape: "Sⁿ → S",       signs: ["○"],           parts: ["nary"] },
+	pair:              { name: "pair of operations",               plural: "Pairs of operations",   shape: "(S, ⊕, ⊗)",    signs: ["⊕", "⊗"],      parts: ["binary", "binary"] },
+	"operation-order": { name: "operation with an order",          plural: "Operations and orders", shape: "(S, ○, ≤)",    signs: ["○", "≤"],      parts: ["binary", "endorelation"] },
+	"pair-order":      { name: "pair of operations with an order", plural: "Pairs and orders",      shape: "(S, ⊕, ⊗, ≤)", signs: ["⊕", "⊗", "≤"], parts: ["binary", "binary", "endorelation"] },
 };
+
+/** The first tab, which is shown when an address does not name one. */
+export const FIRST = Object.keys(KINDS)[0] as Kind;
 
 /** What a property says of some of the operations: those at `positions`, from 0. */
 export function partOf(kind: Kind, positions: number[]): { kind: Kind; signs: string } {
@@ -33,9 +36,9 @@ export const STATUS: Record<Status, string> = {
 };
 
 export const EVIDENCE: Record<Evidence, { name: string; meaning: string }> = {
-	proved: { name: "proved", meaning: "A proof assistant has checked a proof of it." },
-	derived: { name: "derived", meaning: "It follows from proved facts." },
-	claimed: { name: "claimed", meaning: "Written in the tables by hand; no checked proof yet." },
+	proved:   { name: "proved",   meaning: "A proof assistant has checked a proof of it." },
+	derived:  { name: "derived",  meaning: "It follows from proved facts." },
+	claimed:  { name: "claimed",  meaning: "Written in the tables by hand; no checked proof yet." },
 	inferred: { name: "inferred", meaning: "It would follow from claims that have no checked proof yet." },
 };
 

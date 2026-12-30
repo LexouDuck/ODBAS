@@ -1,4 +1,5 @@
 import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic.NormNum
 import Odbas.Generic
 
 /-! (ℤ/nℤ, ×) -/
@@ -71,5 +72,8 @@ theorem left_autodistributive :
 theorem right_autodistributive :
     ¬ ∀ (n : ℕ) [NeZero n], Binary.RightAutodistributive ((· * ·) : ZMod n → ZMod n → ZMod n) :=
   fun h => absurd (h 3) (by decide)
+
+theorem regular : ¬ ∀ (n : ℕ) [NeZero n], Binary.Regular ((· * ·) : ZMod n → ZMod n → ZMod n) :=
+  fun h => absurd (h 4) (by decide)
 
 end binary.zmod.mul

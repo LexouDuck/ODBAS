@@ -113,7 +113,7 @@ def variables(entry: dict) -> str:
 	if re.search(r"[a-z]{4,}", definition):
 		return ""  # made of the names of other properties
 	bound = {"f", *entry.get("where", {})}
-	for names in re.findall(r"[∀∃]!?\(([^∈⊆]+)[∈⊆]|lim\[(.)", definition):
+	for names in re.findall(r"[∀∃]!?\(([^∈⊆]+)[∈⊆]|lim_\{(.)", definition):
 		bound |= {name.strip() for name in "".join(names).split(",")}
 	# a letter alone, or with an exponent: the a of "aⁿ", but not of "aₙ" or "lim"
 	letters = re.findall(r"(?<!\w)[a-z](?!['’]|(?!ⁿ)\w)", definition)
@@ -156,7 +156,13 @@ def load() -> Catalogue:
 	for kind in KINDS:
 		catalogue.rules[kind] = [
 			parse_rule(catalogue, kind, text) for text in read_toml("rules.toml").get(kind, [])]
+	for claim in catalogue.claims:
+		if not makes_sense(catalogue, claim.algebra, claim.property) and claim.status != "not-applicable":
+			raise DataError(f"data/tables: {claim.algebra} cannot be {claim.property}: see the `structures` of this property")
 	for key, prop in properties.items():
+		for structure in prop.get("structures", []):
+			if structure not in structures:
+				raise DataError(f"properties.toml: {key}: unknown structure {structure!r}")
 		for name in ("all_of", "any_of", "requires"):
 			for literal in prop.get(name, []):
 				check_literal(catalogue, key.split("/")[0], parse_literal(literal)[0], f"properties.toml: {key}")
@@ -166,6 +172,32 @@ def load() -> Catalogue:
 			if f"{key.split('/')[1]} => {needed}" not in known:
 				raise DataError(f"properties.toml: {key} requires {needed}, so rules.toml needs that rule, with its proof")
 	return catalogue
+
+
+def makes_sense(catalogue: Catalogue, algebra: str, prop: str) -> bool:
+	"""Whether the structure has what the property is about, such as −x for "even"."""
+	structures = catalogue.properties[f"{algebra.split('/')[0]}/{prop}"].get("structures")
+	return structures is None or algebra.split("/")[1] in structures
+
+
+def see_also(catalogue: Catalogue, groups: dict[str, list[list[str]]]) -> dict[str, dict[str, list[str]]]:
+	"""What each structure, operation and property is alike, from the groups of data/see_also.toml
+	and from having the same slug as something of another kind."""
+	links = {}
+	for name, entries in (("structures", catalogue.structures), ("operations", catalogue.operations), ("properties", catalogue.properties)):
+		links[name] = found = {key: [] for key in entries}
+		same_slug: dict[str, list[str]] = {}
+		if name != "structures":
+			for key in entries:
+				same_slug.setdefault(key.split("/")[1], []).append(key)
+		for group in [*groups.get(name, []), *same_slug.values()]:
+			for key in group:
+				if key not in entries:
+					raise DataError(f"data/see_also.toml: {name} has no {key!r}")
+				found[key] += [other for other in group if other != key and other not in found[key]]
+		for key, others in found.items():
+			others.sort(key=lambda other: other.split("/")[0] != key.split("/")[0] and name != "structures")  # the same kind first
+	return links
 
 
 def add_algebra(catalogue: Catalogue, key: str, entry: dict, where: str) -> None:

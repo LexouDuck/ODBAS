@@ -110,4 +110,21 @@ theorem has_least : Endorelation.HasLeast ((· ⊆ ·) : ZFSet.{0} → ZFSet.{0}
 theorem has_greatest : ¬ Endorelation.HasGreatest ((· ⊆ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
   fun ⟨m, h⟩ => (self_ssubset_insert m).2 (h _)
 
+theorem upward_directed : Endorelation.UpwardDirected ((· ⊆ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun a b => ⟨a ∪ b, subset_union_left a b, subset_union_right a b⟩
+
+theorem set_like : Endorelation.SetLike ((· ⊆ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  few fun _ _ h => h
+
+theorem ferrers : ¬ Endorelation.Ferrers ((· ⊆ ·) : ZFSet.{0} → ZFSet.{0} → Prop) := fun h => by
+  simpa using h (of true false false) (of true false false) (of false true false) (of false true false)
+
+theorem semitransitive : ¬ Endorelation.Semitransitive ((· ⊆ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  simpa using h (of true false false) (of true false false) (of true false false) (of false true false)
+
+theorem has_increasing_pair :
+    ¬ Endorelation.HasIncreasingPair ((· ⊆ ·) : ZFSet.{0} → ZFSet.{0} → Prop) := fun h => by
+  obtain ⟨i, j, h, s⟩ := h fun n => {element n}; exact singletons h.ne s
+
 end endorelation.set.subset

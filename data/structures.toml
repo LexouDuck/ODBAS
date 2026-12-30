@@ -4,6 +4,8 @@
 #                  holds for it if it holds for all of them, and otherwise fails.
 # lean_parameters  the same, as binders in Lean.
 # lean_imports     the Mathlib modules that define it in Lean.
+# symbol           Indices and exponents are written with the characters of Unicode when it has them
+#                  (𝔽ₚ, ℝ⁺), and otherwise as in LaTeX: 𝔽_q, ℝ^{m×n}. This goes for all of data/.
 # elements         all of them, when there are few enough for a table of the operation.
 # lean_elements    what comes before their names in Lean.
 # "todo" marks an entry whose meaning still needs confirming.
@@ -124,7 +126,7 @@ symbol = "ℝ"
 name = "Real numbers"
 kind = "set"
 description = "All the points of a line, or all numbers with a decimal expansion, finite or not. They fill the gaps of the rational numbers: every set which is bounded has a least upper bound."
-cardinality = "2^ℵ₀"
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 wikipedia = "Real number"
 lean_imports = ["Mathlib.Basic.Real.Basic"]
@@ -134,7 +136,7 @@ symbol = "ℂ"
 name = "Complex numbers"
 kind = "set"
 description = "The numbers a + bi, where a and b are real and i² = −1. Every polynomial has a root among them. The price is that no order suits both + and ×."
-cardinality = "2^ℵ₀"
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 wikipedia = "Complex number"
 lean_imports = ["Mathlib.Basic.Complex.Basic"]
@@ -144,7 +146,7 @@ symbol = "ℍ"
 name = "Quaternions"
 kind = "set"
 description = "The numbers a + bi + cj + dk, where i² = j² = k² = ijk = −1. They describe rotations in space. Their multiplication is no longer commutative: ij = k, but ji = −k."
-cardinality = "2^ℵ₀"
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 wikipedia = "Quaternion"
 lean_imports = ["Mathlib.Algebra.Quaternion", "Mathlib.Basic.Real.Basic"]
@@ -154,57 +156,27 @@ symbol = "𝕆"
 name = "Octonions"
 kind = "set"
 description = "Numbers with 8 real parts, built from pairs of quaternions. Their multiplication is neither commutative nor associative, but it is still alternative, and division is possible."
-cardinality = "2^ℵ₀"
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 wikipedia = "Octonion"
-lean_imports = ["Mathlib.Basic.Real.Basic"]
+lean_imports = ["Odbas.Octonions"]
 
 [sedenion]
 symbol = "𝕊"
 name = "Sedenions"
 kind = "set"
 description = "Numbers with 16 real parts, built from pairs of octonions. Their multiplication loses even more: two sedenions which are not zero can have 0 as their product."
-cardinality = "2^ℵ₀"
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 wikipedia = "Sedenion"
-lean_imports = ["Mathlib.Basic.Real.Basic"]
-
-[plane]
-symbol = "ℝ²"
-name = "Euclidean plane"
-notations = ["𝔼²"]
-kind = "set"
-description = "The flat plane of school geometry, where exactly one parallel to a line goes through each point outside of it."
-cardinality = "2^ℵ₀"
-cardinality_class = "continuum"
-wikipedia = "Euclidean plane"
-todo = "∥, ∟, ⦟… are relations between lines, not points. And two lines that cross always make both an acute and an obtuse angle (or two right ones), so ⦟ and ⦦ need lines with a direction, or vectors. Should the elements be directed lines?"
-
-[plane-elliptic]
-symbol = "ℝP²"
-name = "Elliptic plane"
-kind = "set"
-description = "A plane where any two lines meet, so there are no parallels: a sphere, on which each point is made one with the opposite point."
-cardinality = "2^ℵ₀"
-cardinality_class = "continuum"
-wikipedia = "Elliptic geometry"
-
-[plane-hyperbolic]
-symbol = "H²"
-name = "Hyperbolic plane"
-notations = ["ℍ²"]
-kind = "set"
-description = "A plane curved like a saddle, where infinitely many parallels to a line go through each point outside of it."
-cardinality = "2^ℵ₀"
-cardinality_class = "continuum"
-wikipedia = "Hyperbolic geometry"
+lean_imports = ["Odbas.Octonions"]
 
 [interval-01]
 symbol = "[0;1]"
 name = "Unit interval"
 kind = "set"
 description = "The real numbers from 0 to 1, both included: probabilities, for instance. Closed for ×, but not for +."
-cardinality = "2^ℵ₀"
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 wikipedia = "Unit interval"
 
@@ -213,7 +185,7 @@ symbol = "[-1;1]"
 name = "Interval [-1;1]"
 kind = "set"
 description = "The real numbers from −1 to 1, both included: the values of sine and cosine. Closed for ×, but not for +."
-cardinality = "2^ℵ₀"
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 wikipedia = "Interval (mathematics)"
 
@@ -248,7 +220,7 @@ name = "Non-zero real numbers"
 kind = "set"
 description = "The real numbers without 0, so that division is always possible. They form a group for ×."
 lean_imports = ["Mathlib.Basic.Real.Basic"]
-cardinality = "2^ℵ₀"
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 
 [complex-nonzero]
@@ -257,7 +229,7 @@ name = "Non-zero complex numbers"
 kind = "set"
 description = "The complex numbers without 0, so that division is always possible. They form a group for ×."
 lean_imports = ["Mathlib.Basic.Complex.Basic"]
-cardinality = "2^ℵ₀"
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 
 [quaternion-nonzero]
@@ -265,7 +237,7 @@ symbol = "ℍ*"
 name = "Non-zero quaternions"
 kind = "set"
 description = "The quaternions without 0. They form a group for ×, which is not commutative."
-cardinality = "2^ℵ₀"
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 
 [octonion-nonzero]
@@ -273,7 +245,8 @@ symbol = "𝕆*"
 name = "Non-zero octonions"
 kind = "set"
 description = "The octonions without 0. They form a loop for ×, and not a group, as × is not associative."
-cardinality = "2^ℵ₀"
+lean_imports = ["Odbas.Octonions"]
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 
 [sedenion-nonzero]
@@ -281,7 +254,8 @@ symbol = "𝕊*"
 name = "Non-zero sedenions"
 kind = "set"
 description = "The sedenions without 0. They are not even closed for ×, as a product can be 0."
-cardinality = "2^ℵ₀"
+lean_imports = ["Odbas.Octonions"]
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 
 [rat-nonneg]
@@ -299,7 +273,7 @@ name = "Non-negative real numbers"
 notations = ["ℝ≥0"]
 kind = "set"
 description = "The real numbers from 0 upwards: lengths, areas, masses. Each has exactly one square root among them."
-cardinality = "2^ℵ₀"
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 
 [rat-positive]
@@ -318,7 +292,7 @@ name = "Positive real numbers"
 notations = ["ℝ>0"]
 kind = "set"
 description = "The real numbers above 0. They form a group for ×, which the logarithm turns into the group of real numbers for +. It is also where a power aᵇ is always defined."
-cardinality = "2^ℵ₀"
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 lean_imports = ["Mathlib.Algebra.Order.Positive.Field", "Mathlib.Basic.Real.Basic"]
 
@@ -327,7 +301,7 @@ symbol = "ℤₚ"
 name = "p-adic integers"
 kind = "set"
 description = "Numbers written in base p with infinitely many digits to the left. Two of them are close when their difference can be divided by p many times. A property holds here when it does for every prime p."
-cardinality = "2^ℵ₀"
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 parameters = ["p prime"]
 lean_parameters = "(p : ℕ) [Fact p.Prime]"
@@ -339,12 +313,78 @@ symbol = "ℚₚ"
 name = "p-adic numbers"
 kind = "set"
 description = "The p-adic integers, with a finite number of digits after the point added. They complete the rational numbers in another way than ℝ does. A property holds here when it does for every prime p."
-cardinality = "2^ℵ₀"
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 parameters = ["p prime"]
 lean_parameters = "(p : ℕ) [Fact p.Prime]"
 wikipedia = "P-adic number"
 lean_imports = ["Mathlib.NumberTheory.Padics.PadicNumbers"]
+
+[plane]
+symbol = "ℒ(ℝ²)"
+name = "Lines of the Euclidean plane"
+notations = ["AGr₁(ℝ²)"]
+kind = "set"
+description = "The straight lines of the flat plane of school geometry. For each line, exactly one parallel goes through each point outside of it. The lines have no direction: from A to B is the same line as from B to A."
+lean_imports = ["Odbas.LineFacts"]
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Euclidean plane"
+
+[plane-oriented]
+symbol = "ℒ⁺(ℝ²)"
+name = "Oriented lines of the Euclidean plane"
+notations = ["AGr₁⁺(ℝ²)"]
+wikipedia = "Euclidean plane"
+description = "The straight lines of the plane, each with a direction: the same line, travelled the other way, is another element. Two lines without a direction make both an acute and an obtuse angle where they cross. With one, the angle between them is that between their directions, from 0° to 180°."
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+kind = "set"
+lean_imports = ["Odbas.LineFacts"]
+
+[plane-elliptic]
+symbol = "ℒ(ℝP²)"
+name = "Lines of the elliptic plane"
+notations = ["Gr₂(ℝ³)"]
+kind = "set"
+description = "The lines of a plane where any two of them meet, so there are no parallels: the great circles of a sphere, on which each point is made one with the opposite point."
+lean_imports = ["Odbas.LineFacts"]
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Elliptic geometry"
+
+[plane-elliptic-oriented]
+symbol = "ℒ⁺(ℝP²)"
+name = "Oriented lines of the elliptic plane"
+notations = ["Gr₂⁺(ℝ³)"]
+wikipedia = "Elliptic geometry"
+description = "The lines of the elliptic plane, each with a direction: great circles of a sphere, travelled one way or the other."
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+kind = "set"
+lean_imports = ["Odbas.LineFacts"]
+
+[plane-hyperbolic]
+symbol = "ℒ(H²)"
+name = "Lines of the hyperbolic plane"
+notations = ["ℒ(ℍ²)"]
+kind = "set"
+description = "The lines of a plane curved like a saddle, where infinitely many lines go through each point outside of a line without ever meeting it. Drawn inside of a disc, they are arcs that meet its edge at right angles, and two lines may meet inside, on the edge, or not at all."
+lean_imports = ["Odbas.LineFacts"]
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Hyperbolic geometry"
+
+[plane-hyperbolic-oriented]
+symbol = "ℒ⁺(H²)"
+name = "Oriented lines of the hyperbolic plane"
+notations = ["ℒ⁺(ℍ²)"]
+wikipedia = "Hyperbolic geometry"
+description = "The lines of the hyperbolic plane, each with a direction: the same line, travelled the other way, is another element. This makes it possible to tell an acute angle from an obtuse one."
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+kind = "set"
+lean_imports = ["Odbas.LineFacts"]
 
 [symmetric]
 symbol = "Sₙ"
@@ -403,7 +443,7 @@ symbol = "𝕊¹"
 name = "Circle group"
 kind = "set"
 description = "The angles, or the points of a circle. Adding two angles goes around the circle: 270° + 180° = 90°."
-cardinality = "2^ℵ₀"
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 wikipedia = "Circle group"
 
@@ -445,7 +485,7 @@ parameters = ["n ≥ 1"]
 wikipedia = "Free monoid"
 
 [string-inf]
-symbol = "Σ∞*"
+symbol = "Σ_∞*"
 name = "Strings over an infinite alphabet"
 kind = "set"
 description = "The words, each of finite length, that can be written with infinitely many letters. ε is the empty word."
@@ -456,37 +496,58 @@ symbol = "ℝⁿ"
 name = "Real vectors"
 kind = "set"
 description = "Lists of n real numbers: the points, or the arrows, of a space with n dimensions."
-cardinality = "2^ℵ₀"
+lean_imports = ["Mathlib.Basic.Real.Basic"]
+lean_parameters = "(n : ℕ) [NeZero n]"
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 parameters = ["n ≥ 1"]
 wikipedia = "Real coordinate space"
 
 [matrix]
-symbol = "ℝᵐˣⁿ"
+symbol = "ℝ^{m×n}"
 name = "Real matrices"
 kind = "set"
 description = "Tables of real numbers with m rows and n columns. They describe the linear functions from ℝⁿ to ℝᵐ."
-cardinality = "2^ℵ₀"
+lean_imports = ["Mathlib.Basic.Real.Basic", "Mathlib.Data.Matrix.Mul", "Odbas.Matrices"]
+lean_parameters = "(m n : ℕ) [NeZero m] [NeZero n]"
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 parameters = ["m, n ≥ 1"]
 wikipedia = "Matrix (mathematics)"
 
+[square-matrix]
+symbol = "ℝ^{n×n}"
+name = "Real square matrices"
+notations = ["Mₙ(ℝ)"]
+kind = "set"
+description = "Tables of real numbers with as many rows as columns. They describe the linear functions from ℝⁿ to itself, so any two of them can be multiplied: this is to apply one function after the other."
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+parameters = ["n ≥ 1"]
+lean_parameters = "(n : ℕ) [NeZero n]"
+lean_imports = ["Mathlib.Basic.Real.Basic", "Mathlib.Data.Matrix.Mul", "Odbas.Matrices"]
+wikipedia = "Square matrix"
+
 [tensor-3]
-symbol = "ℝᵐˣⁿˣᵒ"
+symbol = "ℝ^{m×n×o}"
 name = "Real order-3 tensors"
 kind = "set"
 description = "Blocks of real numbers with three indices: a matrix has rows and columns, and this has layers as well."
-cardinality = "2^ℵ₀"
+lean_imports = ["Mathlib.Basic.Real.Basic"]
+lean_parameters = "(m n o : ℕ) [NeZero m] [NeZero n] [NeZero o]"
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 parameters = ["m, n, o ≥ 1"]
 wikipedia = "Tensor"
 
 [tensor-n]
-symbol = "ℝⁱ¹ˣ···ˣⁱⁿ"
+symbol = "ℝ^{i₁×…×iₙ}"
 name = "Real order-n tensors"
 kind = "set"
 description = "Arrays of real numbers with any number n of indices. Vectors are the case n = 1, and matrices n = 2."
-cardinality = "2^ℵ₀"
+lean_imports = ["Mathlib.Basic.Real.Basic"]
+lean_parameters = "(n : ℕ) (i : Fin n → ℕ) [∀ k, NeZero (i k)]"
+cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 parameters = ["i₁, …, iₙ ≥ 1"]
 wikipedia = "Tensor"

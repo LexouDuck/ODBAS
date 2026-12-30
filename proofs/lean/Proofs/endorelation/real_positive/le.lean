@@ -1,7 +1,8 @@
 import Mathlib.Algebra.Order.Positive.Field
 import Mathlib.Basic.Real.Basic
-import Odbas.Orders
+import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Orders
 
 /-! (ℝ⁺*, ≤) -/
 
@@ -23,5 +24,28 @@ theorem transitive :
 theorem comparable :
     Endorelation.Comparable ((· ≤ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop) :=
   Orders.le_comparable
+
+theorem has_increasing_pair :
+    ¬ Endorelation.HasIncreasingPair ((· ≤ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop) :=
+  Orders.le_not_hasIncreasingPair
+
+theorem symmetric :
+    ¬ Endorelation.Symmetric ((· ≤ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop) :=
+  Orders.le_not_symmetric
+
+theorem has_least :
+    ¬ Endorelation.HasLeast ((· ≤ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop) :=
+  Orders.le_not_hasLeast
+
+theorem has_greatest :
+    ¬ Endorelation.HasGreatest ((· ≤ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop) :=
+  Orders.le_not_hasGreatest
+
+theorem subsets_have_least :
+    ¬ Endorelation.SubsetsHaveLeast ((· ≤ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop) :=
+  Orders.le_not_subsetsHaveLeast
+
+theorem set_like : Endorelation.SetLike ((· ≤ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop) :=
+  Endorelation.setLike _
 
 end endorelation.real_positive.le

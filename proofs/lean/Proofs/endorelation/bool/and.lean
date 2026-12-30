@@ -41,6 +41,15 @@ theorem has_least : ¬ HasLeast (Odbas.rel Bool.and) := by decide
 theorem has_greatest : ¬ HasGreatest (Odbas.rel Bool.and) := by decide
 theorem ferrers : Ferrers (Odbas.rel Bool.and) := by decide
 theorem semitransitive : ¬ Semitransitive (Odbas.rel Bool.and) := by decide
+theorem difunctional : Difunctional (Odbas.rel Bool.and) := by decide
+theorem upward_directed : ¬ UpwardDirected (Odbas.rel Bool.and) := by decide
+
+theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair (Odbas.rel Bool.and) :=
+  fun h => by
+  obtain ⟨_, _, _, r⟩ := h fun _ => false
+  exact absurd r (by decide)
+
+theorem set_like : Endorelation.SetLike (Odbas.rel Bool.and) := Endorelation.setLike _
 
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair, subsets-have-least
 

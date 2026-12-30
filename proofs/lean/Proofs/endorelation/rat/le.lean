@@ -1,7 +1,8 @@
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Ring.Rat
-import Odbas.Orders
+import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Orders
 
 /-! (ℚ, ≤) -/
 
@@ -26,5 +27,10 @@ theorem has_greatest : ¬ Endorelation.HasGreatest ((· ≤ ·) : ℚ → ℚ �
 
 theorem subsets_have_least : ¬ Endorelation.SubsetsHaveLeast ((· ≤ ·) : ℚ → ℚ → Prop) :=
   Orders.le_not_subsetsHaveLeast
+
+theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair ((· ≤ ·) : ℚ → ℚ → Prop) :=
+  Orders.le_not_hasIncreasingPair
+
+theorem set_like : Endorelation.SetLike ((· ≤ ·) : ℚ → ℚ → Prop) := Endorelation.setLike _
 
 end endorelation.rat.le

@@ -67,4 +67,7 @@ theorem right_autodistributive :
     ¬ Binary.RightAutodistributive ((· * ·) : Padic p → Padic p → Padic p) :=
   Generic.mul_not_rightAutodistributive (x := 2) (by norm_num)
 
+theorem uniquely_regular : Binary.UniquelyRegular ((· * ·) : Padic p → Padic p → Padic p) :=
+  Generic.mul_uniquelyRegular
+
 end binary.padic_rat.mul

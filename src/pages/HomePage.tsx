@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useQuery } from "../db";
-import { REPOSITORY } from "../model";
+import { FIRST, REPOSITORY } from "../model";
 import { algebraHref, Mark, Sym } from "../ui";
 import { Table } from "./TablePage";
 
@@ -61,15 +61,15 @@ export function HomePage() {
 					{EXAMPLES.map(([link, text]) => <li key={link}><a href={link}>{text}</a></li>)}
 				</ul>
 				<p>
-					Everything is open:
-					<a href={REPOSITORY}>add a proof or correct a mistake on GitHub</a>,
-					<a href="odbas.db" download>download the database</a> (SQLite), or
+					Everything is open:{" "}
+					<a href={REPOSITORY}>add a proof or correct a mistake on GitHub</a>,{" "}
+					<a href="odbas.db" download>download the database</a> (SQLite), or{" "}
 					<a href="#/sql">query it here in SQL</a>.
 				</p>
 				<h2>The table</h2>
 				<p>Each column is an operation on a structure, and each row a property. Click on a mark to see the proof.</p>
 			</div>
-			<Table kind="binary" only={null} />
+			<Table kind={FIRST} />
 		</main>
 	);
 }

@@ -17,7 +17,7 @@ CREATE TABLE structure (
 	name              TEXT NOT NULL,
 	description       TEXT,
 	kind              TEXT NOT NULL CHECK (kind IN ('set', 'class')),
-	cardinality       TEXT,           -- as written: "2", "ℵ₀", "2^ℵ₀", "n!"
+	cardinality       TEXT,           -- as written: "2", "ℵ₀", "2^{ℵ₀}", "n!"
 	cardinality_class TEXT CHECK (cardinality_class IN ('finite', 'countable', 'continuum', 'larger', 'proper-class')),
 	wikipedia         TEXT,           -- page title
 	mathworld         TEXT,           -- page name
@@ -89,7 +89,8 @@ CREATE TABLE property_definition (
 	language    TEXT NOT NULL CHECK (language IN ('lean', 'rocq', 'agda')),
 	source      TEXT NOT NULL,
 	path        TEXT NOT NULL,
-	PRIMARY KEY (property_id, language)
+	partial     INTEGER NOT NULL,        -- 1: the one for operations that are not defined everywhere
+	PRIMARY KEY (property_id, language, partial)
 ) WITHOUT ROWID;
 
 -- Other names and notations. Exactly one of the three ids is set.
@@ -166,17 +167,15 @@ CREATE TABLE proof (
 	-- checked:    accepted by its prover, as a proof of exactly this
 	-- incomplete: accepted, but it rests on sorry, admit or an unusual axiom
 	-- written:    on paper; nobody but its readers checked it
-	-- draft:      from proofs/drafts, never checked
-	state       TEXT NOT NULL CHECK (state IN ('checked', 'incomplete', 'written', 'draft')),
-	verdict     TEXT CHECK (verdict IN ('holds', 'fails')),  -- null for a draft
+	state       TEXT NOT NULL CHECK (state IN ('checked', 'incomplete', 'written')),
+	verdict     TEXT NOT NULL CHECK (verdict IN ('holds', 'fails')),
 	statement   TEXT,
 	axioms      TEXT,                    -- space-separated
 	path        TEXT NOT NULL,
 	line        INTEGER,
 	end_line    INTEGER,
 	created     TEXT,                    -- when its file appeared
-	updated     TEXT,                    -- when its own lines last changed
-	CHECK (state = 'draft' OR verdict IS NOT NULL)
+	updated     TEXT                     -- when its own lines last changed
 );
 CREATE INDEX proof_by_assertion ON proof (algebra_id, property_id);
 -- Kept apart so that listing proofs does not download their text.
@@ -185,4 +184,15 @@ CREATE TABLE proof_use (
 	proof_id INTEGER NOT NULL REFERENCES proof,
 	uses_id  INTEGER NOT NULL REFERENCES proof,
 	PRIMARY KEY (proof_id, uses_id)
+) WITHOUT ROWID;
+
+------------------------------------------------------------------ for the pages
+
+-- What is worth comparing with what, both ways. From data/see_also.toml.
+CREATE TABLE see_also (
+	type     TEXT NOT NULL CHECK (type IN ('structure', 'operation', 'property')),
+	id       INTEGER NOT NULL,           -- of a row of that table
+	position INTEGER NOT NULL,           -- 1 for the closest
+	other_id INTEGER NOT NULL,           -- of the same type
+	PRIMARY KEY (type, id, position)
 ) WITHOUT ROWID;

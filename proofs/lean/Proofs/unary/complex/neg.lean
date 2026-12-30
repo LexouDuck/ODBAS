@@ -1,0 +1,35 @@
+import Odbas.Functions
+
+/-! (ℂ, −…) -/
+
+namespace unary.complex.neg
+open Odbas
+
+theorem closed : Odbas.Unary.Closed ((- ·) : ℂ → ℂ) := fun _ => ⟨_, rfl⟩
+
+theorem has_fixed_point : Odbas.Unary.HasFixedPoint ((- ·) : ℂ → ℂ) := ⟨0, neg_zero⟩
+
+theorem identity : ¬ Odbas.Unary.Identity ((- ·) : ℂ → ℂ) := fun h => by
+  have := congrArg Complex.re (h 1); norm_num at this
+
+theorem constant : ¬ Odbas.Unary.Constant ((- ·) : ℂ → ℂ) := fun h => by
+  have := congrArg Complex.re (h 0 1); norm_num at this
+
+theorem involutive : Odbas.Unary.Involutive ((- ·) : ℂ → ℂ) := neg_neg
+
+theorem idempotent : ¬ Odbas.Unary.Idempotent ((- ·) : ℂ → ℂ) := fun h => by
+  have := congrArg Complex.re (h 1); norm_num at this
+
+theorem unipotent : ¬ Odbas.Unary.Unipotent ((- ·) : ℂ → ℂ) := fun h => by
+  have := congrArg Complex.re (h 0 1); norm_num at this
+
+theorem well_defined : Odbas.Unary.WellDefined ((- ·) : ℂ → ℂ) := fun _ _ h => by rw [h]
+
+theorem additive : Odbas.Unary.Additive ((- ·) : ℂ → ℂ) := neg_add
+
+theorem multiplicative : ¬ Odbas.Unary.Multiplicative ((- ·) : ℂ → ℂ) := fun h => by
+  have := congrArg Complex.re (h 1 1); norm_num at this
+
+theorem analytic : Odbas.Unary.Analytic ((- ·) : ℂ → ℂ) := fun _ => analyticAt_id.neg
+
+end unary.complex.neg

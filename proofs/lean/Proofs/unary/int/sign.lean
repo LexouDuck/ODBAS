@@ -1,0 +1,43 @@
+import Mathlib.Topology.Instances.Int
+import Mathlib.Topology.Order.Basic
+import Odbas
+import Odbas.Analysis
+
+/-! (ℤ, sgn) -/
+
+namespace unary.int.sign
+open Odbas
+
+theorem closed : Odbas.Unary.Closed Int.sign := fun _ => ⟨_, rfl⟩
+
+theorem has_fixed_point : Odbas.Unary.HasFixedPoint Int.sign := ⟨0, rfl⟩
+
+theorem identity : ¬ Odbas.Unary.Identity Int.sign := fun h => absurd (h 2) (by decide)
+
+theorem constant : ¬ Odbas.Unary.Constant Int.sign := fun h => absurd (h 0 1) (by decide)
+
+theorem idempotent : Odbas.Unary.Idempotent Int.sign := fun _ => Int.sign_sign
+
+theorem unipotent : ¬ Odbas.Unary.Unipotent Int.sign := fun h => absurd (h 0 1) (by decide)
+
+theorem well_defined : Odbas.Unary.WellDefined Int.sign := fun _ _ h => by rw [h]
+
+theorem increasing : Odbas.Unary.Increasing Int.sign :=
+  fun a b h => by grind [Int.sign_eq_one_iff_pos, Int.sign_eq_neg_one_iff_neg, Int.sign_eq_zero_iff_zero]
+
+theorem decreasing : ¬ Odbas.Unary.Decreasing Int.sign := fun h => absurd (h 0 1) (by decide)
+
+theorem even : ¬ Odbas.Unary.Even Int.sign := fun h => absurd (h 1) (by decide)
+
+theorem odd : Odbas.Unary.Odd Int.sign := fun _ => Int.sign_neg _
+
+theorem additive : ¬ Odbas.Unary.Additive Int.sign := fun h => absurd (h 1 1) (by decide)
+
+theorem multiplicative : Odbas.Unary.Multiplicative Int.sign := fun a b => Int.sign_mul a b
+
+theorem subadditive : ¬ Odbas.Unary.Subadditive Int.sign :=
+  fun h => absurd (h 2 (-1)) (by decide)
+
+theorem continuous : Unary.Continuous Int.sign := continuous_of_discreteTopology
+
+end unary.int.sign

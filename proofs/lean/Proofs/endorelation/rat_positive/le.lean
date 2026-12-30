@@ -1,8 +1,9 @@
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Positive.Field
 import Mathlib.Algebra.Order.Ring.Rat
-import Odbas.Orders
+import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Orders
 
 /-! (ℚ⁺*, ≤) -/
 
@@ -24,5 +25,28 @@ theorem transitive :
 theorem comparable :
     Endorelation.Comparable ((· ≤ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop) :=
   Orders.le_comparable
+
+theorem has_increasing_pair :
+    ¬ Endorelation.HasIncreasingPair ((· ≤ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop) :=
+  Orders.le_not_hasIncreasingPair
+
+theorem symmetric :
+    ¬ Endorelation.Symmetric ((· ≤ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop) :=
+  Orders.le_not_symmetric
+
+theorem has_least :
+    ¬ Endorelation.HasLeast ((· ≤ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop) :=
+  Orders.le_not_hasLeast
+
+theorem has_greatest :
+    ¬ Endorelation.HasGreatest ((· ≤ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop) :=
+  Orders.le_not_hasGreatest
+
+theorem subsets_have_least :
+    ¬ Endorelation.SubsetsHaveLeast ((· ≤ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop) :=
+  Orders.le_not_subsetsHaveLeast
+
+theorem set_like : Endorelation.SetLike ((· ≤ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop) :=
+  Endorelation.setLike _
 
 end endorelation.rat_positive.le

@@ -61,4 +61,11 @@ theorem right_zero : ¬ Binary.RightZero ((· * ·) : ℂ → ℂ → ℂ) :=
 theorem conservative : ¬ Binary.Conservative ((· * ·) : ℂ → ℂ → ℂ) :=
   fun h => absurd (h 2 2) (by norm_num)
 
+theorem uniquely_regular : Binary.UniquelyRegular ((· * ·) : ℂ → ℂ → ℂ) :=
+  Generic.mul_uniquelyRegular
+
+theorem central : ¬ Binary.Central ((· * ·) : ℂ → ℂ → ℂ) := fun h => absurd (h 0 1) (by norm_num)
+
+theorem moufang : Binary.Moufang ((· * ·) : ℂ → ℂ → ℂ) := by (repeat intro); beta_reduce; ring
+
 end binary.complex.mul

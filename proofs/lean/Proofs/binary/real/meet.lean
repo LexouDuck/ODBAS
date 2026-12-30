@@ -44,4 +44,7 @@ theorem right_zero : ¬ Binary.RightZero ((· ⊓ ·) : ℝ → ℝ → ℝ) :=
 
 theorem conservative : Binary.Conservative ((· ⊓ ·) : ℝ → ℝ → ℝ) := Lattices.meet_conservative
 
+theorem central : ¬ Binary.Central ((· ⊓ ·) : ℝ → ℝ → ℝ) :=
+  fun h => absurd (h 0 1 0) (by norm_num)
+
 end binary.real.meet

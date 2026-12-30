@@ -15,15 +15,15 @@ theorem mem_of {a b c : Bool} {x : ZFSet} :
   simp only [of, ZFSet.mem_sep, ZFSet.mem_insert_iff, ZFSet.mem_singleton]
   tauto
 
-private theorem ne₁ : (∅ : ZFSet.{0}) ≠ {∅} := fun h => by
+theorem ne₁ : (∅ : ZFSet.{0}) ≠ {∅} := fun h => by
   have := ZFSet.mem_singleton.mpr (rfl : (∅ : ZFSet) = ∅)
   rw [← h] at this
   exact ZFSet.notMem_empty _ this
-private theorem ne₂ : (∅ : ZFSet.{0}) ≠ {{∅}} := fun h => by
+theorem ne₂ : (∅ : ZFSet.{0}) ≠ {{∅}} := fun h => by
   have := ZFSet.mem_singleton.mpr (rfl : ({∅} : ZFSet) = {∅})
   rw [← h] at this
   exact ZFSet.notMem_empty _ this
-private theorem ne₃ : ({∅} : ZFSet.{0}) ≠ {{∅}} := fun h =>
+theorem ne₃ : ({∅} : ZFSet.{0}) ≠ {{∅}} := fun h =>
   ne₁ (ZFSet.singleton_injective h)
 
 @[simp] theorem of_subset {a b c a' b' c' : Bool} :
@@ -76,5 +76,76 @@ theorem exists_between {a b : ZFSet.{0}} (h : ¬ a ⊆ b) : ∃ x, ¬ a ⊆ x �
     · have : insert b b ∈ b := t (ZFSet.mem_singleton.mpr rfl)
       exact ZFSet.mem_asymm this (ZFSet.mem_insert b b)
   · exact ⟨{b}, s, fun t => ZFSet.mem_irrefl b (t (ZFSet.mem_singleton.mpr rfl))⟩
+
+/-- {{∅, {∅}, {{∅}}}} is outside of these eight: neither above {∅}, nor below the largest. -/
+theorem outside : ¬ of true false false ⊂ {of true true true} := fun h => by
+  have zero : ∀ b c, ∅ ∈ of true b c := fun b c => mem_of.mpr (.inl ⟨rfl, rfl⟩)
+  have : ∅ = of true true true := ZFSet.mem_singleton.mp (h.1 (zero _ _))
+  exact ZFSet.notMem_empty ∅ (this ▸ zero true true)
+theorem outside' : ¬ {of true true true} ⊂ of true true true := fun h =>
+  ZFSet.mem_irrefl _ (h.1 (ZFSet.mem_singleton.mpr rfl))
+
+/-! ### Sequences of sets, made from a sequence of elements that are all different -/
+
+/-- ∅, {∅}, {{∅}}… -/
+def element : ℕ → ZFSet.{0}
+  | 0 => ∅
+  | n + 1 => {element n}
+theorem singleton_ne_empty (a : ZFSet.{0}) : ({a} : ZFSet) ≠ ∅ := fun h =>
+  ZFSet.notMem_empty a (h ▸ ZFSet.mem_singleton.mpr rfl)
+theorem element_injective : Function.Injective element := fun m n h => by
+  induction m generalizing n with
+  | zero => cases n with
+    | zero => rfl
+    | succ n => exact (singleton_ne_empty _ h.symm).elim
+  | succ m ih => cases n with
+    | zero => exact (singleton_ne_empty _ h).elim
+    | succ n => rw [ih n (ZFSet.singleton_injective h)]
+
+/-- The set of the elements whose numbers are in `s`. -/
+noncomputable def numbered (s : Set ℕ) : ZFSet.{0} := ZFSet.range fun n : s => element n
+theorem numbered_subset {s t : Set ℕ} : numbered s ⊆ numbered t ↔ s ⊆ t := by
+  constructor
+  · intro h n hn
+    obtain ⟨m, hm⟩ := ZFSet.mem_range.mp (h (ZFSet.mem_range.mpr ⟨⟨n, hn⟩, rfl⟩))
+    have : (m : ℕ) = n := element_injective hm
+    exact this ▸ m.2
+  · intro h x hx
+    obtain ⟨n, rfl⟩ := ZFSet.mem_range.mp hx
+    exact ZFSet.mem_range.mpr ⟨⟨n, h n.2⟩, rfl⟩
+theorem numbered_ssubset {s t : Set ℕ} : numbered s ⊂ numbered t ↔ s ⊂ t :=
+  and_congr numbered_subset numbered_subset.not
+
+/-- {0, …, n − 1}: each one is included in the next. -/
+noncomputable def growing (n : ℕ) : ZFSet.{0} := numbered {k | k < n}
+/-- {n, n + 1, …}: each one is included in the previous one, without end. -/
+noncomputable def shrinking (n : ℕ) : ZFSet.{0} := numbered {k | n ≤ k}
+theorem growing_ssubset {m n : ℕ} (h : m < n) : growing m ⊂ growing n :=
+  numbered_ssubset.mpr ⟨fun _ k => lt_trans k h, fun s => lt_irrefl m (s h)⟩
+theorem shrinking_ssubset {m n : ℕ} (h : m < n) : shrinking n ⊂ shrinking m :=
+  numbered_ssubset.mpr ⟨fun _ k => le_trans h.le k, fun s => not_le_of_gt h (s (le_refl m))⟩
+/-- {0}, {1}, {2}…: none is included in another. -/
+theorem singletons {m n : ℕ} (h : m ≠ n) : ¬ ({element m} : ZFSet) ⊆ {element n} := fun s =>
+  h (element_injective (ZFSet.mem_singleton.mp (s (ZFSet.mem_singleton.mpr rfl))))
+
+/-! ### What is too large to be a set -/
+
+/-- Not all sets, nor as many, are the elements of a set. -/
+theorem too_many {R : ZFSet.{0} → ZFSet.{0} → Prop} {a : ZFSet.{0}} (f : ZFSet.{0} → ZFSet.{0})
+    (hf : Function.Injective f) (h : ∀ x, R (f x) a) : ¬ Endorelation.SetLike R := fun s => by
+  obtain ⟨T, g, hg⟩ := s a
+  let i : ZFSet.{0} → T := fun x => g ⟨f x, h x⟩
+  have hi : Function.Injective i := fun x y e => hf (congrArg Subtype.val (hg _ _ e))
+  have : Small.{0} ZFSet.{0} := small_of_injective hi
+  exact ZFSet.mem_irrefl _ (ZFSet.mem_range_self (f := fun x : ZFSet.{0} => x) (ZFSet.range fun x : ZFSet.{0} => x))
+/-- The subsets of a set are the elements of a set. -/
+theorem few {R : ZFSet.{0} → ZFSet.{0} → Prop} (h : ∀ x a, R x a → x ⊆ a) :
+    Endorelation.SetLike R := fun a =>
+  ⟨Shrink.{0} a.powerset, fun x => equivShrink a.powerset ⟨x.1, ZFSet.mem_powerset.mpr (h _ _ x.2)⟩,
+    fun _ _ e => Subtype.ext (Subtype.mk.inj ((equivShrink a.powerset).injective e))⟩
+theorem empty_notMem (x : ZFSet.{0}) : (∅ : ZFSet) ∉ ({{x}} : ZFSet) := fun h =>
+  singleton_ne_empty x (ZFSet.mem_singleton.mp h).symm
+theorem double_injective : Function.Injective fun x : ZFSet.{0} => ({{x}} : ZFSet) :=
+  fun _ _ h => ZFSet.singleton_injective (ZFSet.singleton_injective h)
 
 end Odbas.Sets

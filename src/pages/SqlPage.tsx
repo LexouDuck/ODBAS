@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { execute, traffic, useQuery, type Value } from "../db";
 import { replace } from "../router";
-import { Code, Colored, Sym } from "../ui";
+import { Code, Colored } from "../ui";
 
 const EXAMPLE = `-- Operations that are associative but not commutative
 SELECT a.symbol, x.evidence, y.evidence
@@ -50,7 +50,7 @@ export function SqlPage({ initial }: { initial: string | null }) {
 				<div className="scroll">
 					<table className="list">
 						<thead><tr>{result.columns.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr></thead>
-						<tbody>{result.values.slice(0, 500).map((row, i) => <tr key={i}>{row.map((v, j) => <td key={j}><Sym>{v}</Sym></td>)}</tr>)}</tbody>
+						<tbody>{result.values.slice(0, 500).map((row, i) => <tr key={i}>{row.map((v, j) => <td key={j}><span className="math">{v}</span></td>)}</tr>)}</tbody>
 					</table>
 				</div>
 			)}

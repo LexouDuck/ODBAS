@@ -44,5 +44,9 @@ theorem right_divisible : RightDivisible Bool.xor := by decide
 theorem left_zero : ¬ LeftZero Bool.xor := by decide
 theorem right_zero : ¬ RightZero Bool.xor := by decide
 theorem conservative : ¬ Conservative Bool.xor := by decide
+theorem central : ¬ Central Bool.xor := by decide
+theorem regular : Regular Bool.xor := by decide
+theorem uniquely_regular : UniquelyRegular Bool.xor := by decide
+theorem moufang : Moufang Bool.xor := by decide
 
 end binary.bool.xor

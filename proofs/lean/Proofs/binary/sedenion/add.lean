@@ -1,60 +1,67 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.NormNum
-import Odbas.Generic
+import Odbas.Octonions
 
-/-! (𝕊, +) as ℝ¹⁶, which is all that addition needs -/
+/-! (𝕊, +) -/
 
 namespace binary.sedenion.add
 open Odbas
 
-theorem closed : Binary.Closed ((· + ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
+theorem closed : Binary.Closed ((· + ·) : Sedenion → Sedenion → Sedenion) :=
   Generic.add_closed
 
-theorem unital : Binary.Unital ((· + ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
+theorem unital : Binary.Unital ((· + ·) : Sedenion → Sedenion → Sedenion) :=
   Generic.add_unital
 
-theorem inversible : Binary.Inversible ((· + ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
+theorem inversible : Binary.Inversible ((· + ·) : Sedenion → Sedenion → Sedenion) :=
   Generic.add_inversible
 
 theorem left_cancellative :
-    Binary.LeftCancellative ((· + ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
+    Binary.LeftCancellative ((· + ·) : Sedenion → Sedenion → Sedenion) :=
   Generic.add_left_cancellative
 
-theorem associative : Binary.Associative ((· + ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
+theorem associative : Binary.Associative ((· + ·) : Sedenion → Sedenion → Sedenion) :=
   Generic.add_associative
 
-theorem commutative : Binary.Commutative ((· + ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
+theorem commutative : Binary.Commutative ((· + ·) : Sedenion → Sedenion → Sedenion) :=
   Generic.add_commutative
 
 theorem left_absorbant :
-    ¬ Binary.LeftAbsorbant ((· + ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
-  Generic.add_not_leftAbsorbant (x := fun _ => 1) fun h => absurd (congrFun h 0) (by norm_num)
+    ¬ Binary.LeftAbsorbant ((· + ·) : Sedenion → Sedenion → Sedenion) :=
+  Generic.add_not_leftAbsorbant (x := 1) one_ne_zero
 
-theorem idempotent : ¬ Binary.Idempotent ((· + ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
-  Generic.add_not_idempotent (x := fun _ => 1) fun h => absurd (congrFun h 0) (by norm_num)
+theorem idempotent : ¬ Binary.Idempotent ((· + ·) : Sedenion → Sedenion → Sedenion) :=
+  Generic.add_not_idempotent (x := 1) one_ne_zero
 
-theorem unipotent : ¬ Binary.Unipotent ((· + ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
-  Generic.add_not_unipotent (x := fun _ => 1) fun h => absurd (congrFun h 0) (by norm_num)
+theorem unipotent : ¬ Binary.Unipotent ((· + ·) : Sedenion → Sedenion → Sedenion) :=
+  Generic.add_not_unipotent (x := 1) Hypercomplex.two_ne
 
 theorem left_zeropotent :
-    ¬ Binary.LeftZeropotent ((· + ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
-  Generic.add_not_leftZeropotent (x := fun _ => 1) fun h => absurd (congrFun h 0) (by norm_num)
+    ¬ Binary.LeftZeropotent ((· + ·) : Sedenion → Sedenion → Sedenion) :=
+  Generic.add_not_leftZeropotent (x := 1) one_ne_zero
 
 theorem well_defined :
-    Binary.WellDefined ((· + ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
+    Binary.WellDefined ((· + ·) : Sedenion → Sedenion → Sedenion) :=
   Generic.add_wellDefined
 
-theorem left_unar : ¬ Binary.LeftUnar ((· + ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
-  Generic.add_not_leftUnar (x := fun _ => 1) fun h => absurd (congrFun h 0) (by norm_num)
+theorem left_unar : ¬ Binary.LeftUnar ((· + ·) : Sedenion → Sedenion → Sedenion) :=
+  Generic.add_not_leftUnar (x := 1) one_ne_zero
 
 theorem left_autodistributive :
-    ¬ Binary.LeftAutodistributive ((· + ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
-  Generic.add_not_leftAutodistributive (x := fun _ => 1) fun h => absurd (congrFun h 0) (by norm_num)
+    ¬ Binary.LeftAutodistributive ((· + ·) : Sedenion → Sedenion → Sedenion) :=
+  Generic.add_not_leftAutodistributive (x := 1) one_ne_zero
 
-theorem left_zero : ¬ Binary.LeftZero ((· + ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
+theorem left_zero : ¬ Binary.LeftZero ((· + ·) : Sedenion → Sedenion → Sedenion) :=
   fun h => absurd (h 0 1) (by norm_num)
 
-theorem right_zero : ¬ Binary.RightZero ((· + ·) : (Fin 16 → ℝ) → (Fin 16 → ℝ) → (Fin 16 → ℝ)) :=
+theorem right_zero : ¬ Binary.RightZero ((· + ·) : Sedenion → Sedenion → Sedenion) :=
   fun h => absurd (h 1) (by norm_num)
+
+theorem periodic : ¬ Binary.Periodic ((· + ·) : Sedenion → Sedenion → Sedenion) :=
+  Generic.add_not_periodic Hypercomplex.nsmul_ne
+
+theorem central : ¬ Binary.Central ((· + ·) : Sedenion → Sedenion → Sedenion) :=
+  fun h => absurd (h 0 0 1) (by norm_num)
+
+theorem moufang : Binary.Moufang ((· + ·) : Sedenion → Sedenion → Sedenion) :=
+  fun a b c => by show a + (b + (a + c)) = a + b + a + c; abel
 
 end binary.sedenion.add

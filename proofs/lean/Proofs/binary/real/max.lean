@@ -41,4 +41,6 @@ theorem right_zero : ¬ Binary.RightZero (max : ℝ → ℝ → ℝ) := fun h =>
 
 theorem conservative : Binary.Conservative (max : ℝ → ℝ → ℝ) := Lattices.join_conservative
 
+theorem central : ¬ Binary.Central (max : ℝ → ℝ → ℝ) := fun h => absurd (h 0 0 1) (by norm_num)
+
 end binary.real.max

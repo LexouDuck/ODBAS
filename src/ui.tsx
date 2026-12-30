@@ -1,5 +1,6 @@
 import { Children, Component, useEffect, useMemo, useState, type ReactNode } from "react";
 import { formulate } from "./formulation";
+import { parse, plain, type Part } from "./notation";
 import { ALIASES, EVIDENCE, KINDS, partOf, STATUS, wikipediaUrl, type Assertion, type Evidence, type Kind, type Language, type Status } from "./model";
 import { useQuery } from "./db";
 import { href } from "./router";
@@ -20,14 +21,17 @@ export function Mark({ status, evidence }: { status?: Status; evidence?: Evidenc
 	);
 }
 
-/** Some indices have a character of their own, as in "𝔽ₚ"; the others are written "𝔽_q". */
-const indices = (text: string) => text.split(/_(\p{L})/u).map((part, i) => i % 2 ? <sub key={i}>{part}</sub> : part);
+const typeset = (parts: Part[]): ReactNode[] => parts.map((part, i) => typeof part === "string" ? part
+	: part.shift === "sub" ? <sub key={i}>{typeset(part.parts)}</sub> : <sup key={i}>{typeset(part.parts)}</sup>);
+
+/** Text with its indices and exponents in place. */
+export const indices = (text: string | null | undefined) => text && typeset(parse(text));
 
 export function Sym({ children }: { children: ReactNode }) {
 	return <span className="math">{Children.map(children, (child) => typeof child === "string" ? indices(child) : child)}</span>;
 }
 
-export const article = (noun: string) => `${/^[aeiou]/i.test(noun) ? "an" : "a"} ${noun}`;
+export const article = (noun: string) => `${/^([aeiou]|n-)/i.test(noun) ? "an" : "a"} ${noun}`;
 
 /** A name inside of a sentence: "Real numbers" becomes "real numbers", but "NAND" stays. */
 export const lower = (name: string) => /^\p{Lu}\p{Ll}/u.test(name) ? name[0].toLowerCase() + name.slice(1) : name;
@@ -49,6 +53,11 @@ export function Aliases({ names }: { names?: string | null }) {
 
 export function Wikipedia({ title }: { title: string | null }) {
 	return title ? <a href={wikipediaUrl(title)}>{title} on Wikipedia</a> : null;
+}
+
+/** For ÷, or − on ℕ. What Odbas/Partial.lean says, in words. */
+export function PartialOperation({ symbol }: { symbol: string }) {
+	return <p><Sym>{symbol}</Sym> is not defined everywhere. Two sides of an equation count as equal when both are defined and are the same, or when neither is defined.</p>;
 }
 
 export function EvidenceTag({ evidence }: { evidence: Assertion["evidence"] }) {
@@ -75,7 +84,7 @@ const useProperties = () => useQuery<{ kind: string; slug: string; name: string;
 
 /** A definition on one line, for a tooltip. */
 export const spoken = (p: { definition: string | null; variables: string | null }) =>
-	p.definition && (p.variables ? `∀ ${p.variables} ∈ S, ${p.definition}` : p.definition);
+	p.definition && plain(p.variables ? `∀ ${p.variables} ∈ S, ${p.definition}` : p.definition);
 
 /** What a property says: of any algebra, or of one if its `structure` and `operations` are given.
  *  Where it is made of other properties, `link` says where their names lead. */
@@ -83,8 +92,8 @@ export function Definition({ kind, definition, variables, context, structure = "
 	kind: Kind; definition: string; variables: string | null; context: string | null; structure?: string; operations?: string[]; link?: (kind: string, slug: string) => string;
 }) {
 	const properties = useProperties();
-	const say = (text: string) => !operations ? text
-		: formulate(text, structure, operations, KINDS[kind].signs).map((part, i) => part.own ? <b key={i}>{indices(part.text)}</b> : part.text);
+	const say = (text: string) => !operations ? indices(text)
+		: formulate(text, structure, operations, KINDS[kind].signs).map((part, i) => part.own ? <b key={i}>{indices(part.text)}</b> : <span key={i}>{indices(part.text)}</span>);
 	let about = kind; // "(S,⊕) monoid" is about one operation of a pair
 	const parts = definition.split(/( ∧ | ∨ |¬|\(S,[^()]*\) )/).map((part, i) => {
 		if (i % 2) about = part.startsWith("(") ? partOf(kind, part.slice(3, -2).split(",").map((sign) => KINDS[kind].signs.indexOf(sign))).kind : kind;
@@ -95,7 +104,7 @@ export function Definition({ kind, definition, variables, context, structure = "
 	});
 	return (
 		<div className="definition math">
-			{variables && <p>∀ {variables} ∈ {say("S")},</p>}
+			{variables && <p>∀ {indices(variables)} ∈ {say("S")},</p>}
 			<p>{parts}</p>
 			{context && <p className="context">where {say(context)}</p>}
 		</div>

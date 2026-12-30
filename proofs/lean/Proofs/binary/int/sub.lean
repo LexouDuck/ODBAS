@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.Generic
 
 /-! (ℤ, −) -/
 
@@ -56,6 +58,14 @@ theorem right_divisible : RightDivisible Int.sub :=
 theorem left_zero : ¬ LeftZero Int.sub := fun h => absurd (h 0 1) (by decide)
 theorem right_zero : ¬ RightZero Int.sub := fun h => absurd (h 0 1) (by decide)
 theorem conservative : ¬ Conservative Int.sub := fun h => absurd (h 0 1) (by decide)
+
+theorem uniquely_regular : Binary.UniquelyRegular Int.sub :=
+  Generic.sub_uniquelyRegular (G := Int)
+
+theorem power_associative : ¬ Binary.PowerAssociative Int.sub :=
+  fun h => absurd (h 1 0 1) (by decide)
+
+theorem moufang : ¬ Binary.Moufang Int.sub := fun h => absurd (h 1 0 0) (by decide)
 
 -- Not proved here, though the rules may settle it: unital, left-inversible, right-inversible, absorbant
 

@@ -106,4 +106,18 @@ theorem conservative :
     ¬ Binary.Conservative ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   fun h => absurd (h 1 1) (by norm_num)
 
+theorem uniquely_regular :
+    Binary.UniquelyRegular ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  Generic.sub_uniquelyRegular
+
+theorem power_associative :
+    ¬ Binary.PowerAssociative ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  Generic.sub_not_powerAssociative (x := 1) fun h => absurd (congrArg QuaternionAlgebra.re h) (by norm_num)
+
+theorem moufang : ¬ Binary.Moufang ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  Generic.sub_not_moufang (x := 1) fun h => absurd (congrArg QuaternionAlgebra.re h) (by norm_num)
+
+theorem central : ¬ Binary.Central ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  fun h => absurd (h 0 0 1) (by norm_num)
+
 end binary.quaternion.sub

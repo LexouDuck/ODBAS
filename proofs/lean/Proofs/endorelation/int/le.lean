@@ -64,6 +64,16 @@ theorem subsets_have_least : ¬ SubsetsHaveLeast ((· ≤ ·) : Int → Int → 
   omega
 theorem ferrers : Ferrers ((· ≤ ·) : Int → Int → Prop) := by intros; grind
 theorem semitransitive : Semitransitive ((· ≤ ·) : Int → Int → Prop) := by intros; grind
+theorem difunctional : ¬ Difunctional ((· ≤ ·) : Int → Int → Prop) :=
+  fun h => absurd (h 1 1 0 0) (by decide)
+
+theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair ((· ≤ ·) : Int → Int → Prop) :=
+  fun h => by
+  obtain ⟨i, j, l, e⟩ := h fun n => -(n : Int)
+  have : -(i : Int) ≤ -(j : Int) := e
+  omega
+
+theorem set_like : Endorelation.SetLike ((· ≤ ·) : Int → Int → Prop) := Endorelation.setLike _
 
 -- Not proved here, though the rules may settle it: well-founded, left-total, right-total, dense, has-increasing-pair
 

@@ -1,0 +1,76 @@
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Odbas.Functions
+
+/-! (ℂ, exp) -/
+
+namespace unary.complex.exp
+open Odbas
+
+private theorem e_ne : Complex.exp 1 ≠ 1 := fun h => by
+  have : ((Real.exp 1 : ℝ) : ℂ) = 1 := by rw [Complex.ofReal_exp, Complex.ofReal_one]; exact h
+  have : Real.exp 1 = 1 := by exact_mod_cast this
+  exact (Real.one_lt_exp_iff.mpr one_pos).ne' this
+private theorem e_ne_inv : Complex.exp 1 ≠ (Complex.exp 1)⁻¹ := fun h => by
+  have h : ((Real.exp 1 : ℝ) : ℂ) = (((Real.exp 1)⁻¹ : ℝ) : ℂ) := by
+    rw [Complex.ofReal_inv, Complex.ofReal_exp, Complex.ofReal_one]; exact h
+  have g := Real.one_lt_exp_iff.mpr one_pos
+  have := inv_lt_one_of_one_lt₀ g
+  linarith [Complex.ofReal_injective h]
+
+theorem closed : Odbas.Unary.Closed Complex.exp := fun _ => ⟨_, rfl⟩
+
+theorem identity : ¬ Odbas.Unary.Identity Complex.exp := fun h => by
+  have := congrArg Complex.re (h 0); norm_num at this
+
+theorem constant : ¬ Odbas.Unary.Constant Complex.exp :=
+  fun h => e_ne ((h 1 0).trans Complex.exp_zero)
+
+theorem idempotent : ¬ Odbas.Unary.Idempotent Complex.exp := fun h => by
+  have := h 0; rw [Complex.exp_zero] at this; exact e_ne this
+
+theorem unipotent : ¬ Odbas.Unary.Unipotent Complex.exp := fun h => by
+  have := h 0 (Real.pi * Complex.I)
+  rw [Complex.exp_zero, Complex.exp_pi_mul_I, Complex.exp_neg] at this
+  exact e_ne_inv this
+
+theorem potent : ¬ Odbas.Unary.Potent Complex.exp := fun h => by
+  -- from 0: 1, e, e^e… is never 1 again
+  have real : ∀ n, Unary.power Complex.exp 0 n = (Unary.power Real.exp 0 n : ℝ) := fun n => by
+    induction n with
+    | zero => rfl
+    | succ n ih => exact (congrArg Complex.exp ih).trans (Complex.ofReal_exp _).symm
+  have up : ∀ n, 0 ≤ Unary.power Real.exp 0 n := fun n => by
+    cases n with
+    | zero => exact le_rfl
+    | succ n => exact (Real.exp_pos _).le
+  obtain ⟨n, hn⟩ := h 0
+  rw [real, Complex.exp_zero] at hn
+  have h1 : Real.exp (Unary.power Real.exp 0 (n + 1)) = Real.exp 0 :=
+    (Complex.ofReal_injective (hn.trans Complex.ofReal_one.symm)).trans Real.exp_zero.symm
+  have h2 : (1 : ℝ) ≤ Unary.power Real.exp 0 (n + 1) := Real.one_le_exp (up n)
+  linarith [Real.exp_injective h1]
+
+theorem well_defined : Odbas.Unary.WellDefined Complex.exp := fun _ _ h => by rw [h]
+
+theorem surjective : ¬ Odbas.Unary.Surjective Complex.exp := fun h => by
+  obtain ⟨x, hx⟩ := h 0; exact Complex.exp_ne_zero x hx
+
+theorem even : ¬ Odbas.Unary.Even Complex.exp := fun h => by
+  have := h 1; rw [Complex.exp_neg] at this; exact e_ne_inv this.symm
+
+theorem odd : ¬ Odbas.Unary.Odd Complex.exp := fun h => by have := h 0; norm_num at this
+
+theorem periodic : Odbas.Unary.Periodic Complex.exp :=
+  ⟨2 * Real.pi * Complex.I, by simp [Real.pi_ne_zero, Complex.I_ne_zero],
+  Complex.exp_periodic⟩
+
+theorem additive : ¬ Odbas.Unary.Additive Complex.exp := fun h => by
+  have := congrArg Complex.re (h 0 0); norm_num at this
+
+theorem multiplicative : ¬ Odbas.Unary.Multiplicative Complex.exp := fun h => by
+  have := h 1 0; rw [mul_zero, Complex.exp_zero, mul_one] at this; exact e_ne this.symm
+
+theorem analytic : Odbas.Unary.Analytic Complex.exp := fun _ => analyticAt_cexp
+
+end unary.complex.exp

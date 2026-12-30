@@ -9,6 +9,8 @@
 #                   ∃(e ∈ S), ∀(a ∈ S) is not the same as ∀(a ∈ S), ∃(e ∈ S).
 # variables         those variables, when tools/catalogue.py cannot tell them from the formula.
 # where             the names in the formula that are neither: { e = "the neutral element of ○" }.
+# structures        the only structures where it makes sense, when it takes more than the operation
+#                   itself: an even function needs −x. All of them, if this is not given.
 # requires          the properties without which it would make no sense. Each needs a rule too, such
 #                   as "inversible => unital" in rules.toml.
 # note              why the definition differs from the original spreadsheet.
@@ -79,8 +81,10 @@ wikipedia = "Symmetric relation"
 
 [endorelation.asymmetric]
 name = "asymmetric"
+aliases = ["orderable"]
 description = "The relation never goes both ways, as in “is a parent of” or <."
 definition = "(a ○ b) ⇒ ¬(b ○ a)"
+note = "Also written ¬((a ○ b) ∧ (b ○ a)): saying that P rules out Q is saying that P and Q never hold together."
 wikipedia = "Asymmetric relation"
 
 [endorelation.anti-symmetric]
@@ -165,6 +169,13 @@ description = "Two elements that the same one is related to are related to each 
 definition = "(a ○ b) ∧ (a ○ c) ⇒ (b ○ c)"
 wikipedia = "Euclidean relation"
 
+[endorelation.difunctional]
+name = "difunctional"
+aliases = ["regular relation"]
+description = "If a and c have one thing in common, they have everything in common. Such a relation cuts S into classes on both sides, and links each class on the left with at most one on the right."
+definition = "(a ○ b) ∧ (c ○ b) ∧ (c ○ d) ⇒ (a ○ d)"
+wikipedia = "Heterogeneous relation"
+
 [endorelation.one-to-one]
 name = "one-to-one"
 description = "Each element is related to one at most, and each has one at most related to it."
@@ -219,6 +230,13 @@ name = "downward directed"
 description = "Any two elements have a common one that is related to both, such as a common divisor."
 definition = "∃(x ∈ S), (x ○ a) ∧ (x ○ b)"
 
+[endorelation.upward-directed]
+name = "upward directed"
+aliases = ["directed"]
+description = "Any two elements have one that comes after both."
+definition = "∃(x ∈ S), (a ○ x) ∧ (b ○ x)"
+wikipedia = "Directed set"
+
 [endorelation.upward-closure]
 name = "upward closure"
 description = "A subset P which contains everything above its own elements."
@@ -232,9 +250,10 @@ wikipedia = "Dense order"
 
 [endorelation.complete]
 name = "complete"
-aliases = ["connected"]
+aliases = ["connected", "pseudo-antisymmetry"]
 description = "Any two different elements are related, in one direction or the other."
 definition = "(a ≠ b) ⇒ (a ○ b) ∨ (b ○ a)"
+note = "Also written ¬((a ○ b) ∨ (b ○ a)) ⇒ a = b: two elements that are not related, either way, are the same."
 
 [endorelation.comparable]
 name = "comparable"
@@ -258,6 +277,7 @@ name = "compatible"
 description = "Operations give related results from related elements, so that one can calculate with elements up to this relation."
 definition = "∀(n ∈ ℕ), ∀(μ ∈ Sⁿ→S), (a₁ ○ a'₁) ∧ … ∧ (aₙ ○ a'ₙ) ⇒ μ(a₁,…,aₙ) ○ μ(a'₁,…,a'ₙ)"
 variables = "a₁, …, aₙ, a'₁, …, a'ₙ"
+note = "This is about every operation there can be on S. Only two relations are that strong: equality, and the one that relates everything to everything. A congruence is usually about the operations of a given algebra only."
 
 [endorelation.set-like]
 name = "set-like"
@@ -265,18 +285,6 @@ aliases = ["local"]
 description = "The elements related to a given one are few enough to form a set. This only matters on proper classes."
 definition = "{x ∈ S | x ○ a} is a set, not a proper class"
 variables = "a"
-
-[endorelation.orderable]
-name = "orderable"
-description = "The relation never goes both ways."
-definition = "¬(a ○ b ∧ b ○ a)"
-todo = "Same formula as asymmetric."
-
-[endorelation.pseudo-antisymmetry]
-name = "pseudo-antisymmetry"
-description = "Two elements that are not related, either way, are equal."
-definition = "¬(a ○ b ∨ b ○ a) ⇒ a = b"
-todo = "Same formula as complete."
 
 [endorelation.ferrers]
 name = "Ferrers"
@@ -459,6 +467,11 @@ name = "every subset has a least element"
 description = "Every non-empty subset has an element that is related to all of it."
 definition = "∀(Z ⊆ S | Z ≠ ∅), ∃(m ∈ Z), ∀(n ∈ Z), (m ○ n)"
 
+[unary.well-defined]
+name = "well-defined"
+description = "Equal elements have equal images. This is part of what a function is; it only needs a proof when f is defined on classes, by way of representatives."
+definition = "a = b ⇒ f(a) = f(b)"
+
 [unary.closed]
 name = "closed"
 description = "The function gives a result for every element of S, and this result is in S."
@@ -510,11 +523,6 @@ description = "Applied again and again, the function comes back to its first res
 definition = "∃(n ∈ ℕ | n ≥ 2), fⁿ(a) = f(a)"
 note = "Was called nilpotent, which usually means that fⁿ is 0. An element with xᵏ = x is called k-potent: 2-potent is idempotent, and 3-potent, or tripotent, includes the involutive functions. (A “potent group” is something else.)"
 
-[unary.well-defined]
-name = "well-defined"
-description = "Equal elements have equal images. This is part of what a function is; it only needs a proof when f is defined on classes, by way of representatives."
-definition = "a = b ⇒ f(a) = f(b)"
-
 [unary.injective]
 name = "injective"
 description = "Different elements have different images: nothing is lost, and the element can be found back from its image."
@@ -540,12 +548,14 @@ aliases = ["weakly increasing"]
 description = "The function respects the order. It may stay level, as ⌊x⌋ does."
 definition = "a ≤ b ⇒ f(a) ≤ f(b)"
 where = { "≤" = "an order on S" }
+structures = ["empty", "unit", "bool", "nat", "int", "rat", "real"]
 
 [unary.strictly-increasing]
 name = "strictly increasing"
 description = "The function respects the order and never stays level."
 definition = "a < b ⇒ f(a) < f(b)"
 where = { "<" = "a strict order on S" }
+structures = ["empty", "unit", "bool", "nat", "int", "rat", "real"]
 
 [unary.decreasing]
 name = "decreasing"
@@ -553,12 +563,14 @@ aliases = ["weakly decreasing"]
 description = "The function reverses the order. It may stay level."
 definition = "a ≤ b ⇒ f(a) ≥ f(b)"
 where = { "≤" = "an order on S" }
+structures = ["empty", "unit", "bool", "nat", "int", "rat", "real"]
 
 [unary.strictly-decreasing]
 name = "strictly decreasing"
 description = "The function reverses the order and never stays level."
 definition = "a < b ⇒ f(a) > f(b)"
 where = { "<" = "a strict order on S" }
+structures = ["empty", "unit", "bool", "nat", "int", "rat", "real"]
 
 [unary.monotonic]
 name = "monotonic"
@@ -566,6 +578,7 @@ aliases = ["weakly monotonic"]
 description = "The function always goes in the same direction, up or down."
 definition = "increasing ∨ decreasing"
 any_of = ["increasing", "decreasing"]
+structures = ["empty", "unit", "bool", "nat", "int", "rat", "real"]
 wikipedia = "Monotonic function"
 
 [unary.strictly-monotonic]
@@ -573,6 +586,63 @@ name = "strictly monotonic"
 description = "The function always goes in the same direction, up or down, and never stays level."
 definition = "strictly increasing ∨ strictly decreasing"
 any_of = ["strictly-increasing", "strictly-decreasing"]
+structures = ["empty", "unit", "bool", "nat", "int", "rat", "real"]
+
+[unary.even]
+name = "even"
+description = "The function gives the same for a number and its opposite: the curve is its own reflection in the vertical axis."
+definition = "f(−a) = f(a)"
+where = { "−" = "the opposite, for an addition on S" }
+structures = ["int", "rat", "real", "complex"]
+wikipedia = "Even and odd functions"
+
+[unary.odd]
+name = "odd"
+description = "The function gives opposite results for opposite numbers: the curve looks the same once turned upside down."
+definition = "f(−a) = −f(a)"
+where = { "−" = "the opposite, for an addition on S" }
+structures = ["int", "rat", "real", "complex"]
+wikipedia = "Even and odd functions"
+
+[unary.periodic]
+name = "periodic"
+description = "The curve repeats itself: moving by some step p, which is not 0, changes nothing."
+definition = "∃(p ∈ S | p ≠ 0), ∀(a ∈ S), f(a + p) = f(a)"
+structures = ["nat", "int", "rat", "real", "complex"]
+wikipedia = "Periodic function"
+
+[unary.additive]
+name = "additive"
+description = "The function can be applied before or after adding."
+definition = "f(a + b) = f(a) + f(b)"
+structures = ["nat", "int", "rat", "real", "complex"]
+wikipedia = "Additive map"
+
+[unary.multiplicative]
+name = "multiplicative"
+aliases = ["totally multiplicative", "completely multiplicative"]
+description = "The function can be applied before or after multiplying, as with |x|."
+definition = "f(a × b) = f(a) × f(b)"
+structures = ["nat", "int", "rat", "real", "complex"]
+wikipedia = "Completely multiplicative function"
+note = "In number theory, a “multiplicative” function is only required to do this for a and b without a common divisor."
+
+[unary.subadditive]
+name = "subadditive"
+description = "Applied to a sum, the function gives at most the sum of what it gives for each part. For |x|, this is the triangle inequality."
+definition = "f(a + b) ≤ f(a) + f(b)"
+where = { "≤" = "an order on S" }
+structures = ["nat", "int", "rat", "real"]
+wikipedia = "Subadditivity"
+
+[unary.convex]
+name = "convex"
+description = "Between any two points of the curve, the straight line that joins them is never below it."
+definition = "0 ≤ t ≤ 1 ⇒ f(t·a + (1−t)·b) ≤ t·f(a) + (1−t)·f(b)"
+variables = "a, b, t"
+where = { "≤" = "an order on S" }
+structures = ["rat", "real"]
+wikipedia = "Convex function"
 
 [unary.continuous]
 name = "continuous"
@@ -584,8 +654,9 @@ wikipedia = "Continuous function"
 [unary.differentiable]
 name = "differentiable"
 description = "The curve has a tangent at each point, which is not vertical."
-definition = "lim[x→a] (f(x) − f(a)) / (x − a) ∈ S"
+definition = "lim_{x→a} (f(x) − f(a)) / (x − a) ∈ S"
 where = { lim = "the limit for a topology on S, which also has − and /" }
+structures = ["empty", "unit", "rat", "real", "complex"]
 wikipedia = "Differentiable function"
 
 [unary.continuously-differentiable]
@@ -593,21 +664,44 @@ name = "continuously differentiable"
 description = "The curve has a tangent at each point, whose slope changes without jumps."
 definition = "f ∈ C¹(S,S)"
 where = { "C¹(S,S)" = "the set of functions from S to S with a continuous derivative" }
+structures = ["empty", "unit", "rat", "real", "complex"]
+
+[unary.smooth]
+name = "smooth"
+aliases = ["infinitely differentiable"]
+description = "The derivative has a derivative, which has a derivative, and so on without end."
+definition = "f ∈ C^∞(S,S)"
+where = { "C^∞(S,S)" = "the set of functions from S to S that can be differentiated as many times as one wants" }
+structures = ["rat", "real", "complex"]
+wikipedia = "Smoothness"
+
+[unary.analytic]
+name = "analytic"
+description = "Around each point, the function is the sum of a power series, like a polynomial that goes on without end."
+definition = "f ∈ C^ω(S,S)"
+where = { "C^ω(S,S)" = "the set of functions from S to S that are the sum of their Taylor series around each point" }
+structures = ["rat", "real", "complex"]
+wikipedia = "Analytic function"
 
 [unary.vertically-asymptotic]
 name = "vertically asymptotic"
 description = "The curve goes to infinity along a vertical line, as 1/x does at 0."
-definition = "∃(a ∈ S), lim[x→a±] f(x) = ±∞"
+definition = "∃(a ∈ S), lim_{x→a±} f(x) = ±∞"
 
 [unary.horizontally-asymptotic]
 name = "horizontally asymptotic"
 description = "Far away, the curve gets as close as one wants to a horizontal line, as arctan does."
-definition = "∃(y ∈ S), lim[x→±∞] f(x) = y"
+definition = "∃(y ∈ S), lim_{x→±∞} f(x) = y"
 
 [unary.obliquely-asymptotic]
 name = "obliquely asymptotic"
 description = "Far away, the curve gets as close as one wants to a slanted line."
-definition = "∃(m,n ∈ S | m ≠ 0), lim[x→±∞] f(x) − (m·x + n) = 0"
+definition = "∃(m,n ∈ S | m ≠ 0), lim_{x→±∞} f(x) − (m·x + n) = 0"
+
+[binary.well-defined]
+name = "well-defined"
+description = "Equal elements give equal results. This is part of what an operation is; it only needs a proof when the operation is defined on classes, by way of representatives."
+definition = "(a = c ∧ b = d) ⇒ (a ○ b = c ○ d)"
 
 [binary.closed]
 name = "closed"
@@ -666,6 +760,20 @@ aliases = ["weakly invertible"]
 description = "As inversible, but the neutral element need only be neutral on one side. For subtraction, each number is its own inverse: a − a = 0, and a − 0 = a."
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e = a⁻¹ ○ a"
 where = { e = "an element that is neutral on at least one side" }
+
+[binary.regular]
+name = "regular"
+aliases = ["von Neumann regular"]
+description = "Every element has a pseudo-inverse x, which undoes enough of a for a ○ x ○ a to be a again. There is no need for a neutral element: matrices that cannot be inverted have one too."
+definition = "∃(x ∈ S), (a ○ x) ○ a = a"
+wikipedia = "Regular semigroup"
+
+[binary.uniquely-regular]
+name = "uniquely regular"
+aliases = ["has unique pseudo-inverses"]
+description = "Every element has exactly one x such that each undoes the other: a ○ x ○ a = a, and x ○ a ○ x = x."
+definition = "∃!(x ∈ S), ((a ○ x) ○ a = a) ∧ ((x ○ a) ○ x = x)"
+wikipedia = "Inverse semigroup"
 
 [binary.cancellative]
 name = "cancellative"
@@ -786,11 +894,6 @@ name = "right-zeropotent"
 description = "The square of any element swallows whatever is on its right."
 definition = "(a ○ a) ○ b = (a ○ a)"
 
-[binary.well-defined]
-name = "well-defined"
-description = "Equal elements give equal results. This is part of what an operation is; it only needs a proof when the operation is defined on classes, by way of representatives."
-definition = "(a = c ∧ b = d) ⇒ (a ○ b = c ○ d)"
-
 [binary.unar]
 name = "unar"
 description = "The result is always the same."
@@ -847,6 +950,22 @@ definition = "((a ○ a) ○ b = a ○ (a ○ b)) ∧ ((b ○ a) ○ a = b ○ (
 all_of = ["left-alternative", "right-alternative"]
 wikipedia = "Alternative algebra"
 
+[binary.power-associative]
+name = "power-associative"
+description = "The powers of an element do not depend on where the parentheses are: a ○ (a ○ a) = (a ○ a) ○ a, and so on. This is what gives aⁿ a meaning. It is much less than associative: only one element is involved."
+definition = "aᵐ ○ aⁿ = aᵐ⁺ⁿ"
+variables = "a"
+where = { "aⁿ" = "((a ○ a) ○ …) ○ a, with a written n times, for n ≥ 1" }
+wikipedia = "Power associativity"
+
+[binary.moufang]
+name = "Moufang"
+aliases = ["Moufang identity"]
+description = "A little less than associative, but enough for any two elements to be used without parentheses when there are inverses. The octonions, which are not associative, have it."
+definition = "a ○ (b ○ (a ○ c)) = ((a ○ b) ○ a) ○ c"
+wikipedia = "Moufang loop"
+note = "There are three more ways to write it, which are all the same thing for a loop."
+
 [binary.left-alternative]
 name = "left-alternative"
 description = "The parentheses do not matter when the first two elements are the same."
@@ -884,6 +1003,12 @@ name = "jordan identity"
 description = "A weak form of associative, which the product (ab + ba) / 2 of matrices has. It comes from quantum mechanics."
 definition = "(a ○ b) ○ (a ○ a) = a ○ (b ○ (a ○ a))"
 wikipedia = "Jordan algebra"
+
+[binary.central]
+name = "central"
+description = "b can be found from a ○ b and b ○ c: they have b in the middle in common. For the pairs (x, y), (x, y) ○ (z, t) = (y, z) does it. A finite set needs a square number of elements for that."
+definition = "(a ○ b) ○ (b ○ c) = b"
+wikipedia = "Central groupoid"
 
 [binary.divisible]
 name = "divisible"
@@ -999,6 +1124,13 @@ description = "A loop where the order of a and b does not matter."
 definition = "loop ∧ commutative"
 all_of = ["loop", "commutative"]
 
+[binary.moufang-loop]
+name = "Moufang loop"
+description = "Almost a group: it is only associative as long as two elements at most are involved. The octonions without 0, for ×, are the most famous one that is not a group."
+definition = "loop ∧ Moufang"
+all_of = ["loop", "moufang"]
+wikipedia = "Moufang loop"
+
 [binary.semigroup]
 name = "semigroup"
 description = "An operation that is defined everywhere and where the parentheses do not matter."
@@ -1011,6 +1143,44 @@ name = "commutative semigroup"
 description = "A semigroup where the order of a and b does not matter."
 definition = "total ∧ associative ∧ commutative"
 all_of = ["semigroup", "commutative"]
+
+[binary.null-semigroup]
+name = "null semigroup"
+aliases = ["zero semigroup"]
+description = "Every result is the same element."
+definition = "semigroup ∧ unar"
+all_of = ["semigroup", "unar"]
+wikipedia = "Null semigroup"
+
+[binary.left-zero-semigroup]
+name = "left zero semigroup"
+aliases = ["left zero band"]
+description = "The result is always the element on the left."
+definition = "semigroup ∧ left-zero"
+all_of = ["semigroup", "left-zero"]
+wikipedia = "Null semigroup"
+
+[binary.right-zero-semigroup]
+name = "right zero semigroup"
+aliases = ["right zero band"]
+description = "The result is always the element on the right."
+definition = "semigroup ∧ right-zero"
+all_of = ["semigroup", "right-zero"]
+wikipedia = "Null semigroup"
+
+[binary.regular-semigroup]
+name = "regular semigroup"
+description = "A semigroup where every element has a pseudo-inverse: all functions from a set to itself, for instance."
+definition = "semigroup ∧ regular"
+all_of = ["semigroup", "regular"]
+wikipedia = "Regular semigroup"
+
+[binary.inverse-semigroup]
+name = "inverse semigroup"
+description = "A semigroup where every element has exactly one pseudo-inverse. They are to partial symmetries what groups are to symmetries."
+definition = "semigroup ∧ uniquely regular"
+all_of = ["semigroup", "uniquely-regular"]
+wikipedia = "Inverse semigroup"
 
 [binary.band]
 name = "band"
@@ -1071,6 +1241,28 @@ description = "A group where each element is its own inverse. It is always commu
 definition = "group ∧ unipotent"
 all_of = ["group", "unipotent"]
 wikipedia = "Elementary abelian group"
+
+[binary.rack]
+name = "rack"
+description = "Each element acts on all of them, as a symmetry which respects the operation itself. Racks and quandles are used to tell knots apart."
+definition = "total ∧ left-autodistributive ∧ right-divisible"
+all_of = ["magma", "left-autodistributive", "right-divisible"]
+wikipedia = "Racks and quandles"
+note = "The left racks. In the right ones, it is the element on the right that acts."
+
+[binary.quandle]
+name = "quandle"
+description = "A rack where each element leaves itself in place. In a group, a ○ b = a · b · a⁻¹ makes one."
+definition = "rack ∧ idempotent"
+all_of = ["rack", "idempotent"]
+wikipedia = "Racks and quandles"
+
+[nary.well-defined]
+name = "well-defined"
+description = "Equal elements give equal results. This is part of what an operation is; it only needs a proof when the operation is defined on classes, by way of representatives."
+definition = "a₀ = b₀ ∧ a₁ = b₁ ∧ … ∧ aₙ = bₙ ⇒ ○(a₀,a₁,…,aₙ) = ○(b₀,b₁,…,bₙ)"
+variables = "a₀, …, aₙ, b₀, …, bₙ"
+wikipedia = "Well-defined expression"
 
 [nary.closed]
 name = "closed"
@@ -1141,6 +1333,12 @@ description = "Each operation undoes the other when the same element comes back,
 definition = "(a ⊕ (a ⊗ b) = a) ∧ (a ⊗ (a ⊕ b) = a)"
 wikipedia = "Absorption law"
 
+[pair.modular]
+name = "modular"
+description = "What is left of the distributive law when one of the elements is below another. Subspaces of a vector space have it, and are not distributive."
+definition = "a ⊗ (b ⊕ (a ⊗ c)) = (a ⊗ b) ⊕ (a ⊗ c)"
+wikipedia = "Modular lattice"
+
 [pair.annihilating]
 name = "annihilating"
 description = "The neutral element of ⊕ is absorbing for ⊗: 0 + a = a, and 0 × a = 0."
@@ -1208,6 +1406,21 @@ definition = "(S,⊕) commutative group ∧ (S,⊗) semigroup ∧ distributive"
 all_of = ["1.commutative-group", "2.semigroup", "distributive"]
 wikipedia = "Rng (algebra)"
 
+[pair.nonassociative-ring]
+name = "nonassociative ring"
+description = "A ring where multiplication does not have to be associative, nor to have a neutral element: the octonions, or vectors in space with the cross product."
+definition = "(S,⊕) commutative group ∧ (S,⊗) magma ∧ distributive"
+all_of = ["1.commutative-group", "2.magma", "distributive"]
+wikipedia = "Non-associative algebra"
+
+[pair.near-ring]
+name = "near-ring"
+description = "A ring where addition does not have to be commutative, and multiplication is distributive on one side only. Functions from a group to itself, with + and composition, are one."
+definition = "(S,⊕) group ∧ (S,⊗) semigroup ∧ right-distributive"
+all_of = ["1.group", "2.semigroup", "right-distributive"]
+wikipedia = "Near-ring"
+note = "A right near-ring. The left ones are left-distributive."
+
 [pair.ring]
 name = "ring"
 description = "Addition, subtraction and multiplication, with the usual rules, except that a ⊗ b may differ from b ⊗ a. The integers and square matrices are examples."
@@ -1271,6 +1484,13 @@ description = "A lattice with a least and a greatest element."
 definition = "lattice ∧ (S,⊕) unital ∧ (S,⊗) unital"
 all_of = ["lattice", "1.unital", "2.unital"]
 wikipedia = "Lattice (order)"
+
+[pair.modular-lattice]
+name = "modular lattice"
+description = "A lattice where ⊕ and ⊗ distribute over each other as soon as one of the elements is below another: more than a lattice, less than a distributive one."
+definition = "lattice ∧ modular"
+all_of = ["lattice", "modular"]
+wikipedia = "Modular lattice"
 
 [pair.distributive-lattice]
 name = "distributive lattice"

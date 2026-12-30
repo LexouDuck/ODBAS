@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Field.ZMod
+import Mathlib.Tactic.NormNum
 import Odbas.Generic
 
 /-! (𝔽ₚ, +, ×) -/
@@ -33,6 +34,14 @@ theorem no_zero_divisors : Pair.NoZeroDivisors ((· + ·) : ZMod p → ZMod p �
 
 theorem complemented :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Pair.Complemented ((· + ·) : ZMod p → ZMod p → ZMod p) (· * ·) :=
+  fun h => absurd (h 3) (by decide)
+
+theorem modular :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Pair.Modular ((· + ·) : ZMod p → ZMod p → ZMod p) (· * ·) :=
+  fun h => absurd (h 3 2 0 1) (by decide)
+
+theorem anticommutative :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Pair.Anticommutative ((· + ·) : ZMod p → ZMod p → ZMod p) (· * ·) :=
   fun h => absurd (h 3) (by decide)
 
 end pair.fp.add_mul

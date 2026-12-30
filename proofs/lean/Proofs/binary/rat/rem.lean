@@ -1,0 +1,191 @@
+import Mathlib.Algebra.Field.Rat
+import Mathlib.Algebra.Order.Ring.Rat
+import Odbas.RealRemainders
+
+/-! (ℚ, rem) -/
+
+namespace binary.rat.rem
+open Odbas
+
+theorem closed :
+    ¬ Partial.Closed (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.not_closed Remainders.rem_small.no
+
+theorem unital :
+    ¬ Partial.Unital (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.unital_of_no_neutral (Partial.no_neutral Remainders.rem_small.no)
+
+theorem left_unital :
+    ¬ Partial.LeftUnital (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.not_leftUnital Remainders.rem_small.no
+
+theorem right_unital :
+    ¬ Partial.RightUnital (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.not_rightUnital Remainders.rem_small
+
+theorem inversible :
+    ¬ Partial.Inversible (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.inversible_of_no_neutral (Partial.no_neutral Remainders.rem_small.no)
+
+theorem left_inversible :
+    ¬ Partial.LeftInversible (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.leftInversible_of_no_neutral (Partial.no_neutral Remainders.rem_small.no)
+
+theorem right_inversible :
+    ¬ Partial.RightInversible (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.rightInversible_of_no_neutral (Partial.no_neutral Remainders.rem_small.no)
+
+theorem weakly_inversible :
+    ¬ Partial.WeaklyInversible (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.not_weaklyInversible Remainders.rem_small.no
+
+theorem regular :
+    ¬ Partial.Regular (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.not_regular Remainders.rem_small.no
+
+theorem uniquely_regular :
+    ¬ Partial.UniquelyRegular (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.not_uniquelyRegular Remainders.rem_small.no
+
+theorem left_cancellative :
+    ¬ Partial.LeftCancellative (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.not_leftCancellative Remainders.rem_small
+
+theorem right_cancellative :
+    ¬ Partial.RightCancellative (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.not_rightCancellative Remainders.rem_small
+
+theorem associative :
+    ¬ Partial.Associative (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.not_associative Remainders.rem_small
+
+theorem flexible :
+    ¬ Partial.Flexible (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.not_flexible Remainders.rem_small
+
+theorem commutative :
+    ¬ Partial.Commutative (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.not_commutative Remainders.rem_small.no ((Remainders.rem_small.zero_one _).mpr rfl)
+
+theorem anticommutative :
+    ¬ Partial.Anticommutative (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.anticommutative_of_no_neutral (Partial.no_neutral Remainders.rem_small.no)
+
+theorem left_anticommutative :
+    ¬ Partial.LeftAnticommutative (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.leftAnticommutative_of_no_neutral (Partial.no_neutral Remainders.rem_small.no)
+
+theorem right_anticommutative :
+    ¬ Partial.RightAnticommutative (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.rightAnticommutative_of_no_neutral (Partial.no_neutral Remainders.rem_small.no)
+
+theorem absorbant :
+    ¬ Partial.Absorbant (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.not_absorbant Remainders.rem_small.no
+
+theorem left_absorbant :
+    ¬ Partial.LeftAbsorbant (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.not_leftAbsorbant Remainders.rem_small.no
+
+theorem right_absorbant :
+    ¬ Partial.RightAbsorbant (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.not_rightAbsorbant Remainders.rem_small
+
+theorem idempotent :
+    ¬ Partial.Idempotent (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.not_idempotent Remainders.rem_small.no
+
+theorem conservative :
+    ¬ Partial.Conservative (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.not_conservative Remainders.rem_small.no
+
+theorem unipotent :
+    ¬ Partial.Unipotent (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.not_unipotent Remainders.rem_small.no ((Remainders.rem_small.one_one _).mpr rfl)
+
+theorem periodic :
+    ¬ Partial.Periodic (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.periodic_of_no_neutral (Partial.no_neutral Remainders.rem_small.no)
+
+theorem left_zeropotent :
+    ¬ Partial.LeftZeropotent (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.not_leftZeropotent Remainders.rem_small
+
+theorem right_zeropotent :
+    ¬ Partial.RightZeropotent (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.not_rightZeropotent Remainders.rem_small.no ((Remainders.rem_small.one_one _).mpr rfl)
+
+theorem well_defined :
+    Partial.WellDefined (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  by
+  rintro a b c d x y rfl rfl h g; exact Remainders.rem_unique h g
+
+theorem left_unar :
+    ¬ Partial.LeftUnar (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.not_leftUnar Remainders.rem_small.no ((Remainders.rem_small.one_two _).mpr rfl)
+
+theorem right_unar :
+    ¬ Partial.RightUnar (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.not_rightUnar Remainders.rem_small
+
+theorem left_zero :
+    ¬ Partial.LeftZero (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.not_leftZero Remainders.rem_small.no
+
+theorem right_zero :
+    ¬ Partial.RightZero (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.not_rightZero Remainders.rem_small.no
+
+theorem left_autodistributive :
+    ¬ Partial.LeftAutodistributive (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.not_leftAutodistributive Remainders.rem_small
+
+theorem right_autodistributive :
+    ¬ Partial.RightAutodistributive (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.not_rightAutodistributive Remainders.rem_small
+
+theorem power_associative :
+    ¬ Partial.PowerAssociative (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.not_powerAssociative Remainders.rem_small
+
+theorem moufang :
+    ¬ Partial.Moufang (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.not_moufang Remainders.rem_small
+
+theorem left_alternative :
+    ¬ Partial.LeftAlternative (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.not_leftAlternative Remainders.rem_small
+
+theorem right_alternative :
+    ¬ Partial.RightAlternative (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.not_rightAlternative Remainders.rem_small
+
+theorem left_semimedial :
+    ¬ Partial.LeftSemimedial (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.not_leftSemimedial Remainders.rem_small
+
+theorem right_semimedial :
+    ¬ Partial.RightSemimedial (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.not_rightSemimedial Remainders.rem_small
+
+theorem medial :
+    ¬ Partial.Medial (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.not_medial Remainders.rem_small
+
+theorem jordan_identity :
+    Partial.JordanIdentity (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.jordanIdentity Remainders.rem_small
+
+theorem central :
+    ¬ Partial.Central (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.not_central Remainders.rem_small.no
+
+theorem left_divisible :
+    ¬ Partial.LeftDivisible (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Partial.not_leftDivisible Remainders.rem_small.no
+
+theorem right_divisible :
+    ¬ Partial.RightDivisible (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Remainders.not_rightDivisible Remainders.rem_small
+
+end binary.rat.rem

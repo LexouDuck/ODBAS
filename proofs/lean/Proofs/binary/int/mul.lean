@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.Generic
 
 /-! (ℤ, ×) -/
 
@@ -46,6 +48,13 @@ theorem left_divisible : ¬ LeftDivisible Int.mul :=
 theorem left_zero : ¬ LeftZero Int.mul := fun h => absurd (h 1 0) (by decide)
 theorem right_zero : ¬ RightZero Int.mul := fun h => absurd (h 0 1) (by decide)
 theorem conservative : ¬ Conservative Int.mul := fun h => absurd (h 2 2) (by decide)
+
+theorem regular : ¬ Binary.Regular Int.mul := fun h => by
+  have ⟨x, hx⟩ := h 2
+  have : 2 * x * 2 = 2 := hx
+  omega
+
+theorem central : ¬ Binary.Central Int.mul := fun h => absurd (h 0 1) (by norm_num)
 
 -- Not proved here, though the rules may settle it: left-unital, right-unital, inversible, right-inversible, left-absorbant, right-absorbant, right-divisible
 

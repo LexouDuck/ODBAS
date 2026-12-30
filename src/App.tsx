@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { REPOSITORY, type Kind } from "./model";
+import { FIRST, REPOSITORY, type Kind } from "./model";
 import { AlgebraPage } from "./pages/AlgebraPage";
 import { AssertionPage } from "./pages/AssertionPage";
 import { FindPage } from "./pages/FindPage";
@@ -22,13 +22,13 @@ function Page({ path, search }: Route) {
 	const [page = "home", a, b, c, d] = path;
 	switch (page) {
 		case "home": return <HomePage />;
-		case "table": return <TablePage kind={(a ?? "binary") as Kind} only={search.get("on")} />;
-		case "find": return <FindPage kind={(a ?? "binary") as Kind} search={search} />;
+		case "table": return <TablePage kind={(a ?? FIRST) as Kind} structures={search.get("on")} operations={search.get("op")} />;
+		case "find": return <FindPage kind={(a ?? FIRST) as Kind} search={search} />;
 		case "structures": return <StructuresPage />;
 		case "structure": return <StructurePage slug={a ?? ""} />;
-		case "properties": return <PropertiesPage kind={(a ?? "binary") as Kind} />;
+		case "properties": return <PropertiesPage kind={(a ?? FIRST) as Kind} />;
 		case "property": return <PropertyPage kind={a as Kind} slug={b ?? ""} />;
-		case "operations": return <OperationsPage kind={(a ?? "binary") as Kind} />;
+		case "operations": return <OperationsPage kind={(a ?? FIRST) as Kind} />;
 		case "operation": return <OperationPage kind={a as Kind} slug={b ?? ""} />;
 		case "algebra": return d
 			? <AssertionPage algebra={`${a}/${b}/${c}`} property={d} />

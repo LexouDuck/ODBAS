@@ -1,4 +1,7 @@
+import Mathlib.Topology.Instances.Int
+import Mathlib.Topology.Order.Basic
 import Odbas
+import Odbas.Analysis
 
 /-! (ℕ, |…|) -/
 
@@ -25,6 +28,9 @@ theorem strictly_decreasing : ¬ StrictlyDecreasing (fun n : Nat => (n : Int).na
   fun h => absurd (h 0 1) (by decide)
 theorem constant : ¬ Constant (fun n : Nat => (n : Int).natAbs) :=
   fun h => absurd (h 0 1) (by decide)
+
+theorem continuous : Unary.Continuous (fun n : Nat => (n : Int).natAbs) :=
+  continuous_of_discreteTopology
 
 -- Not proved here, though the rules may settle it: has-fixed-point
 

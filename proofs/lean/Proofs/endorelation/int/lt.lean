@@ -68,6 +68,14 @@ theorem well_founded : ¬ Endorelation.WellFounded ((· < ·) : Int → Int → 
 theorem ferrers : Ferrers ((· < ·) : Int → Int → Prop) := by intros; grind
 theorem semitransitive : Semitransitive ((· < ·) : Int → Int → Prop) := by intros; grind
 
+theorem difunctional : ¬ Endorelation.Difunctional ((· < ·) : Int → Int → Prop) :=
+  fun h => absurd (h 2 3 0 1) (by decide)
+
+theorem upward_directed : Endorelation.UpwardDirected ((· < ·) : Int → Int → Prop) :=
+  fun a b => ⟨a.natAbs + b.natAbs + 1, by omega, by omega⟩
+
+theorem set_like : Endorelation.SetLike ((· < ·) : Int → Int → Prop) := Endorelation.setLike _
+
 -- Not proved here, though the rules may settle it: has-increasing-pair, subsets-have-least
 
 end endorelation.int.lt

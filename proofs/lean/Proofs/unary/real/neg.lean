@@ -1,7 +1,10 @@
+import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Analysis
 
 /-! (ℝ, −…) -/
 
@@ -27,5 +30,15 @@ theorem well_defined : Unary.WellDefined ((- ·) : ℝ → ℝ) := fun _ _ => co
 theorem decreasing : Unary.Decreasing ((- ·) : ℝ → ℝ) := fun _ _ => neg_le_neg
 
 theorem strictly_decreasing : Unary.StrictlyDecreasing ((- ·) : ℝ → ℝ) := fun _ _ => neg_lt_neg
+
+theorem additive : Unary.Additive ((- ·) : ℝ → ℝ) := neg_add
+
+theorem multiplicative : ¬ Unary.Multiplicative ((- ·) : ℝ → ℝ) :=
+  fun h => absurd (h 1 1) (by norm_num)
+
+theorem convex : Unary.Convex ((- ·) : ℝ → ℝ) := fun a b t _ => by
+  show -(t * a + (1 - t) * b) ≤ t * -a + (1 - t) * -b; linarith
+
+theorem analytic : Unary.Analytic ((- ·) : ℝ → ℝ) := fun _ => analyticAt_id.neg
 
 end unary.real.neg
