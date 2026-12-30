@@ -3,6 +3,7 @@ import { KINDS, type Algebra, type Kind } from "../model";
 import { href } from "../router";
 import { SeeAlso } from "../seealso";
 import { AlgebraLink, indices, Loading, Missing, Sym, Wikipedia } from "../ui";
+import { useSorted, type Column } from "../sort";
 
 interface Structure {
 	id: number;
@@ -16,17 +17,34 @@ interface Structure {
 	wikipedia: string | null;
 }
 
+type Listed = Structure & { algebras: number };
+
+/** From the smallest to the largest. Sizes such as n! are finite, whatever n is. */
+function size(s: Listed): number | null {
+	const finite = Number(s.cardinality ?? NaN);
+	if (!Number.isNaN(finite)) return finite;
+	const sort = ["finite", "countable", "continuum", "proper-class"].indexOf(s.cardinality_class ?? "");
+	return sort < 0 ? null : 1e6 * (sort + 1);
+}
+const COLUMNS: Record<string, Column<Listed>> = {
+	symbol: { title: "Symbol", value: (s) => s.symbol },
+	name: { title: "Name", value: (s) => s.name },
+	size: { title: "Size", value: size },
+	operations: { title: "Operations", value: (s) => s.algebras, largest: true },
+};
+
 export function StructuresPage() {
-	const rows = useQuery<Structure & { algebras: number }>(
+	const rows = useQuery<Listed>(
 		"SELECT s.*, (SELECT count(*) FROM algebra a WHERE a.structure_id = s.id) AS algebras FROM structure s ORDER BY s.id");
+	const { sorted, head } = useSorted(rows, COLUMNS);
 	return (
 		<main>
 			<h1>Structures</h1>
-			{!rows ? <Loading /> : (
+			{!sorted ? <Loading /> : (
 				<table className="list">
-					<thead><tr><th scope="col" /><th scope="col">Name</th><th scope="col">Size</th><th scope="col">Operations</th></tr></thead>
+					<thead><tr>{Object.keys(COLUMNS).map(head)}</tr></thead>
 					<tbody>
-						{rows.map((s) => (
+						{sorted.map((s) => (
 							<tr key={s.id}>
 								<td className="big"><a href={href(`structure/${s.slug}`)}><Sym>{s.symbol}</Sym></a></td>
 								<td><a href={href(`structure/${s.slug}`)}>{s.name}</a></td>

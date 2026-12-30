@@ -3,6 +3,7 @@ import { ALIASES, KINDS, LANGUAGE, sourceUrl, type Algebra, type Assertion, type
 import { SeeAlso } from "../seealso";
 import { algebraHref, article, Aliases, Code, Definition, indices, Loading, Mark, Missing, PropertyLink, Rule, Sym, Wikipedia } from "../ui";
 import { KindTabs } from "./TablePage";
+import { useSorted, type Column } from "../sort";
 
 interface Details extends Property {
 	description: string | null;
@@ -14,21 +15,31 @@ interface Details extends Property {
 	note: string | null;
 }
 
+type Listed = Details & { holds: number; fails: number };
+
+const COLUMNS: Record<string, Column<Listed>> = {
+	name: { title: "Property", value: (p) => p.name },
+	definition: { title: "Definition", value: (p) => p.definition },
+	holds: { title: "Holds", value: (p) => p.holds, largest: true },
+	fails: { title: "Fails", value: (p) => p.fails, largest: true },
+};
+
 export function PropertiesPage({ kind }: { kind: Kind }) {
-	const rows = useQuery<Details & { holds: number; fails: number }>(
+	const rows = useQuery<Listed>(
 		`SELECT p.id, p.slug, p.name, p.kind, ${ALIASES}, p.definition, p.variables,
 			(SELECT count(*) FROM assertion x WHERE x.property_id = p.id AND x.status = 'holds') AS holds,
 			(SELECT count(*) FROM assertion x WHERE x.property_id = p.id AND x.status IN ('fails', 'partial')) AS fails
 		 FROM property p WHERE p.kind = ? ORDER BY p.id`, [kind]);
+	const { sorted, head } = useSorted(rows, COLUMNS);
 	if (!(kind in KINDS)) return <Missing what={`kind “${kind}”`} />;
 	return (
 		<main>
 			<KindTabs page="properties" kind={kind} />
-			{!rows ? <Loading /> : (
+			{!sorted ? <Loading /> : (
 				<table className="list">
-					<thead><tr><th scope="col">Property</th><th scope="col">Definition</th><th scope="col">Holds</th><th scope="col">Fails</th></tr></thead>
+					<thead><tr>{Object.keys(COLUMNS).map(head)}</tr></thead>
 					<tbody>
-						{rows.map((p) => (
+						{sorted.map((p) => (
 							<tr key={p.id}>
 								<td><PropertyLink {...p} /> <Aliases names={p.aliases} /></td><td><Sym>{p.variables && <span className="hint">∀ {p.variables}: </span>}{p.definition}</Sym></td><td>{p.holds}</td><td>{p.fails}</td>
 							</tr>

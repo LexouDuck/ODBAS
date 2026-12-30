@@ -4,6 +4,7 @@ import { href } from "../router";
 import { SeeAlso } from "../seealso";
 import { AlgebraLink, Aliases, article, indices, Loading, Missing, Sym, Wikipedia } from "../ui";
 import { KindTabs } from "./TablePage";
+import { useSorted, type Column } from "../sort";
 
 interface Operation {
 	id: number;
@@ -16,20 +17,30 @@ interface Operation {
 // a pair, or an operation with an order, is made of operations of these kinds
 const SINGLE = (Object.keys(KINDS) as Kind[]).filter((kind) => KINDS[kind].parts.length === 1);
 
+type Listed = Operation & { slug: string; aliases: string | null; structures: number };
+
+const COLUMNS: Record<string, Column<Listed>> = {
+	symbol: { title: "Symbol", value: (o) => o.symbol },
+	name: { title: "Name", value: (o) => o.name },
+	description: { title: "Description", value: (o) => o.description },
+	structures: { title: "Structures", value: (o) => o.structures, largest: true },
+};
+
 export function OperationsPage({ kind }: { kind: Kind }) {
-	const rows = useQuery<Operation & { slug: string; aliases: string | null; structures: number }>(
+	const rows = useQuery<Listed>(
 		`SELECT o.*, (SELECT group_concat(value, ', ') FROM alias WHERE operation_id = o.id) AS aliases,
 			(SELECT count(*) FROM algebra_operation ao JOIN algebra a ON a.id = ao.algebra_id WHERE ao.operation_id = o.id AND a.kind = o.kind) AS structures
 		 FROM operation o WHERE o.kind = ? ORDER BY o.id`, [kind]);
+	const { sorted, head } = useSorted(rows, COLUMNS);
 	if (!SINGLE.includes(kind)) return <Missing what={`list of operations of the kind “${kind}”`} />;
 	return (
 		<main>
 			<KindTabs page="operations" kind={kind} kinds={SINGLE} />
-			{!rows ? <Loading /> : (
+			{!sorted ? <Loading /> : (
 				<table className="list described">
-					<thead><tr><th scope="col" /><th scope="col">Name</th><th scope="col">Description</th><th scope="col">Structures</th></tr></thead>
+					<thead><tr>{Object.keys(COLUMNS).map(head)}</tr></thead>
 					<tbody>
-						{rows.map((o) => (
+						{sorted.map((o) => (
 							<tr key={o.id}>
 								<td className="big"><a href={href(`operation/${kind}/${o.slug}`)}><Sym>{o.symbol}</Sym></a></td>
 								<td><a href={href(`operation/${kind}/${o.slug}`)}>{o.name}</a> <Aliases names={o.aliases} /></td>
