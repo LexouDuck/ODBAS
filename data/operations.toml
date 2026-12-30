@@ -182,29 +182,6 @@ symbol = "∤"
 name = "Does not divide"
 description = "b is not a multiple of a."
 
-[endorelation.perpendicular]
-symbol = "∟"
-name = "Right angle"
-description = "The two lines meet at a right angle."
-wikipedia = "Perpendicular"
-
-[endorelation.oblique]
-symbol = "∠"
-name = "Oblique"
-description = "The two lines meet, but not at a right angle: they are neither perpendicular nor parallel."
-
-[endorelation.acute]
-symbol = "⦟"
-name = "Acute angle"
-description = "The directions of the two lines make an acute angle: more than 0° and less than 90°."
-wikipedia = "Angle"
-
-[endorelation.obtuse]
-symbol = "⦦"
-name = "Obtuse angle"
-description = "The directions of the two lines make an obtuse angle: more than 90° and less than 180°."
-wikipedia = "Angle"
-
 [endorelation.parallel]
 symbol = "∥"
 name = "Parallel"
@@ -242,6 +219,29 @@ name = "Not ultraparallel"
 aliases = ["Not hyperparallel"]
 description = "The two lines meet, inside of the plane or at infinity, or are the same line."
 only_on = ["plane-hyperbolic", "plane-hyperbolic-oriented"]
+
+[endorelation.perpendicular]
+symbol = "∟"
+name = "Right angle"
+description = "The two lines meet at a right angle."
+wikipedia = "Perpendicular"
+
+[endorelation.oblique]
+symbol = "∠"
+name = "Oblique"
+description = "The two lines meet, but not at a right angle: they are neither perpendicular nor parallel."
+
+[endorelation.acute]
+symbol = "⦟"
+name = "Acute angle"
+description = "The directions of the two lines make an acute angle: more than 0° and less than 90°."
+wikipedia = "Angle"
+
+[endorelation.obtuse]
+symbol = "⦦"
+name = "Obtuse angle"
+description = "The directions of the two lines make an obtuse angle: more than 90° and less than 180°."
+wikipedia = "Angle"
 
 [endorelation.beats]
 symbol = "beats"
