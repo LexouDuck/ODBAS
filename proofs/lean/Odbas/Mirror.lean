@@ -2,7 +2,7 @@ import Mathlib.Logic.Equiv.Basic
 import Odbas.Partial
 
 /-! Two operations of which one is the other read from right to left, once the elements are renamed
-by `σ`. This is what `a ÷ b`, which is `a × b⁻¹`, and `a \ b`, which is `a⁻¹ × b`, are to each other
+by `σ`. This is what `a / b`, which is `a × b⁻¹`, and `a \ b`, which is `a⁻¹ × b`, are to each other
 for the quaternions, where `σ` is the conjugation. What one has on the left, the other has on the
 right. -/
 

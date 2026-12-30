@@ -2,9 +2,9 @@ import Mathlib.Algebra.Quaternion
 import Mathlib.Basic.Real.Basic
 import Odbas.Division
 
-/-! (ℍ, ÷) -/
+/-! (ℍ, /) -/
 
-namespace binary.quaternion.div
+namespace binary.quaternion.right_div
 open Odbas
 
 private def i : Quaternion ℝ := ⟨0, 1, 0, 0⟩
@@ -207,4 +207,4 @@ theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
   Division.not_rightDivisible
 
-end binary.quaternion.div
+end binary.quaternion.right_div

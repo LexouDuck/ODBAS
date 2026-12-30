@@ -1,8 +1,8 @@
 import Odbas.Octonions
 
-/-! (𝕆, ÷) -/
+/-! (𝕆, /) -/
 
-namespace binary.octonion.div
+namespace binary.octonion.right_div
 open Odbas
 
 theorem closed :
@@ -185,4 +185,4 @@ theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   Hypercomplex.not_rightDivisible
 
-end binary.octonion.div
+end binary.octonion.right_div

@@ -6,7 +6,7 @@ import Odbas.Octonions
 
 /-! `a \\ b` is `a⁻¹ × b`: what `a` must be multiplied by, on its right, to give `b`. On ℍ, 𝕆 and 𝕊,
 the conjugate of a product is that of the conjugates in the other order. So `a \\ b` is the conjugate
-of `b* ÷ a*`, and is to ÷ what an image in a mirror is. What has no mirror image is proved here. -/
+of `b* / a*`, and is to / what an image in a mirror is. What has no mirror image is proved here. -/
 
 namespace Odbas.LeftDivision
 open Partial
@@ -46,7 +46,7 @@ theorem pairs (a b c : Pairs B) :
     div a b c ↔ conj _ a ≠ 0 ∧ conj _ b / conj _ a = conj _ c := by
   show _ ↔ star a ≠ 0 ∧ star b / star a = star c
   rw [star_ne_zero, div_eq, ← star_inv, ← star_mul, star_inj]
-/-- Between real numbers, `r \\ s` is `s ÷ r`. -/
+/-- Between real numbers, `r \\ s` is `s / r`. -/
 theorem div_real (r s : ℝ) (c : Pairs B) : div (real r) (real s) c ↔ r ≠ 0 ∧ real (s / r) = c := by
   have st (r : ℝ) : star (real r : Pairs B) = real r := by
     rw [real, Hypercomplex.star_smul, star_one]

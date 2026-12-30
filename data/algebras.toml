@@ -945,15 +945,15 @@ lean = "(fun a b c => b ≠ 0 ∧ a / b = c : ℝ → ℝ → ℝ → Prop)"
 partial = true
 lean = "(fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop)"
 
-["binary/quaternion/div"]
+["binary/quaternion/right-div"]
 partial = true
 lean = "(fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop)"
-note = "a ÷ b is a × b⁻¹, the right division. As × is not commutative, the left one, b \\ a, is another number."
+note = "a / b is a × b⁻¹. As × is not commutative, b \\ a, which is b⁻¹ × a, is another number."
 
 ["binary/quaternion/left-div"]
 partial = true
 lean = "(fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop)"
-note = "a \\ b is a⁻¹ × b, and its conjugate is b* ÷ a*. So it is to ÷ what an image in a mirror is: what one has on the left, the other has on the right."
+note = "a \\ b is a⁻¹ × b, and its conjugate is b* / a*. So it is to / what an image in a mirror is: what one has on the left, the other has on the right."
 
 ["binary/padic-rat/div"]
 partial = true
@@ -1039,28 +1039,28 @@ lean = "Nat.pow"
 ["binary/octonion/mul"]
 lean = "((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion)"
 
-["binary/octonion/div"]
+["binary/octonion/right-div"]
 partial = true
 lean = "(fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop)"
-note = "a ÷ b is a × b⁻¹, the right division. As × is not commutative, the left one, b \\ a, is another number."
+note = "a / b is a × b⁻¹. As × is not commutative, b \\ a, which is b⁻¹ × a, is another number."
 
 ["binary/octonion/left-div"]
 partial = true
 lean = "(fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop)"
-note = "a \\ b is a⁻¹ × b, and its conjugate is b* ÷ a*. So it is to ÷ what an image in a mirror is: what one has on the left, the other has on the right."
+note = "a \\ b is a⁻¹ × b, and its conjugate is b* / a*. So it is to / what an image in a mirror is: what one has on the left, the other has on the right."
 
 ["binary/sedenion/mul"]
 lean = "((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion)"
 
-["binary/sedenion/div"]
+["binary/sedenion/right-div"]
 partial = true
 lean = "(fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop)"
-note = "a ÷ b is a × b⁻¹, the right division. As × is not commutative, the left one, b \\ a, is another number. And a ÷ b × b is not always a: when a × b⁻¹ is 0, it is 0."
+note = "a / b is a × b⁻¹. As × is not commutative, b \\ a, which is b⁻¹ × a, is another number. And (a / b) × b is not always a: when a × b⁻¹ is 0, it is 0."
 
 ["binary/sedenion/left-div"]
 partial = true
 lean = "(fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop)"
-note = "a \\ b is a⁻¹ × b, and its conjugate is b* ÷ a*. So it is to ÷ what an image in a mirror is: what one has on the left, the other has on the right. And a × (a \\ b) is not always b."
+note = "a \\ b is a⁻¹ × b, and its conjugate is b* / a*. So it is to / what an image in a mirror is: what one has on the left, the other has on the right. And a × (a \\ b) is not always b."
 
 ["binary/octonion-nonzero/mul"]
 lean = "(fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0})"

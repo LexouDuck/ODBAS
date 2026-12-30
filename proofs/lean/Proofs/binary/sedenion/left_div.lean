@@ -1,5 +1,5 @@
 import Odbas.LeftDivision
-import Proofs.binary.sedenion.div
+import Proofs.binary.sedenion.right_div
 
 /-! (𝕊, \) -/
 
@@ -9,47 +9,47 @@ open Odbas Odbas.LeftDivision
 theorem well_defined :
     Partial.WellDefined (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.wellDefined (conj _) LeftDivision.pairs).mpr
-    binary.sedenion.div.well_defined
+    binary.sedenion.right_div.well_defined
 
 theorem closed :
     ¬ Partial.Closed (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.closed (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.closed
+    binary.sedenion.right_div.closed
 
 theorem unital :
     ¬ Partial.Unital (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.unital (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.unital
+    binary.sedenion.right_div.unital
 
 theorem left_unital :
     Partial.LeftUnital (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.leftUnital (conj _) LeftDivision.pairs).mpr
-    binary.sedenion.div.right_unital
+    binary.sedenion.right_div.right_unital
 
 theorem right_unital :
     ¬ Partial.RightUnital (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.rightUnital (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.left_unital
+    binary.sedenion.right_div.left_unital
 
 theorem inversible :
     ¬ Partial.Inversible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.inversible (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.inversible
+    binary.sedenion.right_div.inversible
 
 theorem left_inversible :
     ¬ Partial.LeftInversible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.leftInversible (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.right_inversible
+    binary.sedenion.right_div.right_inversible
 
 theorem right_inversible :
     ¬ Partial.RightInversible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.rightInversible (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.left_inversible
+    binary.sedenion.right_div.left_inversible
 
 theorem weakly_inversible :
     ¬ Partial.WeaklyInversible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.weaklyInversible (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.weakly_inversible
+    binary.sedenion.right_div.weakly_inversible
 
 theorem regular :
     ¬ Partial.Regular (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
@@ -62,72 +62,72 @@ theorem uniquely_regular :
 theorem left_cancellative :
     ¬ Partial.LeftCancellative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.leftCancellative (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.right_cancellative
+    binary.sedenion.right_div.right_cancellative
 
 theorem right_cancellative :
     ¬ Partial.RightCancellative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.rightCancellative (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.left_cancellative
+    binary.sedenion.right_div.left_cancellative
 
 theorem associative :
     ¬ Partial.Associative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.associative (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.associative
+    binary.sedenion.right_div.associative
 
 theorem flexible :
     ¬ Partial.Flexible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.flexible (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.flexible
+    binary.sedenion.right_div.flexible
 
 theorem commutative :
     ¬ Partial.Commutative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.commutative (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.commutative
+    binary.sedenion.right_div.commutative
 
 theorem anticommutative :
     ¬ Partial.Anticommutative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.anticommutative (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.anticommutative
+    binary.sedenion.right_div.anticommutative
 
 theorem left_anticommutative :
     ¬ Partial.LeftAnticommutative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.leftAnticommutative (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.right_anticommutative
+    binary.sedenion.right_div.right_anticommutative
 
 theorem right_anticommutative :
     ¬ Partial.RightAnticommutative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.rightAnticommutative (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.left_anticommutative
+    binary.sedenion.right_div.left_anticommutative
 
 theorem absorbant :
     ¬ Partial.Absorbant (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.absorbant (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.absorbant
+    binary.sedenion.right_div.absorbant
 
 theorem left_absorbant :
     ¬ Partial.LeftAbsorbant (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.leftAbsorbant (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.right_absorbant
+    binary.sedenion.right_div.right_absorbant
 
 theorem right_absorbant :
     ¬ Partial.RightAbsorbant (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.rightAbsorbant (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.left_absorbant
+    binary.sedenion.right_div.left_absorbant
 
 theorem idempotent :
     ¬ Partial.Idempotent (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.idempotent (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.idempotent
+    binary.sedenion.right_div.idempotent
 
 theorem conservative :
     ¬ Partial.Conservative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.conservative (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.conservative
+    binary.sedenion.right_div.conservative
 
 theorem unipotent :
     ¬ Partial.Unipotent (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.unipotent (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.unipotent
+    binary.sedenion.right_div.unipotent
 
 theorem periodic :
     ¬ Partial.Periodic (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
@@ -136,42 +136,42 @@ theorem periodic :
 theorem left_zeropotent :
     ¬ Partial.LeftZeropotent (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.leftZeropotent (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.right_zeropotent
+    binary.sedenion.right_div.right_zeropotent
 
 theorem right_zeropotent :
     ¬ Partial.RightZeropotent (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.rightZeropotent (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.left_zeropotent
+    binary.sedenion.right_div.left_zeropotent
 
 theorem left_unar :
     ¬ Partial.LeftUnar (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.leftUnar (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.right_unar
+    binary.sedenion.right_div.right_unar
 
 theorem right_unar :
     ¬ Partial.RightUnar (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.rightUnar (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.left_unar
+    binary.sedenion.right_div.left_unar
 
 theorem left_zero :
     ¬ Partial.LeftZero (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.leftZero (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.right_zero
+    binary.sedenion.right_div.right_zero
 
 theorem right_zero :
     ¬ Partial.RightZero (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.rightZero (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.left_zero
+    binary.sedenion.right_div.left_zero
 
 theorem left_autodistributive :
     ¬ Partial.LeftAutodistributive (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.leftAutodistributive (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.right_autodistributive
+    binary.sedenion.right_div.right_autodistributive
 
 theorem right_autodistributive :
     ¬ Partial.RightAutodistributive (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.rightAutodistributive (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.left_autodistributive
+    binary.sedenion.right_div.left_autodistributive
 
 theorem power_associative :
     ¬ Partial.PowerAssociative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
@@ -184,27 +184,27 @@ theorem moufang :
 theorem left_alternative :
     ¬ Partial.LeftAlternative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.leftAlternative (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.right_alternative
+    binary.sedenion.right_div.right_alternative
 
 theorem right_alternative :
     ¬ Partial.RightAlternative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.rightAlternative (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.left_alternative
+    binary.sedenion.right_div.left_alternative
 
 theorem left_semimedial :
     ¬ Partial.LeftSemimedial (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.leftSemimedial (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.right_semimedial
+    binary.sedenion.right_div.right_semimedial
 
 theorem right_semimedial :
     ¬ Partial.RightSemimedial (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.rightSemimedial (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.left_semimedial
+    binary.sedenion.right_div.left_semimedial
 
 theorem medial :
     ¬ Partial.Medial (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.medial (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.medial
+    binary.sedenion.right_div.medial
 
 theorem jordan_identity :
     ¬ Partial.JordanIdentity (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
@@ -213,16 +213,16 @@ theorem jordan_identity :
 theorem central :
     ¬ Partial.Central (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.central (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.central
+    binary.sedenion.right_div.central
 
 theorem left_divisible :
     ¬ Partial.LeftDivisible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.leftDivisible (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.right_divisible
+    binary.sedenion.right_div.right_divisible
 
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.rightDivisible (conj _) LeftDivision.pairs).not.mpr
-    binary.sedenion.div.left_divisible
+    binary.sedenion.right_div.left_divisible
 
 end binary.sedenion.left_div

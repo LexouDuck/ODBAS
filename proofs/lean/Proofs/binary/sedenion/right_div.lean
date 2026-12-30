@@ -1,8 +1,8 @@
 import Odbas.Octonions
 
-/-! (𝕊, ÷) -/
+/-! (𝕊, /) -/
 
-namespace binary.sedenion.div
+namespace binary.sedenion.right_div
 open Odbas
 
 theorem closed :
@@ -185,4 +185,4 @@ theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   Hypercomplex.not_rightDivisible
 
-end binary.sedenion.div
+end binary.sedenion.right_div

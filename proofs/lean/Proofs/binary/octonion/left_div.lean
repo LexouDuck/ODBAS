@@ -1,5 +1,5 @@
 import Odbas.LeftDivision
-import Proofs.binary.octonion.div
+import Proofs.binary.octonion.right_div
 
 /-! (𝕆, \) -/
 
@@ -9,47 +9,47 @@ open Odbas Odbas.LeftDivision
 theorem well_defined :
     Partial.WellDefined (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.wellDefined (conj _) LeftDivision.pairs).mpr
-    binary.octonion.div.well_defined
+    binary.octonion.right_div.well_defined
 
 theorem closed :
     ¬ Partial.Closed (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.closed (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.closed
+    binary.octonion.right_div.closed
 
 theorem unital :
     ¬ Partial.Unital (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.unital (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.unital
+    binary.octonion.right_div.unital
 
 theorem left_unital :
     Partial.LeftUnital (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.leftUnital (conj _) LeftDivision.pairs).mpr
-    binary.octonion.div.right_unital
+    binary.octonion.right_div.right_unital
 
 theorem right_unital :
     ¬ Partial.RightUnital (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.rightUnital (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.left_unital
+    binary.octonion.right_div.left_unital
 
 theorem inversible :
     ¬ Partial.Inversible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.inversible (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.inversible
+    binary.octonion.right_div.inversible
 
 theorem left_inversible :
     ¬ Partial.LeftInversible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.leftInversible (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.right_inversible
+    binary.octonion.right_div.right_inversible
 
 theorem right_inversible :
     ¬ Partial.RightInversible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.rightInversible (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.left_inversible
+    binary.octonion.right_div.left_inversible
 
 theorem weakly_inversible :
     ¬ Partial.WeaklyInversible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.weaklyInversible (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.weakly_inversible
+    binary.octonion.right_div.weakly_inversible
 
 theorem regular :
     ¬ Partial.Regular (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
@@ -62,72 +62,72 @@ theorem uniquely_regular :
 theorem left_cancellative :
     Partial.LeftCancellative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.leftCancellative (conj _) LeftDivision.pairs).mpr
-    binary.octonion.div.right_cancellative
+    binary.octonion.right_div.right_cancellative
 
 theorem right_cancellative :
     ¬ Partial.RightCancellative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.rightCancellative (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.left_cancellative
+    binary.octonion.right_div.left_cancellative
 
 theorem associative :
     ¬ Partial.Associative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.associative (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.associative
+    binary.octonion.right_div.associative
 
 theorem flexible :
     ¬ Partial.Flexible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.flexible (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.flexible
+    binary.octonion.right_div.flexible
 
 theorem commutative :
     ¬ Partial.Commutative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.commutative (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.commutative
+    binary.octonion.right_div.commutative
 
 theorem anticommutative :
     ¬ Partial.Anticommutative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.anticommutative (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.anticommutative
+    binary.octonion.right_div.anticommutative
 
 theorem left_anticommutative :
     ¬ Partial.LeftAnticommutative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.leftAnticommutative (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.right_anticommutative
+    binary.octonion.right_div.right_anticommutative
 
 theorem right_anticommutative :
     ¬ Partial.RightAnticommutative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.rightAnticommutative (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.left_anticommutative
+    binary.octonion.right_div.left_anticommutative
 
 theorem absorbant :
     ¬ Partial.Absorbant (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.absorbant (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.absorbant
+    binary.octonion.right_div.absorbant
 
 theorem left_absorbant :
     ¬ Partial.LeftAbsorbant (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.leftAbsorbant (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.right_absorbant
+    binary.octonion.right_div.right_absorbant
 
 theorem right_absorbant :
     ¬ Partial.RightAbsorbant (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.rightAbsorbant (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.left_absorbant
+    binary.octonion.right_div.left_absorbant
 
 theorem idempotent :
     ¬ Partial.Idempotent (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.idempotent (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.idempotent
+    binary.octonion.right_div.idempotent
 
 theorem conservative :
     ¬ Partial.Conservative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.conservative (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.conservative
+    binary.octonion.right_div.conservative
 
 theorem unipotent :
     ¬ Partial.Unipotent (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.unipotent (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.unipotent
+    binary.octonion.right_div.unipotent
 
 theorem periodic :
     ¬ Partial.Periodic (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
@@ -136,42 +136,42 @@ theorem periodic :
 theorem left_zeropotent :
     ¬ Partial.LeftZeropotent (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.leftZeropotent (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.right_zeropotent
+    binary.octonion.right_div.right_zeropotent
 
 theorem right_zeropotent :
     ¬ Partial.RightZeropotent (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.rightZeropotent (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.left_zeropotent
+    binary.octonion.right_div.left_zeropotent
 
 theorem left_unar :
     ¬ Partial.LeftUnar (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.leftUnar (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.right_unar
+    binary.octonion.right_div.right_unar
 
 theorem right_unar :
     ¬ Partial.RightUnar (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.rightUnar (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.left_unar
+    binary.octonion.right_div.left_unar
 
 theorem left_zero :
     ¬ Partial.LeftZero (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.leftZero (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.right_zero
+    binary.octonion.right_div.right_zero
 
 theorem right_zero :
     ¬ Partial.RightZero (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.rightZero (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.left_zero
+    binary.octonion.right_div.left_zero
 
 theorem left_autodistributive :
     ¬ Partial.LeftAutodistributive (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.leftAutodistributive (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.right_autodistributive
+    binary.octonion.right_div.right_autodistributive
 
 theorem right_autodistributive :
     ¬ Partial.RightAutodistributive (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.rightAutodistributive (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.left_autodistributive
+    binary.octonion.right_div.left_autodistributive
 
 theorem power_associative :
     ¬ Partial.PowerAssociative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
@@ -184,27 +184,27 @@ theorem moufang :
 theorem left_alternative :
     ¬ Partial.LeftAlternative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.leftAlternative (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.right_alternative
+    binary.octonion.right_div.right_alternative
 
 theorem right_alternative :
     ¬ Partial.RightAlternative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.rightAlternative (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.left_alternative
+    binary.octonion.right_div.left_alternative
 
 theorem left_semimedial :
     ¬ Partial.LeftSemimedial (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.leftSemimedial (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.right_semimedial
+    binary.octonion.right_div.right_semimedial
 
 theorem right_semimedial :
     ¬ Partial.RightSemimedial (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.rightSemimedial (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.left_semimedial
+    binary.octonion.right_div.left_semimedial
 
 theorem medial :
     ¬ Partial.Medial (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.medial (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.medial
+    binary.octonion.right_div.medial
 
 theorem jordan_identity :
     ¬ Partial.JordanIdentity (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
@@ -213,16 +213,16 @@ theorem jordan_identity :
 theorem central :
     ¬ Partial.Central (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.central (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.central
+    binary.octonion.right_div.central
 
 theorem left_divisible :
     ¬ Partial.LeftDivisible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.leftDivisible (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.right_divisible
+    binary.octonion.right_div.right_divisible
 
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   (Mirror.rightDivisible (conj _) LeftDivision.pairs).not.mpr
-    binary.octonion.div.left_divisible
+    binary.octonion.right_div.left_divisible
 
 end binary.octonion.left_div
