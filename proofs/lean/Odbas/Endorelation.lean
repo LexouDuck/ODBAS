@@ -99,4 +99,22 @@ example : Complete R ↔ ∀ a b, ¬ (R a b ∨ R b a) → a = b :=
   ⟨fun h a b n => Classical.byContradiction fun e => n (h a b e),
     fun h a b e => Classical.byContradiction fun n => e (h a b n)⟩
 
+/-- An endless sequence with values in a list has the same one twice. -/
+theorem twice (all : List S) (x : Nat → S) (h : ∀ i, x i ∈ all) : ∃ i j, i < j ∧ x i = x j := by
+  induction all generalizing x with
+  | nil => exact nomatch h 0
+  | cons a rest ih =>
+    by_cases k : ∃ i, x i = a
+    · obtain ⟨i, hi⟩ := k
+      by_cases l : ∃ j, x (i + 1 + j) = a
+      · obtain ⟨j, hj⟩ := l; exact ⟨i, i + 1 + j, by omega, hi.trans hj.symm⟩
+      · obtain ⟨j, k, lt, e⟩ := ih (fun j => x (i + 1 + j)) fun j =>
+          (List.mem_cons.mp (h _)).resolve_left fun e => l ⟨j, e⟩
+        exact ⟨_, _, by omega, e⟩
+    · exact ih x fun i => (List.mem_cons.mp (h i)).resolve_left fun e => k ⟨i, e⟩
+theorem hasIncreasingPair_of_all {R : S → S → Prop} (all : List S) (complete : ∀ x, x ∈ all)
+    (refl : ∀ x, R x x) : HasIncreasingPair R := fun x =>
+  let ⟨i, j, lt, e⟩ := twice all x fun i => complete (x i)
+  ⟨i, j, lt, e ▸ refl (x i)⟩
+
 end Odbas.Endorelation

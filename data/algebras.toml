@@ -1500,3 +1500,42 @@ lean = "(id : Odbas.Klein → Odbas.Klein)"
 ["binary/nat/bit-xor"]
 lean = "Nat.xor"
 note = "Each number undoes itself: a ⊕ a is 0. It is an infinite group in which every element has order 2 at most."
+
+# Diamond lattice
+
+["binary/m3/join"]
+lean = "Odbas.Diamond.join"
+cayley_table = [
+	"0 a b c 1",
+	"a a 1 1 1",
+	"b 1 b 1 1",
+	"c 1 1 c 1",
+	"1 1 1 1 1",
+]
+
+["binary/m3/meet"]
+lean = "Odbas.Diamond.meet"
+cayley_table = [
+	"0 0 0 0 0",
+	"0 a 0 0 a",
+	"0 0 b 0 b",
+	"0 0 0 c c",
+	"0 a b c 1",
+]
+
+["pair/m3/join-meet"]
+operations = ["join", "meet"]
+lean = "Odbas.Diamond.join Odbas.Diamond.meet"
+
+["endorelation/m3/le"]
+lean = "(Odbas.rel Odbas.Diamond.le)"
+cayley_table = [
+	"T T T T T",
+	"F T F F T",
+	"F F T F T",
+	"F F F T T",
+	"F F F F T",
+]
+
+["unary/m3/id"]
+lean = "(id : Odbas.Diamond → Odbas.Diamond)"

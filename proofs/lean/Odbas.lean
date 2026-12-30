@@ -8,3 +8,4 @@ import Odbas.OperationOrder
 import Odbas.PairOrder
 import Odbas.Games
 import Odbas.Klein
+import Odbas.Diamond

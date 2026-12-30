@@ -598,3 +598,14 @@ cardinality_class = "finite"
 elements = ["rock", "paper", "scissors", "Spock", "lizard"]
 lean_elements = "Odbas.Hand5."
 wikipedia = "Rock paper scissors"
+
+[m3]
+symbol = "M₃"
+name = "Diamond lattice"
+kind = "set"
+description = "Five elements: a, b and c are between 0 and 1, and not comparable with each other. It is the smallest lattice that is modular but not distributive: a ∧ (b ∨ c) is a, but (a ∧ b) ∨ (a ∧ c) is 0. It is also how the lines through 0 lie in a plane."
+cardinality = "5"
+cardinality_class = "finite"
+elements = ["0", "a", "b", "c", "1"]
+lean_elements = "Odbas.Diamond."
+wikipedia = "Modular lattice"

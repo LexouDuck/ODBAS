@@ -193,11 +193,13 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 				lines.append(f"example : {algebra['lean']} {' '.join(values)} = {'true' if result == 'T' else 'false'} := by decide")
 		if "cayley_table" in algebra:
 			structure = catalogue.structures[algebra["structure"]]
-			say = lambda word: {"T": "True", "F": "False"}.get(word, structure["lean_elements"] + word)
+			relation = algebra["kind"] == "endorelation"
+			# « » for names such as 0 and 1
+			element = lambda word: f"{structure['lean_elements']}«{word}»"
+			say = lambda word: {"T": "True", "F": "False"}[word] if relation else element(word)
 			for a, row in zip(structure["elements"], algebra["cayley_table"], strict=True):
 				for b, result in zip(structure["elements"], row.split(), strict=True):
-					equals = "↔" if algebra["kind"] == "endorelation" else "="
-					lines.append(f"example : {algebra['lean']} {say(a)} {say(b)} {equals} {say(result)} := by decide")
+					lines.append(f"example : {algebra['lean']} {element(a)} {element(b)} {'↔' if relation else '='} {say(result)} := by decide")
 	scratch.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 	proofs, proved_rules, operations = [], [], {}
