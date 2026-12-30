@@ -2032,6 +2032,73 @@ lean = "(Odbas.Hypercomplex.third : Odbas.Sedenion → Odbas.Sedenion)"
 ["unary/sedenion/fourth-power"]
 lean = "(Odbas.Hypercomplex.fourth : Odbas.Sedenion → Odbas.Sedenion)"
 
+# Fourth roots, and the roots of the quaternions, octonions and sedenions
+
+["unary/nat/fourth-root"]
+partial = true
+lean = "(fun a b => b ^ 4 = a : ℕ → ℕ → Prop)"
+
+["unary/int/fourth-root"]
+partial = true
+lean = "(fun a b => 0 ≤ b ∧ b ^ 4 = a : ℤ → ℤ → Prop)"
+
+["unary/rat/fourth-root"]
+partial = true
+lean = "(fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop)"
+
+["unary/real/fourth-root"]
+partial = true
+lean = "(fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop)"
+
+["unary/complex/fourth-root"]
+lean = "(fun a => a ^ (1 / 4 : ℂ) : ℂ → ℂ)"
+note = "The fourth root that is the nearest to the positive numbers."
+
+["unary/quaternion/fourth-root"]
+partial = true
+lean = "(fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 4 a = b : Quaternion ℝ → Quaternion ℝ → Prop)"
+note = "Not defined for negative real numbers. −1 has a fourth root in each direction, and none of them is nearer to the positive numbers."
+
+["unary/octonion/fourth-root"]
+partial = true
+lean = "(fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 4 a = b : Odbas.Octonion → Odbas.Octonion → Prop)"
+note = "Not defined for negative real numbers. −1 has a fourth root in each direction, and none of them is nearer to the positive numbers."
+
+["unary/sedenion/fourth-root"]
+partial = true
+lean = "(fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 4 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+note = "Not defined for negative real numbers. −1 has a fourth root in each direction, and none of them is nearer to the positive numbers."
+
+["unary/quaternion/sqrt"]
+partial = true
+lean = "(fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 2 a = b : Quaternion ℝ → Quaternion ℝ → Prop)"
+note = "Not defined for negative real numbers. −1 has the square roots i, j, k and endlessly many others, and none of them is nearer to the positive numbers."
+
+["unary/quaternion/cbrt"]
+partial = true
+lean = "(fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Quaternion ℝ → Quaternion ℝ → Prop)"
+note = "Not defined for negative real numbers. As on ℂ, the root that is wanted is the nearest to the positive numbers. For −1 that is not −1, but one that is a sixth of a turn away from 1, in any direction."
+
+["unary/octonion/sqrt"]
+partial = true
+lean = "(fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 2 a = b : Odbas.Octonion → Odbas.Octonion → Prop)"
+note = "Not defined for negative real numbers. −1 has the square roots i, j, k and endlessly many others, and none of them is nearer to the positive numbers."
+
+["unary/octonion/cbrt"]
+partial = true
+lean = "(fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Octonion → Odbas.Octonion → Prop)"
+note = "Not defined for negative real numbers. As on ℂ, the root that is wanted is the nearest to the positive numbers. For −1 that is not −1, but one that is a sixth of a turn away from 1, in any direction."
+
+["unary/sedenion/sqrt"]
+partial = true
+lean = "(fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 2 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+note = "Not defined for negative real numbers. −1 has the square roots i, j, k and endlessly many others, and none of them is nearer to the positive numbers."
+
+["unary/sedenion/cbrt"]
+partial = true
+lean = "(fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+note = "Not defined for negative real numbers. As on ℂ, the root that is wanted is the nearest to the positive numbers. For −1 that is not −1, but one that is a sixth of a turn away from 1, in any direction."
+
 # The divisors of a number
 
 ["binary/divisors/gcd"]

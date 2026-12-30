@@ -180,18 +180,4 @@ theorem root_real {i : A} (hi : i * i = -1) {n : ℕ} (n0 : n ≠ 0) {r : ℝ} (
   have := root_slice hi n0 (z := ((r ^ n : ℝ) : ℂ)) (by rw [Complex.ofReal_im]) (fun _ => by rw [Complex.ofReal_re]; positivity)
   rwa [slice_real, ComplexRoots.root_real n0 h, slice_real] at this
 
-/-- The real part of a root is not negative, from the square roots on. -/
-theorem _root_.Odbas.ComplexRoots.root_re {n : ℕ} (n2 : 2 ≤ n) (z : ℂ) : 0 ≤ (z ^ (1 / n : ℂ)).re := by
-  have n0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
-  have two : (2 : ℝ) ≤ n := by exact_mod_cast n2
-  rcases eq_or_ne z 0 with rfl | z0
-  · rw [Complex.zero_cpow (by simp; omega)]; simp
-  · rw [Complex.cpow_def_of_ne_zero z0, Complex.exp_re]
-    have : (Complex.log z * (1 / n : ℂ)).im = z.arg / n := by
-      rw [show (1 / n : ℂ) = ((1 / n : ℝ) : ℂ) by push_cast; rfl, Complex.im_mul_ofReal, Complex.log_im]; ring
-    rw [this]
-    refine mul_nonneg (Real.exp_pos _).le (Real.cos_nonneg_of_mem_Icc ⟨?_, ?_⟩)
-    · rw [le_div_iff₀ n0]; nlinarith [Complex.neg_pi_lt_arg z, Real.pi_pos]
-    · rw [div_le_iff₀ n0]; nlinarith [Complex.arg_le_pi z, Real.pi_pos]
-
 end Odbas.Hypercomplex

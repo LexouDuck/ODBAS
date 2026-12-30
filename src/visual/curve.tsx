@@ -27,6 +27,7 @@ const CURVES: Record<string, (x: number) => number> = {
 	"fourth-power": (x) => x ** 4,
 	sqrt: Math.sqrt,
 	cbrt: Math.cbrt,
+	"fourth-root": (x) => Math.sqrt(Math.sqrt(x)),
 	exp: Math.exp,
 	ln: Math.log,
 	erf,

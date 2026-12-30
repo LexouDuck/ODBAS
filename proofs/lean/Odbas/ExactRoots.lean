@@ -127,7 +127,7 @@ theorem continuous_of_real {f : ℚ → ℚ → Prop} {g : ℝ → ℝ} (h : ∀
     show ((if h : ∃ x, f a x then h.choose else 0 : ℚ) : ℝ) = _
     rw [e a x k]; exact (h a x k).symm
 
-/-! ### Neither 2 nor −1 is a square, and 2 is not a cube -/
+/-! ### 2 is not a square, a cube nor a fourth power -/
 
 theorem square_int (b : ℤ) : b ^ 2 ≠ 2 := fun h => by
   have : b < 2 := by nlinarith
@@ -137,6 +137,8 @@ theorem cube_int (b : ℤ) : b ^ 3 ≠ 2 := fun h => by
   have : b < 2 := by nlinarith [sq_nonneg b, sq_nonneg (b + 1)]
   have : 0 < b := by nlinarith [sq_nonneg b]
   interval_cases b; omega
+theorem fourth_int (b : ℤ) : b ^ 4 ≠ 2 := fun h =>
+  square_int (b ^ 2) (by rw [← h]; ring)
 /-- The root of a whole number is whole, or is not rational. -/
 theorem whole {n : ℕ} (n0 : 0 < n) (no : ∀ b : ℤ, b ^ n ≠ 2) (b : ℚ) : b ^ n ≠ 2 := fun h => by
   by_cases k : ∃ y : ℤ, (b : ℝ) = y

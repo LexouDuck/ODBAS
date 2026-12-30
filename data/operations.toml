@@ -325,7 +325,7 @@ wikipedia = "Fourth power"
 [unary.sqrt]
 symbol = "²√…"
 name = "Square root"
-description = "The non-negative number whose square is the given one. Negative numbers only have one in ℂ."
+description = "The non-negative number whose square is the given one. Negative numbers have no square root among the real numbers, but they do in ℂ."
 wikipedia = "Square root"
 
 [unary.cbrt]
@@ -333,6 +333,12 @@ symbol = "³√…"
 name = "Cube root"
 description = "The number whose cube is the given one. Every real number has exactly one."
 wikipedia = "Cube root"
+
+[unary.fourth-root]
+symbol = "⁴√…"
+name = "Fourth root"
+description = "The square root of the square root."
+wikipedia = "Fourth root"
 
 [unary.factorial]
 symbol = "…!"

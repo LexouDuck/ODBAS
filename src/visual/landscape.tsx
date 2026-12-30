@@ -27,6 +27,7 @@ const FUNCTIONS: Record<string, (z: Complex) => Complex> = {
 	"fourth-power": (z) => power(z, 4),
 	sqrt: (z) => root(z, 2),
 	cbrt: (z) => root(z, 3),
+	"fourth-root": (z) => root(z, 4),
 };
 
 const real = { min: -Infinity, max: Infinity };

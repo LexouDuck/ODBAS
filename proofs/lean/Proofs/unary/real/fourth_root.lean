@@ -1,0 +1,159 @@
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Odbas.Domains
+import Odbas.NearMisses
+
+/-! (ℝ, ⁴√…) -/
+
+namespace unary.real.fourth_root
+open Odbas Odbas.Domains
+
+private theorem pow {b : ℝ} (h : 0 ≤ b) : √(√(b ^ 4)) = b := by
+  rw [show b ^ 4 = (b ^ 2) ^ 2 by ring, Real.sqrt_sq (sq_nonneg b), Real.sqrt_sq h]
+private theorem back {a : ℝ} (h : 0 ≤ a) : √(√a) ^ 4 = a := by
+  rw [show √(√a) ^ 4 = (√(√a) ^ 2) ^ 2 by ring, Real.sq_sqrt (Real.sqrt_nonneg a), Real.sq_sqrt h]
+private theorem inj {a b : ℝ} (h : 0 ≤ a) (k : 0 ≤ b) (e : √(√a) = √(√b)) : a = b := by
+  rw [← back h, e, back k]
+private theorem zero : (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) 0 0 := ⟨le_rfl, by simp⟩
+private theorem one : (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) 1 1 := ⟨zero_le_one, by simp⟩
+private theorem sixteen : (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) 16 2 :=
+  ⟨by norm_num, by rw [show (16 : ℝ) = 2 ^ 4 by norm_num]; exact pow zero_le_two⟩
+private theorem two : √(√2) ≠ 2 := fun h => by
+  have := back (zero_le_two (α := ℝ)); rw [h] at this; norm_num at this
+private theorem no : ¬ (0 : ℝ) ≤ -1 := by norm_num
+/-- The fourth power of ⁴√ would have a slope of 4 × (⁴√0)³ × ⁴√'(0) = 0 at 0, but it is that of x. -/
+private theorem steep : ¬ DifferentiableWithinAt ℝ (fun a => √(√a)) {a : ℝ | 0 ≤ a} 0 := fun h => by
+  have d := h.hasDerivWithinAt.pow 4
+  have e : HasDerivWithinAt (fun a : ℝ => a) 1 {a : ℝ | 0 ≤ a} 0 := hasDerivWithinAt_id _ _
+  have := (uniqueDiffWithinAt_Ici (0 : ℝ)).eq_deriv _
+    (d.congr (fun x hx => (back hx).symm) (by simp)) e
+  simp at this
+private theorem regular : RegularExcept (fun a : ℝ => 0 ≤ a) (fun a => √(√a)) 0 :=
+  ⟨fun _ h n => (Real.contDiffAt_sqrt n).sqrt (Real.sqrt_pos.mpr (lt_of_le_of_ne h n.symm)).ne'⟩
+
+theorem well_defined : PartialUnary.WellDefined (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  wellDefined
+
+theorem closed : ¬ PartialUnary.Closed (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) := not_closed no
+
+theorem identity : ¬ PartialUnary.Identity (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  not_identity no
+
+theorem involutive : ¬ PartialUnary.Involutive (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  not_involutive no
+
+theorem has_fixed_point : PartialUnary.HasFixedPoint (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  ⟨1, one⟩
+
+theorem anti_identity : ¬ PartialUnary.AntiIdentity (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  not_antiIdentity one
+
+theorem constant : ¬ PartialUnary.Constant (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  not_constant one (b := 0) (by simp)
+
+theorem idempotent : ¬ PartialUnary.Idempotent (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  not_idempotent sixteen fun h => two h.2
+
+theorem unipotent : ¬ PartialUnary.Unipotent (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  not_unipotent one one no
+
+theorem injective : PartialUnary.Injective (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  fun a b x ⟨h, e⟩ ⟨k, i⟩ => inj h k (e.trans i.symm)
+
+theorem surjective : ¬ PartialUnary.Surjective (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  fun h => by obtain ⟨x, _, h⟩ := h (-1); linarith [Real.sqrt_nonneg (√x)]
+
+theorem potent : ¬ PartialUnary.Potent (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  fun p => by
+  -- from 16: 2, and then always less than 2
+  have small : ∀ n y, PartialUnary.Power (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) 16 (n + 1) y → y ≤ 2 := fun n => by
+    induction n with
+    | zero => rintro y ⟨_, rfl, h⟩; exact (h.2.symm.trans sixteen.2).le
+    | succ n ih =>
+      rintro y ⟨z, h, _, rfl⟩
+      exact (Real.sqrt_le_sqrt (Real.sqrt_le_sqrt ((ih z h).trans (by norm_num)))).trans sixteen.2.le
+  obtain ⟨n, p⟩ := p 16
+  obtain ⟨z, h, _, e⟩ := (p 2).mpr sixteen
+  have := Real.sqrt_le_sqrt (Real.sqrt_le_sqrt (small n z h))
+  rw [e] at this
+  have k := pow_le_pow_left₀ zero_le_two this 4
+  rw [back zero_le_two] at k; norm_num at k
+
+theorem increasing : PartialUnary.Increasing (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  fun a b x y ⟨_, e⟩ ⟨_, i⟩ l => by
+  subst e i; exact Real.sqrt_le_sqrt (Real.sqrt_le_sqrt l)
+
+theorem strictly_increasing :
+    PartialUnary.StrictlyIncreasing (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  fun a b x y ⟨h, e⟩ ⟨_, i⟩ l => by
+  subst e i; exact Real.sqrt_lt_sqrt (Real.sqrt_nonneg a) (Real.sqrt_lt_sqrt h l)
+
+theorem decreasing : ¬ PartialUnary.Decreasing (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  not_decreasing zero one (by norm_num) (by norm_num)
+
+theorem strictly_decreasing :
+    ¬ PartialUnary.StrictlyDecreasing (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  not_strictlyDecreasing zero one (by norm_num) (by norm_num)
+
+theorem even : ¬ PartialUnary.Even (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  not_even one fun h => no h.1
+
+theorem odd : ¬ PartialUnary.Odd (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  not_odd one fun h => no h.1
+
+theorem periodic : ¬ PartialUnary.Periodic (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  not_periodic injective one
+
+theorem additive : ¬ PartialUnary.Additive (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  not_additive one one fun h => two (by have := h.2; norm_num at this; exact this)
+
+theorem multiplicative : PartialUnary.Multiplicative (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  fun a b x y ⟨h, e⟩ ⟨k, i⟩ =>
+  ⟨mul_nonneg h k, by rw [Real.sqrt_mul h, Real.sqrt_mul (Real.sqrt_nonneg a), e, i]⟩
+
+theorem subadditive : PartialUnary.Subadditive (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  fun a b x y ⟨h, e⟩ ⟨k, i⟩ => ⟨_, ⟨add_nonneg h k, rfl⟩, by
+  have sub {p q : ℝ} (h : 0 ≤ p) (k : 0 ≤ q) : √(p + q) ≤ √p + √q := by
+    rw [Real.sqrt_le_left (by positivity), add_sq, Real.sq_sqrt h, Real.sq_sqrt k]
+    linarith [mul_nonneg (Real.sqrt_nonneg p) (Real.sqrt_nonneg q)]
+  rw [← e, ← i]
+  exact (Real.sqrt_le_sqrt (sub h k)).trans (sub (Real.sqrt_nonneg a) (Real.sqrt_nonneg b))⟩
+
+theorem convex : ¬ PartialUnary.Convex (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  not_convex zero sixteen (t := 15 / 16) (by norm_num) fun _ => by norm_num
+
+theorem continuous : PartialUnary.Continuous (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  Domains.continuous (Real.continuous_sqrt.comp Real.continuous_sqrt).continuousOn
+
+theorem differentiable :
+    ¬ PartialUnary.Differentiable (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  not_differentiable le_rfl steep
+
+theorem differentiable_except :
+    PartialUnary.Except.Differentiable (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) 0 :=
+  regular.differentiable
+
+theorem continuously_differentiable :
+    ¬ PartialUnary.ContinuouslyDifferentiable (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  not_continuouslyDifferentiable le_rfl steep
+
+theorem continuously_differentiable_except :
+    PartialUnary.Except.ContinuouslyDifferentiable (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) 0 :=
+  regular.continuouslyDifferentiable
+
+theorem smooth : ¬ PartialUnary.Smooth (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  not_smooth le_rfl steep
+
+theorem smooth_except : PartialUnary.Except.Smooth (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) 0 :=
+  regular.smooth
+
+theorem analytic : ¬ PartialUnary.Analytic (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  not_analytic le_rfl steep
+
+theorem analytic_except :
+    PartialUnary.Except.Analytic (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) 0 := regular.analytic
+
+end unary.real.fourth_root

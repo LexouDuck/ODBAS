@@ -1,0 +1,79 @@
+import Odbas.HypercomplexRoots
+
+/-! (𝕊, ³√…) -/
+
+namespace unary.sedenion.cbrt
+open Odbas Odbas.Hypercomplex
+
+private theorem p : Power (Hypercomplex.third : Odbas.Sedenion → Odbas.Sedenion) 3 :=
+  third_power ⟨(up Octonion.i), by ext <;> simp [up, Octonion.i]⟩
+
+theorem well_defined :
+    PartialUnary.WellDefined (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Domains.wellDefined
+
+theorem closed :
+    ¬ PartialUnary.Closed (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Domains.not_closed Roots.no
+
+theorem identity :
+    ¬ PartialUnary.Identity (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Domains.not_identity Roots.no
+
+theorem involutive :
+    ¬ PartialUnary.Involutive (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Domains.not_involutive Roots.no
+
+theorem has_fixed_point :
+    PartialUnary.HasFixedPoint (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Roots.hasFixedPoint p
+
+theorem injective :
+    PartialUnary.Injective (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Roots.injective p
+
+theorem anti_identity :
+    ¬ PartialUnary.AntiIdentity (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Domains.not_antiIdentity (Roots.one p)
+
+theorem constant :
+    ¬ PartialUnary.Constant (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Roots.not_constant p
+
+theorem unipotent :
+    ¬ PartialUnary.Unipotent (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Roots.not_unipotent p
+
+theorem even :
+    ¬ PartialUnary.Even (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Roots.not_even p
+
+theorem odd :
+    ¬ PartialUnary.Odd (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Roots.not_odd p
+
+theorem periodic :
+    ¬ PartialUnary.Periodic (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Roots.not_periodic p
+
+theorem multiplicative :
+    ¬ PartialUnary.Multiplicative (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Roots.not_multiplicative p
+
+theorem idempotent :
+    ¬ PartialUnary.Idempotent (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Roots.not_idempotent p (by decide)
+
+theorem additive :
+    ¬ PartialUnary.Additive (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Roots.not_additive p (by decide)
+
+theorem surjective :
+    ¬ PartialUnary.Surjective (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Roots.not_surjective p (by decide)
+
+theorem potent :
+    ¬ PartialUnary.Potent (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Roots.not_potent p (by decide)
+
+end unary.sedenion.cbrt
