@@ -649,6 +649,7 @@ name = "continuous"
 description = "A small enough change of x changes f(x) as little as one wants: the curve has no jumps."
 definition = "f ∈ C(S,S)"
 where = { "C(S,S)" = "the set of continuous functions from S to S, for a topology on S" }
+structures = ["empty", "unit", "bool", "nat", "int", "rat", "real", "complex"]
 wikipedia = "Continuous function"
 
 [unary.differentiable]
@@ -687,16 +688,19 @@ wikipedia = "Analytic function"
 name = "vertically asymptotic"
 description = "The curve goes to infinity along a vertical line, as 1/x does at 0."
 definition = "∃(a ∈ S), lim_{x→a±} f(x) = ±∞"
+structures = ["nat", "int", "rat", "real", "complex"]
 
 [unary.horizontally-asymptotic]
 name = "horizontally asymptotic"
 description = "Far away, the curve gets as close as one wants to a horizontal line, as arctan does."
 definition = "∃(y ∈ S), lim_{x→±∞} f(x) = y"
+structures = ["nat", "int", "rat", "real", "complex"]
 
 [unary.obliquely-asymptotic]
 name = "obliquely asymptotic"
 description = "Far away, the curve gets as close as one wants to a slanted line."
 definition = "∃(m,n ∈ S | m ≠ 0), lim_{x→±∞} f(x) − (m·x + n) = 0"
+structures = ["nat", "int", "rat", "real", "complex"]
 
 [binary.well-defined]
 name = "well-defined"
