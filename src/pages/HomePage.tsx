@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useQuery } from "../db";
-import { REPOSITORY } from "../model";
+import { FIRST, REPOSITORY } from "../model";
 import { algebraHref, Mark, Sym } from "../ui";
 import { Table } from "./TablePage";
 
@@ -69,7 +69,7 @@ export function HomePage() {
 				<h2>The table</h2>
 				<p>Each column is an operation on a structure, and each row a property. Click on a mark to see the proof.</p>
 			</div>
-			<Table kind="binary" />
+			<Table kind={FIRST} />
 		</main>
 	);
 }
