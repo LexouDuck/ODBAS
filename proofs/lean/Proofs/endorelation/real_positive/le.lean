@@ -45,4 +45,7 @@ theorem subsets_have_least :
     ¬ Endorelation.SubsetsHaveLeast ((· ≤ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop) :=
   Orders.le_not_subsetsHaveLeast
 
+theorem set_like : Endorelation.SetLike ((· ≤ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop) :=
+  Endorelation.setLike _
+
 end endorelation.real_positive.le

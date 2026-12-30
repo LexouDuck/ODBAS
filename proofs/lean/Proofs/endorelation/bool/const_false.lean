@@ -47,6 +47,9 @@ theorem upward_directed : ¬ UpwardDirected (Odbas.rel Odbas.Bool.constFalse) :=
 theorem well_founded : Endorelation.WellFounded (Odbas.rel Odbas.Bool.constFalse) :=
   by intros; grind
 
+theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Bool.constFalse) :=
+  Endorelation.setLike _
+
 -- Not proved here, though the rules may settle it: well-founded, subsets-have-least
 
 end endorelation.bool.const_false

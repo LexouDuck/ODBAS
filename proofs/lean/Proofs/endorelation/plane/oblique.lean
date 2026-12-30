@@ -80,4 +80,8 @@ theorem has_greatest :
     ¬ Endorelation.HasGreatest (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
   Lines.not_hasGreatest m fun a => ⟨a, Lines.oblique_irrefl a⟩
 
+theorem set_like :
+    Endorelation.SetLike (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Endorelation.setLike _
+
 end endorelation.plane.oblique

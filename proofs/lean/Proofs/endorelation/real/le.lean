@@ -30,4 +30,6 @@ theorem subsets_have_least : ¬ Endorelation.SubsetsHaveLeast ((· ≤ ·) : ℝ
 theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair ((· ≤ ·) : ℝ → ℝ → Prop) :=
   Orders.le_not_hasIncreasingPair
 
+theorem set_like : Endorelation.SetLike ((· ≤ ·) : ℝ → ℝ → Prop) := Endorelation.setLike _
+
 end endorelation.real.le

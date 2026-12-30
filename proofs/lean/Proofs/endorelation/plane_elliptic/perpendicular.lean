@@ -86,4 +86,8 @@ theorem has_greatest :
     ¬ Endorelation.HasGreatest (Odbas.Undirected.rel Odbas.Line.Perpendicular : Odbas.Undirected 1 → Odbas.Undirected 1 → Prop) :=
   Lines.not_hasGreatest m fun a => ⟨a, Lines.perp_irrefl a⟩
 
+theorem set_like :
+    Endorelation.SetLike (Odbas.Undirected.rel Odbas.Line.Perpendicular : Odbas.Undirected 1 → Odbas.Undirected 1 → Prop) :=
+  Endorelation.setLike _
+
 end endorelation.plane_elliptic.perpendicular

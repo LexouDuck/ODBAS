@@ -53,6 +53,8 @@ theorem has_increasing_pair : Endorelation.HasIncreasingPair (Odbas.rel Odbas.Bo
     | exact ⟨0, 2, by decide, by rw [h0, h2]; decide⟩
     | exact ⟨1, 2, by decide, by rw [h1, h2]; decide⟩
 
+theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Bool.imp) := Endorelation.setLike _
+
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair
 
 end endorelation.bool.imp

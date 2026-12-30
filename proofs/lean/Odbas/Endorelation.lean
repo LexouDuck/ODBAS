@@ -48,6 +48,15 @@ abbrev Trichotomous : Prop := ∀ a b,
 abbrev Ferrers : Prop := ∀ a b c d, R a b → R c d → R a d ∨ R c b
 abbrev Semitransitive : Prop := ∀ a b c d, R a b → R b c → R a d ∨ R d c
 abbrev HasIncreasingPair : Prop := ∀ x : Nat → S, ∃ i j, i < j ∧ R (x i) (x j)
+/-- Whatever operation is applied to elements which are related one by one. -/
+abbrev Compatible : Prop := ∀ (n : Nat) (μ : (Fin n → S) → S) (x y : Fin n → S),
+  (∀ i, R (x i) (y i)) → R (μ x) (μ y)
+/-- What is related to `a` can be numbered by the elements of a set: in Lean, `Type` holds the sets,
+and proper classes such as that of all sets are in `Type 1`. -/
+abbrev SetLike : Prop :=
+  ∀ a, ∃ (T : Type) (f : {x // R x a} → T), ∀ x y, f x = f y → x = y
+/-- This always holds on a set. -/
+theorem setLike {S : Type} (R : S → S → Prop) : SetLike R := fun _ => ⟨_, id, fun _ _ h => h⟩
 abbrev HasLeast : Prop := ∃ m, ∀ a, R m a
 abbrev HasGreatest : Prop := ∃ m, ∀ a, R a m
 abbrev SubsetsHaveLeast : Prop :=

@@ -90,4 +90,8 @@ theorem difunctional :
     Endorelation.Difunctional (Odbas.Line.Perpendicular : Odbas.Line 0 → Odbas.Line 0 → Prop) :=
   Lines.difunctional m Lines.perp_difunctional
 
+theorem set_like :
+    Endorelation.SetLike (Odbas.Line.Perpendicular : Odbas.Line 0 → Odbas.Line 0 → Prop) :=
+  Endorelation.setLike _
+
 end endorelation.plane_oriented.perpendicular

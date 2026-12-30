@@ -85,4 +85,8 @@ theorem has_greatest :
     ¬ Endorelation.HasGreatest (Odbas.Line.Obtuse : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
   Lines.not_hasGreatest m fun a => ⟨a, Lines.obtuse_irrefl a⟩
 
+theorem set_like :
+    Endorelation.SetLike (Odbas.Line.Obtuse : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
+  Endorelation.setLike _
+
 end endorelation.plane_hyperbolic_oriented.obtuse

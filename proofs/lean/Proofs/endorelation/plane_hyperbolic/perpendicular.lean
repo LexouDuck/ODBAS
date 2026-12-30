@@ -91,4 +91,8 @@ theorem difunctional :
   Lines.not_difunctional m ⟨0, 5/3, 4/3, by norm_num⟩ east north far
     (by lines) (by lines) (by lines) (by lines)
 
+theorem set_like :
+    Endorelation.SetLike (Odbas.Undirected.rel Odbas.Line.Perpendicular : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
+  Endorelation.setLike _
+
 end endorelation.plane_hyperbolic.perpendicular

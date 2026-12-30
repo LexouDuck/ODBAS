@@ -50,4 +50,6 @@ theorem well_founded : ¬ Endorelation.WellFounded (Odbas.rel Odbas.Hand.beats) 
 theorem difunctional : Difunctional (Odbas.rel Odbas.Hand.beats) := by decide
 theorem upward_directed : ¬ UpwardDirected (Odbas.rel Odbas.Hand.beats) := by decide
 
+theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Hand.beats) := Endorelation.setLike _
+
 end endorelation.rps.beats

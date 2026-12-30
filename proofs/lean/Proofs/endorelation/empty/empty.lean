@@ -49,6 +49,8 @@ theorem well_founded : Endorelation.WellFounded Odbas.Empty.rel := by intros; gr
 theorem has_increasing_pair : Endorelation.HasIncreasingPair Odbas.Empty.rel :=
   fun x => nomatch x 0
 
+theorem set_like : Endorelation.SetLike Odbas.Empty.rel := Endorelation.setLike _
+
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair
 
 end endorelation.empty.empty

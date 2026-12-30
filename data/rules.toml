@@ -97,6 +97,12 @@ endorelation = [
   "comparable => transitivity-of-incomparability",
   "reflexive & left-euclidean => symmetric",
   "reflexive & right-euclidean => symmetric",
+  "identity => compatible",
+  "universal => compatible",
+  "compatible => reflexive",
+  "compatible => symmetric",
+  "compatible => transitive",
+  "compatible & !coreflexive => universal",
 ]
 
 unary = [

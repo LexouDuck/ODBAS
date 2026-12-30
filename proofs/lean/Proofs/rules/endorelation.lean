@@ -398,4 +398,44 @@ theorem reflexive_and_right_euclidean_imp_symmetric :
   intro r e a b ab
   exact e a b a ab (r a)
 
+theorem identity_imp_compatible : Identity R → Compatible R := by
+  intro h n μ x y r
+  have : x = y := funext fun i => (h _ _).mp (r i)
+  exact (h _ _).mpr (this ▸ rfl)
+
+theorem universal_imp_compatible : Universal R → Compatible R := by
+  intro h n μ x y _
+  exact h _ _
+
+theorem compatible_imp_reflexive : Compatible R → Reflexive R := by
+  intro h a
+  -- a constant is an operation on nothing
+  exact h 0 (fun _ => a) (fun i => i.elim0) (fun i => i.elim0) (fun i => i.elim0)
+
+/-- If two different elements are related, then so are any two, as a function sends the former to
+the latter. -/
+private theorem all (h : Compatible R) {a b : S} (n : a ≠ b) (r : R a b) (c d : S) : R c d := by
+  classical
+  have := h 1 (fun x => if x 0 = a then c else d) (fun _ => a) (fun _ => b) (fun _ => r)
+  simpa [n.symm] using this
+
+theorem compatible_imp_symmetric : Compatible R → Symmetric R := by
+  intro h a b r
+  by_cases e : a = b
+  · exact e ▸ e ▸ r
+  · exact all R h e r b a
+
+theorem compatible_imp_transitive : Compatible R → Transitive R := by
+  intro h a b c r s
+  by_cases e : a = b
+  · exact e ▸ s
+  · exact all R h e r a c
+
+theorem compatible_and_not_coreflexive_imp_universal :
+    Compatible R → ¬ Coreflexive R → Universal R := by
+  intro h n a b
+  by_cases e : ∃ c d, R c d ∧ c ≠ d
+  · obtain ⟨c, d, r, e⟩ := e; exact all R h e r a b
+  · exact (n fun c d r => Classical.byContradiction fun k => e ⟨c, d, r, k⟩).elim
+
 end rules.endorelation

@@ -70,6 +70,8 @@ theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair ((· = ·) : Int
   have : (i : Int) = j := e
   omega
 
+theorem set_like : Endorelation.SetLike ((· = ·) : Int → Int → Prop) := Endorelation.setLike _
+
 -- Not proved here, though the rules may settle it: well-founded, downward-directed, has-increasing-pair, has-least, has-greatest, subsets-have-least
 
 end endorelation.int.eq

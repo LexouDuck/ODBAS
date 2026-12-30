@@ -44,6 +44,8 @@ theorem semitransitive : ¬ Semitransitive (Odbas.rel Bool.xor) := by decide
 theorem difunctional : Difunctional (Odbas.rel Bool.xor) := by decide
 theorem upward_directed : ¬ UpwardDirected (Odbas.rel Bool.xor) := by decide
 
+theorem set_like : Endorelation.SetLike (Odbas.rel Bool.xor) := Endorelation.setLike _
+
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair, subsets-have-least
 
 end endorelation.bool.xor

@@ -277,6 +277,7 @@ name = "compatible"
 description = "Operations give related results from related elements, so that one can calculate with elements up to this relation."
 definition = "∀(n ∈ ℕ), ∀(μ ∈ Sⁿ→S), (a₁ ○ a'₁) ∧ … ∧ (aₙ ○ a'ₙ) ⇒ μ(a₁,…,aₙ) ○ μ(a'₁,…,a'ₙ)"
 variables = "a₁, …, aₙ, a'₁, …, a'ₙ"
+note = "This is about every operation there can be on S. Only two relations are that strong: equality, and the one that relates everything to everything. A congruence is usually about the operations of a given algebra only."
 
 [endorelation.set-like]
 name = "set-like"

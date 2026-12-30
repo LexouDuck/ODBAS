@@ -84,4 +84,8 @@ theorem has_greatest :
     ¬ Endorelation.HasGreatest (Odbas.Undirected.rel Odbas.Line.NotParallel : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
   Lines.not_hasGreatest m fun a => ⟨a, Lines.npar_irrefl a⟩
 
+theorem set_like :
+    Endorelation.SetLike (Odbas.Undirected.rel Odbas.Line.NotParallel : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Endorelation.setLike _
+
 end endorelation.plane.not_parallel

@@ -76,4 +76,8 @@ theorem has_greatest :
     obtain ⟨x, h⟩ := Lines.ultra_exists a
     exact ⟨x, fun n => n h⟩
 
+theorem set_like :
+    Endorelation.SetLike (Odbas.Line.NotUltraparallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
+  Endorelation.setLike _
+
 end endorelation.plane_hyperbolic_oriented.not_ultraparallel

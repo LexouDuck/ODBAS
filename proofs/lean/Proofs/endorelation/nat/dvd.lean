@@ -65,6 +65,8 @@ theorem semitransitive : ¬ Semitransitive ((· ∣ ·) : Nat → Nat → Prop) 
 theorem difunctional : ¬ Difunctional ((· ∣ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 0 1 1) (by decide)
 
+theorem set_like : Endorelation.SetLike ((· ∣ ·) : Nat → Nat → Prop) := Endorelation.setLike _
+
 -- Not proved here, though the rules may settle it: left-quasi-reflexive, right-quasi-reflexive, quasi-transitive, well-founded, left-total, right-total, dense, comparable, has-increasing-pair, subsets-have-least
 
 end endorelation.nat.dvd

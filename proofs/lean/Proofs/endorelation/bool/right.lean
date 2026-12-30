@@ -49,6 +49,8 @@ theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair (Odbas.rel Odbas
   obtain ⟨_, _, _, r⟩ := h fun _ => false
   exact absurd r (by decide)
 
+theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Bool.right) := Endorelation.setLike _
+
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair, subsets-have-least
 
 end endorelation.bool.right

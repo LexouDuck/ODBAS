@@ -45,6 +45,8 @@ theorem difunctional : Difunctional (Odbas.rel Odbas.Bool.nconv) := by decide
 theorem upward_directed : ¬ UpwardDirected (Odbas.rel Odbas.Bool.nconv) := by decide
 theorem well_founded : Endorelation.WellFounded (Odbas.rel Odbas.Bool.nconv) := by intros; grind
 
+theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Bool.nconv) := Endorelation.setLike _
+
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair, subsets-have-least
 
 end endorelation.bool.nconv

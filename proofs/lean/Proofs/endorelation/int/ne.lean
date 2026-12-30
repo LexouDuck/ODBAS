@@ -70,6 +70,8 @@ theorem upward_directed : Endorelation.UpwardDirected ((· ≠ ·) : Int → Int
 theorem dense : Endorelation.Dense ((· ≠ ·) : Int → Int → Prop) :=
   fun a b _ => ⟨a.natAbs + b.natAbs + 1, by omega, by omega⟩
 
+theorem set_like : Endorelation.SetLike ((· ≠ ·) : Int → Int → Prop) := Endorelation.setLike _
+
 -- Not proved here, though the rules may settle it: well-founded, left-total, right-total, downward-directed, dense, has-increasing-pair, subsets-have-least
 
 end endorelation.int.ne

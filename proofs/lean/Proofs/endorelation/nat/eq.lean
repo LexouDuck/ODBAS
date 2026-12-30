@@ -67,6 +67,8 @@ theorem has_greatest : ¬ Endorelation.HasGreatest ((· = ·) : Nat → Nat → 
 theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair ((· = ·) : Nat → Nat → Prop) :=
   fun h => by obtain ⟨i, j, l, e⟩ := h id; exact absurd e (Nat.ne_of_lt l)
 
+theorem set_like : Endorelation.SetLike ((· = ·) : Nat → Nat → Prop) := Endorelation.setLike _
+
 -- Not proved here, though the rules may settle it: well-founded, downward-directed, has-increasing-pair, has-least, has-greatest, subsets-have-least
 
 end endorelation.nat.eq

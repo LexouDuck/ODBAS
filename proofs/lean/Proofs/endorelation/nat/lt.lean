@@ -78,6 +78,8 @@ theorem difunctional : ¬ Endorelation.Difunctional ((· < ·) : Nat → Nat →
 theorem upward_directed : Endorelation.UpwardDirected ((· < ·) : Nat → Nat → Prop) :=
   fun a b => ⟨a + b + 1, by omega, by omega⟩
 
+theorem set_like : Endorelation.SetLike ((· < ·) : Nat → Nat → Prop) := Endorelation.setLike _
+
 -- Not proved here, though the rules may settle it: has-increasing-pair, subsets-have-least
 
 end endorelation.nat.lt

@@ -46,6 +46,8 @@ theorem difunctional : Difunctional ((· ≠ ·) : Unit → Unit → Prop) := by
 theorem upward_directed : ¬ UpwardDirected ((· ≠ ·) : Unit → Unit → Prop) := by decide
 theorem well_founded : Endorelation.WellFounded ((· ≠ ·) : Unit → Unit → Prop) := by intros; grind
 
+theorem set_like : Endorelation.SetLike ((· ≠ ·) : Unit → Unit → Prop) := Endorelation.setLike _
+
 -- Not proved here, though the rules may settle it: well-founded, subsets-have-least
 
 end endorelation.unit.ne

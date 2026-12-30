@@ -48,4 +48,7 @@ theorem upward_directed : UpwardDirected (Odbas.rel Odbas.Bool.constTrue) := by 
 theorem has_increasing_pair : Endorelation.HasIncreasingPair (Odbas.rel Odbas.Bool.constTrue) :=
   fun _ => ⟨0, 1, by decide, rfl⟩
 
+theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Bool.constTrue) :=
+  Endorelation.setLike _
+
 end endorelation.bool.const_true

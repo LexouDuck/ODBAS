@@ -48,6 +48,8 @@ theorem upward_directed : UpwardDirected ((· = ·) : Unit → Unit → Prop) :=
 theorem has_increasing_pair : Endorelation.HasIncreasingPair ((· = ·) : Unit → Unit → Prop) :=
   fun _ => ⟨0, 1, by decide, rfl⟩
 
+theorem set_like : Endorelation.SetLike ((· = ·) : Unit → Unit → Prop) := Endorelation.setLike _
+
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair
 
 end endorelation.unit.eq

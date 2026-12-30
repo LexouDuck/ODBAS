@@ -73,6 +73,8 @@ theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair ((· ≤ ·) : I
   have : -(i : Int) ≤ -(j : Int) := e
   omega
 
+theorem set_like : Endorelation.SetLike ((· ≤ ·) : Int → Int → Prop) := Endorelation.setLike _
+
 -- Not proved here, though the rules may settle it: well-founded, left-total, right-total, dense, has-increasing-pair
 
 end endorelation.int.le
