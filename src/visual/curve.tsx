@@ -102,6 +102,19 @@ const CURVES: Record<string, (x: number) => number> = {
 	"nth-prime": nthPrime,
 	fibonacci,
 	collatz: (n) => n % 2 ? 3 * n + 1 : n / 2,
+	not: (x) => 1 - x,
+	"circle-height": (x) => Math.sqrt(1 - x ** 2),
+	"double-angle": (x) => 2 * x ** 2 - 1,
+};
+
+/** By the slug of the structure: the numbers that a function goes from and to. */
+const NUMBERS: Record<string, { whole?: boolean; min?: number; max?: number; unit?: number }> = {
+	nat: { whole: true, min: 0 },
+	int: { whole: true },
+	rat: {},
+	real: {},
+	"interval-01": { min: 0, max: 1, unit: 130 },
+	"interval-11": { min: -1, max: 1, unit: 110 },
 };
 
 /** Those that are first seen from closer or from further than the others: the pixels that there are to 1. */
@@ -140,12 +153,13 @@ function path(f: (x: number) => number, view: View): string {
 
 /** The curve of a function on numbers, or its points on ℕ and ℤ. Nothing for other functions. */
 export function Curve({ kind, structure, operation, name }: { kind: Kind; structure: string; operation: string; name: string }) {
-	const f = CURVES[operation], strange = structure === "real" && STRANGE[operation];
-	if (kind !== "unary" || !(f || strange) || !["nat", "int", "rat", "real"].includes(structure)) return null;
-	const whole = structure === "nat" || structure === "int", from = structure === "nat" ? 0 : undefined;
+	const curve = CURVES[operation], strange = structure === "real" && STRANGE[operation], numbers = NUMBERS[structure];
+	if (kind !== "unary" || !(curve || strange) || !numbers) return null;
+	const { whole = false, min: from, max: to } = numbers;
+	const f = to === undefined ? curve : (x: number) => x >= from! && x <= to ? curve(x) : NaN;
 	const some = whole ? (seen: Seen) => points(f, seen, from) : POINTS[`${structure}/${operation}`];
 	return (
-		<Plane key={name} title={`Curve: ${plain(name)}`} whole={whole} from={from} unit={UNITS[operation]}>
+		<Plane key={name} title={`Curve: ${plain(name)}`} whole={whole} from={whole ? from : undefined} unit={numbers.unit ?? UNITS[operation]}>
 			{(seen) => strange ? strange(seen) : some ? some(seen).map(([x, y]) => <circle key={`${x} ${y}`} cx={seen.px(x)} cy={seen.py(y)} r={Math.min(4, 2 + seen.view.unit / 10)} />)
 				: <path className="line" d={path(f, seen.view)} />}
 		</Plane>

@@ -29,6 +29,18 @@ const FUNCTIONS: Record<string, (a: number, b: number) => number> = {
 	gcd,
 	"bit-xor": (a, b) => a ^ b,
 	lcm: (a, b) => a && b ? Math.abs(a * b) / gcd(a, b) : 0,
+	mean: (a, b) => (a + b) / 2,
+	"mean-harmonic": (a, b) => 2 * a * b / (a + b),
+	distance: (a, b) => Math.abs(a - b),
+	"add-speeds": (a, b) => (a + b) / (1 + a * b),
+	// probabilities, and degrees of truth from 0 to 1
+	"or-prob": (a, b) => a + b - a * b,
+	"xor-prob": (a, b) => a + b - 2 * a * b,
+	"and-luk": (a, b) => Math.max(a + b - 1, 0),
+	"or-luk": (a, b) => Math.min(a + b, 1),
+	"imp-luk": (a, b) => Math.min(1 - a + b, 1),
+	"imp-godel": (a, b) => a <= b ? 1 : b,
+	"imp-goguen": (a, b) => a <= b ? 1 : b / a,
 };
 
 export interface Numbers { whole?: boolean; min: number; max: number; zero?: false }
