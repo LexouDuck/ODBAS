@@ -19,14 +19,13 @@
 	--mono: ui-monospace, "SF Mono", Menlo, Consolas, "Cascadia Mono", "Roboto Mono", "Droid Sans Mono", "Noto Sans Mono", "DejaVu Sans Mono", "Liberation Mono", "Ubuntu Mono", "Courier New", monospace, "Noto Sans Math";
 	color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-	:root {
-		--ink: #dfe9ec; --soft: #9db0b8; --rule: #34474f; --tint: #1e2d34; --page: #142026;
-		--true: #6cc5cf; --false: #f08aa4; --doubt: #dcb653; --near: #e3b341; --link: #8fd3db;
-		--code-comment: #8fa39b; --code-keyword: #cda2e8; --code-operator: #9db0b8; --code-name: #7fd0d9;
-		--code-tactic: #93b8f5; --code-type: #e3ac72; --code-constant: #f08aa4;
-		color-scheme: dark;
-	}
+/* set by src/theme.ts */
+:root[data-theme=dark] {
+	--ink: #dfe9ec; --soft: #9db0b8; --rule: #34474f; --tint: #1e2d34; --page: #142026;
+	--true: #6cc5cf; --false: #f08aa4; --doubt: #dcb653; --near: #e3b341; --link: #8fd3db;
+	--code-comment: #8fa39b; --code-keyword: #cda2e8; --code-operator: #9db0b8; --code-name: #7fd0d9;
+	--code-tactic: #93b8f5; --code-type: #e3ac72; --code-constant: #f08aa4;
+	color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 400 1rem/1.5 var(--sans); }
@@ -67,6 +66,10 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .search li .type { margin-left: auto; }
 .search li[aria-selected=true], .search li:not(.none):hover { background: var(--tint); }
 .search .type, .search .none { color: var(--soft); font-size: .875rem; }
+
+.theme { padding: .4375rem; border-color: transparent; color: var(--soft); cursor: pointer; }
+.theme:hover { color: var(--ink); background: var(--tint); }
+.theme svg { display: block; width: 1.25rem; height: 1.25rem; }
 
 /* marks */
 .mark { width: 1em; height: 1em; flex: none; vertical-align: -.125em; fill: none; stroke: currentColor; stroke-width: 2.75; stroke-linecap: round; }
@@ -269,6 +272,9 @@ button:hover { border-color: var(--ink); }
 }
 @media (max-width: 40rem) {
 	h1 { font-size: 1.75rem; }
+	/* the search box gets a line of its own, below the button for the theme */
+	.theme { margin-left: auto; }
+	.top nav, .search { order: 1; }
 	.search, .search input { width: 100%; }
 	.certainty div { grid-template-columns: 1fr; }
 	.filter { grid-template-columns: minmax(0, 1fr); }

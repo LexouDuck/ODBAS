@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Controls, useGestures } from "./gestures";
 import type { Kind } from "../model";
 import { parse, plain, type Part } from "../notation";
+import { useTheme } from "../theme";
 import { label, multiples, round } from "./plane";
 
 // A binary operation on numbers, seen from the side: a and b on the floor, and the result as the
@@ -296,6 +297,7 @@ export function Plot({ f, numbers, name, axes, tone, reach, children }: {
 	const [start] = useState<View>({ turn: 0.6, tilt: 0.45, range: bounded ? numbers.max : reach });
 	const [view, setView] = useState(start);
 	const [redraw, setRedraw] = useState(0);
+	const theme = useTheme();
 	const canvas = useRef<HTMLCanvasElement>(null);
 	const zoom = (factor: number) => setView((v) => ({ ...v, range: Math.min(Math.max(v.range / factor, whole ? 2 : 0.01), bounded ? numbers.max : whole ? 16 : 1000) }));
 	const gestures = useGestures(canvas, {
@@ -305,14 +307,13 @@ export function Plot({ f, numbers, name, axes, tone, reach, children }: {
 	});
 	const range = whole ? Math.round(view.range) : view.range;
 	const scene = useMemo(() => build(f, numbers, range, tone), [f, numbers, range, tone]);
-	useEffect(() => draw(canvas.current!, scene, view, whole, axes ? [axes, name] : [name], tone), [scene, view, whole, name, axes, tone, redraw]);
+	useEffect(() => draw(canvas.current!, scene, view, whole, axes ? [axes, name] : [name], tone), [scene, view, whole, name, axes, tone, redraw, theme]);
 	useEffect(() => {
 		const again = () => setRedraw((n) => n + 1);
-		const size = new ResizeObserver(again), dark = matchMedia("(prefers-color-scheme: dark)");
+		const size = new ResizeObserver(again);
 		size.observe(canvas.current!);
-		dark.addEventListener("change", again);
 		document.fonts.ready.then(again);
-		return () => { size.disconnect(); dark.removeEventListener("change", again); };
+		return () => size.disconnect();
 	}, []);
 	return (
 		<figure className="plot">

@@ -11,6 +11,7 @@ import { SqlPage } from "./pages/SqlPage";
 import { StructurePage, StructuresPage } from "./pages/StructurePage";
 import { TablePage } from "./pages/TablePage";
 import { href, useRoute, type Route } from "./router";
+import { toggleTheme, useTheme } from "./theme";
 import { Failure, Missing } from "./ui";
 
 const TABS = [
@@ -38,6 +39,20 @@ function Page({ path, search }: Route) {
 	}
 }
 
+/** Shows what a click leads to: the moon in the light theme, and the sun in the dark one. */
+function ThemeButton() {
+	const other = useTheme() === "dark" ? "light" : "dark", name = `Switch to the ${other} theme`;
+	return (
+		<button type="button" className="theme" onClick={toggleTheme} aria-label={name} title={name}>
+			<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+				{other === "dark"
+					? <path d="M16.5 11.8A7 7 0 0 1 8.2 3.5a7 7 0 1 0 8.3 8.3Z" />
+					: <><circle cx="10" cy="10" r="3.5" /><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6l1.4 1.4M4 16l1.4-1.4M14.6 5.4 16 4" /></>}
+			</svg>
+		</button>
+	);
+}
+
 export function App() {
 	const route = useRoute();
 	const address = route.path.join("/");
@@ -54,6 +69,7 @@ export function App() {
 					))}
 				</nav>
 				<Search />
+				<ThemeButton />
 			</header>
 			<Failure key={address}><Page {...route} /></Failure>
 			<footer>

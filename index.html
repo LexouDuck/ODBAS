@@ -6,6 +6,11 @@
 	<meta name="description" content="Which operations are associative, commutative, a group, a total order? A database of algebraic structures and their properties, with machine-checked proofs.">
 	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%230b5c66'/></svg>">
 	<title>ODBAS</title>
+	<script>
+		// before the page is drawn, so that it does not flash; src/theme.ts takes over from there
+		try { var theme = localStorage.getItem("theme"); } catch (error) {}
+		document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+	</script>
 </head>
 <body>
 	<div id="root"></div>
