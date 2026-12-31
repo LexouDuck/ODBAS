@@ -272,7 +272,7 @@ description = "Leaves a number as it is: +a is a. It is the identity, and only t
 [unary.not]
 symbol = "¬…"
 name = "Logical negation"
-description = "Turns true into false, and false into true."
+description = "Turns true into false, and false into true. For a probability or a degree of truth a, it is 1 − a."
 wikipedia = "Negation"
 
 [unary.cycle]
@@ -754,6 +754,19 @@ name = "Strong OR of Łukasiewicz"
 aliases = ["Bounded sum"]
 description = "a + b for the values 0, 1 and 2, and never more than 2. Two half-truths are true together."
 wikipedia = "Łukasiewicz logic"
+
+[binary.or-prob]
+symbol = "∨_P"
+name = "Probabilistic OR"
+aliases = ["Probabilistic sum", "Algebraic sum"]
+description = "The probability that at least one of two events happens, when they have nothing to do with each other and their probabilities are a and b: a + b − ab. Without − ab, the times when both happen would be counted twice. It is × seen from the other side: neither happens with a probability of (1 − a) × (1 − b)."
+wikipedia = "Independence (probability theory)"
+
+[binary.xor-prob]
+symbol = "⊻_P"
+name = "Probabilistic XOR"
+description = "The probability that exactly one of two events happens, when they have nothing to do with each other and their probabilities are a and b: a + b − 2ab. With a fair coin, that is with 1/2, the result is 1/2 whatever the other one is: this is why a random key hides a message. It is × on [-1;1] in disguise, through 1 − 2a."
+wikipedia = "Piling-up lemma"
 
 [binary.coalesce]
 symbol = "??"

@@ -3132,6 +3132,20 @@ lean = "((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOct
 ["unary/octonion-unit/id"]
 lean = "(id : Odbas.UnitOctonion → Odbas.UnitOctonion)"
 
+# Probabilities
+
+["unary/interval-01/not"]
+lean = "Odbas.UnitInterval.not"
+note = "1 − a: the probability that something does not happen."
+
+["binary/interval-01/or-prob"]
+lean = "Odbas.UnitInterval.probOr"
+note = "a + b − ab"
+
+["binary/interval-01/xor-prob"]
+lean = "Odbas.UnitInterval.probXor"
+note = "a + b − 2ab"
+
 # Operations on any number of elements, given as a list
 
 ["nary/unit/op"]
