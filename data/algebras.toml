@@ -1699,6 +1699,90 @@ cayley_table = [
 	"T T T",
 ]
 
+["binary/kleene/coalesce"]
+lean = "Odbas.Kleene.coalesce"
+cayley_table = [
+	"T T T",
+	"T U F",
+	"F F F",
+]
+
+["binary/kleene/and-then"]
+lean = "Odbas.Kleene.andThen"
+cayley_table = [
+	"T U F",
+	"U U U",
+	"F F F",
+]
+
+["binary/kleene/or-else"]
+lean = "Odbas.Kleene.orElse"
+cayley_table = [
+	"T T T",
+	"U U U",
+	"T U F",
+]
+
+["pair/kleene/or-else-and-then"]
+operations = ["or-else", "and-then"]
+lean = "Odbas.Kleene.orElse Odbas.Kleene.andThen"
+
+["binary/kleene/and-weak"]
+lean = "Odbas.Kleene.andWeak"
+cayley_table = [
+	"T U F",
+	"U U U",
+	"F U F",
+]
+
+["binary/kleene/or-weak"]
+lean = "Odbas.Kleene.orWeak"
+cayley_table = [
+	"T U T",
+	"U U U",
+	"T U F",
+]
+
+["pair/kleene/or-weak-and-weak"]
+operations = ["or-weak", "and-weak"]
+lean = "Odbas.Kleene.orWeak Odbas.Kleene.andWeak"
+note = "Each one distributes over the other, but this is not a lattice: a ∨ (a ∧ b) is unknown if b is, whatever a is."
+
+["binary/kleene/consensus"]
+lean = "Odbas.Kleene.consensus"
+cayley_table = [
+	"T U U",
+	"U U U",
+	"U U F",
+]
+
+["endorelation/kleene/le-known"]
+lean = "(Odbas.rel Odbas.Kleene.leKnown)"
+cayley_table = [
+	"T F F",
+	"T T T",
+	"F F T",
+]
+note = "The consensus of a and b is the greatest element below both, for this order."
+
+["unary/kleene/is-known"]
+lean = "Odbas.Kleene.isKnown"
+cayley_table = [
+	"T F T",
+]
+
+["unary/kleene/certain"]
+lean = "Odbas.Kleene.certain"
+cayley_table = [
+	"T F F",
+]
+
+["unary/kleene/possible"]
+lean = "Odbas.Kleene.possible"
+cayley_table = [
+	"T T F",
+]
+
 # The digits of base 3
 
 ["unary/trit/not"]
@@ -1766,6 +1850,96 @@ cayley_table = [
 	"T T T",
 	"F T T",
 	"F F T",
+]
+
+["binary/trit/third"]
+lean = "Odbas.Trit.third"
+cayley_table = [
+	"0 2 1",
+	"2 1 0",
+	"1 0 2",
+]
+note = "It is also how to color a knot: at each crossing, the three strands have the same color, or three different ones."
+
+["binary/trit/add"]
+lean = "Odbas.Trit.add"
+cayley_table = [
+	"0 1 2",
+	"1 2 0",
+	"2 0 1",
+]
+note = "Modulo 3: what is left in this digit, without the carry."
+
+["binary/trit/sub"]
+lean = "Odbas.Trit.sub"
+cayley_table = [
+	"0 2 1",
+	"1 0 2",
+	"2 1 0",
+]
+note = "Modulo 3: what is left in this digit, without the borrow."
+
+["binary/trit/mul"]
+lean = "Odbas.Trit.mul"
+cayley_table = [
+	"0 0 0",
+	"0 1 2",
+	"0 2 1",
+]
+note = "Modulo 3: what is left in this digit, without the carry."
+
+["binary/trit/carry"]
+lean = "Odbas.Trit.carry"
+cayley_table = [
+	"0 0 0",
+	"0 0 1",
+	"0 1 1",
+]
+
+["pair/trit/add-mul"]
+operations = ["add", "mul"]
+lean = "Odbas.Trit.add Odbas.Trit.mul"
+note = "The field with three elements, 𝔽₃."
+
+["binary/trit/webb"]
+lean = "Odbas.Trit.webb"
+cayley_table = [
+	"1 2 0",
+	"2 2 0",
+	"0 0 0",
+]
+
+["binary/trit/and-luk"]
+lean = "Odbas.Trit.strongAnd"
+cayley_table = [
+	"0 0 0",
+	"0 0 1",
+	"0 1 2",
+]
+
+["binary/trit/or-luk"]
+lean = "Odbas.Trit.strongOr"
+cayley_table = [
+	"0 1 2",
+	"1 2 2",
+	"2 2 2",
+]
+
+["pair/trit/or-luk-and-luk"]
+operations = ["or-luk", "and-luk"]
+lean = "Odbas.Trit.strongOr Odbas.Trit.strongAnd"
+note = "Neither one distributes over the other: 1 ⊗ (1 ⊕ 1) is 1, and (1 ⊗ 1) ⊕ (1 ⊗ 1) is 0."
+
+["pair/trit/max-and-luk"]
+operations = ["max", "and-luk"]
+lean = "Odbas.Trit.max Odbas.Trit.strongAnd"
+
+["binary/trit/imp-godel"]
+lean = "Odbas.Trit.godel"
+cayley_table = [
+	"2 2 2",
+	"0 2 2",
+	"0 1 2",
 ]
 
 # Functions, most of which are not defined everywhere
@@ -2300,6 +2474,580 @@ lean = "Nat.fib"
 ["unary/nat/collatz"]
 lean = "Odbas.collatz"
 
+# = and the orders, on ℚ, ℝ, ℂ, ℍ, 𝕆 and 𝕊
+
+["endorelation/rat/eq"]
+lean = "((· = ·) : ℚ → ℚ → Prop)"
+
+["endorelation/rat/ne"]
+lean = "((· ≠ ·) : ℚ → ℚ → Prop)"
+
+["endorelation/rat/lt"]
+lean = "((· < ·) : ℚ → ℚ → Prop)"
+
+["endorelation/rat/gt"]
+lean = "((· > ·) : ℚ → ℚ → Prop)"
+
+["endorelation/rat/ge"]
+lean = "((· ≥ ·) : ℚ → ℚ → Prop)"
+
+["endorelation/real/eq"]
+lean = "((· = ·) : ℝ → ℝ → Prop)"
+
+["endorelation/real/ne"]
+lean = "((· ≠ ·) : ℝ → ℝ → Prop)"
+
+["endorelation/real/lt"]
+lean = "((· < ·) : ℝ → ℝ → Prop)"
+
+["endorelation/real/gt"]
+lean = "((· > ·) : ℝ → ℝ → Prop)"
+
+["endorelation/real/ge"]
+lean = "((· ≥ ·) : ℝ → ℝ → Prop)"
+
+["endorelation/complex/eq"]
+lean = "((· = ·) : ℂ → ℂ → Prop)"
+
+["endorelation/complex/ne"]
+lean = "((· ≠ ·) : ℂ → ℂ → Prop)"
+
+["endorelation/complex/lt"]
+lean = "(Odbas.RealStep.lt : ℂ → ℂ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/complex/gt"]
+lean = "(fun a b => Odbas.RealStep.lt b a : ℂ → ℂ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/complex/le"]
+lean = "(Odbas.RealStep.le : ℂ → ℂ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/complex/ge"]
+lean = "(fun a b => Odbas.RealStep.le b a : ℂ → ℂ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/quaternion/eq"]
+lean = "((· = ·) : Quaternion ℝ → Quaternion ℝ → Prop)"
+
+["endorelation/quaternion/ne"]
+lean = "((· ≠ ·) : Quaternion ℝ → Quaternion ℝ → Prop)"
+
+["endorelation/quaternion/lt"]
+lean = "(Odbas.RealStep.lt : Quaternion ℝ → Quaternion ℝ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/quaternion/gt"]
+lean = "(fun a b => Odbas.RealStep.lt b a : Quaternion ℝ → Quaternion ℝ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/quaternion/le"]
+lean = "(Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/quaternion/ge"]
+lean = "(fun a b => Odbas.RealStep.le b a : Quaternion ℝ → Quaternion ℝ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/octonion/eq"]
+lean = "((· = ·) : Odbas.Octonion → Odbas.Octonion → Prop)"
+
+["endorelation/octonion/ne"]
+lean = "((· ≠ ·) : Odbas.Octonion → Odbas.Octonion → Prop)"
+
+["endorelation/octonion/lt"]
+lean = "(Odbas.RealStep.lt : Odbas.Octonion → Odbas.Octonion → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/octonion/gt"]
+lean = "(fun a b => Odbas.RealStep.lt b a : Odbas.Octonion → Odbas.Octonion → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/octonion/le"]
+lean = "(Odbas.RealStep.le : Odbas.Octonion → Odbas.Octonion → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/octonion/ge"]
+lean = "(fun a b => Odbas.RealStep.le b a : Odbas.Octonion → Odbas.Octonion → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/sedenion/eq"]
+lean = "((· = ·) : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+
+["endorelation/sedenion/ne"]
+lean = "((· ≠ ·) : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+
+["endorelation/sedenion/lt"]
+lean = "(Odbas.RealStep.lt : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/sedenion/gt"]
+lean = "(fun a b => Odbas.RealStep.lt b a : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/sedenion/le"]
+lean = "(Odbas.RealStep.le : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/sedenion/ge"]
+lean = "(fun a b => Odbas.RealStep.le b a : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+# = and ≠, on the other structures
+
+["endorelation/empty/eq"]
+lean = "((· = ·) : Empty → Empty → Prop)"
+
+["endorelation/empty/ne"]
+lean = "((· ≠ ·) : Empty → Empty → Prop)"
+
+["endorelation/bool/eq"]
+lean = "((· = ·) : Bool → Bool → Prop)"
+truth_table = "TFFT"
+
+["endorelation/bool/ne"]
+lean = "((· ≠ ·) : Bool → Bool → Prop)"
+truth_table = "FTTF"
+
+["endorelation/kleene/eq"]
+lean = "((· = ·) : Odbas.Kleene → Odbas.Kleene → Prop)"
+cayley_table = [
+	"T F F",
+	"F T F",
+	"F F T",
+]
+
+["endorelation/kleene/ne"]
+lean = "((· ≠ ·) : Odbas.Kleene → Odbas.Kleene → Prop)"
+cayley_table = [
+	"F T T",
+	"T F T",
+	"T T F",
+]
+
+["endorelation/trit/eq"]
+lean = "((· = ·) : Odbas.Trit → Odbas.Trit → Prop)"
+cayley_table = [
+	"T F F",
+	"F T F",
+	"F F T",
+]
+
+["endorelation/trit/ne"]
+lean = "((· ≠ ·) : Odbas.Trit → Odbas.Trit → Prop)"
+cayley_table = [
+	"F T T",
+	"T F T",
+	"T T F",
+]
+
+["endorelation/set/eq"]
+lean = "((· = ·) : ZFSet.{0} → ZFSet.{0} → Prop)"
+
+["endorelation/set/ne"]
+lean = "((· ≠ ·) : ZFSet.{0} → ZFSet.{0} → Prop)"
+
+["endorelation/powerset/eq"]
+lean = "((· = ·) : Set X → Set X → Prop)"
+
+["endorelation/powerset/ne"]
+lean = "((· ≠ ·) : Set X → Set X → Prop)"
+
+["endorelation/relation/eq"]
+lean = "((· = ·) : Odbas.Table → Odbas.Table → Prop)"
+
+["endorelation/relation/ne"]
+lean = "((· ≠ ·) : Odbas.Table → Odbas.Table → Prop)"
+
+["endorelation/fp/eq"]
+lean = "((· = ·) : ZMod p → ZMod p → Prop)"
+
+["endorelation/fp/ne"]
+lean = "((· ≠ ·) : ZMod p → ZMod p → Prop)"
+
+["endorelation/fq/eq"]
+lean = "((· = ·) : F → F → Prop)"
+
+["endorelation/fq/ne"]
+lean = "((· ≠ ·) : F → F → Prop)"
+
+["endorelation/zmod/eq"]
+lean = "((· = ·) : ZMod n → ZMod n → Prop)"
+
+["endorelation/zmod/ne"]
+lean = "((· ≠ ·) : ZMod n → ZMod n → Prop)"
+
+["endorelation/interval-01/eq"]
+lean = "((· = ·) : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/interval-01/ne"]
+lean = "((· ≠ ·) : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/interval-11/eq"]
+lean = "((· = ·) : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/interval-11/ne"]
+lean = "((· ≠ ·) : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/nat-nonzero/eq"]
+lean = "((· = ·) : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → Prop)"
+
+["endorelation/nat-nonzero/ne"]
+lean = "((· ≠ ·) : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → Prop)"
+
+["endorelation/int-nonzero/eq"]
+lean = "((· = ·) : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0} → Prop)"
+
+["endorelation/int-nonzero/ne"]
+lean = "((· ≠ ·) : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0} → Prop)"
+
+["endorelation/rat-nonzero/eq"]
+lean = "((· = ·) : ℚˣ → ℚˣ → Prop)"
+
+["endorelation/rat-nonzero/ne"]
+lean = "((· ≠ ·) : ℚˣ → ℚˣ → Prop)"
+
+["endorelation/real-nonzero/eq"]
+lean = "((· = ·) : ℝˣ → ℝˣ → Prop)"
+
+["endorelation/real-nonzero/ne"]
+lean = "((· ≠ ·) : ℝˣ → ℝˣ → Prop)"
+
+["endorelation/complex-nonzero/eq"]
+lean = "((· = ·) : ℂˣ → ℂˣ → Prop)"
+
+["endorelation/complex-nonzero/ne"]
+lean = "((· ≠ ·) : ℂˣ → ℂˣ → Prop)"
+
+["endorelation/quaternion-nonzero/eq"]
+lean = "((· = ·) : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop)"
+
+["endorelation/quaternion-nonzero/ne"]
+lean = "((· ≠ ·) : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop)"
+
+["endorelation/octonion-nonzero/eq"]
+lean = "((· = ·) : {x : Odbas.Octonion // x ≠ 0} → {x : Odbas.Octonion // x ≠ 0} → Prop)"
+
+["endorelation/octonion-nonzero/ne"]
+lean = "((· ≠ ·) : {x : Odbas.Octonion // x ≠ 0} → {x : Odbas.Octonion // x ≠ 0} → Prop)"
+
+["endorelation/octonion-unit/eq"]
+lean = "((· = ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Prop)"
+
+["endorelation/octonion-unit/ne"]
+lean = "((· ≠ ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Prop)"
+
+["endorelation/sedenion-nonzero/eq"]
+lean = "((· = ·) : {x : Odbas.Sedenion // x ≠ 0} → {x : Odbas.Sedenion // x ≠ 0} → Prop)"
+
+["endorelation/sedenion-nonzero/ne"]
+lean = "((· ≠ ·) : {x : Odbas.Sedenion // x ≠ 0} → {x : Odbas.Sedenion // x ≠ 0} → Prop)"
+
+["endorelation/rat-nonneg/eq"]
+lean = "((· = ·) : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → Prop)"
+
+["endorelation/rat-nonneg/ne"]
+lean = "((· ≠ ·) : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → Prop)"
+
+["endorelation/real-nonneg/eq"]
+lean = "((· = ·) : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → Prop)"
+
+["endorelation/real-nonneg/ne"]
+lean = "((· ≠ ·) : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → Prop)"
+
+["endorelation/rat-positive/eq"]
+lean = "((· = ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop)"
+
+["endorelation/rat-positive/ne"]
+lean = "((· ≠ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop)"
+
+["endorelation/real-positive/eq"]
+lean = "((· = ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop)"
+
+["endorelation/real-positive/ne"]
+lean = "((· ≠ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop)"
+
+["endorelation/padic-int/eq"]
+lean = "((· = ·) : PadicInt p → PadicInt p → Prop)"
+
+["endorelation/padic-int/ne"]
+lean = "((· ≠ ·) : PadicInt p → PadicInt p → Prop)"
+
+["endorelation/padic-rat/eq"]
+lean = "((· = ·) : Padic p → Padic p → Prop)"
+
+["endorelation/padic-rat/ne"]
+lean = "((· ≠ ·) : Padic p → Padic p → Prop)"
+
+["endorelation/plane/eq"]
+lean = "((· = ·) : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop)"
+
+["endorelation/plane/ne"]
+lean = "((· ≠ ·) : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop)"
+
+["endorelation/plane-oriented/eq"]
+lean = "((· = ·) : Odbas.Line 0 → Odbas.Line 0 → Prop)"
+
+["endorelation/plane-oriented/ne"]
+lean = "((· ≠ ·) : Odbas.Line 0 → Odbas.Line 0 → Prop)"
+
+["endorelation/plane-elliptic/eq"]
+lean = "((· = ·) : Odbas.Undirected 1 → Odbas.Undirected 1 → Prop)"
+
+["endorelation/plane-elliptic/ne"]
+lean = "((· ≠ ·) : Odbas.Undirected 1 → Odbas.Undirected 1 → Prop)"
+
+["endorelation/plane-elliptic-oriented/eq"]
+lean = "((· = ·) : Odbas.Line 1 → Odbas.Line 1 → Prop)"
+
+["endorelation/plane-elliptic-oriented/ne"]
+lean = "((· ≠ ·) : Odbas.Line 1 → Odbas.Line 1 → Prop)"
+
+["endorelation/plane-hyperbolic/eq"]
+lean = "((· = ·) : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop)"
+
+["endorelation/plane-hyperbolic/ne"]
+lean = "((· ≠ ·) : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop)"
+
+["endorelation/plane-hyperbolic-oriented/eq"]
+lean = "((· = ·) : Odbas.Line (-1) → Odbas.Line (-1) → Prop)"
+
+["endorelation/plane-hyperbolic-oriented/ne"]
+lean = "((· ≠ ·) : Odbas.Line (-1) → Odbas.Line (-1) → Prop)"
+
+["endorelation/symmetric/eq"]
+lean = "((· = ·) : Equiv.Perm (Fin n) → Equiv.Perm (Fin n) → Prop)"
+
+["endorelation/symmetric/ne"]
+lean = "((· ≠ ·) : Equiv.Perm (Fin n) → Equiv.Perm (Fin n) → Prop)"
+
+["endorelation/dihedral/eq"]
+lean = "((· = ·) : DihedralGroup n → DihedralGroup n → Prop)"
+
+["endorelation/dihedral/ne"]
+lean = "((· ≠ ·) : DihedralGroup n → DihedralGroup n → Prop)"
+
+["endorelation/cyclic/eq"]
+lean = "((· = ·) : ZMod n → ZMod n → Prop)"
+
+["endorelation/cyclic/ne"]
+lean = "((· ≠ ·) : ZMod n → ZMod n → Prop)"
+
+["endorelation/prufer/eq"]
+lean = "((· = ·) : Odbas.Prufer p → Odbas.Prufer p → Prop)"
+
+["endorelation/prufer/ne"]
+lean = "((· ≠ ·) : Odbas.Prufer p → Odbas.Prufer p → Prop)"
+
+["endorelation/alternating/eq"]
+lean = "((· = ·) : alternatingGroup (Fin n) → alternatingGroup (Fin n) → Prop)"
+
+["endorelation/alternating/ne"]
+lean = "((· ≠ ·) : alternatingGroup (Fin n) → alternatingGroup (Fin n) → Prop)"
+
+["endorelation/dicyclic/eq"]
+lean = "((· = ·) : QuaternionGroup n → QuaternionGroup n → Prop)"
+
+["endorelation/dicyclic/ne"]
+lean = "((· ≠ ·) : QuaternionGroup n → QuaternionGroup n → Prop)"
+
+["endorelation/general-linear/eq"]
+lean = "((· = ·) : Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ → Prop)"
+
+["endorelation/general-linear/ne"]
+lean = "((· ≠ ·) : Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ → Prop)"
+
+["endorelation/special-orthogonal/eq"]
+lean = "((· = ·) : Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ → Prop)"
+
+["endorelation/special-orthogonal/ne"]
+lean = "((· ≠ ·) : Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ → Prop)"
+
+["endorelation/free-group/eq"]
+lean = "((· = ·) : FreeGroup Bool → FreeGroup Bool → Prop)"
+
+["endorelation/free-group/ne"]
+lean = "((· ≠ ·) : FreeGroup Bool → FreeGroup Bool → Prop)"
+
+["endorelation/heisenberg/eq"]
+lean = "((· = ·) : Odbas.Heisenberg → Odbas.Heisenberg → Prop)"
+
+["endorelation/heisenberg/ne"]
+lean = "((· ≠ ·) : Odbas.Heisenberg → Odbas.Heisenberg → Prop)"
+
+["endorelation/klein/eq"]
+lean = "((· = ·) : Odbas.Klein → Odbas.Klein → Prop)"
+cayley_table = [
+	"T F F F",
+	"F T F F",
+	"F F T F",
+	"F F F T",
+]
+
+["endorelation/klein/ne"]
+lean = "((· ≠ ·) : Odbas.Klein → Odbas.Klein → Prop)"
+cayley_table = [
+	"F T T T",
+	"T F T T",
+	"T T F T",
+	"T T T F",
+]
+
+["endorelation/circle/eq"]
+lean = "((· = ·) : AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi) → Prop)"
+
+["endorelation/circle/ne"]
+lean = "((· ≠ ·) : AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi) → Prop)"
+
+["endorelation/string-1/eq"]
+lean = "((· = ·) : List (Fin 1) → List (Fin 1) → Prop)"
+
+["endorelation/string-1/ne"]
+lean = "((· ≠ ·) : List (Fin 1) → List (Fin 1) → Prop)"
+
+["endorelation/string-2/eq"]
+lean = "((· = ·) : List (Fin 2) → List (Fin 2) → Prop)"
+
+["endorelation/string-2/ne"]
+lean = "((· ≠ ·) : List (Fin 2) → List (Fin 2) → Prop)"
+
+["endorelation/string-3/eq"]
+lean = "((· = ·) : List (Fin 3) → List (Fin 3) → Prop)"
+
+["endorelation/string-3/ne"]
+lean = "((· ≠ ·) : List (Fin 3) → List (Fin 3) → Prop)"
+
+["endorelation/string-n/eq"]
+lean = "((· = ·) : List (Fin n) → List (Fin n) → Prop)"
+
+["endorelation/string-n/ne"]
+lean = "((· ≠ ·) : List (Fin n) → List (Fin n) → Prop)"
+
+["endorelation/string-inf/eq"]
+lean = "((· = ·) : List A → List A → Prop)"
+
+["endorelation/string-inf/ne"]
+lean = "((· ≠ ·) : List A → List A → Prop)"
+
+["endorelation/vector/eq"]
+lean = "((· = ·) : (Fin n → ℝ) → (Fin n → ℝ) → Prop)"
+
+["endorelation/vector/ne"]
+lean = "((· ≠ ·) : (Fin n → ℝ) → (Fin n → ℝ) → Prop)"
+
+["endorelation/matrix/eq"]
+lean = "((· = ·) : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ → Prop)"
+
+["endorelation/matrix/ne"]
+lean = "((· ≠ ·) : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ → Prop)"
+
+["endorelation/square-matrix/eq"]
+lean = "((· = ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Prop)"
+
+["endorelation/square-matrix/ne"]
+lean = "((· ≠ ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Prop)"
+
+["endorelation/tensor-3/eq"]
+lean = "((· = ·) : (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ) → Prop)"
+
+["endorelation/tensor-3/ne"]
+lean = "((· ≠ ·) : (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ) → Prop)"
+
+["endorelation/tensor-n/eq"]
+lean = "((· = ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → Prop)"
+
+["endorelation/tensor-n/ne"]
+lean = "((· ≠ ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → Prop)"
+
+["endorelation/rps/eq"]
+lean = "((· = ·) : Odbas.Hand → Odbas.Hand → Prop)"
+cayley_table = [
+	"T F F",
+	"F T F",
+	"F F T",
+]
+
+["endorelation/rps/ne"]
+lean = "((· ≠ ·) : Odbas.Hand → Odbas.Hand → Prop)"
+cayley_table = [
+	"F T T",
+	"T F T",
+	"T T F",
+]
+
+["endorelation/rpsls/eq"]
+lean = "((· = ·) : Odbas.Hand5 → Odbas.Hand5 → Prop)"
+cayley_table = [
+	"T F F F F",
+	"F T F F F",
+	"F F T F F",
+	"F F F T F",
+	"F F F F T",
+]
+
+["endorelation/rpsls/ne"]
+lean = "((· ≠ ·) : Odbas.Hand5 → Odbas.Hand5 → Prop)"
+cayley_table = [
+	"F T T T T",
+	"T F T T T",
+	"T T F T T",
+	"T T T F T",
+	"T T T T F",
+]
+
+["endorelation/m3/eq"]
+lean = "((· = ·) : Odbas.Diamond → Odbas.Diamond → Prop)"
+cayley_table = [
+	"T F F F F",
+	"F T F F F",
+	"F F T F F",
+	"F F F T F",
+	"F F F F T",
+]
+
+["endorelation/m3/ne"]
+lean = "((· ≠ ·) : Odbas.Diamond → Odbas.Diamond → Prop)"
+cayley_table = [
+	"F T T T T",
+	"T F T T T",
+	"T T F T T",
+	"T T T F T",
+	"T T T T F",
+]
+
+["endorelation/n5/eq"]
+lean = "((· = ·) : Odbas.Pentagon → Odbas.Pentagon → Prop)"
+cayley_table = [
+	"T F F F F",
+	"F T F F F",
+	"F F T F F",
+	"F F F T F",
+	"F F F F T",
+]
+
+["endorelation/n5/ne"]
+lean = "((· ≠ ·) : Odbas.Pentagon → Odbas.Pentagon → Prop)"
+cayley_table = [
+	"F T T T T",
+	"T F T T T",
+	"T T F T T",
+	"T T T F T",
+	"T T T T F",
+]
+
+["endorelation/divisors/eq"]
+lean = "((· = ·) : Odbas.Divisors n → Odbas.Divisors n → Prop)"
+
+["endorelation/divisors/ne"]
+lean = "((· ≠ ·) : Odbas.Divisors n → Odbas.Divisors n → Prop)"
+
+["endorelation/partition/eq"]
+lean = "((· = ·) : Setoid X → Setoid X → Prop)"
+
+["endorelation/partition/ne"]
+lean = "((· ≠ ·) : Setoid X → Setoid X → Prop)"
+
 # The divisors of a number
 
 ["binary/divisors/gcd"]
@@ -2474,10 +3222,6 @@ lean = "(List.prod : List (Padic p) → Padic p)"
 
 # Relations
 
-["endorelation/fp/eq"]
-
-["endorelation/fp/ne"]
-
 ["endorelation/fp/lt"]
 
 ["endorelation/fp/gt"]
@@ -2489,10 +3233,6 @@ lean = "(List.prod : List (Padic p) → Padic p)"
 ["endorelation/fp/dvd"]
 
 ["endorelation/fp/not-dvd"]
-
-["endorelation/zmod/eq"]
-
-["endorelation/zmod/ne"]
 
 ["endorelation/zmod/lt"]
 
@@ -2510,93 +3250,25 @@ lean = "(List.prod : List (Padic p) → Padic p)"
 
 ["endorelation/int/not-dvd"]
 
-["endorelation/rat/eq"]
-
-["endorelation/rat/ne"]
-
-["endorelation/rat/lt"]
-
-["endorelation/rat/gt"]
-
-["endorelation/rat/ge"]
-
 ["endorelation/rat/dvd"]
 
 ["endorelation/rat/not-dvd"]
-
-["endorelation/real/eq"]
-
-["endorelation/real/ne"]
-
-["endorelation/real/lt"]
-
-["endorelation/real/gt"]
-
-["endorelation/real/ge"]
 
 ["endorelation/real/dvd"]
 
 ["endorelation/real/not-dvd"]
 
-["endorelation/complex/eq"]
-
-["endorelation/complex/ne"]
-
-["endorelation/complex/lt"]
-
-["endorelation/complex/gt"]
-
-["endorelation/complex/le"]
-
-["endorelation/complex/ge"]
-
 ["endorelation/complex/dvd"]
 
 ["endorelation/complex/not-dvd"]
-
-["endorelation/quaternion/eq"]
-
-["endorelation/quaternion/ne"]
-
-["endorelation/quaternion/lt"]
-
-["endorelation/quaternion/gt"]
-
-["endorelation/quaternion/le"]
-
-["endorelation/quaternion/ge"]
 
 ["endorelation/quaternion/dvd"]
 
 ["endorelation/quaternion/not-dvd"]
 
-["endorelation/octonion/eq"]
-
-["endorelation/octonion/ne"]
-
-["endorelation/octonion/lt"]
-
-["endorelation/octonion/gt"]
-
-["endorelation/octonion/le"]
-
-["endorelation/octonion/ge"]
-
 ["endorelation/octonion/dvd"]
 
 ["endorelation/octonion/not-dvd"]
-
-["endorelation/sedenion/eq"]
-
-["endorelation/sedenion/ne"]
-
-["endorelation/sedenion/lt"]
-
-["endorelation/sedenion/gt"]
-
-["endorelation/sedenion/le"]
-
-["endorelation/sedenion/ge"]
 
 ["endorelation/sedenion/dvd"]
 

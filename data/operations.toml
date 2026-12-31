@@ -17,6 +17,33 @@ symbol = "≠"
 name = "Inequality"
 description = "Relates each element to all the others."
 
+[endorelation.le]
+symbol = "≤"
+name = "Less than or equal"
+description = "a comes before b, or is equal to it."
+
+[endorelation.lt]
+symbol = "<"
+name = "Less than"
+description = "a comes before b, and is not equal to it."
+
+[endorelation.gt]
+symbol = ">"
+name = "Greater than"
+description = "a comes after b, and is not equal to it."
+
+[endorelation.ge]
+symbol = "≥"
+name = "Greater than or equal"
+description = "a comes after b, or is equal to it."
+
+[endorelation.le-known]
+symbol = "⊑"
+name = "Says less than, or the same"
+aliases = ["Information order"]
+description = "b is known at least as much as a is: the unknown value comes before all the others, and these are not compared."
+wikipedia = "Scott information system"
+
 [endorelation.const-true]
 symbol = "⊤"
 name = "Universal relation"
@@ -150,26 +177,6 @@ symbol = "⊉"
 name = "Not a superset"
 description = "Some element of b is not in a."
 
-[endorelation.lt]
-symbol = "<"
-name = "Less than"
-description = "a comes before b, and is not equal to it."
-
-[endorelation.gt]
-symbol = ">"
-name = "Greater than"
-description = "a comes after b, and is not equal to it."
-
-[endorelation.le]
-symbol = "≤"
-name = "Less than or equal"
-description = "a comes before b, or is equal to it."
-
-[endorelation.ge]
-symbol = "≥"
-name = "Greater than or equal"
-description = "a comes after b, or is equal to it."
-
 [endorelation.dvd]
 symbol = "∣"
 name = "Divides"
@@ -274,6 +281,26 @@ name = "Cyclic negation"
 aliases = ["Post's negation"]
 description = "Goes to the next value, and back to the first one after the last. With more than two truth values, there are several ways to negate: this one, together with the maximum, is enough to write all the operations."
 wikipedia = "Many-valued logic"
+
+[unary.is-known]
+symbol = "known"
+name = "Is known"
+description = "True for the values true and false, and false for the unknown one. It is IS NOT NULL in SQL."
+wikipedia = "Three-valued logic"
+
+[unary.certain]
+symbol = "□"
+name = "Is certainly true"
+aliases = ["Necessity"]
+description = "True for the value true only. It is IS TRUE in SQL."
+wikipedia = "Modal logic"
+
+[unary.possible]
+symbol = "◇"
+name = "May be true"
+aliases = ["Possibility"]
+description = "False for the value false only. It is IS NOT FALSE in SQL."
+wikipedia = "Modal logic"
 
 [unary.compl]
 symbol = "…ᶜ"
@@ -708,6 +735,66 @@ name = "Biconditional of Łukasiewicz"
 description = "True exactly when both are the same, even when they are undecided. The further apart they are, the less true it is."
 wikipedia = "Łukasiewicz logic"
 
+[binary.imp-godel]
+symbol = "⇒_G"
+name = "Implication of Gödel"
+description = "True when a is not truer than b, and b when it is. It goes with the minimum: min(a, b) ≤ c when a ≤ (b ⇒ c), so that it is an implication for intuitionistic logic, without ¬¬p ⇒ p."
+wikipedia = "Intermediate logic"
+
+[binary.and-luk]
+symbol = "⊗_Ł"
+name = "Strong AND of Łukasiewicz"
+aliases = ["Bounded difference"]
+description = "Adds up what a and b both lack to be true: a + b − 2 for the values 0, 1 and 2, and never less than 0. Two half-truths are false together. It goes with ⇒_Ł: a ⊗ b ≤ c when a ≤ (b ⇒ c)."
+wikipedia = "Łukasiewicz logic"
+
+[binary.or-luk]
+symbol = "⊕_Ł"
+name = "Strong OR of Łukasiewicz"
+aliases = ["Bounded sum"]
+description = "a + b for the values 0, 1 and 2, and never more than 2. Two half-truths are true together."
+wikipedia = "Łukasiewicz logic"
+
+[binary.coalesce]
+symbol = "??"
+name = "First known value"
+description = "a, or b if a is unknown. It is COALESCE in SQL, and ?? in several programming languages, where null is in the place of the unknown."
+wikipedia = "Null coalescing operator"
+
+[binary.and-then]
+symbol = "&&"
+name = "Short-circuit AND"
+aliases = ["McCarthy's AND"]
+description = "What programs do for a && b: b is only looked at if a is true. When a is unknown, as with a program that fails or never ends, the result is too, even if b is false."
+wikipedia = "Short-circuit evaluation"
+
+[binary.or-else]
+symbol = "||"
+name = "Short-circuit OR"
+aliases = ["McCarthy's OR"]
+description = "What programs do for a || b: b is only looked at if a is false. When a is unknown, as with a program that fails or never ends, the result is too, even if b is true."
+wikipedia = "Short-circuit evaluation"
+
+[binary.and-weak]
+symbol = "∧_w"
+name = "Weak AND"
+aliases = ["Bochvar's internal AND"]
+description = "As AND, but unknown as soon as one of the two is, even if the other is false. In the same way, 0 × NaN is NaN."
+wikipedia = "Many-valued logic"
+
+[binary.or-weak]
+symbol = "∨_w"
+name = "Weak OR"
+aliases = ["Bochvar's internal OR"]
+description = "As OR, but unknown as soon as one of the two is, even if the other is true."
+wikipedia = "Many-valued logic"
+
+[binary.consensus]
+symbol = "⊗"
+name = "Consensus"
+description = "What a and b agree on: their value if it is the same, and unknown if not."
+wikipedia = "Four-valued logic"
+
 [binary.nimp]
 symbol = "⤃"
 name = "Non-implication"
@@ -731,6 +818,18 @@ symbol = "crz"
 name = "Crazy operation"
 description = "An operation of Malbolge, a programming language that was made to be as hard to use as possible. It is applied to each digit of two numbers in base 3, and its table was chosen not to follow any rule."
 wikipedia = "Malbolge"
+
+[binary.third]
+symbol = "⋆"
+name = "Third card"
+description = "a if both are the same, and the third value if they are different. In the card game SET, a and b need exactly this card to make three that are all alike or all different. It is −(a + b) modulo 3."
+wikipedia = "Set (card game)"
+
+[binary.webb]
+symbol = "webb"
+name = "Webb's function"
+description = "The next value after the maximum, and the first one after the last. All the operations on these values can be written with this one alone, as with NAND on two values."
+wikipedia = "Functional completeness"
 
 [binary.right]
 symbol = "⊢"
@@ -862,6 +961,12 @@ symbol = "−"
 name = "Subtraction"
 description = "What must be added to b to get a: it undoes addition."
 wikipedia = "Subtraction"
+
+[binary.carry]
+symbol = "carry"
+name = "Carry"
+description = "What goes to the next digit when a and b are added: 1 if their sum does not fit in one digit, and 0 if it does."
+wikipedia = "Carry (arithmetic)"
 
 [binary.mul]
 symbol = "×"

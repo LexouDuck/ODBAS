@@ -37,5 +37,51 @@ def le : Kleene → Kleene → Bool
   | .F, _ | _, .T | .U, .U => true
   | _, _ => false
 
+/-- The first of the two that is known. -/
+def coalesce : Kleene → Kleene → Kleene
+  | .U, b => b
+  | a, _ => a
+
+/-- What a program finds when it stops at the first a that settles the result, and gets stuck on an
+unknown one. -/
+def andThen : Kleene → Kleene → Kleene
+  | .T, b => b
+  | a, _ => a
+def orElse : Kleene → Kleene → Kleene
+  | .F, b => b
+  | a, _ => a
+
+/-- Nothing is known as soon as one of the two is not. -/
+def andWeak : Kleene → Kleene → Kleene
+  | .U, _ | _, .U => .U
+  | .T, .T => .T
+  | _, _ => .F
+def orWeak : Kleene → Kleene → Kleene
+  | .U, _ | _, .U => .U
+  | .F, .F => .F
+  | _, _ => .T
+
+/-- What both agree on. -/
+def consensus : Kleene → Kleene → Kleene
+  | .T, .T => .T
+  | .F, .F => .F
+  | _, _ => .U
+/-- a says nothing that b does not. -/
+def leKnown : Kleene → Kleene → Bool
+  | .U, _ | .T, .T | .F, .F => true
+  | _, _ => false
+
+/-! Questions about how much is known, that always have an answer. -/
+
+def isKnown : Kleene → Kleene
+  | .U => .F
+  | _ => .T
+def certain : Kleene → Kleene
+  | .T => .T
+  | _ => .F
+def possible : Kleene → Kleene
+  | .F => .F
+  | _ => .T
+
 end Kleene
 end Odbas

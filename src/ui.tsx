@@ -82,9 +82,12 @@ export function Rule({ text, kind, here }: { text: string; kind: Kind; here?: st
 const useProperties = () => useQuery<{ kind: string; slug: string; name: string; aliases: string | null; definition: string | null; variables: string | null }>(
 	`SELECT p.kind, p.slug, p.name, ${ALIASES}, p.definition, p.variables FROM property p`);
 
-/** A definition on one line, for a tooltip. */
-export const spoken = (p: { definition: string | null; variables: string | null }) =>
-	p.definition && plain(p.variables ? `∀ ${p.variables} ∈ S, ${p.definition}` : p.definition);
+/** A definition on one line, for a tooltip: about any algebra, or about one of them. */
+export function spoken(p: { definition: string | null; variables: string | null }, algebra?: { kind: Kind; structure: string; operations: string[] }): string | null {
+	if (!p.definition) return null;
+	const text = p.variables ? `∀ ${p.variables} ∈ S, ${p.definition}` : p.definition;
+	return plain(algebra ? formulate(text, algebra.structure, algebra.operations, KINDS[algebra.kind].signs).map((part) => part.text).join("") : text);
+}
 
 /** What a property says: of any algebra, or of one if its `structure` and `operations` are given.
  *  Where it is made of other properties, `link` says where their names lead. */
@@ -143,7 +146,7 @@ export function Missing({ what }: { what: string }) {
 	return (
 		<main>
 			<h1>Nothing here</h1>
-			<p>The database has no {what}. It may have been renamed; <a href="#/">look for it in the table</a>.</p>
+			<p>The database has no {what}. It may have been renamed; <a href="#/table">look for it in the table</a>.</p>
 		</main>
 	);
 }

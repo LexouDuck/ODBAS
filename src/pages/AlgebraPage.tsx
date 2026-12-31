@@ -8,7 +8,7 @@ import { Relation } from "../visual/relation";
 import { Surface } from "../visual/surface";
 import { Venn } from "../visual/venn";
 import { SeeAlsoAlgebra } from "../seealso";
-import { algebraHref, Aliases, article, Code, EvidenceTag, indices, Loading, lower, Mark, Missing, PartialOperation, Sym, Wikipedia } from "../ui";
+import { algebraHref, Aliases, article, Code, EvidenceTag, indices, Loading, lower, Mark, Missing, PartialOperation, spoken, Sym, Wikipedia } from "../ui";
 
 interface Head {
 	id: number;
@@ -32,6 +32,8 @@ interface Operation {
 }
 type Row = Property & Partial<Assertion> & {
 	composite: number;
+	definition: string | null;
+	variables: string | null;
 };
 
 interface Definition {
@@ -98,12 +100,13 @@ export function AlgebraPage({ slug }: { slug: string }) {
 		`SELECT d.id, d.language, d.source, d.library, d.path, d.line, d.end_line, x.used FROM algebra a JOIN algebra_definition x ON x.algebra_id = a.id
 		 JOIN definition d ON d.id = x.definition_id WHERE a.slug = ? ORDER BY x.position`, [slug]);
 	const rows = useQuery<Row>(
-		`SELECT p.id, p.slug, p.name, p.kind, ${ALIASES}, p.composite, x.status, x.evidence, x.detail
+		`SELECT p.id, p.slug, p.name, p.kind, ${ALIASES}, p.composite, p.definition, p.variables, x.status, x.evidence, x.detail
 		 FROM algebra a JOIN property p ON p.kind = a.kind LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
 		 WHERE a.slug = ? ORDER BY p.composite DESC, CASE WHEN p.composite THEN -p.id ELSE p.id END`, [slug]);
 	if (!heads || !operations || !rows || !expressions || !definitions) return <main><Loading /></main>;
 	const head = heads[0];
 	if (!head) return <Missing what={`algebra “${slug}”`} />;
+	const algebra = { kind: head.kind, structure: head.structure_symbol, operations: operations.map((o) => o.symbol) };
 	return (
 		<main>
 			<div className="title">
@@ -138,7 +141,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 							<ul className="facts">
 								{group.map((r) => (
 									<li key={r.id}>
-										<a href={algebraHref(slug, r.slug)}><Mark status={r.status} /> <span>{r.name}</span></a>
+										<a href={algebraHref(slug, r.slug)} title={spoken(r, algebra) ?? undefined}><Mark status={r.status} /> <span>{r.name}</span></a>
 										<Aliases names={r.aliases} />
 										{r.detail && <span className="detail math">{r.detail}</span>}
 										{r.evidence && <EvidenceTag evidence={r.evidence} />}

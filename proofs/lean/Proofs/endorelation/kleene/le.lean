@@ -57,6 +57,6 @@ theorem subsets_have_least : Endorelation.SubsetsHaveLeast (Odbas.rel Odbas.Klee
   exact ⟨x, h, fun n g => by
     cases x <;> cases n <;> first | rfl | exact (p g).elim | exact (q g).elim | exact (p h).elim | exact (q h).elim⟩
 
--- Not proved here, though the rules may settle it: well-founded, compatible, set-like
+theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Kleene.le) := Endorelation.setLike _
 
 end endorelation.kleene.le
