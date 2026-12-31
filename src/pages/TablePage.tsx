@@ -13,6 +13,8 @@ interface Column {
 	structure_name: string;
 	signs: string;
 	names: string;
+	/** Where its operations are in the catalogue. */
+	rank: string;
 	known: number;
 }
 /** Something to filter the columns by. */
@@ -121,6 +123,7 @@ function Table({ kind, structures: ofStructures, operations: ofOperations, answe
 		`SELECT a.id, a.slug, s.slug AS structure, s.symbol AS structure_symbol, s.name AS structure_name,
 			(SELECT group_concat(o.symbol, ' ') FROM algebra_operation ao JOIN operation o ON o.id = ao.operation_id WHERE ao.algebra_id = a.id) AS signs,
 			(SELECT group_concat(o.name, ' and ') FROM algebra_operation ao JOIN operation o ON o.id = ao.operation_id WHERE ao.algebra_id = a.id) AS names,
+			(SELECT group_concat(printf('%04d', operation_id), ' ') FROM algebra_operation WHERE algebra_id = a.id) AS rank,
 			(SELECT count(*) FROM assertion x WHERE x.algebra_id = a.id) AS known
 		 FROM algebra a JOIN structure s ON s.id = a.structure_id WHERE a.kind = ? ORDER BY a.id`, [kind]);
 	const rows = useQuery<Row>(`SELECT p.id, p.slug, p.name, ${ALIASES}, p.definition, p.variables, p.composite FROM property p WHERE p.kind = ? ORDER BY p.id`, [kind]);
@@ -159,7 +162,7 @@ function Table({ kind, structures: ofStructures, operations: ofOperations, answe
 	const answersWell = (c: Column, apart?: string) => [...chosen.answers].every(([slug, answer]) => slug === apart || answerOf(c, slug) === answer);
 	const operationOf = (c: Column) => c.slug.split("/")[2]; // "add", or "add-mul" for a pair
 	const structures = [...new Map(columns.map((c) => [c.structure, { slug: c.structure, symbol: c.structure_symbol, name: c.structure_name }])).values()];
-	const operations = [...new Map(columns.map((c) => [operationOf(c), { slug: operationOf(c), symbol: c.signs, name: c.names }])).values()];
+	const operations = [...new Map([...columns].sort((a, b) => a.rank < b.rank ? -1 : a.rank > b.rank ? 1 : 0).map((c) => [operationOf(c), { slug: operationOf(c), symbol: c.signs, name: c.names }])).values()];
 	// each line of filters depends on what is chosen in the others
 	const matching = columns.filter((c) => answersWell(c));
 	const onStructures = matching.filter((c) => !chosen.structures.size || chosen.structures.has(c.structure));

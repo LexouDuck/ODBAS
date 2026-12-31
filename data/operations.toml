@@ -17,6 +17,26 @@ symbol = "≠"
 name = "Inequality"
 description = "Relates each element to all the others."
 
+[endorelation.le]
+symbol = "≤"
+name = "Less than or equal"
+description = "a comes before b, or is equal to it."
+
+[endorelation.lt]
+symbol = "<"
+name = "Less than"
+description = "a comes before b, and is not equal to it."
+
+[endorelation.gt]
+symbol = ">"
+name = "Greater than"
+description = "a comes after b, and is not equal to it."
+
+[endorelation.ge]
+symbol = "≥"
+name = "Greater than or equal"
+description = "a comes after b, or is equal to it."
+
 [endorelation.const-true]
 symbol = "⊤"
 name = "Universal relation"
@@ -149,26 +169,6 @@ description = "Some element of a is not in b."
 symbol = "⊉"
 name = "Not a superset"
 description = "Some element of b is not in a."
-
-[endorelation.lt]
-symbol = "<"
-name = "Less than"
-description = "a comes before b, and is not equal to it."
-
-[endorelation.gt]
-symbol = ">"
-name = "Greater than"
-description = "a comes after b, and is not equal to it."
-
-[endorelation.le]
-symbol = "≤"
-name = "Less than or equal"
-description = "a comes before b, or is equal to it."
-
-[endorelation.ge]
-symbol = "≥"
-name = "Greater than or equal"
-description = "a comes after b, or is equal to it."
 
 [endorelation.dvd]
 symbol = "∣"
