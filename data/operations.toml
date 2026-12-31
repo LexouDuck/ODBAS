@@ -726,7 +726,7 @@ wikipedia = "Material conditional"
 [binary.imp-luk]
 symbol = "⇒_Ł"
 name = "Implication of Łukasiewicz"
-description = "Loses as much truth as b lacks compared to a: 2 − a + b for the values 0, 1 and 2, and never more than 2. Unlike in the logic of Kleene, p ⇒ p is always true."
+description = "Loses as much truth as b lacks compared to a: 1 − a + b for truth values from 0 to 1, or 2 − a + b for the values 0, 1 and 2, and never more than what is true. Unlike in the logic of Kleene, p ⇒ p is always true."
 wikipedia = "Łukasiewicz logic"
 
 [binary.iff-luk]
@@ -740,6 +740,13 @@ symbol = "⇒_G"
 name = "Implication of Gödel"
 description = "True when a is not truer than b, and b when it is. It goes with the minimum: min(a, b) ≤ c when a ≤ (b ⇒ c), so that it is an implication for intuitionistic logic, without ¬¬p ⇒ p."
 wikipedia = "Intermediate logic"
+
+[binary.imp-goguen]
+symbol = "⇒_Π"
+name = "Implication of Goguen"
+aliases = ["Implication of product logic"]
+description = "True when a is not truer than b, and otherwise b / a: how much of the truth of a is left in b. It goes with ×: a × b ≤ c when a ≤ (b ⇒ c). For two events, the second of which only happens together with the first, it is the probability of the second when the first has happened."
+wikipedia = "T-norm fuzzy logics"
 
 [binary.and-luk]
 symbol = "⊗_Ł"

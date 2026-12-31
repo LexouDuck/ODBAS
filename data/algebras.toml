@@ -3166,6 +3166,20 @@ note = "min(a + b, 1)"
 operations = ["max", "min"]
 lean = "(max : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1}) min"
 
+# Fuzzy logic: implications
+
+["binary/interval-01/imp-luk"]
+lean = "Odbas.UnitInterval.lukasiewicz"
+note = "min(1 − a + b, 1)"
+
+["binary/interval-01/imp-godel"]
+lean = "Odbas.UnitInterval.godel"
+note = "1 when a ≤ b, and otherwise b"
+
+["binary/interval-01/imp-goguen"]
+lean = "Odbas.UnitInterval.goguen"
+note = "1 when a ≤ b, and otherwise b / a"
+
 # Operations on any number of elements, given as a list
 
 ["nary/unit/op"]

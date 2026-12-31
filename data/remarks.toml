@@ -696,3 +696,24 @@ right-unital = "0"
 absorbant = "1"
 left-absorbant = "1"
 right-absorbant = "1"
+
+["binary/interval-01/imp-luk"]
+left-unital = "1"
+right-absorbant = "1"
+unipotent = "1"
+weakly-inversible = "a"
+regular = "a"
+
+["binary/interval-01/imp-godel"]
+left-unital = "1"
+right-absorbant = "1"
+unipotent = "1"
+weakly-inversible = "a"
+regular = "a"
+
+["binary/interval-01/imp-goguen"]
+left-unital = "1"
+right-absorbant = "1"
+unipotent = "1"
+weakly-inversible = "a"
+regular = "a"
