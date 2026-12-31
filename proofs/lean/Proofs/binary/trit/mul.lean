@@ -1,0 +1,53 @@
+import Odbas
+
+/-! (𝕋, ×) -/
+
+namespace binary.trit.mul
+open Odbas Odbas.Binary
+
+theorem well_defined : WellDefined Odbas.Trit.mul := by decide
+theorem closed : Closed Odbas.Trit.mul := by decide
+theorem unital : Unital Odbas.Trit.mul := by decide
+theorem left_unital : LeftUnital Odbas.Trit.mul := by decide
+theorem right_unital : RightUnital Odbas.Trit.mul := by decide
+theorem inversible : ¬ Inversible Odbas.Trit.mul := by decide
+theorem left_inversible : ¬ LeftInversible Odbas.Trit.mul := by decide
+theorem right_inversible : ¬ RightInversible Odbas.Trit.mul := by decide
+theorem weakly_inversible : ¬ WeaklyInversible Odbas.Trit.mul := by decide
+theorem regular : Regular Odbas.Trit.mul := by decide
+theorem uniquely_regular : UniquelyRegular Odbas.Trit.mul := by decide
+theorem left_cancellative : ¬ LeftCancellative Odbas.Trit.mul := by decide
+theorem right_cancellative : ¬ RightCancellative Odbas.Trit.mul := by decide
+theorem associative : Associative Odbas.Trit.mul := by decide
+theorem flexible : Flexible Odbas.Trit.mul := by decide
+theorem commutative : Commutative Odbas.Trit.mul := by decide
+theorem centerless : ¬ Centerless Odbas.Trit.mul := by decide
+theorem anticommutative : ¬ Anticommutative Odbas.Trit.mul := by decide
+theorem left_anticommutative : ¬ LeftAnticommutative Odbas.Trit.mul := by decide
+theorem right_anticommutative : ¬ RightAnticommutative Odbas.Trit.mul := by decide
+theorem absorbant : Absorbant Odbas.Trit.mul := by decide
+theorem left_absorbant : LeftAbsorbant Odbas.Trit.mul := by decide
+theorem right_absorbant : RightAbsorbant Odbas.Trit.mul := by decide
+theorem idempotent : ¬ Idempotent Odbas.Trit.mul := by decide
+theorem conservative : ¬ Conservative Odbas.Trit.mul := by decide
+theorem unipotent : ¬ Unipotent Odbas.Trit.mul := by decide
+theorem left_zeropotent : ¬ LeftZeropotent Odbas.Trit.mul := by decide
+theorem right_zeropotent : ¬ RightZeropotent Odbas.Trit.mul := by decide
+theorem left_unar : ¬ LeftUnar Odbas.Trit.mul := by decide
+theorem right_unar : ¬ RightUnar Odbas.Trit.mul := by decide
+theorem left_zero : ¬ LeftZero Odbas.Trit.mul := by decide
+theorem right_zero : ¬ RightZero Odbas.Trit.mul := by decide
+theorem left_autodistributive : ¬ LeftAutodistributive Odbas.Trit.mul := by decide
+theorem right_autodistributive : ¬ RightAutodistributive Odbas.Trit.mul := by decide
+theorem moufang : Moufang Odbas.Trit.mul := by decide
+theorem left_alternative : LeftAlternative Odbas.Trit.mul := by decide
+theorem right_alternative : RightAlternative Odbas.Trit.mul := by decide
+theorem left_semimedial : LeftSemimedial Odbas.Trit.mul := by decide
+theorem right_semimedial : RightSemimedial Odbas.Trit.mul := by decide
+theorem medial : Medial Odbas.Trit.mul := by decide
+theorem jordan_identity : JordanIdentity Odbas.Trit.mul := by decide
+theorem central : ¬ Central Odbas.Trit.mul := by decide
+theorem left_divisible : ¬ LeftDivisible Odbas.Trit.mul := by decide
+theorem right_divisible : ¬ RightDivisible Odbas.Trit.mul := by decide
+
+end binary.trit.mul

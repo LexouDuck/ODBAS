@@ -1861,6 +1861,46 @@ cayley_table = [
 ]
 note = "It is also how to color a knot: at each crossing, the three strands have the same color, or three different ones."
 
+["binary/trit/add"]
+lean = "Odbas.Trit.add"
+cayley_table = [
+	"0 1 2",
+	"1 2 0",
+	"2 0 1",
+]
+note = "Modulo 3: what is left in this digit, without the carry."
+
+["binary/trit/sub"]
+lean = "Odbas.Trit.sub"
+cayley_table = [
+	"0 2 1",
+	"1 0 2",
+	"2 1 0",
+]
+note = "Modulo 3: what is left in this digit, without the borrow."
+
+["binary/trit/mul"]
+lean = "Odbas.Trit.mul"
+cayley_table = [
+	"0 0 0",
+	"0 1 2",
+	"0 2 1",
+]
+note = "Modulo 3: what is left in this digit, without the carry."
+
+["binary/trit/carry"]
+lean = "Odbas.Trit.carry"
+cayley_table = [
+	"0 0 0",
+	"0 0 1",
+	"0 1 1",
+]
+
+["pair/trit/add-mul"]
+operations = ["add", "mul"]
+lean = "Odbas.Trit.add Odbas.Trit.mul"
+note = "The field with three elements, 𝔽₃."
+
 # Functions, most of which are not defined everywhere
 
 ["unary/nat/neg"]

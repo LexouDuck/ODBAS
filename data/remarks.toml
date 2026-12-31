@@ -603,3 +603,24 @@ right-absorbant = "U"
 absorbant = "U"
 left-absorbant = "U"
 right-absorbant = "U"
+
+["binary/trit/add"]
+unital = "0"
+left-unital = "0"
+right-unital = "0"
+
+["binary/trit/sub"]
+right-unital = "0"
+
+["binary/trit/mul"]
+unital = "1"
+left-unital = "1"
+right-unital = "1"
+absorbant = "0"
+left-absorbant = "0"
+right-absorbant = "0"
+
+["binary/trit/carry"]
+absorbant = "0"
+left-absorbant = "0"
+right-absorbant = "0"

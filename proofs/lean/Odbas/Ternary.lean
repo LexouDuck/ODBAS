@@ -57,5 +57,22 @@ def third : Trit → Trit → Trit
   | .«0», .«2» | .«2», .«0» | .«1», .«1» => .«1»
   | .«0», .«1» | .«1», .«0» | .«2», .«2» => .«2»
 
+/-! Modulo 3, without a carry. -/
+
+def add : Trit → Trit → Trit
+  | .«0», b => b
+  | .«1», b => cycle b
+  | .«2», b => cycle (cycle b)
+/-- 1 when the sum is 3 or more. -/
+def carry : Trit → Trit → Trit
+  | .«1», .«2» | .«2», .«1» | .«2», .«2» => .«1»
+  | _, _ => .«0»
+def mul : Trit → Trit → Trit
+  | .«0», _ | _, .«0» => .«0»
+  | .«1», b => b
+  | .«2», .«1» => .«2»
+  | .«2», .«2» => .«1»
+def sub (a b : Trit) : Trit := add a (mul .«2» b)
+
 end Trit
 end Odbas

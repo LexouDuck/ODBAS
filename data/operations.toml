@@ -936,6 +936,12 @@ name = "Subtraction"
 description = "What must be added to b to get a: it undoes addition."
 wikipedia = "Subtraction"
 
+[binary.carry]
+symbol = "carry"
+name = "Carry"
+description = "What goes to the next digit when a and b are added: 1 if their sum does not fit in one digit, and 0 if it does."
+wikipedia = "Carry (arithmetic)"
+
 [binary.mul]
 symbol = "×"
 name = "Multiplication"

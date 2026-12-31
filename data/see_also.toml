@@ -230,6 +230,7 @@ operations = [
 	["unary/certain", "unary/possible", "unary/is-known"],
 	["unary/certain", "unary/possible", "unary/not"],
 	["binary/third", "binary/vs"],
+	["binary/carry", "binary/add"],
 	["binary/and", "binary/nand"],
 	["binary/or", "binary/nor"],
 	["binary/nand", "binary/nor"],
