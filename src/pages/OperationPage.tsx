@@ -85,7 +85,7 @@ export function OperationPage({ kind, slug }: { kind: Kind; slug: string }) {
 					</section>
 				);
 			})}
-			<SeeAlso type="operation" id={o.id} kind={kind} />
+			<SeeAlso type="operation" id={o.id} slug={slug} kind={kind} />
 		</main>
 	);
 }

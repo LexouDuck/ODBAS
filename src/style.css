@@ -232,6 +232,8 @@ sub sub, sup sub { font-size: .8em; }
 .see-also { margin-top: 2.5rem; border-top: 1px solid var(--rule); }
 .see-also h2 { margin-top: 1rem; }
 .see-also .algebras { font-size: 1.0625rem; }
+.score { color: var(--soft); font-size: .8125rem; }
+.more { padding: 0; border: 0; background: none; color: var(--link); font-size: .9375rem; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
 .expressions { margin: 0 0 1rem; }
 .expressions div { display: flex; gap: 1rem; }
 .expressions dt { width: 7rem; flex: none; color: var(--soft); }

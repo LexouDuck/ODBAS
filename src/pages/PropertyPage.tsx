@@ -119,7 +119,7 @@ function PropertyDetails({ p }: { p: Details }) {
 					{formal.map((f) => <div key={f.path + f.near_miss + f.partial}><h3><a href={sourceUrl(f.path)}>{LANGUAGE[f.language]}</a>{NEAR_MISS[f.near_miss]}{f.partial > 0 && f.near_miss !== "where-defined" && ", for an operation that is not defined everywhere"}</h3><Code source={f.source} language={f.language} /></div>)}
 				</section>
 			)}
-			<SeeAlso type="property" id={p.id} kind={p.kind} />
+			<SeeAlso type="property" id={p.id} slug={p.slug} kind={p.kind} />
 		</main>
 	);
 }
