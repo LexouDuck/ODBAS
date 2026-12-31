@@ -1,5 +1,5 @@
 import { Children, Component, useEffect, useMemo, useState, type ReactNode } from "react";
-import { formulate } from "./formulation";
+import { formulate, type Part as Formulated } from "./formulation";
 import { parse, plain, type Part } from "./notation";
 import { ALIASES, EVIDENCE, KINDS, partOf, STATUS, wikipediaUrl, type Evidence, type Kind, type Language, type Status } from "./model";
 import { useQuery } from "./db";
@@ -24,6 +24,21 @@ const typeset = (parts: Part[]): ReactNode[] => parts.map((part, i) => typeof pa
 
 /** Text with its indices and exponents in place. */
 export const indices = (text: string | null | undefined) => text && typeset(parse(text));
+
+/** The same for a formula about an algebra, with what is its own in <b>. In "2^{…}", an exponent starts in
+ *  what is its own and holds what is not. So the text is put in place as a whole, with marks where it changes. */
+function formula(parts: Formulated[]): ReactNode {
+	const OWN = "\uE000", COMMON = "\uE001";
+	let own = false;
+	const show = (parts: Part[]): ReactNode[] => parts.map((part, i) => {
+		if (typeof part !== "string") return part.shift === "sub" ? <sub key={i}>{show(part.parts)}</sub> : <sup key={i}>{show(part.parts)}</sup>;
+		return part.split(/([\uE000\uE001])/).map((text, j) => {
+			if (text === OWN || text === COMMON) own = text === OWN;
+			else if (text) return own ? <b key={`${i} ${j}`}>{text}</b> : text;
+		});
+	});
+	return show(parse(parts.map((part) => (part.own ? OWN : COMMON) + part.text).join("")));
+}
 
 export function Sym({ children }: { children: ReactNode }) {
 	return <span className="math">{Children.map(children, (child) => typeof child === "string" ? indices(child) : child)}</span>;
@@ -95,8 +110,7 @@ export function Definition({ kind, definition, variables, context, structure = "
 	kind: Kind; definition: string; variables: string | null; context: string | null; structure?: string; operations?: string[]; link?: (kind: string, slug: string) => string;
 }) {
 	const properties = useProperties();
-	const say = (text: string) => !operations ? indices(text)
-		: formulate(text, structure, operations, KINDS[kind].signs).map((part, i) => part.own ? <b key={i}>{indices(part.text)}</b> : <span key={i}>{indices(part.text)}</span>);
+	const say = (text: string) => operations ? formula(formulate(text, structure, operations, KINDS[kind].signs)) : indices(text);
 	let about = kind; // "(S,⊕) monoid" is about one operation of a pair
 	const parts = definition.split(/( ∧ | ∨ |¬|\(S,[^()]*\) )/).map((part, i) => {
 		if (i % 2) about = part.startsWith("(") ? partOf(kind, part.slice(3, -2).split(",").map((sign) => KINDS[kind].signs.indexOf(sign))).kind : kind;
