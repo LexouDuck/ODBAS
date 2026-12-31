@@ -708,6 +708,12 @@ name = "Biconditional of Łukasiewicz"
 description = "True exactly when both are the same, even when they are undecided. The further apart they are, the less true it is."
 wikipedia = "Łukasiewicz logic"
 
+[binary.coalesce]
+symbol = "??"
+name = "First known value"
+description = "a, or b if a is unknown. It is COALESCE in SQL, and ?? in several programming languages, where null is in the place of the unknown."
+wikipedia = "Null coalescing operator"
+
 [binary.nimp]
 symbol = "⤃"
 name = "Non-implication"

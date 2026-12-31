@@ -1699,6 +1699,14 @@ cayley_table = [
 	"T T T",
 ]
 
+["binary/kleene/coalesce"]
+lean = "Odbas.Kleene.coalesce"
+cayley_table = [
+	"T T T",
+	"T U F",
+	"F F F",
+]
+
 # The digits of base 3
 
 ["unary/trit/not"]

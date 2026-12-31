@@ -215,6 +215,8 @@ operations = [
 	["binary/not-left", "endorelation/not-left"],
 	["binary/const-true", "binary/const-false"],
 	["binary/and", "binary/or", "binary/xor"],
+	["binary/coalesce", "binary/left"],
+	["binary/coalesce", "binary/outer-join-left"],
 	["binary/and", "binary/nand"],
 	["binary/or", "binary/nor"],
 	["binary/nand", "binary/nor"],

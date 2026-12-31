@@ -37,5 +37,10 @@ def le : Kleene → Kleene → Bool
   | .F, _ | _, .T | .U, .U => true
   | _, _ => false
 
+/-- The first of the two that is known. -/
+def coalesce : Kleene → Kleene → Kleene
+  | .U, b => b
+  | a, _ => a
+
 end Kleene
 end Odbas

@@ -567,3 +567,8 @@ right-unital = "ε"
 unital = "ε"
 left-unital = "ε"
 right-unital = "ε"
+
+["binary/kleene/coalesce"]
+unital = "U"
+left-unital = "U"
+right-unital = "U"
