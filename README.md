@@ -32,7 +32,7 @@ The Lean proofs use [Mathlib](https://github.com/leanprover-community/mathlib4).
 - `data/rules.toml`: implications between properties, each proved in Lean
 - `data/remarks.toml`: short remarks beside a proved fact, such as what its neutral element is
 - `proofs/`: one folder for each prover
-- `tools/`: schema.sql, build_db.py, check.py, scaffold.py
+- `tools/`: schema.sql, build_db.py, check.py, scaffold.py, and similar.py, which finds what behaves alike
 - `src/`: the website source code
 - `ref/`: reference material and outdated/deprecated code. The tables that the first answers were typed into are in `ref/tables/`; nothing reads them any more
 

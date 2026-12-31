@@ -12,6 +12,7 @@ from unittest import mock
 import build_db
 import catalogue
 import definitions
+import similar
 from catalogue import Catalogue, DataError
 
 
@@ -214,6 +215,44 @@ class Repository(unittest.TestCase):
 			with sqlite3.connect(Path(folder, "1.db")) as db:
 				self.assertEqual(db.execute("SELECT count(*) FROM assertion WHERE evidence = 'proved'").fetchone(), (0,))
 				self.assertGreater(db.execute("SELECT count(*) FROM algebra").fetchone()[0], 0)
+
+
+class Similarity(unittest.TestCase):
+	common = {f"binary/x{i}/f": {"group": "fails", "closed": "holds"} for i in range(8)}
+
+	def find(self, algebras: dict, threshold: float = 0.0):
+		return {key: {s.other: s for s in others} for key, others in similar.similar_algebras(algebras, threshold).items()}
+
+	def test_a_rare_answer_counts_for_more(self):
+		found = self.find(self.common | {
+			"binary/a/f": {"group": "holds", "closed": "holds"}, "binary/b/f": {"group": "holds", "closed": "fails"},
+			"binary/c/f": {"group": "fails", "closed": "fails"}})
+		a, b = found["binary/a/f"]["binary/b/f"], found["binary/b/f"]["binary/a/f"]
+		self.assertEqual((a.score, a.alike, a.compared, a.differences), (b.score, 1, 2, ["closed"]))
+		# in both cases one answer of two is the same, but few are groups
+		self.assertGreater(a.score, found["binary/x0/f"]["binary/a/f"].score)
+
+	def test_the_same_answers_are_fully_similar(self):
+		found = self.find(self.common | {"binary/a/f": {"group": "holds"}, "binary/b/g": {"group": "holds", "closed": "fails"}}, 0.8)
+		self.assertEqual(found["binary/a/f"]["binary/b/g"].score, 1)  # over what is known of both
+		self.assertEqual(found["binary/a/f"]["binary/b/g"].compared, 1)
+		self.assertNotIn("binary/x0/f", found["binary/a/f"])
+
+	def test_nearly_is_halfway(self):
+		scores = [self.find(self.common | {"binary/a/f": {"group": "holds"}, "binary/b/f": {"group": other}})["binary/a/f"]["binary/b/f"].score for other in ("holds", "nearly", "fails")]
+		self.assertEqual(scores, [1, 0.5, 0])
+
+	def test_other_operations_come_early_among_equals(self):
+		found = similar.similar_algebras(self.common | {"binary/y/g": {"group": "fails", "closed": "holds"}})
+		self.assertEqual([s.other for s in found["binary/x0/f"]][:2], ["binary/x1/f", "binary/y/g"])
+
+	def test_structures_need_enough_in_common(self):
+		answers = lambda x: {"group": x}
+		algebras = {f"binary/{s}/{o}": answers(x) for s, o, x in (
+			("a", "f", "holds"), ("a", "g", "fails"), ("a", "h", "holds"), ("b", "f", "holds"), ("b", "g", "fails"), ("b", "h", "holds"), ("c", "f", "holds"))}
+		found = similar.similar_structures(algebras, list("abcdefg"))
+		self.assertEqual([s.other for s in found["a"]], ["b"])
+		self.assertEqual(found["c"], [])
 
 
 if __name__ == "__main__":

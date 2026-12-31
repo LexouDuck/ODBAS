@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import definitions
+import similar
 from catalogue import KINDS, PARTIAL, ROOT, Catalogue, DataError, load, makes_sense, parse_literal, part, part_of, pascal, read_toml, see_also, snake, variables
 
 BUILD = ROOT / "build"
@@ -472,6 +473,8 @@ def build(target: Path) -> None:
 		for used in proof.get("uses", []):
 			if used in numbers and proof["name"] in numbers:
 				insert("proof_use", {"proof_id": numbers[proof["name"]], "uses_id": numbers[used]})
+
+	db.executemany("INSERT INTO similar VALUES (?, ?, ?, ?, ?, ?, ?, ?)", list(similar.rows(db)))
 
 	possible = sum(1 for a in catalogue.algebras for p in catalogue.properties if p.split("/")[0] == a.split("/")[0])
 	evidence = Counter(e for _, e, _ in assertions.values())
