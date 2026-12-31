@@ -735,6 +735,20 @@ name = "Biconditional of Łukasiewicz"
 description = "True exactly when both are the same, even when they are undecided. The further apart they are, the less true it is."
 wikipedia = "Łukasiewicz logic"
 
+[binary.and-luk]
+symbol = "⊗_Ł"
+name = "Strong AND of Łukasiewicz"
+aliases = ["Bounded difference"]
+description = "Adds up what a and b both lack to be true: a + b − 2 for the values 0, 1 and 2, and never less than 0. Two half-truths are false together. It goes with ⇒_Ł: a ⊗ b ≤ c when a ≤ (b ⇒ c)."
+wikipedia = "Łukasiewicz logic"
+
+[binary.or-luk]
+symbol = "⊕_Ł"
+name = "Strong OR of Łukasiewicz"
+aliases = ["Bounded sum"]
+description = "a + b for the values 0, 1 and 2, and never more than 2. Two half-truths are true together."
+wikipedia = "Łukasiewicz logic"
+
 [binary.coalesce]
 symbol = "??"
 name = "First known value"

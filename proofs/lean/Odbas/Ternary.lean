@@ -77,5 +77,16 @@ def sub (a b : Trit) : Trit := add a (mul .«2» b)
 /-- One more than the maximum, and 0 after 2. -/
 def webb (a b : Trit) : Trit := cycle (max a b)
 
+/-- Adds what a and b lack to be true: a + b − 2, or 0 if that is less. -/
+def strongAnd : Trit → Trit → Trit
+  | .«2», b => b
+  | a, .«2» => a
+  | _, _ => .«0»
+/-- a + b, or 2 if that is more. -/
+def strongOr : Trit → Trit → Trit
+  | .«0», b => b
+  | a, .«0» => a
+  | _, _ => .«2»
+
 end Trit
 end Odbas

@@ -1909,6 +1909,31 @@ cayley_table = [
 	"0 0 0",
 ]
 
+["binary/trit/and-luk"]
+lean = "Odbas.Trit.strongAnd"
+cayley_table = [
+	"0 0 0",
+	"0 0 1",
+	"0 1 2",
+]
+
+["binary/trit/or-luk"]
+lean = "Odbas.Trit.strongOr"
+cayley_table = [
+	"0 1 2",
+	"1 2 2",
+	"2 2 2",
+]
+
+["pair/trit/or-luk-and-luk"]
+operations = ["or-luk", "and-luk"]
+lean = "Odbas.Trit.strongOr Odbas.Trit.strongAnd"
+note = "Neither one distributes over the other: 1 ⊗ (1 ⊕ 1) is 1, and (1 ⊗ 1) ⊕ (1 ⊗ 1) is 0."
+
+["pair/trit/max-and-luk"]
+operations = ["max", "and-luk"]
+lean = "Odbas.Trit.max Odbas.Trit.strongAnd"
+
 # Functions, most of which are not defined everywhere
 
 ["unary/nat/neg"]

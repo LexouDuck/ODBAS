@@ -624,3 +624,19 @@ right-absorbant = "0"
 absorbant = "0"
 left-absorbant = "0"
 right-absorbant = "0"
+
+["binary/trit/and-luk"]
+unital = "2"
+left-unital = "2"
+right-unital = "2"
+absorbant = "0"
+left-absorbant = "0"
+right-absorbant = "0"
+
+["binary/trit/or-luk"]
+unital = "0"
+left-unital = "0"
+right-unital = "0"
+absorbant = "2"
+left-absorbant = "2"
+right-absorbant = "2"

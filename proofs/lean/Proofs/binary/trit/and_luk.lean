@@ -1,0 +1,53 @@
+import Odbas
+
+/-! (𝕋, ⊗_Ł) -/
+
+namespace binary.trit.and_luk
+open Odbas Odbas.Binary
+
+theorem well_defined : WellDefined Odbas.Trit.strongAnd := by decide
+theorem closed : Closed Odbas.Trit.strongAnd := by decide
+theorem unital : Unital Odbas.Trit.strongAnd := by decide
+theorem left_unital : LeftUnital Odbas.Trit.strongAnd := by decide
+theorem right_unital : RightUnital Odbas.Trit.strongAnd := by decide
+theorem inversible : ¬ Inversible Odbas.Trit.strongAnd := by decide
+theorem left_inversible : ¬ LeftInversible Odbas.Trit.strongAnd := by decide
+theorem right_inversible : ¬ RightInversible Odbas.Trit.strongAnd := by decide
+theorem weakly_inversible : ¬ WeaklyInversible Odbas.Trit.strongAnd := by decide
+theorem regular : ¬ Regular Odbas.Trit.strongAnd := by decide
+theorem uniquely_regular : ¬ UniquelyRegular Odbas.Trit.strongAnd := by decide
+theorem left_cancellative : ¬ LeftCancellative Odbas.Trit.strongAnd := by decide
+theorem right_cancellative : ¬ RightCancellative Odbas.Trit.strongAnd := by decide
+theorem associative : Associative Odbas.Trit.strongAnd := by decide
+theorem flexible : Flexible Odbas.Trit.strongAnd := by decide
+theorem commutative : Commutative Odbas.Trit.strongAnd := by decide
+theorem centerless : ¬ Centerless Odbas.Trit.strongAnd := by decide
+theorem anticommutative : ¬ Anticommutative Odbas.Trit.strongAnd := by decide
+theorem left_anticommutative : ¬ LeftAnticommutative Odbas.Trit.strongAnd := by decide
+theorem right_anticommutative : ¬ RightAnticommutative Odbas.Trit.strongAnd := by decide
+theorem absorbant : Absorbant Odbas.Trit.strongAnd := by decide
+theorem left_absorbant : LeftAbsorbant Odbas.Trit.strongAnd := by decide
+theorem right_absorbant : RightAbsorbant Odbas.Trit.strongAnd := by decide
+theorem idempotent : ¬ Idempotent Odbas.Trit.strongAnd := by decide
+theorem conservative : ¬ Conservative Odbas.Trit.strongAnd := by decide
+theorem unipotent : ¬ Unipotent Odbas.Trit.strongAnd := by decide
+theorem left_zeropotent : ¬ LeftZeropotent Odbas.Trit.strongAnd := by decide
+theorem right_zeropotent : ¬ RightZeropotent Odbas.Trit.strongAnd := by decide
+theorem left_unar : ¬ LeftUnar Odbas.Trit.strongAnd := by decide
+theorem right_unar : ¬ RightUnar Odbas.Trit.strongAnd := by decide
+theorem left_zero : ¬ LeftZero Odbas.Trit.strongAnd := by decide
+theorem right_zero : ¬ RightZero Odbas.Trit.strongAnd := by decide
+theorem left_autodistributive : ¬ LeftAutodistributive Odbas.Trit.strongAnd := by decide
+theorem right_autodistributive : ¬ RightAutodistributive Odbas.Trit.strongAnd := by decide
+theorem moufang : Moufang Odbas.Trit.strongAnd := by decide
+theorem left_alternative : LeftAlternative Odbas.Trit.strongAnd := by decide
+theorem right_alternative : RightAlternative Odbas.Trit.strongAnd := by decide
+theorem left_semimedial : LeftSemimedial Odbas.Trit.strongAnd := by decide
+theorem right_semimedial : RightSemimedial Odbas.Trit.strongAnd := by decide
+theorem medial : Medial Odbas.Trit.strongAnd := by decide
+theorem jordan_identity : JordanIdentity Odbas.Trit.strongAnd := by decide
+theorem central : ¬ Central Odbas.Trit.strongAnd := by decide
+theorem left_divisible : ¬ LeftDivisible Odbas.Trit.strongAnd := by decide
+theorem right_divisible : ¬ RightDivisible Odbas.Trit.strongAnd := by decide
+
+end binary.trit.and_luk
