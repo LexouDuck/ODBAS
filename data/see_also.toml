@@ -227,6 +227,8 @@ operations = [
 	["binary/consensus", "endorelation/le-known"],
 	["endorelation/le-known", "endorelation/le"],
 	["binary/consensus", "binary/meet"],
+	["unary/certain", "unary/possible", "unary/is-known"],
+	["unary/certain", "unary/possible", "unary/not"],
 	["binary/and", "binary/nand"],
 	["binary/or", "binary/nor"],
 	["binary/nand", "binary/nor"],

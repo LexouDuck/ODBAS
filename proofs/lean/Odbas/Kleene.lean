@@ -71,5 +71,17 @@ def leKnown : Kleene → Kleene → Bool
   | .U, _ | .T, .T | .F, .F => true
   | _, _ => false
 
+/-! Questions about how much is known, that always have an answer. -/
+
+def isKnown : Kleene → Kleene
+  | .U => .F
+  | _ => .T
+def certain : Kleene → Kleene
+  | .T => .T
+  | _ => .F
+def possible : Kleene → Kleene
+  | .F => .F
+  | _ => .T
+
 end Kleene
 end Odbas
