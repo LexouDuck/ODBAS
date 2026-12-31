@@ -1,4 +1,4 @@
-import { useMemo, useRef, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import { useQuery } from "../db";
 import { ALIASES, KINDS, STATUS, STATUSES, type Kind, type Status } from "../model";
 import { href, replace } from "../router";
@@ -30,9 +30,9 @@ interface Row {
 	aliases: string | null;
 	definition: string | null;
 	variables: string | null;
-	composite: number; }
-interface Cell
-{
+	composite: number;
+}
+interface Cell {
 	algebra_id: number;
 	property_id: number;
 	status: Status;
@@ -75,6 +75,25 @@ function RowFilter({ name, answer, go }: { name: string; answer?: Answer; go: (b
 	);
 }
 const Funnel = () => <svg className="funnel" viewBox="0 0 16 16" aria-hidden><path d="M2.5 3.5h11L9.5 8.5v4l-3-1.5v-2.5z" /></svg>;
+
+// The usual height of a row and the least width of a column, in pixels.
+const ROW = 26, COLUMN = 28;
+
+/** A row of the body. The table has some 20 000 cells, that take seconds to draw on a phone, so each row gets
+ *  its own when it comes near the screen, and then keeps them. `width` is how many there will be. */
+function Line({ index, className, head, width, cells }: { index: number; className: string; head: ReactNode; width: number; cells: () => ReactNode[] }) {
+	const row = useRef<HTMLTableRowElement>(null);
+	const [drawn, setDrawn] = useState(() => index * ROW < window.innerHeight);
+	useEffect(() => {
+		if (drawn) return;
+		const observer = new IntersectionObserver((seen) => { if (seen.some((x) => x.isIntersecting)) setDrawn(true); },
+			{ root: row.current!.closest(".matrix"), rootMargin: `${20 * ROW}px 0px` });
+		observer.observe(row.current!);
+		return () => observer.disconnect();
+	}, [drawn]);
+	const own = drawn ? cells() : [];
+	return <tr ref={row} className={className}><th scope="row">{head}</th>{own}{own.length < width && <td colSpan={width - own.length} />}</tr>;
+}
 
 /** One line of filters. What has no column among the other filters' choices is dimmed. */
 function Chips({ label, choices, chosen, available, known, link }: {
@@ -129,6 +148,18 @@ function Table({ kind, structures: ofStructures, operations: ofOperations, answe
 	const cells = useQuery<Cell>(
 		`SELECT algebra_id, property_id, status, detail FROM assertion
 		 WHERE algebra_id BETWEEN (SELECT min(id) FROM algebra WHERE kind = ?1) AND (SELECT max(id) FROM algebra WHERE kind = ?1)`, [kind]);
+	const matrix = useRef<HTMLDivElement>(null);
+	// likewise, the columns are drawn up to a page further than what has been on the screen
+	const [reach, setReach] = useState(() => Math.ceil(window.innerWidth * 1.5 / COLUMN));
+	const extend = () => {
+		const { scrollLeft = 0, clientWidth = 0 } = matrix.current ?? {};
+		const needed = Math.ceil((scrollLeft + clientWidth * 1.5) / COLUMN);
+		if (needed > reach) setReach(needed + 20);
+	};
+	useEffect(() => {
+		window.addEventListener("resize", extend);
+		return () => window.removeEventListener("resize", extend);
+	});
 	const column = useRef<HTMLStyleElement>(null);
 	// CSS can highlight the row under the pointer, but not the column. This writes the rule for
 	// it, rather than keep the column in the state, so that the table is not drawn again.
@@ -139,15 +170,16 @@ function Table({ kind, structures: ofStructures, operations: ofOperations, answe
 		const rule = `.matrix tbody tr > :nth-child(${index + 1}), .matrix thead tr:last-child > :nth-child(${index}) { background: var(--tint); }`;
 		if (column.current) column.current.textContent = index ? rule : "";
 	};
-	// The formula is only written for the cell under the pointer: writing it for all of them would take
-	// longer than the rest of the table.
+	// Only written for the cell under the pointer: for all of them, it would take longer than the rest
+	// of the table.
 	const explain = (event: PointerEvent, shown: Column[], rows: Row[]) => {
 		const link = (event.target as Element).closest<HTMLAnchorElement>("tbody td a");
-		if (!link || link.title.includes("\n")) return;
+		if (!link || link.title) return;
 		const cell = link.closest("td")!;
 		const c = shown[cell.cellIndex - 1], r = rows[(cell.parentElement as HTMLTableRowElement).sectionRowIndex];
+		const { status, detail } = lookup.get(c.id * 10000 + r.id)!;
 		const formula = spoken(r, { kind, structure: c.structure_symbol, operations: c.signs.split(" ") });
-		if (formula) link.title += `\n${formula}`;
+		link.title = `${plain(`(${c.structure_symbol}, ${c.signs})`)} ${r.name}: ${STATUS[status].name}${detail ? `, ${plain(detail)}` : ""}${formula ? `\n${formula}` : ""}`;
 	};
 	const lookup = useMemo(() => new Map(cells?.map((c) => [c.algebra_id * 10000 + c.property_id, c])), [cells]);
 
@@ -207,7 +239,7 @@ function Table({ kind, structures: ofStructures, operations: ofOperations, answe
 				<Legend />
 			</div>
 			{shown.length === 0 && <p>Nothing goes with all these filters. <a href={href(`table/${kind}`)}>Show all</a></p>}
-			<div className="matrix" tabIndex={0} role="region" aria-label="Properties by algebra">
+			<div className="matrix" ref={matrix} onScroll={extend} tabIndex={0} role="region" aria-label="Properties by algebra">
 				<style ref={column} />
 				<table onPointerOver={(event) => { highlight(event); explain(event, shown, usedRows); }} onPointerLeave={highlight}>
 					<thead>
@@ -232,21 +264,12 @@ function Table({ kind, structures: ofStructures, operations: ofOperations, answe
 					</thead>
 					<tbody>
 						{usedRows.map((r, i) => (
-							<tr key={r.id} className={i === firstNamed && i > 0 ? "first-named" : ""}>
-								<th scope="row"><RowFilter name={r.name} answer={chosen.answers.get(r.slug)} go={(back) => next(r.slug, back)} /><PropertyLink kind={kind} slug={r.slug} name={r.name} title={spoken(r)} /> <Aliases names={r.aliases} /></th>
-								{shown.map((c) => {
+							<Line key={r.id} index={i} className={i === firstNamed && i > 0 ? "first-named" : ""} width={shown.length}
+								head={<><RowFilter name={r.name} answer={chosen.answers.get(r.slug)} go={(back) => next(r.slug, back)} /><PropertyLink kind={kind} slug={r.slug} name={r.name} title={spoken(r)} /> <Aliases names={r.aliases} /></>}
+								cells={() => shown.slice(0, reach).map((c) => {
 									const cell = lookup.get(c.id * 10000 + r.id);
-									return (
-										<td key={c.id} className={starts.has(c.id) ? "start" : ""}>
-											{cell && (
-												<a href={algebraHref(c.slug, r.slug)} title={`${plain(`(${c.structure_symbol}, ${c.signs})`)} ${r.name}: ${STATUS[cell.status].name}${cell.detail ? `, ${plain(cell.detail)}` : ""}`}>
-													<Mark {...cell} />
-												</a>
-											)}
-										</td>
-									);
-								})}
-							</tr>
+									return <td key={c.id} className={starts.has(c.id) ? "start" : ""}>{cell && <a href={algebraHref(c.slug, r.slug)}><Mark {...cell} /></a>}</td>;
+								})} />
 						))}
 					</tbody>
 				</table>

@@ -115,7 +115,7 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .matrix .start { border-left: 1px solid var(--rule); }
 .matrix thead th { position: sticky; z-index: 2; white-space: nowrap; }
 .matrix thead tr:first-child th { top: 0; height: 2rem; font-size: 1.25rem; }
-.matrix thead tr:last-child th { top: 2rem; border-bottom: 1px solid var(--ink); }
+.matrix thead tr:last-child th { top: 2rem; min-width: 1.75rem; border-bottom: 1px solid var(--ink); }
 .matrix thead a { color: var(--ink); text-decoration: none; padding: 0 .3125rem; }
 .matrix thead a:hover, .matrix tbody th a:hover { text-decoration: underline; }
 .matrix thead .corner.corner { left: 0; z-index: 3; padding: 0 .375rem .25rem; text-align: left; vertical-align: bottom; font-size: .8125rem; color: var(--soft); border-bottom: 1px solid var(--ink); }
