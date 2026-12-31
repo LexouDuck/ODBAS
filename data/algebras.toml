@@ -3180,6 +3180,45 @@ note = "1 when a ≤ b, and otherwise b"
 lean = "Odbas.UnitInterval.goguen"
 note = "1 when a ≤ b, and otherwise b / a"
 
+# The arithmetic mean
+
+["binary/nat/mean"]
+partial = true
+lean = "(fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop)"
+note = "Defined when a + b is even."
+
+["binary/int/mean"]
+partial = true
+lean = "(fun a b c => a + b = 2 * c : Int → Int → Int → Prop)"
+note = "Defined when a + b is even."
+
+["binary/rat/mean"]
+lean = "(fun a b => (a + b) / 2 : ℚ → ℚ → ℚ)"
+
+["binary/real/mean"]
+lean = "(fun a b => (a + b) / 2 : ℝ → ℝ → ℝ)"
+
+["binary/complex/mean"]
+lean = "(fun a b => (a + b) / 2 : ℂ → ℂ → ℂ)"
+
+["binary/rat-nonneg/mean"]
+lean = "(fun a b => (a + b) / 2 : ℚ≥0 → ℚ≥0 → ℚ≥0)"
+
+["binary/real-nonneg/mean"]
+lean = "(fun a b => (a + b) / 2 : NNReal → NNReal → NNReal)"
+
+["binary/rat-positive/mean"]
+lean = "(fun a b => ⟨(a.1 + b.1) / 2, div_pos (add_pos a.2 b.2) zero_lt_two⟩ : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x})"
+
+["binary/real-positive/mean"]
+lean = "(fun a b => ⟨(a.1 + b.1) / 2, div_pos (add_pos a.2 b.2) zero_lt_two⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x})"
+
+["binary/interval-01/mean"]
+lean = "Odbas.UnitInterval.mean"
+
+["binary/interval-11/mean"]
+lean = "Odbas.SymmetricInterval.mean"
+
 # Operations on any number of elements, given as a list
 
 ["nary/unit/op"]

@@ -239,6 +239,8 @@ operations = [
 	["binary/or-luk", "binary/max"],
 	["binary/imp-godel", "binary/imp-luk", "binary/imp"],
 	["binary/imp-godel", "binary/min"],
+	["binary/mean", "binary/add"],
+	["binary/mean", "binary/min", "binary/max"],
 	["binary/imp-goguen", "binary/imp-luk", "binary/imp-godel"],
 	["binary/imp-goguen", "binary/mul"],
 	["binary/imp-goguen", "binary/div"],

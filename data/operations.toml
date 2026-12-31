@@ -1047,6 +1047,13 @@ symbol = "max"
 name = "Maximum"
 description = "The larger of the two. For degrees of truth, it is an OR: one of them is true as much as the truer one is."
 
+[binary.mean]
+symbol = "mean"
+name = "Arithmetic mean"
+aliases = ["Average", "Midpoint"]
+description = "Halfway between the two: (a + b) / 2. It does not matter in which order four numbers are paired up, but it does matter for three of them: the mean of a with b, and then with c, gives more weight to c."
+wikipedia = "Arithmetic mean"
+
 [binary.gcd]
 symbol = "gcd"
 name = "Greatest common divisor"
