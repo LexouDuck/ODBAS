@@ -2300,6 +2300,126 @@ lean = "Nat.fib"
 ["unary/nat/collatz"]
 lean = "Odbas.collatz"
 
+# = and the orders, on ℚ, ℝ, ℂ, ℍ, 𝕆 and 𝕊
+
+["endorelation/rat/eq"]
+lean = "((· = ·) : ℚ → ℚ → Prop)"
+
+["endorelation/rat/ne"]
+lean = "((· ≠ ·) : ℚ → ℚ → Prop)"
+
+["endorelation/rat/lt"]
+lean = "((· < ·) : ℚ → ℚ → Prop)"
+
+["endorelation/rat/gt"]
+lean = "((· > ·) : ℚ → ℚ → Prop)"
+
+["endorelation/rat/ge"]
+lean = "((· ≥ ·) : ℚ → ℚ → Prop)"
+
+["endorelation/real/eq"]
+lean = "((· = ·) : ℝ → ℝ → Prop)"
+
+["endorelation/real/ne"]
+lean = "((· ≠ ·) : ℝ → ℝ → Prop)"
+
+["endorelation/real/lt"]
+lean = "((· < ·) : ℝ → ℝ → Prop)"
+
+["endorelation/real/gt"]
+lean = "((· > ·) : ℝ → ℝ → Prop)"
+
+["endorelation/real/ge"]
+lean = "((· ≥ ·) : ℝ → ℝ → Prop)"
+
+["endorelation/complex/eq"]
+lean = "((· = ·) : ℂ → ℂ → Prop)"
+
+["endorelation/complex/ne"]
+lean = "((· ≠ ·) : ℂ → ℂ → Prop)"
+
+["endorelation/complex/lt"]
+lean = "(Odbas.RealStep.lt : ℂ → ℂ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/complex/gt"]
+lean = "(fun a b => Odbas.RealStep.lt b a : ℂ → ℂ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/complex/le"]
+lean = "(Odbas.RealStep.le : ℂ → ℂ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/complex/ge"]
+lean = "(fun a b => Odbas.RealStep.le b a : ℂ → ℂ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/quaternion/eq"]
+lean = "((· = ·) : Quaternion ℝ → Quaternion ℝ → Prop)"
+
+["endorelation/quaternion/ne"]
+lean = "((· ≠ ·) : Quaternion ℝ → Quaternion ℝ → Prop)"
+
+["endorelation/quaternion/lt"]
+lean = "(Odbas.RealStep.lt : Quaternion ℝ → Quaternion ℝ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/quaternion/gt"]
+lean = "(fun a b => Odbas.RealStep.lt b a : Quaternion ℝ → Quaternion ℝ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/quaternion/le"]
+lean = "(Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/quaternion/ge"]
+lean = "(fun a b => Odbas.RealStep.le b a : Quaternion ℝ → Quaternion ℝ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/octonion/eq"]
+lean = "((· = ·) : Odbas.Octonion → Odbas.Octonion → Prop)"
+
+["endorelation/octonion/ne"]
+lean = "((· ≠ ·) : Odbas.Octonion → Odbas.Octonion → Prop)"
+
+["endorelation/octonion/lt"]
+lean = "(Odbas.RealStep.lt : Odbas.Octonion → Odbas.Octonion → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/octonion/gt"]
+lean = "(fun a b => Odbas.RealStep.lt b a : Odbas.Octonion → Odbas.Octonion → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/octonion/le"]
+lean = "(Odbas.RealStep.le : Odbas.Octonion → Odbas.Octonion → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/octonion/ge"]
+lean = "(fun a b => Odbas.RealStep.le b a : Odbas.Octonion → Odbas.Octonion → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/sedenion/eq"]
+lean = "((· = ·) : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+
+["endorelation/sedenion/ne"]
+lean = "((· ≠ ·) : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+
+["endorelation/sedenion/lt"]
+lean = "(Odbas.RealStep.lt : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/sedenion/gt"]
+lean = "(fun a b => Odbas.RealStep.lt b a : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/sedenion/le"]
+lean = "(Odbas.RealStep.le : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/sedenion/ge"]
+lean = "(fun a b => Odbas.RealStep.le b a : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
 # The divisors of a number
 
 ["binary/divisors/gcd"]
@@ -2510,93 +2630,25 @@ lean = "(List.prod : List (Padic p) → Padic p)"
 
 ["endorelation/int/not-dvd"]
 
-["endorelation/rat/eq"]
-
-["endorelation/rat/ne"]
-
-["endorelation/rat/lt"]
-
-["endorelation/rat/gt"]
-
-["endorelation/rat/ge"]
-
 ["endorelation/rat/dvd"]
 
 ["endorelation/rat/not-dvd"]
-
-["endorelation/real/eq"]
-
-["endorelation/real/ne"]
-
-["endorelation/real/lt"]
-
-["endorelation/real/gt"]
-
-["endorelation/real/ge"]
 
 ["endorelation/real/dvd"]
 
 ["endorelation/real/not-dvd"]
 
-["endorelation/complex/eq"]
-
-["endorelation/complex/ne"]
-
-["endorelation/complex/lt"]
-
-["endorelation/complex/gt"]
-
-["endorelation/complex/le"]
-
-["endorelation/complex/ge"]
-
 ["endorelation/complex/dvd"]
 
 ["endorelation/complex/not-dvd"]
-
-["endorelation/quaternion/eq"]
-
-["endorelation/quaternion/ne"]
-
-["endorelation/quaternion/lt"]
-
-["endorelation/quaternion/gt"]
-
-["endorelation/quaternion/le"]
-
-["endorelation/quaternion/ge"]
 
 ["endorelation/quaternion/dvd"]
 
 ["endorelation/quaternion/not-dvd"]
 
-["endorelation/octonion/eq"]
-
-["endorelation/octonion/ne"]
-
-["endorelation/octonion/lt"]
-
-["endorelation/octonion/gt"]
-
-["endorelation/octonion/le"]
-
-["endorelation/octonion/ge"]
-
 ["endorelation/octonion/dvd"]
 
 ["endorelation/octonion/not-dvd"]
-
-["endorelation/sedenion/eq"]
-
-["endorelation/sedenion/ne"]
-
-["endorelation/sedenion/lt"]
-
-["endorelation/sedenion/gt"]
-
-["endorelation/sedenion/le"]
-
-["endorelation/sedenion/ge"]
 
 ["endorelation/sedenion/dvd"]
 
