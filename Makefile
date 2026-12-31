@@ -10,6 +10,8 @@ PYTHON := python3
 
 LANGUAGES ?= $(shell $(PYTHON) tools/check.py --available)
 DATABASE  := public/odbas.db
+# the same without the proofs, for most pages of the site
+FACTS     := build/facts.db.gz
 
 .PHONY: all proofs db site dev test clean
 
@@ -21,14 +23,14 @@ proofs:
 db:
 	$(PYTHON) tools/build_db.py $(DATABASE)
 
-$(DATABASE):
+$(DATABASE) $(FACTS):
 	$(MAKE) db
 
 node_modules: package-lock.json
 	npm ci
 	@touch node_modules
 
-site: node_modules $(DATABASE)
+site: node_modules $(DATABASE) $(FACTS)
 	npm run build
 
 dev: node_modules $(DATABASE)

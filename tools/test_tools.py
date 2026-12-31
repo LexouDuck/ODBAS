@@ -1,6 +1,7 @@
 """What the tools must get right for the database to be trusted. Needs no prover."""
 from __future__ import annotations
 
+import gzip
 import re
 import sqlite3
 import tempfile
@@ -192,6 +193,19 @@ class Repository(unittest.TestCase):
 				# every deduced value can explain itself
 				self.assertEqual(db.execute("""SELECT count(*) FROM assertion LEFT JOIN derivation USING (algebra_id, property_id)
 					WHERE coalesce(evidence, '') = 'derived' <> (rule_id IS NOT NULL)""").fetchone(), (0,))
+
+	def test_the_small_database_only_lacks_the_proofs(self):
+		with tempfile.TemporaryDirectory() as folder:
+			whole, small = Path(folder, "1.db"), Path(folder, "new", "facts.db.gz")
+			build_db.build(whole)
+			build_db.build_facts(whole, small)
+			opened = Path(folder, "2.db")
+			opened.write_bytes(gzip.decompress(small.read_bytes()))
+			tables = "SELECT name FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE 'sqlite_%'"
+			with sqlite3.connect(whole) as a, sqlite3.connect(opened) as b:
+				self.assertEqual({t for t, in a.execute(tables)} - {t for t, in b.execute(tables)}, set(build_db.PROOFS))
+				for table, in b.execute(tables):
+					self.assertEqual(a.execute(f"SELECT * FROM {table}").fetchall(), b.execute(f"SELECT * FROM {table}").fetchall(), table)
 
 	def test_builds_before_any_proof_is_checked(self):
 		"""As in a fresh clone, where there is no build/ yet."""

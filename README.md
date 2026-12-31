@@ -2,7 +2,7 @@
 
 An online database of algebraic structures: which operations on which sets are associative, commutative, a group, a total order… and how we know.
 
-The database is a SQLite file built from this repository. The website is static: it runs SQLite in the browser and downloads only the parts of the file it needs ([sql.js-httpvfs](https://github.com/phiresky/sql.js-httpvfs)). Nothing can be changed except through a pull request.
+The database is a SQLite file built from this repository. The website is static: it runs SQLite in the browser. It downloads a small copy of the file, without the proofs ([sql.js](https://github.com/sql-js/sql.js)), and then only the parts it needs of the whole file ([sql.js-httpvfs](https://github.com/phiresky/sql.js-httpvfs)). Nothing can be changed except through a pull request.
 
 ## Build system
 

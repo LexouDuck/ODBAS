@@ -3,13 +3,15 @@
 
 	tools/build_db.py public/odbas.db
 
-Also writes TODO.md: what needs confirming.
+Also writes build/facts.db.gz, the same without the proofs, and TODO.md: what needs confirming.
 The same input always gives the same file, byte for byte.
 """
 from __future__ import annotations
 
+import gzip
 import json
 import re
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -495,6 +497,26 @@ def build(target: Path) -> None:
 	(ROOT / "TODO.md").write_text(todo_list(catalogue), encoding="utf-8")
 
 
+# How the facts are proved: most of the database, and only for the page of a fact.
+PROOFS = ("proof_use", "proof_source", "proof", "derivation_premise", "derivation")
+
+
+def build_facts(source: Path, target: Path) -> None:
+	"""The same database without the proofs, compressed, for the site to fetch in one go."""
+	target.parent.mkdir(parents=True, exist_ok=True)
+	copy = target.with_suffix("")
+	shutil.copyfile(source, copy)
+	db = sqlite3.connect(copy)
+	for table in PROOFS:
+		db.execute(f"DROP TABLE {table}")
+	db.commit()
+	db.execute("VACUUM")
+	db.close()
+	target.write_bytes(gzip.compress(copy.read_bytes(), 9, mtime=0))
+	copy.unlink()
+	print(f"{target}: {target.stat().st_size / 1e6:.1f} MB")
+
+
 def todo_list(catalogue: Catalogue) -> str:
 	lines = ["# To do", "", "What is doubtful in the data. This file is written by `make db`: do not edit it, but what it is about.", ""]
 	escape = lambda text: text.replace("|", "\\|").replace("\n", " ")
@@ -508,6 +530,8 @@ def todo_list(catalogue: Catalogue) -> str:
 
 if __name__ == "__main__":
 	try:
-		build(Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "public" / "odbas.db").resolve())
+		database = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "public" / "odbas.db").resolve()
+		build(database)
+		build_facts(database, BUILD / "facts.db.gz")
 	except DataError as error:
 		sys.exit(f"error: {error}")
