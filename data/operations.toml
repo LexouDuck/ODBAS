@@ -37,6 +37,13 @@ symbol = "≥"
 name = "Greater than or equal"
 description = "a comes after b, or is equal to it."
 
+[endorelation.le-known]
+symbol = "⊑"
+name = "Says less than, or the same"
+aliases = ["Information order"]
+description = "b is known at least as much as a is: the unknown value comes before all the others, and these are not compared."
+wikipedia = "Scott information system"
+
 [endorelation.const-true]
 symbol = "⊤"
 name = "Universal relation"
@@ -741,6 +748,12 @@ name = "Weak OR"
 aliases = ["Bochvar's internal OR"]
 description = "As OR, but unknown as soon as one of the two is, even if the other is true."
 wikipedia = "Many-valued logic"
+
+[binary.consensus]
+symbol = "⊗"
+name = "Consensus"
+description = "What a and b agree on: their value if it is the same, and unknown if not."
+wikipedia = "Four-valued logic"
 
 [binary.nimp]
 symbol = "⤃"

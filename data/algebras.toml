@@ -1748,6 +1748,23 @@ operations = ["or-weak", "and-weak"]
 lean = "Odbas.Kleene.orWeak Odbas.Kleene.andWeak"
 note = "Each one distributes over the other, but this is not a lattice: a ∨ (a ∧ b) is unknown if b is, whatever a is."
 
+["binary/kleene/consensus"]
+lean = "Odbas.Kleene.consensus"
+cayley_table = [
+	"T U U",
+	"U U U",
+	"U U F",
+]
+
+["endorelation/kleene/le-known"]
+lean = "(Odbas.rel Odbas.Kleene.leKnown)"
+cayley_table = [
+	"T F F",
+	"T T T",
+	"F F T",
+]
+note = "The consensus of a and b is the greatest element below both, for this order."
+
 # The digits of base 3
 
 ["unary/trit/not"]

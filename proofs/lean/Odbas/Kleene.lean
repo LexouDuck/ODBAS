@@ -61,5 +61,15 @@ def orWeak : Kleene → Kleene → Kleene
   | .F, .F => .F
   | _, _ => .T
 
+/-- What both agree on. -/
+def consensus : Kleene → Kleene → Kleene
+  | .T, .T => .T
+  | .F, .F => .F
+  | _, _ => .U
+/-- a says nothing that b does not. -/
+def leKnown : Kleene → Kleene → Bool
+  | .U, _ | .T, .T | .F, .F => true
+  | _, _ => false
+
 end Kleene
 end Odbas

@@ -598,3 +598,8 @@ right-unital = "F"
 absorbant = "U"
 left-absorbant = "U"
 right-absorbant = "U"
+
+["binary/kleene/consensus"]
+absorbant = "U"
+left-absorbant = "U"
+right-absorbant = "U"
