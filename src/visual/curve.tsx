@@ -115,6 +115,7 @@ const NUMBERS: Record<string, { whole?: boolean; min?: number; max?: number; uni
 	real: {},
 	"interval-01": { min: 0, max: 1, unit: 130 },
 	"interval-11": { min: -1, max: 1, unit: 110 },
+	"interval-11-open": { min: -1, max: 1, unit: 110 },
 };
 
 /** Those that are first seen from closer or from further than the others: the pixels that there are to 1. */

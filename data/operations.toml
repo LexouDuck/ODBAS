@@ -1006,7 +1006,7 @@ wikipedia = "Carry (arithmetic)"
 symbol = "⊕_E"
 name = "Addition of speeds"
 aliases = ["Relativistic addition of velocities", "Einstein addition"]
-description = "How fast someone goes who walks at the speed b in a train that goes at the speed a, when 1 is the speed of light: (a + b) / (1 + ab). Two halves of the speed of light only make 4/5 of it, and nothing can be added to the speed of light itself. It is + in disguise, through tanh. Only 1 and −1 have no result together."
+description = "How fast someone goes who walks at the speed b in a train that goes at the speed a, when 1 is the speed of light: (a + b) / (1 + ab). Two halves of the speed of light only make 4/5 of it, and nothing can be added to the speed of light itself. It is + in disguise, through tanh. Only 1 and −1 have no result together, so that it is a group once they are left out."
 wikipedia = "Velocity-addition formula"
 
 [binary.mul]

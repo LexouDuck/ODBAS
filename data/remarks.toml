@@ -853,3 +853,41 @@ right-absorbant = "0"
 absorbant = "0"
 left-absorbant = "0"
 right-absorbant = "0"
+
+["unary/interval-11-open/neg"]
+has-fixed-point = "0"
+potent = "n odd"
+
+["unary/interval-11-open/abs"]
+has-fixed-point = "≥ 0"
+identity = "< 0"
+anti-identity = "≥ 0"
+potent = "n ≥ 2"
+surjective = "< 0"
+
+["binary/interval-11-open/add-speeds"]
+unital = "0"
+left-unital = "0"
+right-unital = "0"
+inversible = "-a"
+left-inversible = "-a"
+right-inversible = "-a"
+weakly-inversible = "-a"
+regular = "-a"
+uniquely-regular = "-a"
+
+["binary/interval-11-open/add"]
+unital = "0"
+left-unital = "0"
+right-unital = "0"
+inversible = "-a"
+left-inversible = "-a"
+right-inversible = "-a"
+weakly-inversible = "-a"
+regular = "-a"
+uniquely-regular = "-a"
+
+["binary/interval-11-open/mul"]
+absorbant = "0"
+left-absorbant = "0"
+right-absorbant = "0"

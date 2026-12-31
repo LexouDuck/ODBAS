@@ -39,6 +39,8 @@ structures = [
 	["interval-01", "interval-11"],
 	["interval-01", "real"],
 	["interval-11", "real"],
+	["interval-11", "interval-11-open"],
+	["interval-11-open", "real"],
 	["nat", "nat-nonzero"],
 	["int", "int-nonzero"],
 	["rat", "rat-nonzero", "rat-nonneg", "rat-positive"],

@@ -3309,6 +3309,37 @@ lean = "(fun a b => ⟨√(a.1 * b.1), Real.sqrt_pos.mpr (mul_pos a.2 b.2)⟩ : 
 ["binary/interval-01/mean-geometric"]
 lean = "Odbas.UnitInterval.geometricMean"
 
+# Between −1 and 1, both left out
+
+["endorelation/interval-11-open/eq"]
+lean = "((· = ·) : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop)"
+
+["endorelation/interval-11-open/ne"]
+lean = "((· ≠ ·) : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop)"
+
+["unary/interval-11-open/id"]
+lean = "(id : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1})"
+
+["unary/interval-11-open/neg"]
+lean = "Odbas.OpenInterval.neg"
+
+["unary/interval-11-open/abs"]
+lean = "Odbas.OpenInterval.abs"
+
+["binary/interval-11-open/add"]
+partial = true
+lean = "(fun a b c => a.1 + b.1 = c.1 : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop)"
+note = "Defined when the sum is between −1 and 1, and neither of the two."
+
+["binary/interval-11-open/add-speeds"]
+lean = "Odbas.OpenInterval.addSpeeds"
+
+["binary/interval-11-open/mul"]
+lean = "Odbas.OpenInterval.mul"
+
+["binary/interval-11-open/mean"]
+lean = "Odbas.OpenInterval.mean"
+
 # Operations on any number of elements, given as a list
 
 ["nary/unit/op"]

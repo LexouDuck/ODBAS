@@ -44,6 +44,9 @@ instance : Infinite {x : ℝ // 0 ≤ x ∧ x ≤ 1} := .of_injective (fun n : �
   part_injective (congrArg Subtype.val h)
 instance : Infinite {x : ℝ // -1 ≤ x ∧ x ≤ 1} :=
   .of_injective (fun n : ℕ => ⟨_, by linarith [part n], (part n).2⟩) fun _ _ h => part_injective (congrArg Subtype.val h)
+instance : Infinite {x : ℝ // -1 < x ∧ x < 1} :=
+  .of_injective (fun n : ℕ => ⟨1 / (n + 1) / 2, by linarith [part n], by linarith [(part n).2]⟩) fun _ _ h =>
+    part_injective ((div_left_inj' two_ne_zero).mp (congrArg Subtype.val h))
 instance {A : Type*} [Hypercomplex A] : Infinite {x : A // x ≠ 0} :=
   .of_injective (fun n : ℕ => ⟨((n + 1 : ℕ) : ℝ) • 1, fun h => by
     rw [← zero_smul ℝ (1 : A)] at h; exact n.succ_ne_zero (by exact_mod_cast Hypercomplex.real_injective h)⟩) fun _ _ h => by

@@ -238,6 +238,15 @@ cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 wikipedia = "Interval (mathematics)"
 
+[interval-11-open]
+symbol = "]-1;1["
+name = "Open interval ]-1;1["
+kind = "set"
+description = "The real numbers between −1 and 1, both left out: the speeds of all that has a mass, compared to that of light. They are a group for the addition of speeds, the same as (ℝ, +) through tanh. Closed for ×, but 1 is not one of them."
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Interval (mathematics)"
+
 [nat-nonzero]
 symbol = "ℕ*"
 name = "Non-zero natural numbers"

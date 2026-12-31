@@ -64,6 +64,7 @@ const NUMBERS: Record<string, Numbers> = {
 	"real-positive": { min: 0, max: Infinity },
 	"interval-01": { min: 0, max: 1 },
 	"interval-11": { min: -1, max: 1 },
+	"interval-11-open": { min: -1, max: 1 },
 };
 
 const STEPS = 30;
