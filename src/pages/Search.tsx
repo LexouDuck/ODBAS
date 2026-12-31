@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { query } from "../db";
 import { KINDS, type Kind } from "../model";
 import { Aliases, Sym } from "../ui";
@@ -36,7 +36,7 @@ export function Search() {
 	const [entries, setEntries] = useState<Entry[]>();
 	const [text, setText] = useState("");
 	const [active, setActive] = useState(0);
-	const list = useId();
+	const list = useId(), box = useRef<HTMLInputElement>(null);
 	const wanted = text.trim().toLowerCase();
 	const results = wanted && entries
 		? entries.map((entry) => ({ entry, rank: rank(entry, wanted) })).filter((r) => r.rank < 9)
@@ -44,17 +44,24 @@ export function Search() {
 		: [];
 	const go = (entry: Entry) => { location.hash = `#/${entry.path}`; setText(""); };
 	return (
-		<div className="search" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setText(""); }}>
-			<input type="search" placeholder="Search" aria-label="Search structures, operations and properties" value={text}
+		<form className="search" role="search" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setText(""); }}
+			onSubmit={(e) => {
+				e.preventDefault();
+				if (results[active]) go(results[active]);
+				else box.current!.focus();
+			}}>
+			<input ref={box} type="search" enterKeyHint="search" placeholder="Search" aria-label="Search structures, operations and properties" value={text}
 				role="combobox" aria-expanded={!!wanted} aria-controls={list} aria-activedescendant={results[active] ? `${list}-${active}` : undefined}
 				onFocus={() => { if (!entries) query<Entry>(ENTRIES).then(setEntries, () => setEntries([])); }}
 				onChange={(e) => { setText(e.target.value); setActive(0); }}
 				onKeyDown={(e) => {
 					if (e.key === "ArrowDown") { e.preventDefault(); setActive(Math.min(active + 1, results.length - 1)); }
 					if (e.key === "ArrowUp") { e.preventDefault(); setActive(Math.max(active - 1, 0)); }
-					if (e.key === "Enter" && results[active]) go(results[active]);
 					if (e.key === "Escape") setText("");
 				}} />
+			<button type="submit" aria-label="Search" title="Search">
+				<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M12.75 12.75 17.5 17.5" /></svg>
+			</button>
 			{wanted && (
 				<ul id={list} role="listbox">
 					{results.map((entry, i) => (
@@ -65,6 +72,6 @@ export function Search() {
 					{results.length === 0 && <li className="none">{entries ? "No match" : "Loading…"}</li>}
 				</ul>
 			)}
-		</div>
+		</form>
 	);
 }
