@@ -48,6 +48,8 @@ test("parentheses only where they are needed", () => {
 	assert.equal(say("f(−a) = −f(a)", "ℝ", "−…"), "−(−a) = −(−a)");
 	assert.equal(say("f(−a) = −f(a)", "ℝ", "…!"), "(−a)! = −a!");
 	assert.equal(say("f(−a) = f(a)", "ℝ", "²√…"), "²√(−a) = ²√a");
+	assert.equal(say("f(f(a)) = f(a)", "ℝ", "2…²−1"), "2(2a²−1)²−1 = 2a²−1");
+	assert.equal(say("f(a + b) = f(a)", "ℝ", "2^{…}"), "2^{a + b} = 2^{a}");
 });
 
 test("an order, only when there is one", () => {
