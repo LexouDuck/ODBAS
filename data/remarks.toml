@@ -572,3 +572,13 @@ right-unital = "ε"
 unital = "U"
 left-unital = "U"
 right-unital = "U"
+
+["binary/kleene/and-then"]
+unital = "T"
+left-unital = "T"
+right-unital = "T"
+
+["binary/kleene/or-else"]
+unital = "F"
+left-unital = "F"
+right-unital = "F"

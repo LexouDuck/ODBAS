@@ -1707,6 +1707,26 @@ cayley_table = [
 	"F F F",
 ]
 
+["binary/kleene/and-then"]
+lean = "Odbas.Kleene.andThen"
+cayley_table = [
+	"T U F",
+	"U U U",
+	"F F F",
+]
+
+["binary/kleene/or-else"]
+lean = "Odbas.Kleene.orElse"
+cayley_table = [
+	"T T T",
+	"U U U",
+	"T U F",
+]
+
+["pair/kleene/or-else-and-then"]
+operations = ["or-else", "and-then"]
+lean = "Odbas.Kleene.orElse Odbas.Kleene.andThen"
+
 # The digits of base 3
 
 ["unary/trit/not"]

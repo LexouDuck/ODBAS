@@ -714,6 +714,20 @@ name = "First known value"
 description = "a, or b if a is unknown. It is COALESCE in SQL, and ?? in several programming languages, where null is in the place of the unknown."
 wikipedia = "Null coalescing operator"
 
+[binary.and-then]
+symbol = "&&"
+name = "Short-circuit AND"
+aliases = ["McCarthy's AND"]
+description = "What programs do for a && b: b is only looked at if a is true. When a is unknown, as with a program that fails or never ends, the result is too, even if b is false."
+wikipedia = "Short-circuit evaluation"
+
+[binary.or-else]
+symbol = "||"
+name = "Short-circuit OR"
+aliases = ["McCarthy's OR"]
+description = "What programs do for a || b: b is only looked at if a is false. When a is unknown, as with a program that fails or never ends, the result is too, even if b is true."
+wikipedia = "Short-circuit evaluation"
+
 [binary.nimp]
 symbol = "⤃"
 name = "Non-implication"

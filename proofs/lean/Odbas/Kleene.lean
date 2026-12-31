@@ -42,5 +42,14 @@ def coalesce : Kleene → Kleene → Kleene
   | .U, b => b
   | a, _ => a
 
+/-- What a program finds when it stops at the first a that settles the result, and gets stuck on an
+unknown one. -/
+def andThen : Kleene → Kleene → Kleene
+  | .T, b => b
+  | a, _ => a
+def orElse : Kleene → Kleene → Kleene
+  | .F, b => b
+  | a, _ => a
+
 end Kleene
 end Odbas
