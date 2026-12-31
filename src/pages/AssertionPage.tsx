@@ -47,7 +47,7 @@ const STATE = {
 };
 
 function Source({ id, language }: Proof) {
-	const rows = useQuery<{ source: string }>("SELECT source FROM proof_source WHERE proof_id = ?", [id]);
+	const rows = useQuery<{ source: string }>("SELECT source FROM proof_source WHERE proof_id = ?", [id], "all");
 	return rows ? <Code source={rows[0]?.source ?? ""} language={language} /> : <Loading />;
 }
 
@@ -89,13 +89,13 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 	const key = [head.algebra_id, head.property_id];
 	const proofs = useQuery<Proof>(
 		`SELECT id, language, state, verdict, path, line, end_line, axioms, updated FROM proof WHERE algebra_id = ? AND property_id = ?
-		 ORDER BY CASE state WHEN 'checked' THEN 1 WHEN 'incomplete' THEN 2 ELSE 3 END, verdict IN ('nearly', 'where-defined') DESC, language = 'lean' DESC, id`, key);
+		 ORDER BY CASE state WHEN 'checked' THEN 1 WHEN 'incomplete' THEN 2 ELSE 3 END, verdict IN ('nearly', 'where-defined') DESC, language = 'lean' DESC, id`, key, "all");
 	const rules = useQuery<{ kind: Kind; text: string; origin: string; path: string | null; line: number | null }>(
-		"SELECT r.kind, r.text, r.origin, r.path, r.line FROM derivation d JOIN rule r ON r.id = d.rule_id WHERE d.algebra_id = ? AND d.property_id = ?", key);
+		"SELECT r.kind, r.text, r.origin, r.path, r.line FROM derivation d JOIN rule r ON r.id = d.rule_id WHERE d.algebra_id = ? AND d.property_id = ?", key, "all");
 	const premises = useQuery<Premise>(
 		`SELECT a.slug AS algebra, a.symbol, p.slug, p.name, x.status, x.detail FROM derivation_premise d
 		 JOIN algebra a ON a.id = d.premise_algebra_id JOIN property p ON p.id = d.premise_property_id
-		 JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id WHERE d.algebra_id = ? AND d.property_id = ?`, key);
+		 JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id WHERE d.algebra_id = ? AND d.property_id = ?`, key, "all");
 	return (
 		<main>
 			<div className="title">

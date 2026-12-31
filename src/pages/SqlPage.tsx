@@ -15,7 +15,7 @@ export function SqlPage({ initial }: { initial: string | null }) {
 	const [sql, setSql] = useState(initial ?? EXAMPLE);
 	const [result, setResult] = useState<{ columns: string[]; values: Value[][] }>();
 	const [message, setMessage] = useState("");
-	const schema = useQuery<{ sql: string }>("SELECT sql FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE 'sqlite_%'");
+	const schema = useQuery<{ sql: string }>("SELECT sql FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE 'sqlite_%'", [], "all");
 	async function run() {
 		setMessage("Running…");
 		setResult(undefined);
