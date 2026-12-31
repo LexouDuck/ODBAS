@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Controls, useGestures } from "./gestures";
 import type { Kind } from "../model";
-import { plain } from "../notation";
+import { parse, plain, type Part } from "../notation";
 import { label, multiples, round } from "./plane";
 
 // A binary operation on numbers, seen from the side: a and b on the floor, and the result as the
@@ -238,7 +238,15 @@ function draw(canvas: HTMLCanvasElement, scene: Scene, view: View, whole: boolea
 	write("b", [-backA * 1.35, 0, -1], "--ink");
 	ctx.textAlign = "left";
 	ctx.fillStyle = color("--ink");
-	names.forEach((name, i) => ctx.fillText(name, 10, 16 + 19 * i));
+	/** Writes text with its indices and exponents in place, and says where it ends. */
+	const typeset = (parts: Part[], x: number, y: number, size: number): number => parts.reduce((at, part) => {
+		if (typeof part !== "string") return typeset(part.parts, at, y + size * (part.shift === "sub" ? 0.3 : -0.35), size * 0.7);
+		ctx.font = `italic ${size}px ${style.getPropertyValue("--serif")}`;
+		ctx.fillText(part, at, y);
+		return at + ctx.measureText(part).width;
+	}, x);
+	names.forEach((name, i) => typeset(parse(name), 10, 16 + 19 * i, 15));
+	ctx.font = `italic 15px ${style.getPropertyValue("--serif")}`;
 	if (!tone || !limit) return;
 	// which shade is what
 	const bar = 72, left = width - bar - 26, ends = tone.ends ?? [`−${+limit.toPrecision(3)}`, `${+limit.toPrecision(3)}`];
@@ -258,7 +266,7 @@ function draw(canvas: HTMLCanvasElement, scene: Scene, view: View, whole: boolea
 export function Surface({ kind, structure, operation, symbol }: { kind: Kind; structure: string; operation: string; symbol: string }) {
 	const f = FUNCTIONS[operation], numbers = NUMBERS[structure];
 	if (kind !== "binary" || f === undefined || !numbers || (structure === "rat" && ["pow", "root"].includes(operation)) || (operation === "tetration" && !numbers.whole)) return null;
-	const name = plain(operation === "pow" ? "a^{b}" : operation === "root" ? "the b-th root of a" : `a ${symbol} b`);
+	const name = operation === "pow" ? "a^{b}" : operation === "root" ? "the b-th root of a" : `a ${symbol} b`;
 	const reach = operation === "tetration" || operation === "pow" && !numbers.whole ? 3 : numbers.whole && numbers.min >= 0 ? 10 : 6;
 	return <Plot key={`${structure}/${operation}`} f={f} numbers={numbers} name={name} reach={reach} />;
 }
@@ -297,7 +305,7 @@ export function Plot({ f, numbers, name, axes, tone, reach, children }: {
 	return (
 		<figure className="plot">
 			<canvas ref={canvas} role="img" tabIndex={0} {...gestures}
-				aria-label={`${whole ? "Points" : "Surface"} whose height is ${name.replace("height: ", "")}${tone ? `, and whose shade is ${tone.name}` : ""}, for a and b from ${label(scene.from, 1)} to ${label(scene.to, 1)}`} />
+				aria-label={`${whole ? "Points" : "Surface"} whose height is ${plain(name).replace("height: ", "")}${tone ? `, and whose shade is ${tone.name}` : ""}, for a and b from ${label(scene.from, 1)} to ${label(scene.to, 1)}`} />
 			<Controls zoom={zoom} reset={view === start ? undefined : () => setView(start)} verb="turn">{children}</Controls>
 		</figure>
 	);
