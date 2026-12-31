@@ -154,8 +154,9 @@ sub sub, sup sub { font-size: .8em; }
 .plot svg, .plot canvas { display: block; width: 100%; overflow: hidden; border: 1px solid var(--rule); border-radius: 3px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .plot canvas { aspect-ratio: 4 / 3; }
 .plot :active { cursor: grabbing; }
-.plot figcaption { display: flex; align-items: center; gap: .25rem; margin-top: .25rem; font-size: .8125rem; }
-.plot button { min-width: 2rem; padding: .0625rem .5rem; cursor: pointer; }
+.plot figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; margin-top: .25rem; font-size: .8125rem; }
+.plot button, .plot select { min-width: 2rem; padding: .0625rem .5rem; cursor: pointer; }
+.plot select { padding-inline: .125rem; }
 .plot button:disabled { opacity: .4; cursor: default; }
 .plot .hint { margin-left: .5rem; }
 .for-fingers { display: none; }
@@ -169,6 +170,8 @@ sub sub, sup sub { font-size: .8em; }
 .curve .dots { stroke: var(--link); stroke-linecap: round; fill: none; }
 .curve .region { fill: var(--link); opacity: .22; }
 .curve .line.excluded { stroke-width: 1.5; stroke-dasharray: 5 5; }
+.curve .line.dense { stroke-dasharray: 0 4.5; stroke-linecap: round; }
+.curve .line.rough { stroke-width: 1.4; stroke-linecap: round; }
 .curve circle.excluded { fill: var(--page); stroke: var(--link); stroke-width: 2; }
 .curve text.name { font: italic 1rem var(--serif); fill: var(--ink); }
 .lines { display: block; width: 20rem; max-width: 100%; margin: 1rem 0 .5rem; }

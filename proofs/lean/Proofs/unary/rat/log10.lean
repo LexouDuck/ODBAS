@@ -1,0 +1,114 @@
+import Mathlib.Tactic.NormNum
+import Odbas.RealExponentials
+
+/-! (ℚ, log₁₀) -/
+
+namespace unary.rat.log10
+open Odbas
+
+private theorem two : padicValRat 2 10 = 1 := by
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have five : padicValRat 2 (5 : ℕ) = 0 := by
+    rw [padicValRat.of_nat, multiplicity_eq_zero_of_not_dvd (by norm_num)]; rfl
+  rw [show (10 : ℚ) = (2 : ℕ) * (5 : ℕ) by norm_num, padicValRat.mul (by norm_num) (by norm_num), five, padicValRat.self one_lt_two]; rfl
+private theorem e : Exponential (fun x a : ℚ => (10 : ℝ) ^ (x : ℝ) = a) 10 := Exponential.rat (by norm_num) (by norm_num)
+private theorem smooth' : AllSmooth (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.rat_log_smooth (q := 10) (by norm_num) (by norm_num) two
+
+theorem well_defined :
+    PartialUnary.WellDefined (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.wellDefined e
+
+theorem anti_identity :
+    PartialUnary.AntiIdentity (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.antiIdentity e
+
+theorem injective : PartialUnary.Injective (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.injective e
+
+theorem increasing : PartialUnary.Increasing (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.increasing e
+
+theorem strictly_increasing :
+    PartialUnary.StrictlyIncreasing (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.strictlyIncreasing e
+
+theorem identity : ¬ PartialUnary.Identity (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.not_identity e
+
+theorem has_fixed_point :
+    ¬ PartialUnary.HasFixedPoint (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.not_hasFixedPoint e
+
+theorem involutive :
+    ¬ PartialUnary.Involutive (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.not_involutive e
+
+theorem constant : ¬ PartialUnary.Constant (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.not_constant e
+
+theorem idempotent :
+    ¬ PartialUnary.Idempotent (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.not_idempotent e
+
+theorem unipotent : ¬ PartialUnary.Unipotent (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.not_unipotent e
+
+theorem potent : ¬ PartialUnary.Potent (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.not_potent e
+
+theorem surjective :
+    ¬ PartialUnary.Surjective (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  fun h => by obtain ⟨x, h⟩ := h (1 / 2); exact Exponential.not_half (q := 10) (by norm_num) (by norm_num) two x h
+
+theorem decreasing :
+    ¬ PartialUnary.Decreasing (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.not_decreasing e
+
+theorem strictly_decreasing :
+    ¬ PartialUnary.StrictlyDecreasing (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.not_strictlyDecreasing e
+
+theorem periodic : ¬ PartialUnary.Periodic (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.not_periodic e
+
+theorem additive : ¬ PartialUnary.Additive (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.not_additive e
+
+theorem multiplicative :
+    ¬ PartialUnary.Multiplicative (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.not_multiplicative e
+
+theorem subadditive :
+    ¬ PartialUnary.Subadditive (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.not_subadditive e
+
+theorem even : ¬ PartialUnary.Even (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.not_even e
+
+theorem odd : ¬ PartialUnary.Odd (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.not_odd e
+
+theorem closed : ¬ PartialUnary.Closed (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.not_closed e
+
+theorem convex : ¬ PartialUnary.Convex (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.Log.not_convex e
+
+theorem differentiable :
+    PartialUnary.Differentiable (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) := smooth'.1
+
+theorem continuously_differentiable :
+    PartialUnary.ContinuouslyDifferentiable (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  smooth'.2.1
+
+theorem smooth : PartialUnary.Smooth (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  smooth'.2.2.1
+
+theorem analytic : PartialUnary.Analytic (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  smooth'.2.2.2
+
+theorem continuous : PartialUnary.Continuous (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Exponential.rat_log_continuous (q := 10) (by norm_num) (by norm_num)
+
+end unary.rat.log10

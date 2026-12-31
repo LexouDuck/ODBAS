@@ -1,0 +1,128 @@
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.ComplexDeriv
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.Domains
+
+/-! (ℂ, tan) -/
+
+namespace unary.complex.tan
+open Odbas Odbas.Domains
+
+private theorem reach (x : ℝ) : (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) (Real.arctan x : ℝ) x := by
+  refine ⟨?_, by rw [← Complex.ofReal_tan, Real.tan_arctan]⟩
+  rw [← Complex.ofReal_cos]; exact Complex.ofReal_ne_zero.mpr (Real.cos_arctan_pos x).ne'
+private theorem zero : (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) 0 0 := ⟨by simp, Complex.tan_zero⟩
+private theorem one : (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) (Real.pi / 4 : ℝ) 1 := by
+  have := reach 1; rwa [Real.arctan_one, Complex.ofReal_one] at this
+private theorem turn : (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) Real.pi 0 := by
+  refine ⟨by simp, ?_⟩; rw [← Complex.ofReal_tan, Real.tan_pi, Complex.ofReal_zero]
+private theorem no : ¬ Complex.cos (Real.pi / 2 : ℝ) ≠ 0 := by
+  rw [← Complex.ofReal_cos, Real.cos_pi_div_two]; simp
+private theorem regular : Regular (fun a : ℂ => Complex.cos a ≠ 0) Complex.tan :=
+  ⟨fun _ h => Complex.contDiffAt_tan.mpr h⟩
+
+theorem well_defined :
+    PartialUnary.WellDefined (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  wellDefined
+
+theorem closed :
+    ¬ PartialUnary.Closed (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  not_closed no
+
+theorem identity :
+    ¬ PartialUnary.Identity (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  not_identity no
+
+theorem involutive :
+    ¬ PartialUnary.Involutive (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  not_involutive no
+
+theorem has_fixed_point :
+    PartialUnary.HasFixedPoint (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  ⟨0, zero⟩
+
+theorem anti_identity :
+    ¬ PartialUnary.AntiIdentity (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  not_antiIdentity zero
+
+theorem constant :
+    ¬ PartialUnary.Constant (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  not_constant one (b := 0) (by simp)
+
+theorem idempotent :
+    ¬ PartialUnary.Idempotent (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  not_idempotent (reach (Real.pi / 2)) fun h => no h.1
+
+theorem unipotent :
+    ¬ PartialUnary.Unipotent (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  not_unipotent zero zero no
+
+theorem potent :
+    ¬ PartialUnary.Potent (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  not_potent (reach (Real.pi / 2)) no
+
+theorem injective :
+    ¬ PartialUnary.Injective (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  fun h => Complex.ofReal_ne_zero.mpr Real.pi_ne_zero (h _ _ _ turn zero)
+
+theorem surjective :
+    ¬ PartialUnary.Surjective (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  fun h => by
+  -- if sin(z) = i cos(z), then sin²(z) + cos²(z) = 0
+  obtain ⟨z, n, e⟩ := h Complex.I
+  rw [Complex.tan, div_eq_iff n] at e
+  have := Complex.sin_sq_add_cos_sq z
+  rw [e, mul_pow, Complex.I_sq] at this; norm_num at this
+
+theorem even :
+    ¬ PartialUnary.Even (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  not_even one fun h => by
+  have := h.2; rw [Complex.tan_neg, one.2] at this; norm_num at this
+
+theorem odd : PartialUnary.Odd (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  fun a x ⟨h, e⟩ => ⟨by rwa [Complex.cos_neg], by rw [Complex.tan_neg, e]⟩
+
+theorem periodic :
+    PartialUnary.Periodic (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  ⟨Real.pi, Complex.ofReal_ne_zero.mpr Real.pi_ne_zero, fun a x => by
+  simp only [Complex.cos_add_pi, Complex.tan_add_pi, neg_ne_zero]⟩
+
+theorem additive :
+    ¬ PartialUnary.Additive (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  not_additive one one fun h => no (by
+  rw [show Real.pi / 2 = Real.pi / 4 + Real.pi / 4 by ring, Complex.ofReal_add]; exact h.1)
+
+theorem multiplicative :
+    ¬ PartialUnary.Multiplicative (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  not_multiplicative turn (b := (1 / 4 : ℝ)) (value (by
+    rw [← Complex.ofReal_cos]
+    exact Complex.ofReal_ne_zero.mpr (Real.cos_pos_of_mem_Ioo
+      ⟨by linarith [Real.pi_gt_three], by linarith [Real.pi_gt_three]⟩).ne')) fun h => by
+  have := h.2
+  rw [← Complex.ofReal_mul, show Real.pi * (1 / 4) = Real.pi / 4 by ring, one.2, zero_mul] at this
+  exact one_ne_zero this
+
+theorem continuous :
+    PartialUnary.Continuous (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  regular.continuous
+
+theorem differentiable :
+    PartialUnary.Differentiable (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  regular.differentiable
+
+theorem continuously_differentiable :
+    PartialUnary.ContinuouslyDifferentiable (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  regular.continuouslyDifferentiable
+
+theorem smooth :
+    PartialUnary.Smooth (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  regular.smooth
+
+theorem analytic :
+    PartialUnary.Analytic (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  regular.analytic
+
+end unary.complex.tan

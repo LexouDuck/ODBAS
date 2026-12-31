@@ -1,6 +1,8 @@
 import type { Kind } from "../model";
 import { plain } from "../notation";
-import { HEIGHT, Plane, WIDTH, type Seen, type View } from "./plane";
+import { gamma } from "./complex";
+import { HEIGHT, multiples, Plane, WIDTH, type Seen, type View } from "./plane";
+import { STRANGE } from "./strange";
 
 /** ∫ from 0 to x of the bell curve, by Simpson's rule. */
 function erf(x: number): number {
@@ -10,12 +12,41 @@ function erf(x: number): number {
 	return sum * h / 3 * 2 / Math.sqrt(Math.PI);
 }
 
-/** Lanczos approximation. */
-function gamma(x: number): number {
-	if (x < 0.5) return Math.PI / (Math.sin(Math.PI * x) * gamma(1 - x));
-	const c = [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
-	const t = x + 6.5, sum = c.reduce((s, value, i) => s + value / (x + i), 0.99999999999980993);
-	return Math.sqrt(2 * Math.PI) * t ** (x - 0.5) * Math.exp(-t) * sum;
+/** Going down into one of the two halves of the staircase, until it is too small to matter. */
+function cantor(x: number): number {
+	let height = 0;
+	for (let step = 1 / 2; step > 1e-9; step /= 2) {
+		if (x <= 0) return height;
+		if (x >= 1) return height + 2 * step;
+		if (x > 1 / 3) height += step;
+		x = x > 1 / 3 ? 3 * x - 2 : 3 * x;
+	}
+	return height;
+}
+
+function totient(n: number): number {
+	let count = n;
+	for (const p of divisors(n)) if (prime(p)) count = count / p * (p - 1);
+	return count;
+}
+
+function divisors(n: number): number[] {
+	const small = Array.from({ length: Math.floor(Math.sqrt(n)) }, (_, i) => i + 1).filter((d) => n % d === 0);
+	return [...new Set([...small, ...small.map((d) => n / d)])];
+}
+
+const prime = (n: number) => n > 1 && divisors(n).length === 2;
+
+const primes = [2];
+function nthPrime(n: number): number {
+	for (let next = primes.at(-1)! + 1; primes.length < n; next++) if (primes.every((p) => p * p > next || next % p)) primes.push(next);
+	return primes[n - 1];
+}
+
+function fibonacci(n: number): number {
+	let [a, b] = [0, 1];
+	for (let i = 0; i < n && a < Infinity; i++) [a, b] = [b, a + b];
+	return a;
 }
 
 // by the slug of the operation, in data/operations.toml
@@ -27,12 +58,19 @@ const CURVES: Record<string, (x: number) => number> = {
 	abs: Math.abs,
 	sign: Math.sign,
 	inv: (x) => 1 / x,
-	factorial: (n) => gamma(n + 1),
-	gamma,
+	factorial: (n) => gamma([n + 1, 0])[0],
+	gamma: (x) => gamma([x, 0])[0],
+	square: (x) => x ** 2,
+	cube: (x) => x ** 3,
+	"fourth-power": (x) => x ** 4,
 	sqrt: Math.sqrt,
 	cbrt: Math.cbrt,
+	"fourth-root": (x) => Math.sqrt(Math.sqrt(x)),
 	exp: Math.exp,
 	ln: Math.log,
+	exp2: (x) => 2 ** x,
+	log2: Math.log2,
+	log10: Math.log10,
 	erf,
 	floor: Math.floor,
 	ceil: Math.ceil,
@@ -51,7 +89,34 @@ const CURVES: Record<string, (x: number) => number> = {
 	arccot: (x) => Math.PI / 2 - Math.atan(x),
 	arcsec: (x) => Math.acos(1 / x),
 	arccsc: (x) => Math.asin(1 / x),
+	sinh: Math.sinh,
+	cosh: Math.cosh,
+	tanh: Math.tanh,
+	arsinh: Math.asinh,
+	arcosh: Math.acosh,
+	artanh: Math.atanh,
+	flat: (x) => Math.exp(-1 / x ** 2),
+	cantor,
+	totient,
+	"divisor-count": (n) => n ? divisors(n).length : NaN,
+	"nth-prime": nthPrime,
+	fibonacci,
+	collatz: (n) => n % 2 ? 3 * n + 1 : n / 2,
 };
+
+/** Those that are first seen from closer or from further than the others: the pixels that there are to 1. */
+const UNITS: Record<string, number> = { dirichlet: 110, thomae: 110, weierstrass: 64, cantor: 110, totient: 14, "divisor-count": 14, "nth-prime": 14, collatz: 14 };
+
+/** The functions that only have a value for some of the numbers, away from each other. On ℚ, 2ˣ has no
+ *  value between two whole numbers: 2^(1/2) is not a fraction. */
+const POINTS: Record<string, (seen: Seen) => [x: number, y: number][]> = {
+	"rat/exp2": ({ view, left, right }) => wholes(view, left, right).map((n) => [n, 2 ** n]),
+	"rat/log2": ({ view, bottom, top }) => wholes(view, bottom, top).map((n) => [2 ** n, n]),
+	"rat/log10": ({ view, bottom, top }) => wholes(view, bottom, top).map((n) => [10 ** n, n]),
+};
+
+/** From far away, not all of them: there is no more than one every two pixels. */
+const wholes = ({ unit }: View, from: number, to: number) => multiples(Math.max(1, Math.ceil(2 / unit)), from, to);
 
 /** The curve on the picture, going from left to right in small steps, smaller still where it is
  *  steep. A gap that stays as wide however small the step is a jump, so the pen is lifted. */
@@ -75,12 +140,13 @@ function path(f: (x: number) => number, view: View): string {
 
 /** The curve of a function on numbers, or its points on ℕ and ℤ. Nothing for other functions. */
 export function Curve({ kind, structure, operation, name }: { kind: Kind; structure: string; operation: string; name: string }) {
-	const f = CURVES[operation];
-	if (kind !== "unary" || !f || !["nat", "int", "rat", "real"].includes(structure)) return null;
+	const f = CURVES[operation], strange = structure === "real" && STRANGE[operation];
+	if (kind !== "unary" || !(f || strange) || !["nat", "int", "rat", "real"].includes(structure)) return null;
 	const whole = structure === "nat" || structure === "int", from = structure === "nat" ? 0 : undefined;
+	const some = whole ? (seen: Seen) => points(f, seen, from) : POINTS[`${structure}/${operation}`];
 	return (
-		<Plane key={name} title={`Curve: ${plain(name)}`} whole={whole} from={from}>
-			{(seen) => whole ? points(f, seen, from).map(([x, y]) => <circle key={x} cx={seen.px(x)} cy={seen.py(y)} r={Math.min(4, 2 + seen.view.unit / 10)} />)
+		<Plane key={name} title={`Curve: ${plain(name)}`} whole={whole} from={from} unit={UNITS[operation]}>
+			{(seen) => strange ? strange(seen) : some ? some(seen).map(([x, y]) => <circle key={`${x} ${y}`} cx={seen.px(x)} cy={seen.py(y)} r={Math.min(4, 2 + seen.view.unit / 10)} />)
 				: <path className="line" d={path(f, seen.view)} />}
 		</Plane>
 	);

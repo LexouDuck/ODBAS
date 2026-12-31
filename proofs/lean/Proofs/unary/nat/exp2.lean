@@ -1,0 +1,66 @@
+import Odbas.Analysis
+import Odbas.Climbing
+import Odbas.Exponentials
+
+/-! (ℕ, 2^{…}) -/
+
+namespace unary.nat.exp2
+open Odbas Odbas.Climbing
+
+private theorem e : Exponential (fun a x : ℕ => 2 ^ a = x) 2 := Exponential.nat le_rfl
+private theorem climbs : StrictMono (fun a => 2 ^ a : ℕ → ℕ) := fun _ _ => Nat.pow_lt_pow_right one_lt_two
+private theorem above (a : ℕ) : a < 2 ^ a := Nat.lt_two_pow_self
+
+theorem well_defined : Unary.WellDefined (fun a => 2 ^ a : ℕ → ℕ) := fun _ _ h => by rw [h]
+
+theorem closed : Unary.Closed (fun a => 2 ^ a : ℕ → ℕ) := fun _ => ⟨_, rfl⟩
+
+theorem identity : ¬ Unary.Identity (fun a => 2 ^ a : ℕ → ℕ) := fun h => (above 0).ne' (h 0)
+
+theorem involutive : ¬ Unary.Involutive (fun a => 2 ^ a : ℕ → ℕ) :=
+  not_involutive climbs (above 0).ne'
+
+theorem idempotent : ¬ Unary.Idempotent (fun a => 2 ^ a : ℕ → ℕ) :=
+  not_idempotent climbs (above 0).ne'
+
+theorem potent : ¬ Unary.Potent (fun a => 2 ^ a : ℕ → ℕ) := not_potent climbs (above 0).ne'
+
+theorem constant : ¬ Unary.Constant (fun a => 2 ^ a : ℕ → ℕ) := not_constant climbs zero_lt_one
+
+theorem unipotent : ¬ Unary.Unipotent (fun a => 2 ^ a : ℕ → ℕ) := not_unipotent climbs zero_lt_one
+
+theorem injective : Unary.Injective (fun a => 2 ^ a : ℕ → ℕ) := Climbing.injective climbs
+
+theorem increasing : Unary.Increasing (fun a => 2 ^ a : ℕ → ℕ) := Climbing.increasing climbs
+
+theorem strictly_increasing : Unary.StrictlyIncreasing (fun a => 2 ^ a : ℕ → ℕ) :=
+  Climbing.strictlyIncreasing climbs
+
+theorem decreasing : ¬ Unary.Decreasing (fun a => 2 ^ a : ℕ → ℕ) :=
+  not_decreasing climbs zero_lt_one
+
+theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing (fun a => 2 ^ a : ℕ → ℕ) :=
+  not_strictlyDecreasing climbs zero_lt_one
+
+theorem periodic : ¬ Unary.Periodic (fun a => 2 ^ a : ℕ → ℕ) :=
+  fun ⟨p, n, h⟩ => e.not_periodic ⟨p, n, fun a x => by have := h a; dsimp only at this ⊢; rw [this]⟩
+
+theorem anti_identity : Unary.AntiIdentity (fun a => 2 ^ a : ℕ → ℕ) := fun a => (above a).ne'
+
+theorem surjective : ¬ Unary.Surjective (fun a => 2 ^ a : ℕ → ℕ) := e.not_surjective
+
+theorem additive : ¬ Unary.Additive (fun a => 2 ^ a : ℕ → ℕ) :=
+  fun h => e.not_additive (by rintro a b _ _ rfl rfl; exact h a b)
+
+theorem multiplicative : ¬ Unary.Multiplicative (fun a => 2 ^ a : ℕ → ℕ) :=
+  fun h => e.not_multiplicative (by rintro a b _ _ rfl rfl; exact h a b)
+
+theorem subadditive : ¬ Unary.Subadditive (fun a => 2 ^ a : ℕ → ℕ) :=
+  fun h => e.not_subadditive (by rintro a b _ _ rfl rfl; exact ⟨_, rfl, h a b⟩)
+
+theorem has_fixed_point : ¬ Unary.HasFixedPoint (fun a => 2 ^ a : ℕ → ℕ) :=
+  fun ⟨x, h⟩ => e.antiIdentity x h
+
+theorem continuous : Unary.Continuous (fun a => 2 ^ a : ℕ → ℕ) := continuous_of_discreteTopology
+
+end unary.nat.exp2

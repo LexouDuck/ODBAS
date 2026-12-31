@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Odbas.Functions
 import Odbas.NearMisses
+import Proofs.unary.complex.ln
 
 /-! (ℂ, exp) -/
 
@@ -21,6 +22,9 @@ private theorem e_ne_inv : Complex.exp 1 ≠ (Complex.exp 1)⁻¹ := fun h => by
   linarith [Complex.ofReal_injective h]
 
 theorem closed : Odbas.Unary.Closed Complex.exp := fun _ => ⟨_, rfl⟩
+
+theorem has_fixed_point : Odbas.Unary.HasFixedPoint Complex.exp := by
+  obtain ⟨z, h, e⟩ := unary.complex.ln.has_fixed_point; exact ⟨z, by rw [← congrArg Complex.exp e, Complex.exp_log h]⟩
 
 theorem identity : ¬ Odbas.Unary.Identity Complex.exp := fun h => by
   have := congrArg Complex.re (h 0); norm_num at this

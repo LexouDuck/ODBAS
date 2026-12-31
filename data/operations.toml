@@ -304,16 +304,28 @@ name = "Sign"
 description = "1 for a positive number, −1 for a negative one, and 0 for 0. On ℂ, z / |z|, the point of the circle in the same direction."
 wikipedia = "Sign function"
 
-[unary.factorial]
-symbol = "…!"
-name = "Factorial"
-description = "The product of all numbers from 1 to n: how many ways there are to put n objects in order. 0! is 1."
-wikipedia = "Factorial"
+[unary.square]
+symbol = "…²"
+name = "Square"
+description = "A number times itself: the area of a square whose side is that number."
+wikipedia = "Square (algebra)"
+
+[unary.cube]
+symbol = "…³"
+name = "Cube"
+description = "A number times itself, and once more: the volume of a cube whose side is that number."
+wikipedia = "Cube (algebra)"
+
+[unary.fourth-power]
+symbol = "…⁴"
+name = "Fourth power"
+description = "The square of the square."
+wikipedia = "Fourth power"
 
 [unary.sqrt]
 symbol = "²√…"
 name = "Square root"
-description = "The non-negative number whose square is the given one. Negative numbers only have one in ℂ."
+description = "The non-negative number whose square is the given one. Negative numbers have no square root among the real numbers, but they do in ℂ."
 wikipedia = "Square root"
 
 [unary.cbrt]
@@ -321,6 +333,18 @@ symbol = "³√…"
 name = "Cube root"
 description = "The number whose cube is the given one. Every real number has exactly one."
 wikipedia = "Cube root"
+
+[unary.fourth-root]
+symbol = "⁴√…"
+name = "Fourth root"
+description = "The square root of the square root."
+wikipedia = "Fourth root"
+
+[unary.factorial]
+symbol = "…!"
+name = "Factorial"
+description = "The product of all numbers from 1 to n: how many ways there are to put n objects in order. 0! is 1."
+wikipedia = "Factorial"
 
 [unary.gamma]
 symbol = "Γ"
@@ -375,6 +399,26 @@ symbol = "ln"
 name = "Natural logarithm"
 description = "The inverse of the exponential, defined for positive numbers. It turns products into sums: ln(a × b) = ln(a) + ln(b)."
 wikipedia = "Natural logarithm"
+
+[unary.exp2]
+symbol = "2^{…}"
+name = "Power of 2"
+description = "How many there are after doubling a times, starting with 1. It turns sums into products."
+wikipedia = "Power of two"
+
+[unary.log2]
+symbol = "log₂"
+name = "Logarithm in base 2"
+aliases = ["Binary logarithm"]
+description = "The exponent that 2 needs to give a number: log₂(8) = 3. It is how many times the number can be halved until it is 1."
+wikipedia = "Binary logarithm"
+
+[unary.log10]
+symbol = "log₁₀"
+name = "Logarithm in base 10"
+aliases = ["Common logarithm"]
+description = "The exponent that 10 needs to give a number: log₁₀(1000) = 3. It is a little less than the number of digits."
+wikipedia = "Common logarithm"
 
 [unary.erf]
 symbol = "erf"
@@ -441,6 +485,105 @@ description = "The angle between 0 and π with the given secant, for numbers out
 symbol = "arccsc"
 name = "Arccosecant"
 description = "The angle between −π/2 and π/2 with the given cosecant, for numbers outside of ]−1;1[."
+
+[unary.sinh]
+symbol = "sinh"
+name = "Hyperbolic sine"
+description = "(eˣ − e⁻ˣ) / 2: the odd part of the exponential. The point (cosh x, sinh x) is on a hyperbola, as (cos x, sin x) is on a circle."
+wikipedia = "Hyperbolic functions"
+
+[unary.cosh]
+symbol = "cosh"
+name = "Hyperbolic cosine"
+description = "(eˣ + e⁻ˣ) / 2: the even part of the exponential. It is the shape of a hanging chain."
+wikipedia = "Hyperbolic functions"
+
+[unary.tanh]
+symbol = "tanh"
+name = "Hyperbolic tangent"
+description = "sinh / cosh. For a real number, it is always between −1 and 1."
+wikipedia = "Hyperbolic functions"
+
+[unary.arsinh]
+symbol = "arsinh"
+name = "Inverse hyperbolic sine"
+aliases = ["argsh"]
+description = "The number whose hyperbolic sine is the given one: ln(x + √(x² + 1))."
+wikipedia = "Inverse hyperbolic functions"
+
+[unary.arcosh]
+symbol = "arcosh"
+name = "Inverse hyperbolic cosine"
+aliases = ["argch"]
+description = "The number, not under 0, whose hyperbolic cosine is the given one: ln(x + √(x² − 1)). It is defined from 1 onwards."
+wikipedia = "Inverse hyperbolic functions"
+
+[unary.artanh]
+symbol = "artanh"
+name = "Inverse hyperbolic tangent"
+aliases = ["argth"]
+description = "The number whose hyperbolic tangent is the given one: ln((1 + x) / (1 − x)) / 2. It is defined between −1 and 1, both excluded."
+wikipedia = "Inverse hyperbolic functions"
+
+[unary.dirichlet]
+symbol = "1_{ℚ}"
+name = "Dirichlet's function"
+description = "1 for the numbers that are fractions, and 0 for the others. It is not continuous anywhere: next to each number, there are fractions and other numbers."
+wikipedia = "Dirichlet function"
+
+[unary.thomae]
+symbol = "T"
+name = "Thomae's function"
+description = "1/q for a fraction p/q that cannot be simplified, and 0 for the numbers that are not fractions. It is continuous at each number that is not a fraction, and at no fraction."
+wikipedia = "Thomae's function"
+
+[unary.weierstrass]
+symbol = "W"
+name = "Weierstrass's function"
+description = "cos(πx) + cos(13πx)/2 + cos(13²πx)/4 + … It is continuous, and has no slope anywhere: however near one looks, it is as rough."
+wikipedia = "Weierstrass function"
+
+[unary.flat]
+symbol = "e^{−1/…²}"
+name = "Flat function"
+description = "e^{−1/x²}, and 0 at 0. All its derivatives are 0 at 0, as if it was constant there, so that no power series gives its values."
+wikipedia = "Flat function"
+
+[unary.cantor]
+symbol = "c"
+name = "Cantor's staircase"
+description = "0 until 0, and 1 from 1 on. On the middle third between them it is 1/2, and on the thirds at the sides there are two half-size staircases. It goes up without a jump, although it is flat almost everywhere."
+wikipedia = "Cantor function"
+
+[unary.totient]
+symbol = "φ"
+name = "Euler's totient function"
+description = "How many of the numbers from 1 to n have no divisor in common with n, other than 1. φ(ab) = φ(a)φ(b), but only if a and b have none in common either."
+wikipedia = "Euler's totient function"
+
+[unary.divisor-count]
+symbol = "τ"
+name = "Number of divisors"
+description = "How many numbers divide n, from 1 to n itself. It is 2 for the prime numbers."
+wikipedia = "Divisor function"
+
+[unary.nth-prime]
+symbol = "p_{…}"
+name = "n-th prime number"
+description = "2, 3, 5, 7, 11… No simple formula is known for it."
+wikipedia = "Prime number"
+
+[unary.fibonacci]
+symbol = "F"
+name = "Fibonacci numbers"
+description = "0, 1, 1, 2, 3, 5, 8… Each one is the sum of the two before it."
+wikipedia = "Fibonacci sequence"
+
+[unary.collatz]
+symbol = "C"
+name = "Collatz step"
+description = "Half of an even number, and 3n + 1 for an odd one. Whether every number gets to 1 after enough steps is the Collatz conjecture: nobody knows."
+wikipedia = "Collatz conjecture"
 
 [unary.re]
 symbol = "re"
@@ -749,6 +892,13 @@ symbol = "^"
 name = "Exponentiation"
 description = "On whole numbers, repeated multiplication: 2 ^ 3 = 2 × 2 × 2. Contrary to + and ×, the two numbers do not play the same role: 2 ^ 3 is not 3 ^ 2."
 wikipedia = "Exponentiation"
+
+[binary.tetration]
+symbol = "↑↑"
+name = "Tetration"
+aliases = ["Hyper-4", "Power tower"]
+description = "Repeated exponentiation, as ^ is repeated ×: 2 ↑↑ 4 = 2 ^ (2 ^ (2 ^ 2)) = 65536. One starts from the right, as from the left it would only be 2 ^ (2 × 2 × 2)."
+wikipedia = "Tetration"
 
 [binary.root]
 symbol = "√"

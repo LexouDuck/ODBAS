@@ -1,0 +1,106 @@
+import Mathlib.Tactic.NormNum
+import Odbas.RealExponentials
+
+/-! (ℚ, 2^{…}) -/
+
+namespace unary.rat.exp2
+open Odbas
+
+private theorem two : padicValRat 2 2 = 1 := by
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  exact padicValRat.self one_lt_two
+private theorem e : Exponential (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) 2 := Exponential.rat le_rfl (by norm_num)
+private theorem smooth' : AllSmooth (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  Exponential.rat_smooth (q := 2) le_rfl (by norm_num) two
+
+theorem well_defined :
+    PartialUnary.WellDefined (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) := e.wellDefined
+
+theorem anti_identity :
+    PartialUnary.AntiIdentity (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) := e.antiIdentity
+
+theorem injective : PartialUnary.Injective (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  e.injective
+
+theorem increasing : PartialUnary.Increasing (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  e.increasing
+
+theorem strictly_increasing :
+    PartialUnary.StrictlyIncreasing (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  e.strictlyIncreasing
+
+theorem identity : ¬ PartialUnary.Identity (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  e.not_identity
+
+theorem has_fixed_point :
+    ¬ PartialUnary.HasFixedPoint (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  e.not_hasFixedPoint
+
+theorem involutive : ¬ PartialUnary.Involutive (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  e.not_involutive
+
+theorem constant : ¬ PartialUnary.Constant (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  e.not_constant
+
+theorem idempotent : ¬ PartialUnary.Idempotent (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  e.not_idempotent
+
+theorem unipotent : ¬ PartialUnary.Unipotent (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  e.not_unipotent
+
+theorem potent : ¬ PartialUnary.Potent (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  e.not_potent
+
+theorem surjective : ¬ PartialUnary.Surjective (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  e.not_surjective
+
+theorem decreasing : ¬ PartialUnary.Decreasing (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  e.not_decreasing
+
+theorem strictly_decreasing :
+    ¬ PartialUnary.StrictlyDecreasing (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  e.not_strictlyDecreasing
+
+theorem periodic : ¬ PartialUnary.Periodic (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  e.not_periodic
+
+theorem additive : ¬ PartialUnary.Additive (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  e.not_additive
+
+theorem multiplicative :
+    ¬ PartialUnary.Multiplicative (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  e.not_multiplicative
+
+theorem subadditive :
+    ¬ PartialUnary.Subadditive (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  e.not_subadditive
+
+theorem even : ¬ PartialUnary.Even (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) := e.not_even
+
+theorem odd : ¬ PartialUnary.Odd (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) := e.not_odd
+
+theorem closed : ¬ PartialUnary.Closed (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  fun h => by obtain ⟨x, h⟩ := h (1 / 2); exact Exponential.not_half (q := 2) le_rfl (by norm_num) two x h
+
+theorem convex : ¬ PartialUnary.Convex (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  fun h => by
+  obtain ⟨x, h, _⟩ := h _ _ (1 / 2) _ _ e.at_one e.at_zero (by norm_num)
+  exact Exponential.not_half (q := 2) le_rfl (by norm_num) two x (by convert h using 3; norm_num)
+
+theorem differentiable :
+    PartialUnary.Differentiable (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) := smooth'.1
+
+theorem continuously_differentiable :
+    PartialUnary.ContinuouslyDifferentiable (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  smooth'.2.1
+
+theorem smooth : PartialUnary.Smooth (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  smooth'.2.2.1
+
+theorem analytic : PartialUnary.Analytic (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  smooth'.2.2.2
+
+theorem continuous : PartialUnary.Continuous (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  Exponential.rat_continuous (q := 2) le_rfl (by norm_num)
+
+end unary.rat.exp2

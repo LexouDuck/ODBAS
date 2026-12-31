@@ -1,0 +1,80 @@
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Tactic.Ring
+import Odbas.Analysis
+import Odbas.Climbing
+import Odbas.Exponentials
+import Odbas.RealExponentials
+
+/-! (ℝ, 2^{…}) -/
+
+namespace unary.real.exp2
+open Odbas Odbas.Climbing
+
+private theorem e : Exponential (fun a x : ℝ => 2 ^ a = x) 2 := Exponential.real le_rfl
+private theorem climbs : StrictMono (fun a => 2 ^ a : ℝ → ℝ) := fun _ _ => Real.rpow_lt_rpow_of_exponent_lt one_lt_two
+private theorem above (a : ℝ) : a < 2 ^ a := Exponential.lt_rpow le_rfl _
+
+theorem well_defined : Unary.WellDefined (fun a => 2 ^ a : ℝ → ℝ) := fun _ _ h => by rw [h]
+
+theorem closed : Unary.Closed (fun a => 2 ^ a : ℝ → ℝ) := fun _ => ⟨_, rfl⟩
+
+theorem identity : ¬ Unary.Identity (fun a => 2 ^ a : ℝ → ℝ) := fun h => (above 0).ne' (h 0)
+
+theorem involutive : ¬ Unary.Involutive (fun a => 2 ^ a : ℝ → ℝ) :=
+  not_involutive climbs (above 0).ne'
+
+theorem idempotent : ¬ Unary.Idempotent (fun a => 2 ^ a : ℝ → ℝ) :=
+  not_idempotent climbs (above 0).ne'
+
+theorem potent : ¬ Unary.Potent (fun a => 2 ^ a : ℝ → ℝ) := not_potent climbs (above 0).ne'
+
+theorem constant : ¬ Unary.Constant (fun a => 2 ^ a : ℝ → ℝ) := not_constant climbs zero_lt_one
+
+theorem unipotent : ¬ Unary.Unipotent (fun a => 2 ^ a : ℝ → ℝ) := not_unipotent climbs zero_lt_one
+
+theorem injective : Unary.Injective (fun a => 2 ^ a : ℝ → ℝ) := Climbing.injective climbs
+
+theorem increasing : Unary.Increasing (fun a => 2 ^ a : ℝ → ℝ) := Climbing.increasing climbs
+
+theorem strictly_increasing : Unary.StrictlyIncreasing (fun a => 2 ^ a : ℝ → ℝ) :=
+  Climbing.strictlyIncreasing climbs
+
+theorem decreasing : ¬ Unary.Decreasing (fun a => 2 ^ a : ℝ → ℝ) :=
+  not_decreasing climbs zero_lt_one
+
+theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing (fun a => 2 ^ a : ℝ → ℝ) :=
+  not_strictlyDecreasing climbs zero_lt_one
+
+theorem periodic : ¬ Unary.Periodic (fun a => 2 ^ a : ℝ → ℝ) :=
+  fun ⟨p, n, h⟩ => e.not_periodic ⟨p, n, fun a x => by have := h a; dsimp only at this ⊢; rw [this]⟩
+
+theorem even : ¬ Unary.Even (fun a => 2 ^ a : ℝ → ℝ) := not_even climbs
+
+theorem anti_identity : Unary.AntiIdentity (fun a => 2 ^ a : ℝ → ℝ) := fun a => (above a).ne'
+
+theorem surjective : ¬ Unary.Surjective (fun a => 2 ^ a : ℝ → ℝ) := e.not_surjective
+
+theorem additive : ¬ Unary.Additive (fun a => 2 ^ a : ℝ → ℝ) :=
+  fun h => e.not_additive (by rintro a b _ _ rfl rfl; exact h a b)
+
+theorem multiplicative : ¬ Unary.Multiplicative (fun a => 2 ^ a : ℝ → ℝ) :=
+  fun h => e.not_multiplicative (by rintro a b _ _ rfl rfl; exact h a b)
+
+theorem subadditive : ¬ Unary.Subadditive (fun a => 2 ^ a : ℝ → ℝ) :=
+  fun h => e.not_subadditive (by rintro a b _ _ rfl rfl; exact ⟨_, rfl, h a b⟩)
+
+theorem has_fixed_point : ¬ Unary.HasFixedPoint (fun a => 2 ^ a : ℝ → ℝ) :=
+  fun ⟨x, h⟩ => e.antiIdentity x h
+
+theorem odd : ¬ Unary.Odd (fun a => 2 ^ a : ℝ → ℝ) :=
+  fun h => e.not_odd (by rintro a _ rfl; exact h a)
+
+theorem convex : Unary.Convex (fun a => 2 ^ a : ℝ → ℝ) := fun a b t ⟨h, g⟩ => by
+  simpa using (convexOn_rpow_left two_pos).2 (Set.mem_univ a) (Set.mem_univ b) h (sub_nonneg.mpr g) (by ring)
+
+theorem analytic : Unary.Analytic (fun a => 2 ^ a : ℝ → ℝ) := fun a => by
+  have : (fun a => 2 ^ a : ℝ → ℝ) = fun a => Real.exp (Real.log 2 * a) := funext fun a => Real.rpow_def_of_pos two_pos a
+  rw [this]; exact (Real.contDiff_exp.comp (contDiff_const.mul contDiff_id)).contDiffAt.analyticAt
+
+end unary.real.exp2

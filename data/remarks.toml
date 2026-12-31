@@ -200,6 +200,85 @@ anti-identity = "∈ [0, 1["
 potent = "n ≥ 2"
 continuous = "∈ ℤ*"
 
+["unary/real/sin"]
+has-fixed-point = "0"
+periodic = "2π"
+
+["unary/real/cos"]
+has-fixed-point = "0.739…"
+periodic = "2π"
+
+["unary/real/tan"]
+periodic = "π"
+
+["unary/complex/sin"]
+periodic = "2π"
+
+["unary/complex/cos"]
+periodic = "2π"
+
+["unary/complex/tan"]
+periodic = "π"
+surjective = "+i, −i"
+
+["unary/complex/exp"]
+periodic = "2πi"
+
+["unary/real/sinh"]
+has-fixed-point = "0"
+
+["unary/real/tanh"]
+has-fixed-point = "0"
+surjective = "∉ ]−1, 1["
+
+["unary/real/arsinh"]
+has-fixed-point = "0"
+
+["unary/real/artanh"]
+has-fixed-point = "0"
+
+["unary/real/dirichlet"]
+has-fixed-point = "1"
+multiplicative = "√2 × √2 = 2"
+
+["unary/real/thomae"]
+has-fixed-point = "1, 1/2, 1/3…"
+periodic = "1"
+
+["unary/real/weierstrass"]
+has-fixed-point = "2, and others"
+periodic = "2"
+
+["unary/real/flat"]
+has-fixed-point = "0"
+
+["unary/real/cantor"]
+has-fixed-point = "0, 1/2, 1"
+
+["unary/nat/totient"]
+has-fixed-point = "0, 1"
+multiplicative = "a, b with a common divisor"
+
+["unary/nat/divisor-count"]
+has-fixed-point = "1, 2"
+multiplicative = "a, b with a common divisor"
+
+["unary/nat/fibonacci"]
+has-fixed-point = "0, 1, 5"
+
+["unary/nat/collatz"]
+has-fixed-point = "0"
+
+["unary/complex/sinh"]
+periodic = "2πi"
+
+["unary/complex/cosh"]
+periodic = "2πi"
+
+["unary/complex/tanh"]
+periodic = "πi"
+surjective = "+1, −1"
+
 ["binary/bool/const-true"]
 absorbant = "T"
 left-absorbant = "T"
@@ -318,6 +397,10 @@ closed = "some results are only in ℚ"
 right-unital = "1"
 
 ["binary/nat/pow"]
+right-unital = "1"
+left-absorbant = "1"
+
+["binary/nat/tetration"]
 right-unital = "1"
 left-absorbant = "1"
 

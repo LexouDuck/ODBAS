@@ -1,0 +1,79 @@
+import Odbas.HypercomplexExp
+
+/-! (ℍ, ln) -/
+
+namespace unary.quaternion.ln
+open Odbas Odbas.Hypercomplex
+
+private theorem unit : ∃ i : Quaternion ℝ, i * i = -1 :=
+  ⟨(⟨0, 1, 0, 0⟩ : Quaternion ℝ), by ext <;> simp⟩
+
+theorem well_defined :
+    PartialUnary.WellDefined (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Domains.wellDefined
+
+theorem has_fixed_point :
+    PartialUnary.HasFixedPoint (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Log.hasFixedPoint unit
+
+theorem injective :
+    PartialUnary.Injective (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Log.injective unit
+
+theorem closed :
+    ¬ PartialUnary.Closed (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Domains.not_closed Log.no
+
+theorem identity :
+    ¬ PartialUnary.Identity (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Domains.not_identity Log.no
+
+theorem involutive :
+    ¬ PartialUnary.Involutive (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Domains.not_involutive Log.no
+
+theorem anti_identity :
+    ¬ PartialUnary.AntiIdentity (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Log.not_antiIdentity unit
+
+theorem constant :
+    ¬ PartialUnary.Constant (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Log.not_constant unit
+
+theorem idempotent :
+    ¬ PartialUnary.Idempotent (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Log.not_idempotent unit
+
+theorem unipotent :
+    ¬ PartialUnary.Unipotent (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Log.not_unipotent unit
+
+theorem potent :
+    ¬ PartialUnary.Potent (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Log.not_potent unit
+
+theorem even :
+    ¬ PartialUnary.Even (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Log.not_even unit
+
+theorem odd :
+    ¬ PartialUnary.Odd (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Log.not_odd unit
+
+theorem periodic :
+    ¬ PartialUnary.Periodic (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Log.not_periodic unit
+
+theorem additive :
+    ¬ PartialUnary.Additive (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Log.not_additive unit
+
+theorem multiplicative :
+    ¬ PartialUnary.Multiplicative (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Log.not_multiplicative unit
+
+theorem surjective :
+    ¬ PartialUnary.Surjective (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Log.not_surjective unit
+
+end unary.quaternion.ln

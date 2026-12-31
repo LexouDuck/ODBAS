@@ -1,0 +1,72 @@
+import Mathlib.Data.Nat.Totient
+import Mathlib.Tactic.IntervalCases
+import Odbas.Analysis
+
+/-! (ℕ, φ) -/
+
+namespace unary.nat.totient
+open Odbas
+
+theorem well_defined : Unary.WellDefined Nat.totient := fun _ _ h => by rw [h]
+
+theorem closed : Unary.Closed Nat.totient := fun _ => ⟨_, rfl⟩
+
+theorem continuous : Unary.Continuous Nat.totient := continuous_of_discreteTopology
+
+theorem identity : ¬ Unary.Identity Nat.totient := fun h => absurd (h 3) (by decide)
+
+theorem anti_identity : ¬ Unary.AntiIdentity Nat.totient := fun h => absurd (h 0) (by decide)
+
+theorem constant : ¬ Unary.Constant Nat.totient := fun h => absurd (h 1 0) (by decide)
+
+theorem involutive : ¬ Unary.Involutive Nat.totient := fun h => absurd (h 3) (by decide)
+
+theorem idempotent : ¬ Unary.Idempotent Nat.totient := fun h => absurd (h 5) (by decide)
+
+theorem unipotent : ¬ Unary.Unipotent Nat.totient := fun h => absurd (h 5 0) (by decide)
+
+theorem injective : ¬ Unary.Injective Nat.totient := fun h => h 1 2 (by decide) (by decide)
+
+theorem increasing : ¬ Unary.Increasing Nat.totient :=
+  fun h => absurd (h 5 6 (by decide)) (by decide)
+
+theorem decreasing : ¬ Unary.Decreasing Nat.totient :=
+  fun h => absurd (h 2 3 (by decide)) (by decide)
+
+theorem strictly_increasing : ¬ Unary.StrictlyIncreasing Nat.totient :=
+  fun h => absurd (h 5 6 (by decide)) (by decide)
+
+theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing Nat.totient :=
+  fun h => absurd (h 2 3 (by decide)) (by decide)
+
+theorem additive : ¬ Unary.Additive Nat.totient := fun h => absurd (h 1 1) (by decide)
+
+theorem multiplicative : ¬ Unary.Multiplicative Nat.totient := fun h => absurd (h 2 2) (by decide)
+
+theorem subadditive : ¬ Unary.Subadditive Nat.totient := fun h => absurd (h 2 3) (by decide)
+
+theorem has_fixed_point : Unary.HasFixedPoint Nat.totient := ⟨0, rfl⟩
+
+theorem surjective : ¬ Unary.Surjective Nat.totient := fun h => by
+  -- above 2, all the results are even
+  obtain ⟨n, h⟩ := h 3
+  rcases le_or_gt n 2 with l | l
+  · interval_cases n <;> exact absurd h (by decide)
+  · have := Nat.totient_even l; rw [h] at this; exact absurd this (by decide)
+
+theorem periodic : ¬ Unary.Periodic Nat.totient :=
+  fun ⟨p, n, h⟩ => n (Nat.totient_eq_zero.mp (by have := h 0; rwa [zero_add] at this))
+
+theorem potent : ¬ Unary.Potent Nat.totient := fun h => by
+  -- the values of 5 are 4, 2, 1, 1, 1…
+  have : ∀ n, Unary.power Nat.totient 5 (n + 2) ≤ 2 := fun n => by
+    induction n with
+    | zero => decide
+    | succ n ih =>
+      show Nat.totient (Unary.power Nat.totient 5 (n + 2)) ≤ 2
+      generalize Unary.power Nat.totient 5 (n + 2) = x at ih ⊢
+      interval_cases x <;> decide
+  obtain ⟨n, h⟩ := h 5
+  exact absurd (h ▸ this n) (by decide)
+
+end unary.nat.totient

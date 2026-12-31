@@ -1,4 +1,4 @@
-import { useEffect, useRef, type KeyboardEvent, type RefObject } from "react";
+import { useEffect, useRef, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 
 // Moving and zooming a figure, with a mouse, fingers or the keyboard.
 
@@ -77,12 +77,13 @@ export function useGestures(figure: RefObject<Element | null>, handlers: Handler
 	};
 }
 
-export function Controls({ zoom, reset, verb }: { zoom: (factor: number) => void; reset?: () => void; verb: string }) {
+export function Controls({ zoom, reset, verb, children }: { zoom: (factor: number) => void; reset?: () => void; verb: string; children?: ReactNode }) {
 	return (
 		<figcaption>
 			<button type="button" onClick={() => zoom(1.5)} aria-label="Zoom in">+</button>
 			<button type="button" onClick={() => zoom(1 / 1.5)} aria-label="Zoom out">−</button>
 			<button type="button" onClick={reset} disabled={!reset}>Reset</button>
+			{children}
 			<span className="hint for-mouse">Drag to {verb}. Click on it, then scroll, to zoom.</span>
 			<span className="hint for-fingers">Drag to {verb}, pinch to zoom.</span>
 		</figcaption>
