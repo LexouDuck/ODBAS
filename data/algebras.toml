@@ -3277,6 +3277,13 @@ lean = "(fun a b => ⟨|a.1 - b.1|, abs_nonneg _⟩ : {x : ℝ // 0 ≤ x} → {
 ["binary/interval-01/distance"]
 lean = "Odbas.UnitInterval.distance"
 
+# The addition of speeds
+
+["binary/interval-11/add-speeds"]
+partial = true
+lean = "Odbas.Speeds.add"
+note = "Defined for all numbers from −1 to 1 except 1 with −1."
+
 # Operations on any number of elements, given as a list
 
 ["nary/unit/op"]

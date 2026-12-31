@@ -811,3 +811,13 @@ unipotent = "0"
 
 ["binary/complex/distance"]
 unipotent = "0"
+
+["binary/interval-11/add-speeds"]
+unital = "0"
+left-unital = "0"
+right-unital = "0"
+absorbant = "1, -1"
+left-absorbant = "1, -1"
+right-absorbant = "1, -1"
+regular = "-a, or a for 1 and -1"
+uniquely-regular = "-a, or a for 1 and -1"
