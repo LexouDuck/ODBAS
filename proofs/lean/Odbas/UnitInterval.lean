@@ -10,6 +10,7 @@ import Odbas.Absorbing
 import Odbas.Averages
 import Odbas.BoundedLattices
 import Odbas.Distances
+import Odbas.GeometricMeans
 import Odbas.Implications
 
 /-! The interval [0;1], as probabilities, or as the truth values of fuzzy logic: 0 is false, 1 is true,
@@ -57,6 +58,9 @@ noncomputable def harmonicMean (a b : I) : I := ⟨2 * a.1 * b.1 / (a.1 + b.1),
     have := mul_nonneg a.2.1 (sub_nonneg.mpr b.2.2)
     have := mul_nonneg b.2.1 (sub_nonneg.mpr a.2.2)
     linarith) (add_nonneg a.2.1 b.2.1)⟩
+/-- √(ab) -/
+noncomputable def geometricMean (a b : I) : I := ⟨√(a.1 * b.1), Real.sqrt_nonneg _,
+  Real.sqrt_le_one.mpr (mul_le_one₀ a.2.2 b.2.1 b.2.2)⟩
 /-- |a − b| -/
 def distance (a b : I) : I :=
   ⟨|a.1 - b.1|, abs_nonneg _, abs_le.mpr ⟨by linarith [a.2.1, b.2.2], by linarith [a.2.2, b.2.1]⟩⟩
@@ -190,6 +194,8 @@ theorem goguen_not_leftAutodistributive : ¬ Binary.LeftAutodistributive goguen 
 theorem mean_mean : Averages.Mean mean Subtype.val zero one := ⟨Subtype.ext, fun _ _ => rfl, ne⟩
 theorem harmonicMean_harmonic : Averages.Harmonic harmonicMean Subtype.val zero half one :=
   ⟨Subtype.ext, fun _ _ => rfl, fun a => a.2.1, rfl, rfl, rfl⟩
+theorem geometricMean_geometric : GeometricMeans.Geometric geometricMean Subtype.val :=
+  ⟨Subtype.ext, fun _ _ => rfl⟩
 theorem distance_distance : Distances.Distance distance Subtype.val zero :=
   ⟨Subtype.ext, fun _ _ => rfl, fun a => a.2.1, rfl⟩
 theorem half_positive : 0 < half.1 := by norm_num [half]

@@ -843,3 +843,13 @@ injective = "a, -a"
 has-fixed-point = "1, -1/2"
 potent = "1/3"
 injective = "a, -a"
+
+["binary/real-nonneg/mean-geometric"]
+absorbant = "0"
+left-absorbant = "0"
+right-absorbant = "0"
+
+["binary/interval-01/mean-geometric"]
+absorbant = "0"
+left-absorbant = "0"
+right-absorbant = "0"

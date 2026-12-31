@@ -31,6 +31,7 @@ const FUNCTIONS: Record<string, (a: number, b: number) => number> = {
 	"bit-xor": (a, b) => a ^ b,
 	lcm: (a, b) => a && b ? Math.abs(a * b) / gcd(a, b) : 0,
 	mean: (a, b) => (a + b) / 2,
+	"mean-geometric": (a, b) => Math.sqrt(a * b),
 	"mean-harmonic": (a, b) => 2 * a * b / (a + b),
 	distance: (a, b) => Math.abs(a - b),
 	"add-speeds": (a, b) => (a + b) / (1 + a * b),

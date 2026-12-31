@@ -3298,6 +3298,17 @@ lean = "Odbas.SymmetricInterval.complement"
 ["unary/interval-11/double-angle"]
 lean = "Odbas.SymmetricInterval.double"
 
+# The geometric mean
+
+["binary/real-nonneg/mean-geometric"]
+lean = "(fun a b => NNReal.sqrt (a * b) : NNReal → NNReal → NNReal)"
+
+["binary/real-positive/mean-geometric"]
+lean = "(fun a b => ⟨√(a.1 * b.1), Real.sqrt_pos.mpr (mul_pos a.2 b.2)⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x})"
+
+["binary/interval-01/mean-geometric"]
+lean = "Odbas.UnitInterval.geometricMean"
+
 # Operations on any number of elements, given as a list
 
 ["nary/unit/op"]

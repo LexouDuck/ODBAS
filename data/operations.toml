@@ -1075,6 +1075,12 @@ aliases = ["Average", "Midpoint"]
 description = "Halfway between the two: (a + b) / 2. It does not matter in which order four numbers are paired up, but it does matter for three of them: the mean of a with b, and then with c, gives more weight to c."
 wikipedia = "Arithmetic mean"
 
+[binary.mean-geometric]
+symbol = "mean_G"
+name = "Geometric mean"
+description = "√(ab): the side of the square that has the same area as a rectangle whose sides are a and b. What is multiplied by a and then by b grows as much as if it were multiplied by this number twice, so this is how growth rates are averaged. It is the arithmetic mean in disguise, through logarithms, and it is always between the harmonic mean and the arithmetic one."
+wikipedia = "Geometric mean"
+
 [binary.mean-harmonic]
 symbol = "mean_H"
 name = "Harmonic mean"
