@@ -799,6 +799,12 @@ name = "Crazy operation"
 description = "An operation of Malbolge, a programming language that was made to be as hard to use as possible. It is applied to each digit of two numbers in base 3, and its table was chosen not to follow any rule."
 wikipedia = "Malbolge"
 
+[binary.third]
+symbol = "⋆"
+name = "Third card"
+description = "a if both are the same, and the third value if they are different. In the card game SET, a and b need exactly this card to make three that are all alike or all different. It is −(a + b) modulo 3."
+wikipedia = "Set (card game)"
+
 [binary.right]
 symbol = "⊢"
 name = "Right projection"

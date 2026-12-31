@@ -51,5 +51,11 @@ def imp : Trit → Trit → Trit
 abbrev iff (a b : Trit) : Trit := min (imp a b) (imp b a)
 abbrev le (a b : Trit) : Bool := max a b == b
 
+/-- The one that makes three equal or three different digits: −(a + b), modulo 3. -/
+def third : Trit → Trit → Trit
+  | .«0», .«0» | .«1», .«2» | .«2», .«1» => .«0»
+  | .«0», .«2» | .«2», .«0» | .«1», .«1» => .«1»
+  | .«0», .«1» | .«1», .«0» | .«2», .«2» => .«2»
+
 end Trit
 end Odbas
