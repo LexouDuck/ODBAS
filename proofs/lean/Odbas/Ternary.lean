@@ -74,5 +74,8 @@ def mul : Trit → Trit → Trit
   | .«2», .«2» => .«1»
 def sub (a b : Trit) : Trit := add a (mul .«2» b)
 
+/-- One more than the maximum, and 0 after 2. -/
+def webb (a b : Trit) : Trit := cycle (max a b)
+
 end Trit
 end Odbas

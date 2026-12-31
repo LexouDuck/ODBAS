@@ -805,6 +805,12 @@ name = "Third card"
 description = "a if both are the same, and the third value if they are different. In the card game SET, a and b need exactly this card to make three that are all alike or all different. It is −(a + b) modulo 3."
 wikipedia = "Set (card game)"
 
+[binary.webb]
+symbol = "webb"
+name = "Webb's function"
+description = "The next value after the maximum, and the first one after the last. All the operations on these values can be written with this one alone, as with NAND on two values."
+wikipedia = "Functional completeness"
+
 [binary.right]
 symbol = "⊢"
 name = "Right projection"

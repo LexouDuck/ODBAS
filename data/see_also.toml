@@ -231,6 +231,8 @@ operations = [
 	["unary/certain", "unary/possible", "unary/not"],
 	["binary/third", "binary/vs"],
 	["binary/carry", "binary/add"],
+	["binary/webb", "binary/nand", "binary/nor"],
+	["unary/cycle", "binary/webb", "binary/max"],
 	["binary/and", "binary/nand"],
 	["binary/or", "binary/nor"],
 	["binary/nand", "binary/nor"],

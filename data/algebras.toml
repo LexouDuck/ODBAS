@@ -1901,6 +1901,14 @@ operations = ["add", "mul"]
 lean = "Odbas.Trit.add Odbas.Trit.mul"
 note = "The field with three elements, 𝔽₃."
 
+["binary/trit/webb"]
+lean = "Odbas.Trit.webb"
+cayley_table = [
+	"1 2 0",
+	"2 2 0",
+	"0 0 0",
+]
+
 # Functions, most of which are not defined everywhere
 
 ["unary/nat/neg"]
