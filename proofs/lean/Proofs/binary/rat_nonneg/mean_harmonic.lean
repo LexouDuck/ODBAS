@@ -31,39 +31,39 @@ theorem closed : Binary.Closed (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ
   Averages.closed
 
 theorem unital : ¬ Binary.Unital (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_unital
+  harmonic.zeroed.not_unital
 
 theorem left_unital : ¬ Binary.LeftUnital (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_leftUnital
+  harmonic.zeroed.not_leftUnital
 
 theorem right_unital : ¬ Binary.RightUnital (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_rightUnital
+  harmonic.zeroed.not_rightUnital
 
 theorem inversible : ¬ Binary.Inversible (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_inversible
+  harmonic.zeroed.not_inversible
 
 theorem left_inversible :
     ¬ Binary.LeftInversible (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_leftInversible
+  harmonic.zeroed.not_leftInversible
 
 theorem right_inversible :
     ¬ Binary.RightInversible (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_rightInversible
+  harmonic.zeroed.not_rightInversible
 
 theorem weakly_inversible :
     ¬ Binary.WeaklyInversible (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_weaklyInversible
+  harmonic.zeroed.not_weaklyInversible
 
 theorem regular : Binary.Regular (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
   Averages.regular harmonic.average
 
 theorem uniquely_regular :
     Binary.UniquelyRegular (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.uniquelyRegular
+  harmonic.zeroed.uniquelyRegular
 
 theorem left_cancellative :
     ¬ Binary.LeftCancellative (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_leftCancellative
+  harmonic.zeroed.not_leftCancellative
 
 theorem left_cancellative_except :
     Binary.Except.LeftCancellative (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) 0 :=
@@ -71,7 +71,7 @@ theorem left_cancellative_except :
 
 theorem right_cancellative :
     ¬ Binary.RightCancellative (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_rightCancellative
+  harmonic.zeroed.not_rightCancellative
 
 theorem right_cancellative_except :
     Binary.Except.RightCancellative (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) 0 :=
@@ -79,7 +79,7 @@ theorem right_cancellative_except :
   (harmonic.average.commutative a b).trans (k.trans (harmonic.average.commutative c a))
 
 theorem associative : ¬ Binary.Associative (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_associative
+  harmonic.zeroed.not_associative
 
 theorem flexible : Binary.Flexible (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
   Averages.flexible harmonic.average
@@ -88,61 +88,61 @@ theorem commutative : Binary.Commutative (fun a b => 2 * a * b / (a + b) : ℚ�
   Averages.commutative harmonic.average
 
 theorem centerless : ¬ Binary.Centerless (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_centerless
+  harmonic.zeroed.not_centerless
 
 theorem anticommutative :
     ¬ Binary.Anticommutative (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_anticommutative
+  harmonic.zeroed.not_anticommutative
 
 theorem left_anticommutative :
     ¬ Binary.LeftAnticommutative (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_leftAnticommutative
+  harmonic.zeroed.not_leftAnticommutative
 
 theorem right_anticommutative :
     ¬ Binary.RightAnticommutative (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_rightAnticommutative
+  harmonic.zeroed.not_rightAnticommutative
 
 theorem absorbant : Binary.Absorbant (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.absorbant
+  harmonic.zeroed.absorbant
 
 theorem left_absorbant : Binary.LeftAbsorbant (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.leftAbsorbant
+  harmonic.zeroed.leftAbsorbant
 
 theorem right_absorbant :
     Binary.RightAbsorbant (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.rightAbsorbant
+  harmonic.zeroed.rightAbsorbant
 
 theorem idempotent : Binary.Idempotent (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
   Averages.idempotent harmonic.average
 
 theorem conservative : ¬ Binary.Conservative (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_conservative
+  harmonic.zeroed.not_conservative
 
 theorem unipotent : ¬ Binary.Unipotent (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_unipotent
+  harmonic.zeroed.not_unipotent
 
 theorem periodic : ¬ Binary.Periodic (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_periodic
+  harmonic.zeroed.not_periodic
 
 theorem left_zeropotent :
     ¬ Binary.LeftZeropotent (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_leftZeropotent
+  harmonic.zeroed.not_leftZeropotent
 
 theorem right_zeropotent :
     ¬ Binary.RightZeropotent (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_rightZeropotent
+  harmonic.zeroed.not_rightZeropotent
 
 theorem left_unar : ¬ Binary.LeftUnar (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_leftUnar
+  harmonic.zeroed.not_leftUnar
 
 theorem right_unar : ¬ Binary.RightUnar (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_rightUnar
+  harmonic.zeroed.not_rightUnar
 
 theorem left_zero : ¬ Binary.LeftZero (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_leftZero
+  harmonic.zeroed.not_leftZero
 
 theorem right_zero : ¬ Binary.RightZero (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_rightZero
+  harmonic.zeroed.not_rightZero
 
 theorem left_autodistributive :
     Binary.LeftAutodistributive (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
@@ -153,15 +153,15 @@ theorem right_autodistributive :
   Averages.rightAutodistributive harmonic.average
 
 theorem moufang : ¬ Binary.Moufang (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_moufang
+  harmonic.zeroed.not_moufang
 
 theorem left_alternative :
     ¬ Binary.LeftAlternative (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_leftAlternative
+  harmonic.zeroed.not_leftAlternative
 
 theorem right_alternative :
     ¬ Binary.RightAlternative (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_rightAlternative
+  harmonic.zeroed.not_rightAlternative
 
 theorem left_semimedial :
     Binary.LeftSemimedial (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
@@ -179,14 +179,14 @@ theorem jordan_identity :
   Averages.jordanIdentity harmonic.average
 
 theorem central : ¬ Binary.Central (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_central
+  harmonic.zeroed.not_central
 
 theorem left_divisible :
     ¬ Binary.LeftDivisible (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_leftDivisible
+  harmonic.zeroed.not_leftDivisible
 
 theorem right_divisible :
     ¬ Binary.RightDivisible (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
-  harmonic.not_rightDivisible
+  harmonic.zeroed.not_rightDivisible
 
 end binary.rat_nonneg.mean_harmonic

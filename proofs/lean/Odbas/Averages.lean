@@ -137,6 +137,96 @@ theorem not_rightDivisible {a b : S} (h : ∀ x, v x ≠ 2 * v b - v a) : ¬ Rig
 
 end Mean
 
+/-! ### Means that have a zero
+
+On the numbers from 0 up, the harmonic and the geometric mean are 0 as soon as one of the two numbers is.
+What follows does not depend on which of the two it is. -/
+
+structure Zeroed {S : Type*} (f : S → S → S) (zero p q : S) : Prop where
+  average : Average f
+  takes : ∀ a, f zero a = zero
+  cancel : ∀ {a b c}, a ≠ zero → f a b = f a c → b = c
+  one : p ≠ zero
+  half : q ≠ zero
+  two : p ≠ q
+
+namespace Zeroed
+variable {S : Type*} {f : S → S → S} {zero p q : S} (m : Zeroed f zero p q)
+include m
+
+theorem takes' (a : S) : f a zero = zero := (m.average.commutative _ _).trans (m.takes a)
+theorem leftAbsorbant : LeftAbsorbant f := ⟨zero, m.takes⟩
+theorem rightAbsorbant : RightAbsorbant f := ⟨zero, m.takes'⟩
+theorem absorbant : Absorbant f := ⟨zero, fun a => ⟨m.takes' a, m.takes a⟩⟩
+/-- 0 aside, only a has the mean a with a. -/
+theorem strict {a b : S} (h : a ≠ zero) (k : f a b = a) : b = a :=
+  m.cancel h (k.trans (m.average.idempotent a).symm)
+theorem strict' {a b : S} (h : a ≠ zero) (k : f b a = a) : b = a :=
+  m.strict h ((m.average.commutative a b).trans k)
+/-- Two numbers that are not 0 do not have the mean 0. -/
+theorem product {a b : S} (ha : a ≠ zero) (hb : b ≠ zero) : f a b ≠ zero := fun h =>
+  hb (m.cancel ha (h.trans (m.takes' a).symm))
+theorem not_one_sided {e : S} (h : (∀ a, f e a = a) ∨ ∀ a, f a e = a) : False :=
+  m.two <| h.elim (fun h => (m.strict' m.one (h p)).symm.trans (m.strict' m.half (h q)))
+    fun h => (m.strict m.one (h p)).symm.trans (m.strict m.half (h q))
+theorem not_leftUnital : ¬ LeftUnital f := fun ⟨_, h, _⟩ => m.not_one_sided (.inl h)
+theorem not_rightUnital : ¬ RightUnital f := fun ⟨_, h, _⟩ => m.not_one_sided (.inr h)
+theorem no_neutral (e : S) : ¬ Neutral f e := fun h => m.not_one_sided (.inr fun a => (h a).1)
+theorem not_unital : ¬ Unital f := fun ⟨e, h, _⟩ => m.no_neutral e h
+theorem not_inversible : ¬ Inversible f := fun ⟨e, h, _⟩ => m.no_neutral e h
+theorem not_leftInversible : ¬ LeftInversible f := fun ⟨e, h, _⟩ => m.no_neutral e h
+theorem not_rightInversible : ¬ RightInversible f := fun ⟨e, h, _⟩ => m.no_neutral e h
+theorem not_weaklyInversible : ¬ WeaklyInversible f := fun ⟨_, h, _⟩ => m.not_one_sided h
+theorem not_centerless : ¬ Centerless f := fun ⟨e, h, _⟩ => m.no_neutral e h
+theorem not_anticommutative : ¬ Anticommutative f := fun ⟨e, h, _⟩ => m.no_neutral e h
+theorem not_leftAnticommutative : ¬ LeftAnticommutative f := fun ⟨e, h, _⟩ => m.no_neutral e h
+theorem not_rightAnticommutative : ¬ RightAnticommutative f := fun ⟨e, h, _⟩ => m.no_neutral e h
+theorem not_periodic : ¬ Periodic f := fun ⟨e, h, _⟩ => m.no_neutral e h
+theorem uniquelyRegular : UniquelyRegular f := fun a =>
+  ⟨a, by simp only [m.average.idempotent, and_self], fun x ⟨h, k⟩ => by
+    by_cases z : a = zero
+    · subst z; rw [m.takes', m.takes] at k; exact k.symm
+    · exact m.strict z (m.strict' z h)⟩
+theorem not_leftCancellative : ¬ LeftCancellative f := fun h =>
+  m.one.symm (h zero zero p ((m.takes _).trans (m.takes _).symm))
+theorem not_rightCancellative : ¬ RightCancellative f := fun h =>
+  m.one.symm (h zero zero p ((m.takes' _).trans (m.takes' _).symm))
+theorem not_unipotent : ¬ Unipotent f := fun h => m.one.symm <| by
+  have := h zero p; rwa [m.average.idempotent, m.average.idempotent] at this
+theorem not_leftZeropotent : ¬ LeftZeropotent f := fun h => m.one.symm <| by
+  have := h p zero; rwa [m.average.idempotent, m.takes] at this
+theorem not_rightZeropotent : ¬ RightZeropotent f := fun h => m.one.symm <| by
+  have := h p zero; rwa [m.average.idempotent, m.takes'] at this
+theorem not_leftUnar : ¬ LeftUnar f := fun h => m.one.symm <| by
+  have := h p zero p; rwa [m.average.idempotent, m.takes'] at this
+theorem not_rightUnar : ¬ RightUnar f := fun h => m.one.symm <| by
+  have := h p zero p; rwa [m.average.idempotent, m.takes] at this
+theorem not_leftZero : ¬ LeftZero f := fun h => m.one.symm ((m.takes' p).symm.trans (h p zero))
+theorem not_rightZero : ¬ RightZero f := fun h => m.one.symm ((m.takes p).symm.trans (h zero p))
+theorem not_conservative : ¬ Conservative f := fun h =>
+  m.two ((h p q).elim (fun h => (m.strict m.one h).symm) (m.strict' m.half))
+theorem not_leftAlternative : ¬ LeftAlternative f := fun h => m.two <| by
+  have := h p q; rw [m.average.idempotent] at this
+  exact m.strict' m.half (m.cancel m.one this).symm
+theorem not_rightAlternative : ¬ RightAlternative f := fun h => m.not_leftAlternative fun a b => by
+  have := h a b
+  rwa [m.average.commutative _ a, m.average.commutative b a, m.average.commutative b, eq_comm] at this
+theorem not_associative : ¬ Associative f := fun h => m.not_leftAlternative fun a b => h a a b
+theorem not_moufang : ¬ Moufang f := fun h => m.two <| by
+  have := h p q p
+  rw [m.average.idempotent, m.average.commutative q p, m.average.commutative (f (f p q) p) p] at this
+  -- the mean x of p and q is that of x and p, so that x is p
+  have := m.strict (m.product m.one m.half) (m.cancel m.one this).symm
+  exact (m.strict m.one this.symm).symm
+theorem not_central : ¬ Central f := fun h => m.one.symm <| by
+  have := h zero p zero; rwa [m.takes, m.takes] at this
+theorem not_leftDivisible : ¬ LeftDivisible f := fun h => m.one.symm <| by
+  obtain ⟨x, h, _⟩ := h zero p; exact (m.takes' x).symm.trans h
+theorem not_rightDivisible : ¬ RightDivisible f := fun h => m.one.symm <| by
+  obtain ⟨x, h, _⟩ := h zero p; exact (m.takes x).symm.trans h
+
+end Zeroed
+
 /-! ### The harmonic mean of numbers from 0 up
 
 It is 0 as soon as one of the two is. Lean says so of 2 × 0 × 0 / (0 + 0) too, as 0 / 0 is 0 for it: it is
@@ -177,10 +267,6 @@ theorem average : Average f where
     field_simp; ring)
 theorem takes (a : S) : f zero a = zero := m.injective (by rw [m.same, m.zero]; simp)
 theorem takes' (a : S) : f a zero = zero := (m.average.commutative _ _).trans (m.takes a)
-theorem two : zero ≠ one := fun h => by have := congrArg v h; rw [m.zero, m.one] at this; norm_num at this
-theorem leftAbsorbant : LeftAbsorbant f := ⟨zero, m.takes⟩
-theorem rightAbsorbant : RightAbsorbant f := ⟨zero, m.takes'⟩
-theorem absorbant : Absorbant f := ⟨zero, fun a => ⟨m.takes' a, m.takes a⟩⟩
 theorem cancel {a b c : S} (h : a ≠ zero) (k : f a b = f a c) : b = c := m.injective <| by
   have ha : 0 < v a := (m.positive a).lt_of_ne fun e => h (m.injective (e.symm.trans m.zero.symm))
   have hb := m.positive b
@@ -188,69 +274,13 @@ theorem cancel {a b c : S} (h : a ≠ zero) (k : f a b = f a c) : b = c := m.inj
   have := congrArg v k
   rw [m.same, m.same, div_eq_div_iff (by positivity) (by positivity)] at this
   exact mul_left_cancel₀ (mul_ne_zero two_ne_zero (mul_ne_zero ha.ne' ha.ne')) (by linear_combination this)
-/-- As close to 0 as the other one is, it is never the double of the smallest. -/
-theorem not_leftUnital : ¬ LeftUnital f := fun ⟨e, h, _⟩ => by
-  have h1 := m.cancel (a := one) m.two.symm
-    ((m.average.commutative one e).trans ((h one).trans (m.average.idempotent one).symm))
-  have := congrArg v (h half)
-  rw [h1, m.same, m.one, m.half] at this; norm_num at this
-theorem not_rightUnital : ¬ RightUnital f := fun ⟨e, h, _⟩ => m.not_leftUnital
-  ⟨e, fun a => (m.average.commutative e a).trans (h a), fun g k =>
-    m.cancel (a := one) m.two.symm ((m.average.commutative one g).trans ((k one).trans (h one).symm))⟩
-theorem not_one_sided {e : S} (h : (∀ a, f e a = a) ∨ ∀ a, f a e = a) : False := by
-  have h : ∀ a, f a e = a := h.elim (fun h a => (m.average.commutative a e).trans (h a)) id
-  have h1 := m.cancel (a := one) m.two.symm ((h one).trans (m.average.idempotent one).symm)
-  have := congrArg v (h half)
-  rw [h1, m.same, m.one, m.half] at this; norm_num at this
-theorem no_neutral (e : S) : ¬ Neutral f e := fun h => m.not_one_sided (.inr fun a => (h a).1)
-theorem not_unital : ¬ Unital f := fun ⟨e, h, _⟩ => m.no_neutral e h
-theorem not_inversible : ¬ Inversible f := fun ⟨e, h, _⟩ => m.no_neutral e h
-theorem not_leftInversible : ¬ LeftInversible f := fun ⟨e, h, _⟩ => m.no_neutral e h
-theorem not_rightInversible : ¬ RightInversible f := fun ⟨e, h, _⟩ => m.no_neutral e h
-theorem not_weaklyInversible : ¬ WeaklyInversible f := fun ⟨_, h, _⟩ => m.not_one_sided h
-theorem not_centerless : ¬ Centerless f := fun ⟨e, h, _⟩ => m.no_neutral e h
-theorem not_anticommutative : ¬ Anticommutative f := fun ⟨e, h, _⟩ => m.no_neutral e h
-theorem not_leftAnticommutative : ¬ LeftAnticommutative f := fun ⟨e, h, _⟩ => m.no_neutral e h
-theorem not_rightAnticommutative : ¬ RightAnticommutative f := fun ⟨e, h, _⟩ => m.no_neutral e h
-theorem not_periodic : ¬ Periodic f := fun ⟨e, h, _⟩ => m.no_neutral e h
-theorem uniquelyRegular : UniquelyRegular f := fun a =>
-  ⟨a, by simp only [m.average.idempotent, and_self], fun x ⟨h, k⟩ => by
-    by_cases z : a = zero
-    · subst z; rw [m.takes', m.takes] at k; exact k.symm
-    · have := m.cancel z ((m.average.commutative a _).trans (h.trans (m.average.idempotent a).symm))
-      exact m.cancel z (this.trans (m.average.idempotent a).symm)⟩
-theorem not_leftCancellative : ¬ LeftCancellative f := fun h =>
-  m.two (h zero zero one ((m.takes _).trans (m.takes _).symm))
-theorem not_rightCancellative : ¬ RightCancellative f := fun h =>
-  m.two (h zero zero one ((m.takes' _).trans (m.takes' _).symm))
-theorem not_unipotent : ¬ Unipotent f := fun h => m.two <| by
-  have := h zero one; rwa [m.average.idempotent, m.average.idempotent] at this
-theorem not_leftZeropotent : ¬ LeftZeropotent f := fun h => m.two <| by
-  have := h one zero; rwa [m.average.idempotent, m.takes] at this
-theorem not_rightZeropotent : ¬ RightZeropotent f := fun h => m.two <| by
-  have := h one zero; rwa [m.average.idempotent, m.takes'] at this
-theorem not_leftUnar : ¬ LeftUnar f := fun h => m.two <| by
-  have := h one zero one; rwa [m.average.idempotent, m.takes'] at this
-theorem not_rightUnar : ¬ RightUnar f := fun h => m.two <| by
-  have := h one zero one; rwa [m.average.idempotent, m.takes] at this
-theorem not_leftZero : ¬ LeftZero f := fun h => m.two ((m.takes' one).symm.trans (h one zero))
-theorem not_rightZero : ¬ RightZero f := fun h => m.two ((m.takes one).symm.trans (h zero one))
-theorem not_conservative : ¬ Conservative f := fun h => by
-  rcases h one half with h | h <;> have := congrArg v h <;> rw [m.same, m.one, m.half] at this <;>
-    norm_num at this
-theorem not_leftAlternative : ¬ LeftAlternative f := fun h => by
-  have := congrArg v (h one half); simp only [m.same, m.one, m.half] at this; norm_num at this
-theorem not_rightAlternative : ¬ RightAlternative f := fun h => by
-  have := congrArg v (h one half); simp only [m.same, m.one, m.half] at this; norm_num at this
-theorem not_associative : ¬ Associative f := fun h => m.not_leftAlternative fun a b => h a a b
-theorem not_moufang : ¬ Moufang f := fun h => by
-  have := congrArg v (h one one half); simp only [m.same, m.one, m.half] at this; norm_num at this
-theorem not_central : ¬ Central f := fun h => m.two <| by
-  have := h zero one zero; rwa [m.takes, m.takes] at this
-theorem not_leftDivisible : ¬ LeftDivisible f := fun h => m.two <| by
-  obtain ⟨x, h, _⟩ := h zero one; exact (m.takes' x).symm.trans h
-theorem not_rightDivisible : ¬ RightDivisible f := fun h => m.two <| by
-  obtain ⟨x, h, _⟩ := h zero one; exact (m.takes x).symm.trans h
+theorem zeroed : Zeroed f zero one half where
+  average := m.average
+  takes := m.takes
+  cancel := m.cancel
+  one h := by have := congrArg v h; rw [m.zero, m.one] at this; norm_num at this
+  half h := by have := congrArg v h; rw [m.zero, m.half] at this; norm_num at this
+  two h := by have := congrArg v h; rw [m.one, m.half] at this; norm_num at this
 
 end Harmonic
 end Odbas.Averages
