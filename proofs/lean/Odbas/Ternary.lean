@@ -88,5 +88,8 @@ def strongOr : Trit → Trit → Trit
   | a, .«0» => a
   | _, _ => .«2»
 
+/-- The implication of Gödel: true if a is at most b, and b if not. -/
+def godel (a b : Trit) : Trit := if le a b then .«2» else b
+
 end Trit
 end Odbas

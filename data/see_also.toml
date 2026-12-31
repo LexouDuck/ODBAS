@@ -237,6 +237,8 @@ operations = [
 	["binary/and-luk", "binary/imp-luk"],
 	["binary/and-luk", "binary/min"],
 	["binary/or-luk", "binary/max"],
+	["binary/imp-godel", "binary/imp-luk", "binary/imp"],
+	["binary/imp-godel", "binary/min"],
 	["binary/and", "binary/nand"],
 	["binary/or", "binary/nor"],
 	["binary/nand", "binary/nor"],

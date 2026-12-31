@@ -1934,6 +1934,14 @@ note = "Neither one distributes over the other: 1 ⊗ (1 ⊕ 1) is 1, and (1 ⊗
 operations = ["max", "and-luk"]
 lean = "Odbas.Trit.max Odbas.Trit.strongAnd"
 
+["binary/trit/imp-godel"]
+lean = "Odbas.Trit.godel"
+cayley_table = [
+	"2 2 2",
+	"0 2 2",
+	"0 1 2",
+]
+
 # Functions, most of which are not defined everywhere
 
 ["unary/nat/neg"]

@@ -735,6 +735,12 @@ name = "Biconditional of Łukasiewicz"
 description = "True exactly when both are the same, even when they are undecided. The further apart they are, the less true it is."
 wikipedia = "Łukasiewicz logic"
 
+[binary.imp-godel]
+symbol = "⇒_G"
+name = "Implication of Gödel"
+description = "True when a is not truer than b, and b when it is. It goes with the minimum: min(a, b) ≤ c when a ≤ (b ⇒ c), so that it is an implication for intuitionistic logic, without ¬¬p ⇒ p."
+wikipedia = "Intermediate logic"
+
 [binary.and-luk]
 symbol = "⊗_Ł"
 name = "Strong AND of Łukasiewicz"
