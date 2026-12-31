@@ -1,21 +1,29 @@
 import { useId, useRef, useState } from "react";
 import { query } from "../db";
 import { KINDS, type Kind } from "../model";
-import { Aliases, Sym } from "../ui";
+import { Aliases, article, Sym } from "../ui";
 
-interface Entry { type: string; path: string; name: string; symbol: string; slug: string; aliases: string }
+/** `kind` is null for a structure. */
+interface Entry { type: "structure" | "operation" | "property" | "algebra"; kind: Kind | null; path: string; name: string; symbol: string; slug: string; aliases: string }
 
 // Small enough to fetch once, the first time someone uses the box.
 const ENTRIES = `
-	SELECT 'structure' AS type, 'structure/' || slug AS path, name, symbol, slug,
+	SELECT 'structure' AS type, NULL AS kind, 'structure/' || slug AS path, name, symbol, slug,
 		ifnull((SELECT group_concat(value, ', ') FROM alias WHERE structure_id = s.id AND type <> 'parameter'), '') AS aliases FROM structure s
-	UNION ALL SELECT 'operation', 'operation/' || kind || '/' || slug, name, symbol, slug,
+	UNION ALL SELECT 'operation', kind, 'operation/' || kind || '/' || slug, name, symbol, slug,
 		ifnull((SELECT group_concat(value, ', ') FROM alias WHERE operation_id = o.id), '') FROM operation o
-	UNION ALL SELECT kind, 'property/' || kind || '/' || slug, name, '', slug,
+	UNION ALL SELECT 'property', kind, 'property/' || kind || '/' || slug, name, '', slug,
 		ifnull((SELECT group_concat(value, ', ') FROM alias WHERE property_id = p.id), '') FROM property p
-	UNION ALL SELECT 'algebra', 'algebra/' || a.slug,
+	UNION ALL SELECT 'algebra', a.kind, 'algebra/' || a.slug,
 		(SELECT group_concat(o.name, ' and ') FROM algebra_operation ao JOIN operation o ON o.id = ao.operation_id WHERE ao.algebra_id = a.id) || ' on ' || lower(s.name),
 		a.symbol, a.slug, '' FROM algebra a JOIN structure s ON s.id = a.structure_id`;
+
+/** What it is, in words. */
+function typeOf({ type, kind }: Entry): string {
+	if (!kind) return "algebraic structure";
+	const { name, plural } = KINDS[kind];
+	return type === "operation" ? name : type === "property" ? `property of ${plural.toLowerCase()}` : `structure with ${article(name)}`;
+}
 
 const lower = (text: string) => text.toLowerCase();
 const squeezed = (text: string) => lower(text).replace(/[\s(),]/g, "");
@@ -66,7 +74,7 @@ export function Search() {
 				<ul id={list} role="listbox">
 					{results.map((entry, i) => (
 						<li key={entry.path} id={`${list}-${i}`} role="option" aria-selected={i === active} tabIndex={-1} onClick={() => go(entry)}>
-							{entry.symbol && <Sym>{entry.symbol}</Sym>} {entry.name} <Aliases names={entry.aliases} /> <span className="type">{entry.type in KINDS && KINDS[entry.type as Kind].plural}</span>
+							{entry.symbol && <Sym>{entry.symbol}</Sym>} {entry.name} <Aliases names={entry.aliases} /> <span className="type">{typeOf(entry)}</span>
 						</li>
 					))}
 					{results.length === 0 && <li className="none">{entries ? "No match" : "Loading…"}</li>}

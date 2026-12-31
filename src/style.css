@@ -66,9 +66,10 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .search button svg { width: 1.125rem; height: 1.125rem; }
 .search ul { position: absolute; right: 0; z-index: 5; width: min(26rem, 90vw); margin: .25rem 0 0; padding: .25rem 0; list-style: none; background: var(--page); border: 1px solid var(--soft); border-radius: 3px; }
 .search li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5rem; padding: .375rem .75rem; cursor: pointer; }
-.search li .type { margin-left: auto; }
+.search li .type { width: 100%; line-height: 1.25; }
 .search li[aria-selected=true], .search li:not(.none):hover { background: var(--tint); }
-.search .type, .search .none { color: var(--soft); font-size: .875rem; }
+.search .none { color: var(--soft); font-size: .875rem; }
+.search .type { color: var(--soft); font-size: .8125rem; }
 
 .theme { padding: .4375rem; border-color: transparent; color: var(--soft); cursor: pointer; }
 .theme:hover { color: var(--ink); background: var(--tint); }
