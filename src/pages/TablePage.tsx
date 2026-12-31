@@ -1,7 +1,7 @@
-import { useMemo, useRef, type PointerEvent } from "react";
+import { useMemo, useRef, type MouseEvent, type PointerEvent } from "react";
 import { useQuery } from "../db";
 import { ALIASES, KINDS, STATUS, STATUSES, type Evidence, type Kind, type Status } from "../model";
-import { href } from "../router";
+import { href, replace } from "../router";
 import { algebraHref, Aliases, Loading, Mark, Missing, PropertyLink, spoken, Sym } from "../ui";
 import { plain } from "../notation";
 
@@ -59,6 +59,22 @@ export function Legend() {
 	);
 }
 
+/** What a cell can say: with "none", that there is no proof yet. */
+type Answer = Status | "none";
+const ANSWERS: Answer[] = [...STATUSES, "none"];
+const nameOf = (answer: Answer) => answer === "none" ? "not proved yet" : STATUS[answer].name;
+
+/** At the start of a row: which answer the columns must have there. Each click goes to the next one. */
+function RowFilter({ name, answer, go }: { name: string; answer?: Answer; go: (back: boolean) => void }) {
+	const says = answer ? `${name}: ${nameOf(answer)}. Click for the next answer` : `Keep the columns with a given answer for “${name}”`;
+	return (
+		<button type="button" className="row-filter" aria-pressed={!!answer} aria-label={says} title={says} onClick={(event: MouseEvent) => go(event.shiftKey)}>
+			{answer ? <Mark status={answer === "none" ? null : answer} /> : <Funnel />}
+		</button>
+	);
+}
+const Funnel = () => <svg className="funnel" viewBox="0 0 16 16" aria-hidden><path d="M2.5 3.5h11L9.5 8.5v4l-3-1.5v-2.5z" /></svg>;
+
 /** One line of filters. What has no column among the other filters' choices is dimmed. */
 function Chips({ label, choices, chosen, available, known, link }: {
 	label: string;
@@ -91,13 +107,15 @@ interface Filters {
 	/** Slugs, with commas in between. */
 	structures?: string | null;
 	operations?: string | null;
+	/** Slugs of properties, each with the answer that is asked for: "associative.holds,commutative.fails". */
+	answers?: string | null;
 }
 
 export function TablePage(props: { kind: Kind } & Filters) {
 	return <main className="full"><Table {...props} /></main>;
 }
 
-function Table({ kind, structures: ofStructures, operations: ofOperations }: { kind: Kind } & Filters) {
+function Table({ kind, structures: ofStructures, operations: ofOperations, answers: ofProperties }: { kind: Kind } & Filters) {
 	// partial magma holds of everything, so an algebra with a single known property has none
 	const columns = useQuery<Column>(
 		`SELECT a.id, a.slug, s.slug AS structure, s.symbol AS structure_symbol, s.name AS structure_name,
@@ -125,27 +143,47 @@ function Table({ kind, structures: ofStructures, operations: ofOperations }: { k
 	if (!columns || !rows || !cells) return <><KindTabs page="table" kind={kind} /><Loading /></>;
 
 	const listed = (slugs?: string | null) => new Set(slugs?.split(",").filter(Boolean));
-	const chosen = { structures: listed(ofStructures), operations: listed(ofOperations) };
-	const link = (next: Partial<typeof chosen>) => {
-		const { structures, operations } = { ...chosen, ...next };
-		return href(`table/${kind}`, { ...structures.size && { on: [...structures].join() }, ...operations.size && { op: [...operations].join() } });
+	const ids = new Map(rows.map((r) => [r.slug, r.id]));
+	const chosen = {
+		structures: listed(ofStructures),
+		operations: listed(ofOperations),
+		answers: new Map([...listed(ofProperties)].map((x) => x.split(".") as [string, Answer]).filter(([slug, answer]) => ids.has(slug) && ANSWERS.includes(answer))),
 	};
+	const address = (next: Partial<typeof chosen>): [string, Record<string, string>] => {
+		const { structures, operations, answers } = { ...chosen, ...next };
+		return [`table/${kind}`, { on: [...structures].join(), op: [...operations].join(), with: [...answers].map((x) => x.join(".")).join() }];
+	};
+	const link = (next: Partial<typeof chosen>) => href(...address(next));
+	const answerOf = (c: Column, property: string): Answer => lookup.get(c.id * 10000 + ids.get(property)!)?.status ?? "none";
+	/** Whether a column has the answers that are asked for, apart from one of the rows. */
+	const answersWell = (c: Column, apart?: string) => [...chosen.answers].every(([slug, answer]) => slug === apart || answerOf(c, slug) === answer);
 	const operationOf = (c: Column) => c.slug.split("/")[2]; // "add", or "add-mul" for a pair
 	const structures = [...new Map(columns.map((c) => [c.structure, { slug: c.structure, symbol: c.structure_symbol, name: c.structure_name }])).values()];
 	const operations = [...new Map(columns.map((c) => [operationOf(c), { slug: operationOf(c), symbol: c.signs, name: c.names }])).values()];
-	// each line of filters depends on what is chosen in the other one
-	const onStructures = columns.filter((c) => !chosen.structures.size || chosen.structures.has(c.structure));
-	const withOperations = columns.filter((c) => !chosen.operations.size || chosen.operations.has(operationOf(c)));
+	// each line of filters depends on what is chosen in the others
+	const matching = columns.filter((c) => answersWell(c));
+	const onStructures = matching.filter((c) => !chosen.structures.size || chosen.structures.has(c.structure));
+	const withOperations = matching.filter((c) => !chosen.operations.size || chosen.operations.has(operationOf(c)));
 	const slugs = (among: Column[], slug: (c: Column) => string) => ({
 		available: new Set(among.map(slug)),
 		known: new Set(among.filter((c) => c.known > 1).map(slug)),
 	});
 	const filtered = chosen.structures.size + chosen.operations.size > 0;
-	const shown = onStructures.filter((c) => withOperations.includes(c) && (filtered || c.known > 1));
+	const before = columns.filter((c) => (!chosen.structures.size || chosen.structures.has(c.structure)) && (!chosen.operations.size || chosen.operations.has(operationOf(c))) && (filtered || c.known > 1));
+	const shown = before.filter((c) => answersWell(c));
 	const groups = structures.map((s) => ({ ...s, size: shown.filter((c) => c.structure === s.slug).length })).filter((g) => g.size);
-	const usedRows = rows.filter((r) => filtered || shown.some((c) => lookup.has(c.id * 10000 + r.id)));
+	// all of them stay in place when one of them is used as a filter
+	const usedRows = rows.filter((r) => filtered || before.some((c) => lookup.has(c.id * 10000 + r.id)));
 	// "group", "monoid"… close the list: a line sets them apart from the properties they are made of
 	const firstNamed = usedRows.findLastIndex((r) => !r.composite) + 1;
+	const next = (property: string, back: boolean) => {
+		const found = new Set(before.filter((c) => answersWell(c, property)).map((c) => answerOf(c, property)));
+		const steps = [undefined, ...ANSWERS.filter((a) => found.has(a))];
+		const step = steps.at((steps.indexOf(chosen.answers.get(property)) + (back ? -1 : 1)) % steps.length);
+		const answers = new Map(chosen.answers);
+		if (step) answers.set(property, step); else answers.delete(property);
+		replace(...address({ answers }));
+	};
 	const starts = new Set(groups.map((g) => shown.find((c) => c.structure === g.slug)!.id));
 
 	return (
@@ -156,13 +194,16 @@ function Table({ kind, structures: ofStructures, operations: ofOperations }: { k
 				<Chips label="Operations" choices={operations} chosen={chosen.operations} {...slugs(onStructures, operationOf)} link={(operations) => link({ operations })} />
 				<Legend />
 			</div>
-			{shown.length === 0 && <p>None of these operations are on these structures. <a href={link({ structures: new Set(), operations: new Set() })}>Show all</a></p>}
+			{shown.length === 0 && <p>Nothing goes with all these filters. <a href={href(`table/${kind}`)}>Show all</a></p>}
 			<div className="matrix" tabIndex={0} role="region" aria-label="Properties by algebra">
 				<style ref={column} />
 				<table onPointerOver={highlight} onPointerLeave={highlight}>
 					<thead>
 						<tr>
-							<th rowSpan={2} className="corner" />
+							<th rowSpan={2} className="corner">
+								{shown.length} {shown.length === 1 ? "column" : "columns"}
+								{chosen.answers.size > 0 && <a href={link({ answers: new Map() })}>Clear the filters of the rows</a>}
+							</th>
 							{groups.map((g) => (
 								<th key={g.slug} colSpan={g.size} scope="colgroup" className="start">
 									<a href={href(`structure/${g.slug}`)} title={g.name}><Sym>{g.symbol}</Sym></a>
@@ -180,7 +221,7 @@ function Table({ kind, structures: ofStructures, operations: ofOperations }: { k
 					<tbody>
 						{usedRows.map((r, i) => (
 							<tr key={r.id} className={i === firstNamed && i > 0 ? "first-named" : ""}>
-								<th scope="row"><PropertyLink kind={kind} slug={r.slug} name={r.name} title={spoken(r)} /> <Aliases names={r.aliases} /></th>
+								<th scope="row"><RowFilter name={r.name} answer={chosen.answers.get(r.slug)} go={(back) => next(r.slug, back)} /><PropertyLink kind={kind} slug={r.slug} name={r.name} title={spoken(r)} /> <Aliases names={r.aliases} /></th>
 								{shown.map((c) => {
 									const cell = lookup.get(c.id * 10000 + r.id);
 									return (
