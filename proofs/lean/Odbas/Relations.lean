@@ -1,5 +1,6 @@
 import Mathlib.Order.Defs.LinearOrder
 import Mathlib.Data.Fintype.EquivFin
+import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Algebra.Module.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Module.Torsion.Field
@@ -16,101 +17,102 @@ namespace Odbas.Relations
 open Endorelation
 variable {S : Type*}
 
-/-! ### = and ≠ -/
+/-! ### = and ≠
 
-section
-variable [Infinite S]
-theorem other (a b : S) : ∃ x, a ≠ x ∧ b ≠ x := by
-  classical
-  obtain ⟨x, h⟩ := Infinite.exists_notMem_finset ({a, b} : Finset S)
-  simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at h
-  exact ⟨x, Ne.symm h.1, Ne.symm h.2⟩
-theorem two (S : Type*) [Infinite S] : ∃ a b : S, a ≠ b := by
-  obtain ⟨x, h, _⟩ := other (S := S) (Infinite.natEmbedding S 0) (Infinite.natEmbedding S 0); exact ⟨_, x, h⟩
-theorem three (S : Type*) [Infinite S] : ∃ a b c : S, a ≠ b ∧ a ≠ c ∧ b ≠ c := by
-  obtain ⟨a, b, h⟩ := two S
-  obtain ⟨c, k, l⟩ := other a b; exact ⟨a, b, c, h, k, l⟩
+What holds depends on how many elements there are: one, two, more, or endlessly many. -/
+
+/-- There are at least three elements. -/
+class Three (S : Type*) : Prop where
+  out : ∃ a b c : S, a ≠ b ∧ a ≠ c ∧ b ≠ c
+
+theorem two (S : Type*) [Nontrivial S] : ∃ a b : S, a ≠ b := exists_pair_ne S
+theorem three (S : Type*) [Three S] : ∃ a b c : S, a ≠ b ∧ a ≠ c ∧ b ≠ c := Three.out
+instance (S : Type*) [Three S] : Nontrivial S := (three S).elim fun a ⟨b, _, h, _⟩ => ⟨a, b, h⟩
+theorem other [Three S] (a b : S) : ∃ x, a ≠ x ∧ b ≠ x := by
+  obtain ⟨x, y, z, h, k, l⟩ := three S
+  by_contra n
+  simp only [not_exists, not_and_or, not_not] at n
+  have := n x; have := n y; have := n z; grind
+instance (S : Type*) [Infinite S] : Three S where
+  out := ⟨_, _, _, (Infinite.natEmbedding S).injective.ne (show 0 ≠ 1 by decide),
+    (Infinite.natEmbedding S).injective.ne (show 0 ≠ 2 by decide), (Infinite.natEmbedding S).injective.ne (show 1 ≠ 2 by decide)⟩
 
 namespace Eq
-theorem not_universal : ¬ Universal (· = · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ => n (h a b)
-theorem not_empty : ¬ Empty (· = · : S → S → Prop) := fun h => (two S).elim fun a _ => h a a rfl
 theorem identity : Identity (· = · : S → S → Prop) := fun _ _ => Iff.rfl
-theorem not_anti_identity : ¬ AntiIdentity (· = · : S → S → Prop) := fun h => (two S).elim fun a _ => (h a a).mp rfl rfl
 theorem reflexive : Endorelation.Reflexive (· = · : S → S → Prop) := fun _ => rfl
-theorem not_anti_reflexive : ¬ AntiReflexive (· = · : S → S → Prop) := fun h => (two S).elim fun a _ => h a rfl
 theorem coreflexive : Coreflexive (· = · : S → S → Prop) := fun _ _ h => h
-theorem not_anti_coreflexive : ¬ AntiCoreflexive (· = · : S → S → Prop) := fun h => (two S).elim fun a _ => h a a rfl rfl
 theorem left_quasi_reflexive : LeftQuasiReflexive (· = · : S → S → Prop) := fun _ _ _ => rfl
 theorem right_quasi_reflexive : RightQuasiReflexive (· = · : S → S → Prop) := fun _ _ _ => rfl
 theorem symmetric : Endorelation.Symmetric (· = · : S → S → Prop) := fun _ _ h => h.symm
-theorem not_asymmetric : ¬ Endorelation.Asymmetric (· = · : S → S → Prop) := fun h => (two S).elim fun a _ => h a a rfl rfl
 theorem anti_symmetric : AntiSymmetric (· = · : S → S → Prop) := fun _ _ h _ => h
-theorem not_anti_asymmetric : ¬ AntiAsymmetric (· = · : S → S → Prop) := fun h => (two S).elim fun a _ => h a a rfl rfl rfl
 theorem transitive : Endorelation.Transitive (· = · : S → S → Prop) := fun _ _ _ h k => h.trans k
-theorem not_anti_transitive : ¬ AntiTransitive (· = · : S → S → Prop) := fun h => (two S).elim fun a _ => h a a a rfl rfl rfl
-theorem not_cotransitive : ¬ Cotransitive (· = · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ =>
-  (h a b a rfl).elim n (Ne.symm n)
 theorem quasi_transitive : QuasiTransitive (· = · : S → S → Prop) := fun _ _ _ h _ n _ => absurd h.symm n
-theorem not_transitivity_of_incomparability : ¬ TransitivityOfIncomparability (· = · : S → S → Prop) :=
-  fun h => (two S).elim fun a ⟨b, n⟩ => (h a b a ⟨n, n.symm⟩ ⟨n.symm, n⟩).1 rfl
-theorem not_well_founded : ¬ Endorelation.WellFounded (· = · : S → S → Prop) := fun h => (two S).elim fun a _ =>
-  (h (fun _ => True) ⟨a, trivial⟩).elim fun m k => k.2 m trivial rfl
 theorem left_total : LeftTotal (· = · : S → S → Prop) := fun a => ⟨a, rfl⟩
 theorem right_total : RightTotal (· = · : S → S → Prop) := fun a => ⟨a, rfl⟩
 theorem left_unique : LeftUnique (· = · : S → S → Prop) := fun _ _ _ h k => h.trans k.symm
 theorem right_unique : RightUnique (· = · : S → S → Prop) := fun _ _ _ h k => h.symm.trans k
 theorem left_euclidean : LeftEuclidean (· = · : S → S → Prop) := fun _ _ _ h k => h.trans k.symm
 theorem right_euclidean : RightEuclidean (· = · : S → S → Prop) := fun _ _ _ h k => h.symm.trans k
+theorem difunctional : Difunctional (· = · : S → S → Prop) := fun _ _ _ _ h k l => (h.trans k.symm).trans l
+theorem dense : Endorelation.Dense (· = · : S → S → Prop) := fun a _ h => ⟨a, rfl, h⟩
+/-- An endless sequence with finitely many values has the same one twice. -/
+theorem has_increasing_pair [Finite S] : HasIncreasingPair (· = · : S → S → Prop) := fun x => by
+  obtain ⟨i, j, n, e⟩ := Finite.exists_ne_map_eq_of_infinite x
+  rcases Nat.lt_or_gt_of_ne n with l | l
+  exacts [⟨i, j, l, e⟩, ⟨j, i, l, e.symm⟩]
+theorem not_has_increasing_pair [Infinite S] : ¬ HasIncreasingPair (· = · : S → S → Prop) := fun h => by
+  obtain ⟨i, j, l, e⟩ := h (Infinite.natEmbedding S)
+  exact l.ne ((Infinite.natEmbedding S).injective e)
+
+section
+variable [Nonempty S]
+theorem not_empty : ¬ Empty (· = · : S → S → Prop) := fun h => ‹Nonempty S›.elim fun a => h a a rfl
+theorem not_anti_identity : ¬ AntiIdentity (· = · : S → S → Prop) := fun h => ‹Nonempty S›.elim fun a => (h a a).mp rfl rfl
+theorem not_anti_reflexive : ¬ AntiReflexive (· = · : S → S → Prop) := fun h => ‹Nonempty S›.elim fun a => h a rfl
+theorem not_anti_coreflexive : ¬ AntiCoreflexive (· = · : S → S → Prop) := fun h => ‹Nonempty S›.elim fun a => h a a rfl rfl
+theorem not_asymmetric : ¬ Endorelation.Asymmetric (· = · : S → S → Prop) := fun h => ‹Nonempty S›.elim fun a => h a a rfl rfl
+theorem not_anti_asymmetric : ¬ AntiAsymmetric (· = · : S → S → Prop) := fun h => ‹Nonempty S›.elim fun a => h a a rfl rfl rfl
+theorem not_anti_transitive : ¬ AntiTransitive (· = · : S → S → Prop) := fun h => ‹Nonempty S›.elim fun a => h a a a rfl rfl rfl
+theorem not_well_founded : ¬ Endorelation.WellFounded (· = · : S → S → Prop) := fun h => ‹Nonempty S›.elim fun a =>
+  (h (fun _ => True) ⟨a, trivial⟩).elim fun m k => k.2 m trivial rfl
+theorem not_incomparable : ¬ Incomparable (· = · : S → S → Prop) := fun h => ‹Nonempty S›.elim fun a => h a a (.inl rfl)
+theorem not_trichotomous : ¬ Trichotomous (· = · : S → S → Prop) := fun h => ‹Nonempty S›.elim fun a => by
+  rcases h a a with k | k | k <;> tauto
+end
+section
+variable [Nontrivial S]
+theorem not_universal : ¬ Universal (· = · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ => n (h a b)
+theorem not_cotransitive : ¬ Cotransitive (· = · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ =>
+  (h a b a rfl).elim n (Ne.symm n)
+theorem not_transitivity_of_incomparability : ¬ TransitivityOfIncomparability (· = · : S → S → Prop) :=
+  fun h => (two S).elim fun a ⟨b, n⟩ => (h a b a ⟨n, n.symm⟩ ⟨n.symm, n⟩).1 rfl
 theorem not_downward_directed : ¬ DownwardDirected (· = · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ =>
   (h a b).elim fun _ k => n (k.1.symm.trans k.2)
 theorem not_upward_directed : ¬ UpwardDirected (· = · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ =>
   (h a b).elim fun _ k => n (k.1.trans k.2.symm)
-theorem difunctional : Difunctional (· = · : S → S → Prop) := fun _ _ _ _ h k l => (h.trans k.symm).trans l
-theorem dense : Endorelation.Dense (· = · : S → S → Prop) := fun a _ h => ⟨a, rfl, h⟩
 theorem not_complete : ¬ Complete (· = · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ =>
   (h a b n).elim n (Ne.symm n)
 theorem not_comparable : ¬ Comparable (· = · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ =>
   (h a b).elim n (Ne.symm n)
-theorem not_incomparable : ¬ Incomparable (· = · : S → S → Prop) := fun h => (two S).elim fun a _ => h a a (.inl rfl)
-theorem not_trichotomous : ¬ Trichotomous (· = · : S → S → Prop) := fun h => (two S).elim fun a _ => by
-  rcases h a a with k | k | k <;> tauto
 theorem not_ferrers : ¬ Ferrers (· = · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ =>
   (h a a b b rfl rfl).elim n (Ne.symm n)
 theorem not_semitransitive : ¬ Semitransitive (· = · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ =>
   (h a a a b rfl rfl).elim n (Ne.symm n)
-theorem not_has_increasing_pair : ¬ HasIncreasingPair (· = · : S → S → Prop) := fun h => by
-  obtain ⟨i, j, l, e⟩ := h (Infinite.natEmbedding S)
-  exact l.ne ((Infinite.natEmbedding S).injective e)
 theorem not_has_least : ¬ HasLeast (· = · : S → S → Prop) := fun ⟨_, h⟩ => (two S).elim fun a ⟨b, n⟩ =>
   n ((h a).symm.trans (h b))
 theorem not_has_greatest : ¬ HasGreatest (· = · : S → S → Prop) := fun ⟨_, h⟩ => (two S).elim fun a ⟨b, n⟩ =>
   n ((h a).trans (h b).symm)
 theorem not_subsets_have_least : ¬ SubsetsHaveLeast (· = · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ =>
   (h (fun _ => True) ⟨a, trivial⟩).elim fun _ k => n ((k.2 a trivial).symm.trans (k.2 b trivial))
+end
 end Eq
 
 namespace Ne
-theorem not_universal : ¬ Universal (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a _ => h a a rfl
-theorem not_empty : ¬ Empty (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ => h a b n
-theorem not_identity : ¬ Identity (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a _ => (h a a).mpr rfl rfl
 theorem anti_identity : AntiIdentity (· ≠ · : S → S → Prop) := fun _ _ => Iff.rfl
-theorem not_reflexive : ¬ Endorelation.Reflexive (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a _ => h a rfl
 theorem anti_reflexive : AntiReflexive (· ≠ · : S → S → Prop) := fun _ h => h rfl
-theorem not_coreflexive : ¬ Coreflexive (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ => n (h a b n)
 theorem anti_coreflexive : AntiCoreflexive (· ≠ · : S → S → Prop) := fun _ _ h => h
-theorem not_left_quasi_reflexive : ¬ LeftQuasiReflexive (· ≠ · : S → S → Prop) := fun h =>
-  (two S).elim fun a ⟨b, n⟩ => h a b n rfl
-theorem not_right_quasi_reflexive : ¬ RightQuasiReflexive (· ≠ · : S → S → Prop) := fun h =>
-  (two S).elim fun a ⟨b, n⟩ => h a b n rfl
 theorem symmetric : Endorelation.Symmetric (· ≠ · : S → S → Prop) := fun _ _ h => h.symm
-theorem not_asymmetric : ¬ Endorelation.Asymmetric (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ => h a b n n.symm
-theorem not_anti_symmetric : ¬ AntiSymmetric (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ =>
-  n (h a b n n.symm)
 theorem anti_asymmetric : AntiAsymmetric (· ≠ · : S → S → Prop) := fun _ _ h _ => h
-theorem not_transitive : ¬ Endorelation.Transitive (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ =>
-  h a b a n n.symm rfl
-theorem not_anti_transitive : ¬ AntiTransitive (· ≠ · : S → S → Prop) := fun h =>
-  (three S).elim fun a ⟨b, c, k, l, m⟩ => h a b c k m l
 theorem cotransitive : Cotransitive (· ≠ · : S → S → Prop) := fun a b c h => by
   by_cases k : a = b
   · exact .inr (k ▸ h)
@@ -118,27 +120,43 @@ theorem cotransitive : Cotransitive (· ≠ · : S → S → Prop) := fun a b c 
 theorem quasi_transitive : QuasiTransitive (· ≠ · : S → S → Prop) := fun _ _ _ h _ n _ => absurd h.symm n
 theorem transitivity_of_incomparability : TransitivityOfIncomparability (· ≠ · : S → S → Prop) := fun a b c h k => by
   obtain rfl := not_not.mp h.1; exact k
+theorem complete : Complete (· ≠ · : S → S → Prop) := fun _ _ h => .inl h
+
+section
+variable [Nonempty S]
+theorem not_identity : ¬ Identity (· ≠ · : S → S → Prop) := fun h => ‹Nonempty S›.elim fun a => (h a a).mpr rfl rfl
+theorem not_universal : ¬ Universal (· ≠ · : S → S → Prop) := fun h => ‹Nonempty S›.elim fun a => h a a rfl
+theorem not_reflexive : ¬ Endorelation.Reflexive (· ≠ · : S → S → Prop) := fun h => ‹Nonempty S›.elim fun a => h a rfl
+theorem not_comparable : ¬ Comparable (· ≠ · : S → S → Prop) := fun h => ‹Nonempty S›.elim fun a =>
+  (h a a).elim (· rfl) (· rfl)
+theorem not_has_increasing_pair : ¬ HasIncreasingPair (· ≠ · : S → S → Prop) := fun h => ‹Nonempty S›.elim fun a => by
+  obtain ⟨_, _, _, e⟩ := h fun _ => a; exact e rfl
+theorem not_has_least : ¬ HasLeast (· ≠ · : S → S → Prop) := fun ⟨m, h⟩ => h m rfl
+theorem not_has_greatest : ¬ HasGreatest (· ≠ · : S → S → Prop) := fun ⟨m, h⟩ => h m rfl
+theorem not_subsets_have_least : ¬ SubsetsHaveLeast (· ≠ · : S → S → Prop) := fun h => ‹Nonempty S›.elim fun a =>
+  (h (fun _ => True) ⟨a, trivial⟩).elim fun m k => k.2 m trivial rfl
+end
+section
+variable [Nontrivial S]
+theorem not_empty : ¬ Empty (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ => h a b n
+theorem not_coreflexive : ¬ Coreflexive (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ => n (h a b n)
+theorem not_left_quasi_reflexive : ¬ LeftQuasiReflexive (· ≠ · : S → S → Prop) := fun h =>
+  (two S).elim fun a ⟨b, n⟩ => h a b n rfl
+theorem not_right_quasi_reflexive : ¬ RightQuasiReflexive (· ≠ · : S → S → Prop) := fun h =>
+  (two S).elim fun a ⟨b, n⟩ => h a b n rfl
+theorem not_asymmetric : ¬ Endorelation.Asymmetric (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ => h a b n n.symm
+theorem not_anti_symmetric : ¬ AntiSymmetric (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ =>
+  n (h a b n n.symm)
+theorem not_transitive : ¬ Endorelation.Transitive (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ =>
+  h a b a n n.symm rfl
 theorem not_well_founded : ¬ Endorelation.WellFounded (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a _ =>
-  (h (fun _ => True) ⟨a, trivial⟩).elim fun m k => (other m m).elim fun x l => k.2 x trivial l.1.symm
-theorem left_total : LeftTotal (· ≠ · : S → S → Prop) := fun a => (other a a).imp fun _ h => h.1
-theorem right_total : RightTotal (· ≠ · : S → S → Prop) := fun a => (other a a).imp fun _ h => h.1.symm
-theorem not_left_unique : ¬ LeftUnique (· ≠ · : S → S → Prop) := fun h =>
-  (three S).elim fun a ⟨b, c, k, l, m⟩ => k (h a c b l m)
-theorem not_right_unique : ¬ RightUnique (· ≠ · : S → S → Prop) := fun h =>
-  (three S).elim fun a ⟨b, c, k, l, m⟩ => m (h a b c k l)
+  (h (fun _ => True) ⟨a, trivial⟩).elim fun m k => (exists_ne m).elim fun x l => k.2 x trivial l
+theorem left_total : LeftTotal (· ≠ · : S → S → Prop) := fun a => (exists_ne a).imp fun _ => Ne.symm
+theorem right_total : RightTotal (· ≠ · : S → S → Prop) := exists_ne
 theorem not_left_euclidean : ¬ LeftEuclidean (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ =>
   h a b b n.symm n.symm rfl
 theorem not_right_euclidean : ¬ RightEuclidean (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ =>
   h a b b n n rfl
-theorem downward_directed : DownwardDirected (· ≠ · : S → S → Prop) := fun a b =>
-  (other a b).imp fun _ h => ⟨h.1.symm, h.2.symm⟩
-theorem upward_directed : UpwardDirected (· ≠ · : S → S → Prop) := other
-theorem not_difunctional : ¬ Difunctional (· ≠ · : S → S → Prop) := fun h =>
-  (three S).elim fun a ⟨b, c, k, l, m⟩ => h a b c a k m.symm l.symm rfl
-theorem dense : Endorelation.Dense (· ≠ · : S → S → Prop) := fun a b _ => (other a b).imp fun _ h => ⟨h.1, h.2.symm⟩
-theorem complete : Complete (· ≠ · : S → S → Prop) := fun _ _ h => .inl h
-theorem not_comparable : ¬ Comparable (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a _ =>
-  (h a a).elim (· rfl) (· rfl)
 theorem not_incomparable : ¬ Incomparable (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ => h a b (.inl n)
 theorem not_trichotomous : ¬ Trichotomous (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ => by
   rcases h a b with k | k | k <;> tauto
@@ -146,14 +164,53 @@ theorem not_ferrers : ¬ Ferrers (· ≠ · : S → S → Prop) := fun h => (two
   (h a b b a n n.symm).elim (· rfl) (· rfl)
 theorem not_semitransitive : ¬ Semitransitive (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a ⟨b, n⟩ =>
   (h a b a a n n.symm).elim (· rfl) (· rfl)
-theorem not_has_increasing_pair : ¬ HasIncreasingPair (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a _ => by
-  obtain ⟨_, _, _, e⟩ := h fun _ => a; exact e rfl
-theorem not_has_least : ¬ HasLeast (· ≠ · : S → S → Prop) := fun ⟨m, h⟩ => h m rfl
-theorem not_has_greatest : ¬ HasGreatest (· ≠ · : S → S → Prop) := fun ⟨m, h⟩ => h m rfl
-theorem not_subsets_have_least : ¬ SubsetsHaveLeast (· ≠ · : S → S → Prop) := fun h => (two S).elim fun a _ =>
-  (h (fun _ => True) ⟨a, trivial⟩).elim fun m k => k.2 m trivial rfl
-end Ne
 end
+section
+variable [Three S]
+theorem not_anti_transitive : ¬ AntiTransitive (· ≠ · : S → S → Prop) := fun h =>
+  (three S).elim fun a ⟨b, c, k, l, m⟩ => h a b c k m l
+theorem not_left_unique : ¬ LeftUnique (· ≠ · : S → S → Prop) := fun h =>
+  (three S).elim fun a ⟨b, c, k, l, m⟩ => k (h a c b l m)
+theorem not_right_unique : ¬ RightUnique (· ≠ · : S → S → Prop) := fun h =>
+  (three S).elim fun a ⟨b, c, k, l, m⟩ => m (h a b c k l)
+theorem not_difunctional : ¬ Difunctional (· ≠ · : S → S → Prop) := fun h =>
+  (three S).elim fun a ⟨b, c, k, l, m⟩ => h a b c a k m.symm l.symm rfl
+theorem downward_directed : DownwardDirected (· ≠ · : S → S → Prop) := fun a b =>
+  (other a b).imp fun _ h => ⟨h.1.symm, h.2.symm⟩
+theorem upward_directed : UpwardDirected (· ≠ · : S → S → Prop) := other
+theorem many_to_many : ManyToMany (· ≠ · : S → S → Prop) := ⟨not_left_unique, not_right_unique⟩
+theorem dense : Endorelation.Dense (· ≠ · : S → S → Prop) := fun a b _ => (other a b).imp fun _ h => ⟨h.1, h.2.symm⟩
+end
+
+/-! With a single element, no two are different; and with two, no third one is different from both. -/
+
+theorem not_left_total_of_one [Subsingleton S] [Nonempty S] : ¬ LeftTotal (· ≠ · : S → S → Prop) := fun h =>
+  ‹Nonempty S›.elim fun a => (h a).elim fun _ n => n (Subsingleton.elim _ _)
+theorem not_right_total_of_one [Subsingleton S] [Nonempty S] : ¬ RightTotal (· ≠ · : S → S → Prop) := fun h =>
+  ‹Nonempty S›.elim fun a => (h a).elim fun _ n => n (Subsingleton.elim _ _)
+theorem not_downward_directed_of_one [Subsingleton S] [Nonempty S] : ¬ DownwardDirected (· ≠ · : S → S → Prop) := fun h =>
+  ‹Nonempty S›.elim fun a => (h a a).elim fun _ n => n.1 (Subsingleton.elim _ _)
+theorem not_upward_directed_of_one [Subsingleton S] [Nonempty S] : ¬ UpwardDirected (· ≠ · : S → S → Prop) := fun h =>
+  ‹Nonempty S›.elim fun a => (h a a).elim fun _ n => n.1 (Subsingleton.elim _ _)
+theorem not_many_to_many_of_one [Subsingleton S] : ¬ ManyToMany (· ≠ · : S → S → Prop) := fun h =>
+  h.1 fun _ _ _ _ _ => Subsingleton.elim _ _
+section
+variable {a b : S} (n : a ≠ b) (h : ∀ x, x = a ∨ x = b)
+include n h
+theorem not_downward_directed_of_two : ¬ DownwardDirected (· ≠ · : S → S → Prop) := fun k => by
+  obtain ⟨x, l, m⟩ := k a b; exact (h x).elim l m
+theorem not_upward_directed_of_two : ¬ UpwardDirected (· ≠ · : S → S → Prop) := fun k => by
+  obtain ⟨x, l, m⟩ := k a b; exact (h x).elim (Ne.symm l) (Ne.symm m)
+theorem not_dense_of_two : ¬ Endorelation.Dense (· ≠ · : S → S → Prop) := fun k => by
+  obtain ⟨x, l, m⟩ := k a b n; exact (h x).elim (Ne.symm l) m
+omit n in
+theorem not_many_to_many_of_two : ¬ ManyToMany (· ≠ · : S → S → Prop) := fun k => k.1 fun x y z l m => by
+  have := h x; have := h y; have := h z; grind
+end
+theorem dense_unless_two (h : Subsingleton S ∨ Three S) : Endorelation.Dense (· ≠ · : S → S → Prop) := by
+  rcases h with h | h
+  exacts [fun a b n => absurd (h.elim a b) n, dense]
+end Ne
 
 /-! ### Orders without ends and without gaps -/
 
