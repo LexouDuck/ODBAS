@@ -146,7 +146,7 @@ export function Missing({ what }: { what: string }) {
 	return (
 		<main>
 			<h1>Nothing here</h1>
-			<p>The database has no {what}. It may have been renamed; <a href="#/">look for it in the table</a>.</p>
+			<p>The database has no {what}. It may have been renamed; <a href="#/table">look for it in the table</a>.</p>
 		</main>
 	);
 }

@@ -97,7 +97,7 @@ export function TablePage(props: { kind: Kind } & Filters) {
 	return <main className="full"><Table {...props} /></main>;
 }
 
-export function Table({ kind, structures: ofStructures, operations: ofOperations }: { kind: Kind } & Filters) {
+function Table({ kind, structures: ofStructures, operations: ofOperations }: { kind: Kind } & Filters) {
 	// partial magma holds of everything, so an algebra with a single known property has none
 	const columns = useQuery<Column>(
 		`SELECT a.id, a.slug, s.slug AS structure, s.symbol AS structure_symbol, s.name AS structure_name,
