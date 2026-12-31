@@ -1,6 +1,6 @@
 import { useMemo, useRef, type MouseEvent, type PointerEvent } from "react";
 import { useQuery } from "../db";
-import { ALIASES, KINDS, STATUS, STATUSES, type Evidence, type Kind, type Status } from "../model";
+import { ALIASES, KINDS, STATUS, STATUSES, type Kind, type Status } from "../model";
 import { href, replace } from "../router";
 import { algebraHref, Aliases, Loading, Mark, Missing, PropertyLink, spoken, Sym } from "../ui";
 import { plain } from "../notation";
@@ -36,7 +36,6 @@ interface Cell
 	algebra_id: number;
 	property_id: number;
 	status: Status;
-	evidence: Evidence | null;
 	detail: string | null;
 }
 
@@ -128,7 +127,7 @@ function Table({ kind, structures: ofStructures, operations: ofOperations, answe
 		 FROM algebra a JOIN structure s ON s.id = a.structure_id WHERE a.kind = ? ORDER BY a.id`, [kind]);
 	const rows = useQuery<Row>(`SELECT p.id, p.slug, p.name, ${ALIASES}, p.definition, p.variables, p.composite FROM property p WHERE p.kind = ? ORDER BY p.id`, [kind]);
 	const cells = useQuery<Cell>(
-		`SELECT algebra_id, property_id, status, evidence, detail FROM assertion
+		`SELECT algebra_id, property_id, status, detail FROM assertion
 		 WHERE algebra_id BETWEEN (SELECT min(id) FROM algebra WHERE kind = ?1) AND (SELECT max(id) FROM algebra WHERE kind = ?1)`, [kind]);
 	const column = useRef<HTMLStyleElement>(null);
 	// CSS can highlight the row under the pointer, but not the column. This writes the rule for
@@ -139,6 +138,16 @@ function Table({ kind, structures: ofStructures, operations: ofOperations, answe
 		const index = !cell ? 0 : cell.cellIndex + (cell.tagName === "TD" ? 0 : 1);
 		const rule = `.matrix tbody tr > :nth-child(${index + 1}), .matrix thead tr:last-child > :nth-child(${index}) { background: var(--tint); }`;
 		if (column.current) column.current.textContent = index ? rule : "";
+	};
+	// The formula is only written for the cell under the pointer: writing it for all of them would take
+	// longer than the rest of the table.
+	const explain = (event: PointerEvent, shown: Column[], rows: Row[]) => {
+		const link = (event.target as Element).closest<HTMLAnchorElement>("tbody td a");
+		if (!link || link.title.includes("\n")) return;
+		const cell = link.closest("td")!;
+		const c = shown[cell.cellIndex - 1], r = rows[(cell.parentElement as HTMLTableRowElement).sectionRowIndex];
+		const formula = spoken(r, { kind, structure: c.structure_symbol, operations: c.signs.split(" ") });
+		if (formula) link.title += `\n${formula}`;
 	};
 	const lookup = useMemo(() => new Map(cells?.map((c) => [c.algebra_id * 10000 + c.property_id, c])), [cells]);
 
@@ -200,7 +209,7 @@ function Table({ kind, structures: ofStructures, operations: ofOperations, answe
 			{shown.length === 0 && <p>Nothing goes with all these filters. <a href={href(`table/${kind}`)}>Show all</a></p>}
 			<div className="matrix" tabIndex={0} role="region" aria-label="Properties by algebra">
 				<style ref={column} />
-				<table onPointerOver={highlight} onPointerLeave={highlight}>
+				<table onPointerOver={(event) => { highlight(event); explain(event, shown, usedRows); }} onPointerLeave={highlight}>
 					<thead>
 						<tr>
 							<th rowSpan={2} className="corner">
@@ -230,7 +239,7 @@ function Table({ kind, structures: ofStructures, operations: ofOperations, answe
 									return (
 										<td key={c.id} className={starts.has(c.id) ? "start" : ""}>
 											{cell && (
-												<a href={algebraHref(c.slug, r.slug)} title={`${plain(`(${c.structure_symbol}, ${c.signs})`)} ${r.name}: ${STATUS[cell.status].name}${cell.detail ? `, ${plain(cell.detail)}` : ""}${cell.evidence ? ` (${cell.evidence})` : ""}`}>
+												<a href={algebraHref(c.slug, r.slug)} title={`${plain(`(${c.structure_symbol}, ${c.signs})`)} ${r.name}: ${STATUS[cell.status].name}${cell.detail ? `, ${plain(cell.detail)}` : ""}`}>
 													<Mark {...cell} />
 												</a>
 											)}
