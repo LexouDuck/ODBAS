@@ -32,7 +32,7 @@ AGDA_STDLIB = os.environ.get("AGDA_STDLIB", "/usr/share/agda-stdlib")
 NEAR_MISSES = {"except": "nearly", "not-unique": "nearly", "where-defined": "where-defined"}
 
 # In ordinary notation, when Lean has a name of its own for an exception.
-NAMES = {"Set.univ": "X"}
+NAMES = {"Set.univ": "X", "Odbas.SymmetricInterval.diagonal": "√(1/2)"}
 
 # A proof that rests on any other axiom (sorry, admit, native_decide…) does not count.
 AXIOMS = {

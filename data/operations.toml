@@ -337,6 +337,20 @@ name = "Square"
 description = "A number times itself: the area of a square whose side is that number."
 wikipedia = "Square (algebra)"
 
+[unary.circle-height]
+symbol = "√(1−…²)"
+name = "Height on the unit circle"
+aliases = ["Coefficient of alienation"]
+description = "How high a point of the circle of radius 1 is, when it is at a from the center to one side: √(1 − a²). So it turns the sine of an angle into its cosine, but for the sign. In statistics, it says how much is left to chance when a is a correlation."
+wikipedia = "Pythagorean trigonometric identity"
+
+[unary.double-angle]
+symbol = "2…²−1"
+name = "Double-angle map"
+aliases = ["Chebyshev polynomial T₂"]
+description = "Turns the cosine of an angle into the cosine of its double. When it is repeated, two numbers that are close end up far from each other, so that one cannot tell where a number goes without knowing it exactly: it is one of the simplest examples of chaos. It is the logistic map 4x(1 − x) in disguise."
+wikipedia = "Chebyshev polynomials"
+
 [unary.cube]
 symbol = "…³"
 name = "Cube"

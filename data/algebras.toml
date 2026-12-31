@@ -3284,6 +3284,20 @@ partial = true
 lean = "Odbas.Speeds.add"
 note = "Defined for all numbers from −1 to 1 except 1 with −1."
 
+# Functions from −1 to 1
+
+["unary/interval-11/neg"]
+lean = "Odbas.SymmetricInterval.neg"
+
+["unary/interval-11/abs"]
+lean = "Odbas.SymmetricInterval.abs"
+
+["unary/interval-11/circle-height"]
+lean = "Odbas.SymmetricInterval.complement"
+
+["unary/interval-11/double-angle"]
+lean = "Odbas.SymmetricInterval.double"
+
 # Operations on any number of elements, given as a list
 
 ["nary/unit/op"]

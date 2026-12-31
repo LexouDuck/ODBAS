@@ -821,3 +821,25 @@ left-absorbant = "1, -1"
 right-absorbant = "1, -1"
 regular = "-a, or a for 1 and -1"
 uniquely-regular = "-a, or a for 1 and -1"
+
+["unary/interval-11/neg"]
+has-fixed-point = "0"
+potent = "n odd"
+
+["unary/interval-11/abs"]
+has-fixed-point = "≥ 0"
+identity = "< 0"
+anti-identity = "≥ 0"
+potent = "n ≥ 2"
+surjective = "< 0"
+
+["unary/interval-11/circle-height"]
+has-fixed-point = "√(1/2)"
+potent = "n odd"
+surjective = "< 0"
+injective = "a, -a"
+
+["unary/interval-11/double-angle"]
+has-fixed-point = "1, -1/2"
+potent = "1/3"
+injective = "a, -a"
