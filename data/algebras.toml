@@ -3146,6 +3146,26 @@ note = "a + b − ab"
 lean = "Odbas.UnitInterval.probXor"
 note = "a + b − 2ab"
 
+# Fuzzy logic: AND and OR
+
+["binary/interval-01/min"]
+lean = "(min : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1})"
+
+["binary/interval-01/max"]
+lean = "(max : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1})"
+
+["binary/interval-01/and-luk"]
+lean = "Odbas.UnitInterval.strongAnd"
+note = "max(a + b − 1, 0)"
+
+["binary/interval-01/or-luk"]
+lean = "Odbas.UnitInterval.strongOr"
+note = "min(a + b, 1)"
+
+["pair/interval-01/max-min"]
+operations = ["max", "min"]
+lean = "(max : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1}) min"
+
 # Operations on any number of elements, given as a list
 
 ["nary/unit/op"]

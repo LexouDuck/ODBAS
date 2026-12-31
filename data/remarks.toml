@@ -664,3 +664,35 @@ right-unital = "0"
 absorbant = "1/2"
 left-absorbant = "1/2"
 right-absorbant = "1/2"
+
+["binary/interval-01/min"]
+unital = "1"
+left-unital = "1"
+right-unital = "1"
+absorbant = "0"
+left-absorbant = "0"
+right-absorbant = "0"
+
+["binary/interval-01/max"]
+unital = "0"
+left-unital = "0"
+right-unital = "0"
+absorbant = "1"
+left-absorbant = "1"
+right-absorbant = "1"
+
+["binary/interval-01/and-luk"]
+unital = "1"
+left-unital = "1"
+right-unital = "1"
+absorbant = "0"
+left-absorbant = "0"
+right-absorbant = "0"
+
+["binary/interval-01/or-luk"]
+unital = "0"
+left-unital = "0"
+right-unital = "0"
+absorbant = "1"
+left-absorbant = "1"
+right-absorbant = "1"

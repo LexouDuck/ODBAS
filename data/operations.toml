@@ -745,14 +745,14 @@ wikipedia = "Intermediate logic"
 symbol = "⊗_Ł"
 name = "Strong AND of Łukasiewicz"
 aliases = ["Bounded difference"]
-description = "Adds up what a and b both lack to be true: a + b − 2 for the values 0, 1 and 2, and never less than 0. Two half-truths are false together. It goes with ⇒_Ł: a ⊗ b ≤ c when a ≤ (b ⇒ c)."
+description = "Adds up what a and b both lack to be true: a + b − 1 for truth values from 0 to 1, or a + b − 2 for the values 0, 1 and 2, and never less than 0. Two half-truths are false together. It goes with ⇒_Ł: a ⊗ b ≤ c when a ≤ (b ⇒ c)."
 wikipedia = "Łukasiewicz logic"
 
 [binary.or-luk]
 symbol = "⊕_Ł"
 name = "Strong OR of Łukasiewicz"
 aliases = ["Bounded sum"]
-description = "a + b for the values 0, 1 and 2, and never more than 2. Two half-truths are true together."
+description = "a + b, but never more than what is true: 1 for truth values from 0 to 1, or 2 for the values 0, 1 and 2. Two half-truths are true together."
 wikipedia = "Łukasiewicz logic"
 
 [binary.or-prob]
@@ -1033,12 +1033,12 @@ wikipedia = "Modulo"
 [binary.min]
 symbol = "min"
 name = "Minimum"
-description = "The smaller of the two."
+description = "The smaller of the two. For degrees of truth, it is an AND: both are true as much as the less true one is."
 
 [binary.max]
 symbol = "max"
 name = "Maximum"
-description = "The larger of the two."
+description = "The larger of the two. For degrees of truth, it is an OR: one of them is true as much as the truer one is."
 
 [binary.gcd]
 symbol = "gcd"
