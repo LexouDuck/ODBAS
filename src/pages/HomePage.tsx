@@ -36,7 +36,7 @@ export function HomePage() {
 			<p>
 				ODBAS is an exhaustive database for properties of algebras.
 				You can use it as a companion for learning set theory, group theory and category theory.
-				It answers one question many times over: does this <a href="#/structures">structure</a>, with this operation, have this <a href="#/properties">property</a>?
+				It answers one question many times over: does this <a href="#/structures">structure</a>, with this <a href="#/operations">operation</a>, have this <a href="#/properties">property</a>?
 			</p>
 			<p className="enter">
 				<a href="#/table">Open the table</a>
