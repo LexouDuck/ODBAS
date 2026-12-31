@@ -1727,6 +1727,27 @@ cayley_table = [
 operations = ["or-else", "and-then"]
 lean = "Odbas.Kleene.orElse Odbas.Kleene.andThen"
 
+["binary/kleene/and-weak"]
+lean = "Odbas.Kleene.andWeak"
+cayley_table = [
+	"T U F",
+	"U U U",
+	"F U F",
+]
+
+["binary/kleene/or-weak"]
+lean = "Odbas.Kleene.orWeak"
+cayley_table = [
+	"T U T",
+	"U U U",
+	"T U F",
+]
+
+["pair/kleene/or-weak-and-weak"]
+operations = ["or-weak", "and-weak"]
+lean = "Odbas.Kleene.orWeak Odbas.Kleene.andWeak"
+note = "Each one distributes over the other, but this is not a lattice: a ∨ (a ∧ b) is unknown if b is, whatever a is."
+
 # The digits of base 3
 
 ["unary/trit/not"]

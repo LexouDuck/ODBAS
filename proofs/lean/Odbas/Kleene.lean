@@ -51,5 +51,15 @@ def orElse : Kleene → Kleene → Kleene
   | .F, b => b
   | a, _ => a
 
+/-- Nothing is known as soon as one of the two is not. -/
+def andWeak : Kleene → Kleene → Kleene
+  | .U, _ | _, .U => .U
+  | .T, .T => .T
+  | _, _ => .F
+def orWeak : Kleene → Kleene → Kleene
+  | .U, _ | _, .U => .U
+  | .F, .F => .F
+  | _, _ => .T
+
 end Kleene
 end Odbas

@@ -728,6 +728,20 @@ aliases = ["McCarthy's OR"]
 description = "What programs do for a || b: b is only looked at if a is false. When a is unknown, as with a program that fails or never ends, the result is too, even if b is true."
 wikipedia = "Short-circuit evaluation"
 
+[binary.and-weak]
+symbol = "∧_w"
+name = "Weak AND"
+aliases = ["Bochvar's internal AND"]
+description = "As AND, but unknown as soon as one of the two is, even if the other is false. In the same way, 0 × NaN is NaN."
+wikipedia = "Many-valued logic"
+
+[binary.or-weak]
+symbol = "∨_w"
+name = "Weak OR"
+aliases = ["Bochvar's internal OR"]
+description = "As OR, but unknown as soon as one of the two is, even if the other is true."
+wikipedia = "Many-valued logic"
+
 [binary.nimp]
 symbol = "⤃"
 name = "Non-implication"

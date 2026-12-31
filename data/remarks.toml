@@ -582,3 +582,19 @@ right-unital = "T"
 unital = "F"
 left-unital = "F"
 right-unital = "F"
+
+["binary/kleene/and-weak"]
+unital = "T"
+left-unital = "T"
+right-unital = "T"
+absorbant = "U"
+left-absorbant = "U"
+right-absorbant = "U"
+
+["binary/kleene/or-weak"]
+unital = "F"
+left-unital = "F"
+right-unital = "F"
+absorbant = "U"
+left-absorbant = "U"
+right-absorbant = "U"
