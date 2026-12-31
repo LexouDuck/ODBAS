@@ -14,7 +14,9 @@
 	--code-tactic: #2c5cb0; --code-type: #8a4b08; --code-constant: #a02c4c;
 	--serif: "STIX Two Text", "Noto Sans Math", "Cambria Math", serif;
 	--sans: "Fira Sans", "Noto Sans Math", system-ui, sans-serif;
-	--mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Noto Sans Math", monospace;
+	/* the last one is only for the symbols that the others lack: before "monospace", it would be the font of
+	   the whole text wherever none of the first ones is installed, as on Android */
+	--mono: ui-monospace, "SF Mono", Menlo, Consolas, "Cascadia Mono", "Roboto Mono", "Droid Sans Mono", "Noto Sans Mono", "DejaVu Sans Mono", "Liberation Mono", "Ubuntu Mono", "Courier New", monospace, "Noto Sans Math";
 	color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
