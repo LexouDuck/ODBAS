@@ -9,6 +9,14 @@
 # It increases among the whole numbers. If Γ(1/5) were rational, for instance, this would be false,
 # as Γ(1/5) ≈ 4.59 is above Γ(1) = 1. Γ is only known not to be rational for the halves, thirds,
 # quarters and sixths.
+#
+# Its derivatives depend on all the fractions together. If Γ is only rational for whole numbers, no point is
+# near another and it has them all, like any function there. If instead the fractions where it is rational
+# came as near as one wants to one of them, then its derivative there would have to be rational too.
 ["unary/rat/gamma"]
 increasing = "Whether Γ(1/5) is rational"
 monotonic = "Whether Γ(1/5) is rational"
+differentiable = "Whether Γ is rational for fractions that are not whole"
+continuously-differentiable = "Whether Γ is rational for fractions that are not whole"
+smooth = "Whether Γ is rational for fractions that are not whole"
+analytic = "Whether Γ is rational for fractions that are not whole"
