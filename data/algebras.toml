@@ -3219,6 +3219,38 @@ lean = "Odbas.UnitInterval.mean"
 ["binary/interval-11/mean"]
 lean = "Odbas.SymmetricInterval.mean"
 
+# The harmonic mean
+
+["binary/rat/mean-harmonic"]
+partial = true
+lean = "(fun a b c => a + b ≠ 0 ∧ 2 * a * b / (a + b) = c : ℚ → ℚ → ℚ → Prop)"
+
+["binary/real/mean-harmonic"]
+partial = true
+lean = "(fun a b c => a + b ≠ 0 ∧ 2 * a * b / (a + b) = c : ℝ → ℝ → ℝ → Prop)"
+
+["binary/complex/mean-harmonic"]
+partial = true
+lean = "(fun a b c => a + b ≠ 0 ∧ 2 * a * b / (a + b) = c : ℂ → ℂ → ℂ → Prop)"
+
+["binary/rat-nonneg/mean-harmonic"]
+lean = "(fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0)"
+note = "2ab / (a + b), and 0 for 0 and 0: the limit when a and b both go to 0."
+
+["binary/real-nonneg/mean-harmonic"]
+lean = "(fun a b => 2 * a * b / (a + b) : NNReal → NNReal → NNReal)"
+note = "2ab / (a + b), and 0 for 0 and 0: the limit when a and b both go to 0."
+
+["binary/rat-positive/mean-harmonic"]
+lean = "(fun a b => ⟨2 * a.1 * b.1 / (a.1 + b.1), div_pos (mul_pos (mul_pos zero_lt_two a.2) b.2) (add_pos a.2 b.2)⟩ : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x})"
+
+["binary/real-positive/mean-harmonic"]
+lean = "(fun a b => ⟨2 * a.1 * b.1 / (a.1 + b.1), div_pos (mul_pos (mul_pos zero_lt_two a.2) b.2) (add_pos a.2 b.2)⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x})"
+
+["binary/interval-01/mean-harmonic"]
+lean = "Odbas.UnitInterval.harmonicMean"
+note = "2ab / (a + b), and 0 for 0 and 0: the limit when a and b both go to 0."
+
 # Operations on any number of elements, given as a list
 
 ["nary/unit/op"]

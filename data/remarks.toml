@@ -717,3 +717,33 @@ right-absorbant = "1"
 unipotent = "1"
 weakly-inversible = "a"
 regular = "a"
+
+["binary/rat-nonneg/mean-harmonic"]
+absorbant = "0"
+left-absorbant = "0"
+right-absorbant = "0"
+
+["binary/real-nonneg/mean-harmonic"]
+absorbant = "0"
+left-absorbant = "0"
+right-absorbant = "0"
+
+["binary/interval-01/mean-harmonic"]
+absorbant = "0"
+left-absorbant = "0"
+right-absorbant = "0"
+
+["binary/rat/mean-harmonic"]
+absorbant = "0"
+left-absorbant = "0"
+right-absorbant = "0"
+
+["binary/real/mean-harmonic"]
+absorbant = "0"
+left-absorbant = "0"
+right-absorbant = "0"
+
+["binary/complex/mean-harmonic"]
+absorbant = "0"
+left-absorbant = "0"
+right-absorbant = "0"

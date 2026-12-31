@@ -1054,6 +1054,12 @@ aliases = ["Average", "Midpoint"]
 description = "Halfway between the two: (a + b) / 2. It does not matter in which order four numbers are paired up, but it does matter for three of them: the mean of a with b, and then with c, gives more weight to c."
 wikipedia = "Arithmetic mean"
 
+[binary.mean-harmonic]
+symbol = "mean_H"
+name = "Harmonic mean"
+description = "2ab / (a + b). Whoever goes at the speed a and comes back at the speed b has gone at this one on average, since the slower way takes longer. It is the arithmetic mean of 1/a and 1/b, turned over, and it is never above the arithmetic mean of a and b. A search engine is often judged by the harmonic mean of its precision and its recall, the F₁ score, which is only good if both are."
+wikipedia = "Harmonic mean"
+
 [binary.gcd]
 symbol = "gcd"
 name = "Greatest common divisor"
