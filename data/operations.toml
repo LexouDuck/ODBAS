@@ -1060,6 +1060,13 @@ name = "Harmonic mean"
 description = "2ab / (a + b). Whoever goes at the speed a and comes back at the speed b has gone at this one on average, since the slower way takes longer. It is the arithmetic mean of 1/a and 1/b, turned over, and it is never above the arithmetic mean of a and b. A search engine is often judged by the harmonic mean of its precision and its recall, the F₁ score, which is only good if both are."
 wikipedia = "Harmonic mean"
 
+[binary.distance]
+symbol = "dist"
+name = "Distance"
+aliases = ["Absolute difference"]
+description = "How far the two are from each other: |a − b|. Among the numbers from 0 up, 0 is neutral and each number is its own inverse, as for an exclusive OR, but it matters in which order three numbers are taken."
+wikipedia = "Absolute difference"
+
 [binary.gcd]
 symbol = "gcd"
 name = "Greatest common divisor"

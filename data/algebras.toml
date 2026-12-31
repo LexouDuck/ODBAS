@@ -3251,6 +3251,32 @@ lean = "(fun a b => ⟨2 * a.1 * b.1 / (a.1 + b.1), div_pos (mul_pos (mul_pos ze
 lean = "Odbas.UnitInterval.harmonicMean"
 note = "2ab / (a + b), and 0 for 0 and 0: the limit when a and b both go to 0."
 
+# The distance between two numbers
+
+["binary/nat/distance"]
+lean = "(fun a b => ((a : Int) - b).natAbs : Nat → Nat → Nat)"
+
+["binary/int/distance"]
+lean = "(fun a b => ((a - b).natAbs : Int) : Int → Int → Int)"
+
+["binary/rat/distance"]
+lean = "(fun a b => |a - b| : ℚ → ℚ → ℚ)"
+
+["binary/real/distance"]
+lean = "(fun a b => |a - b| : ℝ → ℝ → ℝ)"
+
+["binary/complex/distance"]
+lean = "(fun a b => (‖a - b‖ : ℂ) : ℂ → ℂ → ℂ)"
+
+["binary/rat-nonneg/distance"]
+lean = "(fun a b => ⟨|a.1 - b.1|, abs_nonneg _⟩ : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x})"
+
+["binary/real-nonneg/distance"]
+lean = "(fun a b => ⟨|a.1 - b.1|, abs_nonneg _⟩ : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x})"
+
+["binary/interval-01/distance"]
+lean = "Odbas.UnitInterval.distance"
+
 # Operations on any number of elements, given as a list
 
 ["nary/unit/op"]

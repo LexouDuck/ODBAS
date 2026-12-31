@@ -747,3 +747,67 @@ right-absorbant = "0"
 absorbant = "0"
 left-absorbant = "0"
 right-absorbant = "0"
+
+["binary/nat/distance"]
+unital = "0"
+left-unital = "0"
+right-unital = "0"
+inversible = "a"
+left-inversible = "a"
+right-inversible = "a"
+weakly-inversible = "a"
+unipotent = "0"
+periodic = "n ≤ 2"
+regular = "a"
+uniquely-regular = "a"
+
+["binary/rat-nonneg/distance"]
+unital = "0"
+left-unital = "0"
+right-unital = "0"
+inversible = "a"
+left-inversible = "a"
+right-inversible = "a"
+weakly-inversible = "a"
+unipotent = "0"
+periodic = "n ≤ 2"
+regular = "a"
+uniquely-regular = "a"
+
+["binary/real-nonneg/distance"]
+unital = "0"
+left-unital = "0"
+right-unital = "0"
+inversible = "a"
+left-inversible = "a"
+right-inversible = "a"
+weakly-inversible = "a"
+unipotent = "0"
+periodic = "n ≤ 2"
+regular = "a"
+uniquely-regular = "a"
+
+["binary/interval-01/distance"]
+unital = "0"
+left-unital = "0"
+right-unital = "0"
+inversible = "a"
+left-inversible = "a"
+right-inversible = "a"
+weakly-inversible = "a"
+unipotent = "0"
+periodic = "n ≤ 2"
+regular = "a"
+uniquely-regular = "a"
+
+["binary/int/distance"]
+unipotent = "0"
+
+["binary/rat/distance"]
+unipotent = "0"
+
+["binary/real/distance"]
+unipotent = "0"
+
+["binary/complex/distance"]
+unipotent = "0"
