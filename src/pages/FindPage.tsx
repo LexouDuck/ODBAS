@@ -1,7 +1,8 @@
 import { useQuery, type Value } from "../db";
 import { ALIASES, KINDS, type Algebra, type Kind, type Property, type Status } from "../model";
 import { replace } from "../router";
-import { AlgebraLink, Loading, Missing } from "../ui";
+import { useSorted, type Column } from "../sort";
+import { AlgebraLink, Loading, Missing, PropertyLink, spoken } from "../ui";
 import { KindTabs } from "./TablePage";
 
 interface Condition { slug: string; answer: Answer }
@@ -36,15 +37,25 @@ function matching(kind: Kind, conditions: Condition[]): [string, Value[]] {
 		FROM algebra a JOIN structure s ON s.id = a.structure_id WHERE a.kind = ?${tests.join("")} ORDER BY a.id`, parameters];
 }
 
+type Found = Algebra & { structure: string; operations: string };
+
+const COLUMNS: Record<string, Column<Found>> = {
+	algebra: { title: "Algebra", value: (a) => a.symbol },
+	structure: { title: "Structure", value: (a) => a.structure },
+	operation: { title: "Operation", value: (a) => a.operations },
+};
+
 export function FindPage({ kind, search }: { kind: Kind; search: URLSearchParams }) {
 	const conditions = parse(search.get("is"));
-	const properties = useQuery<Property>(`SELECT p.id, p.slug, p.name, p.kind, ${ALIASES} FROM property p WHERE p.kind = ? ORDER BY p.name`, [kind]);
+	const properties = useQuery<Property & { definition: string | null; variables: string | null }>(`SELECT p.id, p.slug, p.name, p.kind, ${ALIASES}, p.definition, p.variables FROM property p WHERE p.kind = ? ORDER BY p.name`, [kind]);
 	const [sql, parameters] = matching(kind, conditions);
-	const found = useQuery<Algebra & { structure: string; operations: string }>(sql, parameters);
+	const found = useQuery<Found>(sql, parameters);
+	const { sorted, head } = useSorted(found, COLUMNS);
 	if (!(kind in KINDS)) return <Missing what={`kind “${kind}”`} />;
 
-	const update = (next: Condition[]) => replace(`find/${kind}`, { is: next.map((c) => ANSWERS[c.answer].sign + c.slug).join() });
-	const names = new Map(properties?.map((p) => [p.slug, p.name]));
+	const update = (next: Condition[]) => replace(`find/${kind}`, { is: next.map((c) => ANSWERS[c.answer].sign + c.slug).join(), sort: search.get("sort") ?? "" });
+	const about = new Map(properties?.map((p) => [p.slug, p]));
+	const name = (slug: string) => about.get(slug)?.name ?? slug;
 	return (
 		<main>
 			<KindTabs page="find" kind={kind} />
@@ -53,12 +64,12 @@ export function FindPage({ kind, search }: { kind: Kind; search: URLSearchParams
 				<ul className="conditions">
 					{conditions.map((c, i) => (
 						<li key={c.slug}>
-							<select aria-label={`${names.get(c.slug)}: is or is not`} value={c.answer}
+							<select aria-label={`${name(c.slug)}: is or is not`} value={c.answer}
 								onChange={(e) => update(conditions.with(i, { ...c, answer: e.target.value as Answer }))}>
 								{answers.map((a) => <option key={a} value={a}>{ANSWERS[a].name}</option>)}
 							</select>
-							<span>{names.get(c.slug) ?? c.slug}</span>
-							<button type="button" onClick={() => update(conditions.toSpliced(i, 1))} aria-label={`Remove ${names.get(c.slug)}`}>Remove</button>
+							<PropertyLink kind={kind} slug={c.slug} name={name(c.slug)} title={about.has(c.slug) ? spoken(about.get(c.slug)!) : undefined} />
+							<button type="button" onClick={() => update(conditions.toSpliced(i, 1))} aria-label={`Remove ${name(c.slug)}`}>Remove</button>
 						</li>
 					))}
 					<li>
@@ -70,14 +81,14 @@ export function FindPage({ kind, search }: { kind: Kind; search: URLSearchParams
 				</ul>
 				{conditions.length === 0
 					? <p className="hint">Add a property to start. For example, <a href="#/find/binary?is=associative,!commutative">associative but not commutative</a>.</p>
-					: !found ? <Loading /> : (
+					: !sorted ? <Loading /> : (
 						<>
-							<p>{found.length === 0 ? "None is known to match. Some may match without anyone having proved it." : `${found.length} known to match`}</p>
-							{found.length > 0 && (
+							<p>{sorted.length === 0 ? "None is known to match. Some may match without anyone having proved it." : `${sorted.length} known to match`}</p>
+							{sorted.length > 0 && (
 								<table className="list results">
-									<thead><tr><th scope="col" /><th scope="col">Structure</th><th scope="col">Operation</th></tr></thead>
+									<thead><tr>{Object.keys(COLUMNS).map(head)}</tr></thead>
 									<tbody>
-										{found.map((a) => (
+										{sorted.map((a) => (
 											<tr key={a.id}>
 												<td><AlgebraLink {...a} /></td>
 												<td>{a.structure}</td>
