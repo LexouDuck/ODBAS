@@ -23,6 +23,7 @@ theorem constant : Constant (id : Empty → Empty) := by decide
 
 theorem continuous : Unary.Continuous (id : Empty → Empty) := continuous_of_discreteTopology
 
--- Not proved here, though the rules may settle it: increasing, strictly-increasing, decreasing, strictly-decreasing
+theorem decreasing : Decreasing (id : Empty → Empty) := nofun
+theorem strictly_decreasing : StrictlyDecreasing (id : Empty → Empty) := nofun
 
 end unary.empty.empty
