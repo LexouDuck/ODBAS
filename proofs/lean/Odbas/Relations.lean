@@ -5,6 +5,7 @@ import Mathlib.Algebra.Module.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Module.Torsion.Field
 import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Tauto
 import Odbas.NearMisses
 
@@ -266,6 +267,21 @@ theorem Lines.flip (o : Lines R) : Lines fun a b => R b a where
     obtain ⟨p, q, h, k⟩ := o.apart
     exact ⟨p, q, fun x l m => k x (l.imp id Eq.symm) (m.imp id Eq.symm), fun x l m => h x (l.imp id Eq.symm) (m.imp id Eq.symm)⟩
 
+/-- The same order, between other names for the same elements. -/
+theorem Lines.rename {T : Type*} (e : T ≃ S) (o : Lines R) : Lines fun a b : T => R (e a) (e b) where
+  toChain := .of ⟨fun a => o.irrefl (e a), o.trans⟩ <| by
+    obtain ⟨a, b, c, h⟩ := o.row; exact ⟨e.symm a, e.symm b, e.symm c, by simpa using h⟩
+  up a := (o.up (e a)).imp' e.symm fun _ h => by simpa using h
+  down a := (o.down (e a)).imp' e.symm fun _ h => by simpa using h
+  between h := (o.between h).imp' e.symm fun _ h => by simpa using h
+  apart := by
+    obtain ⟨p, q, h, k⟩ := o.apart
+    refine ⟨e.symm p, e.symm q, fun x l m => h (e x) ?_ ?_, fun x l m => k (e x) ?_ ?_⟩
+    · simpa [Equiv.symm_apply_eq] using l
+    · simpa [Equiv.symm_apply_eq] using m
+    · simpa [Equiv.eq_symm_apply] using l
+    · simpa [Equiv.eq_symm_apply] using m
+
 namespace Strict
 variable (o : Strict R)
 include o
@@ -374,14 +390,14 @@ theorem Total.above (bottom : ∀ a, ¬ R a m) {a : S} (h : a ≠ m) : R m a := 
   rcases o.total m a with k | k | k
   exacts [k, absurd k.symm h, absurd k (bottom a)]
 theorem Total.below (top : ∀ a, ¬ R m a) {a : S} (h : a ≠ m) : R a m := o.flip.above top h
-theorem left_total_except (top : ∀ a, ¬ R m a) : Except.LeftTotal R m := fun _ h => ⟨m, o.below top h⟩
-theorem right_total_except (bottom : ∀ a, ¬ R a m) : Except.RightTotal R m := fun _ h => ⟨m, o.above bottom h⟩
-theorem upward_directed_except (top : ∀ a, ¬ R m a) : Except.UpwardDirected R m := fun _ _ h k =>
+theorem Total.left_total_except (top : ∀ a, ¬ R m a) : Except.LeftTotal R m := fun _ h => ⟨m, o.below top h⟩
+theorem Total.right_total_except (bottom : ∀ a, ¬ R a m) : Except.RightTotal R m := fun _ h => ⟨m, o.above bottom h⟩
+theorem Total.upward_directed_except (top : ∀ a, ¬ R m a) : Except.UpwardDirected R m := fun _ _ h k =>
   ⟨m, o.below top h, o.below top k⟩
-theorem downward_directed_except (bottom : ∀ a, ¬ R a m) : Except.DownwardDirected R m := fun _ _ h k =>
+theorem Total.downward_directed_except (bottom : ∀ a, ¬ R a m) : Except.DownwardDirected R m := fun _ _ h k =>
   ⟨m, o.above bottom h, o.above bottom k⟩
-theorem has_least_except (bottom : ∀ a, ¬ R a m) : Except.HasLeast R m := ⟨m, fun _ => o.above bottom⟩
-theorem has_greatest_except (top : ∀ a, ¬ R m a) : Except.HasGreatest R m := ⟨m, fun _ => o.below top⟩
+theorem Total.has_least_except (bottom : ∀ a, ¬ R a m) : Except.HasLeast R m := ⟨m, fun _ => o.above bottom⟩
+theorem Total.has_greatest_except (top : ∀ a, ¬ R m a) : Except.HasGreatest R m := ⟨m, fun _ => o.below top⟩
 end
 
 /-! #### Going down -/
@@ -398,10 +414,13 @@ theorem descends (between : ∀ a b, R a b → ∃ x, R a x ∧ R x b) {a b : S}
   exact ⟨fun n => ((fun b => ⟨g b, (hg b).1⟩ : {b // R a b} → {b // R a b})^[n] ⟨b, h⟩).1, fun i => by
     beta_reduce; rw [Function.iterate_succ_apply']; exact (hg _).2⟩
 
+theorem Pair.descent (o : Pair R) (between : ∀ a b, R a b → ∃ x, R a x ∧ R x b) :
+    ∃ x : ℕ → S, ∀ i, R (x (i + 1)) (x i) := o.two.elim fun _ ⟨_, h⟩ => descends between h
+
 namespace Open
 variable (o : Open R)
 include o
-theorem descent : ∃ x : ℕ → S, ∀ i, R (x (i + 1)) (x i) := o.row.elim fun _ ⟨_, _, h, _⟩ => descends (fun _ _ => o.between) h
+theorem descent : ∃ x : ℕ → S, ∀ i, R (x (i + 1)) (x i) := o.toPair.descent fun _ _ => o.between
 theorem not_well_founded : ¬ Endorelation.WellFounded R := o.descent.elim Relations.not_well_founded
 theorem left_total : LeftTotal R := o.up
 theorem right_total : RightTotal R := o.down
@@ -660,6 +679,51 @@ theorem lines {i : A} (one : (1 : A) ≠ 0) (h : ∀ r : ℝ, r • (1 : A) ≠ 
     · obtain ⟨r, _, e⟩ := (le_iff _ _).mpr k
       obtain ⟨s, _, l⟩ := (le_iff _ _).mpr l
       exact h (s - r) (by rw [sub_smul, ← l, eq_neg_of_add_eq_zero_left e]; abel)
+
+/-- The same for the numbers that are not 0. -/
+theorem lines_nonzero {i : A} (one : (1 : A) ≠ 0) (h : ∀ r : ℝ, r • (1 : A) ≠ i) {P : A → Prop}
+    (p : ∀ a, P a ↔ a ≠ 0) : Relations.Lines fun a b : {x // P x} => lt a.1 b.1 where
+  toChain := by
+    have k (r : ℝ) : P (i + r • 1) := (p _).mpr fun e => h (-r) (by rw [neg_smul]; exact (eq_neg_of_add_eq_zero_left e).symm)
+    refine .of ⟨fun a => (strict one).irrefl a.1, (strict one).trans⟩ ⟨⟨_, k 0⟩, ⟨_, k 1⟩, ⟨_, k 2⟩, ?_, ?_⟩
+    exacts [⟨1, one_pos, by simp⟩, ⟨1, one_pos, by rw [add_assoc, ← add_smul]; norm_num⟩]
+  up a := by
+    by_cases k : a.1 + (1 : ℝ) • 1 = 0
+    · refine ⟨⟨a.1 + (2 : ℝ) • 1, (p _).mpr ?_⟩, 2, two_pos, rfl⟩
+      rw [show (2 : ℝ) = 1 + 1 by norm_num, add_smul, ← add_assoc, k, zero_add, one_smul]; exact one
+    · exact ⟨⟨_, (p _).mpr k⟩, 1, one_pos, rfl⟩
+  down a := by
+    by_cases k : a.1 - (1 : ℝ) • 1 = 0
+    · refine ⟨⟨a.1 - (2 : ℝ) • 1, (p _).mpr ?_⟩, 2, two_pos, sub_add_cancel _ _⟩
+      rw [show (2 : ℝ) = 1 + 1 by norm_num, add_smul, ← sub_sub, k, zero_sub, one_smul]; exact neg_ne_zero.mpr one
+    · exact ⟨⟨_, (p _).mpr k⟩, 1, one_pos, sub_add_cancel _ _⟩
+  between := by
+    -- the middle, or when that is 0, a quarter of the way
+    rintro ⟨a, ha⟩ ⟨_, hb⟩ ⟨r, q, rfl⟩
+    by_cases k : a + (r / 2) • 1 = 0
+    · refine ⟨⟨a + (r / 4) • 1, (p _).mpr fun e => ?_⟩, ⟨_, by positivity, rfl⟩, r * 3 / 4, by positivity, ?_⟩
+      · have := add_left_cancel (k.trans e.symm)
+        rw [← sub_eq_zero, ← sub_smul] at this
+        exact (smul_eq_zero.mp this).elim (fun e => q.ne' (by linarith)) one
+      · show a + (r / 4) • 1 + (r * 3 / 4) • 1 = a + r • 1
+        rw [add_assoc, ← add_smul]; congr 2; linarith
+    · exact ⟨⟨_, (p _).mpr k⟩, ⟨r / 2, half_pos q, rfl⟩, r / 2, half_pos q, by
+        show a + (r / 2) • 1 + (r / 2) • 1 = a + r • 1; rw [add_assoc, ← add_smul, add_halves]⟩
+  apart := by
+    have n : i ≠ 0 := fun e => h 0 (by rw [zero_smul, e])
+    have toward {x y : {x // P x}} (k : lt x.1 y.1 ∨ x = y) : ∃ r : ℝ, x.1 + r • 1 = y.1 :=
+      k.elim (fun ⟨r, _, e⟩ => ⟨r, e⟩) fun e => ⟨0, by rw [zero_smul, add_zero, e]⟩
+    refine ⟨⟨1, (p _).mpr one⟩, ⟨i, (p _).mpr n⟩, fun x k l => ?_, fun x k l => ?_⟩
+    · obtain ⟨r, e⟩ := toward k
+      obtain ⟨s, f⟩ := toward l
+      refine h (1 + r - s) ?_
+      rw [sub_smul, add_smul, one_smul, sub_eq_iff_eq_add]; exact e.trans f.symm
+    · obtain ⟨r, e⟩ := toward k
+      obtain ⟨s, f⟩ := toward l
+      refine h (1 + s - r) ?_
+      have e : x.1 + r • 1 = 1 := e
+      have f : x.1 + s • 1 = i := f
+      rw [sub_smul, add_smul, one_smul, ← f]; nth_rw 1 [← e]; abel
 
 end RealStep
 end Odbas

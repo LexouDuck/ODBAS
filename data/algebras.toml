@@ -3340,6 +3340,134 @@ lean = "Odbas.OpenInterval.mul"
 ["binary/interval-11-open/mean"]
 lean = "Odbas.OpenInterval.mean"
 
+# The orders on parts of the sets of numbers
+
+["endorelation/interval-01/lt"]
+lean = "((· < ·) : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/interval-01/gt"]
+lean = "((· > ·) : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/interval-01/le"]
+lean = "((· ≤ ·) : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/interval-01/ge"]
+lean = "((· ≥ ·) : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/interval-11/lt"]
+lean = "((· < ·) : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/interval-11/gt"]
+lean = "((· > ·) : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/interval-11/le"]
+lean = "((· ≤ ·) : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/interval-11/ge"]
+lean = "((· ≥ ·) : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/interval-11-open/lt"]
+lean = "((· < ·) : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop)"
+
+["endorelation/interval-11-open/gt"]
+lean = "((· > ·) : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop)"
+
+["endorelation/interval-11-open/le"]
+lean = "((· ≤ ·) : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop)"
+
+["endorelation/interval-11-open/ge"]
+lean = "((· ≥ ·) : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop)"
+
+["endorelation/nat-nonzero/lt"]
+lean = "((· < ·) : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → Prop)"
+
+["endorelation/nat-nonzero/gt"]
+lean = "((· > ·) : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → Prop)"
+
+["endorelation/nat-nonzero/le"]
+lean = "((· ≤ ·) : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → Prop)"
+
+["endorelation/nat-nonzero/ge"]
+lean = "((· ≥ ·) : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → Prop)"
+
+["endorelation/int-nonzero/lt"]
+lean = "((· < ·) : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0} → Prop)"
+
+["endorelation/int-nonzero/gt"]
+lean = "((· > ·) : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0} → Prop)"
+
+["endorelation/int-nonzero/le"]
+lean = "((· ≤ ·) : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0} → Prop)"
+
+["endorelation/int-nonzero/ge"]
+lean = "((· ≥ ·) : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0} → Prop)"
+
+["endorelation/rat-nonzero/lt"]
+lean = "((· < ·) : ℚˣ → ℚˣ → Prop)"
+
+["endorelation/rat-nonzero/gt"]
+lean = "((· > ·) : ℚˣ → ℚˣ → Prop)"
+
+["endorelation/rat-nonzero/le"]
+lean = "((· ≤ ·) : ℚˣ → ℚˣ → Prop)"
+
+["endorelation/rat-nonzero/ge"]
+lean = "((· ≥ ·) : ℚˣ → ℚˣ → Prop)"
+
+["endorelation/real-nonzero/lt"]
+lean = "((· < ·) : ℝˣ → ℝˣ → Prop)"
+
+["endorelation/real-nonzero/gt"]
+lean = "((· > ·) : ℝˣ → ℝˣ → Prop)"
+
+["endorelation/real-nonzero/le"]
+lean = "((· ≤ ·) : ℝˣ → ℝˣ → Prop)"
+
+["endorelation/real-nonzero/ge"]
+lean = "((· ≥ ·) : ℝˣ → ℝˣ → Prop)"
+
+["endorelation/rat-nonneg/lt"]
+lean = "((· < ·) : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → Prop)"
+
+["endorelation/rat-nonneg/gt"]
+lean = "((· > ·) : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → Prop)"
+
+["endorelation/rat-nonneg/le"]
+lean = "((· ≤ ·) : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → Prop)"
+
+["endorelation/rat-nonneg/ge"]
+lean = "((· ≥ ·) : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → Prop)"
+
+["endorelation/real-nonneg/lt"]
+lean = "((· < ·) : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → Prop)"
+
+["endorelation/real-nonneg/gt"]
+lean = "((· > ·) : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → Prop)"
+
+["endorelation/real-nonneg/le"]
+lean = "((· ≤ ·) : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → Prop)"
+
+["endorelation/real-nonneg/ge"]
+lean = "((· ≥ ·) : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → Prop)"
+
+["endorelation/rat-positive/lt"]
+lean = "((· < ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop)"
+
+["endorelation/rat-positive/gt"]
+lean = "((· > ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop)"
+
+["endorelation/rat-positive/ge"]
+lean = "((· ≥ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop)"
+
+["endorelation/real-positive/lt"]
+lean = "((· < ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop)"
+
+["endorelation/real-positive/gt"]
+lean = "((· > ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop)"
+
+["endorelation/real-positive/ge"]
+lean = "((· ≥ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop)"
+
 # Operations on any number of elements, given as a list
 
 ["nary/unit/op"]

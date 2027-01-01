@@ -891,3 +891,43 @@ uniquely-regular = "-a"
 absorbant = "0"
 left-absorbant = "0"
 right-absorbant = "0"
+
+["endorelation/nat/le"]
+has-least = "0"
+
+["endorelation/nat/ge"]
+has-greatest = "0"
+
+["endorelation/nat-nonzero/le"]
+has-least = "1"
+
+["endorelation/nat-nonzero/ge"]
+has-greatest = "1"
+
+["endorelation/rat-nonneg/le"]
+has-least = "0"
+
+["endorelation/rat-nonneg/ge"]
+has-greatest = "0"
+
+["endorelation/real-nonneg/le"]
+has-least = "0"
+
+["endorelation/real-nonneg/ge"]
+has-greatest = "0"
+
+["endorelation/interval-01/le"]
+has-least = "0"
+has-greatest = "1"
+
+["endorelation/interval-01/ge"]
+has-least = "1"
+has-greatest = "0"
+
+["endorelation/interval-11/le"]
+has-least = "−1"
+has-greatest = "1"
+
+["endorelation/interval-11/ge"]
+has-least = "1"
+has-greatest = "−1"
