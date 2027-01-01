@@ -137,17 +137,18 @@ export function TablePage(props: { kind: Kind } & Filters) {
 
 function Table({ kind, structures: ofStructures, operations: ofOperations, answers: ofProperties }: { kind: Kind } & Filters) {
 	// partial magma holds of everything, so an algebra with a single known property has none
-	const columns = useQuery<Column>(
-		`SELECT a.id, a.slug, s.slug AS structure, s.symbol AS structure_symbol, s.name AS structure_name,
+	const columns = useQuery<Column>(`
+		SELECT a.id, a.slug, s.slug AS structure, s.symbol AS structure_symbol, s.name AS structure_name,
 			(SELECT group_concat(o.symbol, ' ') FROM algebra_operation ao JOIN operation o ON o.id = ao.operation_id WHERE ao.algebra_id = a.id) AS signs,
 			(SELECT group_concat(o.name, ' and ') FROM algebra_operation ao JOIN operation o ON o.id = ao.operation_id WHERE ao.algebra_id = a.id) AS names,
 			(SELECT group_concat(printf('%04d', operation_id), ' ') FROM algebra_operation WHERE algebra_id = a.id) AS rank,
 			(SELECT count(*) FROM assertion x WHERE x.algebra_id = a.id) AS known
-		 FROM algebra a JOIN structure s ON s.id = a.structure_id WHERE a.kind = ? ORDER BY a.id`, [kind]);
-	const rows = useQuery<Row>(`SELECT p.id, p.slug, p.name, ${ALIASES}, p.definition, p.variables, p.composite FROM property p WHERE p.kind = ? ORDER BY p.id`, [kind]);
-	const cells = useQuery<Cell>(
-		`SELECT algebra_id, property_id, status, detail FROM assertion
-		 WHERE algebra_id BETWEEN (SELECT min(id) FROM algebra WHERE kind = ?1) AND (SELECT max(id) FROM algebra WHERE kind = ?1)`, [kind]);
+		FROM algebra a JOIN structure s ON s.id = a.structure_id WHERE a.kind = ? ORDER BY a.id`, [kind]);
+	const rows = useQuery<Row>(`
+		SELECT p.id, p.slug, p.name, ${ALIASES}, p.definition, p.variables, p.composite FROM property p WHERE p.kind = ? ORDER BY p.id`, [kind]);
+	const cells = useQuery<Cell>(`
+		SELECT algebra_id, property_id, status, detail FROM assertion
+		WHERE algebra_id BETWEEN (SELECT min(id) FROM algebra WHERE kind = ?1) AND (SELECT max(id) FROM algebra WHERE kind = ?1)`, [kind]);
 	const matrix = useRef<HTMLDivElement>(null);
 	// likewise, the columns are drawn up to a page further than what has been on the screen
 	const [reach, setReach] = useState(() => Math.ceil(window.innerWidth * 1.5 / COLUMN));

@@ -34,12 +34,12 @@ const COLUMNS: Record<string, Column<Listed>> = {
 };
 
 export function PropertiesPage({ kind }: { kind: Kind }) {
-	const rows = useQuery<Listed>(
-		`SELECT p.id, p.slug, p.name, p.kind, ${ALIASES}, p.definition, p.variables,
+	const rows = useQuery<Listed>(`
+		SELECT p.id, p.slug, p.name, p.kind, ${ALIASES}, p.definition, p.variables,
 			(SELECT count(*) FROM assertion x WHERE x.property_id = p.id AND x.status IN ('holds', 'where-defined')) AS holds,
 			(SELECT count(*) FROM assertion x WHERE x.property_id = p.id AND x.status = 'nearly') AS nearly,
 			(SELECT count(*) FROM assertion x WHERE x.property_id = p.id AND x.status = 'fails') AS fails
-		 FROM property p WHERE p.kind = ? ORDER BY p.id`, [kind]);
+		FROM property p WHERE p.kind = ? ORDER BY p.id`, [kind]);
 	const { sorted, head } = useSorted(rows, COLUMNS);
 	if (!(kind in KINDS)) return <Missing what={`kind “${kind}”`} />;
 	return (
@@ -69,15 +69,16 @@ export function PropertyPage({ kind, slug }: { kind: Kind; slug: string }) {
 }
 
 function PropertyDetails({ p }: { p: Details }) {
-	const aliases = useQuery<{ value: string }>("SELECT value FROM alias WHERE property_id = ?", [p.id]);
-	const formal = useQuery<{ language: Language; source: string; path: string; partial: number; near_miss: keyof typeof NEAR_MISS }>(
-		"SELECT language, source, path, partial, near_miss FROM property_definition WHERE property_id = ? ORDER BY near_miss, partial, language = 'lean' DESC", [p.id]);
-	const rules = useQuery<{ id: number; kind: Kind; text: string; origin: string; path: string | null; line: number | null }>(
-		`SELECT DISTINCT r.id, r.kind, r.text, r.origin, r.path, r.line FROM rule_property rp JOIN rule r ON r.id = rp.rule_id
-		 WHERE rp.property_id = ? ORDER BY r.origin, r.id`, [p.id]);
-	const algebras = useQuery<Algebra & Assertion>(
-		`SELECT a.id, a.slug, a.symbol, a.kind, x.status, x.evidence, x.detail FROM assertion x JOIN algebra a ON a.id = x.algebra_id
-		 WHERE x.property_id = ? ORDER BY a.id`, [p.id]);
+	const aliases = useQuery<{ value: string }>(`
+		SELECT value FROM alias WHERE property_id = ?`, [p.id]);
+	const formal = useQuery<{ language: Language; source: string; path: string; partial: number; near_miss: keyof typeof NEAR_MISS }>(`
+		SELECT language, source, path, partial, near_miss FROM property_definition WHERE property_id = ? ORDER BY near_miss, partial, language = 'lean' DESC`, [p.id]);
+	const rules = useQuery<{ id: number; kind: Kind; text: string; origin: string; path: string | null; line: number | null }>(`
+		SELECT DISTINCT r.id, r.kind, r.text, r.origin, r.path, r.line FROM rule_property rp JOIN rule r ON r.id = rp.rule_id
+		WHERE rp.property_id = ? ORDER BY r.origin, r.id`, [p.id]);
+	const algebras = useQuery<Algebra & Assertion>(`
+		SELECT a.id, a.slug, a.symbol, a.kind, x.status, x.evidence, x.detail FROM assertion x JOIN algebra a ON a.id = x.algebra_id
+		WHERE x.property_id = ? ORDER BY a.id`, [p.id]);
 	return (
 		<main>
 			<div className="title">

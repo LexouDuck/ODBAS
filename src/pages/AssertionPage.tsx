@@ -71,15 +71,15 @@ function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) 
 
 export function AssertionPage({ algebra, property }: { algebra: string; property: string }) {
 	const kind = algebra.split("/")[0] as Kind;
-	const heads = useQuery<Head>(
-		`SELECT a.id AS algebra_id, p.id AS property_id, a.symbol, a.kind, p.name, ${ALIASES}, p.definition, p.variables, p.context, p.note, s.symbol AS structure, a.parameters,
+	const heads = useQuery<Head>(`
+		SELECT a.id AS algebra_id, p.id AS property_id, a.symbol, a.kind, p.name, ${ALIASES}, p.definition, p.variables, p.context, p.note, s.symbol AS structure, a.parameters,
 			x.status, x.evidence, x.detail,
 			EXISTS (SELECT 1 FROM assertion y JOIN property c ON c.id = y.property_id AND c.kind = a.kind AND c.kind IN ('unary', 'binary') AND c.slug = 'closed' WHERE y.algebra_id = a.id AND y.status IN ('fails', 'nearly')) AS partial
-		 FROM algebra a JOIN structure s ON s.id = a.structure_id JOIN property p ON p.kind = ? AND p.slug = ? LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
-		 WHERE a.slug = ?`, [kind, property, algebra]);
-	const operations = useQuery<{ symbol: string }>(
-		`SELECT o.symbol FROM algebra a JOIN algebra_operation ao ON ao.algebra_id = a.id JOIN operation o ON o.id = ao.operation_id
-		 WHERE a.slug = ? ORDER BY ao.position`, [algebra]);
+		FROM algebra a JOIN structure s ON s.id = a.structure_id JOIN property p ON p.kind = ? AND p.slug = ? LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
+		WHERE a.slug = ?`, [kind, property, algebra]);
+	const operations = useQuery<{ symbol: string }>(`
+		SELECT o.symbol FROM algebra a JOIN algebra_operation ao ON ao.algebra_id = a.id JOIN operation o ON o.id = ao.operation_id
+		WHERE a.slug = ? ORDER BY ao.position`, [algebra]);
 	if (!heads || !operations) return <main><Loading /></main>;
 	if (!heads[0]) return <Missing what={`property “${property}” for “${algebra}”`} />;
 	return <Answer key={`${algebra}/${property}`} head={heads[0]} operations={operations.map((o) => o.symbol)} algebra={algebra} property={property} />;
@@ -87,15 +87,15 @@ export function AssertionPage({ algebra, property }: { algebra: string; property
 
 function Answer({ head, operations, algebra, property }: { head: Head; operations: string[]; algebra: string; property: string }) {
 	const key = [head.algebra_id, head.property_id];
-	const proofs = useQuery<Proof>(
-		`SELECT id, language, state, verdict, path, line, end_line, axioms, updated FROM proof WHERE algebra_id = ? AND property_id = ?
-		 ORDER BY CASE state WHEN 'checked' THEN 1 WHEN 'incomplete' THEN 2 ELSE 3 END, verdict IN ('nearly', 'where-defined') DESC, language = 'lean' DESC, id`, key, "all");
-	const rules = useQuery<{ kind: Kind; text: string; origin: string; path: string | null; line: number | null }>(
-		"SELECT r.kind, r.text, r.origin, r.path, r.line FROM derivation d JOIN rule r ON r.id = d.rule_id WHERE d.algebra_id = ? AND d.property_id = ?", key, "all");
-	const premises = useQuery<Premise>(
-		`SELECT a.slug AS algebra, a.symbol, p.slug, p.name, x.status, x.detail FROM derivation_premise d
-		 JOIN algebra a ON a.id = d.premise_algebra_id JOIN property p ON p.id = d.premise_property_id
-		 JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id WHERE d.algebra_id = ? AND d.property_id = ?`, key, "all");
+	const proofs = useQuery<Proof>(`
+		SELECT id, language, state, verdict, path, line, end_line, axioms, updated FROM proof WHERE algebra_id = ? AND property_id = ?
+		ORDER BY CASE state WHEN 'checked' THEN 1 WHEN 'incomplete' THEN 2 ELSE 3 END, verdict IN ('nearly', 'where-defined') DESC, language = 'lean' DESC, id`, key, "all");
+	const rules = useQuery<{ kind: Kind; text: string; origin: string; path: string | null; line: number | null }>(`
+		SELECT r.kind, r.text, r.origin, r.path, r.line FROM derivation d JOIN rule r ON r.id = d.rule_id WHERE d.algebra_id = ? AND d.property_id = ?`, key, "all");
+	const premises = useQuery<Premise>(`
+		SELECT a.slug AS algebra, a.symbol, p.slug, p.name, x.status, x.detail FROM derivation_premise d
+		JOIN algebra a ON a.id = d.premise_algebra_id JOIN property p ON p.id = d.premise_property_id
+		JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id WHERE d.algebra_id = ? AND d.property_id = ?`, key, "all");
 	return (
 		<main>
 			<div className="title">

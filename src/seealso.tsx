@@ -25,9 +25,9 @@ interface Alike {
 	differences: string;
 }
 
-const useAlike = (type: "structure" | "algebra", slug: string) => useQuery<Alike>(
-	`SELECT y.slug, y.symbol, ${type === "structure" ? "y.name" : "''"} AS name, s.score, s.alike, s.compared, s.differences
-	 FROM ${type} x JOIN similar s ON s.type = '${type}' AND s.id = x.id JOIN ${type} y ON y.id = s.other_id WHERE x.slug = ? ORDER BY s.position`, [slug]);
+const useAlike = (type: "structure" | "algebra", slug: string) => useQuery<Alike>(`
+	SELECT y.slug, y.symbol, ${type === "structure" ? "y.name" : "''"} AS name, s.score, s.alike, s.compared, s.differences
+	FROM ${type} x JOIN similar s ON s.type = '${type}' AND s.id = x.id JOIN ${type} y ON y.id = s.other_id WHERE x.slug = ? ORDER BY s.position`, [slug]);
 
 const FEW = 12, FEW_DIFFERENCES = 8;
 
@@ -72,9 +72,9 @@ interface Similar {
 export function SeeAlso({ type, id, slug, kind: here }: { type: "structure" | "operation" | "property"; id: number; slug: string; kind?: Kind }) {
 	const symbol = type === "property" ? "NULL" : "x.symbol", kind = type === "structure" ? "NULL" : "x.kind";
 	const [definition, variables] = type === "property" ? ["x.definition", "x.variables"] : ["NULL", "NULL"];
-	const similar = useQuery<Similar>(
-		`SELECT s.type, ${kind} AS kind, x.slug, ${symbol} AS symbol, x.name, x.description, ${definition} AS definition, ${variables} AS variables
-		 FROM see_also s JOIN ${type} x ON x.id = s.other_id WHERE s.type = ? AND s.id = ? ORDER BY s.position`, [type, id]);
+	const similar = useQuery<Similar>(`
+		SELECT s.type, ${kind} AS kind, x.slug, ${symbol} AS symbol, x.name, x.description, ${definition} AS definition, ${variables} AS variables
+		FROM see_also s JOIN ${type} x ON x.id = s.other_id WHERE s.type = ? AND s.id = ? ORDER BY s.position`, [type, id]);
 	const alike = useAlike("structure", type === "structure" ? slug : "");
 	if (!similar || !alike || !similar.length && !alike.length) return null;
 	return (
@@ -115,26 +115,26 @@ const ALONE = "('endorelation', 'unary', 'binary', 'nary')"; // the kinds with a
  *  structures, similar operations on the same structure, and similar properties. */
 export function SeeAlsoAlgebra({ slug, structure, property }: { slug: string; structure: string; property?: string }) {
 	const facts = "LEFT JOIN property p ON p.kind = b.kind AND p.slug = ?2 LEFT JOIN assertion x ON x.algebra_id = b.id AND x.property_id = p.id";
-	const elsewhere = useQuery<Neighbour>(
-		`SELECT b.slug, b.kind, b.symbol, x.status, x.detail
-		 FROM algebra a JOIN see_also s ON s.type = 'structure' AND s.id = a.structure_id
-		 JOIN structure t ON t.id = s.other_id JOIN algebra b ON b.slug = a.kind || '/' || t.slug || '/' || ?3 ${facts}
-		 WHERE a.slug = ?1 ORDER BY s.position`, [slug, property ?? null, slug.split("/")[2]]);
+	const elsewhere = useQuery<Neighbour>(`
+		SELECT b.slug, b.kind, b.symbol, x.status, x.detail
+		FROM algebra a JOIN see_also s ON s.type = 'structure' AND s.id = a.structure_id
+		JOIN structure t ON t.id = s.other_id JOIN algebra b ON b.slug = a.kind || '/' || t.slug || '/' || ?3 ${facts}
+		WHERE a.slug = ?1 ORDER BY s.position`, [slug, property ?? null, slug.split("/")[2]]);
 	// one of the operations is replaced, and the others stay. A relation can also be like an operation.
-	const others = useQuery<Neighbour>(
-		`SELECT b.slug, b.kind, b.symbol, x.status, x.detail
-		 FROM algebra a JOIN algebra_operation o ON o.algebra_id = a.id JOIN see_also s ON s.type = 'operation' AND s.id = o.operation_id
-		 JOIN algebra b ON b.structure_id = a.structure_id AND (b.kind = a.kind OR ?2 IS NULL AND a.kind IN ${ALONE} AND b.kind IN ${ALONE})
-		 JOIN algebra_operation r ON r.algebra_id = b.id AND r.position = o.position AND r.operation_id = s.other_id ${facts}
-		 WHERE a.slug = ?1 AND NOT EXISTS (
+	const others = useQuery<Neighbour>(`
+		SELECT b.slug, b.kind, b.symbol, x.status, x.detail
+		FROM algebra a JOIN algebra_operation o ON o.algebra_id = a.id JOIN see_also s ON s.type = 'operation' AND s.id = o.operation_id
+		JOIN algebra b ON b.structure_id = a.structure_id AND (b.kind = a.kind OR ?2 IS NULL AND a.kind IN ${ALONE} AND b.kind IN ${ALONE})
+		JOIN algebra_operation r ON r.algebra_id = b.id AND r.position = o.position AND r.operation_id = s.other_id ${facts}
+		WHERE a.slug = ?1 AND NOT EXISTS (
 			SELECT 1 FROM algebra_operation u JOIN algebra_operation v ON v.algebra_id = b.id AND v.position = u.position
 			WHERE u.algebra_id = a.id AND u.position <> o.position AND u.operation_id <> v.operation_id)
-		 GROUP BY b.id ORDER BY o.position, min(s.position)`, [slug, property ?? null]);
-	const properties = useQuery<Sibling>(
-		`SELECT q.slug, q.name, q.definition, q.variables, x.status
-		 FROM algebra a JOIN property p ON p.kind = a.kind AND p.slug = ?2 JOIN see_also s ON s.type = 'property' AND s.id = p.id
-		 JOIN property q ON q.id = s.other_id AND q.kind = p.kind LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = q.id
-		 WHERE a.slug = ?1 ORDER BY s.position`, [slug, property ?? null]);
+		GROUP BY b.id ORDER BY o.position, min(s.position)`, [slug, property ?? null]);
+	const properties = useQuery<Sibling>(`
+		SELECT q.slug, q.name, q.definition, q.variables, x.status
+		FROM algebra a JOIN property p ON p.kind = a.kind AND p.slug = ?2 JOIN see_also s ON s.type = 'property' AND s.id = p.id
+		JOIN property q ON q.id = s.other_id AND q.kind = p.kind LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = q.id
+		WHERE a.slug = ?1 ORDER BY s.position`, [slug, property ?? null]);
 	const alike = useAlike("algebra", property ? "" : slug); // as a whole: not for one property
 	if (!elsewhere || !others || !properties || !alike || !elsewhere.length && !others.length && !properties.length && !alike.length) return null;
 	const mark = ({ status }: { status: Status | null }) => property && <><Mark status={status} /> </>;

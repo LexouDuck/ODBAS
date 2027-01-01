@@ -88,21 +88,21 @@ const GROUPS: [string, (r: Row) => boolean][] = [
 ];
 
 export function AlgebraPage({ slug }: { slug: string }) {
-	const heads = useQuery<Head>(
-		`SELECT a.id, a.symbol, a.kind, a.note, a.truth_table, a.cayley_table, s.elements, s.slug AS structure, s.name AS structure_name, s.symbol AS structure_symbol
-		 FROM algebra a JOIN structure s ON s.id = a.structure_id WHERE a.slug = ?`, [slug]);
-	const operations = useQuery<Operation>(
-		`SELECT o.slug, o.kind, o.name, o.symbol, o.description, o.wikipedia FROM algebra a JOIN algebra_operation ao ON ao.algebra_id = a.id
-		 JOIN operation o ON o.id = ao.operation_id WHERE a.slug = ? ORDER BY ao.position`, [slug]);
-	const expressions = useQuery<{ language: Language; expression: string }>(
-		"SELECT e.language, e.expression FROM algebra a JOIN algebra_expression e ON e.algebra_id = a.id WHERE a.slug = ? ORDER BY e.language = 'lean' DESC, e.language", [slug]);
-	const definitions = useQuery<Definition>(
-		`SELECT d.id, d.language, d.source, d.library, d.path, d.line, d.end_line, x.used FROM algebra a JOIN algebra_definition x ON x.algebra_id = a.id
-		 JOIN definition d ON d.id = x.definition_id WHERE a.slug = ? ORDER BY x.position`, [slug]);
-	const rows = useQuery<Row>(
-		`SELECT p.id, p.slug, p.name, p.kind, ${ALIASES}, p.composite, p.definition, p.variables, x.status, x.evidence, x.detail
-		 FROM algebra a JOIN property p ON p.kind = a.kind LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
-		 WHERE a.slug = ? ORDER BY p.composite DESC, CASE WHEN p.composite THEN -p.id ELSE p.id END`, [slug]);
+	const heads = useQuery<Head>(`
+		SELECT a.id, a.symbol, a.kind, a.note, a.truth_table, a.cayley_table, s.elements, s.slug AS structure, s.name AS structure_name, s.symbol AS structure_symbol
+		FROM algebra a JOIN structure s ON s.id = a.structure_id WHERE a.slug = ?`, [slug]);
+	const operations = useQuery<Operation>(`
+		SELECT o.slug, o.kind, o.name, o.symbol, o.description, o.wikipedia FROM algebra a JOIN algebra_operation ao ON ao.algebra_id = a.id
+		JOIN operation o ON o.id = ao.operation_id WHERE a.slug = ? ORDER BY ao.position`, [slug]);
+	const expressions = useQuery<{ language: Language; expression: string }>(`
+		SELECT e.language, e.expression FROM algebra a JOIN algebra_expression e ON e.algebra_id = a.id WHERE a.slug = ? ORDER BY e.language = 'lean' DESC, e.language`, [slug]);
+	const definitions = useQuery<Definition>(`
+		SELECT d.id, d.language, d.source, d.library, d.path, d.line, d.end_line, x.used FROM algebra a JOIN algebra_definition x ON x.algebra_id = a.id
+		JOIN definition d ON d.id = x.definition_id WHERE a.slug = ? ORDER BY x.position`, [slug]);
+	const rows = useQuery<Row>(`
+		SELECT p.id, p.slug, p.name, p.kind, ${ALIASES}, p.composite, p.definition, p.variables, x.status, x.evidence, x.detail
+		FROM algebra a JOIN property p ON p.kind = a.kind LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
+		WHERE a.slug = ? ORDER BY p.composite DESC, CASE WHEN p.composite THEN -p.id ELSE p.id END`, [slug]);
 	if (!heads || !operations || !rows || !expressions || !definitions) return <main><Loading /></main>;
 	const head = heads[0];
 	if (!head) return <Missing what={`algebra “${slug}”`} />;

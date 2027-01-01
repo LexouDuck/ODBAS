@@ -27,10 +27,10 @@ const COLUMNS: Record<string, Column<Listed>> = {
 };
 
 export function OperationsPage({ kind }: { kind: Kind }) {
-	const rows = useQuery<Listed>(
-		`SELECT o.*, (SELECT group_concat(value, ', ') FROM alias WHERE operation_id = o.id) AS aliases,
+	const rows = useQuery<Listed>(`
+		SELECT o.*, (SELECT group_concat(value, ', ') FROM alias WHERE operation_id = o.id) AS aliases,
 			(SELECT count(*) FROM algebra_operation ao JOIN algebra a ON a.id = ao.algebra_id WHERE ao.operation_id = o.id AND a.kind = o.kind) AS structures
-		 FROM operation o WHERE o.kind = ? ORDER BY o.id`, [kind]);
+		FROM operation o WHERE o.kind = ? ORDER BY o.id`, [kind]);
 	const { sorted, head } = useSorted(rows, COLUMNS);
 	if (!SINGLE.includes(kind)) return <Missing what={`list of operations of the kind “${kind}”`} />;
 	return (
@@ -57,11 +57,11 @@ export function OperationsPage({ kind }: { kind: Kind }) {
 
 export function OperationPage({ kind, slug }: { kind: Kind; slug: string }) {
 	const found = useQuery<Operation>("SELECT * FROM operation WHERE kind = ? AND slug = ?", [kind, slug]);
-	const aliases = useQuery<{ value: string }>(
-		"SELECT value FROM alias WHERE operation_id = (SELECT id FROM operation WHERE kind = ? AND slug = ?)", [kind, slug]);
-	const algebras = useQuery<Algebra>(
-		`SELECT a.id, a.slug, a.symbol, a.kind FROM operation o JOIN algebra_operation ao ON ao.operation_id = o.id
-		 JOIN algebra a ON a.id = ao.algebra_id WHERE o.kind = ? AND o.slug = ? ORDER BY a.id`, [kind, slug]);
+	const aliases = useQuery<{ value: string }>(`
+		SELECT value FROM alias WHERE operation_id = (SELECT id FROM operation WHERE kind = ? AND slug = ?)`, [kind, slug]);
+	const algebras = useQuery<Algebra>(`
+		SELECT a.id, a.slug, a.symbol, a.kind FROM operation o JOIN algebra_operation ao ON ao.operation_id = o.id
+		JOIN algebra a ON a.id = ao.algebra_id WHERE o.kind = ? AND o.slug = ? ORDER BY a.id`, [kind, slug]);
 	if (!found || !aliases || !algebras) return <main><Loading /></main>;
 	const o = found[0];
 	if (!o) return <Missing what={`operation “${slug}”`} />;
