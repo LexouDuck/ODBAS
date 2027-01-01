@@ -143,7 +143,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 									<li key={r.id}>
 										<a href={algebraHref(slug, r.slug)} title={spoken(r, algebra) ?? undefined}><Mark status={r.status} /> <span>{r.name}</span></a>
 										<Aliases names={r.aliases} />
-										{r.detail && <span className="detail math">{r.detail}</span>}
+										{r.detail && <span className="detail math"><Sym>{r.detail}</Sym></span>}
 										{r.evidence && <EvidenceTag evidence={r.evidence} />}
 									</li>
 								))}

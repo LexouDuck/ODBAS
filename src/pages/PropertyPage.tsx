@@ -1,5 +1,5 @@
 import { useQuery } from "../db";
-import { ALIASES, KINDS, LANGUAGE, sourceUrl, STATUS, STATUSES, type Algebra, type Assertion, type Kind, type Language, type Property } from "../model";
+import { ALIASES, KINDS, LANGUAGE, sourceUrl, STATUS, STATUSES, type Algebra, type Assertion, type Kind, type Language, type Property, type Status } from "../model";
 import { SeeAlso } from "../seealso";
 import { algebraHref, article, Aliases, Code, Definition, indices, Loading, Mark, Missing, PropertyLink, Rule, Sym, Wikipedia } from "../ui";
 import { KindTabs } from "./TablePage";
@@ -22,6 +22,9 @@ const NEAR_MISS = {
 	"not-unique": ": it holds but for the uniqueness",
 	"where-defined": ": it holds where the operation is defined",
 };
+
+/** Of these, one wants to know for which element they hold, or don't. */
+const DETAILED = new Set<Status>(["holds", "where-defined", "nearly"]);
 
 type Listed = Details & { holds: number; nearly: number; fails: number };
 
@@ -108,7 +111,7 @@ function PropertyDetails({ p }: { p: Details }) {
 						<h2>{STATUS[status].title} <span className="count">{group.length}</span></h2>
 						<ul className="algebras">
 							{group.map((a) => (
-								<li key={a.id}><a href={algebraHref(a.slug, p.slug)} title={a.detail ?? undefined}><Mark {...a} /> <Sym>{a.symbol}</Sym></a>{status === "nearly" && a.detail && <span className="hint"> <Sym>{a.detail}</Sym></span>}</li>
+								<li key={a.id}><a href={algebraHref(a.slug, p.slug)} title={a.detail ?? undefined}><Mark {...a} /> <Sym>{a.symbol}</Sym></a>{DETAILED.has(status) && a.detail && <span className="hint"> <Sym>{a.detail}</Sym></span>}</li>
 							))}
 						</ul>
 					</section>
