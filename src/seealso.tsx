@@ -15,7 +15,15 @@ function Section({ children }: { children: ReactNode }) {
 const AsKind = ({ kind, here }: { kind: Kind | null; here?: Kind }) =>
 	kind && here && kind !== here ? <span className="hint"> as {article(KINDS[kind].name)}</span> : null;
 
-interface Alike { slug: string; symbol: string; name: string; score: number; alike: number; compared: number; differences: string }
+interface Alike {
+	slug: string;
+	symbol: string;
+	name: string;
+	score: number;
+	alike: number;
+	compared: number;
+	differences: string;
+}
 
 const useAlike = (type: "structure" | "algebra", slug: string) => useQuery<Alike>(
 	`SELECT y.slug, y.symbol, ${type === "structure" ? "y.name" : "''"} AS name, s.score, s.alike, s.compared, s.differences
@@ -49,7 +57,16 @@ function Alikes({ list, besides = [], link }: { list: Alike[]; besides?: string[
 	);
 }
 
-interface Similar { type: string; kind: Kind | null; slug: string; symbol: string | null; name: string; description: string | null; definition: string | null; variables: string | null }
+interface Similar {
+	type: string;
+	kind: Kind | null;
+	slug: string;
+	symbol: string | null;
+	name: string;
+	description: string | null;
+	definition: string | null;
+	variables: string | null;
+}
 
 /** For the page of a structure, an operation or a property. */
 export function SeeAlso({ type, id, slug, kind: here }: { type: "structure" | "operation" | "property"; id: number; slug: string; kind?: Kind }) {
@@ -77,8 +94,20 @@ export function SeeAlso({ type, id, slug, kind: here }: { type: "structure" | "o
 	);
 }
 
-interface Neighbour { slug: string; kind: Kind; symbol: string; status: Status | null; detail: string | null }
-interface Sibling { slug: string; name: string; definition: string | null; variables: string | null; status: Status | null }
+interface Neighbour {
+	slug: string;
+	kind: Kind;
+	symbol: string;
+	status: Status | null;
+	detail: string | null;
+}
+interface Sibling {
+	slug: string;
+	name: string;
+	definition: string | null;
+	variables: string | null;
+	status: Status | null;
+}
 
 const ALONE = "('endorelation', 'unary', 'binary', 'nary')"; // the kinds with a single operation
 

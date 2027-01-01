@@ -2,7 +2,10 @@ import { useSyncExternalStore } from "react";
 
 // Routes live in the hash, because GitHub Pages cannot rewrite unknown paths to index.html.
 
-export interface Route { path: string[]; search: URLSearchParams }
+export interface Route {
+	path: string[];
+	search: URLSearchParams;
+}
 
 function subscribe(listener: () => void) {
 	addEventListener("hashchange", listener);

@@ -5,9 +5,11 @@ import { useSorted, type Column } from "../sort";
 import { AlgebraLink, Loading, Missing, PropertyLink, spoken } from "../ui";
 import { KindTabs } from "./TablePage";
 
-interface Condition { slug: string; answer: Answer }
+interface Condition {
+	slug: string;
+	answer: Answer;
+}
 type Answer = keyof typeof ANSWERS;
-
 /** What can be asked, with the sign for it in the address: "associative,!commutative". */
 const ANSWERS = {
 	is:      { name: "is",                  sign: "",  statuses: ["holds"] },
@@ -40,7 +42,7 @@ function matching(kind: Kind, conditions: Condition[]): [string, Value[]] {
 type Found = Algebra & { structure: string; operations: string };
 
 const COLUMNS: Record<string, Column<Found>> = {
-	algebra: { title: "Algebra", value: (a) => a.symbol },
+	algebra:   { title: "Algebra",   value: (a) => a.symbol },
 	structure: { title: "Structure", value: (a) => a.structure },
 	operation: { title: "Operation", value: (a) => a.operations },
 };

@@ -45,26 +45,31 @@ const FUNCTIONS: Record<string, (a: number, b: number) => number> = {
 	"imp-goguen": (a, b) => a <= b ? 1 : b / a,
 };
 
-export interface Numbers { whole?: boolean; min: number; max: number; zero?: false }
+export interface Numbers {
+	whole?: boolean;
+	min: number;
+	max: number;
+	zero?: false;
+}
 
 // by the slug of the structure, in data/structures.toml. On ℚ, ^ and √ are only defined here and
 // there, which cannot be drawn. Neither can ↑↑ be when only one of the two numbers has to be whole.
 const NUMBERS: Record<string, Numbers> = {
-	"nat": { whole: true, min: 0, max: Infinity },
-	"nat-nonzero": { whole: true, min: 1, max: Infinity },
-	"int": { whole: true, min: -Infinity, max: Infinity },
-	"int-nonzero": { whole: true, min: -Infinity, max: Infinity, zero: false },
-	"rat": { min: -Infinity, max: Infinity },
-	"rat-nonzero": { min: -Infinity, max: Infinity },
-	"rat-nonneg": { min: 0, max: Infinity },
-	"rat-positive": { min: 0, max: Infinity },
-	"real": { min: -Infinity, max: Infinity },
-	"real-nonzero": { min: -Infinity, max: Infinity },
-	"real-nonneg": { min: 0, max: Infinity },
-	"real-positive": { min: 0, max: Infinity },
-	"interval-01": { min: 0, max: 1 },
-	"interval-11": { min: -1, max: 1 },
-	"interval-11-open": { min: -1, max: 1 },
+	"nat":              { whole: true, min: 0,         max: Infinity },
+	"nat-nonzero":      { whole: true, min: 1,         max: Infinity },
+	"int":              { whole: true, min: -Infinity, max: Infinity },
+	"int-nonzero":      { whole: true, min: -Infinity, max: Infinity, zero: false },
+	"rat":              {              min: -Infinity, max: Infinity },
+	"rat-nonzero":      {              min: -Infinity, max: Infinity },
+	"rat-nonneg":       {              min: 0,         max: Infinity },
+	"rat-positive":     {              min: 0,         max: Infinity },
+	"real":             {              min: -Infinity, max: Infinity },
+	"real-nonzero":     {              min: -Infinity, max: Infinity },
+	"real-nonneg":      {              min: 0,         max: Infinity },
+	"real-positive":    {              min: 0,         max: Infinity },
+	"interval-01":      {              min: 0,         max: 1 },
+	"interval-11":      {              min: -1,        max: 1 },
+	"interval-11-open": {              min: -1,        max: 1 },
 };
 
 const STEPS = 30;
@@ -73,11 +78,26 @@ const STEPS = 30;
 const near = (x: number) => { const unit = round(x) / 10; return Math.ceil(x / unit - 1e-9) * unit; };
 
 type Point = [a: number, b: number, height: number]; // each from −1 to 1 when it is in the box
-interface Shape { points: Point[]; shade: number } // from −1 to 1 too
-interface Scene { from: number; to: number; low: number; high: number; limit: number; shapes: Shape[] }
+interface Shape {
+	points: Point[];
+	shade: number;
+}
+interface Scene {
+	from: number;
+	to: number;
+	low: number;
+	high: number;
+	limit: number;
+	shapes: Shape[];
+}
 
 /** What the shade shows, from −limit to limit. */
-export interface Tone { of: (a: number, b: number) => number; name: string; limit?: number; ends?: [low: string, high: string] }
+export interface Tone {
+	of: (a: number, b: number) => number;
+	name: string;
+	limit?: number;
+	ends?: [low: string, high: string];
+}
 
 /** What there is to see for a and b up to `range`. */
 function build(f: (a: number, b: number) => number, numbers: Numbers, range: number, tone?: Tone): Scene {
@@ -152,7 +172,11 @@ function cut(points: Point[], side: 1 | -1): Point[] {
 	});
 }
 
-interface View { turn: number; tilt: number; range: number }
+interface View {
+	turn: number;
+	tilt: number;
+	range: number;
+}
 
 function draw(canvas: HTMLCanvasElement, scene: Scene, view: View, whole: boolean, names: string[], tone?: Tone) {
 	const ctx = canvas.getContext("2d")!;

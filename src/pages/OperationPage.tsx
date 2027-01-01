@@ -20,10 +20,10 @@ const SINGLE = (Object.keys(KINDS) as Kind[]).filter((kind) => KINDS[kind].parts
 type Listed = Operation & { slug: string; aliases: string | null; structures: number };
 
 const COLUMNS: Record<string, Column<Listed>> = {
-	symbol: { title: "Symbol", value: (o) => o.symbol },
-	name: { title: "Name", value: (o) => o.name },
+	symbol:      { title: "Symbol",      value: (o) => o.symbol },
+	name:        { title: "Name",        value: (o) => o.name },
 	description: { title: "Description", value: (o) => o.description },
-	structures: { title: "Structures", value: (o) => o.structures, largest: true },
+	structures:  { title: "Structures",  value: (o) => o.structures, largest: true },
 };
 
 export function OperationsPage({ kind }: { kind: Kind }) {

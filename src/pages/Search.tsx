@@ -4,7 +4,15 @@ import { KINDS, type Kind } from "../model";
 import { Aliases, article, Sym } from "../ui";
 
 /** `kind` is null for a structure. */
-interface Entry { type: "structure" | "operation" | "property" | "algebra"; kind: Kind | null; path: string; name: string; symbol: string; slug: string; aliases: string }
+interface Entry {
+	type: "structure" | "operation" | "property" | "algebra";
+	kind: Kind | null;
+	path: string;
+	name: string;
+	symbol: string;
+	slug: string;
+	aliases: string;
+}
 
 // Small enough to fetch once, the first time someone uses the box.
 const ENTRIES = `

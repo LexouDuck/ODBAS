@@ -7,7 +7,13 @@ export type Language = "math" | "lean" | "rocq" | "agda";
 
 // In the order of the tabs. `signs` stand for the operations in the definitions of properties,
 // and `parts` are their kinds, as in tools/catalogue.py.
-export const KINDS: Record<Kind, { name: string; plural: string; shape: string; signs: string[]; parts: Kind[] }> = {
+export const KINDS: Record<Kind, {
+	name: string;
+	plural: string;
+	shape: string;
+	signs: string[];
+	parts: Kind[];
+}> = {
 	endorelation:      { name: "relation",                         plural: "Relations",             shape: "⊆ S × S",      signs: ["○"],           parts: ["endorelation"] },
 	unary:             { name: "function",                         plural: "Functions",             shape: "S → S",        signs: ["f"],           parts: ["unary"] },
 	binary:            { name: "binary operation",                 plural: "Binary operations",     shape: "S × S → S",    signs: ["○"],           parts: ["binary"] },
@@ -28,7 +34,11 @@ export function partOf(kind: Kind, positions: number[]): { kind: Kind; signs: st
 }
 
 /** What to say of a fact, and what that means. In the order that they are listed in. */
-export const STATUS: Record<Status, { name: string; title: string; meaning: string }> = {
+export const STATUS: Record<Status, {
+	name: string;
+	title: string;
+	meaning: string;
+}> = {
 	holds:            { name: "holds",               title: "Holds",               meaning: "It is true of all elements." },
 	"where-defined":  { name: "holds where defined", title: "Holds where defined", meaning: "The operation is not defined everywhere; the property holds wherever it is." },
 	nearly:           { name: "nearly holds",        title: "Nearly holds",        meaning: "It fails, but only just: for a single element, for a single n, or because what exists is not unique." },
@@ -43,13 +53,33 @@ export const EVIDENCE: Record<Evidence, { name: string; meaning: string }> = {
 	derived: { name: "derived", meaning: "It follows from proved facts." },
 };
 
-export const LANGUAGE: Record<Language, string> = { math: "On paper", lean: "Lean", rocq: "Rocq", agda: "Agda" };
+export const LANGUAGE: Record<Language, string> = {
+	math: "On paper",
+	lean: "Lean",
+	rocq: "Rocq",
+	agda: "Agda",
+};
 
-export interface Algebra { id: number; slug: string; symbol: string; kind: Kind }
-export interface Property { id: number; slug: string; name: string; kind: Kind; aliases?: string | null }
+export interface Algebra {
+	id: number;
+	slug: string;
+	symbol: string;
+	kind: Kind;
+}
+export interface Property {
+	id: number;
+	slug: string;
+	name: string;
+	kind: Kind;
+	aliases?: string | null;
+}
 /** The other names of property p, in a query. */
 export const ALIASES = "(SELECT group_concat(value, ', ') FROM alias WHERE property_id = p.id AND type = 'name') AS aliases";
-export interface Assertion { status: Status; evidence: Evidence | null; detail: string | null }
+export interface Assertion {
+	status: Status;
+	evidence: Evidence | null;
+	detail: string | null;
+}
 
 export const REPOSITORY = "https://github.com/LexouDuck/ODBAS";
 export const sourceUrl = (path: string, line?: number | null, end?: number | null) =>

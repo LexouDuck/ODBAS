@@ -3,7 +3,10 @@
 // This says them about one algebra.
 
 /** `own` marks what was filled in, so that the page can tell the ⇒ of (𝔹, ⇒) from "implies". */
-export interface Part { text: string; own: boolean }
+export interface Part {
+	text: string;
+	own: boolean;
+}
 
 export function formulate(definition: string, structure: string, operations: string[], signs = operations.length === 2 ? ["⊕", "⊗"] : ["○"]): Part[] {
 	const parts: Part[] = [];

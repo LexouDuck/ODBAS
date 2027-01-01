@@ -26,11 +26,11 @@ const NEAR_MISS = {
 type Listed = Details & { holds: number; nearly: number; fails: number };
 
 const COLUMNS: Record<string, Column<Listed>> = {
-	name: { title: "Property", value: (p) => p.name },
+	name:       { title: "Property",   value: (p) => p.name },
 	definition: { title: "Definition", value: (p) => p.definition },
-	holds: { title: "Holds", value: (p) => p.holds, largest: true },
-	nearly: { title: "Nearly", value: (p) => p.nearly, largest: true },
-	fails: { title: "Fails", value: (p) => p.fails, largest: true },
+	holds:      { title: "Holds",      value: (p) => p.holds, largest: true },
+	nearly:     { title: "Nearly",     value: (p) => p.nearly, largest: true },
+	fails:      { title: "Fails",      value: (p) => p.fails, largest: true },
 };
 
 export function PropertiesPage({ kind }: { kind: Kind }) {
