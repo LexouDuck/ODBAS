@@ -354,7 +354,7 @@ wikipedia = "Chebyshev polynomials"
 [unary.cube]
 symbol = "…³"
 name = "Cube"
-description = "A number times itself, and once more: the volume of a cube whose side is that number."
+description = "A number times itself times itself: the volume of a cube whose side is that number."
 wikipedia = "Cube (algebra)"
 
 [unary.fourth-power]
@@ -366,7 +366,7 @@ wikipedia = "Fourth power"
 [unary.sqrt]
 symbol = "²√…"
 name = "Square root"
-description = "The non-negative number whose square is the given one. Negative numbers have no square root among the real numbers, but they do in ℂ."
+description = "The non-negative number whose square is the given one. Negative numbers have no square root in ℝ, but they do in ℂ."
 wikipedia = "Square root"
 
 [unary.cbrt]
@@ -987,13 +987,13 @@ wikipedia = "Relational algebra"
 [binary.add]
 symbol = "+"
 name = "Addition"
-description = "What two quantities make when they are put together."
+description = "Elementary arithmetic operation which gives a sum of two numbers."
 wikipedia = "Addition"
 
 [binary.sub]
 symbol = "−"
 name = "Subtraction"
-description = "What must be added to b to get a: it undoes addition."
+description = "Elementary arithmetic operation which gives the difference of two numbers. It is the inverse of addition: what must be added to b to get a."
 wikipedia = "Subtraction"
 
 [binary.carry]
@@ -1012,13 +1012,13 @@ wikipedia = "Velocity-addition formula"
 [binary.mul]
 symbol = "×"
 name = "Multiplication"
-description = "On whole numbers, repeated addition: 3 × 4 = 4 + 4 + 4."
+description = "Elementary arithmetic operation which gives a product of two numbers. On whole numbers, it is repeated addition: 3 × 4 = 4 + 4 + 4."
 wikipedia = "Multiplication"
 
 [binary.div]
 symbol = "÷"
 name = "Division"
-description = "What must be multiplied by b to get a: it undoes multiplication. There is no division by 0."
+description = "Elementary arithmetic operation which gives the ratio of two numbers. It is the inverse of multiplication: what must be multiplied by b to get a. Division by 0 is undefined."
 wikipedia = "Division (mathematics)"
 
 [binary.right-div]
@@ -1036,14 +1036,14 @@ wikipedia = "Quasigroup"
 [binary.pow]
 symbol = "^"
 name = "Exponentiation"
-description = "On whole numbers, repeated multiplication: 2 ^ 3 = 2 × 2 × 2. Contrary to + and ×, the two numbers do not play the same role: 2 ^ 3 is not 3 ^ 2."
+description = "On whole numbers, repeated multiplication: 2 ^ 3 = 2 × 2 × 2. Contrary to + and ×, it is not commutative: 2 ^ 3 ≠ 3 ^ 2."
 wikipedia = "Exponentiation"
 
 [binary.tetration]
 symbol = "↑↑"
 name = "Tetration"
 aliases = ["Hyper-4", "Power tower"]
-description = "Repeated exponentiation, as ^ is repeated ×: 2 ↑↑ 4 = 2 ^ (2 ^ (2 ^ 2)) = 65536. One starts from the right, as from the left it would only be 2 ^ (2 × 2 × 2)."
+description = "On whole numbers, repeated exponentiation: 2 ↑↑ 4 = 2 ^ (2 ^ (2 ^ 2)) = 65536. One starts from the right, as from the left it would only be 2 ^ (2 × 2 × 2)."
 wikipedia = "Tetration"
 
 [binary.root]

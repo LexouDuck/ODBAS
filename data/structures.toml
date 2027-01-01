@@ -72,29 +72,29 @@ cardinality = "2"
 cardinality_class = "finite"
 wikipedia = "Boolean domain"
 
-[kleene]
-symbol = "K₃"
-name = "Truth values of Kleene"
-aliases = ["Three-valued logic", "Ternary logic"]
-kind = "set"
-description = "True (T), false (F) and unknown (U), which is what NULL is in SQL. A result is known when it is the same whatever the unknown value turns out to be: F ∧ U is F, but T ∧ U is U. No formula is always true, not even p ∨ ¬p."
-cardinality = "3"
-cardinality_class = "finite"
-elements = ["T", "U", "F"]
-lean_elements = "Odbas.Kleene."
-wikipedia = "Three-valued logic"
-
 [trit]
 symbol = "𝕋"
 name = "Ternary digits"
 aliases = ["Trits"]
 kind = "set"
-description = "The digits of base 3: 0, 1 and 2. They also serve as truth values: 0 for false, 1 for undecided, 2 for true. Some computers were built to count with them, such as the Setun in 1958."
+description = "The digits of base 3: 0, 1 and 2. They also serve as truth values: 0 for false, 1 for undecided, 2 for true."
 cardinality = "3"
 cardinality_class = "finite"
 elements = ["0", "1", "2"]
 lean_elements = "Odbas.Trit."
 wikipedia = "Ternary numeral system"
+
+[kleene]
+symbol = "K₃"
+name = "Truth values of Kleene"
+aliases = ["Three-valued logic", "Ternary logic"]
+kind = "set"
+description = "True (T), false (F) and unknown (U). A result is known when it is the same whatever the unknown value turns out to be: F ∧ U is F, but T ∧ U is U. No formula is always true, not even p ∨ ¬p."
+cardinality = "3"
+cardinality_class = "finite"
+elements = ["T", "U", "F"]
+lean_elements = "Odbas.Kleene."
+wikipedia = "Three-valued logic"
 
 [relation]
 symbol = "R"
