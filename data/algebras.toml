@@ -3604,6 +3604,14 @@ lean = "(fun a b => ∃ c, b = a * c : Odbas.Octonion → Odbas.Octonion → Pro
 ["endorelation/octonion/not-dvd"]
 lean = "(fun a b => ¬ ∃ c, b = a * c : Odbas.Octonion → Odbas.Octonion → Prop)"
 
+["endorelation/sedenion/dvd"]
+lean = "(fun a b => ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+note = "A product of two sedenions can be 0 when neither is. Because of this, some numbers that are not 0 do not divide all the others, and a can divide b, and b divide c, without a dividing c."
+
+["endorelation/sedenion/not-dvd"]
+lean = "(fun a b => ¬ ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+note = "A product of two sedenions can be 0 when neither is. Because of this, some numbers that are not 0 do not divide all the others, and a can divide b, and b divide c, without a dividing c."
+
 # The greatest common divisor and the least common multiple on ℤ
 
 # Operations on any number of elements, given as a list
@@ -3719,10 +3727,6 @@ lean = "(List.prod : List (Padic p) → Padic p)"
 ["binary/padic-rat/pow"]
 
 ["binary/padic-rat/root"]
-
-["endorelation/sedenion/dvd"]
-
-["endorelation/sedenion/not-dvd"]
 
 ["endorelation/zmod/dvd"]
 

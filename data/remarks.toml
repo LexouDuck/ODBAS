@@ -971,3 +971,7 @@ has-greatest = "0"
 ["endorelation/octonion/dvd"]
 has-least = "1"
 has-greatest = "0"
+
+["endorelation/sedenion/dvd"]
+has-least = "1"
+has-greatest = "0"
