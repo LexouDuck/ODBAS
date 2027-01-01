@@ -12,6 +12,7 @@ from unittest import mock
 import build_db
 import catalogue
 import definitions
+import elements
 import similar
 from catalogue import Catalogue, DataError
 
@@ -215,6 +216,38 @@ class Repository(unittest.TestCase):
 			with sqlite3.connect(Path(folder, "1.db")) as db:
 				self.assertEqual(db.execute("SELECT count(*) FROM assertion WHERE evidence = 'proved'").fetchone(), (0,))
 				self.assertGreater(db.execute("SELECT count(*) FROM algebra").fetchone()[0], 0)
+
+
+class Elements(unittest.TestCase):
+	def test_ordinary_notation(self):
+		c = catalogue.load()
+		for algebra, lean, said in (
+			("binary/int/add", "b.add (-a)", "b − a"),
+			("binary/real/add", "-a + b", "b − a"),
+			("binary/symmetric/op", "b * a⁻¹", "b · a⁻¹"),
+			("binary/real/mean", "2 * b - a", "2b − a"),
+			("binary/fp/min", "↑(p - 1)", "p − 1"),
+			("binary/octonion-unit/mul", "b * ⟨(↑a)⁻¹, ⋯⟩", "b × a⁻¹"),
+			("binary/trit/min", "Odbas.Trit.«2»", "2"),
+			("binary/set/symm-diff", "b \\ a ∪ a \\ b", "a ▵ b"),
+			("binary/bool/and", "true", "T"),
+		):
+			self.assertEqual(elements.ordinary(c, algebra, lean), said)
+
+	def test_a_proof_is_put_together(self):
+		"""With the rule, for what is derived."""
+		c = small({f"binary/{p}": {"name": p, "definition": "∃!(e ∈ S), …"} for p in ("closed", "a", "b")}, ["a => b"])
+		proofs = [{"algebra": F, "property": p, "verdict": "holds", "name": f"f.{p}"} for p in ("closed", "a")]
+		terms = elements.Terms(c, proofs, [{"name": f"rules.binary.{c.rules['binary'][0].id}"}])
+		self.assertIn((F, "b"), terms.facts())
+		self.assertEqual(terms.of((F, "a")), "(f.a)")
+		self.assertEqual(terms.of((F, "b")), "(rules.binary.a_imp_b _ (f.a))")
+
+	def test_two_elements(self):
+		definition = "(∃!(x ∈ S), x ○ a = b) ∧ (∃!(y ∈ S), a ○ y = b)"
+		self.assertEqual(build_db.both_elements(definition, ["b + a", "a − b"], False), "x = b + a, y = a − b")
+		self.assertEqual(build_db.both_elements(definition, ["b × a⁻¹", "a⁻¹ × b"], True), "b × a⁻¹")
+		self.assertIsNone(build_db.both_elements(definition, ["b", None], True))
 
 
 class Similarity(unittest.TestCase):

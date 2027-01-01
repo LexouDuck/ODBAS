@@ -1,6 +1,9 @@
 # Short remarks, shown beside a fact: the element that the property is about, such as 0 for (ℤ, +)
 # being unital, or the elements for which it holds or fails. They are free text: nothing checks
 # them, but one about a property that has no proof is an error.
+#
+# The only element that satisfies an ∃! needs no remark: tools/elements.py finds it in the proof.
+# Write one where it can't (`make db` lists them), or to say it in a better way.
 
 ["endorelation/unit/eq"]
 left-total = "a"
@@ -292,59 +295,51 @@ right-absorbant = "F"
 unipotent = "F"
 
 ["binary/bool/and"]
-unital = "T"
-left-unital = "T"
-right-unital = "T"
 absorbant = "F"
 left-absorbant = "F"
 right-absorbant = "F"
+uniquely-regular = "a"
 
 ["binary/bool/or"]
-unital = "F"
-left-unital = "F"
-right-unital = "F"
 absorbant = "T"
 left-absorbant = "T"
 right-absorbant = "T"
+uniquely-regular = "a"
 
 ["binary/bool/xor"]
-unital = "F"
-left-unital = "F"
-right-unital = "F"
 inversible = "a"
 left-inversible = "a"
 right-inversible = "a"
 unipotent = "F"
+uniquely-regular = "a"
+left-divisible = "a ⊻ b"
+right-divisible = "a ⊻ b"
 
 ["binary/bool/iff"]
-unital = "T"
-left-unital = "T"
-right-unital = "T"
 inversible = "a"
 left-inversible = "a"
 right-inversible = "a"
 unipotent = "T"
+uniquely-regular = "a"
+left-divisible = "a ⇔ b"
+right-divisible = "a ⇔ b"
 
 ["binary/bool/imp"]
-left-unital = "T"
 weakly-inversible = "a"
 right-absorbant = "T"
 unipotent = "T"
 
 ["binary/bool/nimp"]
-right-unital = "F"
 weakly-inversible = "a"
 left-absorbant = "F"
 unipotent = "F"
 
 ["binary/bool/conv"]
-right-unital = "T"
 weakly-inversible = "a"
 left-absorbant = "T"
 unipotent = "T"
 
 ["binary/bool/nconv"]
-left-unital = "F"
 weakly-inversible = "a"
 right-absorbant = "F"
 unipotent = "F"
@@ -360,163 +355,86 @@ closed = "only for the same columns"
 
 ["binary/relation/cartesian"]
 closed = "only without a shared column"
-unital = "no column, one row"
 
 ["binary/relation/relational-division"]
 closed = "only if the columns of b are among those of a"
 
-["binary/relation/natural-join"]
-unital = "no column, one row"
-
 ["binary/relation/theta-join"]
 closed = "only without a shared column"
 
-["binary/relation/outer-join"]
-unital = "no column, no row"
-
-["binary/nat/add"]
-unital = "0"
-left-unital = "0"
-right-unital = "0"
-
 ["binary/nat/sub"]
-right-unital = "0"
 weakly-inversible = "a"
 unipotent = "0"
 
 ["binary/nat/mul"]
-unital = "1"
-left-unital = "1"
-right-unital = "1"
 absorbant = "0"
 left-absorbant = "0"
 right-absorbant = "0"
 
 ["binary/nat/div"]
 closed = "some results are only in ℚ"
-right-unital = "1"
 
 ["binary/nat/pow"]
-right-unital = "1"
 left-absorbant = "1"
 
 ["binary/nat/tetration"]
-right-unital = "1"
 left-absorbant = "1"
 
 ["binary/nat/root"]
 closed = "some results are only in ℝ"
-right-unital = "1"
 
 ["binary/int/add"]
-unital = "0"
-left-unital = "0"
-right-unital = "0"
 inversible = "-a"
 left-inversible = "-a"
 right-inversible = "-a"
 
 ["binary/int/sub"]
-right-unital = "0"
 weakly-inversible = "a"
 unipotent = "0"
 
 ["binary/int/mul"]
-unital = "1"
-left-unital = "1"
-right-unital = "1"
 absorbant = "0"
 left-absorbant = "0"
 right-absorbant = "0"
 
 ["binary/int/div"]
 closed = "some results are only in ℚ"
-right-unital = "1"
 
 ["binary/int/pow"]
 closed = "some results are only in ℚ"
-right-unital = "1"
 
 ["binary/int/root"]
 closed = "some results are only in ℂ"
-right-unital = "1"
 
 ["binary/rat/add"]
-unital = "0"
-left-unital = "0"
-right-unital = "0"
 inversible = "-a"
 left-inversible = "-a"
 right-inversible = "-a"
 
 ["binary/rat/sub"]
-right-unital = "0"
 weakly-inversible = "a"
 unipotent = "0"
 
 ["binary/rat/mul"]
-unital = "1"
-left-unital = "1"
-right-unital = "1"
-
-["binary/rat/div"]
-right-unital = "1"
+uniquely-regular = "a⁻¹, or 0 for 0"
 
 ["binary/rat/root"]
 closed = "some results are only in ℂ"
-right-unital = "1"
 
 ["binary/real/add"]
-unital = "0"
-left-unital = "0"
-right-unital = "0"
 inversible = "-a"
 left-inversible = "-a"
 right-inversible = "-a"
 
 ["binary/real/sub"]
-right-unital = "0"
 weakly-inversible = "a"
 unipotent = "0"
 
 ["binary/real/mul"]
-unital = "1"
-left-unital = "1"
-right-unital = "1"
-
-["binary/real/div"]
-right-unital = "1"
-
-["binary/complex/add"]
-unital = "0"
-left-unital = "0"
-right-unital = "0"
-
-["binary/complex/sub"]
-right-unital = "0"
+uniquely-regular = "a⁻¹, or 0 for 0"
 
 ["binary/complex/mul"]
-unital = "1"
-left-unital = "1"
-right-unital = "1"
-
-["binary/complex/div"]
-right-unital = "1"
-
-["binary/rat-nonzero/mul"]
-unital = "1"
-left-unital = "1"
-right-unital = "1"
-
-["binary/real-nonzero/mul"]
-unital = "1"
-left-unital = "1"
-right-unital = "1"
-
-["binary/complex-nonzero/mul"]
-unital = "1"
-left-unital = "1"
-right-unital = "1"
+uniquely-regular = "a⁻¹, or 0 for 0"
 
 ["binary/symmetric/op"]
 unital = "1ₙ"
@@ -532,6 +450,9 @@ right-unital = "1ₙ"
 unital = "1ₙ"
 left-unital = "1ₙ"
 right-unital = "1ₙ"
+uniquely-regular = "a⁻¹"
+left-divisible = "b · a⁻¹"
+right-divisible = "a⁻¹ · b"
 
 ["binary/alternating/op"]
 unital = "1ₙ"
@@ -543,82 +464,39 @@ unital = "1ₙ"
 left-unital = "1ₙ"
 right-unital = "1ₙ"
 
-["binary/string-1/concat"]
-unital = "ε"
-left-unital = "ε"
-right-unital = "ε"
-
-["binary/string-2/concat"]
-unital = "ε"
-left-unital = "ε"
-right-unital = "ε"
-
-["binary/string-3/concat"]
-unital = "ε"
-left-unital = "ε"
-right-unital = "ε"
-
-["binary/string-n/concat"]
-unital = "ε"
-left-unital = "ε"
-right-unital = "ε"
-
-["binary/string-inf/concat"]
-unital = "ε"
-left-unital = "ε"
-right-unital = "ε"
-
-["binary/kleene/coalesce"]
-unital = "U"
-left-unital = "U"
-right-unital = "U"
-
-["binary/kleene/and-then"]
-unital = "T"
-left-unital = "T"
-right-unital = "T"
-
-["binary/kleene/or-else"]
-unital = "F"
-left-unital = "F"
-right-unital = "F"
-
 ["binary/kleene/and-weak"]
-unital = "T"
-left-unital = "T"
-right-unital = "T"
 absorbant = "U"
 left-absorbant = "U"
 right-absorbant = "U"
+uniquely-regular = "a"
 
 ["binary/kleene/or-weak"]
-unital = "F"
-left-unital = "F"
-right-unital = "F"
 absorbant = "U"
 left-absorbant = "U"
 right-absorbant = "U"
+uniquely-regular = "a"
 
 ["binary/kleene/consensus"]
 absorbant = "U"
 left-absorbant = "U"
 right-absorbant = "U"
+uniquely-regular = "a"
 
 ["binary/trit/add"]
-unital = "0"
-left-unital = "0"
-right-unital = "0"
+uniquely-regular = "−a"
+left-divisible = "b − a"
+right-divisible = "b − a"
 
 ["binary/trit/sub"]
-right-unital = "0"
+uniquely-regular = "−a"
+left-divisible = "b + a"
+right-divisible = "a − b"
 
 ["binary/trit/mul"]
-unital = "1"
-left-unital = "1"
-right-unital = "1"
 absorbant = "0"
 left-absorbant = "0"
 right-absorbant = "0"
+uniquely-regular = "a"
 
 ["binary/trit/carry"]
 absorbant = "0"
@@ -626,23 +504,16 @@ left-absorbant = "0"
 right-absorbant = "0"
 
 ["binary/trit/and-luk"]
-unital = "2"
-left-unital = "2"
-right-unital = "2"
 absorbant = "0"
 left-absorbant = "0"
 right-absorbant = "0"
 
 ["binary/trit/or-luk"]
-unital = "0"
-left-unital = "0"
-right-unital = "0"
 absorbant = "2"
 left-absorbant = "2"
 right-absorbant = "2"
 
 ["binary/trit/imp-godel"]
-left-unital = "2"
 right-absorbant = "2"
 
 ["unary/interval-01/not"]
@@ -650,69 +521,48 @@ has-fixed-point = "1/2"
 potent = "n odd"
 
 ["binary/interval-01/or-prob"]
-unital = "0"
-left-unital = "0"
-right-unital = "0"
 absorbant = "1"
 left-absorbant = "1"
 right-absorbant = "1"
 
 ["binary/interval-01/xor-prob"]
-unital = "0"
-left-unital = "0"
-right-unital = "0"
 absorbant = "1/2"
 left-absorbant = "1/2"
 right-absorbant = "1/2"
 
 ["binary/interval-01/min"]
-unital = "1"
-left-unital = "1"
-right-unital = "1"
 absorbant = "0"
 left-absorbant = "0"
 right-absorbant = "0"
 
 ["binary/interval-01/max"]
-unital = "0"
-left-unital = "0"
-right-unital = "0"
 absorbant = "1"
 left-absorbant = "1"
 right-absorbant = "1"
 
 ["binary/interval-01/and-luk"]
-unital = "1"
-left-unital = "1"
-right-unital = "1"
 absorbant = "0"
 left-absorbant = "0"
 right-absorbant = "0"
 
 ["binary/interval-01/or-luk"]
-unital = "0"
-left-unital = "0"
-right-unital = "0"
 absorbant = "1"
 left-absorbant = "1"
 right-absorbant = "1"
 
 ["binary/interval-01/imp-luk"]
-left-unital = "1"
 right-absorbant = "1"
 unipotent = "1"
 weakly-inversible = "a"
 regular = "a"
 
 ["binary/interval-01/imp-godel"]
-left-unital = "1"
 right-absorbant = "1"
 unipotent = "1"
 weakly-inversible = "a"
 regular = "a"
 
 ["binary/interval-01/imp-goguen"]
-left-unital = "1"
 right-absorbant = "1"
 unipotent = "1"
 weakly-inversible = "a"
@@ -749,9 +599,6 @@ left-absorbant = "0"
 right-absorbant = "0"
 
 ["binary/nat/distance"]
-unital = "0"
-left-unital = "0"
-right-unital = "0"
 inversible = "a"
 left-inversible = "a"
 right-inversible = "a"
@@ -759,12 +606,8 @@ weakly-inversible = "a"
 unipotent = "0"
 periodic = "n ≤ 2"
 regular = "a"
-uniquely-regular = "a"
 
 ["binary/rat-nonneg/distance"]
-unital = "0"
-left-unital = "0"
-right-unital = "0"
 inversible = "a"
 left-inversible = "a"
 right-inversible = "a"
@@ -772,12 +615,8 @@ weakly-inversible = "a"
 unipotent = "0"
 periodic = "n ≤ 2"
 regular = "a"
-uniquely-regular = "a"
 
 ["binary/real-nonneg/distance"]
-unital = "0"
-left-unital = "0"
-right-unital = "0"
 inversible = "a"
 left-inversible = "a"
 right-inversible = "a"
@@ -785,12 +624,8 @@ weakly-inversible = "a"
 unipotent = "0"
 periodic = "n ≤ 2"
 regular = "a"
-uniquely-regular = "a"
 
 ["binary/interval-01/distance"]
-unital = "0"
-left-unital = "0"
-right-unital = "0"
 inversible = "a"
 left-inversible = "a"
 right-inversible = "a"
@@ -798,7 +633,6 @@ weakly-inversible = "a"
 unipotent = "0"
 periodic = "n ≤ 2"
 regular = "a"
-uniquely-regular = "a"
 
 ["binary/int/distance"]
 unipotent = "0"
@@ -813,14 +647,11 @@ unipotent = "0"
 unipotent = "0"
 
 ["binary/interval-11/add-speeds"]
-unital = "0"
-left-unital = "0"
-right-unital = "0"
 absorbant = "1, -1"
 left-absorbant = "1, -1"
 right-absorbant = "1, -1"
 regular = "-a, or a for 1 and -1"
-uniquely-regular = "-a, or a for 1 and -1"
+uniquely-regular = "−a, or a for 1 and −1"
 
 ["unary/interval-11/neg"]
 has-fixed-point = "0"
@@ -866,26 +697,20 @@ potent = "n ≥ 2"
 surjective = "< 0"
 
 ["binary/interval-11-open/add-speeds"]
-unital = "0"
-left-unital = "0"
-right-unital = "0"
 inversible = "-a"
 left-inversible = "-a"
 right-inversible = "-a"
 weakly-inversible = "-a"
 regular = "-a"
-uniquely-regular = "-a"
+left-divisible = "(b − a) ÷ (1 − a × b)"
+right-divisible = "(b − a) ÷ (1 − a × b)"
 
 ["binary/interval-11-open/add"]
-unital = "0"
-left-unital = "0"
-right-unital = "0"
 inversible = "-a"
 left-inversible = "-a"
 right-inversible = "-a"
 weakly-inversible = "-a"
 regular = "-a"
-uniquely-regular = "-a"
 
 ["binary/interval-11-open/mul"]
 absorbant = "0"
@@ -997,3 +822,138 @@ right-absorbant = "1"
 absorbant = "0"
 left-absorbant = "0"
 right-absorbant = "0"
+
+["binary/kleene/and"]
+uniquely-regular = "a"
+
+["binary/kleene/or"]
+uniquely-regular = "a"
+
+["binary/kleene/xor"]
+uniquely-regular = "a"
+
+["binary/kleene/iff"]
+uniquely-regular = "a"
+
+["binary/klein/op"]
+uniquely-regular = "a"
+left-divisible = "a · b"
+right-divisible = "a · b"
+
+["binary/m3/meet"]
+uniquely-regular = "a"
+
+["binary/m3/join"]
+uniquely-regular = "a"
+
+["binary/n5/meet"]
+uniquely-regular = "a"
+
+["binary/n5/join"]
+uniquely-regular = "a"
+
+["binary/rps/vs"]
+uniquely-regular = "a"
+
+["binary/rpsls/vs"]
+uniquely-regular = "a"
+
+["binary/trit/min"]
+uniquely-regular = "a"
+
+["binary/trit/max"]
+uniquely-regular = "a"
+
+["binary/trit/iff-luk"]
+uniquely-regular = "a"
+
+["binary/trit/third"]
+uniquely-regular = "a"
+left-divisible = "a ⋆ b"
+right-divisible = "a ⋆ b"
+
+["binary/bool/left"]
+left-divisible = "b"
+
+["binary/bool/right"]
+right-divisible = "b"
+
+["binary/bool/not-left"]
+left-divisible = "¬b"
+
+["binary/bool/not-right"]
+right-divisible = "¬b"
+
+["binary/quaternion/mul"]
+uniquely-regular = "a⁻¹, or 0 for 0"
+
+["binary/octonion/mul"]
+uniquely-regular = "a⁻¹, or 0 for 0"
+
+["binary/fp/mul"]
+uniquely-regular = "a⁻¹, or 0 for 0"
+
+["binary/fq/mul"]
+uniquely-regular = "a⁻¹, or 0 for 0"
+
+["binary/padic-rat/mul"]
+uniquely-regular = "a⁻¹, or 0 for 0"
+
+["binary/rat-nonneg/mul"]
+uniquely-regular = "a⁻¹, or 0 for 0"
+
+["binary/real-nonneg/mul"]
+uniquely-regular = "a⁻¹, or 0 for 0"
+
+["binary/quaternion/left-div"]
+left-unital = "1"
+
+["binary/octonion/left-div"]
+left-unital = "1"
+
+["binary/sedenion/left-div"]
+left-unital = "1"
+
+["binary/fp/lcm"]
+unital = "1"
+left-unital = "1"
+right-unital = "1"
+
+["binary/zmod/lcm"]
+unital = "1"
+left-unital = "1"
+right-unital = "1"
+
+["binary/real-positive/mean-geometric"]
+left-divisible = "b² ÷ a"
+right-divisible = "b² ÷ a"
+
+["binary/vector/hadamard"]
+unital = "1 in each place"
+left-unital = "1 in each place"
+right-unital = "1 in each place"
+uniquely-regular = "1 ÷ a in each place, or 0 where a has 0"
+
+["binary/matrix/hadamard"]
+unital = "1 in each place"
+left-unital = "1 in each place"
+right-unital = "1 in each place"
+uniquely-regular = "1 ÷ a in each place, or 0 where a has 0"
+
+["binary/square-matrix/hadamard"]
+unital = "1 in each place"
+left-unital = "1 in each place"
+right-unital = "1 in each place"
+uniquely-regular = "1 ÷ a in each place, or 0 where a has 0"
+
+["binary/tensor-3/hadamard"]
+unital = "1 in each place"
+left-unital = "1 in each place"
+right-unital = "1 in each place"
+uniquely-regular = "1 ÷ a in each place, or 0 where a has 0"
+
+["binary/tensor-n/hadamard"]
+unital = "1 in each place"
+left-unital = "1 in each place"
+right-unital = "1 in each place"
+uniquely-regular = "1 ÷ a in each place, or 0 where a has 0"
