@@ -3566,6 +3566,46 @@ note = "Compares the remainders 0, 1, 2, …, n − 1 of the division by n. This
 lean = "(fun a b => a.val ≥ b.val : ZMod n → ZMod n → Prop)"
 note = "Compares the remainders 0, 1, 2, …, n − 1 of the division by n. This order does not go with +, since n − 1 plus 1 gives 0."
 
+# Divisibility
+
+["endorelation/fp/dvd"]
+lean = "((· ∣ ·) : ZMod p → ZMod p → Prop)"
+
+["endorelation/fp/not-dvd"]
+lean = "(fun a b => ¬ a ∣ b : ZMod p → ZMod p → Prop)"
+
+["endorelation/rat/dvd"]
+lean = "((· ∣ ·) : ℚ → ℚ → Prop)"
+
+["endorelation/rat/not-dvd"]
+lean = "(fun a b => ¬ a ∣ b : ℚ → ℚ → Prop)"
+
+["endorelation/real/dvd"]
+lean = "((· ∣ ·) : ℝ → ℝ → Prop)"
+
+["endorelation/real/not-dvd"]
+lean = "(fun a b => ¬ a ∣ b : ℝ → ℝ → Prop)"
+
+["endorelation/complex/dvd"]
+lean = "((· ∣ ·) : ℂ → ℂ → Prop)"
+
+["endorelation/complex/not-dvd"]
+lean = "(fun a b => ¬ a ∣ b : ℂ → ℂ → Prop)"
+
+["endorelation/quaternion/dvd"]
+lean = "((· ∣ ·) : Quaternion ℝ → Quaternion ℝ → Prop)"
+
+["endorelation/quaternion/not-dvd"]
+lean = "(fun a b => ¬ a ∣ b : Quaternion ℝ → Quaternion ℝ → Prop)"
+
+["endorelation/octonion/dvd"]
+lean = "(fun a b => ∃ c, b = a * c : Odbas.Octonion → Odbas.Octonion → Prop)"
+
+["endorelation/octonion/not-dvd"]
+lean = "(fun a b => ¬ ∃ c, b = a * c : Odbas.Octonion → Odbas.Octonion → Prop)"
+
+# The greatest common divisor and the least common multiple on ℤ
+
 # Operations on any number of elements, given as a list
 
 ["nary/unit/op"]
@@ -3654,53 +3694,9 @@ lean = "(List.prod : List (Padic p) → Padic p)"
 
 # ---------------------------------------------------- without an expression in Lean, so without proofs
 
-# Relations
-
-["endorelation/fp/dvd"]
-
-["endorelation/fp/not-dvd"]
-
-["endorelation/zmod/dvd"]
-
-["endorelation/zmod/not-dvd"]
-
-["endorelation/nat/not-dvd"]
-
-["endorelation/int/not-dvd"]
-
-["endorelation/rat/dvd"]
-
-["endorelation/rat/not-dvd"]
-
-["endorelation/real/dvd"]
-
-["endorelation/real/not-dvd"]
-
-["endorelation/complex/dvd"]
-
-["endorelation/complex/not-dvd"]
-
-["endorelation/quaternion/dvd"]
-
-["endorelation/quaternion/not-dvd"]
-
-["endorelation/octonion/dvd"]
-
-["endorelation/octonion/not-dvd"]
-
-["endorelation/sedenion/dvd"]
-
-["endorelation/sedenion/not-dvd"]
-
-# Operations
-
 ["binary/fp/pow"]
 
 ["binary/zmod/pow"]
-
-["binary/int/gcd"]
-
-["binary/int/lcm"]
 
 ["binary/quaternion/pow"]
 
@@ -3724,7 +3720,17 @@ lean = "(List.prod : List (Padic p) → Padic p)"
 
 ["binary/padic-rat/root"]
 
-# Operations on any number of elements
+["endorelation/sedenion/dvd"]
+
+["endorelation/sedenion/not-dvd"]
+
+["endorelation/zmod/dvd"]
+
+["endorelation/zmod/not-dvd"]
+
+["endorelation/nat/not-dvd"]
+
+["endorelation/int/not-dvd"]
 
 ["nary/empty/empty"]
 
@@ -3739,3 +3745,7 @@ lean = "(List.prod : List (Padic p) → Padic p)"
 ["nary/interval-01/sum"]
 
 ["nary/interval-11/sum"]
+
+["binary/int/gcd"]
+
+["binary/int/lcm"]

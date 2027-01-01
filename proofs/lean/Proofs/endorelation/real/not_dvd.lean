@@ -1,0 +1,175 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.NormNum
+import Odbas.Divisibility
+import Odbas.NearMisses
+
+/-! (ℝ, ∤) -/
+
+namespace endorelation.real.not_dvd
+open Odbas
+
+private theorem d : Divisibility.Fails (fun a b : ℝ => ¬ a ∣ b) 0 := (Divisibility.divides).not
+private theorem two : ∃ u v : ℝ, u ≠ 0 ∧ v ≠ 0 ∧ u ≠ v := ⟨1, 2, one_ne_zero, two_ne_zero, by norm_num⟩
+
+theorem universal : ¬ Endorelation.Universal (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_universal
+
+theorem empty : ¬ Endorelation.Empty (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) := d.not_empty
+
+theorem empty_except : Endorelation.Except.Empty (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) 0 :=
+  d.empty_except
+
+theorem identity : ¬ Endorelation.Identity (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) := d.not_identity
+
+theorem anti_identity : ¬ Endorelation.AntiIdentity (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_anti_identity
+
+theorem reflexive : ¬ Endorelation.Reflexive (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_reflexive
+
+theorem anti_reflexive : Endorelation.AntiReflexive (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.anti_reflexive
+
+theorem coreflexive : ¬ Endorelation.Coreflexive (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_coreflexive
+
+theorem coreflexive_except :
+    Endorelation.Except.Coreflexive (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) 0 := d.coreflexive_except
+
+theorem anti_coreflexive : Endorelation.AntiCoreflexive (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.anti_coreflexive
+
+theorem left_quasi_reflexive :
+    ¬ Endorelation.LeftQuasiReflexive (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_left_quasi_reflexive
+
+theorem left_quasi_reflexive_except :
+    Endorelation.Except.LeftQuasiReflexive (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) 0 :=
+  d.left_quasi_reflexive_except
+
+theorem right_quasi_reflexive :
+    ¬ Endorelation.RightQuasiReflexive (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_right_quasi_reflexive
+
+theorem right_quasi_reflexive_except :
+    Endorelation.Except.RightQuasiReflexive (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) 0 :=
+  d.right_quasi_reflexive_except
+
+theorem symmetric : ¬ Endorelation.Symmetric (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_symmetric
+
+theorem symmetric_except : Endorelation.Except.Symmetric (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) 0 :=
+  d.symmetric_except
+
+theorem asymmetric : Endorelation.Asymmetric (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) := d.asymmetric
+
+theorem anti_symmetric : Endorelation.AntiSymmetric (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.anti_symmetric
+
+theorem anti_asymmetric : Endorelation.AntiAsymmetric (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.anti_asymmetric
+
+theorem transitive : Endorelation.Transitive (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) := d.transitive
+
+theorem anti_transitive : Endorelation.AntiTransitive (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.anti_transitive
+
+theorem quasi_transitive : Endorelation.QuasiTransitive (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.quasi_transitive
+
+theorem well_founded : Endorelation.WellFounded (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.well_founded
+
+theorem left_total : ¬ Endorelation.LeftTotal (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_left_total
+
+theorem right_total : ¬ Endorelation.RightTotal (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_right_total
+
+theorem right_total_except :
+    Endorelation.Except.RightTotal (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) 0 := d.right_total_except
+
+theorem left_unique : Endorelation.LeftUnique (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) := d.left_unique
+
+theorem right_unique : ¬ Endorelation.RightUnique (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_right_unique two
+
+theorem left_euclidean : ¬ Endorelation.LeftEuclidean (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_left_euclidean
+
+theorem left_euclidean_except :
+    Endorelation.Except.LeftEuclidean (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) 0 :=
+  d.left_euclidean_except
+
+theorem right_euclidean : ¬ Endorelation.RightEuclidean (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_right_euclidean
+
+theorem right_euclidean_except :
+    Endorelation.Except.RightEuclidean (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) 0 :=
+  d.right_euclidean_except
+
+theorem difunctional : Endorelation.Difunctional (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.difunctional
+
+theorem dense : ¬ Endorelation.Dense (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) := d.not_dense
+
+theorem dense_except : Endorelation.Except.Dense (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) 0 :=
+  d.dense_except
+
+theorem comparable : ¬ Endorelation.Comparable (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_comparable
+
+theorem incomparable : ¬ Endorelation.Incomparable (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_incomparable
+
+theorem incomparable_except :
+    Endorelation.Except.Incomparable (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) 0 :=
+  d.incomparable_except
+
+theorem has_increasing_pair :
+    ¬ Endorelation.HasIncreasingPair (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_has_increasing_pair
+
+theorem has_least : ¬ Endorelation.HasLeast (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) := d.not_has_least
+
+theorem has_least_except : Endorelation.Except.HasLeast (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) 0 :=
+  d.has_least_except
+
+theorem has_greatest : ¬ Endorelation.HasGreatest (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_has_greatest
+
+theorem subsets_have_least : ¬ Endorelation.SubsetsHaveLeast (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_subsets_have_least
+
+theorem cotransitive : Endorelation.Cotransitive (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.cotransitive
+
+theorem complete : ¬ Endorelation.Complete (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_complete two
+
+theorem transitivity_of_incomparability :
+    Endorelation.TransitivityOfIncomparability (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.transitivity_of_incomparability
+
+theorem trichotomous : ¬ Endorelation.Trichotomous (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_trichotomous two
+
+theorem ferrers : Endorelation.Ferrers (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) := d.ferrers
+
+theorem semitransitive : Endorelation.Semitransitive (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.semitransitive
+
+theorem upward_directed : ¬ Endorelation.UpwardDirected (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_upward_directed
+
+theorem downward_directed : ¬ Endorelation.DownwardDirected (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  d.not_downward_directed
+
+theorem downward_directed_except :
+    Endorelation.Except.DownwardDirected (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) 0 :=
+  d.downward_directed_except
+
+theorem set_like : Endorelation.SetLike (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  Endorelation.setLike _
+
+end endorelation.real.not_dvd

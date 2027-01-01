@@ -21,6 +21,7 @@ namespace Odbas
 namespace Endorelation.Except
 variable {S : Type u} (R : S → S → Prop) (out : S)
 
+abbrev Universal : Prop := ∀ a b, a ≠ out → b ≠ out → R a b
 abbrev Empty : Prop := ∀ a b, a ≠ out → b ≠ out → ¬ R a b
 abbrev Identity : Prop := ∀ a b, a ≠ out → b ≠ out → (R a b ↔ a = b)
 abbrev AntiIdentity : Prop := ∀ a b, a ≠ out → b ≠ out → (R a b ↔ a ≠ b)

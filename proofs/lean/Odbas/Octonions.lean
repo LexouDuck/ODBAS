@@ -1,3 +1,4 @@
+import Odbas.Divisibility
 import Odbas.Hypercomplex
 
 /-! What holds for the octonions and not for the sedenions, or the reverse: these are compared part
@@ -37,6 +38,16 @@ theorem uniquelyRegular : Binary.UniquelyRegular ((· * ·) : Octonion → Octon
       have g : a * y * a = a := g
       have : a * y = 1 := by rw [← mul_div rightAlternative h (a * y), g, mul_inv h]
       rw [← div_mul_left leftAlternative h y, this, mul_one]
+/-- Each element that is not 0 divides all the others, from the left. -/
+theorem divides : Divisibility.Divides (fun a b : Octonion => ∃ c, b = a * c) 0 where
+  iff a b := by
+    constructor
+    · rintro ⟨c, rfl⟩
+      rcases eq_or_ne a 0 with h | h
+      exacts [.inr (by rw [h, zero_mul]), .inl h]
+    · rintro (h | rfl)
+      exacts [⟨a⁻¹ * b, (mul_div_left leftAlternative h b).symm⟩, ⟨0, (mul_zero a).symm⟩]
+  other := ⟨1, one_ne_zero⟩
 
 /-! Three of the eight parts: `i j ≠ j i`, and `(i j) l ≠ i (j l)`. -/
 def i : Octonion := ⟨⟨0, 1, 0, 0⟩, 0⟩
