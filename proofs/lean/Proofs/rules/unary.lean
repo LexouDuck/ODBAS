@@ -208,6 +208,68 @@ theorem differentiable_imp_continuous : Differentiable f → Unary.Continuous f 
 
 end
 
+/-! ### Applied again and again -/
+
+theorem has_unique_fixed_point_imp_has_fixed_point : HasUniqueFixedPoint f → HasFixedPoint f := fun ⟨x, h, _⟩ => ⟨x, h⟩
+theorem constant_and_has_fixed_point_imp_has_unique_fixed_point :
+    Constant f → HasFixedPoint f → HasUniqueFixedPoint f := fun c ⟨x, h⟩ => ⟨x, h, fun y k => by rw [← k, c y x, h]⟩
+theorem identity_and_has_unique_fixed_point_imp_constant : Identity f → HasUniqueFixedPoint f → Constant f :=
+  fun i ⟨x, _, u⟩ a b => by rw [i, i, u a (i a), u b (i b)]
+theorem potent_imp_eventually_periodic : Potent f → EventuallyPeriodic f := fun h a =>
+  (h a).elim fun n k => ⟨1, n, by rw [show 1 + (n + 1) = n + 2 by omega]; exact k⟩
+theorem unipotent_imp_eventually_periodic : Unipotent f → EventuallyPeriodic f := fun h a => ⟨2, 0, h (f a) a⟩
+theorem strictly_increasing_and_eventually_periodic_imp_identity [LinearOrder S] :
+    StrictlyIncreasing f → EventuallyPeriodic f → Identity f := fun h p a => by
+  -- otherwise it always goes on in the same direction
+  have step {R : S → S → Prop} (t : ∀ {a b c}, R a b → R b c → R a c) (m : ∀ a b, R a b → R (f a) (f b))
+      (k : R a (f a)) (i n : ℕ) : R (power f a i) (power f a (i + (n + 1))) := by
+    have one (i : ℕ) : R (power f a i) (power f a (i + 1)) := by
+      induction i with
+      | zero => exact k
+      | succ i ih => exact m _ _ ih
+    induction n with
+    | zero => exact one i
+    | succ n ih => exact t ih (one _)
+  obtain ⟨i, n, e⟩ := p a
+  rcases lt_trichotomy a (f a) with k | k | k
+  · exact absurd e (step (R := (· < ·)) lt_trans h k i n).ne'
+  · exact k.symm
+  · exact absurd e (step (R := (· > ·)) (fun p q => lt_trans q p) (fun a b => h b a) k i n).ne
+
+/-! ### Between + and × -/
+
+theorem additive_and_exponential_imp_constant [NonUnitalNonAssocSemiring S] [IsCancelAdd S] :
+    Additive f → Exponential f → Constant f := fun h k a b => by
+  have zero : f 0 = 0 := by have := h 0 0; rw [add_zero] at this; exact left_eq_add.mp this
+  have all (a : S) : f a = 0 := by have := k a 0; rwa [add_zero, zero, mul_zero] at this
+  rw [all, all]
+theorem logarithmic_imp_constant [NonUnitalNonAssocSemiring S] [IsCancelAdd S] :
+    Logarithmic f → Constant f := fun h a b => by
+  have all (a : S) : f a = 0 := by have := h a 0; rw [mul_zero] at this; exact right_eq_add.mp this
+  rw [all, all]
+
+/-! ### Orders and distances -/
+
+theorem identity_imp_extensive [Preorder S] : Identity f → Extensive f := fun h a => (h a).ge
+theorem additive_imp_superadditive [CommSemiring S] [IsCancelAdd S] [LinearOrder S] [IsStrictOrderedRing S]
+    [ExistsAddOfLE S] [Archimedean S] : Additive f → Superadditive f := fun h a b => (h a b).ge
+theorem identity_imp_superadditive [CommSemiring S] [IsCancelAdd S] [LinearOrder S] [IsStrictOrderedRing S]
+    [ExistsAddOfLE S] [Archimedean S] : Identity f → Superadditive f := fun h a b => by rw [h, h, h]
+theorem identity_imp_concave [Field S] [LinearOrder S] [IsStrictOrderedRing S] :
+    Identity f → Concave f := fun h a b t _ => by rw [h, h, h]
+theorem constant_imp_concave [Field S] [LinearOrder S] [IsStrictOrderedRing S] :
+    Constant f → Concave f := fun h a b t _ => by rw [h a (t * a + (1 - t) * b), h b (t * a + (1 - t) * b)]; linarith
+section
+variable [MetricSpace S]
+theorem identity_imp_isometry : Identity f → Unary.Isometry f := fun h a b => by rw [h, h]
+theorem isometry_imp_injective : Unary.Isometry f → Injective f := fun h _ _ n e => n (h.injective e)
+theorem isometry_imp_lipschitz : Unary.Isometry f → Lipschitz f := fun h => ⟨1, h.lipschitz⟩
+theorem constant_imp_lipschitz : Constant f → Lipschitz f := fun h => ⟨0, fun a b => by simp [h a b]⟩
+theorem lipschitz_imp_uniformly_continuous : Lipschitz f → UniformlyContinuous f := fun ⟨_, h⟩ => h.uniformContinuous
+theorem uniformly_continuous_imp_continuous : UniformlyContinuous f → Unary.Continuous f := fun h =>
+  UniformContinuous.continuous h
+end
+
 /-! ### When the element is the only one
 
 For the `only_when` of `data/properties.toml`: when two elements do what the property says of one, they are

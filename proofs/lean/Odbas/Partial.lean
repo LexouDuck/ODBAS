@@ -30,6 +30,8 @@ abbrev WeaklyInversible : Prop :=
 abbrev Regular : Prop := ∀ a, ∃ x y, op a x y ∧ op y a a
 abbrev UniquelyRegular : Prop :=
   ∀ a, Unique fun x => (∃ y, op a x y ∧ op y a a) ∧ ∃ y, op x a y ∧ op y x x
+abbrev InverseProperty : Prop := ∃ e, Neutral op e ∧ ∀ a, ∃ c, (op a c e ∧ op c a e) ∧
+  ∀ b, (∃ x, op a b x ∧ op c x b) ∧ ∃ x, op b a x ∧ op x c b
 abbrev LeftCancellative : Prop := ∀ a b c x, op a b x → op a c x → b = c
 abbrev RightCancellative : Prop := ∀ a b c x, op b a x → op c a x → b = c
 abbrev Cancellative : Prop := LeftCancellative op ∧ RightCancellative op
@@ -37,6 +39,8 @@ abbrev Associative : Prop :=
   ∀ a b c v, (∃ x, op a b x ∧ op x c v) ↔ ∃ x, op b c x ∧ op a x v
 abbrev Flexible : Prop := ∀ a b v, (∃ x, op a b x ∧ op x a v) ↔ ∃ x, op b a x ∧ op a x v
 abbrev Commutative : Prop := ∀ a b v, op a b v ↔ op b a v
+abbrev LeftInvolutory : Prop := ∀ a b, ∃ x, op a b x ∧ op a x b
+abbrev Semisymmetric : Prop := ∀ a b, ∃ x, op a b x ∧ op x a b
 abbrev Centerless : Prop := ∃ e, Neutral op e ∧ ∀ z, (∀ a v, op z a v ↔ op a z v) → z = e
 abbrev Anticommutative : Prop :=
   ∃ e, Neutral op e ∧ ∀ a b, ∃ x y, op a b x ∧ op b a y ∧ op x y e
@@ -49,12 +53,22 @@ abbrev LeftAbsorbant : Prop := ∃ z, ∀ a, op z a z
 abbrev RightAbsorbant : Prop := ∃ z, ∀ a, op a z z
 abbrev Idempotent : Prop := ∀ a, op a a a
 abbrev Conservative : Prop := ∀ a b, op a b a ∨ op a b b
+abbrev LeftRegular : Prop := ∀ a b v, (∃ x, op a b x ∧ op x a v) ↔ op a b v
 abbrev Unipotent : Prop := ∀ a b v, op a a v ↔ op b b v
 /-- `Power op a n x` says that `aⁿ⁺¹` is defined, and is `x`. -/
 def Power (op : S → S → S → Prop) (a : S) : Nat → S → Prop
   | 0, x => x = a
   | n + 1, x => ∃ y, Power op a n y ∧ op y a x
 abbrev Periodic : Prop := ∃ e, Neutral op e ∧ ∀ a, ∃ n, Power op a n e
+abbrev TorsionFree : Prop := ∃ e, Neutral op e ∧ ∀ a n, Power op a n e → a = e
+abbrev Radicable : Prop := ∀ a n, ∃ x, Power op x n a
+/-- What can be made from `a` and `b`. -/
+inductive Generated (op : S → S → S → Prop) (a b : S) : S → Prop
+  | left : Generated op a b a
+  | right : Generated op a b b
+  | both {x y z : S} : Generated op a b x → Generated op a b y → op x y z → Generated op a b z
+abbrev Diassociative : Prop := ∀ a b x y z, Generated op a b x → Generated op a b y → Generated op a b z →
+  ∀ v, (∃ m, op x y m ∧ op m z v) ↔ ∃ m, op y z m ∧ op x m v
 abbrev PowerAssociative : Prop := ∀ a m n v,
   (∃ x y, Power op a m x ∧ Power op a n y ∧ op x y v) ↔ Power op a (m + n + 1) v
 abbrev LeftZeropotent : Prop := ∀ a b v, (∃ x, op a a x ∧ op b x v) ↔ op a a v
@@ -89,6 +103,14 @@ abbrev Medial : Prop := ∀ a b c d v,
 abbrev JordanIdentity : Prop := ∀ a b v,
   (∃ x y, op a b x ∧ op a a y ∧ op x y v) ↔ ∃ x y, op a a x ∧ op b x y ∧ op a y v
 abbrev Central : Prop := ∀ a b c, ∃ x y, op a b x ∧ op b c y ∧ op x y b
+/-- The functions of `n` variables that are made of the operation alone. Some are not defined everywhere. -/
+inductive Built (op : S → S → S → Prop) {n : Nat} : ((Fin n → S) → S → Prop) → Prop
+  | variable (i : Fin n) : Built op fun x v => v = x i
+  | both {f g : (Fin n → S) → S → Prop} : Built op f → Built op g →
+      Built op fun x v => ∃ p q, f x p ∧ g x q ∧ op p q v
+abbrev FunctionallyComplete : Prop := ∀ n (f : (Fin (n + 1) → S) → S), Built op fun x v => v = f x
+abbrev Rigid : Prop := ∀ f g : S → S, (∀ a, g (f a) = a) → (∀ a, f (g a) = a) →
+  (∀ a b v, op a b v ↔ op (f a) (f b) (f v)) → ∀ a, f a = a
 abbrev LeftDivisible : Prop := ∀ a b, Unique fun x => op x a b
 abbrev RightDivisible : Prop := ∀ a b, Unique fun y => op a y b
 abbrev Divisible : Prop := LeftDivisible op ∧ RightDivisible op

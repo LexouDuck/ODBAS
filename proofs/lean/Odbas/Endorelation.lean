@@ -62,6 +62,25 @@ abbrev HasGreatest : Prop := ∃ m, ∀ a, R a m
 abbrev SubsetsHaveLeast : Prop :=
   ∀ Z : S → Prop, (∃ x, Z x) → ∃ m, Z m ∧ ∀ n, Z n → R m n
 
+abbrev Circular : Prop := ∀ a b c, R a b → R b c → R c a
+/-- `TransGen R a b` says that one can go from `a` to `b` in one step or more. -/
+abbrev Acyclic : Prop := ∀ a, ¬ Relation.TransGen R a a
+/-- Any number of steps, or none. -/
+abbrev Leads (a b : S) : Prop := a = b ∨ Relation.TransGen R a b
+abbrev Confluent : Prop := ∀ a b c, Leads R a b → Leads R a c → ∃ d, Leads R b d ∧ Leads R c d
+abbrev ConverselyWellFounded : Prop :=
+  ∀ Z : S → Prop, (∃ x, Z x) → ∃ m, Z m ∧ ∀ n, Z n → ¬ R m n
+abbrev LocallyFinite : Prop := ∀ a b, ∃ l : List S, ∀ x, R a x → R x b → x ∈ l
+abbrev HasJoins : Prop := ∀ a b, ∃ u, R a u ∧ R b u ∧ ∀ v, R a v → R b v → R u v
+abbrev HasMeets : Prop := ∀ a b, ∃ u, R u a ∧ R u b ∧ ∀ v, R v a → R v b → R v u
+abbrev DedekindComplete : Prop := ∀ Z : S → Prop, (∃ x, Z x) → (∃ u, ∀ z, Z z → R z u) →
+  ∃ u, (∀ z, Z z → R z u) ∧ ∀ v, (∀ z, Z z → R z v) → R u v
+/-- `g` undoes `f`, and the relation is the same after `f`. -/
+abbrev Symmetry (f g : S → S) : Prop :=
+  (∀ a, g (f a) = a) ∧ (∀ a, f (g a) = a) ∧ ∀ a b, R a b ↔ R (f a) (f b)
+abbrev Homogeneous : Prop := ∀ a b, ∃ f g, Symmetry R f g ∧ f a = b
+abbrev Rigid : Prop := ∀ f g, Symmetry R f g → ∀ a, f a = a
+
 abbrev OneToOne : Prop := LeftUnique R ∧ RightUnique R
 abbrev OneToMany : Prop := LeftUnique R ∧ ¬ RightUnique R
 abbrev ManyToOne : Prop := ¬ LeftUnique R ∧ RightUnique R
@@ -75,8 +94,10 @@ abbrev LowerBounded : Prop := Preorder R ∧ HasLeast R
 abbrev UpperBounded : Prop := Preorder R ∧ HasGreatest R
 abbrev Bounded : Prop := LowerBounded R ∧ UpperBounded R
 abbrev Equivalence : Prop := Preorder R ∧ Symmetric R
+abbrev Apartness : Prop := AntiReflexive R ∧ Symmetric R ∧ Cotransitive R
 abbrev PartialEquivalence : Prop := Symmetric R ∧ Transitive R
 abbrev PartialOrder : Prop := Preorder R ∧ AntiSymmetric R
+abbrev LatticeOrder : Prop := PartialOrder R ∧ HasJoins R ∧ HasMeets R
 abbrev StrictPartialOrder : Prop := AntiReflexive R ∧ Asymmetric R ∧ Transitive R
 abbrev StrictWeakOrder : Prop := StrictPartialOrder R ∧ TransitivityOfIncomparability R
 abbrev StrictTotalOrder : Prop := StrictPartialOrder R ∧ Complete R

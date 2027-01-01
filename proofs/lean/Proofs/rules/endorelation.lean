@@ -1,3 +1,6 @@
+import Mathlib.Logic.Equiv.Basic
+import Mathlib.Logic.Relation
+import Mathlib.Tactic.NthRewrite
 import Odbas.Endorelation
 
 /-! The rules of `data/rules.toml` for the `endorelation` kind. -/
@@ -11,7 +14,7 @@ theorem universal_imp_reflexive :
   grind
 
 theorem universal_imp_symmetric :
-    Universal R → Symmetric R := by
+    Universal R → Endorelation.Symmetric R := by
   grind
 
 theorem universal_imp_transitive :
@@ -80,7 +83,7 @@ theorem anti_identity_imp_anti_reflexive :
   grind
 
 theorem anti_identity_imp_symmetric :
-    AntiIdentity R → Symmetric R := by
+    AntiIdentity R → Endorelation.Symmetric R := by
   grind
 
 theorem anti_reflexive_imp_anti_coreflexive :
@@ -112,7 +115,7 @@ theorem reflexive_imp_dense :
   grind
 
 theorem coreflexive_imp_symmetric :
-    Coreflexive R → Symmetric R := by
+    Coreflexive R → Endorelation.Symmetric R := by
   grind
 
 theorem coreflexive_imp_transitive :
@@ -128,55 +131,55 @@ theorem coreflexive_imp_quasi_reflexive :
   grind
 
 theorem symmetric_and_anti_symmetric_imp_coreflexive :
-    Symmetric R → AntiSymmetric R → Coreflexive R := by
+    Endorelation.Symmetric R → AntiSymmetric R → Coreflexive R := by
   grind
 
 theorem symmetric_and_transitive_imp_quasi_reflexive :
-    Symmetric R → Transitive R → QuasiReflexive R := by
+    Endorelation.Symmetric R → Transitive R → QuasiReflexive R := by
   grind
 
 theorem symmetric_and_transitive_imp_left_euclidean :
-    Symmetric R → Transitive R → LeftEuclidean R := by
+    Endorelation.Symmetric R → Transitive R → LeftEuclidean R := by
   grind
 
 theorem symmetric_and_transitive_imp_right_euclidean :
-    Symmetric R → Transitive R → RightEuclidean R := by
+    Endorelation.Symmetric R → Transitive R → RightEuclidean R := by
   grind
 
 theorem symmetric_and_left_total_imp_right_total :
-    Symmetric R → LeftTotal R → RightTotal R := by
+    Endorelation.Symmetric R → LeftTotal R → RightTotal R := by
   exact fun s h a => (h a).imp fun _ h => s _ _ h
 
 theorem symmetric_and_right_total_imp_left_total :
-    Symmetric R → RightTotal R → LeftTotal R := by
+    Endorelation.Symmetric R → RightTotal R → LeftTotal R := by
   exact fun s h a => (h a).imp fun _ h => s _ _ h
 
 theorem symmetric_and_left_unique_imp_right_unique :
-    Symmetric R → LeftUnique R → RightUnique R := by
+    Endorelation.Symmetric R → LeftUnique R → RightUnique R := by
   grind
 
 theorem symmetric_and_right_unique_imp_left_unique :
-    Symmetric R → RightUnique R → LeftUnique R := by
+    Endorelation.Symmetric R → RightUnique R → LeftUnique R := by
   grind
 
 theorem symmetric_and_left_euclidean_imp_transitive :
-    Symmetric R → LeftEuclidean R → Transitive R := by
+    Endorelation.Symmetric R → LeftEuclidean R → Transitive R := by
   grind
 
 theorem symmetric_and_right_euclidean_imp_transitive :
-    Symmetric R → RightEuclidean R → Transitive R := by
+    Endorelation.Symmetric R → RightEuclidean R → Transitive R := by
   grind
 
 theorem symmetric_and_left_quasi_reflexive_imp_right_quasi_reflexive :
-    Symmetric R → LeftQuasiReflexive R → RightQuasiReflexive R := by
+    Endorelation.Symmetric R → LeftQuasiReflexive R → RightQuasiReflexive R := by
   grind
 
 theorem symmetric_and_right_quasi_reflexive_imp_left_quasi_reflexive :
-    Symmetric R → RightQuasiReflexive R → LeftQuasiReflexive R := by
+    Endorelation.Symmetric R → RightQuasiReflexive R → LeftQuasiReflexive R := by
   grind
 
 theorem symmetric_imp_quasi_transitive :
-    Symmetric R → QuasiTransitive R := by
+    Endorelation.Symmetric R → QuasiTransitive R := by
   grind
 
 theorem transitive_imp_quasi_transitive :
@@ -288,7 +291,7 @@ theorem empty_imp_semitransitive :
   grind
 
 theorem symmetric_and_transitive_imp_difunctional :
-    Symmetric R → Transitive R → Difunctional R := by
+    Endorelation.Symmetric R → Transitive R → Difunctional R := by
   grind
 
 theorem left_unique_imp_difunctional :
@@ -300,7 +303,7 @@ theorem right_unique_imp_difunctional :
   grind
 
 theorem reflexive_and_difunctional_imp_symmetric :
-    Reflexive R → Difunctional R → Symmetric R := by
+    Reflexive R → Difunctional R → Endorelation.Symmetric R := by
   intro r d a b ab
   exact d b b a a (r b) ab (r a)
 
@@ -310,13 +313,13 @@ theorem reflexive_and_difunctional_imp_transitive :
   exact d a b b c ab (r b) bc
 
 theorem symmetric_and_downward_directed_imp_upward_directed :
-    Symmetric R → DownwardDirected R → UpwardDirected R := by
+    Endorelation.Symmetric R → DownwardDirected R → UpwardDirected R := by
   intro s d a b
   have ⟨x, xa, xb⟩ := d a b
   exact ⟨x, s _ _ xa, s _ _ xb⟩
 
 theorem symmetric_and_upward_directed_imp_downward_directed :
-    Symmetric R → UpwardDirected R → DownwardDirected R := by
+    Endorelation.Symmetric R → UpwardDirected R → DownwardDirected R := by
   intro s d a b
   have ⟨x, ax, bx⟩ := d a b
   exact ⟨x, s _ _ ax, s _ _ bx⟩
@@ -364,7 +367,7 @@ theorem anti_reflexive_and_has_increasing_pair_imp_empty :
   exact n a r
 
 theorem symmetric_and_anti_reflexive_and_difunctional_imp_anti_transitive :
-    Symmetric R → AntiReflexive R → Difunctional R → AntiTransitive R := by
+    Endorelation.Symmetric R → AntiReflexive R → Difunctional R → AntiTransitive R := by
   intro s n d a b c ab bc ac
   exact n a (d a b c a ab (s _ _ bc) (s _ _ ac))
 
@@ -389,12 +392,12 @@ theorem comparable_imp_transitivity_of_incomparability :
   exact ((c a b).elim h.1 h.2).elim
 
 theorem reflexive_and_left_euclidean_imp_symmetric :
-    Reflexive R → LeftEuclidean R → Symmetric R := by
+    Reflexive R → LeftEuclidean R → Endorelation.Symmetric R := by
   intro r e a b ab
   exact e b b a (r b) ab
 
 theorem reflexive_and_right_euclidean_imp_symmetric :
-    Reflexive R → RightEuclidean R → Symmetric R := by
+    Reflexive R → RightEuclidean R → Endorelation.Symmetric R := by
   intro r e a b ab
   exact e a b a ab (r a)
 
@@ -419,7 +422,7 @@ private theorem all (h : Compatible R) {a b : S} (n : a ≠ b) (r : R a b) (c d 
   have := h 1 (fun x => if x 0 = a then c else d) (fun _ => a) (fun _ => b) (fun _ => r)
   simpa [n.symm] using this
 
-theorem compatible_imp_symmetric : Compatible R → Symmetric R := by
+theorem compatible_imp_symmetric : Compatible R → Endorelation.Symmetric R := by
   intro h a b r
   by_cases e : a = b
   · exact e ▸ e ▸ r
@@ -438,6 +441,150 @@ theorem compatible_and_not_coreflexive_imp_universal :
   · obtain ⟨c, d, r, e⟩ := e; exact all R h e r a b
   · exact (n fun c d r => Classical.byContradiction fun k => e ⟨c, d, r, k⟩).elim
 
+/-! ### Steps, one after another -/
+
+theorem symmetric_and_transitive_imp_circular : Endorelation.Symmetric R → Transitive R → Circular R :=
+  fun s t _ _ _ h k => s _ _ (t _ _ _ h k)
+theorem reflexive_and_circular_imp_symmetric : Reflexive R → Circular R → Endorelation.Symmetric R :=
+  fun r c a b h => c a a b (r a) h
+theorem symmetric_and_circular_imp_transitive : Endorelation.Symmetric R → Circular R → Transitive R :=
+  fun s c _ _ _ h k => s _ _ (c _ _ _ h k)
+theorem acyclic_imp_asymmetric : Acyclic R → Asymmetric R := fun h a _ k l => h a (.tail (.single k) l)
+theorem transitive_and_anti_reflexive_imp_acyclic : Transitive R → AntiReflexive R → Acyclic R := fun t r a h => by
+  have all {b} (k : Relation.TransGen R a b) : R a b := by
+    induction k with
+    | single k => exact k
+    | tail _ k ih => exact t _ _ _ ih k
+  exact r a (all h)
+theorem well_founded_imp_acyclic : Endorelation.WellFounded R → Acyclic R := fun w a h => by
+  -- the elements on a loop
+  obtain ⟨m, ⟨ma, am⟩, k⟩ := w (fun x => Relation.TransGen R x a ∧ Relation.TransGen R a x) ⟨a, h, h⟩
+  cases am with
+  | single l => exact k a ⟨h, h⟩ l
+  | tail l n => exact k _ ⟨.head n ma, l⟩ n
+theorem conversely_well_founded_imp_acyclic : ConverselyWellFounded R → Acyclic R := fun w a h => by
+  obtain ⟨m, ⟨ma, am⟩, k⟩ := w (fun x => Relation.TransGen R x a ∧ Relation.TransGen R a x) ⟨a, h, h⟩
+  obtain ⟨n, l, na⟩ := Relation.TransGen.head'_iff.mp ma
+  rcases Relation.reflTransGen_iff_eq_or_transGen.mp na with e | na
+  · exact k a ⟨h, h⟩ (e ▸ l)
+  · exact k n ⟨na, .tail am l⟩ l
+theorem empty_imp_conversely_well_founded : Empty R → ConverselyWellFounded R :=
+  fun h _ ⟨x, k⟩ => ⟨x, k, fun n _ => h x n⟩
+private theorem back (s : Endorelation.Symmetric R) {a b : S} (h : Relation.TransGen R a b) :
+    Relation.TransGen R b a := by
+  induction h with
+  | single h => exact .single (s _ _ h)
+  | tail _ h ih => exact .head (s _ _ h) ih
+theorem symmetric_imp_confluent : Endorelation.Symmetric R → Confluent R := fun s a _ _ h k =>
+  ⟨a, h.imp Eq.symm (back R s), k.imp Eq.symm (back R s)⟩
+theorem upward_directed_imp_confluent : UpwardDirected R → Confluent R := fun u _ b c _ _ =>
+  (u b c).imp fun _ h => ⟨.inr (.single h.1), .inr (.single h.2)⟩
+
+/-! ### Between two elements -/
+
+theorem left_unique_imp_locally_finite : LeftUnique R → LocallyFinite R := fun u a b => by
+  by_cases h : ∃ x, R x b
+  · exact h.imp' (fun x => [x]) fun x k y _ l => List.mem_singleton.mpr (u _ _ _ l k)
+  · exact ⟨[], fun x _ k => absurd ⟨x, k⟩ h⟩
+theorem right_unique_imp_locally_finite : RightUnique R → LocallyFinite R := fun u a b => by
+  by_cases h : ∃ x, R a x
+  · exact h.imp' (fun x => [x]) fun x k y l _ => List.mem_singleton.mpr (u _ _ _ l k)
+  · exact ⟨[], fun x k _ => absurd ⟨x, k⟩ h⟩
+theorem anti_reflexive_and_transitive_and_dense_and_locally_finite_imp_empty :
+    AntiReflexive R → Transitive R → Dense R → LocallyFinite R → Empty R := fun r t d f a b h => by
+  classical
+  have no : ∀ n (l : List S), l.length ≤ n → ∀ b, R a b → ¬ ∀ x, R a x → R x b → x ∈ l := by
+    intro n
+    induction n with
+    | zero =>
+      intro l e b h k
+      obtain ⟨x, p, q⟩ := d a b h
+      have := k x p q; rw [List.length_eq_zero_iff.mp (Nat.le_zero.mp e)] at this; exact nomatch this
+    | succ n ih =>
+      intro l e b h k
+      obtain ⟨x, p, q⟩ := d a b h
+      -- there is one less before x
+      refine ih (l.erase x) ?_ x p fun y u v => ?_
+      · rw [List.length_erase_of_mem (k x p q)]; omega
+      · exact (List.mem_erase_of_ne (fun e => by subst e; exact r _ v)).mpr (k y u (t _ _ _ v q))
+  obtain ⟨l, k⟩ := f a b
+  exact no _ l (Nat.le_refl _) b h k
+
+/-! ### Joins, meets and bounds -/
+
+theorem has_joins_imp_upward_directed : HasJoins R → UpwardDirected R := fun h a b =>
+  (h a b).imp fun _ k => ⟨k.1, k.2.1⟩
+theorem has_meets_imp_downward_directed : HasMeets R → DownwardDirected R := fun h a b =>
+  (h a b).imp fun _ k => ⟨k.1, k.2.1⟩
+theorem comparable_imp_has_joins : Comparable R → HasJoins R := fun h a b =>
+  (h a b).elim (fun k => ⟨b, k, (h b b).elim id id, fun _ _ l => l⟩) fun k => ⟨a, (h a a).elim id id, k, fun _ l _ => l⟩
+theorem comparable_imp_has_meets : Comparable R → HasMeets R := fun h a b =>
+  (h a b).elim (fun k => ⟨a, (h a a).elim id id, k, fun _ l _ => l⟩) fun k => ⟨b, k, (h b b).elim id id, fun _ _ l => l⟩
+theorem anti_reflexive_and_has_joins_imp_empty : AntiReflexive R → HasJoins R → Empty R := fun r h a b _ =>
+  (h a b).elim fun u k => r u (k.2.2 u k.1 k.2.1)
+theorem anti_reflexive_and_has_meets_imp_empty : AntiReflexive R → HasMeets R → Empty R := fun r h a b _ =>
+  (h a b).elim fun u k => r u (k.2.2 u k.1 k.2.1)
+theorem subsets_have_least_imp_dedekind_complete : SubsetsHaveLeast R → DedekindComplete R := fun h Z _ k =>
+  h (fun u => ∀ z, Z z → R z u) k
+theorem symmetric_and_transitive_imp_dedekind_complete : Endorelation.Symmetric R → Transitive R → DedekindComplete R :=
+  fun s t _ ⟨x, h⟩ ⟨u, k⟩ => ⟨u, k, fun v l => t _ _ _ (s _ _ (k x h)) (l x h)⟩
+theorem anti_reflexive_and_dedekind_complete_imp_empty : AntiReflexive R → DedekindComplete R → Empty R :=
+  fun r h a b k => by
+    obtain ⟨u, l, m⟩ := h (· = a) ⟨a, rfl⟩ ⟨b, fun _ e => e ▸ k⟩
+    exact r u (m u l)
+
+/-! ### Symmetries -/
+
+private theorem swap [DecidableEq S] {x y : S} (h : ∀ f : S → S, (∀ a b, f a = f b → a = b) → ∀ a b, R a b ↔ R (f a) (f b)) :
+    ∃ f g, Symmetry R f g ∧ f x = y :=
+  ⟨Equiv.swap x y, Equiv.swap x y, ⟨Equiv.swap_swap x y |> fun _ => (Equiv.swap x y).left_inv, (Equiv.swap x y).right_inv,
+    h _ fun _ _ => (Equiv.swap x y).injective.eq_iff.mp⟩, Equiv.swap_apply_left x y⟩
+theorem universal_imp_homogeneous : Universal R → Homogeneous R := fun h _ _ => by
+  classical exact swap R fun _ _ a b => iff_of_true (h a b) (h _ _)
+theorem empty_imp_homogeneous : Empty R → Homogeneous R := fun h _ _ => by
+  classical exact swap R fun _ _ a b => iff_of_false (h a b) (h _ _)
+theorem identity_imp_homogeneous : Identity R → Homogeneous R := fun h _ _ => by
+  classical exact swap R fun f k a b => by rw [h, h]; exact ⟨congrArg f, k a b⟩
+theorem anti_identity_imp_homogeneous : AntiIdentity R → Homogeneous R := fun h _ _ => by
+  classical exact swap R fun f k a b => by rw [h, h]; exact not_congr ⟨congrArg f, k a b⟩
+theorem homogeneous_and_has_least_imp_universal : Homogeneous R → HasLeast R → Universal R := fun h ⟨m, k⟩ a b => by
+  obtain ⟨f, g, ⟨_, r, s⟩, rfl⟩ := h m a
+  rw [← r b, ← s]; exact k _
+theorem homogeneous_and_has_greatest_imp_universal : Homogeneous R → HasGreatest R → Universal R :=
+  fun h ⟨m, k⟩ a b => by
+    obtain ⟨f, g, ⟨_, r, s⟩, rfl⟩ := h m b
+    rw [← r a, ← s]; exact k _
+theorem homogeneous_and_not_empty_imp_left_total : Homogeneous R → ¬ Empty R → LeftTotal R := fun h n c => by
+  simp only [Endorelation.Empty, not_forall, not_not] at n
+  obtain ⟨a, b, k⟩ := n
+  obtain ⟨f, g, ⟨_, _, s⟩, rfl⟩ := h a c
+  exact ⟨f b, (s _ _).mp k⟩
+theorem homogeneous_and_not_empty_imp_right_total : Homogeneous R → ¬ Empty R → RightTotal R := fun h n c => by
+  simp only [Endorelation.Empty, not_forall, not_not] at n
+  obtain ⟨a, b, k⟩ := n
+  obtain ⟨f, g, ⟨_, _, s⟩, rfl⟩ := h b c
+  exact ⟨f a, (s _ _).mp k⟩
+theorem homogeneous_and_not_anti_reflexive_imp_reflexive : Homogeneous R → ¬ AntiReflexive R → Reflexive R :=
+  fun h n c => by
+    simp only [AntiReflexive, not_forall, not_not] at n
+    obtain ⟨a, k⟩ := n
+    obtain ⟨f, g, ⟨_, _, s⟩, rfl⟩ := h a c
+    exact (s _ _).mp k
+theorem homogeneous_and_rigid_imp_coreflexive : Homogeneous R → Rigid R → Coreflexive R := fun h r a b _ => by
+  obtain ⟨f, g, s, rfl⟩ := h a b
+  exact (r f g s a).symm
+theorem well_order_imp_rigid : WellOrder R → Rigid R := fun ⟨⟨⟨_, anti⟩, total⟩, least⟩ f g ⟨gf, fg, s⟩ a => by
+  apply Classical.byContradiction; intro n
+  -- the first one that moves
+  obtain ⟨m, k, l⟩ := least (fun x => f x ≠ x) ⟨a, n⟩
+  have one {x y} (h : f x = f y) : x = y := by rw [← gf x, h, gf]
+  rcases total m (f m) with h | h
+  · have u : f (g m) ≠ g m := fun e => k (by rw [fg] at e; rw [e, fg, ← e])
+    have v : R (g m) m := by rw [s, fg]; exact h
+    have := anti _ _ (l _ u) v
+    exact k (by nth_rw 1 [this]; exact fg m)
+  · exact k (one (Classical.byContradiction fun u => k (anti _ _ h (l _ u))))
+
 /-! ### When the element is the only one
 
 For the `only_when` of `data/properties.toml`: when two elements do what the property says of one, they are
@@ -447,6 +594,12 @@ theorem anti_symmetric_imp_only_has_least {S : Type u} {x : S → S → Prop} (h
     ∀ m n, (∀ a, x m a) → (∀ a, x n a) → m = n := fun m n p q => h m n (p n) (q m)
 theorem anti_symmetric_imp_only_has_greatest {S : Type u} {x : S → S → Prop} (h : AntiSymmetric x) :
     ∀ m n, (∀ a, x a m) → (∀ a, x a n) → m = n := fun m n p q => h m n (q m) (p n)
+theorem anti_symmetric_imp_only_has_joins {S : Type u} {x : S → S → Prop} (h : AntiSymmetric x) :
+    ∀ a b m n, (x a m ∧ x b m ∧ ∀ v, x a v → x b v → x m v) → (x a n ∧ x b n ∧ ∀ v, x a v → x b v → x n v) →
+    m = n := fun _ _ m n p q => h m n (p.2.2 n q.1 q.2.1) (q.2.2 m p.1 p.2.1)
+theorem anti_symmetric_imp_only_has_meets {S : Type u} {x : S → S → Prop} (h : AntiSymmetric x) :
+    ∀ a b m n, (x m a ∧ x m b ∧ ∀ v, x v a → x v b → x v m) → (x n a ∧ x n b ∧ ∀ v, x v a → x v b → x v n) →
+    m = n := fun _ _ m n p q => h m n (q.2.2 m p.1 p.2.1) (p.2.2 n q.1 q.2.1)
 theorem right_unique_imp_only_left_total {S : Type u} {x : S → S → Prop} (h : RightUnique x) :
     ∀ a b c, x a b → x a c → b = c := h
 theorem left_unique_imp_only_right_total {S : Type u} {x : S → S → Prop} (h : LeftUnique x) :

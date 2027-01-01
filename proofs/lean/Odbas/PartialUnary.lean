@@ -9,6 +9,7 @@ variable {S : Type u} (f : S → S → Prop)
 
 abbrev Closed : Prop := ∀ a, ∃ x, f a x
 abbrev HasFixedPoint : Prop := ∃ x, f x x
+abbrev HasUniqueFixedPoint : Prop := Unique fun x => f x x
 abbrev Identity : Prop := ∀ a, f a a
 abbrev AntiIdentity : Prop := ∀ a, ¬ f a a
 abbrev Constant : Prop := ∀ a b v, f a v ↔ f b v
@@ -19,6 +20,8 @@ def Power (f : S → S → Prop) (a : S) : Nat → S → Prop
   | 0, x => x = a
   | n + 1, x => ∃ y, Power f a n y ∧ f y x
 abbrev Potent : Prop := ∀ a, ∃ n, ∀ v, Power f a (n + 2) v ↔ f a v
+/-- Leaving the elements for which `f` is defined is an end to it, too. -/
+abbrev EventuallyPeriodic : Prop := ∀ a, ∃ m n, ∀ v, Power f a (m + (n + 1)) v ↔ Power f a m v
 abbrev Unipotent : Prop := ∀ a b v, (∃ x, f a x ∧ f x v) ↔ ∃ x, f b x ∧ f x v
 /-- There is never more than one result. -/
 abbrev WellDefined : Prop := ∀ a b x y, a = b → f a x → f b y → x = y
@@ -43,6 +46,16 @@ abbrev Periodic [Zero S] [Add S] : Prop := ∃ p : S, p ≠ 0 ∧ ∀ a x, f a x
 /-- With `f(a)` and `f(b)`, `f(a + b)` must be defined. -/
 abbrev Additive [Add S] : Prop := ∀ a b x y, f a x → f b y → f (a + b) (x + y)
 abbrev Multiplicative [Mul S] : Prop := ∀ a b x y, f a x → f b y → f (a * b) (x * y)
+abbrev Exponential [Add S] [Mul S] : Prop := ∀ a b x y, f a x → f b y → f (a + b) (x * y)
+abbrev Logarithmic [Add S] [Mul S] : Prop := ∀ a b x y, f a x → f b y → f (a * b) (x + y)
+abbrev Extensive [LE S] : Prop := ∀ a x, f a x → a ≤ x
+abbrev ClosureOperator [LE S] : Prop := Extensive f ∧ Increasing f ∧ Idempotent f
+abbrev Bounded [LE S] : Prop := ∃ m n, ∀ a x, f a x → m ≤ x ∧ x ≤ n
+abbrev Superadditive [Add S] [LE S] : Prop :=
+  ∀ a b x y, f a x → f b y → ∃ v, f (a + b) v ∧ x + y ≤ v
+abbrev Concave [Zero S] [One S] [Add S] [Sub S] [Mul S] [LE S] : Prop :=
+  ∀ a b t x y : S, f a x → f b y → 0 ≤ t ∧ t ≤ 1 →
+    ∃ v, f (t * a + (1 - t) * b) v ∧ t * x + (1 - t) * y ≤ v
 abbrev Subadditive [Add S] [LE S] : Prop :=
   ∀ a b x y, f a x → f b y → ∃ v, f (a + b) v ∧ v ≤ x + y
 abbrev Convex [Zero S] [One S] [Add S] [Sub S] [Mul S] [LE S] : Prop :=

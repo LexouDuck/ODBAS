@@ -511,6 +511,135 @@ theorem commutative_and_idempotent_imp_jordan_identity :
   intro c i a b
   rw [i, c (op a b) a, c a b]
 
+/-! ### Combining twice with the same element -/
+
+theorem left_involutory_imp_right_divisible : LeftInvolutory op → RightDivisible op := fun h a b =>
+  ⟨op a b, h a b, fun y k => by rw [← k, h]⟩
+theorem commutative_and_left_involutory_imp_semisymmetric :
+    Commutative op → LeftInvolutory op → Semisymmetric op := fun c h a b => by rw [c (op a b), h]
+theorem commutative_and_semisymmetric_imp_left_involutory :
+    Commutative op → Semisymmetric op → LeftInvolutory op := fun c h a b => by rw [c a (op a b), h]
+theorem semisymmetric_imp_divisible : Semisymmetric op → Divisible op := fun h => by
+  have back (a b : S) : op a (op b a) = b := by have := h (op b a) b; rwa [h b a] at this
+  exact ⟨fun a b => ⟨op a b, h a b, fun y (k : op y a = b) => by rw [← k, back]⟩,
+    fun a b => ⟨op b a, back a b, fun y (k : op a y = b) => by rw [← k, h]⟩⟩
+theorem unital_and_left_involutory_imp_unipotent : Unital op → LeftInvolutory op → Unipotent op :=
+  fun ⟨e, n, _⟩ h a b => by
+    have all (a : S) : op a a = e := by have := h a e; rwa [(n a).1] at this
+    rw [all, all]
+theorem associative_and_unital_and_unipotent_imp_left_involutory :
+    Associative op → Unital op → Unipotent op → LeftInvolutory op := fun s ⟨e, n, _⟩ u a b => by
+  rw [← s, u a e, (n e).1, (n b).2]
+theorem left_absorbant_and_left_involutory_imp_left_zero :
+    LeftAbsorbant op → LeftInvolutory op → LeftZero op := fun ⟨z, h⟩ k a b => by
+  have all (x : S) : x = z := by rw [← k z x, h]
+  rw [all (op a b), all a]
+theorem associative_and_idempotent_and_left_involutory_imp_right_zero :
+    Associative op → Idempotent op → LeftInvolutory op → RightZero op := fun s i h a b => by
+  have := h a b; rwa [← s, i] at this
+
+/-! ### What is made of two elements -/
+
+theorem associative_imp_diassociative : Associative op → Diassociative op := fun h _ _ x y z _ _ _ => h x y z
+theorem diassociative_imp_flexible : Diassociative op → Flexible op := fun h a b => h a b a b a .left .right .left
+theorem diassociative_imp_left_alternative : Diassociative op → LeftAlternative op := fun h a b =>
+  h a b a a b .left .left .right
+theorem diassociative_imp_right_alternative : Diassociative op → RightAlternative op := fun h a b =>
+  h a b b a a .right .left .left
+theorem diassociative_imp_power_associative : Diassociative op → PowerAssociative op := fun h a m n => by
+  have made (n : Nat) : Generated op a a (power op a n) := by
+    induction n with
+    | zero => exact .left
+    | succ n ih => exact .both ih .left
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    show op (power op a m) (op (power op a n) a) = op (power op a (m + n + 1)) a
+    rw [← ih, h a a _ _ _ (made m) (made n) .left]
+
+/-! ### Inverses and powers -/
+
+theorem inverse_property_imp_inversible : InverseProperty op → Inversible op := fun ⟨e, n, h⟩ =>
+  ⟨e, n, fun a => (h a).imp fun _ k => k.1⟩
+theorem associative_and_inversible_imp_inverse_property :
+    Associative op → Inversible op → InverseProperty op := fun s ⟨e, n, h⟩ =>
+  ⟨e, n, fun a => (h a).imp fun c k => ⟨k, fun b => ⟨by rw [← s, k.2, (n b).2], by rw [s, k.1, (n b).1]⟩⟩⟩
+theorem inverse_property_imp_cancellative : InverseProperty op → Cancellative op := fun ⟨_, _, h⟩ =>
+  ⟨fun a b c k => by obtain ⟨d, _, l⟩ := h a; rw [← (l b).1, k, (l c).1],
+    fun a b c k => by obtain ⟨d, _, l⟩ := h a; rw [← (l b).2, k, (l c).2]⟩
+private theorem power_same {a : S} (h : op a a = a) (n : Nat) : power op a n = a := by
+  induction n with
+  | zero => rfl
+  | succ n ih => show op (power op a n) a = a; rw [ih, h]
+private theorem one_neutral {e f : S} (n : Neutral op e) (m : Neutral op f) : e = f := (m e).1.symm.trans (n f).2
+theorem torsion_free_imp_unital : TorsionFree op → Unital op := fun ⟨e, n, _⟩ =>
+  ⟨e, n, fun _ m => one_neutral op m n⟩
+theorem unital_and_idempotent_imp_torsion_free : Unital op → Idempotent op → TorsionFree op := fun ⟨e, n, _⟩ i =>
+  ⟨e, n, fun a k h => by rwa [power_same op (i a)] at h⟩
+theorem periodic_and_torsion_free_imp_left_zero : Periodic op → TorsionFree op → LeftZero op :=
+  fun ⟨e, n, p⟩ ⟨f, m, t⟩ a b => by
+    have all (x : S) : x = e := by
+      obtain ⟨k, h⟩ := p x
+      rw [one_neutral op n m] at h ⊢; exact t x k h
+    rw [all b, (n a).1]
+theorem idempotent_imp_radicable : Idempotent op → Radicable op := fun h a n => ⟨a, power_same op (h a) n⟩
+theorem unital_and_unipotent_and_radicable_imp_left_zero : Unital op → Unipotent op → Radicable op → LeftZero op :=
+  fun ⟨e, n, _⟩ u r a b => by
+    obtain ⟨x, h⟩ := r b 1
+    have h : op x x = b := h
+    rw [← h, u x e, (n e).1, (n a).1]
+theorem left_zero_imp_left_regular : LeftZero op → LeftRegular op := fun h a b => by rw [h, h]
+theorem associative_and_commutative_and_idempotent_imp_left_regular :
+    Associative op → Commutative op → Idempotent op → LeftRegular op := fun s c i a b => by
+  rw [c (op a b) a, ← s, i]
+theorem unital_and_left_regular_imp_idempotent : Unital op → LeftRegular op → Idempotent op := fun ⟨e, n, _⟩ h a => by
+  have := h a e; rwa [(n a).1] at this
+
+/-! ### What can be built -/
+
+private theorem built_same {c : S} (h : op c c = c) {n : Nat} {f : (Fin n → S) → S} (b : Built op f) :
+    f (fun _ => c) = c := by
+  induction b with
+  | «variable» => rfl
+  | both _ _ ih jh => show op _ _ = c; rw [ih, jh, h]
+/-- With `c ○ c = c`, nothing else than `c` can be made of `c`. -/
+private theorem one_element {c : S} (h : op c c = c) (k : FunctionallyComplete op) : LeftZero op := fun a b => by
+  have all (x : S) : x = c := built_same op h (k 0 fun _ => x)
+  rw [all (op a b), all a]
+theorem left_unital_and_functionally_complete_imp_left_zero : LeftUnital op → FunctionallyComplete op → LeftZero op :=
+  fun ⟨e, h, _⟩ => one_element op (h e)
+theorem right_unital_and_functionally_complete_imp_left_zero :
+    RightUnital op → FunctionallyComplete op → LeftZero op := fun ⟨e, h, _⟩ => one_element op (h e)
+theorem left_absorbant_and_functionally_complete_imp_left_zero :
+    LeftAbsorbant op → FunctionallyComplete op → LeftZero op := fun ⟨z, h⟩ => one_element op (h z)
+theorem right_absorbant_and_functionally_complete_imp_left_zero :
+    RightAbsorbant op → FunctionallyComplete op → LeftZero op := fun ⟨z, h⟩ => one_element op (h z)
+theorem idempotent_and_functionally_complete_imp_left_zero :
+    Idempotent op → FunctionallyComplete op → LeftZero op := fun h k a => one_element op (h a) k a
+
+/-! ### Groups -/
+
+theorem nilpotent_imp_group : Nilpotent op → Group op := And.left
+theorem solvable_imp_group : Solvable op → Group op := And.left
+theorem simple_imp_group : Simple op → Group op := And.left
+theorem commutative_group_imp_nilpotent : CommutativeGroup op → Nilpotent op := fun ⟨g, c⟩ =>
+  ⟨g, g.2.elim fun e ⟨n, _⟩ => ⟨e, n, 1, fun a b => ⟨e, rfl, by rw [(n _).2, c a b]⟩⟩⟩
+
+theorem commutative_group_imp_solvable : CommutativeGroup op → Solvable op := fun ⟨g, c⟩ =>
+  ⟨g, g.2.elim fun e ⟨n, i⟩ => ⟨e, n, 1, fun a h => by
+    -- c ○ (b ○ a) = a ○ b is b ○ a
+    have all : ∀ k a, Derived op k a → k = 1 → a = e := fun k a h => by
+      induction h with
+      | all => exact fun h => nomatch h
+      | @swap _ a b c _ _ k =>
+        intro _
+        obtain ⟨d, p, _⟩ := i (op b a)
+        have s := g.1.1.2
+        have q : op (op a b) d = op (op c (op b a)) d := by rw [k]
+        rw [s c, p, ‹Commutative op› a b, p, (n c).1] at q; exact q.symm
+      | both _ _ ih jh => intro k; rw [ih k, jh k, (n e).1]
+    exact all 1 a h rfl⟩⟩
+
 /-! ### When the element is the only one
 
 For the `only_when` of `data/properties.toml`: when two elements do what the property says of one, they are

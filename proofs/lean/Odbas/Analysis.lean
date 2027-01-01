@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Calculus.ContDiff.Defs
+import Mathlib.Topology.EMetricSpace.Lipschitz
 import Odbas.NearMisses
 
 /-! Properties of a function `f : S → S` that are about limits, on ℚ, ℝ or ℂ.
@@ -11,6 +12,9 @@ open scoped ContDiff
 variable {S : Type*} (f : S → S)
 
 abbrev Continuous [TopologicalSpace S] : Prop := _root_.Continuous f
+abbrev UniformlyContinuous [UniformSpace S] : Prop := UniformContinuous f
+abbrev Lipschitz [PseudoEMetricSpace S] : Prop := ∃ K, LipschitzWith K f
+abbrev Isometry [PseudoEMetricSpace S] : Prop := _root_.Isometry f
 abbrev Differentiable [NontriviallyNormedField S] : Prop := _root_.Differentiable S f
 abbrev ContinuouslyDifferentiable [NontriviallyNormedField S] : Prop := ContDiff S 1 f
 abbrev Smooth [NontriviallyNormedField S] : Prop := ContDiff S ∞ f
@@ -45,6 +49,10 @@ abbrev domain : Set S := {a | ∃ x, f a x}
 abbrev Extends (g : S → S) : Prop := ∀ a x, f a x → g a = x
 
 abbrev Continuous [TopologicalSpace S] : Prop := ∃ g, Extends f g ∧ ContinuousOn g (domain f)
+abbrev UniformlyContinuous [UniformSpace S] : Prop :=
+  ∃ g, Extends f g ∧ UniformContinuousOn g (domain f)
+abbrev Lipschitz [PseudoEMetricSpace S] : Prop := ∃ g K, Extends f g ∧ LipschitzOnWith K g (domain f)
+abbrev Isometry [PseudoEMetricSpace S] : Prop := ∀ a b x y, f a x → f b y → edist x y = edist a b
 abbrev Differentiable [NontriviallyNormedField S] : Prop :=
   ∃ g, Extends f g ∧ DifferentiableOn S g (domain f)
 abbrev ContinuouslyDifferentiable [NontriviallyNormedField S] : Prop :=

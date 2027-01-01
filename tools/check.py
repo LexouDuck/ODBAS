@@ -105,12 +105,20 @@ def lean_classes(body: str) -> str:
 	"""What S needs for a rule between these properties to be true. The rules are only applied to the
 	`structures` of each property, which must all be like that."""
 	has = lambda *names: re.search(rf"\.Unary\.({'|'.join(names)})\b", body)
-	order = has("Increasing", "Decreasing", "Monotonic", "Subadditive")
+	order = has("Increasing", "Decreasing", "Monotonic", "Subadditive", "Superadditive")
 	if has("Differentiable", "ContinuouslyDifferentiable", "Smooth", "Analytic"):
 		return "[NontriviallyNormedField S] "
-	if has("Convex"):
+	if has("UniformlyContinuous", "Lipschitz", "Isometry"):
+		return "[MetricSpace S] "
+	if has("Exponential", "Logarithmic"):
+		return "[NonUnitalNonAssocSemiring S] [IsCancelAdd S] "
+	if has("Extensive"):
+		return "[Preorder S] "
+	if has("StrictlyIncreasing") and has("EventuallyPeriodic"):
+		return "[LinearOrder S] "
+	if has("Convex", "Concave"):
 		return "[Field S] [LinearOrder S] [IsStrictOrderedRing S] "
-	if has("Even", "Odd", "Periodic", "Additive", "Multiplicative", "Subadditive"):
+	if has("Even", "Odd", "Periodic", "Additive", "Multiplicative", "Subadditive", "Superadditive"):
 		numbers = "[CommRing S] [IsDomain S] " if has("Even", "Odd") else "[CommSemiring S] [IsCancelAdd S] "
 		return numbers + ("[LinearOrder S] [IsStrictOrderedRing S] [ExistsAddOfLE S] [Archimedean S] " if order else "[CharZero S] ")
 	if has("Continuous"):

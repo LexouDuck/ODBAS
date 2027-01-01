@@ -18,9 +18,13 @@ left-total = "a"
 right-total = "a"
 
 ["endorelation/bool/imp"]
+has-joins = "a ∨ b"
+has-meets = "a ∧ b"
 right-total = "F"
 
 ["endorelation/bool/conv"]
+has-joins = "a ∧ b"
+has-meets = "a ∨ b"
 left-total = "F"
 
 ["endorelation/bool/right"]
@@ -609,15 +613,23 @@ weakly-inversible = "-a"
 regular = "-a"
 
 ["endorelation/fp/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
 has-greatest = "p − 1"
 
 ["endorelation/fp/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
 has-least = "p − 1"
 
 ["endorelation/zmod/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
 has-greatest = "n − 1"
 
 ["endorelation/zmod/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
 has-least = "n − 1"
 
 ["endorelation/fp/dvd"]
@@ -1040,3 +1052,161 @@ surjective = "eᵃ"
 
 ["unary/complex/conj"]
 surjective = "ā"
+
+["endorelation/int-nonzero/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/int-nonzero/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/int/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/int/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/interval-01/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/interval-01/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/interval-11-open/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/interval-11-open/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/interval-11/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/interval-11/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/kleene/le"]
+has-joins = "a ∨ b"
+has-meets = "a ∧ b"
+
+["endorelation/nat-nonzero/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/nat-nonzero/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/nat/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/nat/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/rat-nonneg/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/rat-nonneg/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/rat-nonzero/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/rat-nonzero/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/rat-positive/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/rat-positive/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/rat/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/rat/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/real-nonneg/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/real-nonneg/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/real-nonzero/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/real-nonzero/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/real-positive/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/real-positive/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/real/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/real/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/trit/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["nary/complex/sum"]
+divisible = "b − a₀ − … − aₙ"
+
+["nary/fp/sum"]
+divisible = "b − a₀ − … − aₙ"
+
+["nary/int/sum"]
+divisible = "b − a₀ − … − aₙ"
+
+["nary/octonion/sum"]
+divisible = "b − a₀ − … − aₙ"
+
+["nary/padic-int/sum"]
+divisible = "b − a₀ − … − aₙ"
+
+["nary/padic-rat/sum"]
+divisible = "b − a₀ − … − aₙ"
+
+["nary/rat/sum"]
+divisible = "b − a₀ − … − aₙ"
+
+["nary/real/sum"]
+divisible = "b − a₀ − … − aₙ"
+
+["nary/sedenion/sum"]
+divisible = "b − a₀ − … − aₙ"
+
+["nary/zmod/sum"]
+divisible = "b − a₀ − … − aₙ"

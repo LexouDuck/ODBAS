@@ -62,7 +62,10 @@ class Terms:
 			return None
 		if rule.origin == "theorem":
 			used = rule.clauses[0][-1] == (fact[1], value)  # and not the other way round
-			return f"({rule.proof['name']} _ {' '.join(terms)})" if used and rule.proof else None
+			if not used or not rule.proof:
+				return None
+			# the operation is implicit in the rules for lists
+			return f"({rule.proof['name']} {'' if rule.kind == 'nary' else '_ '}{' '.join(terms)})"
 		whole, *parts = rule.text.replace("¬", "!").partition(" = ")[::2]
 		parts = [parse_literal(x) for x in parts[0].split(" ∧ ")]
 		if fact[1] == whole:
