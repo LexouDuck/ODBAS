@@ -931,3 +931,19 @@ has-greatest = "1"
 ["endorelation/interval-11/ge"]
 has-least = "1"
 has-greatest = "−1"
+
+["endorelation/fp/le"]
+has-least = "0"
+has-greatest = "p − 1"
+
+["endorelation/fp/ge"]
+has-least = "p − 1"
+has-greatest = "0"
+
+["endorelation/zmod/le"]
+has-least = "0"
+has-greatest = "n − 1"
+
+["endorelation/zmod/ge"]
+has-least = "n − 1"
+has-greatest = "0"

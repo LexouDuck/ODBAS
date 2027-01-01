@@ -3532,6 +3532,40 @@ note = "No order between all of these numbers goes with + and ×, as i² would h
 lean = "(fun a b => Odbas.RealStep.le b.1 a.1 : {x : Odbas.Sedenion // x ≠ 0} → {x : Odbas.Sedenion // x ≠ 0} → Prop)"
 note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
 
+# The orders of the remainders
+
+["endorelation/fp/lt"]
+lean = "(fun a b => a.val < b.val : ZMod p → ZMod p → Prop)"
+note = "Compares the remainders 0, 1, 2, …, p − 1 of the division by p. This order does not go with +, since p − 1 plus 1 gives 0."
+
+["endorelation/fp/gt"]
+lean = "(fun a b => a.val > b.val : ZMod p → ZMod p → Prop)"
+note = "Compares the remainders 0, 1, 2, …, p − 1 of the division by p. This order does not go with +, since p − 1 plus 1 gives 0."
+
+["endorelation/fp/le"]
+lean = "(fun a b => a.val ≤ b.val : ZMod p → ZMod p → Prop)"
+note = "Compares the remainders 0, 1, 2, …, p − 1 of the division by p. This order does not go with +, since p − 1 plus 1 gives 0."
+
+["endorelation/fp/ge"]
+lean = "(fun a b => a.val ≥ b.val : ZMod p → ZMod p → Prop)"
+note = "Compares the remainders 0, 1, 2, …, p − 1 of the division by p. This order does not go with +, since p − 1 plus 1 gives 0."
+
+["endorelation/zmod/lt"]
+lean = "(fun a b => a.val < b.val : ZMod n → ZMod n → Prop)"
+note = "Compares the remainders 0, 1, 2, …, n − 1 of the division by n. This order does not go with +, since n − 1 plus 1 gives 0."
+
+["endorelation/zmod/gt"]
+lean = "(fun a b => a.val > b.val : ZMod n → ZMod n → Prop)"
+note = "Compares the remainders 0, 1, 2, …, n − 1 of the division by n. This order does not go with +, since n − 1 plus 1 gives 0."
+
+["endorelation/zmod/le"]
+lean = "(fun a b => a.val ≤ b.val : ZMod n → ZMod n → Prop)"
+note = "Compares the remainders 0, 1, 2, …, n − 1 of the division by n. This order does not go with +, since n − 1 plus 1 gives 0."
+
+["endorelation/zmod/ge"]
+lean = "(fun a b => a.val ≥ b.val : ZMod n → ZMod n → Prop)"
+note = "Compares the remainders 0, 1, 2, …, n − 1 of the division by n. This order does not go with +, since n − 1 plus 1 gives 0."
+
 # Operations on any number of elements, given as a list
 
 ["nary/unit/op"]
@@ -3622,25 +3656,9 @@ lean = "(List.prod : List (Padic p) → Padic p)"
 
 # Relations
 
-["endorelation/fp/lt"]
-
-["endorelation/fp/gt"]
-
-["endorelation/fp/le"]
-
-["endorelation/fp/ge"]
-
 ["endorelation/fp/dvd"]
 
 ["endorelation/fp/not-dvd"]
-
-["endorelation/zmod/lt"]
-
-["endorelation/zmod/gt"]
-
-["endorelation/zmod/le"]
-
-["endorelation/zmod/ge"]
 
 ["endorelation/zmod/dvd"]
 
