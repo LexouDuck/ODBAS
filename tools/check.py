@@ -186,7 +186,8 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 	top = PROOFS / "lean"
 	files = proof_files(catalogue, "lean", top / "Proofs", ".lean", errors)
 	fetch_mathlib(top)
-	code, log = run(["lake", "build"], top)
+	# The warnings would be printed again for each file that imports the one they are about, which is far too many.
+	code, log = run(["lake", "build", "--log-level=error"], top)
 	if code:
 		errors.append("Lean refuses the proofs:\n" + "\n".join(line for line in log.split("\n")
 			if not line.startswith(("✔", "⚠", "trace:")) and "use with the module system" not in line))
