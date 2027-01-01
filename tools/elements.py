@@ -1,5 +1,5 @@
-"""What the only element is, for the properties that say that there is exactly one: 0, for (ℤ, +) being
-unital. Lean finds it in the proofs, and here it is put in ordinary notation.
+"""What the only element is, for the properties that are about exactly one: 0, for (ℤ, +) being unital.
+Lean finds it in the proofs, and here it is put in ordinary notation.
 
 For a property that is derived, the proofs of what it follows from are put together by the rules, which
 have proofs too."""
@@ -8,14 +8,33 @@ from __future__ import annotations
 import re
 
 from build_db import Deduction, Fact, all_rules
-from catalogue import Catalogue, parse_literal, snake
+from catalogue import ALWAYS, Catalogue, parse_literal, part, part_of
 
 UNIQUE = "∃!"
 
 
-def has_element(catalogue: Catalogue, fact: Fact) -> bool:
+def steps(entry: dict) -> int:
+	"""How many elements come before it in the Lean definition: ∃ e, … ∧ ∀ a, ∃ b, a + b = e has e."""
+	return 0 if entry["definition"].startswith(UNIQUE) else len(entry.get("where", {}))
+
+
+def has_element(catalogue: Catalogue, truth: dict[Fact, bool], fact: Fact) -> bool:
+	"""Whether the property holds for exactly one element, or for one that depends on a and b."""
 	algebra, prop = fact
-	return catalogue.properties[f"{algebra.split('/')[0]}/{prop}"].get("definition", "").startswith(UNIQUE)
+	entry = catalogue.algebras[algebra]
+	definition = catalogue.properties[f"{entry['kind']}/{prop}"]
+	if not truth.get(fact):
+		return False
+	if definition.get("definition", "").startswith(UNIQUE):
+		return True
+	# the theorems are about operations that are defined everywhere
+	return not entry.get("partial") and any(condition == ALWAYS or truth.get(about(entry, algebra, condition))
+		for condition in definition.get("only_when", []))
+
+
+def about(entry: dict, algebra: str, prop: str) -> Fact:
+	kind, positions, slug = part(entry["kind"], prop)
+	return (part_of(entry, kind, positions) if positions else algebra), slug
 
 
 class Terms:
@@ -28,7 +47,7 @@ class Terms:
 		self.deduction.learn({fact: value for fact, value in self.names})
 
 	def facts(self) -> list[Fact]:
-		return sorted(fact for fact, value in self.deduction.truth.items() if value and has_element(self.catalogue, fact))
+		return sorted(fact for fact in self.deduction.truth if has_element(self.catalogue, self.deduction.truth, fact))
 
 	def of(self, fact: Fact) -> str | None:
 		"""Nothing, when it does not follow in a simple way."""
@@ -58,13 +77,14 @@ class Terms:
 NAMES = {
 	"true": "T", "false": "F", "()": "∗", "[]": "ε", "Set.univ": "X",
 	"Odbas.Table.unit": "no column, one row", "Odbas.Table.blank ∅": "no column, no row"}
-ENDS = {"divisors": {"⊥": "1", "⊤": "n"}, "partition": {"⊥": "{{x} | x ∈ X}", "⊤": "{X}"}}
+ENDS = {
+	"interval-01": {"⊥": "0", "⊤": "1"}, "divisors": {"⊥": "1", "⊤": "n"}, "partition": {"⊥": "{{x} | x ∈ X}", "⊤": "{X}"}}
 
 
 def ordinary(catalogue: Catalogue, algebra: str, text: str) -> str:
 	"""`b + -a` is written b − a."""
 	kind, structure, operation = algebra.split("/")
-	symbol = catalogue.operations[f"{kind}/{operation}"]["symbol"]
+	symbol = catalogue.operations.get(f"{kind}/{operation}", {}).get("symbol")  # a pair has two
 	entry = catalogue.structures[structure]
 	if name := NAMES.get(text) or ENDS.get(structure, {}).get(text):
 		return name
@@ -73,6 +93,7 @@ def ordinary(catalogue: Catalogue, algebra: str, text: str) -> str:
 	# a number with a proof that it is in the set
 	text = re.sub(r"⟨([^⟨⟩]*), ⋯⟩", r"\1", text.replace("↑", ""))
 	text = re.sub(r"^(\S+)\.add (\S+)$", r"\1 + \2", text)
+	text = re.sub(r"^(\w)\.neg$", r"-\1", text)
 	text = re.sub(r"(?<!\w)\((-?\w)\)", r"\1", text)
 	# the operation itself, which does not depend on the order
 	if re.fullmatch(r"symmDiff \w \w|\w\.xor \w|(\w) \\ (\w) ∪ \2 \\ \1", text):

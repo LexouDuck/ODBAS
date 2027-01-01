@@ -438,4 +438,18 @@ theorem compatible_and_not_coreflexive_imp_universal :
   · obtain ⟨c, d, r, e⟩ := e; exact all R h e r a b
   · exact (n fun c d r => Classical.byContradiction fun k => e ⟨c, d, r, k⟩).elim
 
+/-! ### When the element is the only one
+
+For the `only_when` of `data/properties.toml`: when two elements do what the property says of one, they are
+the same. -/
+
+theorem anti_symmetric_imp_only_has_least {S : Type u} {x : S → S → Prop} (h : AntiSymmetric x) :
+    ∀ m n, (∀ a, x m a) → (∀ a, x n a) → m = n := fun m n p q => h m n (p n) (q m)
+theorem anti_symmetric_imp_only_has_greatest {S : Type u} {x : S → S → Prop} (h : AntiSymmetric x) :
+    ∀ m n, (∀ a, x a m) → (∀ a, x a n) → m = n := fun m n p q => h m n (q m) (p n)
+theorem right_unique_imp_only_left_total {S : Type u} {x : S → S → Prop} (h : RightUnique x) :
+    ∀ a b c, x a b → x a c → b = c := h
+theorem left_unique_imp_only_right_total {S : Type u} {x : S → S → Prop} (h : LeftUnique x) :
+    ∀ a b c, x b a → x c a → b = c := fun a b c p q => h b a c p q
+
 end rules.endorelation

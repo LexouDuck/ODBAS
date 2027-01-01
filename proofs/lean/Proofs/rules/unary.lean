@@ -208,4 +208,13 @@ theorem differentiable_imp_continuous : Differentiable f → Unary.Continuous f 
 
 end
 
+/-! ### When the element is the only one
+
+For the `only_when` of `data/properties.toml`: when two elements do what the property says of one, they are
+the same. -/
+
+theorem injective_imp_only_surjective {S : Type u} {x : S → S} (h : Injective x) :
+    ∀ a b c, x b = a → x c = a → b = c := fun _ b c p q =>
+  Classical.byContradiction fun n => h b c n (p.trans q.symm)
+
 end rules.unary

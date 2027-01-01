@@ -9,6 +9,9 @@
 #                   ∃(e ∈ S), ∀(a ∈ S) is not the same as ∀(a ∈ S), ∃(e ∈ S).
 # variables         those variables, when tools/catalogue.py cannot tell them from the formula.
 # where             the names in the formula that are neither: { e = "the neutral element of ○" }.
+# only_when         of a property with ∃: if one of these properties also holds, no other element would
+#                   do, so that the page shows it, as for ∃!. "always", if it never takes more. Each has
+#                   a proof in proofs/lean/Proofs/rules/, such as "anti_symmetric_imp_only_has_least".
 # structures        the only structures where it makes sense, when it takes more than the operation
 #                   itself: an even function needs −x. All of them, if this is not given.
 # requires          the properties without which it would make no sense. Each needs a rule too, such
@@ -139,12 +142,14 @@ name = "left-total"
 aliases = ["total", "serial"]
 description = "Every element is related to something."
 definition = "∃(x ∈ S), (a ○ x)"
+only_when = ["right-unique"]
 
 [endorelation.right-total]
 name = "right-total"
 aliases = ["surjective", "inverse serial"]
 description = "Something is related to every element."
 definition = "∃(x ∈ S), (x ○ a)"
+only_when = ["left-unique"]
 
 [endorelation.left-unique]
 name = "left-unique"
@@ -453,11 +458,13 @@ wikipedia = "Prewellordering"
 name = "has least element"
 description = "Some element is related to all of them, as 0 for ≤ on the natural numbers."
 definition = "∃(m ∈ S), ∀(a ∈ S), (m ○ a)"
+only_when = ["anti-symmetric"]
 
 [endorelation.has-greatest]
 name = "has greatest element"
 description = "All of the elements are related to some element, as 0 for “divides”."
 definition = "∃(m ∈ S), ∀(a ∈ S), (a ○ m)"
+only_when = ["anti-symmetric"]
 
 [endorelation.subsets-have-least]
 name = "every subset has a least element"
@@ -535,6 +542,7 @@ wikipedia = "Injective function"
 name = "surjective"
 description = "Every element is the image of some element."
 definition = "∃(x ∈ S), f(x) = a"
+only_when = ["injective"]
 wikipedia = "Surjective function"
 defined = true
 
@@ -745,6 +753,7 @@ name = "inversible"
 aliases = ["has inverse", "invertible"]
 description = "Every element can be undone: some other brings it back to the neutral element, as −a does for + and 1/a for ×."
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e = a⁻¹ ○ a"
+only_when = ["associative", "left-cancellative", "right-cancellative"]
 where = { e = "the neutral element of ○" }
 requires = ["unital"]
 note = "The neutral element must be two-sided. The tables also called subtraction inversible, for which 0 is only neutral on the right: that is now weakly inversible."
@@ -756,6 +765,7 @@ name = "left-inversible"
 aliases = ["has left-inverse", "left-invertible"]
 description = "For every element, some other on its left brings it back to the neutral element."
 definition = "∃(a⁻¹ ∈ S), a⁻¹ ○ a = e"
+only_when = ["right-cancellative"]
 where = { e = "the neutral element of ○" }
 requires = ["unital"]
 defined = true
@@ -765,6 +775,7 @@ name = "right-inversible"
 aliases = ["has right-inverse", "right-invertible"]
 description = "For every element, some other on its right brings it back to the neutral element."
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e"
+only_when = ["left-cancellative"]
 where = { e = "the neutral element of ○" }
 requires = ["unital"]
 defined = true
@@ -774,6 +785,7 @@ name = "weakly inversible"
 aliases = ["weakly invertible"]
 description = "As inversible, but the neutral element need only be neutral on one side. For subtraction, each number is its own inverse: a − a = 0, and a − 0 = a."
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e = a⁻¹ ○ a"
+only_when = ["cancellative"]
 where = { e = "an element that is neutral on at least one side" }
 defined = true
 
@@ -782,6 +794,7 @@ name = "regular"
 aliases = ["von Neumann regular"]
 description = "Every element has a pseudo-inverse x, which undoes enough of a for a ○ x ○ a to be a again. There is no need for a neutral element: matrices that cannot be inverted have one too."
 definition = "∃(x ∈ S), (a ○ x) ○ a = a"
+only_when = ["cancellative"]
 wikipedia = "Regular semigroup"
 defined = true
 
@@ -868,6 +881,7 @@ name = "absorbant"
 aliases = ["annihilant", "absorbing"]
 description = "There is an element that swallows all others, as 0 for ×."
 definition = "∃(z ∈ S), ∀(a ∈ S), a ○ z = z = z ○ a"
+only_when = ["always"]
 wikipedia = "Absorbing element"
 defined = true
 
@@ -876,6 +890,7 @@ name = "left-absorbant"
 aliases = ["left-annihilant", "left-absorbing"]
 description = "There is an element that swallows whatever is on its right."
 definition = "∃(z ∈ S), ∀(a ∈ S), z ○ a = z"
+only_when = ["right-absorbant"]
 defined = true
 
 [binary.right-absorbant]
@@ -883,6 +898,7 @@ name = "right-absorbant"
 aliases = ["right-annihilant", "right-absorbing"]
 description = "There is an element that swallows whatever is on its left."
 definition = "∃(z ∈ S), ∀(a ∈ S), a ○ z = z"
+only_when = ["left-absorbant"]
 defined = true
 
 [binary.idempotent]
@@ -1327,6 +1343,7 @@ name = "inversible"
 aliases = ["has inverse", "invertible"]
 description = "Every element can be undone by another."
 definition = "∃(b ∈ S), ○(a,b) = e ∧ ○(b,a) = e"
+only_when = ["associative"]
 where = { e = "the neutral element of ○" }
 variables = "a"
 
@@ -1366,6 +1383,7 @@ name = "absorbant"
 aliases = ["annihilant", "absorbing"]
 description = "There is an element that swallows all the others."
 definition = "∃(z ∈ S), ○(…,aᵢ,z,aᵢ₊₁,…) = z"
+only_when = ["always"]
 variables = "a₀, …, aₙ"
 
 [nary.idempotent]
@@ -1407,6 +1425,7 @@ wikipedia = "Modular lattice"
 name = "annihilating"
 description = "The neutral element of ⊕ is absorbing for ⊗: 0 + a = a, and 0 × a = 0."
 definition = "∃(z ∈ S), ∀(a ∈ S), (z ⊕ a = a = a ⊕ z) ∧ (z ⊗ a = z = a ⊗ z)"
+only_when = ["always"]
 
 [pair.anticommutative]
 name = "anticommutative"
@@ -1421,6 +1440,7 @@ wikipedia = "Anticommutative property"
 name = "non-zero inversible"
 description = "Every element except the zero has an inverse for ⊗, so one can divide by anything but zero."
 definition = "a ≠ z ⇒ ∃(b ∈ S), a ⊗ b = e = b ⊗ a"
+only_when = ["2.associative"]
 where = { z = "the neutral element of ⊕", e = "the neutral element of ⊗, other than z" }
 requires = ["1.unital", "2.unital"]
 
@@ -1444,6 +1464,7 @@ wikipedia = "Zero-product property"
 name = "complemented"
 description = "Every element has an opposite, with which it makes everything (⊕) and shares nothing (⊗), as a set and the elements outside of it."
 definition = "∃(b ∈ S), (a ⊕ b = e) ∧ (a ⊗ b = z)"
+only_when = ["distributive-lattice"]
 where = { z = "the neutral element of ⊕", e = "the neutral element of ⊗" }
 requires = ["1.unital", "2.unital"]
 wikipedia = "Complemented lattice"

@@ -194,8 +194,8 @@ def read_checked() -> tuple[list[dict], dict[str, dict]]:
 	return proofs, rules
 
 
-def read_elements() -> dict[Fact, str]:
-	"""What the only element is, that a property is about: see tools/elements.py."""
+def read_elements() -> dict[Fact, str | None]:
+	"""What the only element is, that a property is about: see tools/elements.py. None, if it is not seen."""
 	path = BUILD / "proofs" / "lean.json"
 	found = json.loads(path.read_text(encoding="utf-8")).get("elements", []) if path.exists() else []
 	return {(x["algebra"], x["property"]): x["element"] for x in found}
@@ -360,10 +360,11 @@ def build(target: Path) -> None:
 	grades = Grades(catalogue, deduction, rules, near)
 	assertions: dict[Fact, tuple] = {}
 	found = read_elements()
+	wanted = [fact for fact, element in found.items() if not element]
 	for fact in deduction.truth:
 		status, detail = grades.of(fact)
 		if status in ("holds", "where-defined"):
-			if fact in found and catalogue.remarks.get(fact) == found[fact]:
+			if found.get(fact) and catalogue.remarks.get(fact) == found[fact]:
 				raise DataError(f"data/remarks.toml: {' '.join(fact)}: the proof already says “{found[fact]}”")
 			found[fact] = catalogue.remarks.get(fact) or found.get(fact)
 		evidence = "proved" if fact in near or fact in facts and fact not in grades.why else "derived"
@@ -375,8 +376,8 @@ def build(target: Path) -> None:
 		if status in ("holds", "where-defined") and not detail and "all_of" in entry and "∃!" in entry.get("definition", ""):
 			parts = [found.get((algebra, slug)) for slug in entry["all_of"]]
 			assertions[algebra, prop] = status, evidence, both_elements(entry["definition"], parts, deduction.truth.get((algebra, "commutative")) is True)
-		if status in ("holds", "where-defined") and not assertions[algebra, prop][2] and "∃!" in entry.get("definition", "") and algebra.split("/")[1] != "empty":
-			print(f"{algebra}: what is the only element, for {prop}? It is not seen in the proof: data/remarks.toml can say it")
+	for algebra, prop in sorted(fact for fact in wanted if not assertions[fact][2] and fact[0].split("/")[1] != "empty"):
+		print(f"{algebra}: what is the only element, for {prop}? It is not seen in the proof: data/remarks.toml can say it")
 	# Before `make proofs`, nothing is proved at all, and that is no mistake in the remarks.
 	if (BUILD / "proofs" / "lean.json").exists():
 		for algebra, prop in sorted(catalogue.remarks.keys() - assertions.keys()):

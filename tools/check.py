@@ -22,7 +22,7 @@ from pathlib import Path
 
 import definitions
 import elements
-from catalogue import PARTIAL, ROOT, Catalogue, DataError, load, parse_literal, part, pascal, snake
+from catalogue import ALWAYS, PARTIAL, ROOT, Catalogue, DataError, load, only_name, parse_literal, part, pascal, snake
 
 PROOFS = ROOT / "proofs"
 BUILD = ROOT / "build" / "proofs"
@@ -193,8 +193,18 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 	lines, subject = [head], {}
 	namespaces = {snake(key).replace("/", "."): key for key in files}
 	rules = {f"rules.{snake(kind)}.{rule.id}": (kind, rule) for kind, all_rules in catalogue.rules.items() for rule in all_rules}
+	only = {}
+	for full, entry in catalogue.properties.items():
+		kind, prop = full.split("/")
+		for condition in entry.get("only_when", []):
+			premise = "" if condition == ALWAYS else lean_literal(kind, parse_literal(condition)) + " → "
+			only[f"rules.{snake(kind)}.{only_name(prop, condition)}"] = \
+				f"{elements.steps(entry)} : {lean_quantified(kind, premise + lean_literal(kind, (prop, True)))}"
 	for name in theorems:
 		namespace, _, last = name.rpartition(".")
+		if name in only:
+			lines.append(f"#odbas_only {name} {only[name]}")
+			continue
 		if name in rules:
 			kind, rule = rules[name]
 			body = " → ".join(lean_literal(kind, x) for x in (*rule.premises, rule.conclusion))
@@ -208,6 +218,8 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 			errors.append(f"Lean: {name} is named after no property or rule. Mark helper lemmas `private`.")
 	for name in rules.keys() - set(theorems):
 		errors.append(f"data/rules.toml: {rules[name][1].text!r} has no proof {name}")
+	for name in only.keys() - set(theorems):
+		errors.append(f"data/properties.toml: an only_when has no proof {name}")
 	# all_of / any_of must say the same as the Lean definitions
 	defined = "\n".join(p.read_text(encoding="utf-8") for p in (top / "Odbas").glob("*.lean"))
 	for key, entry in catalogue.properties.items():
@@ -250,7 +262,10 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 			continue
 		path = top / (found["module"].replace(".", "/") + ".lean")
 		found |= {"path": path.relative_to(ROOT).as_posix(), "source": excerpt(path, found["line"], found["end_line"])}
-		if found["name"] in rules:
+		if found["name"] in only:
+			if found["verdict"] != "only" or set(found["axioms"]) - AXIOMS["lean"]:
+				errors.append(f"{found['path']}:{found['line']}: {found['name']} does not prove that the element is the only one")
+		elif found["name"] in rules:
 			if found["verdict"] != "holds" or set(found["axioms"]) - AXIOMS["lean"]:
 				errors.append(f"{found['path']}:{found['line']}: {found['name']} does not prove the rule {rules[found['name']][1].text!r}")
 			proved_rules.append(found)
@@ -269,15 +284,18 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 def lean_elements(catalogue: Catalogue, head: str, scratch: Path, proofs: list[dict], rules: list[dict], errors: list[str]) -> list[dict]:
 	"""What the only element is, wherever it can be seen in a proof that there is exactly one."""
 	terms = elements.Terms(catalogue, proofs, rules)
-	lines = [head]
-	for fact in terms.facts():
-		parameters = catalogue.lean_parameters(fact[0])
-		if term := terms.of(fact):
-			question = lean_question(catalogue, *fact).split(" fails ")[0]
-			lines.append(f'#odbas_element "{fact[0]}" "{fact[1]}" : {question} := {f"fun {parameters} => " if parameters else ""}{term}')
+	lines, known = [head], {}
+	for algebra, prop in terms.facts():
+		known[algebra, prop] = None
+		parameters = catalogue.lean_parameters(algebra)
+		if term := terms.of((algebra, prop)):
+			steps = elements.steps(catalogue.properties[f"{algebra.split('/')[0]}/{prop}"])
+			question = lean_question(catalogue, algebra, prop).split(" fails ")[0]
+			lines.append(f'#odbas_element "{algebra}" "{prop}" {steps} : {question} := {f"fun {parameters} => " if parameters else ""}{term}')
 	scratch.write_text("\n".join(lines) + "\n", encoding="utf-8")
-	return [found | {"element": elements.ordinary(catalogue, found["algebra"], found["element"]), "lean": found["element"]}
-		for found in lean_output(scratch, errors) if found["element"]]
+	known |= {(found["algebra"], found["property"]): found["element"] for found in lean_output(scratch, errors)}
+	return [{"algebra": algebra, "property": prop, "element": text and elements.ordinary(catalogue, algebra, text), "lean": text}
+		for (algebra, prop), text in known.items()]
 
 
 def lean_output(scratch: Path, errors: list[str]) -> list[dict]:

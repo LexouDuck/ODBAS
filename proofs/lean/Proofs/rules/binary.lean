@@ -511,4 +511,50 @@ theorem commutative_and_idempotent_imp_jordan_identity :
   intro c i a b
   rw [i, c (op a b) a, c a b]
 
+/-! ### When the element is the only one
+
+For the `only_when` of `data/properties.toml`: when two elements do what the property says of one, they are
+the same. -/
+
+theorem only_absorbant : ∀ y z, (∀ a, op a y = y ∧ op y a = y) → (∀ a, op a z = z ∧ op z a = z) → y = z :=
+  fun y z h k => (h z).1.symm.trans (k y).2
+theorem right_absorbant_imp_only_left_absorbant (h : RightAbsorbant op) :
+    ∀ y z, (∀ a, op y a = y) → (∀ a, op z a = z) → y = z := fun y z p q => by
+  obtain ⟨w, h⟩ := h; rw [← p w, h y, ← h z, q w]
+theorem left_absorbant_imp_only_right_absorbant (h : LeftAbsorbant op) :
+    ∀ y z, (∀ a, op a y = y) → (∀ a, op a z = z) → y = z := fun y z p q => by
+  obtain ⟨w, h⟩ := h; rw [← p w, h y, ← h z, q w]
+
+variable {op} in
+private theorem same {e f : S} (n : Neutral op e) (m : Neutral op f) : e = f := (m e).1.symm.trans (n f).2
+theorem associative_imp_only_inversible (h : Associative op) : ∀ e f, Neutral op e → Neutral op f →
+    ∀ a b c, (op a b = e ∧ op b a = e) → (op a c = f ∧ op c a = f) → b = c := fun e f n m a b c p q => by
+  obtain rfl := same n m; rw [← (n b).1, ← q.1, ← h, p.2, (n c).2]
+theorem left_cancellative_imp_only_inversible (h : LeftCancellative op) : ∀ e f, Neutral op e → Neutral op f →
+    ∀ a b c, (op a b = e ∧ op b a = e) → (op a c = f ∧ op c a = f) → b = c := fun _ _ n m a b c p q =>
+  h a b c (p.1.trans ((same n m).trans q.1.symm))
+theorem right_cancellative_imp_only_inversible (h : RightCancellative op) : ∀ e f, Neutral op e → Neutral op f →
+    ∀ a b c, (op a b = e ∧ op b a = e) → (op a c = f ∧ op c a = f) → b = c := fun _ _ n m a b c p q =>
+  h a b c (p.2.trans ((same n m).trans q.2.symm))
+theorem right_cancellative_imp_only_left_inversible (h : RightCancellative op) : ∀ e f, Neutral op e → Neutral op f →
+    ∀ a b c, op b a = e → op c a = f → b = c := fun _ _ n m a b c p q =>
+  h a b c (p.trans ((same n m).trans q.symm))
+theorem left_cancellative_imp_only_right_inversible (h : LeftCancellative op) : ∀ e f, Neutral op e → Neutral op f →
+    ∀ a b c, op a b = e → op a c = f → b = c := fun _ _ n m a b c p q =>
+  h a b c (p.trans ((same n m).trans q.symm))
+theorem cancellative_imp_only_weakly_inversible (h : Cancellative op) :
+    ∀ e f, ((∀ a, op e a = a) ∨ (∀ a, op a e = a)) → ((∀ a, op f a = a) ∨ (∀ a, op a f = a)) →
+    ∀ a b c, (op a b = e ∧ op b a = e) → (op a c = f ∧ op c a = f) → b = c := fun e f n m a b c p q => by
+  have l := h.1; have r := h.2
+  have : e = f := by
+    rcases n with n | n <;> rcases m with m | m
+    · exact r a e f ((n a).trans (m a).symm)
+    · exact (m e).symm.trans (n f)
+    · exact (n f).symm.trans (m e) |>.symm
+    · exact l a e f ((n a).trans (m a).symm)
+  exact l a b c (p.1.trans (this.trans q.1.symm))
+theorem cancellative_imp_only_regular (h : Cancellative op) :
+    ∀ a b c, op (op a b) a = a → op (op a c) a = a → b = c := fun a b c p q =>
+  h.1 a b c (h.2 a _ _ (p.trans q.symm))
+
 end rules.binary

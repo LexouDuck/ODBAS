@@ -125,27 +125,70 @@ def tidy (e : Expr) : MetaM Expr := do
   let e ← Meta.transform e (post := step)
   return if e.isAppOfArity ``Subtype.mk 4 then e.appFn!.appArg! else e
 
-/-- The only element that a proof is about, when what it proves starts with `∃`, after the `∀`s. -/
-partial def element (proof : Expr) : MetaM (Option String) := do
-  let rec go (type : Expr) (xs : Array Expr) (fuel : Nat) : MetaM (Option String) := do
+/-- The element that a proof is about, when what it proves starts with `∃`, after the `∀`s. In
+`∃ e, … ∧ ∀ a, ∃ b, a + b = e`, one wants to know `b`: then `skip` is 1. -/
+partial def element (proof : Expr) (skip : Nat) : MetaM (Option String) := do
+  let rec go (type proof : Expr) (skip fuel : Nat) : MetaM (Option String) := do
+    if fuel == 0 then return none
     let type ← whnfR type
-    if type.isForall && fuel > 0 then
-      return ← forallTelescope type fun ys body => go body (xs ++ ys) (fuel - 1)
-    unless type.isAppOf ``Exists do return none
-    let last ← lastStep (mkAppN proof xs) 2000
+    if type.isForall then
+      return ← forallTelescope type fun xs body => go body (mkAppN proof xs) skip (fuel - 1)
+    if type.isAppOfArity ``And 2 then
+      return ← go type.appArg! (← mkAppM ``And.right #[proof]) skip (fuel - 1)
+    unless type.isAppOfArity ``Exists 2 do return none
+    let last ← lastStep proof 2000
     unless last.isAppOfArity ``Exists.intro 4 do return none
-    return some ((← ppExpr (← tidy last.appFn!.appArg!)).pretty 1000)
-  go (← inferType proof) #[] 5
+    let found := last.appFn!.appArg!
+    if skip > 0 then return ← go (type.appArg!.beta #[found]) last.appArg! (skip - 1) (fuel - 1)
+    return some ((← ppExpr (← tidy found)).pretty 1000)
+  go (← inferType proof) proof skip 20
+
+/-- Of `∃ x, P x`, that two such elements are the same: `∀ x y, P x → P y → x = y`. -/
+partial def twice (p q : Expr) (skip : Nat) : MetaM Expr := do
+  let p ← whnfR p
+  let q ← whnfR q
+  if p.isForall && q.isForall then
+    return ← withLocalDecl p.bindingName! p.bindingInfo! p.bindingDomain! fun x => do
+      if ← isDefEq p.bindingDomain! q.bindingDomain! then
+        mkForallFVars #[x] (← twice (p.bindingBody!.instantiate1 x) (q.bindingBody!.instantiate1 x) skip)
+      else withLocalDecl q.bindingName! q.bindingInfo! q.bindingDomain! fun y => do
+        mkForallFVars #[x, y] (← twice (p.bindingBody!.instantiate1 x) (q.bindingBody!.instantiate1 y) skip)
+  let some (S, P) := p.app2? ``Exists | throwError "{p} does not start with ∃"
+  let some (_, Q) := q.app2? ``Exists | throwError "{q} does not start with ∃"
+  withLocalDeclD `x S fun x => withLocalDeclD `y S fun y => do
+    let p := P.beta #[x]
+    let q := Q.beta #[y]
+    if skip == 0 then return ← mkForallFVars #[x, y] (← mkArrow p (← mkArrow q (← mkEq x y)))
+    -- all but the last of `A ∧ B ∧ …`, and the last
+    let rec split (e : Expr) : List Expr × Expr :=
+      match e.and? with
+      | some (a, b) => let (init, last) := split b; (a :: init, last)
+      | none => ([], e)
+    let (known, p) := split p
+    let (known', q) := split q
+    let rest ← twice p q (skip - 1)
+    if known.isEmpty then return ← mkForallFVars #[x, y] rest
+    mkForallFVars #[x, y] (← mkArrow (mkAndN known) (← mkArrow (mkAndN known') rest))
+
+/-- `#odbas_only name : P` tells whether the theorem `name` proves that the element of `P` is the only one. -/
+syntax "#odbas_only " ident num " : " term : command
+elab_rules : command
+  | `(#odbas_only $n:ident $skip:num : $p) => liftTermElabM do
+    let type ← elabType p
+    synthesizeSyntheticMVarsNoPostponing
+    let type ← instantiateMVars type
+    let same ← isDefEq (← inferType (← mkConstWithFreshMVarLevels n.getId)) (← twice type type skip.getNat)
+    report n.getId (if same then "only" else "mismatch")
 
 /-- `#odbas_element "algebra" "property" : P := proof` -/
-syntax "#odbas_element " str str " : " term " := " term : command
+syntax "#odbas_element " str str num " : " term " := " term : command
 elab_rules : command
-  | `(#odbas_element $a:str $p:str : $type := $proof) => liftTermElabM do
+  | `(#odbas_element $a:str $p:str $skip:num : $type := $proof) => liftTermElabM do
     let found ← try
         let type ← elabType type
         let proof ← elabTermEnsuringType proof type
         synthesizeSyntheticMVarsNoPostponing
-        element (← instantiateMVars proof)
+        element (← instantiateMVars proof) skip.getNat
       catch _ => pure none
     let j := Json.mkObj [("algebra", toJson a.getString), ("property", toJson p.getString), ("element", toJson found)]
     IO.println s!"ODBAS {j.compress}"

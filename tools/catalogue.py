@@ -106,6 +106,15 @@ def rule_name(text: str) -> str:
 	return "_and_".join(map(name, premises.split("&"))) + "_imp_" + name(conclusion)
 
 
+# In `only_when`, of a property that is about a single element whatever the operation is.
+ALWAYS = "always"
+
+
+def only_name(prop: str, condition: str) -> str:
+	"""The name of the theorem that two elements are the same, when `condition` holds."""
+	return rule_name(f"{condition} => x")[:-1] + f"only_{snake(prop)}" if condition != ALWAYS else f"only_{snake(prop)}"
+
+
 def variables(entry: dict) -> str:
 	"""The variables that a definition leaves free, "a, b, c": it is about all their values."""
 	definition = entry.get("definition", "")
@@ -163,6 +172,9 @@ def load() -> Catalogue:
 			for literal in prop.get(name, []):
 				check_literal(catalogue, key.split("/")[0], parse_literal(literal)[0], f"properties.toml: {key}")
 		known = {rule.text for rule in catalogue.rules[key.split("/")[0]]}
+		for text in prop.get("only_when", []):
+			if text != ALWAYS:
+				check_literal(catalogue, key.split("/")[0], text, f"properties.toml: {key}")
 		for needed in prop.get("requires", []):
 			# otherwise it could be said to hold where what it requires fails
 			if f"{key.split('/')[1]} => {needed}" not in known:
