@@ -3713,6 +3713,38 @@ lean = "(List.sum : List (Padic p) → Padic p)"
 ["nary/padic-rat/prod"]
 lean = "(List.prod : List (Padic p) → Padic p)"
 
+["nary/empty/empty"]
+lean = "(fun _ _ => False : List Empty → Empty → Prop)"
+partial = true
+note = "The only list of elements is the empty one, for which there is no result."
+
+["nary/set/inter"]
+lean = "Odbas.Sets.Inter"
+partial = true
+note = "Not defined when there are no sets at all: each set would be an element of the result. The properties are about the lists that are not empty."
+
+["nary/set/disjoint-union"]
+lean = "Odbas.Sets.disjoint"
+note = "The elements of the first set are marked with ∅, those of the second one with {∅}, those of the third one with {{∅}}, and so on."
+
+["nary/octonion/prod"]
+lean = "(List.prod : List Odbas.Octonion → Odbas.Octonion)"
+note = "As × is not associative, the order matters: this is a₀ × (a₁ × (a₂ × …))."
+
+["nary/sedenion/prod"]
+lean = "(List.prod : List Odbas.Sedenion → Odbas.Sedenion)"
+note = "As × is not associative, the order matters: this is a₀ × (a₁ × (a₂ × …))."
+
+["nary/interval-01/sum"]
+lean = "(fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop)"
+partial = true
+note = "Defined when the sum is between 0 and 1."
+
+["nary/interval-11/sum"]
+lean = "(fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop)"
+partial = true
+note = "Defined when the sum is between −1 and 1."
+
 # ---------------------------------------------------- without an expression in Lean, so without proofs
 
 ["binary/fp/pow"]
@@ -3740,20 +3772,6 @@ lean = "(List.prod : List (Padic p) → Padic p)"
 ["binary/padic-rat/pow"]
 
 ["binary/padic-rat/root"]
-
-["nary/empty/empty"]
-
-["nary/set/inter"]
-
-["nary/set/disjoint-union"]
-
-["nary/octonion/prod"]
-
-["nary/sedenion/prod"]
-
-["nary/interval-01/sum"]
-
-["nary/interval-11/sum"]
 
 ["binary/int/gcd"]
 
