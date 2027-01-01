@@ -70,17 +70,17 @@ export function Wikipedia({ title }: { title: string | null }) {
 
 /** For ÷, √, or − on ℕ. What Odbas/Partial.lean and Odbas/PartialUnary.lean say, in words. */
 export function PartialOperation({ symbol, kind }: { symbol: string; kind: Kind }) {
-	return kind === "unary"
-		? <p><Sym>{symbol}</Sym> is not defined everywhere. Its properties are about the elements for which it is.</p>
-		: <p><Sym>{symbol}</Sym> is not defined everywhere. Two sides of an equation count as equal when both are defined and are the same, or when neither is defined.</p>;
+	return <p>⚠️ <Sym>{symbol}</Sym> is not defined everywhere.</p>;
 }
 
 export function EvidenceTag({ evidence }: { evidence: Evidence }) {
 	return <span className={`evidence ${evidence}`} title={EVIDENCE[evidence].meaning}>{EVIDENCE[evidence].name}</span>;
 }
 
-/** A rule, as it is written in data/rules.toml: "associative & commutative => medial", or
- *  "ring = 1.commutative-group ∧ 2.monoid ∧ distributive". Links to every property but `here`. */
+/** A rule, as it is written in data/rules.toml:
+ *  "associative & commutative => medial", or
+ *  "ring = 1.commutative-group ∧ 2.monoid ∧ distributive".
+ * Links to every property but `here`. */
 export function Rule({ text, kind, here }: { text: string; kind: Kind; here?: string }) {
 	const properties = useProperties();
 	return text.split(/((?:[123]+\.)?[a-z0-9]+(?:-[a-z0-9]+)*)/).map((part, i) => {

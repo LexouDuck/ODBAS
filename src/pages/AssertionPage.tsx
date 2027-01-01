@@ -100,7 +100,7 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 		<main>
 			<div className="title">
 				<h1><AlgebraLink slug={algebra} symbol={head.symbol} /> <PropertyLink kind={head.kind} slug={property} name={head.name} /></h1>
-				{head.aliases && <p className="hint">Other names: {head.aliases}</p>}
+				{head.aliases && <p><span className="hint">Other names: </span>{head.aliases}</p>}
 				<p className="answer">
 					<Mark status={head.status} />
 					{head.status ? <strong>{STATUS[head.status].name}</strong> : <strong>Not proved yet</strong>}
@@ -111,7 +111,7 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 				)}
 				{head.status === "not-applicable" && <p>It is about something that <Sym>{head.structure}</Sym> does not have.</p>}
 				{(head.status === "where-defined" || head.status === "nearly" || head.status === "open") && <p>{STATUS[head.status].meaning}</p>}
-				{head.evidence && <p>{EVIDENCE[head.evidence].meaning}</p>}
+				{head.evidence && <p className="hint">{EVIDENCE[head.evidence].meaning}</p>}
 			</div>
 			{head.definition && (
 				<Definition {...head} definition={head.definition} operations={operations}

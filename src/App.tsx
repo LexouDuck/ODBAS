@@ -73,7 +73,7 @@ export function App() {
 			</header>
 			<Failure key={address}><Page {...route} /></Failure>
 			<footer>
-				Every fact comes from <a href={REPOSITORY}>the repository</a>. To add or correct one, open a pull request there.
+				All data comes from <a href={REPOSITORY}>the repository</a>. To add or correct something, open a pull request there.
 			</footer>
 		</>
 	);

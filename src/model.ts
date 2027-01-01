@@ -40,17 +40,17 @@ export const STATUS: Record<Status, {
 	meaning: string;
 }> = {
 	holds:            { name: "holds",               title: "Holds",               meaning: "It is true of all elements." },
-	"where-defined":  { name: "holds where defined", title: "Holds where defined", meaning: "The operation is not defined everywhere; the property holds wherever it is." },
-	nearly:           { name: "nearly holds",        title: "Nearly holds",        meaning: "It fails, but only just: for a single element, for a single n, or because what exists is not unique." },
+	"where-defined":  { name: "holds where defined", title: "Holds where defined", meaning: "It is true of all defined elements, though the operation is not defined everywhere." },
+	nearly:           { name: "nearly holds",        title: "Nearly holds",        meaning: "It is false, but only just so: for a single element, or because what exists is not unique." },
 	fails:            { name: "fails",               title: "Fails",               meaning: "It is false of some elements." },
-	open:             { name: "is an open problem",  title: "Open problem",        meaning: "Nobody knows yet: this is an unsolved problem of mathematics." },
+	open:             { name: "is an open problem",  title: "Open problem",        meaning: "It is an unsolved problem of mathematics." },
 	"not-applicable": { name: "does not apply",      title: "Does not apply",      meaning: "The property is about something that the structure does not have." },
 };
 export const STATUSES = Object.keys(STATUS) as Status[];
 
 export const EVIDENCE: Record<Evidence, { name: string; meaning: string }> = {
-	proved:  { name: "proved",  meaning: "A proof assistant has checked a proof of it." },
-	derived: { name: "derived", meaning: "It follows from proved facts." },
+	proved:  { name: "proved",  meaning: "Has a verified formal proof." },
+	derived: { name: "derived", meaning: "Follows from proven facts." },
 };
 
 export const LANGUAGE: Record<Language, string> = {

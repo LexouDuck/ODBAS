@@ -33,7 +33,7 @@ export function SqlPage({ initial }: { initial: string | null }) {
 	return (
 		<main>
 			<div className="text">
-				<h1>Ask in SQL</h1>
+				<h1>Query with SQL</h1>
 				<p>SQLite runs in your browser, on a read-only copy.</p>
 			</div>
 			<form className="sql" onSubmit={(e) => { e.preventDefault(); replace("sql", { q: sql }); run(); }}>
