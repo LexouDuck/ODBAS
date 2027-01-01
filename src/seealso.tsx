@@ -52,7 +52,6 @@ function Alikes({ list, besides = [], link }: { list: Alike[]; besides?: string[
 				))}
 				{!all && others.length > FEW && <li><button type="button" className="more" onClick={() => setAll(true)}>{others.length - FEW} more</button></li>}
 			</ul>
-			<p className="hint">Found by comparing properties. The rarer an answer is, the more it counts.</p>
 		</>
 	);
 }
