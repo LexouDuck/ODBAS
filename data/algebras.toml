@@ -3627,6 +3627,12 @@ note = "A product of two sedenions can be 0 when neither is. Because of this, so
 
 # The greatest common divisor and the least common multiple on ℤ
 
+["binary/int/gcd"]
+lean = "(fun a b => (Int.gcd a b : Int) : Int → Int → Int)"
+
+["binary/int/lcm"]
+lean = "(fun a b => (Int.lcm a b : Int) : Int → Int → Int)"
+
 # Operations on any number of elements, given as a list
 
 ["nary/unit/op"]
@@ -3772,7 +3778,3 @@ note = "Defined when the sum is between −1 and 1."
 ["binary/padic-rat/pow"]
 
 ["binary/padic-rat/root"]
-
-["binary/int/gcd"]
-
-["binary/int/lcm"]

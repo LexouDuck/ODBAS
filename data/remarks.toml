@@ -987,3 +987,13 @@ has-greatest = "0"
 ["endorelation/sedenion/dvd"]
 has-least = "1"
 has-greatest = "0"
+
+["binary/int/gcd"]
+absorbant = "1"
+left-absorbant = "1"
+right-absorbant = "1"
+
+["binary/int/lcm"]
+absorbant = "0"
+left-absorbant = "0"
+right-absorbant = "0"
