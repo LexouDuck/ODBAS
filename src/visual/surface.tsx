@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Controls, useGestures } from "./gestures";
 import type { Kind } from "../model";
-import { plain } from "../notation";
+import { parse, plain, type Part } from "../notation";
+import { useTheme } from "../theme";
 import { label, multiples, round } from "./plane";
 
 // A binary operation on numbers, seen from the side: a and b on the floor, and the result as the
@@ -29,27 +30,46 @@ const FUNCTIONS: Record<string, (a: number, b: number) => number> = {
 	gcd,
 	"bit-xor": (a, b) => a ^ b,
 	lcm: (a, b) => a && b ? Math.abs(a * b) / gcd(a, b) : 0,
+	mean: (a, b) => (a + b) / 2,
+	"mean-geometric": (a, b) => Math.sqrt(a * b),
+	"mean-harmonic": (a, b) => 2 * a * b / (a + b),
+	distance: (a, b) => Math.abs(a - b),
+	"add-speeds": (a, b) => (a + b) / (1 + a * b),
+	// probabilities, and degrees of truth from 0 to 1
+	"or-prob": (a, b) => a + b - a * b,
+	"xor-prob": (a, b) => a + b - 2 * a * b,
+	"and-luk": (a, b) => Math.max(a + b - 1, 0),
+	"or-luk": (a, b) => Math.min(a + b, 1),
+	"imp-luk": (a, b) => Math.min(1 - a + b, 1),
+	"imp-godel": (a, b) => a <= b ? 1 : b,
+	"imp-goguen": (a, b) => a <= b ? 1 : b / a,
 };
 
-export interface Numbers { whole?: boolean; min: number; max: number; zero?: false }
+export interface Numbers {
+	whole?: boolean;
+	min: number;
+	max: number;
+	zero?: false;
+}
 
 // by the slug of the structure, in data/structures.toml. On ℚ, ^ and √ are only defined here and
 // there, which cannot be drawn. Neither can ↑↑ be when only one of the two numbers has to be whole.
 const NUMBERS: Record<string, Numbers> = {
-	"nat": { whole: true, min: 0, max: Infinity },
-	"nat-nonzero": { whole: true, min: 1, max: Infinity },
-	"int": { whole: true, min: -Infinity, max: Infinity },
-	"int-nonzero": { whole: true, min: -Infinity, max: Infinity, zero: false },
-	"rat": { min: -Infinity, max: Infinity },
-	"rat-nonzero": { min: -Infinity, max: Infinity },
-	"rat-nonneg": { min: 0, max: Infinity },
-	"rat-positive": { min: 0, max: Infinity },
-	"real": { min: -Infinity, max: Infinity },
-	"real-nonzero": { min: -Infinity, max: Infinity },
-	"real-nonneg": { min: 0, max: Infinity },
-	"real-positive": { min: 0, max: Infinity },
-	"interval-01": { min: 0, max: 1 },
-	"interval-11": { min: -1, max: 1 },
+	"nat":              { whole: true, min: 0,         max: Infinity },
+	"nat-nonzero":      { whole: true, min: 1,         max: Infinity },
+	"int":              { whole: true, min: -Infinity, max: Infinity },
+	"int-nonzero":      { whole: true, min: -Infinity, max: Infinity, zero: false },
+	"rat":              {              min: -Infinity, max: Infinity },
+	"rat-nonzero":      {              min: -Infinity, max: Infinity },
+	"rat-nonneg":       {              min: 0,         max: Infinity },
+	"rat-positive":     {              min: 0,         max: Infinity },
+	"real":             {              min: -Infinity, max: Infinity },
+	"real-nonzero":     {              min: -Infinity, max: Infinity },
+	"real-nonneg":      {              min: 0,         max: Infinity },
+	"real-positive":    {              min: 0,         max: Infinity },
+	"interval-01":      {              min: 0,         max: 1 },
+	"interval-11":      {              min: -1,        max: 1 },
+	"interval-11-open": {              min: -1,        max: 1 },
 };
 
 const STEPS = 30;
@@ -58,11 +78,26 @@ const STEPS = 30;
 const near = (x: number) => { const unit = round(x) / 10; return Math.ceil(x / unit - 1e-9) * unit; };
 
 type Point = [a: number, b: number, height: number]; // each from −1 to 1 when it is in the box
-interface Shape { points: Point[]; shade: number } // from −1 to 1 too
-interface Scene { from: number; to: number; low: number; high: number; limit: number; shapes: Shape[] }
+interface Shape {
+	points: Point[];
+	shade: number;
+}
+interface Scene {
+	from: number;
+	to: number;
+	low: number;
+	high: number;
+	limit: number;
+	shapes: Shape[];
+}
 
 /** What the shade shows, from −limit to limit. */
-export interface Tone { of: (a: number, b: number) => number; name: string; limit?: number; ends?: [low: string, high: string] }
+export interface Tone {
+	of: (a: number, b: number) => number;
+	name: string;
+	limit?: number;
+	ends?: [low: string, high: string];
+}
 
 /** What there is to see for a and b up to `range`. */
 function build(f: (a: number, b: number) => number, numbers: Numbers, range: number, tone?: Tone): Scene {
@@ -137,7 +172,11 @@ function cut(points: Point[], side: 1 | -1): Point[] {
 	});
 }
 
-interface View { turn: number; tilt: number; range: number }
+interface View {
+	turn: number;
+	tilt: number;
+	range: number;
+}
 
 function draw(canvas: HTMLCanvasElement, scene: Scene, view: View, whole: boolean, names: string[], tone?: Tone) {
 	const ctx = canvas.getContext("2d")!;
@@ -238,7 +277,15 @@ function draw(canvas: HTMLCanvasElement, scene: Scene, view: View, whole: boolea
 	write("b", [-backA * 1.35, 0, -1], "--ink");
 	ctx.textAlign = "left";
 	ctx.fillStyle = color("--ink");
-	names.forEach((name, i) => ctx.fillText(name, 10, 16 + 19 * i));
+	/** Writes text with its indices and exponents in place, and says where it ends. */
+	const typeset = (parts: Part[], x: number, y: number, size: number): number => parts.reduce((at, part) => {
+		if (typeof part !== "string") return typeset(part.parts, at, y + size * (part.shift === "sub" ? 0.3 : -0.35), size * 0.7);
+		ctx.font = `italic ${size}px ${style.getPropertyValue("--serif")}`;
+		ctx.fillText(part, at, y);
+		return at + ctx.measureText(part).width;
+	}, x);
+	names.forEach((name, i) => typeset(parse(name), 10, 16 + 19 * i, 15));
+	ctx.font = `italic 15px ${style.getPropertyValue("--serif")}`;
 	if (!tone || !limit) return;
 	// which shade is what
 	const bar = 72, left = width - bar - 26, ends = tone.ends ?? [`−${+limit.toPrecision(3)}`, `${+limit.toPrecision(3)}`];
@@ -258,7 +305,7 @@ function draw(canvas: HTMLCanvasElement, scene: Scene, view: View, whole: boolea
 export function Surface({ kind, structure, operation, symbol }: { kind: Kind; structure: string; operation: string; symbol: string }) {
 	const f = FUNCTIONS[operation], numbers = NUMBERS[structure];
 	if (kind !== "binary" || f === undefined || !numbers || (structure === "rat" && ["pow", "root"].includes(operation)) || (operation === "tetration" && !numbers.whole)) return null;
-	const name = plain(operation === "pow" ? "a^{b}" : operation === "root" ? "the b-th root of a" : `a ${symbol} b`);
+	const name = operation === "pow" ? "a^{b}" : operation === "root" ? "the b-th root of a" : `a ${symbol} b`;
 	const reach = operation === "tetration" || operation === "pow" && !numbers.whole ? 3 : numbers.whole && numbers.min >= 0 ? 10 : 6;
 	return <Plot key={`${structure}/${operation}`} f={f} numbers={numbers} name={name} reach={reach} />;
 }
@@ -276,6 +323,7 @@ export function Plot({ f, numbers, name, axes, tone, reach, children }: {
 	const [start] = useState<View>({ turn: 0.6, tilt: 0.45, range: bounded ? numbers.max : reach });
 	const [view, setView] = useState(start);
 	const [redraw, setRedraw] = useState(0);
+	const theme = useTheme();
 	const canvas = useRef<HTMLCanvasElement>(null);
 	const zoom = (factor: number) => setView((v) => ({ ...v, range: Math.min(Math.max(v.range / factor, whole ? 2 : 0.01), bounded ? numbers.max : whole ? 16 : 1000) }));
 	const gestures = useGestures(canvas, {
@@ -285,19 +333,18 @@ export function Plot({ f, numbers, name, axes, tone, reach, children }: {
 	});
 	const range = whole ? Math.round(view.range) : view.range;
 	const scene = useMemo(() => build(f, numbers, range, tone), [f, numbers, range, tone]);
-	useEffect(() => draw(canvas.current!, scene, view, whole, axes ? [axes, name] : [name], tone), [scene, view, whole, name, axes, tone, redraw]);
+	useEffect(() => draw(canvas.current!, scene, view, whole, axes ? [axes, name] : [name], tone), [scene, view, whole, name, axes, tone, redraw, theme]);
 	useEffect(() => {
 		const again = () => setRedraw((n) => n + 1);
-		const size = new ResizeObserver(again), dark = matchMedia("(prefers-color-scheme: dark)");
+		const size = new ResizeObserver(again);
 		size.observe(canvas.current!);
-		dark.addEventListener("change", again);
 		document.fonts.ready.then(again);
-		return () => { size.disconnect(); dark.removeEventListener("change", again); };
+		return () => size.disconnect();
 	}, []);
 	return (
 		<figure className="plot">
 			<canvas ref={canvas} role="img" tabIndex={0} {...gestures}
-				aria-label={`${whole ? "Points" : "Surface"} whose height is ${name.replace("height: ", "")}${tone ? `, and whose shade is ${tone.name}` : ""}, for a and b from ${label(scene.from, 1)} to ${label(scene.to, 1)}`} />
+				aria-label={`${whole ? "Points" : "Surface"} whose height is ${plain(name).replace("height: ", "")}${tone ? `, and whose shade is ${tone.name}` : ""}, for a and b from ${label(scene.from, 1)} to ${label(scene.to, 1)}`} />
 			<Controls zoom={zoom} reset={view === start ? undefined : () => setView(start)} verb="turn">{children}</Controls>
 		</figure>
 	);

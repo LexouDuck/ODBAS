@@ -7,10 +7,22 @@ import { Controls, useGestures } from "./gestures";
 export const WIDTH = 416, HEIGHT = 288;
 
 /** What is in the middle, and how many pixels there are to 1. */
-export interface View { x: number; y: number; unit: number }
+export interface View {
+	x: number;
+	y: number;
+	unit: number;
+}
 
 /** What is seen, and where things go on the picture. */
-export interface Seen { view: View; left: number; right: number; bottom: number; top: number; px: (x: number) => number; py: (y: number) => number }
+export interface Seen {
+	view: View;
+	left: number;
+	right: number;
+	bottom: number;
+	top: number;
+	px: (x: number) => number;
+	py: (y: number) => number;
+}
 
 /** 1, 2 or 5, times a power of ten: the first that is not below `least`. */
 export function round(least: number): number {

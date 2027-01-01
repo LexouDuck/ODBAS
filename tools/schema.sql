@@ -223,3 +223,17 @@ CREATE TABLE see_also (
 	other_id INTEGER NOT NULL,           -- of the same type
 	PRIMARY KEY (type, id, position)
 ) WITHOUT ROWID;
+
+-- What behaves alike, both ways, by comparing the properties: see tools/similar.py. An algebra is compared
+-- with those of the same kind, and a structure with those that have the same operations.
+CREATE TABLE similar (
+	type        TEXT NOT NULL CHECK (type IN ('structure', 'algebra')),
+	id          INTEGER NOT NULL,        -- of a row of that table
+	position    INTEGER NOT NULL,        -- 1 for the closest
+	other_id    INTEGER NOT NULL,        -- of the same type
+	score       REAL NOT NULL,           -- up to 100, where nothing tells them apart
+	alike       INTEGER NOT NULL,        -- how many answers are the same
+	compared    INTEGER NOT NULL,        -- out of how many
+	differences TEXT NOT NULL,           -- the other properties: "commutative 2.unital", where 2 is the second operation
+	PRIMARY KEY (type, id, position)
+) WITHOUT ROWID;

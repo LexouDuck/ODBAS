@@ -3,13 +3,15 @@
 
 	tools/build_db.py public/odbas.db
 
-Also writes TODO.md: what needs confirming.
+Also writes build/facts.db.gz, the same without the proofs, and TODO.md: what needs confirming.
 The same input always gives the same file, byte for byte.
 """
 from __future__ import annotations
 
+import gzip
 import json
 import re
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -19,6 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import definitions
+import similar
 from catalogue import KINDS, PARTIAL, ROOT, Catalogue, DataError, load, makes_sense, parse_literal, part, part_of, pascal, read_toml, see_also, snake, variables
 
 BUILD = ROOT / "build"
@@ -191,6 +194,22 @@ def read_checked() -> tuple[list[dict], dict[str, dict]]:
 	return proofs, rules
 
 
+def read_elements() -> dict[Fact, str]:
+	"""What the only element is, that a property is about: see tools/elements.py."""
+	path = BUILD / "proofs" / "lean.json"
+	found = json.loads(path.read_text(encoding="utf-8")).get("elements", []) if path.exists() else []
+	return {(x["algebra"], x["property"]): x["element"] for x in found}
+
+
+def both_elements(definition: str, details: list[str | None], commutative: bool) -> str | None:
+	"""For (∃!(x ∈ S), x ○ a = b) ∧ (∃!(y ∈ S), a ○ y = b): x = b · a⁻¹, y = a⁻¹ · b. When ○ is
+	commutative, they are the same."""
+	names = re.findall(r"∃![(](\w+)", definition)
+	if None in details or not names or len(names) != len(details):
+		return None
+	return details[0] if commutative or len(set(details)) == 1 else ", ".join(f"{name} = {detail}" for name, detail in zip(names, details))
+
+
 def read_definitions() -> list[tuple[str, str, list[dict]]]:
 	"""(language, algebra, what its operations are), as tools/check.py found them."""
 	return [(path.stem, algebra, found) for path in sorted((BUILD / "proofs").glob("*.json"))
@@ -340,12 +359,24 @@ def build(target: Path) -> None:
 	# 2. How true or false that is.
 	grades = Grades(catalogue, deduction, rules, near)
 	assertions: dict[Fact, tuple] = {}
+	found = read_elements()
 	for fact in deduction.truth:
 		status, detail = grades.of(fact)
+		if status in ("holds", "where-defined"):
+			if fact in found and catalogue.remarks.get(fact) == found[fact]:
+				raise DataError(f"data/remarks.toml: {' '.join(fact)}: the proof already says “{found[fact]}”")
+			found[fact] = catalogue.remarks.get(fact) or found.get(fact)
 		evidence = "proved" if fact in near or fact in facts and fact not in grades.why else "derived"
-		assertions[fact] = (status, evidence, detail or catalogue.remarks.get(fact))
+		assertions[fact] = (status, evidence, detail or catalogue.remarks.get(fact) or found.get(fact))
 		if fact in catalogue.remarks and detail:
 			raise DataError(f"data/remarks.toml: {' '.join(fact)}: the proof already says “{detail}”")
+	for (algebra, prop), (status, evidence, detail) in assertions.items():
+		entry = catalogue.properties[f"{algebra.split('/')[0]}/{prop}"]
+		if status in ("holds", "where-defined") and not detail and "all_of" in entry and "∃!" in entry.get("definition", ""):
+			parts = [found.get((algebra, slug)) for slug in entry["all_of"]]
+			assertions[algebra, prop] = status, evidence, both_elements(entry["definition"], parts, deduction.truth.get((algebra, "commutative")) is True)
+		if status in ("holds", "where-defined") and not assertions[algebra, prop][2] and "∃!" in entry.get("definition", "") and algebra.split("/")[1] != "empty":
+			print(f"{algebra}: what is the only element, for {prop}? It is not seen in the proof: data/remarks.toml can say it")
 	# Before `make proofs`, nothing is proved at all, and that is no mistake in the remarks.
 	if (BUILD / "proofs" / "lean.json").exists():
 		for algebra, prop in sorted(catalogue.remarks.keys() - assertions.keys()):
@@ -471,6 +502,8 @@ def build(target: Path) -> None:
 			if used in numbers and proof["name"] in numbers:
 				insert("proof_use", {"proof_id": numbers[proof["name"]], "uses_id": numbers[used]})
 
+	db.executemany("INSERT INTO similar VALUES (?, ?, ?, ?, ?, ?, ?, ?)", list(similar.rows(db)))
+
 	possible = sum(1 for a in catalogue.algebras for p in catalogue.properties if p.split("/")[0] == a.split("/")[0])
 	evidence = Counter(e for _, e, _ in assertions.values())
 	statuses = Counter(s for s, _, _ in assertions.values())
@@ -495,6 +528,26 @@ def build(target: Path) -> None:
 	(ROOT / "TODO.md").write_text(todo_list(catalogue), encoding="utf-8")
 
 
+# How the facts are proved: most of the database, and only for the page of a fact.
+PROOFS = ("proof_use", "proof_source", "proof", "derivation_premise", "derivation")
+
+
+def build_facts(source: Path, target: Path) -> None:
+	"""The same database without the proofs, compressed, for the site to fetch in one go."""
+	target.parent.mkdir(parents=True, exist_ok=True)
+	copy = target.with_suffix("")
+	shutil.copyfile(source, copy)
+	db = sqlite3.connect(copy)
+	for table in PROOFS:
+		db.execute(f"DROP TABLE {table}")
+	db.commit()
+	db.execute("VACUUM")
+	db.close()
+	target.write_bytes(gzip.compress(copy.read_bytes(), 9, mtime=0))
+	copy.unlink()
+	print(f"{target}: {target.stat().st_size / 1e6:.1f} MB")
+
+
 def todo_list(catalogue: Catalogue) -> str:
 	lines = ["# To do", "", "What is doubtful in the data. This file is written by `make db`: do not edit it, but what it is about.", ""]
 	escape = lambda text: text.replace("|", "\\|").replace("\n", " ")
@@ -508,6 +561,8 @@ def todo_list(catalogue: Catalogue) -> str:
 
 if __name__ == "__main__":
 	try:
-		build(Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "public" / "odbas.db").resolve())
+		database = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "public" / "odbas.db").resolve()
+		build(database)
+		build_facts(database, BUILD / "facts.db.gz")
 	except DataError as error:
 		sys.exit(f"error: {error}")

@@ -1,5 +1,5 @@
 import { Children, Component, useEffect, useMemo, useState, type ReactNode } from "react";
-import { formulate } from "./formulation";
+import { formulate, type Part as Formulated } from "./formulation";
 import { parse, plain, type Part } from "./notation";
 import { ALIASES, EVIDENCE, KINDS, partOf, STATUS, wikipediaUrl, type Evidence, type Kind, type Language, type Status } from "./model";
 import { useQuery } from "./db";
@@ -24,6 +24,21 @@ const typeset = (parts: Part[]): ReactNode[] => parts.map((part, i) => typeof pa
 
 /** Text with its indices and exponents in place. */
 export const indices = (text: string | null | undefined) => text && typeset(parse(text));
+
+/** The same for a formula about an algebra, with what is its own in <b>. In "2^{…}", an exponent starts in
+ *  what is its own and holds what is not. So the text is put in place as a whole, with marks where it changes. */
+function formula(parts: Formulated[]): ReactNode {
+	const OWN = "\uE000", COMMON = "\uE001";
+	let own = false;
+	const show = (parts: Part[]): ReactNode[] => parts.map((part, i) => {
+		if (typeof part !== "string") return part.shift === "sub" ? <sub key={i}>{show(part.parts)}</sub> : <sup key={i}>{show(part.parts)}</sup>;
+		return part.split(/([\uE000\uE001])/).map((text, j) => {
+			if (text === OWN || text === COMMON) own = text === OWN;
+			else if (text) return own ? <b key={`${i} ${j}`}>{text}</b> : text;
+		});
+	});
+	return show(parse(parts.map((part) => (part.own ? OWN : COMMON) + part.text).join("")));
+}
 
 export function Sym({ children }: { children: ReactNode }) {
 	return <span className="math">{Children.map(children, (child) => typeof child === "string" ? indices(child) : child)}</span>;
@@ -54,18 +69,18 @@ export function Wikipedia({ title }: { title: string | null }) {
 }
 
 /** For ÷, √, or − on ℕ. What Odbas/Partial.lean and Odbas/PartialUnary.lean say, in words. */
-export function PartialOperation({ symbol, kind }: { symbol: string; kind: Kind }) {
-	return kind === "unary"
-		? <p><Sym>{symbol}</Sym> is not defined everywhere. Its properties are about the elements for which it is.</p>
-		: <p><Sym>{symbol}</Sym> is not defined everywhere. Two sides of an equation count as equal when both are defined and are the same, or when neither is defined.</p>;
+export function PartialOperation({ symbol }: { symbol: string }) {
+	return <p>⚠️ <Sym>{symbol}</Sym> is not defined everywhere.</p>;
 }
 
 export function EvidenceTag({ evidence }: { evidence: Evidence }) {
 	return <span className={`evidence ${evidence}`} title={EVIDENCE[evidence].meaning}>{EVIDENCE[evidence].name}</span>;
 }
 
-/** A rule, as it is written in data/rules.toml: "associative & commutative => medial", or
- *  "ring = 1.commutative-group ∧ 2.monoid ∧ distributive". Links to every property but `here`. */
+/** A rule, as it is written in data/rules.toml:
+ *  "associative & commutative => medial", or
+ *  "ring = 1.commutative-group ∧ 2.monoid ∧ distributive".
+ * Links to every property but `here`. */
 export function Rule({ text, kind, here }: { text: string; kind: Kind; here?: string }) {
 	const properties = useProperties();
 	return text.split(/((?:[123]+\.)?[a-z0-9]+(?:-[a-z0-9]+)*)/).map((part, i) => {
@@ -95,8 +110,7 @@ export function Definition({ kind, definition, variables, context, structure = "
 	kind: Kind; definition: string; variables: string | null; context: string | null; structure?: string; operations?: string[]; link?: (kind: string, slug: string) => string;
 }) {
 	const properties = useProperties();
-	const say = (text: string) => !operations ? indices(text)
-		: formulate(text, structure, operations, KINDS[kind].signs).map((part, i) => part.own ? <b key={i}>{indices(part.text)}</b> : <span key={i}>{indices(part.text)}</span>);
+	const say = (text: string) => operations ? formula(formulate(text, structure, operations, KINDS[kind].signs)) : indices(text);
 	let about = kind; // "(S,⊕) monoid" is about one operation of a pair
 	const parts = definition.split(/( ∧ | ∨ |¬|\(S,[^()]*\) )/).map((part, i) => {
 		if (i % 2) about = part.startsWith("(") ? partOf(kind, part.slice(3, -2).split(",").map((sign) => KINDS[kind].signs.indexOf(sign))).kind : kind;

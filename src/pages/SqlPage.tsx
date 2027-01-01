@@ -15,7 +15,7 @@ export function SqlPage({ initial }: { initial: string | null }) {
 	const [sql, setSql] = useState(initial ?? EXAMPLE);
 	const [result, setResult] = useState<{ columns: string[]; values: Value[][] }>();
 	const [message, setMessage] = useState("");
-	const schema = useQuery<{ sql: string }>("SELECT sql FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE 'sqlite_%'");
+	const schema = useQuery<{ sql: string }>("SELECT sql FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE 'sqlite_%'", [], "all");
 	async function run() {
 		setMessage("Running…");
 		setResult(undefined);
@@ -33,7 +33,7 @@ export function SqlPage({ initial }: { initial: string | null }) {
 	return (
 		<main>
 			<div className="text">
-				<h1>Ask in SQL</h1>
+				<h1>Query with SQL</h1>
 				<p>SQLite runs in your browser, on a read-only copy.</p>
 			</div>
 			<form className="sql" onSubmit={(e) => { e.preventDefault(); replace("sql", { q: sql }); run(); }}>

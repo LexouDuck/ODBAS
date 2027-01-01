@@ -2,6 +2,7 @@
 # make dev        the site on localhost, reloading as src/ changes
 # make db         only the database (from the last `make proofs`)
 # make proofs     check the proofs with the provers that are installed
+# make similar    which algebras behave alike; OF=binary/int/add for one of them, OF=int for a structure
 # make test       check that the tools reject what they should
 #
 # LANGUAGES="lean" make proofs    check some languages only; one that is missing is an error
@@ -10,8 +11,10 @@ PYTHON := python3
 
 LANGUAGES ?= $(shell $(PYTHON) tools/check.py --available)
 DATABASE  := public/odbas.db
+# the same without the proofs, for most pages of the site
+FACTS     := build/facts.db.gz
 
-.PHONY: all proofs db site dev test clean
+.PHONY: all proofs db similar site dev test clean
 
 all: proofs db site
 
@@ -21,14 +24,17 @@ proofs:
 db:
 	$(PYTHON) tools/build_db.py $(DATABASE)
 
-$(DATABASE):
+$(DATABASE) $(FACTS):
 	$(MAKE) db
+
+similar: $(DATABASE)
+	@$(PYTHON) tools/similar.py $(OF)
 
 node_modules: package-lock.json
 	npm ci
 	@touch node_modules
 
-site: node_modules $(DATABASE)
+site: node_modules $(DATABASE) $(FACTS)
 	npm run build
 
 dev: node_modules $(DATABASE)

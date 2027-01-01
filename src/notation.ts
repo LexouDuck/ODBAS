@@ -3,7 +3,10 @@
 // It lacks many, such as an index q or an exponent ×. The others are written as in LaTeX: "𝔽_q",
 // "ℝ^{m×n}". A page shows all of them the same way, with <sub> and <sup>.
 
-export interface Shift { shift: "sub" | "sup"; parts: Part[] }
+export interface Shift {
+	shift: "sub" | "sup";
+	parts: Part[];
+}
 export type Part = string | Shift;
 
 const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ";

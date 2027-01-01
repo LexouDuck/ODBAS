@@ -1,4 +1,5 @@
 import Odbas
+import Proofs.endorelation.nat.dvd
 
 /-! (ℤ, ∣) -/
 
@@ -17,7 +18,7 @@ theorem coreflexive : ¬ Coreflexive ((· ∣ ·) : Int → Int → Prop) :=
   fun h => absurd (h 1 0) (by decide)
 theorem anti_coreflexive : ¬ AntiCoreflexive ((· ∣ ·) : Int → Int → Prop) :=
   fun h => absurd (h 0 0) (by decide)
-theorem symmetric : ¬ Symmetric ((· ∣ ·) : Int → Int → Prop) :=
+theorem symmetric : ¬ Endorelation.Symmetric ((· ∣ ·) : Int → Int → Prop) :=
   fun h => absurd (h 1 0) (by decide)
 theorem asymmetric : ¬ Asymmetric ((· ∣ ·) : Int → Int → Prop) :=
   fun h => absurd (h 0 0) (by decide)
@@ -65,6 +66,11 @@ theorem semitransitive : ¬ Semitransitive ((· ∣ ·) : Int → Int → Prop) 
   fun h => absurd (h 2 2 2 3 (by decide) (by decide)) (by decide)
 theorem difunctional : ¬ Difunctional ((· ∣ ·) : Int → Int → Prop) :=
   fun h => absurd (h 0 0 1 1) (by decide)
+
+theorem has_increasing_pair : ¬ HasIncreasingPair ((· ∣ ·) : Int → Int → Prop) := fun h =>
+  nat.dvd.has_increasing_pair fun x => by
+    obtain ⟨i, j, l, k⟩ := h fun i => x i
+    exact ⟨i, j, l, Int.natCast_dvd_natCast.mp k⟩
 
 theorem set_like : Endorelation.SetLike ((· ∣ ·) : Int → Int → Prop) := Endorelation.setLike _
 

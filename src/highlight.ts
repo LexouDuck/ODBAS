@@ -8,7 +8,10 @@ import type { Language } from "./model";
 
 // Loaded on demand, the first time some code is shown.
 
-export interface Token { content: string; color?: string }
+export interface Token {
+	content: string;
+	color?: string;
+}
 
 // Shiki's grammar is that of the Lean 4 extension of VS Code, which leaves tactics, types and
 // operators plain. These come from https://github.com/LexouDuck/SublimeText-Lean (MIT).

@@ -1,0 +1,176 @@
+import Odbas.PartialAverages
+
+/-! (ℕ, mean) -/
+
+namespace binary.nat.mean
+open Odbas
+
+private theorem halfway : PartialAverages.Halfway (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop)
+    (fun a : Nat => (a : ℤ)) id :=
+  ⟨Int.ofNat.inj, fun _ _ _ => by omega, fun _ => rfl⟩
+
+theorem well_defined : Partial.WellDefined (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.wellDefined
+
+theorem closed : ¬ Partial.Closed (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_closed
+
+theorem unital : ¬ Partial.Unital (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Partial.unital_of_no_neutral halfway.no_neutral
+
+theorem left_unital : ¬ Partial.LeftUnital (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_leftUnital
+
+theorem right_unital :
+    ¬ Partial.RightUnital (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_rightUnital
+
+theorem inversible : ¬ Partial.Inversible (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Partial.inversible_of_no_neutral halfway.no_neutral
+
+theorem left_inversible :
+    ¬ Partial.LeftInversible (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Partial.leftInversible_of_no_neutral halfway.no_neutral
+
+theorem right_inversible :
+    ¬ Partial.RightInversible (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Partial.rightInversible_of_no_neutral halfway.no_neutral
+
+theorem weakly_inversible :
+    ¬ Partial.WeaklyInversible (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_weaklyInversible
+
+theorem regular : Partial.Regular (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.regular
+
+theorem uniquely_regular :
+    Partial.UniquelyRegular (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.uniquelyRegular
+
+theorem left_cancellative :
+    Partial.LeftCancellative (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.leftCancellative
+
+theorem right_cancellative :
+    Partial.RightCancellative (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.rightCancellative
+
+theorem associative :
+    ¬ Partial.Associative (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_associative
+
+theorem flexible : Partial.Flexible (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.flexible
+
+theorem commutative : Partial.Commutative (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.commutative
+
+theorem centerless : ¬ Partial.Centerless (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Partial.centerless_of_no_neutral halfway.no_neutral
+
+theorem anticommutative :
+    ¬ Partial.Anticommutative (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Partial.anticommutative_of_no_neutral halfway.no_neutral
+
+theorem left_anticommutative :
+    ¬ Partial.LeftAnticommutative (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Partial.leftAnticommutative_of_no_neutral halfway.no_neutral
+
+theorem right_anticommutative :
+    ¬ Partial.RightAnticommutative (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Partial.rightAnticommutative_of_no_neutral halfway.no_neutral
+
+theorem absorbant : ¬ Partial.Absorbant (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_absorbant
+
+theorem left_absorbant :
+    ¬ Partial.LeftAbsorbant (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_leftAbsorbant
+
+theorem right_absorbant :
+    ¬ Partial.RightAbsorbant (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_rightAbsorbant
+
+theorem idempotent : Partial.Idempotent (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.idempotent
+
+theorem conservative :
+    ¬ Partial.Conservative (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_conservative
+
+theorem unipotent : ¬ Partial.Unipotent (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_unipotent
+
+theorem periodic : ¬ Partial.Periodic (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Partial.periodic_of_no_neutral halfway.no_neutral
+
+theorem left_zeropotent :
+    ¬ Partial.LeftZeropotent (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_leftZeropotent
+
+theorem right_zeropotent :
+    ¬ Partial.RightZeropotent (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_rightZeropotent
+
+theorem left_unar : ¬ Partial.LeftUnar (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_leftUnar
+
+theorem right_unar : ¬ Partial.RightUnar (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_rightUnar
+
+theorem left_zero : ¬ Partial.LeftZero (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_leftZero
+
+theorem right_zero : ¬ Partial.RightZero (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_rightZero
+
+theorem left_autodistributive :
+    ¬ Partial.LeftAutodistributive (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_leftAutodistributive
+
+theorem right_autodistributive :
+    ¬ Partial.RightAutodistributive (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_rightAutodistributive
+
+theorem moufang : ¬ Partial.Moufang (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_moufang
+
+theorem left_alternative :
+    ¬ Partial.LeftAlternative (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_leftAlternative
+
+theorem right_alternative :
+    ¬ Partial.RightAlternative (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_rightAlternative
+
+theorem power_associative :
+    Partial.PowerAssociative (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.powerAssociative
+
+theorem left_semimedial :
+    ¬ Partial.LeftSemimedial (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_leftSemimedial
+
+theorem right_semimedial :
+    ¬ Partial.RightSemimedial (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_rightSemimedial
+
+theorem medial : ¬ Partial.Medial (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_medial
+
+theorem jordan_identity :
+    Partial.JordanIdentity (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.jordanIdentity
+
+theorem central : ¬ Partial.Central (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_central
+
+theorem left_divisible :
+    ¬ Partial.LeftDivisible (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_leftDivisible (fun a => Int.natCast_nonneg a)
+
+theorem right_divisible :
+    ¬ Partial.RightDivisible (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  halfway.not_rightDivisible (fun a => Int.natCast_nonneg a)
+
+end binary.nat.mean

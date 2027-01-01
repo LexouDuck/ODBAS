@@ -1,6 +1,7 @@
 """What the tools must get right for the database to be trusted. Needs no prover."""
 from __future__ import annotations
 
+import gzip
 import re
 import sqlite3
 import tempfile
@@ -11,6 +12,8 @@ from unittest import mock
 import build_db
 import catalogue
 import definitions
+import elements
+import similar
 from catalogue import Catalogue, DataError
 
 
@@ -193,6 +196,19 @@ class Repository(unittest.TestCase):
 				self.assertEqual(db.execute("""SELECT count(*) FROM assertion LEFT JOIN derivation USING (algebra_id, property_id)
 					WHERE coalesce(evidence, '') = 'derived' <> (rule_id IS NOT NULL)""").fetchone(), (0,))
 
+	def test_the_small_database_only_lacks_the_proofs(self):
+		with tempfile.TemporaryDirectory() as folder:
+			whole, small = Path(folder, "1.db"), Path(folder, "new", "facts.db.gz")
+			build_db.build(whole)
+			build_db.build_facts(whole, small)
+			opened = Path(folder, "2.db")
+			opened.write_bytes(gzip.decompress(small.read_bytes()))
+			tables = "SELECT name FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE 'sqlite_%'"
+			with sqlite3.connect(whole) as a, sqlite3.connect(opened) as b:
+				self.assertEqual({t for t, in a.execute(tables)} - {t for t, in b.execute(tables)}, set(build_db.PROOFS))
+				for table, in b.execute(tables):
+					self.assertEqual(a.execute(f"SELECT * FROM {table}").fetchall(), b.execute(f"SELECT * FROM {table}").fetchall(), table)
+
 	def test_builds_before_any_proof_is_checked(self):
 		"""As in a fresh clone, where there is no build/ yet."""
 		with tempfile.TemporaryDirectory() as folder, mock.patch.object(build_db, "BUILD", Path(folder, "build")):
@@ -200,6 +216,76 @@ class Repository(unittest.TestCase):
 			with sqlite3.connect(Path(folder, "1.db")) as db:
 				self.assertEqual(db.execute("SELECT count(*) FROM assertion WHERE evidence = 'proved'").fetchone(), (0,))
 				self.assertGreater(db.execute("SELECT count(*) FROM algebra").fetchone()[0], 0)
+
+
+class Elements(unittest.TestCase):
+	def test_ordinary_notation(self):
+		c = catalogue.load()
+		for algebra, lean, said in (
+			("binary/int/add", "b.add (-a)", "b − a"),
+			("binary/real/add", "-a + b", "b − a"),
+			("binary/symmetric/op", "b * a⁻¹", "b · a⁻¹"),
+			("binary/real/mean", "2 * b - a", "2b − a"),
+			("binary/fp/min", "↑(p - 1)", "p − 1"),
+			("binary/octonion-unit/mul", "b * ⟨(↑a)⁻¹, ⋯⟩", "b × a⁻¹"),
+			("binary/trit/min", "Odbas.Trit.«2»", "2"),
+			("binary/set/symm-diff", "b \\ a ∪ a \\ b", "a ▵ b"),
+			("binary/bool/and", "true", "T"),
+		):
+			self.assertEqual(elements.ordinary(c, algebra, lean), said)
+
+	def test_a_proof_is_put_together(self):
+		"""With the rule, for what is derived."""
+		c = small({f"binary/{p}": {"name": p, "definition": "∃!(e ∈ S), …"} for p in ("closed", "a", "b")}, ["a => b"])
+		proofs = [{"algebra": F, "property": p, "verdict": "holds", "name": f"f.{p}"} for p in ("closed", "a")]
+		terms = elements.Terms(c, proofs, [{"name": f"rules.binary.{c.rules['binary'][0].id}"}])
+		self.assertIn((F, "b"), terms.facts())
+		self.assertEqual(terms.of((F, "a")), "(f.a)")
+		self.assertEqual(terms.of((F, "b")), "(rules.binary.a_imp_b _ (f.a))")
+
+	def test_two_elements(self):
+		definition = "(∃!(x ∈ S), x ○ a = b) ∧ (∃!(y ∈ S), a ○ y = b)"
+		self.assertEqual(build_db.both_elements(definition, ["b + a", "a − b"], False), "x = b + a, y = a − b")
+		self.assertEqual(build_db.both_elements(definition, ["b × a⁻¹", "a⁻¹ × b"], True), "b × a⁻¹")
+		self.assertIsNone(build_db.both_elements(definition, ["b", None], True))
+
+
+class Similarity(unittest.TestCase):
+	common = {f"binary/x{i}/f": {"group": "fails", "closed": "holds"} for i in range(8)}
+
+	def find(self, algebras: dict, threshold: float = 0.0):
+		return {key: {s.other: s for s in others} for key, others in similar.similar_algebras(algebras, threshold).items()}
+
+	def test_a_rare_answer_counts_for_more(self):
+		found = self.find(self.common | {
+			"binary/a/f": {"group": "holds", "closed": "holds"}, "binary/b/f": {"group": "holds", "closed": "fails"},
+			"binary/c/f": {"group": "fails", "closed": "fails"}})
+		a, b = found["binary/a/f"]["binary/b/f"], found["binary/b/f"]["binary/a/f"]
+		self.assertEqual((a.score, a.alike, a.compared, a.differences), (b.score, 1, 2, ["closed"]))
+		# in both cases one answer of two is the same, but few are groups
+		self.assertGreater(a.score, found["binary/x0/f"]["binary/a/f"].score)
+
+	def test_the_same_answers_are_fully_similar(self):
+		found = self.find(self.common | {"binary/a/f": {"group": "holds"}, "binary/b/g": {"group": "holds", "closed": "fails"}}, 0.8)
+		self.assertEqual(found["binary/a/f"]["binary/b/g"].score, 1)  # over what is known of both
+		self.assertEqual(found["binary/a/f"]["binary/b/g"].compared, 1)
+		self.assertNotIn("binary/x0/f", found["binary/a/f"])
+
+	def test_nearly_is_halfway(self):
+		scores = [self.find(self.common | {"binary/a/f": {"group": "holds"}, "binary/b/f": {"group": other}})["binary/a/f"]["binary/b/f"].score for other in ("holds", "nearly", "fails")]
+		self.assertEqual(scores, [1, 0.5, 0])
+
+	def test_other_operations_come_early_among_equals(self):
+		found = similar.similar_algebras(self.common | {"binary/y/g": {"group": "fails", "closed": "holds"}})
+		self.assertEqual([s.other for s in found["binary/x0/f"]][:2], ["binary/x1/f", "binary/y/g"])
+
+	def test_structures_need_enough_in_common(self):
+		answers = lambda x: {"group": x}
+		algebras = {f"binary/{s}/{o}": answers(x) for s, o, x in (
+			("a", "f", "holds"), ("a", "g", "fails"), ("a", "h", "holds"), ("b", "f", "holds"), ("b", "g", "fails"), ("b", "h", "holds"), ("c", "f", "holds"))}
+		found = similar.similar_structures(algebras, list("abcdefg"))
+		self.assertEqual([s.other for s in found["a"]], ["b"])
+		self.assertEqual(found["c"], [])
 
 
 if __name__ == "__main__":

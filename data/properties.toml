@@ -674,16 +674,16 @@ structures = ["empty", "unit", "rat", "real", "complex"]
 name = "smooth"
 aliases = ["infinitely differentiable"]
 description = "The derivative has a derivative, which has a derivative, and so on without end."
-definition = "f ∈ C^∞(S,S)"
-where = { "C^∞(S,S)" = "the set of functions from S to S that can be differentiated as many times as one wants" }
+definition = "f ∈ C^{∞}(S,S)"
+where = { "C^{∞}(S,S)" = "the set of functions from S to S that can be differentiated as many times as one wants" }
 structures = ["rat", "real", "complex"]
 wikipedia = "Smoothness"
 
 [unary.analytic]
 name = "analytic"
 description = "Around each point, the function is the sum of a power series, like a polynomial that goes on without end."
-definition = "f ∈ C^ω(S,S)"
-where = { "C^ω(S,S)" = "the set of functions from S to S that are the sum of their Taylor series around each point" }
+definition = "f ∈ C^{ω}(S,S)"
+where = { "C^{ω}(S,S)" = "the set of functions from S to S that are the sum of their Taylor series around each point" }
 structures = ["rat", "real", "complex"]
 wikipedia = "Analytic function"
 

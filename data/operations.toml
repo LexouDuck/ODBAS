@@ -272,7 +272,7 @@ description = "Leaves a number as it is: +a is a. It is the identity, and only t
 [unary.not]
 symbol = "¬…"
 name = "Logical negation"
-description = "Turns true into false, and false into true."
+description = "Turns true into false, and false into true. For a probability or a degree of truth a, it is 1 − a."
 wikipedia = "Negation"
 
 [unary.cycle]
@@ -336,6 +336,20 @@ symbol = "…²"
 name = "Square"
 description = "A number times itself: the area of a square whose side is that number."
 wikipedia = "Square (algebra)"
+
+[unary.circle-height]
+symbol = "√(1−…²)"
+name = "Height on the unit circle"
+aliases = ["Coefficient of alienation"]
+description = "How high a point of the circle of radius 1 is, when it is at a from the center to one side: √(1 − a²). So it turns the sine of an angle into its cosine, but for the sign. In statistics, it says how much is left to chance when a is a correlation."
+wikipedia = "Pythagorean trigonometric identity"
+
+[unary.double-angle]
+symbol = "2…²−1"
+name = "Double-angle map"
+aliases = ["Chebyshev polynomial T₂"]
+description = "Turns the cosine of an angle into the cosine of its double. When it is repeated, two numbers that are close end up far from each other, so that one cannot tell where a number goes without knowing it exactly: it is one of the simplest examples of chaos. It is the logistic map 4x(1 − x) in disguise."
+wikipedia = "Chebyshev polynomials"
 
 [unary.cube]
 symbol = "…³"
@@ -726,7 +740,7 @@ wikipedia = "Material conditional"
 [binary.imp-luk]
 symbol = "⇒_Ł"
 name = "Implication of Łukasiewicz"
-description = "Loses as much truth as b lacks compared to a: 2 − a + b for the values 0, 1 and 2, and never more than 2. Unlike in the logic of Kleene, p ⇒ p is always true."
+description = "Loses as much truth as b lacks compared to a: 1 − a + b for truth values from 0 to 1, or 2 − a + b for the values 0, 1 and 2, and never more than what is true. Unlike in the logic of Kleene, p ⇒ p is always true."
 wikipedia = "Łukasiewicz logic"
 
 [binary.iff-luk]
@@ -741,19 +755,39 @@ name = "Implication of Gödel"
 description = "True when a is not truer than b, and b when it is. It goes with the minimum: min(a, b) ≤ c when a ≤ (b ⇒ c), so that it is an implication for intuitionistic logic, without ¬¬p ⇒ p."
 wikipedia = "Intermediate logic"
 
+[binary.imp-goguen]
+symbol = "⇒_Π"
+name = "Implication of Goguen"
+aliases = ["Implication of product logic"]
+description = "True when a is not truer than b, and otherwise b / a: how much of the truth of a is left in b. It goes with ×: a × b ≤ c when a ≤ (b ⇒ c). For two events, the second of which only happens together with the first, it is the probability of the second when the first has happened."
+wikipedia = "T-norm fuzzy logics"
+
 [binary.and-luk]
 symbol = "⊗_Ł"
 name = "Strong AND of Łukasiewicz"
 aliases = ["Bounded difference"]
-description = "Adds up what a and b both lack to be true: a + b − 2 for the values 0, 1 and 2, and never less than 0. Two half-truths are false together. It goes with ⇒_Ł: a ⊗ b ≤ c when a ≤ (b ⇒ c)."
+description = "Adds up what a and b both lack to be true: a + b − 1 for truth values from 0 to 1, or a + b − 2 for the values 0, 1 and 2, and never less than 0. Two half-truths are false together. It goes with ⇒_Ł: a ⊗ b ≤ c when a ≤ (b ⇒ c)."
 wikipedia = "Łukasiewicz logic"
 
 [binary.or-luk]
 symbol = "⊕_Ł"
 name = "Strong OR of Łukasiewicz"
 aliases = ["Bounded sum"]
-description = "a + b for the values 0, 1 and 2, and never more than 2. Two half-truths are true together."
+description = "a + b, but never more than what is true: 1 for truth values from 0 to 1, or 2 for the values 0, 1 and 2. Two half-truths are true together."
 wikipedia = "Łukasiewicz logic"
+
+[binary.or-prob]
+symbol = "∨_P"
+name = "Probabilistic OR"
+aliases = ["Probabilistic sum", "Algebraic sum"]
+description = "The probability that at least one of two events happens, when they have nothing to do with each other and their probabilities are a and b: a + b − ab. Without − ab, the times when both happen would be counted twice. It is × seen from the other side: neither happens with a probability of (1 − a) × (1 − b)."
+wikipedia = "Independence (probability theory)"
+
+[binary.xor-prob]
+symbol = "⊻_P"
+name = "Probabilistic XOR"
+description = "The probability that exactly one of two events happens, when they have nothing to do with each other and their probabilities are a and b: a + b − 2ab. With a fair coin, that is with 1/2, the result is 1/2 whatever the other one is: this is why a random key hides a message. It is × on [-1;1] in disguise, through 1 − 2a."
+wikipedia = "Piling-up lemma"
 
 [binary.coalesce]
 symbol = "??"
@@ -968,6 +1002,13 @@ name = "Carry"
 description = "What goes to the next digit when a and b are added: 1 if their sum does not fit in one digit, and 0 if it does."
 wikipedia = "Carry (arithmetic)"
 
+[binary.add-speeds]
+symbol = "⊕_E"
+name = "Addition of speeds"
+aliases = ["Relativistic addition of velocities", "Einstein addition"]
+description = "How fast someone goes who walks at the speed b in a train that goes at the speed a, when 1 is the speed of light: (a + b) / (1 + ab). Two halves of the speed of light only make 4/5 of it, and nothing can be added to the speed of light itself. It is + in disguise, through tanh. Only 1 and −1 have no result together, so that it is a group once they are left out."
+wikipedia = "Velocity-addition formula"
+
 [binary.mul]
 symbol = "×"
 name = "Multiplication"
@@ -1020,12 +1061,38 @@ wikipedia = "Modulo"
 [binary.min]
 symbol = "min"
 name = "Minimum"
-description = "The smaller of the two."
+description = "The smaller of the two. For degrees of truth, it is an AND: both are true as much as the less true one is."
 
 [binary.max]
 symbol = "max"
 name = "Maximum"
-description = "The larger of the two."
+description = "The larger of the two. For degrees of truth, it is an OR: one of them is true as much as the truer one is."
+
+[binary.mean]
+symbol = "mean"
+name = "Arithmetic mean"
+aliases = ["Average", "Midpoint"]
+description = "Halfway between the two: (a + b) / 2. It does not matter in which order four numbers are paired up, but it does matter for three of them: the mean of a with b, and then with c, gives more weight to c."
+wikipedia = "Arithmetic mean"
+
+[binary.mean-geometric]
+symbol = "mean_G"
+name = "Geometric mean"
+description = "√(ab): the side of the square that has the same area as a rectangle whose sides are a and b. What is multiplied by a and then by b grows as much as if it were multiplied by this number twice, so this is how growth rates are averaged. It is the arithmetic mean in disguise, through logarithms, and it is always between the harmonic mean and the arithmetic one."
+wikipedia = "Geometric mean"
+
+[binary.mean-harmonic]
+symbol = "mean_H"
+name = "Harmonic mean"
+description = "2ab / (a + b). Whoever goes at the speed a and comes back at the speed b has gone at this one on average, since the slower way takes longer. It is the arithmetic mean of 1/a and 1/b, turned over, and it is never above the arithmetic mean of a and b. A search engine is often judged by the harmonic mean of its precision and its recall, the F₁ score, which is only good if both are."
+wikipedia = "Harmonic mean"
+
+[binary.distance]
+symbol = "dist"
+name = "Distance"
+aliases = ["Absolute difference"]
+description = "How far the two are from each other: |a − b|. Among the numbers from 0 up, 0 is neutral and each number is its own inverse, as for an exclusive OR, but it matters in which order three numbers are taken."
+wikipedia = "Absolute difference"
 
 [binary.gcd]
 symbol = "gcd"

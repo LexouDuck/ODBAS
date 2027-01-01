@@ -1,3 +1,4 @@
+import Mathlib.NumberTheory.PrimeCounting
 import Odbas
 
 /-! (ℕ, ∣) -/
@@ -17,7 +18,7 @@ theorem coreflexive : ¬ Coreflexive ((· ∣ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 1 0) (by decide)
 theorem anti_coreflexive : ¬ AntiCoreflexive ((· ∣ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 0) (by decide)
-theorem symmetric : ¬ Symmetric ((· ∣ ·) : Nat → Nat → Prop) :=
+theorem symmetric : ¬ Endorelation.Symmetric ((· ∣ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 1 0) (by decide)
 theorem asymmetric : ¬ Asymmetric ((· ∣ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 0) (by decide)
@@ -64,6 +65,12 @@ theorem semitransitive : ¬ Semitransitive ((· ∣ ·) : Nat → Nat → Prop) 
   fun h => absurd (h 2 2 2 3 (by decide) (by decide)) (by decide)
 theorem difunctional : ¬ Difunctional ((· ∣ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 0 1 1) (by decide)
+
+theorem has_increasing_pair : ¬ HasIncreasingPair ((· ∣ ·) : Nat → Nat → Prop) := fun h => by
+  -- no prime number divides another one
+  obtain ⟨i, j, l, k⟩ := h (Nat.nth Nat.Prime)
+  have prime (i : Nat) := Nat.nth_mem_of_infinite Nat.infinite_setOfPred_prime i
+  exact (Nat.nth_strictMono Nat.infinite_setOfPred_prime l).ne ((Nat.prime_dvd_prime_iff_eq (prime i) (prime j)).mp k)
 
 theorem set_like : Endorelation.SetLike ((· ∣ ·) : Nat → Nat → Prop) := Endorelation.setLike _
 

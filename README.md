@@ -2,7 +2,7 @@
 
 An online database of algebraic structures: which operations on which sets are associative, commutative, a group, a total order… and how we know.
 
-The database is a SQLite file built from this repository. The website is static: it runs SQLite in the browser and downloads only the parts of the file it needs ([sql.js-httpvfs](https://github.com/phiresky/sql.js-httpvfs)). Nothing can be changed except through a pull request.
+The database is a SQLite file built from this repository. The website is static: it runs SQLite in the browser. It downloads a small copy of the file, without the proofs ([sql.js](https://github.com/sql-js/sql.js)), and then only the parts it needs of the whole file ([sql.js-httpvfs](https://github.com/phiresky/sql.js-httpvfs)). Nothing can be changed except through a pull request.
 
 ## Build system
 
@@ -30,9 +30,9 @@ The Lean proofs use [Mathlib](https://github.com/leanprover-community/mathlib4).
 - `data/algebras.toml`: what each (structure, operation) is called in Lean, Rocq, Agda
 - `data/see_also.toml`: groups of similar structures, operations and properties
 - `data/rules.toml`: implications between properties, each proved in Lean
-- `data/remarks.toml`: short remarks beside a proved fact, such as what its neutral element is
+- `data/remarks.toml`: short remarks beside a proved fact, such as the element that it is about
 - `proofs/`: one folder for each prover
-- `tools/`: schema.sql, build_db.py, check.py, scaffold.py
+- `tools/`: schema.sql, build_db.py, check.py, elements.py, scaffold.py, and similar.py, which finds what behaves alike
 - `src/`: the website source code
 - `ref/`: reference material and outdated/deprecated code. The tables that the first answers were typed into are in `ref/tables/`; nothing reads them any more
 
@@ -55,6 +55,8 @@ A property that fails can still nearly hold, and a proof can say so. It comes in
 | `unipotent_where_defined` | `Partial.WhereDefined.Unipotent …`: a ÷ a is always the same, when there is one | ○ |
 
 The definitions are in `proofs/lean/Odbas/NearMisses.lean`. On a small set, one exception is a large part of it, so there `_except` is refused. Properties that are made of others follow by themselves: (ℚ, ×) is a group, except for 0.
+
+When a property says that there is exactly one element of some sort, as “unital” does with `∃!(e ∈ S), …`, that element is shown beside it: 0 for (ℤ, +). Nobody has to write it down, as `make proofs` reads it in the proof. Where the proof hides it, `make db` asks for it, and `data/remarks.toml` can say what it is.
 
 Some operations are not defined everywhere: 1 ÷ 0, or 2 − 3 in ℕ. They are not “closed”. Two sides of an equation count as equal when both are defined and are the same, or when neither is defined. So − is not commutative on ℕ: 3 − 2 is 1, but 2 − 3 is nothing. An element that is said to exist, such as a neutral one, has to be defined with all the others. The properties that hold in this sense are shown as ○. To avoid all this, use a set where the operation is total: division on ℝ* rather than ℝ.
 

@@ -14,17 +14,17 @@
 	--code-tactic: #2c5cb0; --code-type: #8a4b08; --code-constant: #a02c4c;
 	--serif: "STIX Two Text", "Noto Sans Math", "Cambria Math", serif;
 	--sans: "Fira Sans", "Noto Sans Math", system-ui, sans-serif;
-	--mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Noto Sans Math", monospace;
+	/* the last one is only for the symbols that the others lack: before "monospace", it would be the font of the whole text wherever none of the first ones is installed, as on Android */
+	--mono: ui-monospace, "SF Mono", Menlo, Consolas, "Cascadia Mono", "Roboto Mono", "Droid Sans Mono", "Noto Sans Mono", "DejaVu Sans Mono", "Liberation Mono", "Ubuntu Mono", "Courier New", monospace, "Noto Sans Math";
 	color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-	:root {
-		--ink: #dfe9ec; --soft: #9db0b8; --rule: #34474f; --tint: #1e2d34; --page: #142026;
-		--true: #6cc5cf; --false: #f08aa4; --doubt: #dcb653; --near: #e3b341; --link: #8fd3db;
-		--code-comment: #8fa39b; --code-keyword: #cda2e8; --code-operator: #9db0b8; --code-name: #7fd0d9;
-		--code-tactic: #93b8f5; --code-type: #e3ac72; --code-constant: #f08aa4;
-		color-scheme: dark;
-	}
+/* set by src/theme.ts */
+:root[data-theme=dark] {
+	--ink: #dfe9ec; --soft: #9db0b8; --rule: #34474f; --tint: #1e2d34; --page: #142026;
+	--true: #6cc5cf; --false: #f08aa4; --doubt: #dcb653; --near: #e3b341; --link: #8fd3db;
+	--code-comment: #8fa39b; --code-keyword: #cda2e8; --code-operator: #9db0b8; --code-name: #7fd0d9;
+	--code-tactic: #93b8f5; --code-type: #e3ac72; --code-constant: #f08aa4;
+	color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 400 1rem/1.5 var(--sans); }
@@ -59,12 +59,20 @@ footer { padding: 1rem var(--margin) 2rem; color: var(--soft); font-size: .875re
 
 .search { position: relative; margin-left: auto; }
 input[type=search], select, textarea, button { font: inherit; color: inherit; background: var(--page); border: 1px solid var(--soft); border-radius: 3px; padding: .375rem .625rem; }
-.search input { width: 15rem; max-width: 100%; }
+.search input { width: 15rem; max-width: 100%; padding-right: 2.5rem; }
+.search button { position: absolute; right: 1px; top: 1px; bottom: 1px; display: grid; place-items: center; width: 2.25rem; padding: 0; border: 0; color: var(--soft); cursor: pointer; }
+.search button:hover { color: var(--ink); background: var(--tint); }
+.search button svg { width: 1.125rem; height: 1.125rem; }
 .search ul { position: absolute; right: 0; z-index: 5; width: min(26rem, 90vw); margin: .25rem 0 0; padding: .25rem 0; list-style: none; background: var(--page); border: 1px solid var(--soft); border-radius: 3px; }
 .search li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5rem; padding: .375rem .75rem; cursor: pointer; }
-.search li .type { margin-left: auto; }
+.search li .type { width: 100%; line-height: 1.25; }
 .search li[aria-selected=true], .search li:not(.none):hover { background: var(--tint); }
-.search .type, .search .none { color: var(--soft); font-size: .875rem; }
+.search .none { color: var(--soft); font-size: .875rem; }
+.search .type { color: var(--soft); font-size: .8125rem; }
+
+.theme { padding: .4375rem; border-color: transparent; color: var(--soft); cursor: pointer; }
+.theme:hover { color: var(--ink); background: var(--tint); }
+.theme svg { display: block; width: 1.25rem; height: 1.25rem; }
 
 /* marks */
 .mark { width: 1em; height: 1em; flex: none; vertical-align: -.125em; fill: none; stroke: currentColor; stroke-width: 2.75; stroke-linecap: round; }
@@ -115,7 +123,7 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .matrix .start { border-left: 1px solid var(--rule); }
 .matrix thead th { position: sticky; z-index: 2; white-space: nowrap; }
 .matrix thead tr:first-child th { top: 0; height: 2rem; font-size: 1.25rem; }
-.matrix thead tr:last-child th { top: 2rem; border-bottom: 1px solid var(--ink); }
+.matrix thead tr:last-child th { top: 2rem; min-width: 1.75rem; border-bottom: 1px solid var(--ink); }
 .matrix thead a { color: var(--ink); text-decoration: none; padding: 0 .3125rem; }
 .matrix thead a:hover, .matrix tbody th a:hover { text-decoration: underline; }
 .matrix thead .corner.corner { left: 0; z-index: 3; padding: 0 .375rem .25rem; text-align: left; vertical-align: bottom; font-size: .8125rem; color: var(--soft); border-bottom: 1px solid var(--ink); }
@@ -223,6 +231,8 @@ sub sub, sup sub { font-size: .8em; }
 .see-also { margin-top: 2.5rem; border-top: 1px solid var(--rule); }
 .see-also h2 { margin-top: 1rem; }
 .see-also .algebras { font-size: 1.0625rem; }
+.score { color: var(--soft); font-size: .8125rem; }
+.more { padding: 0; border: 0; background: none; color: var(--link); font-size: .9375rem; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
 .expressions { margin: 0 0 1rem; }
 .expressions div { display: flex; gap: 1rem; }
 .expressions dt { width: 7rem; flex: none; color: var(--soft); }
@@ -267,6 +277,9 @@ button:hover { border-color: var(--ink); }
 }
 @media (max-width: 40rem) {
 	h1 { font-size: 1.75rem; }
+	/* the search box gets a line of its own, below the button for the theme */
+	.theme { margin-left: auto; }
+	.top nav, .search { order: 1; }
 	.search, .search input { width: 100%; }
 	.certainty div { grid-template-columns: 1fr; }
 	.filter { grid-template-columns: minmax(0, 1fr); }

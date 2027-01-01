@@ -12,8 +12,8 @@ const EXAMPLES: [string, ReactNode][] = [
 
 const MARKS: [Status, ReactNode?][] = [
 	["holds"],
-	["where-defined", <>Division is medial, though there is no <Sym>a ÷ 0</Sym>.</>],
-	["nearly", <>With multiplication, the rational numbers are a group, except for 0.</>],
+	["where-defined"], // <>Division is medial, though there is no <Sym>a ÷ 0</Sym>.</>],
+	["nearly"], // <>With multiplication, the rational numbers are a group, except for 0.</>],
 	["fails"],
 	["not-applicable"],
 	["open"],
@@ -28,11 +28,13 @@ export function HomePage() {
 	const number = (n: number) => n.toLocaleString("en");
 	return (
 		<main className="home">
-			<h1>An online database of algebraic structures</h1>
+			<h1>The Online DataBase of Algebraic Structures</h1>
+			<br/>
 			<p className="lead">
-				Is subtraction associative? Is <Sym>⊆</Sym> a total order? Do the integers form a group?
+				Is subtraction associative? Is <Sym>⊆</Sym> a total order? Do the integers form a group?<br/>
 				Here you can look up which operations, on which sets, have which properties, and read the proof.
 			</p>
+			<br/>
 			<p>
 				ODBAS is an exhaustive database for properties of algebras.
 				You can use it as a companion for learning set theory, group theory and category theory.
@@ -40,12 +42,13 @@ export function HomePage() {
 			</p>
 			<p className="enter">
 				<a href="#/table">Open the table</a>
-				<span>All the answers at once: each column is an operation on a structure, and each row a property. Click on a mark to see the proof.</span>
+				<span>All the answers, shown as several tables: each column is an operation on a structure, and each row a property.</span>
 			</p>
-			<h2>What the marks mean</h2>
+			<h2>The algebra property results</h2>
 			<p>
-				Every answer is proved: Lean, Rocq or Agda has checked a proof, which you can read, or the answer follows from such proofs.
-				Once <Sym>(ℤ, +)</Sym> is associative, unital and inversible, it is a group.
+				Every answer is proved: either a proof has been formally checked
+				(in <a href="https://lean-lang.org/install/">Lean</a>, <a href="https://rocq-prover.org/install">Rocq</a>, or <a href="https://agda.readthedocs.io/en/latest/getting-started/installation.html">Agda</a>),
+				or the answer naturally follows from other proofs.
 			</p>
 			<dl className="certainty">
 				{MARKS.map(([status, example]) => (
@@ -59,22 +62,24 @@ export function HomePage() {
 					<dd>This database has no proof yet, whether or not the answer is easy.</dd>
 				</div>
 			</dl>
-			{meta && (
-				<p>
-					So far, {number(count("assertions"))} of {number(count("questions"))} questions have a proved answer, which is {share(count("assertions"), count("questions"))}.
-					They are about {count("algebras")} operations on {count("structures")} structures, and {count("properties")} properties.
-				</p>
-			)}
 			<h2>Places to start</h2>
+			<p>Here are some example links to see what can be done with this database:</p>
 			<ul className="examples">
 				{EXAMPLES.map(([link, text]) => <li key={link}><a href={link}>{text}</a></li>)}
 			</ul>
-			<p>
-				Everything is open:{" "}
-				<a href={REPOSITORY}>add a proof or correct a mistake on GitHub</a>,{" "}
-				<a href="odbas.db" download>download the database</a> (SQLite), or{" "}
-				<a href="#/sql">query it here in SQL</a>.
-			</p>
+			<h2>The database</h2>
+			{meta && (
+				<p>
+					The database currently consists of {count("algebras")} operations on {count("structures")} structures, and {count("properties")} properties.<br/>
+					So far, {number(count("assertions"))} of {number(count("questions"))} questions have an answer and proof, which is {share(count("assertions"), count("questions"))}.
+				</p>
+			)}
+			<p>Everything is open:</p>
+			<ul>
+				<li><a href="#/sql">query the database directly with SQL</a></li>
+				<li><a href="odbas.db" download>download the database</a> (SQLite)</li>
+				<li><a href={REPOSITORY}>add a proof or correct a mistake on GitHub</a></li>
+			</ul>
 		</main>
 	);
 }

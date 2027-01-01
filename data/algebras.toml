@@ -18,7 +18,8 @@
 #   partial = true     `lean` is then a function that takes a, b and c, and says that a ○ b is
 #                      defined and equal to c. Its properties are those of Odbas/Partial.lean.
 #                      For a function, it takes a and b, and says that f(a) is defined and equal
-#                      to b: see Odbas/PartialUnary.lean.
+#                      to b: see Odbas/PartialUnary.lean. For an operation on any number of
+#                      elements, it takes a list and its result: see Odbas/PartialNary.lean.
 
 ["endorelation/empty/empty"]
 lean = "Odbas.Empty.rel"
@@ -3132,6 +3133,506 @@ lean = "((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOct
 ["unary/octonion-unit/id"]
 lean = "(id : Odbas.UnitOctonion → Odbas.UnitOctonion)"
 
+# Probabilities
+
+["unary/interval-01/not"]
+lean = "Odbas.UnitInterval.not"
+note = "1 − a: the probability that something does not happen."
+
+["binary/interval-01/or-prob"]
+lean = "Odbas.UnitInterval.probOr"
+note = "a + b − ab"
+
+["binary/interval-01/xor-prob"]
+lean = "Odbas.UnitInterval.probXor"
+note = "a + b − 2ab"
+
+# Fuzzy logic: AND and OR
+
+["binary/interval-01/min"]
+lean = "(min : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1})"
+
+["binary/interval-01/max"]
+lean = "(max : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1})"
+
+["binary/interval-01/and-luk"]
+lean = "Odbas.UnitInterval.strongAnd"
+note = "max(a + b − 1, 0)"
+
+["binary/interval-01/or-luk"]
+lean = "Odbas.UnitInterval.strongOr"
+note = "min(a + b, 1)"
+
+["pair/interval-01/max-min"]
+operations = ["max", "min"]
+lean = "(max : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1}) min"
+
+# Fuzzy logic: implications
+
+["binary/interval-01/imp-luk"]
+lean = "Odbas.UnitInterval.lukasiewicz"
+note = "min(1 − a + b, 1)"
+
+["binary/interval-01/imp-godel"]
+lean = "Odbas.UnitInterval.godel"
+note = "1 when a ≤ b, and otherwise b"
+
+["binary/interval-01/imp-goguen"]
+lean = "Odbas.UnitInterval.goguen"
+note = "1 when a ≤ b, and otherwise b / a"
+
+# The arithmetic mean
+
+["binary/nat/mean"]
+partial = true
+lean = "(fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop)"
+note = "Defined when a + b is even."
+
+["binary/int/mean"]
+partial = true
+lean = "(fun a b c => a + b = 2 * c : Int → Int → Int → Prop)"
+note = "Defined when a + b is even."
+
+["binary/rat/mean"]
+lean = "(fun a b => (a + b) / 2 : ℚ → ℚ → ℚ)"
+
+["binary/real/mean"]
+lean = "(fun a b => (a + b) / 2 : ℝ → ℝ → ℝ)"
+
+["binary/complex/mean"]
+lean = "(fun a b => (a + b) / 2 : ℂ → ℂ → ℂ)"
+
+["binary/rat-nonneg/mean"]
+lean = "(fun a b => (a + b) / 2 : ℚ≥0 → ℚ≥0 → ℚ≥0)"
+
+["binary/real-nonneg/mean"]
+lean = "(fun a b => (a + b) / 2 : NNReal → NNReal → NNReal)"
+
+["binary/rat-positive/mean"]
+lean = "(fun a b => ⟨(a.1 + b.1) / 2, div_pos (add_pos a.2 b.2) zero_lt_two⟩ : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x})"
+
+["binary/real-positive/mean"]
+lean = "(fun a b => ⟨(a.1 + b.1) / 2, div_pos (add_pos a.2 b.2) zero_lt_two⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x})"
+
+["binary/interval-01/mean"]
+lean = "Odbas.UnitInterval.mean"
+
+["binary/interval-11/mean"]
+lean = "Odbas.SymmetricInterval.mean"
+
+# The harmonic mean
+
+["binary/rat/mean-harmonic"]
+partial = true
+lean = "(fun a b c => a + b ≠ 0 ∧ 2 * a * b / (a + b) = c : ℚ → ℚ → ℚ → Prop)"
+
+["binary/real/mean-harmonic"]
+partial = true
+lean = "(fun a b c => a + b ≠ 0 ∧ 2 * a * b / (a + b) = c : ℝ → ℝ → ℝ → Prop)"
+
+["binary/complex/mean-harmonic"]
+partial = true
+lean = "(fun a b c => a + b ≠ 0 ∧ 2 * a * b / (a + b) = c : ℂ → ℂ → ℂ → Prop)"
+
+["binary/rat-nonneg/mean-harmonic"]
+lean = "(fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0)"
+note = "2ab / (a + b), and 0 for 0 and 0: the limit when a and b both go to 0."
+
+["binary/real-nonneg/mean-harmonic"]
+lean = "(fun a b => 2 * a * b / (a + b) : NNReal → NNReal → NNReal)"
+note = "2ab / (a + b), and 0 for 0 and 0: the limit when a and b both go to 0."
+
+["binary/rat-positive/mean-harmonic"]
+lean = "(fun a b => ⟨2 * a.1 * b.1 / (a.1 + b.1), div_pos (mul_pos (mul_pos zero_lt_two a.2) b.2) (add_pos a.2 b.2)⟩ : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x})"
+
+["binary/real-positive/mean-harmonic"]
+lean = "(fun a b => ⟨2 * a.1 * b.1 / (a.1 + b.1), div_pos (mul_pos (mul_pos zero_lt_two a.2) b.2) (add_pos a.2 b.2)⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x})"
+
+["binary/interval-01/mean-harmonic"]
+lean = "Odbas.UnitInterval.harmonicMean"
+note = "2ab / (a + b), and 0 for 0 and 0: the limit when a and b both go to 0."
+
+# The distance between two numbers
+
+["binary/nat/distance"]
+lean = "(fun a b => ((a : Int) - b).natAbs : Nat → Nat → Nat)"
+
+["binary/int/distance"]
+lean = "(fun a b => ((a - b).natAbs : Int) : Int → Int → Int)"
+
+["binary/rat/distance"]
+lean = "(fun a b => |a - b| : ℚ → ℚ → ℚ)"
+
+["binary/real/distance"]
+lean = "(fun a b => |a - b| : ℝ → ℝ → ℝ)"
+
+["binary/complex/distance"]
+lean = "(fun a b => (‖a - b‖ : ℂ) : ℂ → ℂ → ℂ)"
+
+["binary/rat-nonneg/distance"]
+lean = "(fun a b => ⟨|a.1 - b.1|, abs_nonneg _⟩ : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x})"
+
+["binary/real-nonneg/distance"]
+lean = "(fun a b => ⟨|a.1 - b.1|, abs_nonneg _⟩ : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x})"
+
+["binary/interval-01/distance"]
+lean = "Odbas.UnitInterval.distance"
+
+# The addition of speeds
+
+["binary/interval-11/add-speeds"]
+partial = true
+lean = "Odbas.Speeds.add"
+note = "Defined for all numbers from −1 to 1 except 1 with −1."
+
+# Functions from −1 to 1
+
+["unary/interval-11/neg"]
+lean = "Odbas.SymmetricInterval.neg"
+
+["unary/interval-11/abs"]
+lean = "Odbas.SymmetricInterval.abs"
+
+["unary/interval-11/circle-height"]
+lean = "Odbas.SymmetricInterval.complement"
+
+["unary/interval-11/double-angle"]
+lean = "Odbas.SymmetricInterval.double"
+
+# The geometric mean
+
+["binary/real-nonneg/mean-geometric"]
+lean = "(fun a b => NNReal.sqrt (a * b) : NNReal → NNReal → NNReal)"
+
+["binary/real-positive/mean-geometric"]
+lean = "(fun a b => ⟨√(a.1 * b.1), Real.sqrt_pos.mpr (mul_pos a.2 b.2)⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x})"
+
+["binary/interval-01/mean-geometric"]
+lean = "Odbas.UnitInterval.geometricMean"
+
+# Between −1 and 1, both left out
+
+["endorelation/interval-11-open/eq"]
+lean = "((· = ·) : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop)"
+
+["endorelation/interval-11-open/ne"]
+lean = "((· ≠ ·) : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop)"
+
+["unary/interval-11-open/id"]
+lean = "(id : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1})"
+
+["unary/interval-11-open/neg"]
+lean = "Odbas.OpenInterval.neg"
+
+["unary/interval-11-open/abs"]
+lean = "Odbas.OpenInterval.abs"
+
+["binary/interval-11-open/add"]
+partial = true
+lean = "(fun a b c => a.1 + b.1 = c.1 : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop)"
+note = "Defined when the sum is between −1 and 1, and neither of the two."
+
+["binary/interval-11-open/add-speeds"]
+lean = "Odbas.OpenInterval.addSpeeds"
+
+["binary/interval-11-open/mul"]
+lean = "Odbas.OpenInterval.mul"
+
+["binary/interval-11-open/mean"]
+lean = "Odbas.OpenInterval.mean"
+
+# The orders on parts of the sets of numbers
+
+["endorelation/interval-01/lt"]
+lean = "((· < ·) : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/interval-01/gt"]
+lean = "((· > ·) : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/interval-01/le"]
+lean = "((· ≤ ·) : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/interval-01/ge"]
+lean = "((· ≥ ·) : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/interval-11/lt"]
+lean = "((· < ·) : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/interval-11/gt"]
+lean = "((· > ·) : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/interval-11/le"]
+lean = "((· ≤ ·) : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/interval-11/ge"]
+lean = "((· ≥ ·) : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop)"
+
+["endorelation/interval-11-open/lt"]
+lean = "((· < ·) : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop)"
+
+["endorelation/interval-11-open/gt"]
+lean = "((· > ·) : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop)"
+
+["endorelation/interval-11-open/le"]
+lean = "((· ≤ ·) : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop)"
+
+["endorelation/interval-11-open/ge"]
+lean = "((· ≥ ·) : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop)"
+
+["endorelation/nat-nonzero/lt"]
+lean = "((· < ·) : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → Prop)"
+
+["endorelation/nat-nonzero/gt"]
+lean = "((· > ·) : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → Prop)"
+
+["endorelation/nat-nonzero/le"]
+lean = "((· ≤ ·) : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → Prop)"
+
+["endorelation/nat-nonzero/ge"]
+lean = "((· ≥ ·) : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → Prop)"
+
+["endorelation/int-nonzero/lt"]
+lean = "((· < ·) : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0} → Prop)"
+
+["endorelation/int-nonzero/gt"]
+lean = "((· > ·) : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0} → Prop)"
+
+["endorelation/int-nonzero/le"]
+lean = "((· ≤ ·) : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0} → Prop)"
+
+["endorelation/int-nonzero/ge"]
+lean = "((· ≥ ·) : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0} → Prop)"
+
+["endorelation/rat-nonzero/lt"]
+lean = "((· < ·) : ℚˣ → ℚˣ → Prop)"
+
+["endorelation/rat-nonzero/gt"]
+lean = "((· > ·) : ℚˣ → ℚˣ → Prop)"
+
+["endorelation/rat-nonzero/le"]
+lean = "((· ≤ ·) : ℚˣ → ℚˣ → Prop)"
+
+["endorelation/rat-nonzero/ge"]
+lean = "((· ≥ ·) : ℚˣ → ℚˣ → Prop)"
+
+["endorelation/real-nonzero/lt"]
+lean = "((· < ·) : ℝˣ → ℝˣ → Prop)"
+
+["endorelation/real-nonzero/gt"]
+lean = "((· > ·) : ℝˣ → ℝˣ → Prop)"
+
+["endorelation/real-nonzero/le"]
+lean = "((· ≤ ·) : ℝˣ → ℝˣ → Prop)"
+
+["endorelation/real-nonzero/ge"]
+lean = "((· ≥ ·) : ℝˣ → ℝˣ → Prop)"
+
+["endorelation/rat-nonneg/lt"]
+lean = "((· < ·) : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → Prop)"
+
+["endorelation/rat-nonneg/gt"]
+lean = "((· > ·) : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → Prop)"
+
+["endorelation/rat-nonneg/le"]
+lean = "((· ≤ ·) : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → Prop)"
+
+["endorelation/rat-nonneg/ge"]
+lean = "((· ≥ ·) : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → Prop)"
+
+["endorelation/real-nonneg/lt"]
+lean = "((· < ·) : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → Prop)"
+
+["endorelation/real-nonneg/gt"]
+lean = "((· > ·) : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → Prop)"
+
+["endorelation/real-nonneg/le"]
+lean = "((· ≤ ·) : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → Prop)"
+
+["endorelation/real-nonneg/ge"]
+lean = "((· ≥ ·) : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → Prop)"
+
+["endorelation/rat-positive/lt"]
+lean = "((· < ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop)"
+
+["endorelation/rat-positive/gt"]
+lean = "((· > ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop)"
+
+["endorelation/rat-positive/ge"]
+lean = "((· ≥ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop)"
+
+["endorelation/real-positive/lt"]
+lean = "((· < ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop)"
+
+["endorelation/real-positive/gt"]
+lean = "((· > ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop)"
+
+["endorelation/real-positive/ge"]
+lean = "((· ≥ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop)"
+
+["endorelation/complex-nonzero/lt"]
+lean = "(fun a b => Odbas.RealStep.lt a.1 b.1 : ℂˣ → ℂˣ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/complex-nonzero/gt"]
+lean = "(fun a b => Odbas.RealStep.lt b.1 a.1 : ℂˣ → ℂˣ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/complex-nonzero/le"]
+lean = "(fun a b => Odbas.RealStep.le a.1 b.1 : ℂˣ → ℂˣ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/complex-nonzero/ge"]
+lean = "(fun a b => Odbas.RealStep.le b.1 a.1 : ℂˣ → ℂˣ → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/quaternion-nonzero/lt"]
+lean = "(fun a b => Odbas.RealStep.lt a.1 b.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/quaternion-nonzero/gt"]
+lean = "(fun a b => Odbas.RealStep.lt b.1 a.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/quaternion-nonzero/le"]
+lean = "(fun a b => Odbas.RealStep.le a.1 b.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/quaternion-nonzero/ge"]
+lean = "(fun a b => Odbas.RealStep.le b.1 a.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/octonion-nonzero/lt"]
+lean = "(fun a b => Odbas.RealStep.lt a.1 b.1 : {x : Odbas.Octonion // x ≠ 0} → {x : Odbas.Octonion // x ≠ 0} → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/octonion-nonzero/gt"]
+lean = "(fun a b => Odbas.RealStep.lt b.1 a.1 : {x : Odbas.Octonion // x ≠ 0} → {x : Odbas.Octonion // x ≠ 0} → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/octonion-nonzero/le"]
+lean = "(fun a b => Odbas.RealStep.le a.1 b.1 : {x : Odbas.Octonion // x ≠ 0} → {x : Odbas.Octonion // x ≠ 0} → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/octonion-nonzero/ge"]
+lean = "(fun a b => Odbas.RealStep.le b.1 a.1 : {x : Odbas.Octonion // x ≠ 0} → {x : Odbas.Octonion // x ≠ 0} → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/sedenion-nonzero/lt"]
+lean = "(fun a b => Odbas.RealStep.lt a.1 b.1 : {x : Odbas.Sedenion // x ≠ 0} → {x : Odbas.Sedenion // x ≠ 0} → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/sedenion-nonzero/gt"]
+lean = "(fun a b => Odbas.RealStep.lt b.1 a.1 : {x : Odbas.Sedenion // x ≠ 0} → {x : Odbas.Sedenion // x ≠ 0} → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/sedenion-nonzero/le"]
+lean = "(fun a b => Odbas.RealStep.le a.1 b.1 : {x : Odbas.Sedenion // x ≠ 0} → {x : Odbas.Sedenion // x ≠ 0} → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+["endorelation/sedenion-nonzero/ge"]
+lean = "(fun a b => Odbas.RealStep.le b.1 a.1 : {x : Odbas.Sedenion // x ≠ 0} → {x : Odbas.Sedenion // x ≠ 0} → Prop)"
+note = "No order between all of these numbers goes with + and ×, as i² would have to be positive. This one only compares two numbers when their difference is real: 1 + i < 3 + i, but i and 1 are not compared."
+
+# The orders of the remainders
+
+["endorelation/fp/lt"]
+lean = "(fun a b => a.val < b.val : ZMod p → ZMod p → Prop)"
+note = "Compares the remainders 0, 1, 2, …, p − 1 of the division by p. This order does not go with +, since p − 1 plus 1 gives 0."
+
+["endorelation/fp/gt"]
+lean = "(fun a b => a.val > b.val : ZMod p → ZMod p → Prop)"
+note = "Compares the remainders 0, 1, 2, …, p − 1 of the division by p. This order does not go with +, since p − 1 plus 1 gives 0."
+
+["endorelation/fp/le"]
+lean = "(fun a b => a.val ≤ b.val : ZMod p → ZMod p → Prop)"
+note = "Compares the remainders 0, 1, 2, …, p − 1 of the division by p. This order does not go with +, since p − 1 plus 1 gives 0."
+
+["endorelation/fp/ge"]
+lean = "(fun a b => a.val ≥ b.val : ZMod p → ZMod p → Prop)"
+note = "Compares the remainders 0, 1, 2, …, p − 1 of the division by p. This order does not go with +, since p − 1 plus 1 gives 0."
+
+["endorelation/zmod/lt"]
+lean = "(fun a b => a.val < b.val : ZMod n → ZMod n → Prop)"
+note = "Compares the remainders 0, 1, 2, …, n − 1 of the division by n. This order does not go with +, since n − 1 plus 1 gives 0."
+
+["endorelation/zmod/gt"]
+lean = "(fun a b => a.val > b.val : ZMod n → ZMod n → Prop)"
+note = "Compares the remainders 0, 1, 2, …, n − 1 of the division by n. This order does not go with +, since n − 1 plus 1 gives 0."
+
+["endorelation/zmod/le"]
+lean = "(fun a b => a.val ≤ b.val : ZMod n → ZMod n → Prop)"
+note = "Compares the remainders 0, 1, 2, …, n − 1 of the division by n. This order does not go with +, since n − 1 plus 1 gives 0."
+
+["endorelation/zmod/ge"]
+lean = "(fun a b => a.val ≥ b.val : ZMod n → ZMod n → Prop)"
+note = "Compares the remainders 0, 1, 2, …, n − 1 of the division by n. This order does not go with +, since n − 1 plus 1 gives 0."
+
+# Divisibility
+
+["endorelation/fp/dvd"]
+lean = "((· ∣ ·) : ZMod p → ZMod p → Prop)"
+
+["endorelation/fp/not-dvd"]
+lean = "(fun a b => ¬ a ∣ b : ZMod p → ZMod p → Prop)"
+
+["endorelation/zmod/dvd"]
+lean = "((· ∣ ·) : ZMod n → ZMod n → Prop)"
+
+["endorelation/zmod/not-dvd"]
+lean = "(fun a b => ¬ a ∣ b : ZMod n → ZMod n → Prop)"
+
+["endorelation/nat/not-dvd"]
+lean = "(fun a b => ¬ a ∣ b : Nat → Nat → Prop)"
+
+["endorelation/int/not-dvd"]
+lean = "(fun a b => ¬ a ∣ b : Int → Int → Prop)"
+
+["endorelation/rat/dvd"]
+lean = "((· ∣ ·) : ℚ → ℚ → Prop)"
+
+["endorelation/rat/not-dvd"]
+lean = "(fun a b => ¬ a ∣ b : ℚ → ℚ → Prop)"
+
+["endorelation/real/dvd"]
+lean = "((· ∣ ·) : ℝ → ℝ → Prop)"
+
+["endorelation/real/not-dvd"]
+lean = "(fun a b => ¬ a ∣ b : ℝ → ℝ → Prop)"
+
+["endorelation/complex/dvd"]
+lean = "((· ∣ ·) : ℂ → ℂ → Prop)"
+
+["endorelation/complex/not-dvd"]
+lean = "(fun a b => ¬ a ∣ b : ℂ → ℂ → Prop)"
+
+["endorelation/quaternion/dvd"]
+lean = "((· ∣ ·) : Quaternion ℝ → Quaternion ℝ → Prop)"
+
+["endorelation/quaternion/not-dvd"]
+lean = "(fun a b => ¬ a ∣ b : Quaternion ℝ → Quaternion ℝ → Prop)"
+
+["endorelation/octonion/dvd"]
+lean = "(fun a b => ∃ c, b = a * c : Odbas.Octonion → Odbas.Octonion → Prop)"
+
+["endorelation/octonion/not-dvd"]
+lean = "(fun a b => ¬ ∃ c, b = a * c : Odbas.Octonion → Odbas.Octonion → Prop)"
+
+["endorelation/sedenion/dvd"]
+lean = "(fun a b => ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+note = "A product of two sedenions can be 0 when neither is. Because of this, some numbers that are not 0 do not divide all the others, and a can divide b, and b divide c, without a dividing c."
+
+["endorelation/sedenion/not-dvd"]
+lean = "(fun a b => ¬ ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop)"
+note = "A product of two sedenions can be 0 when neither is. Because of this, some numbers that are not 0 do not divide all the others, and a can divide b, and b divide c, without a dividing c."
+
+# The greatest common divisor and the least common multiple on ℤ
+
+["binary/int/gcd"]
+lean = "(fun a b => (Int.gcd a b : Int) : Int → Int → Int)"
+
+["binary/int/lcm"]
+lean = "(fun a b => (Int.lcm a b : Int) : Int → Int → Int)"
+
 # Operations on any number of elements, given as a list
 
 ["nary/unit/op"]
@@ -3218,71 +3719,39 @@ lean = "(List.sum : List (Padic p) → Padic p)"
 ["nary/padic-rat/prod"]
 lean = "(List.prod : List (Padic p) → Padic p)"
 
+["nary/empty/empty"]
+lean = "(fun _ _ => False : List Empty → Empty → Prop)"
+partial = true
+note = "The only list of elements is the empty one, for which there is no result."
+
+["nary/set/inter"]
+lean = "Odbas.Sets.Inter"
+partial = true
+note = "Not defined when there are no sets at all: each set would be an element of the result. The properties are about the lists that are not empty."
+
+["nary/set/disjoint-union"]
+lean = "Odbas.Sets.disjoint"
+note = "The elements of the first set are marked with ∅, those of the second one with {∅}, those of the third one with {{∅}}, and so on."
+
+["nary/octonion/prod"]
+lean = "(List.prod : List Odbas.Octonion → Odbas.Octonion)"
+note = "As × is not associative, the order matters: this is a₀ × (a₁ × (a₂ × …))."
+
+["nary/sedenion/prod"]
+lean = "(List.prod : List Odbas.Sedenion → Odbas.Sedenion)"
+note = "As × is not associative, the order matters: this is a₀ × (a₁ × (a₂ × …))."
+
+["nary/interval-01/sum"]
+lean = "(fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop)"
+partial = true
+note = "Defined when the sum is between 0 and 1."
+
+["nary/interval-11/sum"]
+lean = "(fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop)"
+partial = true
+note = "Defined when the sum is between −1 and 1."
+
 # ---------------------------------------------------- without an expression in Lean, so without proofs
-
-# Relations
-
-["endorelation/fp/lt"]
-
-["endorelation/fp/gt"]
-
-["endorelation/fp/le"]
-
-["endorelation/fp/ge"]
-
-["endorelation/fp/dvd"]
-
-["endorelation/fp/not-dvd"]
-
-["endorelation/zmod/lt"]
-
-["endorelation/zmod/gt"]
-
-["endorelation/zmod/le"]
-
-["endorelation/zmod/ge"]
-
-["endorelation/zmod/dvd"]
-
-["endorelation/zmod/not-dvd"]
-
-["endorelation/nat/not-dvd"]
-
-["endorelation/int/not-dvd"]
-
-["endorelation/rat/dvd"]
-
-["endorelation/rat/not-dvd"]
-
-["endorelation/real/dvd"]
-
-["endorelation/real/not-dvd"]
-
-["endorelation/complex/dvd"]
-
-["endorelation/complex/not-dvd"]
-
-["endorelation/quaternion/dvd"]
-
-["endorelation/quaternion/not-dvd"]
-
-["endorelation/octonion/dvd"]
-
-["endorelation/octonion/not-dvd"]
-
-["endorelation/sedenion/dvd"]
-
-["endorelation/sedenion/not-dvd"]
-
-# Operations
-
-["binary/fp/pow"]
-
-["binary/zmod/pow"]
-
-["binary/int/gcd"]
-
-["binary/int/lcm"]
 
 ["binary/quaternion/pow"]
 
@@ -3305,19 +3774,3 @@ lean = "(List.prod : List (Padic p) → Padic p)"
 ["binary/padic-rat/pow"]
 
 ["binary/padic-rat/root"]
-
-# Operations on any number of elements
-
-["nary/empty/empty"]
-
-["nary/set/inter"]
-
-["nary/set/disjoint-union"]
-
-["nary/octonion/prod"]
-
-["nary/sedenion/prod"]
-
-["nary/interval-01/sum"]
-
-["nary/interval-11/sum"]

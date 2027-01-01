@@ -91,7 +91,7 @@ export function StructurePage({ slug }: { slug: string }) {
 					</section>
 				);
 			})}
-			<SeeAlso type="structure" id={s.id} />
+			<SeeAlso type="structure" id={s.id} slug={s.slug} />
 		</main>
 	);
 }

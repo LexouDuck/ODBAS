@@ -232,6 +232,7 @@ binary = [
   "uniquely-regular => regular",
   "idempotent => regular",
   "associative & commutative & regular => uniquely-regular",
+  "associative & commutative & idempotent => uniquely-regular",
   "central & left-unital => unar",
   "central & right-unital => unar",
   "commutative & central => unar",

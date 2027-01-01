@@ -53,6 +53,103 @@ def exception (type : Expr) : MetaM (Option String) := forallTelescope type fun 
     if let some n := (← inferType x).app1? ``Nonempty then return s!"{(← ppExpr n).pretty} = ∅"
   return none
 
+/-! ### The element that is the only one
+
+Of a property such as `∃! e, ∀ a, a + e = a = e + a`, people want to know what `e` is. It is in the
+proof, which has to start with it: nobody writes it a second time. -/
+
+/-- Unfolds a proof until its last step is seen: `⟨0, …⟩`, for the one above. -/
+partial def lastStep (e : Expr) : Nat → MetaM Expr
+  | 0 => return e
+  | fuel + 1 => do
+    let e ← whnfCore e
+    if let .proj s i b := e.getAppFn then
+      let b' ← lastStep b fuel
+      if b' == b then return e
+      return ← lastStep (mkAppN (.proj s i b') e.getAppArgs) fuel
+    let .const c us := e.getAppFn | return e
+    if c == ``Exists.intro then return e
+    let args := e.getAppArgs
+    -- a statement that is put in other words
+    if (c == ``Eq.mpr || c == ``Eq.mp || c == ``cast) && args.size == 4 then
+      if ← isDefEq args[0]! args[1]! then return ← lastStep args[3]! fuel
+    match (← getEnv).find? c with
+    | some (.recInfo r) =>
+      let some major := args[r.getMajorIdx]? | return e
+      let type ← whnf (← inferType major)
+      let major' ←
+        if type.isAppOfArity ``Eq 3 then
+          if ← isDefEq type.appFn!.appArg! type.appArg! then mkEqRefl type.appArg! else pure major
+        else lastStep major fuel
+      if major' == major then return e
+      lastStep (mkAppN e.getAppFn (args.set! r.getMajorIdx major')) fuel
+    | some i =>
+      let some value := i.value? (allowOpaque := true) | return e
+      lastStep ((value.instantiateLevelParams i.levelParams us).beta args) fuel
+    | none => return e
+
+/-- A proof about all groups with × can be used for one with +, and the other way round. Then 1 stands
+for 0, and `a * b` for `a + b`. -/
+def otherSign (c : Name) (S : Expr) (toAdd : Bool) (args : Array Expr) : MetaM (Option Expr) := do
+  let number (n : Nat) := some <$> mkAppOptM ``OfNat.ofNat #[S, mkRawNatLit n, none]
+  let two (f : Name) := some <$> mkAppOptM f #[S, S, S, none, args[4]!, args[5]!]
+  match toAdd, c with
+  | true, ``OfNat.ofNat | true, `One.one => number 0
+  | true, `Inv.inv => some <$> mkAppOptM ``Neg.neg #[S, none, args[2]!]
+  | true, ``HMul.hMul => two ``HAdd.hAdd
+  | true, ``HDiv.hDiv => two ``HSub.hSub
+  | false, ``OfNat.ofNat | false, `Zero.zero => number 1
+  | false, ``Neg.neg => some <$> mkAppOptM `Inv.inv #[S, none, args[2]!]
+  | false, ``HAdd.hAdd => two ``HMul.hMul
+  | false, ``HSub.hSub => two ``HDiv.hDiv
+  | _, _ => return none
+
+/-- Without what does not matter to a reader: a number from 0 to 1 is only shown as a number. -/
+def tidy (e : Expr) : MetaM Expr := do
+  let env ← getEnv
+  let ours (n : Name) := (env.getModuleIdxFor? n).any fun i =>
+    (`Odbas).isPrefixOf env.header.moduleNames[i.toNat]! || (`Proofs).isPrefixOf env.header.moduleNames[i.toNat]!
+  let step (e : Expr) : MetaM TransformStep := do
+    let e := e.headBeta
+    let .const c _ := e.getAppFn | return .done e
+    if c == ``Subtype.val && e.getAppNumArgs == 3 then
+      let x ← whnfCore e.appArg!
+      if x.isAppOfArity ``Subtype.mk 4 then return .visit x.appFn!.appArg!
+    if let some type := ← e.getAppArgs[0]?.mapM whnfR then
+      if type.isAppOfArity `Additive 1 || type.isAppOfArity `Multiplicative 1 then
+        if let some e ← otherSign c type.appArg! (type.isAppOf `Multiplicative) e.getAppArgs then return .done e
+    let named := ours c && !env.isConstructor c && !env.isProjectionFn c
+    if c == ``id || (named && (← whnf (← inferType e)).isAppOf ``Subtype) then
+      if let some e ← unfoldDefinition? e then return .visit e
+    return .done e
+  let e ← Meta.transform e (post := step)
+  return if e.isAppOfArity ``Subtype.mk 4 then e.appFn!.appArg! else e
+
+/-- The only element that a proof is about, when what it proves starts with `∃`, after the `∀`s. -/
+partial def element (proof : Expr) : MetaM (Option String) := do
+  let rec go (type : Expr) (xs : Array Expr) (fuel : Nat) : MetaM (Option String) := do
+    let type ← whnfR type
+    if type.isForall && fuel > 0 then
+      return ← forallTelescope type fun ys body => go body (xs ++ ys) (fuel - 1)
+    unless type.isAppOf ``Exists do return none
+    let last ← lastStep (mkAppN proof xs) 2000
+    unless last.isAppOfArity ``Exists.intro 4 do return none
+    return some ((← ppExpr (← tidy last.appFn!.appArg!)).pretty 1000)
+  go (← inferType proof) #[] 5
+
+/-- `#odbas_element "algebra" "property" : P := proof` -/
+syntax "#odbas_element " str str " : " term " := " term : command
+elab_rules : command
+  | `(#odbas_element $a:str $p:str : $type := $proof) => liftTermElabM do
+    let found ← try
+        let type ← elabType type
+        let proof ← elabTermEnsuringType proof type
+        synthesizeSyntheticMVarsNoPostponing
+        element (← instantiateMVars proof)
+      catch _ => pure none
+    let j := Json.mkObj [("algebra", toJson a.getString), ("property", toJson p.getString), ("element", toJson found)]
+    IO.println s!"ODBAS {j.compress}"
+
 /-- `#odbas_check name : P fails Q, R` tells whether the theorem `name` proves `P`, one of
 `Q` and `R`, or neither. -/
 syntax "#odbas_check " ident " : " term (" fails " term,+)? : command
@@ -89,6 +186,7 @@ def OperationOrder (_ : S → S → S) (_ : S → S → Prop) := ()
 def PairOrder (_ _ : S → S → S) (_ : S → S → Prop) := ()
 def Partial (_ : S → S → S → Prop) := ()
 def PartialUnary (_ : S → S → Prop) := ()
+def PartialNary (_ : List S → S → Prop) := ()
 end
 
 /-- A name to look up, and which of its fields are of interest when it is an instance. -/

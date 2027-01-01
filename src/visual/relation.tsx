@@ -23,14 +23,14 @@ const WHOLE: Record<string, (a: number, b: number) => boolean> = {
 /** Between numbers that are not whole: which sides of the line a = b, or a = 0, and whether the line
  *  itself. a ∣ b asks for a number that a is multiplied by to give b, which is there unless a is 0. */
 const REGIONS: Record<string, { line: "a = b" | "a = 0"; included: boolean; above: boolean; below: boolean; origin?: boolean }> = {
-	"eq": { line: "a = b", included: true, above: false, below: false },
-	"ne": { line: "a = b", included: false, above: true, below: true },
-	"lt": { line: "a = b", included: false, above: true, below: false },
-	"gt": { line: "a = b", included: false, above: false, below: true },
-	"le": { line: "a = b", included: true, above: true, below: false },
-	"ge": { line: "a = b", included: true, above: false, below: true },
-	"dvd": { line: "a = 0", included: false, above: true, below: true, origin: true },
-	"not-dvd": { line: "a = 0", included: true, above: false, below: false, origin: false },
+	"eq":      { line: "a = b", included: true,  above: false, below: false },
+	"ne":      { line: "a = b", included: false, above: true,  below: true  },
+	"lt":      { line: "a = b", included: false, above: true,  below: false },
+	"gt":      { line: "a = b", included: false, above: false, below: true  },
+	"le":      { line: "a = b", included: true,  above: true,  below: false },
+	"ge":      { line: "a = b", included: true,  above: false, below: true  },
+	"dvd":     { line: "a = 0", included: false, above: true,  below: true,  origin: true },
+	"not-dvd": { line: "a = 0", included: true,  above: false, below: false, origin: false },
 };
 
 const FROM: Record<string, number | undefined> = { "nat": 0, "int": undefined, "rat": undefined, "real": undefined, "rat-positive": 0, "real-positive": 0 };

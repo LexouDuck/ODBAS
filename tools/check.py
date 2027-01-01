@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 import definitions
+import elements
 from catalogue import PARTIAL, ROOT, Catalogue, DataError, load, parse_literal, part, pascal, snake
 
 PROOFS = ROOT / "proofs"
@@ -32,7 +33,7 @@ AGDA_STDLIB = os.environ.get("AGDA_STDLIB", "/usr/share/agda-stdlib")
 NEAR_MISSES = {"except": "nearly", "not-unique": "nearly", "where-defined": "where-defined"}
 
 # In ordinary notation, when Lean has a name of its own for an exception.
-NAMES = {"Set.univ": "X"}
+NAMES = {"Set.univ": "X", "Odbas.SymmetricInterval.diagonal": "√(1/2)"}
 
 # A proof that rests on any other axiom (sorry, admit, native_decide…) does not count.
 AXIOMS = {
@@ -261,7 +262,22 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 				exception = re.sub(r"^⟨(.+?), .*⟩$", r"\1", found["exception"] or "")
 				found["detail"] = f"except {NAMES.get(exception, exception)}" if sort == "except" else "not unique" if sort == "not-unique" else None
 			proofs.append(found)
-	return {"proofs": proofs, "rules": proved_rules, "definitions": operations}
+	return {"proofs": proofs, "rules": proved_rules, "definitions": operations,
+		"elements": [] if errors else lean_elements(catalogue, head, scratch, proofs, proved_rules, errors)}
+
+
+def lean_elements(catalogue: Catalogue, head: str, scratch: Path, proofs: list[dict], rules: list[dict], errors: list[str]) -> list[dict]:
+	"""What the only element is, wherever it can be seen in a proof that there is exactly one."""
+	terms = elements.Terms(catalogue, proofs, rules)
+	lines = [head]
+	for fact in terms.facts():
+		parameters = catalogue.lean_parameters(fact[0])
+		if term := terms.of(fact):
+			question = lean_question(catalogue, *fact).split(" fails ")[0]
+			lines.append(f'#odbas_element "{fact[0]}" "{fact[1]}" : {question} := {f"fun {parameters} => " if parameters else ""}{term}')
+	scratch.write_text("\n".join(lines) + "\n", encoding="utf-8")
+	return [found | {"element": elements.ordinary(catalogue, found["algebra"], found["element"]), "lean": found["element"]}
+		for found in lean_output(scratch, errors) if found["element"]]
 
 
 def lean_output(scratch: Path, errors: list[str]) -> list[dict]:

@@ -468,6 +468,13 @@ theorem associative_and_commutative_and_regular_imp_uniquely_regular :
     _ = op (op x (op (op a y) a)) x := by ac_rfl
     _ = op (op x a) x := by rw [h1]
 
+theorem associative_and_commutative_and_idempotent_imp_uniquely_regular :
+    Associative op → Commutative op → Idempotent op → UniquelyRegular op := by
+  intro h c i a
+  have a_a : op (op a a) a = a := by rw [i, i]
+  have ⟨_, _, u⟩ := associative_and_commutative_and_regular_imp_uniquely_regular op h c (idempotent_imp_regular op i) a
+  exact ⟨a, ⟨a_a, a_a⟩, fun y hy => (u y hy).trans (u a ⟨a_a, a_a⟩).symm⟩
+
 theorem central_and_left_unital_imp_unar :
     Central op → LeftUnital op → Unar op := by
   intro h ⟨e, n, _⟩

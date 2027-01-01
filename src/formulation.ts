@@ -3,7 +3,10 @@
 // This says them about one algebra.
 
 /** `own` marks what was filled in, so that the page can tell the ⇒ of (𝔹, ⇒) from "implies". */
-export interface Part { text: string; own: boolean }
+export interface Part {
+	text: string;
+	own: boolean;
+}
 
 export function formulate(definition: string, structure: string, operations: string[], signs = operations.length === 2 ? ["⊕", "⊗"] : ["○"]): Part[] {
 	const parts: Part[] = [];
@@ -36,7 +39,7 @@ export function formulate(definition: string, structure: string, operations: str
 	const apply = (argument: string) => {
 		// "sgn" is applied as sgn(a); "−…", "…!" and "|…|" show where the argument goes
 		const [before, after] = first.includes("…") ? first.split("…") : [`${first}(`, ")"];
-		const enclosed = before !== "" && after !== "";
+		const enclosed = /[(|⌊⌈{]$/.test(before) && /^[)|⌋⌉}]/.test(after); // |a + b|, but 2(a + b)² − 1
 		const inner = !enclosed && !/^[\p{L}\p{N}′']+$/u.test(argument); // −(a + b), (−a)!
 		const outer = /^[+−]$/.test(before) && /[+−×·]\s*$/.test(parts.at(-1)?.text ?? ""); // −a + (−b)
 		if (outer) add("(", false);

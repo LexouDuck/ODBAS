@@ -86,10 +86,10 @@ function Product({ name }: { name: string }) {
 
 /** The ways that two sets can be with regard to each other. Being empty is left out. */
 const POSITIONS = [
-	{ name: "a is a part of b", a: { cx: 40, cy: 44, r: 16 }, b: { cx: 48, cy: 44, r: 34 }, labels: [[40, 49], [68, 34]] },
-	{ name: "a and b are the same", a: { cx: 48, cy: 44, r: 30 }, b: { cx: 48, cy: 44, r: 34 }, labels: [[40, 49], [56, 49]] },
-	{ name: "b is a part of a", a: { cx: 48, cy: 44, r: 34 }, b: { cx: 40, cy: 44, r: 16 }, labels: [[68, 34], [40, 49]] },
-	{ name: "a and b overlap", a: { cx: 36, cy: 44, r: 26 }, b: { cx: 62, cy: 44, r: 26 }, labels: [[24, 49], [74, 49]] },
+	{ name: "a is a part of b",               a: { cx: 40, cy: 44, r: 16 }, b: { cx: 48, cy: 44, r: 34 }, labels: [[40, 49], [68, 34]] },
+	{ name: "a and b are the same",           a: { cx: 48, cy: 44, r: 30 }, b: { cx: 48, cy: 44, r: 34 }, labels: [[40, 49], [56, 49]] },
+	{ name: "b is a part of a",               a: { cx: 48, cy: 44, r: 34 }, b: { cx: 40, cy: 44, r: 16 }, labels: [[68, 34], [40, 49]] },
+	{ name: "a and b overlap",                a: { cx: 36, cy: 44, r: 26 }, b: { cx: 62, cy: 44, r: 26 }, labels: [[24, 49], [74, 49]] },
 	{ name: "a and b have nothing in common", a: { cx: 24, cy: 44, r: 21 }, b: { cx: 72, cy: 44, r: 21 }, labels: [[24, 49], [72, 49]] },
 ];
 const RELATIONS: Record<string, boolean[]> = {

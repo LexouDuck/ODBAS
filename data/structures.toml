@@ -28,6 +28,40 @@ cardinality = "1"
 cardinality_class = "finite"
 wikipedia = "Singleton (mathematics)"
 
+[set]
+symbol = "Set"
+name = "Sets"
+notations = ["𝔻", "V"]
+description = "All sets together. They are too many to form a set themselves (that is Russell's paradox), so this is a proper class."
+kind = "class"
+cardinality_class = "proper-class"
+wikipedia = "Class (set theory)"
+lean_imports = ["Mathlib.SetTheory.ZFC.Basic"]
+
+[powerset]
+symbol = "𝒫(X)"
+name = "Subsets of a set"
+aliases = ["Power set"]
+kind = "set"
+description = "All the subsets of a set X, from the empty one to X itself. With ∪, ∩ and the complement, it is the model of all Boolean algebras: a finite one is always the subsets of some set. With one element in X, there are two subsets, and they behave as false and true."
+cardinality = "2^{|X|}"
+parameters = ["set X"]
+lean_parameters = "(X : Type)"
+lean_imports = ["Mathlib.Data.Set.SymmDiff"]
+wikipedia = "Power set"
+
+[partition]
+symbol = "Part(X)"
+name = "Partitions of a set"
+aliases = ["Equivalence relations", "Partition lattice"]
+kind = "set"
+description = "The ways to split a set X into parts, or, what is the same, the equivalence relations on X: two elements are equivalent when they are in the same part. a ≤ b means that each part of a is inside a part of b. Below all is the partition where every element is alone, and above all the one where they are all together. Every finite lattice is found inside one of these."
+cardinality = "the Bell number of |X|: 1, 1, 2, 5, 15, 52…"
+parameters = ["set X"]
+wikipedia = "Partition of a set"
+lean_parameters = "(X : Type)"
+lean_imports = ["Mathlib.Order.Setoid.Basic"]
+
 [bool]
 symbol = "𝔹"
 name = "Booleans"
@@ -61,28 +95,6 @@ cardinality_class = "finite"
 elements = ["0", "1", "2"]
 lean_elements = "Odbas.Trit."
 wikipedia = "Ternary numeral system"
-
-[set]
-symbol = "Set"
-name = "Sets"
-notations = ["𝔻", "V"]
-description = "All sets together. They are too many to form a set themselves (that is Russell's paradox), so this is a proper class."
-kind = "class"
-cardinality_class = "proper-class"
-wikipedia = "Class (set theory)"
-lean_imports = ["Mathlib.SetTheory.ZFC.Basic"]
-
-[powerset]
-symbol = "𝒫(X)"
-name = "Subsets of a set"
-aliases = ["Power set"]
-kind = "set"
-description = "All the subsets of a set X, from the empty one to X itself. With ∪, ∩ and the complement, it is the model of all Boolean algebras: a finite one is always the subsets of some set. With one element in X, there are two subsets, and they behave as false and true."
-cardinality = "2^{|X|}"
-parameters = ["set X"]
-lean_parameters = "(X : Type)"
-lean_imports = ["Mathlib.Data.Set.SymmDiff"]
-wikipedia = "Power set"
 
 [relation]
 symbol = "R"
@@ -212,7 +224,7 @@ lean_imports = ["Odbas.Octonions"]
 symbol = "[0;1]"
 name = "Unit interval"
 kind = "set"
-description = "The real numbers from 0 to 1, both included: probabilities, for instance. Closed for ×, but not for +."
+description = "The real numbers from 0 to 1, both included: probabilities, or degrees of truth from false to true. Closed for ×, but not for +."
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 wikipedia = "Unit interval"
@@ -221,7 +233,16 @@ wikipedia = "Unit interval"
 symbol = "[-1;1]"
 name = "Interval [-1;1]"
 kind = "set"
-description = "The real numbers from −1 to 1, both included: the values of sine and cosine. Closed for ×, but not for +."
+description = "The real numbers from −1 to 1, both included: the values of sine and cosine, correlations, or speeds compared to that of light. Closed for ×, but not for +."
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Interval (mathematics)"
+
+[interval-11-open]
+symbol = "]-1;1["
+name = "Open interval ]-1;1["
+kind = "set"
+description = "The real numbers between −1 and 1, both left out: the speeds of all that has a mass, compared to that of light. They are a group for the addition of speeds, the same as (ℝ, +) through tanh. Closed for ×, but 1 is not one of them."
 cardinality = "2^{ℵ₀}"
 cardinality_class = "continuum"
 wikipedia = "Interval (mathematics)"
@@ -738,15 +759,3 @@ parameters = ["n ≥ 1"]
 wikipedia = "Divisor"
 lean_parameters = "(n : ℕ) [NeZero n]"
 lean_imports = ["Odbas.Divisors"]
-
-[partition]
-symbol = "Part(X)"
-name = "Partitions of a set"
-aliases = ["Equivalence relations", "Partition lattice"]
-kind = "set"
-description = "The ways to split a set X into parts, or, what is the same, the equivalence relations on X: two elements are equivalent when they are in the same part. a ≤ b means that each part of a is inside a part of b. Below all is the partition where every element is alone, and above all the one where they are all together. Every finite lattice is found inside one of these."
-cardinality = "the Bell number of |X|: 1, 1, 2, 5, 15, 52…"
-parameters = ["set X"]
-wikipedia = "Partition of a set"
-lean_parameters = "(X : Type)"
-lean_imports = ["Mathlib.Order.Setoid.Basic"]

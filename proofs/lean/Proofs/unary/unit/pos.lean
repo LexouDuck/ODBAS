@@ -22,6 +22,7 @@ theorem constant : Constant (id : Unit → Unit) := by decide
 
 theorem continuous : Unary.Continuous (id : Unit → Unit) := continuous_of_discreteTopology
 
--- Not proved here, though the rules may settle it: increasing, strictly-increasing, decreasing, strictly-decreasing
+theorem decreasing : Decreasing (id : Unit → Unit) := fun _ _ _ => le_rfl
+theorem strictly_decreasing : StrictlyDecreasing (id : Unit → Unit) := fun _ _ h => absurd h (lt_irrefl _)
 
 end unary.unit.pos

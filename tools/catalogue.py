@@ -23,7 +23,7 @@ KINDS = {
 }
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 # the Lean definitions for operations that are not defined everywhere
-PARTIAL = {"Unary": "PartialUnary", "Binary": "Partial"}
+PARTIAL = {"Unary": "PartialUnary", "Binary": "Partial", "Nary": "PartialNary"}
 
 
 class DataError(Exception):

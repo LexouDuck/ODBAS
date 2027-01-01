@@ -47,7 +47,7 @@ const STATE = {
 };
 
 function Source({ id, language }: Proof) {
-	const rows = useQuery<{ source: string }>("SELECT source FROM proof_source WHERE proof_id = ?", [id]);
+	const rows = useQuery<{ source: string }>("SELECT source FROM proof_source WHERE proof_id = ?", [id], "all");
 	return rows ? <Code source={rows[0]?.source ?? ""} language={language} /> : <Loading />;
 }
 
@@ -71,15 +71,15 @@ function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) 
 
 export function AssertionPage({ algebra, property }: { algebra: string; property: string }) {
 	const kind = algebra.split("/")[0] as Kind;
-	const heads = useQuery<Head>(
-		`SELECT a.id AS algebra_id, p.id AS property_id, a.symbol, a.kind, p.name, ${ALIASES}, p.definition, p.variables, p.context, p.note, s.symbol AS structure, a.parameters,
+	const heads = useQuery<Head>(`
+		SELECT a.id AS algebra_id, p.id AS property_id, a.symbol, a.kind, p.name, ${ALIASES}, p.definition, p.variables, p.context, p.note, s.symbol AS structure, a.parameters,
 			x.status, x.evidence, x.detail,
 			EXISTS (SELECT 1 FROM assertion y JOIN property c ON c.id = y.property_id AND c.kind = a.kind AND c.kind IN ('unary', 'binary') AND c.slug = 'closed' WHERE y.algebra_id = a.id AND y.status IN ('fails', 'nearly')) AS partial
-		 FROM algebra a JOIN structure s ON s.id = a.structure_id JOIN property p ON p.kind = ? AND p.slug = ? LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
-		 WHERE a.slug = ?`, [kind, property, algebra]);
-	const operations = useQuery<{ symbol: string }>(
-		`SELECT o.symbol FROM algebra a JOIN algebra_operation ao ON ao.algebra_id = a.id JOIN operation o ON o.id = ao.operation_id
-		 WHERE a.slug = ? ORDER BY ao.position`, [algebra]);
+		FROM algebra a JOIN structure s ON s.id = a.structure_id JOIN property p ON p.kind = ? AND p.slug = ? LEFT JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id
+		WHERE a.slug = ?`, [kind, property, algebra]);
+	const operations = useQuery<{ symbol: string }>(`
+		SELECT o.symbol FROM algebra a JOIN algebra_operation ao ON ao.algebra_id = a.id JOIN operation o ON o.id = ao.operation_id
+		WHERE a.slug = ? ORDER BY ao.position`, [algebra]);
 	if (!heads || !operations) return <main><Loading /></main>;
 	if (!heads[0]) return <Missing what={`property “${property}” for “${algebra}”`} />;
 	return <Answer key={`${algebra}/${property}`} head={heads[0]} operations={operations.map((o) => o.symbol)} algebra={algebra} property={property} />;
@@ -87,20 +87,20 @@ export function AssertionPage({ algebra, property }: { algebra: string; property
 
 function Answer({ head, operations, algebra, property }: { head: Head; operations: string[]; algebra: string; property: string }) {
 	const key = [head.algebra_id, head.property_id];
-	const proofs = useQuery<Proof>(
-		`SELECT id, language, state, verdict, path, line, end_line, axioms, updated FROM proof WHERE algebra_id = ? AND property_id = ?
-		 ORDER BY CASE state WHEN 'checked' THEN 1 WHEN 'incomplete' THEN 2 ELSE 3 END, verdict IN ('nearly', 'where-defined') DESC, language = 'lean' DESC, id`, key);
-	const rules = useQuery<{ kind: Kind; text: string; origin: string; path: string | null; line: number | null }>(
-		"SELECT r.kind, r.text, r.origin, r.path, r.line FROM derivation d JOIN rule r ON r.id = d.rule_id WHERE d.algebra_id = ? AND d.property_id = ?", key);
-	const premises = useQuery<Premise>(
-		`SELECT a.slug AS algebra, a.symbol, p.slug, p.name, x.status, x.detail FROM derivation_premise d
-		 JOIN algebra a ON a.id = d.premise_algebra_id JOIN property p ON p.id = d.premise_property_id
-		 JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id WHERE d.algebra_id = ? AND d.property_id = ?`, key);
+	const proofs = useQuery<Proof>(`
+		SELECT id, language, state, verdict, path, line, end_line, axioms, updated FROM proof WHERE algebra_id = ? AND property_id = ?
+		ORDER BY CASE state WHEN 'checked' THEN 1 WHEN 'incomplete' THEN 2 ELSE 3 END, verdict IN ('nearly', 'where-defined') DESC, language = 'lean' DESC, id`, key, "all");
+	const rules = useQuery<{ kind: Kind; text: string; origin: string; path: string | null; line: number | null }>(`
+		SELECT r.kind, r.text, r.origin, r.path, r.line FROM derivation d JOIN rule r ON r.id = d.rule_id WHERE d.algebra_id = ? AND d.property_id = ?`, key, "all");
+	const premises = useQuery<Premise>(`
+		SELECT a.slug AS algebra, a.symbol, p.slug, p.name, x.status, x.detail FROM derivation_premise d
+		JOIN algebra a ON a.id = d.premise_algebra_id JOIN property p ON p.id = d.premise_property_id
+		JOIN assertion x ON x.algebra_id = a.id AND x.property_id = p.id WHERE d.algebra_id = ? AND d.property_id = ?`, key, "all");
 	return (
 		<main>
 			<div className="title">
 				<h1><AlgebraLink slug={algebra} symbol={head.symbol} /> <PropertyLink kind={head.kind} slug={property} name={head.name} /></h1>
-				{head.aliases && <p className="hint">Other names: {head.aliases}</p>}
+				{head.aliases && <p><span className="hint">Other names: </span>{head.aliases}</p>}
 				<p className="answer">
 					<Mark status={head.status} />
 					{head.status ? <strong>{STATUS[head.status].name}</strong> : <strong>Not proved yet</strong>}
@@ -111,13 +111,13 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 				)}
 				{head.status === "not-applicable" && <p>It is about something that <Sym>{head.structure}</Sym> does not have.</p>}
 				{(head.status === "where-defined" || head.status === "nearly" || head.status === "open") && <p>{STATUS[head.status].meaning}</p>}
-				{head.evidence && <p>{EVIDENCE[head.evidence].meaning}</p>}
+				{head.evidence && <p className="hint">{EVIDENCE[head.evidence].meaning}</p>}
 			</div>
 			{head.definition && (
 				<Definition {...head} definition={head.definition} operations={operations}
 					link={(k, slug) => k === head.kind ? algebraHref(algebra, slug) : href(`property/${k}/${slug}`)} />
 			)}
-			{head.partial > 0 && property !== "closed" && <PartialOperation symbol={operations[0]} kind={head.kind} />}
+			{head.partial > 0 && property !== "closed" && <PartialOperation symbol={operations[0]} />}
 			{rules?.map((r) => (
 				<section key={r.text}>
 					<h2>Why</h2>
