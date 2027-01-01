@@ -69,7 +69,7 @@ export function Wikipedia({ title }: { title: string | null }) {
 }
 
 /** For ÷, √, or − on ℕ. What Odbas/Partial.lean and Odbas/PartialUnary.lean say, in words. */
-export function PartialOperation({ symbol, kind }: { symbol: string; kind: Kind }) {
+export function PartialOperation({ symbol }: { symbol: string }) {
 	return <p>⚠️ <Sym>{symbol}</Sym> is not defined everywhere.</p>;
 }
 

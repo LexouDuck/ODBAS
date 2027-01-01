@@ -126,7 +126,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 				<Landscape kind={head.kind} structure={head.structure} operation={operations[0].slug} symbol={operations[0].symbol} />
 				<Venn kind={head.kind} structure={head.structure} operations={operations} />
 				{rows.some((r) => r.slug === "closed" && (r.status === "fails" || r.status === "nearly")) && (
-					<PartialOperation symbol={operations[0].symbol} kind={head.kind} />
+					<PartialOperation symbol={operations[0].symbol} />
 				)}
 				{head.note && <p>{indices(head.note)}</p>}
 				<p className="links">{operations.map((o) => <Wikipedia key={o.symbol} title={o.wikipedia} />)}</p>
