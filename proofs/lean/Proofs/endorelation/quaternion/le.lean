@@ -11,113 +11,113 @@ private theorem le (a b : Quaternion ℝ) : RealStep.le a b ↔ RealStep.lt a b 
 
 theorem universal :
     ¬ Endorelation.Universal (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.not_universal le o.toOpen
+  Relations.Pair.Weak.not_universal le o.toPair
 
 theorem empty : ¬ Endorelation.Empty (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.not_empty le o.toOpen
+  Relations.Strict.Weak.not_empty le o.toStrict
 
 theorem identity :
     ¬ Endorelation.Identity (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.not_identity le o.toOpen
+  Relations.Pair.Weak.not_identity le o.toPair
 
 theorem anti_identity :
     ¬ Endorelation.AntiIdentity (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.not_anti_identity le o.toOpen
+  Relations.Strict.Weak.not_anti_identity le o.toStrict
 
 theorem reflexive :
     Endorelation.Reflexive (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.reflexive le o.toOpen
+  Relations.Strict.Weak.reflexive le o.toStrict
 
 theorem anti_reflexive :
     ¬ Endorelation.AntiReflexive (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.not_anti_reflexive le o.toOpen
+  Relations.Strict.Weak.not_anti_reflexive le o.toStrict
 
 theorem coreflexive :
     ¬ Endorelation.Coreflexive (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.not_coreflexive le o.toOpen
+  Relations.Pair.Weak.not_coreflexive le o.toPair
 
 theorem anti_coreflexive :
     ¬ Endorelation.AntiCoreflexive (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.not_anti_coreflexive le o.toOpen
+  Relations.Strict.Weak.not_anti_coreflexive le o.toStrict
 
 theorem left_quasi_reflexive :
     Endorelation.LeftQuasiReflexive (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.left_quasi_reflexive le o.toOpen
+  Relations.Strict.Weak.left_quasi_reflexive le o.toStrict
 
 theorem right_quasi_reflexive :
     Endorelation.RightQuasiReflexive (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.right_quasi_reflexive le o.toOpen
+  Relations.Strict.Weak.right_quasi_reflexive le o.toStrict
 
 theorem symmetric :
     ¬ Endorelation.Symmetric (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.not_symmetric le o.toOpen
+  Relations.Pair.Weak.not_symmetric le o.toPair
 
 theorem asymmetric :
     ¬ Endorelation.Asymmetric (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.not_asymmetric le o.toOpen
+  Relations.Strict.Weak.not_asymmetric le o.toStrict
 
 theorem anti_symmetric :
     Endorelation.AntiSymmetric (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.anti_symmetric le o.toOpen
+  Relations.Strict.Weak.anti_symmetric le o.toStrict
 
 theorem anti_asymmetric :
     ¬ Endorelation.AntiAsymmetric (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.not_anti_asymmetric le o.toOpen
+  Relations.Strict.Weak.not_anti_asymmetric le o.toStrict
 
 theorem transitive :
     Endorelation.Transitive (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.transitive le o.toOpen
+  Relations.Strict.Weak.transitive le o.toStrict
 
 theorem anti_transitive :
     ¬ Endorelation.AntiTransitive (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.not_anti_transitive le o.toOpen
+  Relations.Strict.Weak.not_anti_transitive le o.toStrict
 
 theorem quasi_transitive :
     Endorelation.QuasiTransitive (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.quasi_transitive le o.toOpen
+  Relations.Strict.Weak.quasi_transitive le o.toStrict
 
 theorem well_founded :
     ¬ Endorelation.WellFounded (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.not_well_founded le o.toOpen
+  Relations.Strict.Weak.not_well_founded le o.toStrict
 
 theorem left_total :
     Endorelation.LeftTotal (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.left_total le o.toOpen
+  Relations.Strict.Weak.left_total le o.toStrict
 
 theorem right_total :
     Endorelation.RightTotal (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.right_total le o.toOpen
+  Relations.Strict.Weak.right_total le o.toStrict
 
 theorem left_unique :
     ¬ Endorelation.LeftUnique (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.not_left_unique le o.toOpen
+  Relations.Pair.Weak.not_left_unique le o.toPair
 
 theorem right_unique :
     ¬ Endorelation.RightUnique (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.not_right_unique le o.toOpen
+  Relations.Pair.Weak.not_right_unique le o.toPair
 
 theorem left_euclidean :
     ¬ Endorelation.LeftEuclidean (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.not_left_euclidean le o.toOpen
+  Relations.Pair.Weak.not_left_euclidean le o.toPair
 
 theorem right_euclidean :
     ¬ Endorelation.RightEuclidean (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.not_right_euclidean le o.toOpen
+  Relations.Pair.Weak.not_right_euclidean le o.toPair
 
 theorem difunctional :
     ¬ Endorelation.Difunctional (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.not_difunctional le o.toOpen
+  Relations.Pair.Weak.not_difunctional le o.toPair
 
 theorem dense : Endorelation.Dense (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.dense le o.toOpen
+  Relations.Strict.Weak.dense le o.toStrict
 
 theorem incomparable :
     ¬ Endorelation.Incomparable (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.not_incomparable le o.toOpen
+  Relations.Strict.Weak.not_incomparable le o.toStrict
 
 theorem trichotomous :
     ¬ Endorelation.Trichotomous (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
-  Relations.Open.Weak.not_trichotomous le o.toOpen
+  Relations.Strict.Weak.not_trichotomous le o.toStrict
 
 theorem has_increasing_pair :
     ¬ Endorelation.HasIncreasingPair (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
