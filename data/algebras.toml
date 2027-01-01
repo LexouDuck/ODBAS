@@ -18,7 +18,8 @@
 #   partial = true     `lean` is then a function that takes a, b and c, and says that a ○ b is
 #                      defined and equal to c. Its properties are those of Odbas/Partial.lean.
 #                      For a function, it takes a and b, and says that f(a) is defined and equal
-#                      to b: see Odbas/PartialUnary.lean.
+#                      to b: see Odbas/PartialUnary.lean. For an operation on any number of
+#                      elements, it takes a list and its result: see Odbas/PartialNary.lean.
 
 ["endorelation/empty/empty"]
 lean = "Odbas.Empty.rel"

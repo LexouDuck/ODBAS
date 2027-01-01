@@ -1,6 +1,7 @@
 import Odbas.Endorelation
 import Odbas.OperationOrder
 import Odbas.Partial
+import Odbas.PartialNary
 import Odbas.PartialUnary
 
 /-! What can still be said of a property that does not hold.
@@ -310,6 +311,15 @@ abbrev RightZero : Prop := ∀ a b v, op a b v → v = b
 abbrev Central : Prop := ∀ a b c x y v, op a b x → op b c y → op x y v → v = b
 
 end Partial.WhereDefined
+
+namespace PartialNary.WhereDefined
+variable {S : Type u} (op : List S → S → Prop)
+
+/-- Something must be defined with the absorbing element. -/
+abbrev Absorbant : Prop := ∃ z, (∃ l v, z ∈ l ∧ op l v) ∧ ∀ l v, z ∈ l → op l v → v = z
+abbrev Idempotent : Prop := ∀ a n v, op (List.replicate (n + 1) a) v → v = a
+
+end PartialNary.WhereDefined
 
 namespace PartialUnary.WhereDefined
 variable {S : Type u} (f : S → S → Prop)

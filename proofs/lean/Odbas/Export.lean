@@ -89,6 +89,7 @@ def OperationOrder (_ : S → S → S) (_ : S → S → Prop) := ()
 def PairOrder (_ _ : S → S → S) (_ : S → S → Prop) := ()
 def Partial (_ : S → S → S → Prop) := ()
 def PartialUnary (_ : S → S → Prop) := ()
+def PartialNary (_ : List S → S → Prop) := ()
 end
 
 /-- A name to look up, and which of its fields are of interest when it is an instance. -/
