@@ -3574,6 +3574,18 @@ lean = "((· ∣ ·) : ZMod p → ZMod p → Prop)"
 ["endorelation/fp/not-dvd"]
 lean = "(fun a b => ¬ a ∣ b : ZMod p → ZMod p → Prop)"
 
+["endorelation/zmod/dvd"]
+lean = "((· ∣ ·) : ZMod n → ZMod n → Prop)"
+
+["endorelation/zmod/not-dvd"]
+lean = "(fun a b => ¬ a ∣ b : ZMod n → ZMod n → Prop)"
+
+["endorelation/nat/not-dvd"]
+lean = "(fun a b => ¬ a ∣ b : Nat → Nat → Prop)"
+
+["endorelation/int/not-dvd"]
+lean = "(fun a b => ¬ a ∣ b : Int → Int → Prop)"
+
 ["endorelation/rat/dvd"]
 lean = "((· ∣ ·) : ℚ → ℚ → Prop)"
 
@@ -3727,14 +3739,6 @@ lean = "(List.prod : List (Padic p) → Padic p)"
 ["binary/padic-rat/pow"]
 
 ["binary/padic-rat/root"]
-
-["endorelation/zmod/dvd"]
-
-["endorelation/zmod/not-dvd"]
-
-["endorelation/nat/not-dvd"]
-
-["endorelation/int/not-dvd"]
 
 ["nary/empty/empty"]
 

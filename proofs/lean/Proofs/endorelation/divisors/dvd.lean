@@ -37,6 +37,14 @@ theorem has_increasing_pair :
     ∀ (n : ℕ) [NeZero n], Endorelation.HasIncreasingPair (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
   fun _ _ => Bounded.Order.hasIncreasingPair
 
+/-- 1 is the only divisor of 1. -/
+private theorem single (a b : Divisors 1) : a = b :=
+  Subtype.ext ((Nat.dvd_one.mp a.2).trans (Nat.dvd_one.mp b.2).symm)
+
+theorem many_to_many :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.ManyToMany (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun h => (h 1).1 fun a _ c _ _ => single a c
+
 theorem set_like :
     ∀ (n : ℕ) [NeZero n], Endorelation.SetLike (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
   fun _ _ => Endorelation.setLike _

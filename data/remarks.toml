@@ -952,6 +952,18 @@ has-greatest = "0"
 has-least = "1"
 has-greatest = "0"
 
+["endorelation/zmod/dvd"]
+has-least = "1"
+has-greatest = "0"
+
+["endorelation/nat/dvd"]
+has-least = "1"
+has-greatest = "0"
+
+["endorelation/int/dvd"]
+has-least = "1"
+has-greatest = "0"
+
 ["endorelation/rat/dvd"]
 has-least = "1"
 has-greatest = "0"
