@@ -140,4 +140,8 @@ theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Odbas.thomae :
     (Thomae.zero)
     (Thomae.sqrt) (by norm_num))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Odbas.thomae :=
+  FarAway.total_o (FarAway.periodic_real_slant (p := 1) one_pos (fun a x => by simp only [PartialUnary.graph, Thomae.turn])
+    (Thomae.zero))
+
 end unary.real.thomae

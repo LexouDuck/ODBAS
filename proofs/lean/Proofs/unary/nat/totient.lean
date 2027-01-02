@@ -110,4 +110,13 @@ theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Nat.totient :=
     (FarAway.up fun n => by have := (primes n).choose_spec.1; push_cast; omega) (fun n => Nat.totient_prime (primes n).choose_spec.2)
     fun n => by rw [Real.norm_natCast]; have := (primes n).choose_spec.1; exact_mod_cast (by omega : n ≤ _ - 1)))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Nat.totient :=
+  FarAway.total_o <| FarAway.not_oblique_nat <|
+  FarAway.slopes_on FarAway.nat FarAway.nat_top 1 (1 / 2) (by norm_num) 1 (fun n => (primes n).choose) (fun n => (primes n).choose - 1)
+    (fun n => 2 ^ (n + 1)) (fun n => 2 ^ n)
+    (FarAway.up fun n => by have := (primes n).choose_spec.1; push_cast; omega)
+    (FarAway.up fun n => by exact_mod_cast n.le_succ.trans Nat.lt_two_pow_self.le)
+    (fun n => Nat.totient_prime (primes n).choose_spec.2) (fun n => by show Nat.totient _ = _; rw [Nat.totient_prime_pow_succ Nat.prime_two]; simp)
+    (fun n => by rw [Nat.cast_sub (primes n).choose_spec.2.one_le]; simp) fun n => by push_cast; rw [pow_succ]; ring_nf; simp
+
 end unary.nat.totient

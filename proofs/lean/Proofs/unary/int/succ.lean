@@ -64,6 +64,9 @@ theorem isometry : Unary.Isometry ((· + 1) : Int → Int) :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic ((· + 1) : Int → Int) :=
   FarAway.discrete_total
 
+theorem obliquely_asymptotic : Unary.ObliquelyAsymptotic ((· + 1) : Int → Int) :=
+  FarAway.line 1 1 (by decide) (Set.mem_insert _ _) (.of_forall fun a => by simp)
+
 theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic ((· + 1) : Int → Int) :=
   FarAway.total_h (FarAway.not_horizontal_int
     (FarAway.flees_on FarAway.int (fun n => n) (fun n => n + 1) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by

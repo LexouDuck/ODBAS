@@ -114,4 +114,8 @@ theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun a => 2 ^ 
     (Complex.cpow_zero _)
     (FarAway.exp2_one) (by norm_num))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun a => 2 ^ a : ℂ → ℂ) :=
+  FarAway.total_o (FarAway.periodic_complex_slant (p := 2 * Real.pi * Complex.I / Complex.log 2) FarAway.exp2_period (fun a x => by simp only [PartialUnary.graph, FarAway.exp2_turn])
+    (Complex.cpow_zero _))
+
 end unary.complex.exp2

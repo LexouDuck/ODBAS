@@ -91,6 +91,9 @@ theorem lipschitz : Unary.Lipschitz (fun x : ℝ => |x|) :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun x : ℝ => |x|) :=
   FarAway.continuous (by fun_prop)
 
+theorem obliquely_asymptotic : Unary.ObliquelyAsymptotic (fun x : ℝ => |x|) :=
+  FarAway.line 1 0 one_ne_zero (Set.mem_insert _ _) ((Filter.eventually_ge_atTop 0).mono fun a h => by simp [abs_of_nonneg h])
+
 theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun x : ℝ => |x|) :=
   FarAway.total_h (FarAway.not_horizontal_real
     (FarAway.flees_on FarAway.self (fun n => n) (fun n => n) (FarAway.up fun n => le_rfl) (fun n => abs_of_nonneg n.cast_nonneg) fun n => by simp)

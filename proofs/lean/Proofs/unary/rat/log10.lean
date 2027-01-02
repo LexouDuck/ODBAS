@@ -185,4 +185,8 @@ theorem horizontally_asymptotic :
     ¬ PartialUnary.HorizontallyAsymptotic (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
   FarAway.log_climbs (q := 10) (by norm_num) (by norm_num)
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  FarAway.log_slant (q := 10) (by norm_num) (by norm_num)
+
 end unary.rat.log10

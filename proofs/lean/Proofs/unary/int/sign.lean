@@ -70,4 +70,10 @@ theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Int.sign :=
 theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic Int.sign :=
   FarAway.settled 1 (Set.mem_insert _ _) ((Filter.eventually_gt_atTop 0).mono fun a h => Int.sign_eq_one_of_pos h)
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Int.sign :=
+  FarAway.total_o <|
+  have h a x (e : Int.sign a = x) : ‖(x : ℝ)‖ ≤ 1 := by
+    rw [← e]; rcases Int.sign_trichotomy a with h | h | h <;> rw [h] <;> norm_num
+  FarAway.not_oblique_int (FarAway.bounded_slant FarAway.int FarAway.int_top 1 h) (FarAway.bounded_slant FarAway.int FarAway.int_bot 1 h)
+
 end unary.int.sign

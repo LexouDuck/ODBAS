@@ -99,6 +99,10 @@ theorem lipschitz : Unary.Lipschitz Real.arctan :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.arctan :=
   FarAway.continuous Real.continuous_arctan
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Real.arctan :=
+  FarAway.total_o (FarAway.bounded_real (Real.pi) fun a x e => by
+  rw [← (show Real.arctan a = x from e)]; exact abs_le.mpr ⟨by linarith [Real.neg_pi_div_two_lt_arctan a, Real.pi_pos], by linarith [Real.arctan_lt_pi_div_two a, Real.pi_pos]⟩)
+
 theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic Real.arctan :=
   FarAway.horizontal (Real.tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds)
 

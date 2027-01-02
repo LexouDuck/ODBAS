@@ -140,4 +140,8 @@ theorem horizontally_asymptotic :
     PartialUnary.HorizontallyAsymptotic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℂ → ℂ → Prop) :=
   ⟨0, _, rfl, FarAway.tends_part (FarAway.leaves 0) Filter.tendsto_inv₀_cobounded⟩
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℂ → ℂ → Prop) :=
+  FarAway.not_oblique_complex (FarAway.slow_on FarAway.self FarAway.complex_far (fun n => n + 1) (fun n => (n + 1)⁻¹) (FarAway.away fun n => by rw [FarAway.size]; linarith) (fun n => ⟨Nat.cast_add_one_ne_zero n, rfl⟩) FarAway.inv_small_complex)
+
 end unary.complex.inv

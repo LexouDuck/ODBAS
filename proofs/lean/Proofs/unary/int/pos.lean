@@ -38,6 +38,9 @@ theorem bounded : ¬ Unary.Bounded (id : Int → Int) :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (id : Int → Int) :=
   FarAway.discrete_total
 
+theorem obliquely_asymptotic : Unary.ObliquelyAsymptotic (id : Int → Int) :=
+  FarAway.line 1 0 (by decide) (Set.mem_insert _ _) (.of_forall fun a => by simp)
+
 theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (id : Int → Int) :=
   FarAway.total_h (FarAway.not_horizontal_int
     (FarAway.flees_on FarAway.int (fun n => n) (fun n => n) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast le_rfl)

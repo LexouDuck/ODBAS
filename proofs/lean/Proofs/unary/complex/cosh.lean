@@ -124,4 +124,8 @@ theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Complex.cosh :
     (Complex.cosh_zero)
     (FarAway.cosh_one) (by norm_num))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Complex.cosh :=
+  FarAway.total_o (FarAway.periodic_complex_slant (p := 2 * Real.pi * Complex.I) Complex.two_pi_I_ne_zero (fun a x => by simp only [PartialUnary.graph, FarAway.cosh_turn])
+    (Complex.cosh_zero))
+
 end unary.complex.cosh

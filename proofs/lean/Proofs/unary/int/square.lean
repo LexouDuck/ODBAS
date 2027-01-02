@@ -117,4 +117,9 @@ theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun a => a ^ 
     (FarAway.flees_on FarAway.int (fun n => n) (fun n => n ^ 2) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_up n (k := 2) (by norm_num))
     (FarAway.flees_on FarAway.int (fun n => -n) (fun n => (-n) ^ 2) (FarAway.down fun n => le_rfl) (fun n => rfl) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_up n (k := 2) (by norm_num)))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun a => a ^ 2 : ℤ → ℤ) :=
+  FarAway.total_o (FarAway.not_oblique_int
+    (FarAway.fast_on FarAway.int FarAway.int_top (fun n => n) (fun n => n ^ 2) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_big n (k := 2) (by norm_num))
+    (FarAway.fast_on FarAway.int FarAway.int_bot (fun n => -n) (fun n => (-n) ^ 2) (FarAway.down fun n => le_rfl) (fun n => rfl) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_big n (k := 2) (by norm_num)))
+
 end unary.int.square

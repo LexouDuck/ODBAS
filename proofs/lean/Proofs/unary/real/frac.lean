@@ -77,6 +77,13 @@ theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun x : ℝ => In
   FarAway.bounded 0 1 fun a => by
   rw [dist_zero_right]; rw [Real.norm_eq_abs]; exact abs_le.mpr ⟨by linarith [Int.fract_nonneg a], (Int.fract_lt_one a).le⟩
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun x : ℝ => Int.fract x) :=
+  FarAway.total_o (FarAway.not_oblique_real
+    (FarAway.steps_on (by norm_num : (1 : ℝ) ≠ 0) (Filter.tendsto_atTop_add_const_right _ _ Filter.tendsto_id) (fun n => n) (fun n => 0)
+      (FarAway.up fun n => by linarith) (fun n => Int.fract_natCast n) fun n => Int.fract_eq_iff.mpr ⟨by norm_num, by norm_num, n + 1, by push_cast; ring⟩)
+    (FarAway.steps_on (by norm_num : (1 : ℝ) ≠ 0) (Filter.tendsto_atBot_add_const_right _ _ Filter.tendsto_id) (fun n => -n) (fun n => 0)
+      (FarAway.down fun n => by linarith) (fun n => Int.fract_eq_iff.mpr ⟨by norm_num, by norm_num, -n, by push_cast; ring⟩) fun n => Int.fract_eq_iff.mpr ⟨by norm_num, by norm_num, -n + 1, by push_cast; ring⟩))
+
 theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun x : ℝ => Int.fract x) :=
   FarAway.total_h (FarAway.not_horizontal_real
     (FarAway.two_on (x := 0) (y := 1 / 2) (by norm_num) (FarAway.up (u := fun n => (n : ℝ)) fun n => le_rfl) (FarAway.up (u := fun n => (n + 1 / 2 : ℝ)) fun n => by linarith)

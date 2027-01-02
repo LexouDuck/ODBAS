@@ -175,4 +175,10 @@ theorem horizontally_asymptotic :
     ¬ PartialUnary.HorizontallyAsymptotic (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) :=
   FarAway.not_horizontal_complex (FarAway.flees_on FarAway.self (fun n => Complex.exp (2 * n : ℝ)) (fun n => (2 * n : ℝ)) (FarAway.away fun n => by rw [← Complex.ofReal_exp, Complex.norm_real]; exact (FarAway.exp_up n).trans (le_abs_self _)) (fun n => ⟨Complex.exp_ne_zero _, by rw [← Complex.ofReal_exp, ← Complex.ofReal_log (Real.exp_pos _).le, Real.log_exp]⟩) fun n => by rw [Complex.norm_real]; exact (FarAway.twice n).trans (le_abs_self _))
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) :=
+  FarAway.not_oblique_complex (FarAway.slow_on FarAway.self FarAway.complex_far (fun n => Complex.exp (2 * n : ℝ)) (fun n => (2 * n : ℝ)) (FarAway.away fun n => by rw [← Complex.ofReal_exp, Complex.norm_real]; exact (FarAway.exp_up n).trans (le_abs_self _)) (fun n => ⟨Complex.exp_ne_zero _, by rw [← Complex.ofReal_exp, ← Complex.ofReal_log (Real.exp_pos _).le, Real.log_exp]⟩) fun n => by
+    rw [← Complex.ofReal_exp, Complex.norm_real, Complex.norm_real, Real.norm_of_nonneg (by positivity : (0 : ℝ) ≤ 2 * n)]
+    exact (FarAway.exp_big n).trans (le_abs_self _))
+
 end unary.complex.ln

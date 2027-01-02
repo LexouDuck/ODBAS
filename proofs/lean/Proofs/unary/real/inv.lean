@@ -176,4 +176,11 @@ theorem vertically_asymptotic :
   ⟨0, _, Set.mem_insert_of_mem _ rfl, _, Set.mem_insert _ _,
     FarAway.tends_part (Filter.Eventually.mono (p := (0 < ·)) self_mem_nhdsWithin fun _ h => ne_of_gt h) tendsto_inv_nhdsGT_zero⟩
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℝ → ℝ → Prop) :=
+  FarAway.not_oblique_real
+    (FarAway.slow_on FarAway.self FarAway.real_top (fun n => n + 1) (fun n => (n + 1)⁻¹) (FarAway.up fun n => by linarith) (fun n => ⟨by positivity, rfl⟩) FarAway.inv_small)
+    (FarAway.slow_on FarAway.self FarAway.real_bot (fun n => -(n + 1)) (fun n => (-(n + 1))⁻¹) (FarAway.down fun n => by linarith) (fun n => ⟨neg_ne_zero.mpr (by positivity), rfl⟩) fun n => by
+      simp only [inv_neg, norm_neg]; exact FarAway.inv_small n)
+
 end unary.real.inv

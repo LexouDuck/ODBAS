@@ -179,4 +179,12 @@ theorem vertically_asymptotic :
   ⟨0, _, Set.mem_insert_of_mem _ rfl, _, Set.mem_insert _ _,
     FarAway.tends_part (Filter.Eventually.mono (p := (0 < ·)) self_mem_nhdsWithin fun _ h => ne_of_gt h) tendsto_inv_nhdsGT_zero⟩
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  FarAway.not_oblique_rat
+    (FarAway.slow_on FarAway.rat FarAway.rat_top (fun n => n + 1) (fun n => (n + 1)⁻¹) (FarAway.up fun n => by linarith) (fun n => ⟨by positivity, rfl⟩) fun n => by
+      simp only [Rat.cast_add, Rat.cast_inv, Rat.cast_natCast, Rat.cast_one]; exact FarAway.inv_small n)
+    (FarAway.slow_on FarAway.rat FarAway.rat_bot (fun n => -(n + 1)) (fun n => (-(n + 1))⁻¹) (FarAway.down fun n => by linarith) (fun n => ⟨neg_ne_zero.mpr (by positivity), rfl⟩) fun n => by
+      simp only [Rat.cast_add, Rat.cast_inv, Rat.cast_neg, inv_neg, norm_neg, Rat.cast_natCast, Rat.cast_one]; exact FarAway.inv_small n)
+
 end unary.rat.inv

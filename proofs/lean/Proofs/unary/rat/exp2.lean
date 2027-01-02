@@ -180,4 +180,8 @@ theorem horizontally_asymptotic :
     PartialUnary.HorizontallyAsymptotic (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
   FarAway.exp2_settles
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  FarAway.exp2_slant
+
 end unary.rat.exp2

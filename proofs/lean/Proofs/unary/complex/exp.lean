@@ -115,4 +115,8 @@ theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Complex.exp :=
     (Complex.exp_zero)
     (Complex.exp_pi_mul_I) (by norm_num))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Complex.exp :=
+  FarAway.total_o (FarAway.periodic_complex_slant (p := 2 * Real.pi * Complex.I) Complex.two_pi_I_ne_zero (fun a x => by simp only [PartialUnary.graph, FarAway.exp_turn])
+    (Complex.exp_zero))
+
 end unary.complex.exp

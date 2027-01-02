@@ -172,4 +172,11 @@ theorem horizontally_asymptotic :
 
 private theorem primes (n : ℕ) : ∃ p, 2 * n + 2 ≤ p ∧ p.Prime := Nat.exists_infinite_primes _
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
+  FarAway.not_oblique_nat (FarAway.slow_on FarAway.nat FarAway.nat_top (fun n => (primes n).choose) (fun _ => 2)
+    (FarAway.up fun n => by have := (primes n).choose_spec.1; push_cast; omega)
+    (fun n => ⟨(primes n).choose_spec.2.ne_zero, by rw [(primes n).choose_spec.2.divisors, Finset.card_pair (primes n).choose_spec.2.ne_one.symm]⟩)
+    fun n => by rw [Real.norm_natCast, Real.norm_natCast]; have := (primes n).choose_spec.1; exact_mod_cast (by omega : n * 2 ≤ _))
+
 end unary.nat.divisor_count

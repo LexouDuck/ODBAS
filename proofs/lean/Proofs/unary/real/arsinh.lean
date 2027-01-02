@@ -113,4 +113,11 @@ theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Real.arsinh :=
     (FarAway.flees_down (fun n => -Real.sinh (4 * n)) (fun n => -(4 * n)) (fun n => neg_le_neg (FarAway.sinh_up n)) (fun n => by rw [PartialUnary.graph, Real.arsinh_neg, Real.arsinh_sinh]) fun n => by
       rw [abs_neg, abs_of_nonneg (by positivity : (0 : ℝ) ≤ 4 * n)]; exact FarAway.four n))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Real.arsinh :=
+  FarAway.total_o (FarAway.not_oblique_real
+    (FarAway.slow_up (fun n => Real.sinh (4 * n)) (fun n => 4 * n) FarAway.sinh_up (fun n => Real.arsinh_sinh _) fun n => by
+      rw [abs_of_nonneg (by positivity : (0 : ℝ) ≤ 4 * n)]; exact FarAway.sinh_big n)
+    (FarAway.slow_down (fun n => -Real.sinh (4 * n)) (fun n => -(4 * n)) (fun n => neg_le_neg (FarAway.sinh_up n)) (fun n => by rw [PartialUnary.graph, Real.arsinh_neg, Real.arsinh_sinh]) fun n => by
+      rw [abs_neg, abs_neg, abs_of_nonneg (by positivity : (0 : ℝ) ≤ 4 * n)]; exact (FarAway.sinh_big n).trans (le_abs_self _)))
+
 end unary.real.arsinh

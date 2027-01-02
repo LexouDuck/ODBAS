@@ -68,4 +68,9 @@ theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun z : ℂ => (�
 theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun z : ℂ => (‖z‖ : ℂ)) :=
   FarAway.total_h (FarAway.not_horizontal_complex (FarAway.flees_on FarAway.self (fun n => n) (fun n => n) (FarAway.away fun n => (Complex.norm_natCast n).ge) (fun n => by simp [PartialUnary.graph]) fun n => by simp))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun z : ℂ => (‖z‖ : ℂ)) :=
+  FarAway.total_o (FarAway.not_oblique_complex (FarAway.slopes_on FarAway.self FarAway.complex_far 1 (-1) (by norm_num) 0 (fun n => n) (fun n => n) (fun n => -n) (fun n => n)
+    (FarAway.away fun n => by simp) (FarAway.away fun n => by simp) (fun n => by simp [PartialUnary.graph]) (fun n => by simp [PartialUnary.graph])
+    (fun n => by simp) fun n => by simp))
+
 end unary.complex.abs

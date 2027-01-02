@@ -232,4 +232,8 @@ theorem horizontally_asymptotic :
     ¬ PartialUnary.HorizontallyAsymptotic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
   FarAway.none_h (-1) 1 fun a x e => e.1
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  FarAway.none_o (-1) 1 fun a x e => e.1
+
 end unary.real.arccos

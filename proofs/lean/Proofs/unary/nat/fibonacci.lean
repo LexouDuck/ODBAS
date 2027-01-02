@@ -131,4 +131,9 @@ theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Nat.fib :=
     (FarAway.up fun n => by push_cast; omega) (fun n => rfl)
     fun n => by rw [Real.norm_natCast]; exact_mod_cast (Nat.le_mul_of_pos_right n (by omega)).trans (big n)))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Nat.fib :=
+  FarAway.total_o (FarAway.not_oblique_nat (FarAway.fast_on FarAway.nat FarAway.nat_top (fun n => 2 * (n + 5) + 1) (fun n => Nat.fib (2 * (n + 5) + 1))
+    (FarAway.up fun n => by push_cast; omega) (fun n => rfl)
+    fun n => by rw [Real.norm_natCast, Real.norm_natCast]; exact_mod_cast big n))
+
 end unary.nat.fibonacci

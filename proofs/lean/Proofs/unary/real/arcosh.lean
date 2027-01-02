@@ -239,6 +239,13 @@ theorem horizontally_asymptotic :
     (FarAway.flees_up (fun n => Real.cosh (4 * n)) (fun n => 4 * n) FarAway.cosh_up (fun n => ⟨Real.one_le_cosh _, Real.arcosh_cosh (by positivity)⟩) FarAway.four)
     (FarAway.below 1 fun a x e => e.1)
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  FarAway.not_oblique_real
+    (FarAway.slow_up (fun n => Real.cosh (4 * n)) (fun n => 4 * n) FarAway.cosh_up (fun n => ⟨Real.one_le_cosh _, Real.arcosh_cosh (by positivity)⟩) fun n => by
+      rw [abs_of_nonneg (by positivity)]; exact FarAway.cosh_big n)
+    (FarAway.below_slant 1 fun a x e => e.1)
+
 theorem vertically_asymptotic :
     ¬ PartialUnary.VerticallyAsymptotic (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
   FarAway.modest 0 0 fun a x e => by

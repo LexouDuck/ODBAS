@@ -250,4 +250,12 @@ theorem horizontally_asymptotic :
     (FarAway.flees_down (fun n => (FarAway.gamma_down n).choose) (fun n => Real.Gamma (FarAway.gamma_down n).choose) (fun n => (FarAway.gamma_down n).choose_spec.1)
       (fun n => ⟨(FarAway.gamma_down n).choose_spec.2.1, rfl⟩) fun n => (FarAway.gamma_down n).choose_spec.2.2.1)
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  FarAway.not_oblique_real
+    (FarAway.fast_up (fun n => n + 3) (fun n => (n + 2).factorial) (fun n => by linarith) (fun n => by
+      rw [show (n : ℝ) + 3 = (n + 2 : ℕ) + 1 by push_cast; ring, Real.Gamma_nat_eq_factorial]; exact ⟨by positivity, rfl⟩) fun n => by exact_mod_cast FarAway.gamma_big n)
+    (FarAway.fast_down (fun n => (FarAway.gamma_down n).choose) (fun n => Real.Gamma (FarAway.gamma_down n).choose) (fun n => (FarAway.gamma_down n).choose_spec.1)
+      (fun n => ⟨(FarAway.gamma_down n).choose_spec.2.1, rfl⟩) fun n => (FarAway.gamma_down n).choose_spec.2.2.2)
+
 end unary.real.gamma

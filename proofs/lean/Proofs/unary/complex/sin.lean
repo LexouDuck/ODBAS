@@ -81,4 +81,8 @@ theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Complex.sin :=
     (Complex.sin_zero)
     (Complex.sin_pi_div_two) (by norm_num))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Complex.sin :=
+  FarAway.total_o (FarAway.periodic_complex_slant (p := 2 * Real.pi) FarAway.two_pi (fun a x => by simp only [PartialUnary.graph, Complex.sin_add_two_pi])
+    (Complex.sin_zero))
+
 end unary.complex.sin

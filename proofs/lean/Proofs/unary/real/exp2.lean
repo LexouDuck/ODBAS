@@ -120,4 +120,11 @@ theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => 2 ^ a : 
 theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic (fun a => 2 ^ a : ℝ → ℝ) :=
   FarAway.horizontal_left (tendsto_rpow_atBot_of_base_gt_one 2 (by norm_num))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun a => 2 ^ a : ℝ → ℝ) :=
+  FarAway.total_o (FarAway.not_oblique_real
+    (FarAway.fast_up (fun n => 2 * n) (fun n => 2 ^ (2 * n : ℝ)) FarAway.twice (fun n => rfl) fun n => by exact_mod_cast FarAway.rpow_big (b := 2) le_rfl n)
+    (FarAway.slow_down (fun n => -n) (fun n => 2 ^ (-n : ℝ)) (fun n => le_rfl) (fun n => rfl) fun n => by
+      rw [abs_neg, Nat.abs_cast, abs_of_pos (by positivity)]
+      exact mul_le_of_le_one_right n.cast_nonneg (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num) (by linarith [n.cast_nonneg (α := ℝ)]))))
+
 end unary.real.exp2

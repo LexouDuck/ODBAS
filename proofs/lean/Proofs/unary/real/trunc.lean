@@ -82,6 +82,22 @@ theorem bounded : ¬ Unary.Bounded (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : �
     have l : n < ((⌈n⌉₊ + 1 : ℕ) : ℝ) := (Nat.le_ceil n).trans_lt (by push_cast; linarith)
     exact l.trans_eq (by simp)⟩
 
+theorem obliquely_asymptotic :
+    ¬ Unary.ObliquelyAsymptotic (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ)) :=
+  FarAway.total_o (FarAway.not_oblique_real
+    (FarAway.steps_on (by norm_num : (1 / 2 : ℝ) ≠ 0) (Filter.tendsto_atTop_add_const_right _ _ Filter.tendsto_id) (fun n => n) (fun n => n)
+      (FarAway.up fun n => by linarith) (fun n => by
+        have : ⌊(n : ℝ)⌋ = n := Int.floor_eq_iff.mpr (by push_cast; constructor <;> linarith)
+        simp only [PartialUnary.graph]; rw [if_pos (by positivity), this]; push_cast; rfl) fun n => by
+        have : ⌊(n + 1 / 2 : ℝ)⌋ = n := Int.floor_eq_iff.mpr (by push_cast; constructor <;> linarith)
+        simp only [PartialUnary.graph]; rw [if_pos (by positivity), this]; push_cast; rfl)
+    (FarAway.steps_on (by norm_num : (1 / 2 : ℝ) ≠ 0) (Filter.tendsto_atBot_add_const_right _ _ Filter.tendsto_id) (fun n => -n - 3 / 4) (fun n => -n)
+      (FarAway.down fun n => by linarith) (fun n => by
+        have : ⌈(-n - 3 / 4 : ℝ)⌉ = -n := Int.ceil_eq_iff.mpr (by push_cast; constructor <;> linarith)
+        simp only [PartialUnary.graph]; rw [if_neg (by have := n.cast_nonneg (α := ℝ); linarith), this]; push_cast; rfl) fun n => by
+        have : ⌈(-n - 3 / 4 + 1 / 2 : ℝ)⌉ = -n := Int.ceil_eq_iff.mpr (by push_cast; constructor <;> linarith)
+        simp only [PartialUnary.graph]; rw [if_neg (by have := n.cast_nonneg (α := ℝ); linarith), this]; push_cast; rfl))
+
 theorem vertically_asymptotic :
     ¬ Unary.VerticallyAsymptotic (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ)) :=
   FarAway.modest_total 0 1 fun a => by

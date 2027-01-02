@@ -178,4 +178,11 @@ theorem horizontally_asymptotic :
     (FarAway.flees_on FarAway.rat (fun n => n ^ 4) (fun n => n) (FarAway.up (fun n => by exact_mod_cast FarAway.power_up n (k := 4) (by norm_num))) (fun n => ⟨n.cast_nonneg, rfl⟩) fun n => by simp)
     (FarAway.nothing (FarAway.negative fun a x e => e.2 ▸ by positivity))
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  FarAway.not_oblique_rat
+    (FarAway.slow_on FarAway.rat FarAway.rat_top (fun n => n ^ 4) (fun n => n) (FarAway.up (fun n => by exact_mod_cast FarAway.power_up n (k := 4) (by norm_num))) (fun n => ⟨n.cast_nonneg, rfl⟩) fun n => by
+      simp only [Rat.cast_pow, Rat.cast_natCast, norm_pow, Real.norm_natCast]; exact_mod_cast FarAway.power_big n (k := 4) (by norm_num))
+    (FarAway.nothing_slant (FarAway.negative fun a x e => e.2 ▸ by positivity))
+
 end unary.rat.fourth_root

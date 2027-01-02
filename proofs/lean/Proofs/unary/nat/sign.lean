@@ -90,4 +90,8 @@ theorem horizontally_asymptotic :
     Unary.HorizontallyAsymptotic (fun n : Nat => if 0 < n then 1 else 0) :=
   FarAway.settled 1 (Set.mem_singleton _) ((Filter.eventually_gt_atTop 0).mono fun a h => if_pos h)
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun n : Nat => if 0 < n then 1 else 0) :=
+  FarAway.total_o (FarAway.not_oblique_nat (FarAway.bounded_slant FarAway.nat FarAway.nat_top 1 fun a x (e : (if 0 < a then 1 else 0) = x) => by
+    rw [Real.norm_natCast, ← e]; split <;> simp))
+
 end unary.nat.sign

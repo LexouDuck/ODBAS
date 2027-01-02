@@ -135,4 +135,11 @@ theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Odbas.Reals.cb
     (FarAway.flees_down (fun n => -n ^ 3) (fun n => -n) (fun n => neg_le_neg (by exact_mod_cast FarAway.power_up n (k := 3) (by norm_num))) (fun n => Reals.cbrt_eq (by ring)) fun n => by
       rw [abs_neg, Nat.abs_cast]))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Odbas.Reals.cbrt :=
+  FarAway.total_o (FarAway.not_oblique_real
+    (FarAway.slow_up (fun n => n ^ 3) (fun n => n) (fun n => by exact_mod_cast FarAway.power_up n (k := 3) (by norm_num)) (fun n => Reals.cbrt_eq rfl) fun n => by
+      rw [Nat.abs_cast]; exact_mod_cast FarAway.power_big n (k := 3) (by norm_num))
+    (FarAway.slow_down (fun n => -n ^ 3) (fun n => -n) (fun n => neg_le_neg (by exact_mod_cast FarAway.power_up n (k := 3) (by norm_num))) (fun n => Reals.cbrt_eq (by ring)) fun n => by
+      rw [abs_neg, abs_neg, abs_pow, Nat.abs_cast]; exact_mod_cast FarAway.power_big n (k := 3) (by norm_num)))
+
 end unary.real.cbrt

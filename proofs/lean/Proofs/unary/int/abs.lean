@@ -77,6 +77,9 @@ theorem lipschitz : Unary.Lipschitz (fun n : Int => (n.natAbs : Int)) :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun n : Int => (n.natAbs : Int)) :=
   FarAway.discrete_total
 
+theorem obliquely_asymptotic : Unary.ObliquelyAsymptotic (fun n : Int => (n.natAbs : Int)) :=
+  FarAway.line 1 0 one_ne_zero (Set.mem_insert _ _) ((Filter.eventually_ge_atTop 0).mono fun a h => by omega)
+
 theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun n : Int => (n.natAbs : Int)) :=
   FarAway.total_h (FarAway.not_horizontal_int
     (FarAway.flees_on FarAway.int (fun n => n) (fun n => n) (FarAway.up fun n => le_rfl) (fun n => by show ((_ : ℤ).natAbs : ℤ) = n; omega) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast le_rfl)

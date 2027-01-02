@@ -132,4 +132,8 @@ theorem horizontally_asymptotic :
     ¬ PartialUnary.HorizontallyAsymptotic (fun a b => b ^ 3 = a : ℕ → ℕ → Prop) :=
   FarAway.not_horizontal_nat (FarAway.flees_on FarAway.nat (fun n => n ^ 3) (fun n => n) (FarAway.up fun n => FarAway.power_up n (k := 3) (by norm_num)) (fun n => rfl) fun n => (Real.norm_natCast n).ge)
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => b ^ 3 = a : ℕ → ℕ → Prop) :=
+  FarAway.not_oblique_nat (FarAway.slow_on FarAway.nat FarAway.nat_top (fun n => n ^ 3) (fun n => n) (FarAway.up fun n => FarAway.power_up n (k := 3) (by norm_num)) (fun n => rfl) fun n => by rw [Real.norm_natCast, Real.norm_natCast]; exact_mod_cast FarAway.power_big n (k := 3) (by norm_num))
+
 end unary.nat.cbrt

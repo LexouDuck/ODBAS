@@ -82,4 +82,8 @@ theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Complex.cos :=
     (Complex.cos_zero)
     (Complex.cos_pi_div_two) (by norm_num))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Complex.cos :=
+  FarAway.total_o (FarAway.periodic_complex_slant (p := 2 * Real.pi) FarAway.two_pi (fun a x => by simp only [PartialUnary.graph, Complex.cos_add_two_pi])
+    (Complex.cos_zero))
+
 end unary.complex.cos

@@ -103,4 +103,8 @@ theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Real.sin :=
     (Real.sin_zero)
     (Real.sin_pi_div_two) (by norm_num))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Real.sin :=
+  FarAway.total_o (FarAway.periodic_real_slant (p := 2 * Real.pi) Real.two_pi_pos (fun a x => by simp only [PartialUnary.graph, Real.sin_add_two_pi])
+    (Real.sin_zero))
+
 end unary.real.sin

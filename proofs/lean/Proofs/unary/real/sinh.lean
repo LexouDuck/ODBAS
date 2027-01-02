@@ -105,4 +105,10 @@ theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Real.sinh :=
     (FarAway.flees_down (fun n => -(4 * n)) (fun n => -Real.sinh (4 * n)) (fun n => neg_le_neg (FarAway.four n)) (fun n => Real.sinh_neg _) fun n => by
       rw [abs_neg, abs_of_nonneg (n.cast_nonneg.trans (FarAway.sinh_up n))]; exact FarAway.sinh_up n))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Real.sinh :=
+  FarAway.total_o (FarAway.not_oblique_real
+    (FarAway.fast_up (fun n => 4 * n) (fun n => Real.sinh (4 * n)) FarAway.four (fun n => rfl) FarAway.sinh_big)
+    (FarAway.fast_down (fun n => -(4 * n)) (fun n => -Real.sinh (4 * n)) (fun n => neg_le_neg (FarAway.four n)) (fun n => Real.sinh_neg _) fun n => by
+      rw [abs_neg, abs_neg, abs_of_nonneg (n.cast_nonneg.trans (FarAway.sinh_up n))]; rw [abs_of_nonneg (by positivity : (0 : ℝ) ≤ 4 * n)]; exact FarAway.sinh_big n))
+
 end unary.real.sinh

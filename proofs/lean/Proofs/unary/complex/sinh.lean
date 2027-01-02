@@ -88,4 +88,8 @@ theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Complex.sinh :
     (Complex.sinh_zero)
     (FarAway.sinh_one) Complex.I_ne_zero.symm)
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Complex.sinh :=
+  FarAway.total_o (FarAway.periodic_complex_slant (p := 2 * Real.pi * Complex.I) Complex.two_pi_I_ne_zero (fun a x => by simp only [PartialUnary.graph, FarAway.sinh_turn])
+    (Complex.sinh_zero))
+
 end unary.complex.sinh

@@ -233,6 +233,11 @@ theorem horizontally_asymptotic :
     (show Real.cos 0 ≠ 0 ∧ _ = (1 : ℝ) by rw [Real.cos_zero]; norm_num)
     (show Real.cos Real.pi ≠ 0 ∧ _ = (-1 : ℝ) by rw [Real.cos_pi]; norm_num) (by norm_num)
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  FarAway.periodic_real_slant (p := 2 * Real.pi) Real.two_pi_pos (fun a x => by simp only [Real.cos_add_two_pi])
+    (show Real.cos 0 ≠ 0 ∧ _ = (1 : ℝ) by rw [Real.cos_zero]; norm_num)
+
 theorem vertically_asymptotic :
     PartialUnary.VerticallyAsymptotic (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
   FarAway.left_of (Real.pi / 2) FarAway.far_top FarAway.cos_low Slopes.sec_up

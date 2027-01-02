@@ -130,6 +130,10 @@ theorem lipschitz : Unary.Lipschitz Odbas.flat :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.flat :=
   FarAway.continuous (Flat.smooth (n := 0)).continuous
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Odbas.flat :=
+  FarAway.total_o (FarAway.bounded_real (1) fun a x e => by
+  rw [← (show flat a = x from e), abs_of_nonneg (Flat.nonneg a)]; exact (Flat.lt_one a).le)
+
 theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic Odbas.flat :=
   FarAway.horizontal FarAway.flat_settles
 

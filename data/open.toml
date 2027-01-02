@@ -22,6 +22,9 @@ differentiable = "Whether Γ is rational for fractions that are not whole"
 continuously-differentiable = "Whether Γ is rational for fractions that are not whole"
 smooth = "Whether Γ is rational for fractions that are not whole"
 analytic = "Whether Γ is rational for fractions that are not whole"
+vertically-asymptotic = "Whether Γ is rational for fractions that are not whole"
+horizontally-asymptotic = "Whether Γ is rational for fractions that are not whole"
+obliquely-asymptotic = "Whether Γ is rational for fractions that are not whole"
 
 # Whether it always ends up going round, in the circle 4, 2, 1 or in another one, or whether some number
 # leads higher and higher, without an end.

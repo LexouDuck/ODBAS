@@ -159,4 +159,12 @@ theorem horizontally_asymptotic :
       have : 0 ≤ a := e.2 ▸ by positivity
       omega))
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => 0 ≤ b ∧ 10 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
+  FarAway.not_oblique_int
+    (FarAway.slow_on FarAway.int FarAway.int_top (fun n => 10 ^ (2 * n)) (fun n => 2 * n) (FarAway.up fun n => by exact_mod_cast (Nat.le_mul_of_pos_left n two_pos).trans (Nat.lt_pow_self (a := 10) (by norm_num)).le) (fun n => ⟨by positivity, by simp [Int.natAbs_mul]⟩) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.exp10_big n)
+    (FarAway.nothing_slant ((Filter.eventually_lt_atBot 0).mono fun a h x e => by
+      have : 0 ≤ a := e.2 ▸ by positivity
+      omega))
+
 end unary.int.log10

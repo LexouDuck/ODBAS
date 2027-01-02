@@ -225,4 +225,8 @@ theorem horizontally_asymptotic :
     ¬ PartialUnary.HorizontallyAsymptotic (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
   FarAway.none_h (-1) 1 fun a x e => ⟨e.1.1.le, e.1.2.le⟩
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  FarAway.none_o (-1) 1 fun a x e => ⟨e.1.1.le, e.1.2.le⟩
+
 end unary.real.artanh

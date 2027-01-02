@@ -205,4 +205,10 @@ theorem horizontally_asymptotic :
     rw [show (n : ℂ) + 3 = (n + 2 : ℕ) + 1 by push_cast; ring, Complex.Gamma_nat_eq_factorial]; exact ⟨by exact_mod_cast (Nat.factorial_pos _).ne', rfl⟩) fun n => by
     rw [Complex.norm_natCast]; exact_mod_cast (Nat.le_add_right n 2).trans (Nat.self_le_factorial _))
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
+  FarAway.not_oblique_complex (FarAway.fast_on FarAway.self FarAway.complex_far (fun n => n + 3) (fun n => (n + 2).factorial) (FarAway.away fun n => by rw [FarAway.size3]; linarith) (fun n => by
+    rw [show (n : ℂ) + 3 = (n + 2 : ℕ) + 1 by push_cast; ring, Complex.Gamma_nat_eq_factorial]; exact ⟨by exact_mod_cast (Nat.factorial_pos _).ne', rfl⟩) fun n => by
+    rw [Complex.norm_natCast, FarAway.size3]; exact_mod_cast FarAway.gamma_big n)
+
 end unary.complex.gamma

@@ -132,4 +132,8 @@ theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => a ^ (1 /
 theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun a => a ^ (1 / 3 : ℂ) : ℂ → ℂ) :=
   FarAway.total_h (FarAway.not_horizontal_complex (FarAway.flees_on FarAway.self (fun n => n ^ 3) (fun n => n) (FarAway.away fun n => by rw [norm_pow, Complex.norm_natCast]; exact_mod_cast FarAway.power_up n (k := 3) (by norm_num)) (fun n => FarAway.croot n (k := 3) (by norm_num)) fun n => by rw [Complex.norm_natCast]))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun a => a ^ (1 / 3 : ℂ) : ℂ → ℂ) :=
+  FarAway.total_o (FarAway.not_oblique_complex (FarAway.slow_on FarAway.self FarAway.complex_far (fun n => n ^ 3) (fun n => n) (FarAway.away fun n => by rw [norm_pow, Complex.norm_natCast]; exact_mod_cast FarAway.power_up n (k := 3) (by norm_num)) (fun n => FarAway.croot n (k := 3) (by norm_num)) fun n => by
+    rw [norm_pow, Complex.norm_natCast]; exact_mod_cast FarAway.power_big n (k := 3) (by norm_num)))
+
 end unary.complex.cbrt

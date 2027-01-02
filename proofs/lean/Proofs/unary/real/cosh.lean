@@ -120,4 +120,10 @@ theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Real.cosh :=
     (FarAway.flees_down (fun n => -(4 * n)) (fun n => Real.cosh (4 * n)) (fun n => neg_le_neg (FarAway.four n)) (fun n => Real.cosh_neg _) fun n => by
       rw [abs_of_nonneg (n.cast_nonneg.trans (FarAway.cosh_up n))]; exact FarAway.cosh_up n))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Real.cosh :=
+  FarAway.total_o (FarAway.not_oblique_real
+    (FarAway.fast_up (fun n => 4 * n) (fun n => Real.cosh (4 * n)) FarAway.four (fun n => rfl) FarAway.cosh_big)
+    (FarAway.fast_down (fun n => -(4 * n)) (fun n => Real.cosh (4 * n)) (fun n => neg_le_neg (FarAway.four n)) (fun n => Real.cosh_neg _) fun n => by
+      rw [abs_of_nonneg (n.cast_nonneg.trans (FarAway.cosh_up n))]; rw [abs_neg, abs_of_nonneg (by positivity : (0 : ℝ) ≤ 4 * n)]; exact FarAway.cosh_big n))
+
 end unary.real.cosh

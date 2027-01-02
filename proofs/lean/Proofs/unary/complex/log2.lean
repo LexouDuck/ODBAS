@@ -157,4 +157,8 @@ theorem horizontally_asymptotic :
     ¬ PartialUnary.HorizontallyAsymptotic (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
   FarAway.not_horizontal_complex (FarAway.flees_on FarAway.self (fun n => ((2 : ℕ) : ℂ) ^ (2 * n)) (fun n => (2 * n : ℕ)) (FarAway.away (FarAway.power_size (q := 2) (by norm_num))) (fun n => FarAway.log_power (q := 2) (by norm_num) (by norm_num) n) fun n => by rw [Complex.norm_natCast]; exact_mod_cast (Nat.le_mul_of_pos_left n two_pos))
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  FarAway.not_oblique_complex (FarAway.slow_on FarAway.self FarAway.complex_far (fun n => ((2 : ℕ) : ℂ) ^ (2 * n)) (fun n => (2 * n : ℕ)) (FarAway.away (FarAway.power_size (q := 2) (by norm_num))) (fun n => FarAway.log_power (q := 2) (by norm_num) (by norm_num) n) (FarAway.power_far (q := 2) (by norm_num)))
+
 end unary.complex.log2

@@ -140,6 +140,10 @@ theorem lipschitz : Unary.Lipschitz Odbas.Reals.arccot :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.Reals.arccot :=
   FarAway.continuous (continuous_const.sub Real.continuous_arctan)
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Odbas.Reals.arccot :=
+  FarAway.total_o (FarAway.bounded_real (Real.pi) fun a x e => by
+  rw [← (show Real.pi / 2 - Real.arctan a = x from e)]; exact abs_le.mpr ⟨by linarith [Real.arctan_lt_pi_div_two a, Real.pi_pos], by linarith [Real.neg_pi_div_two_lt_arctan a, Real.pi_pos]⟩)
+
 theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic Odbas.Reals.arccot :=
   FarAway.horizontal (tendsto_const_nhds.sub (Real.tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds))
 

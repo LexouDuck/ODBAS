@@ -195,6 +195,13 @@ theorem horizontally_asymptotic :
     (FarAway.flees_up (fun n => Real.exp (2 * n)) (fun n => 2 * n) FarAway.exp_up (fun n => ⟨Real.exp_pos _, Real.log_exp _⟩) FarAway.twice)
     (FarAway.below 0 fun a x e => e.1.le)
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  FarAway.not_oblique_real
+    (FarAway.slow_up (fun n => Real.exp (2 * n)) (fun n => 2 * n) FarAway.exp_up (fun n => ⟨Real.exp_pos _, Real.log_exp _⟩) fun n => by
+      rw [abs_of_nonneg (by positivity)]; exact FarAway.exp_big n)
+    (FarAway.below_slant 0 fun a x e => e.1.le)
+
 theorem vertically_asymptotic :
     PartialUnary.VerticallyAsymptotic (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
   FarAway.right_of 0 FarAway.far_bot FarAway.after Real.tendsto_log_nhdsGT_zero

@@ -229,6 +229,13 @@ theorem horizontally_asymptotic :
     (FarAway.flees_up (fun n => n ^ 4) (fun n => n) (fun n => by exact_mod_cast FarAway.power_up n (k := 4) (by norm_num)) (fun n => Slopes.power_fourth_root n n.cast_nonneg) (fun n => le_rfl))
     (FarAway.below 0 fun a x e => e.1)
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  FarAway.not_oblique_real
+    (FarAway.slow_up (fun n => n ^ 4) (fun n => n) (fun n => by exact_mod_cast FarAway.power_up n (k := 4) (by norm_num)) (fun n => Slopes.power_fourth_root n n.cast_nonneg) fun n => by
+      rw [abs_of_nonneg (by positivity)]; exact_mod_cast FarAway.power_big n (k := 4) (by norm_num))
+    (FarAway.below_slant 0 fun a x e => e.1)
+
 theorem vertically_asymptotic :
     ¬ PartialUnary.VerticallyAsymptotic (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
   FarAway.continuous_part fun _ => (Real.continuous_sqrt.comp Real.continuous_sqrt).continuousAt

@@ -129,6 +129,10 @@ theorem uniformly_continuous : Unary.UniformlyContinuous Odbas.cantor :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.cantor :=
   FarAway.continuous Cantor.continuous
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Odbas.cantor :=
+  FarAway.total_o (FarAway.bounded_real (1) fun a x e => by
+  rw [← (show cantor a = x from e), abs_of_nonneg (Cantor.nonneg a)]; exact Cantor.le_one a)
+
 theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic Odbas.cantor :=
   FarAway.settled 1 (Set.mem_insert _ _) ((Filter.eventually_ge_atTop 1).mono fun a h => Cantor.right h)
 

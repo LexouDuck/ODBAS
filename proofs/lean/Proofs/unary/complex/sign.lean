@@ -75,4 +75,8 @@ theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun z : ℂ =
   FarAway.total_h (FarAway.not_horizontal_complex (FarAway.two_on (u := fun n => n + 1) (v := fun n => -(n + 1)) (x := 1) (y := -1) (by norm_num)
     (FarAway.away fun n => by rw [FarAway.size]; linarith) (FarAway.away fun n => by rw [norm_neg, FarAway.size]; linarith) FarAway.sign_right FarAway.sign_left))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun z : ℂ => z / (‖z‖ : ℂ)) :=
+  FarAway.total_o (FarAway.not_oblique_complex (FarAway.bounded_slant FarAway.self FarAway.complex_far 1 fun a x e => by
+    rw [← (show a / (‖a‖ : ℂ) = x from e), ← dist_zero_right]; exact FarAway.sign_range a))
+
 end unary.complex.sign

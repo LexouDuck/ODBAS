@@ -96,4 +96,11 @@ theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Odbas.collatz 
     (FarAway.up fun n => by push_cast; omega) (fun n => by show Odbas.collatz _ = _; unfold Odbas.collatz; split <;> omega)
     fun n => by rw [Real.norm_natCast]; exact_mod_cast (by omega : n ≤ 6 * n + 4)))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Odbas.collatz :=
+  FarAway.total_o <| FarAway.not_oblique_nat <|
+  FarAway.slopes_on FarAway.nat FarAway.nat_top 3 (1 / 2) (by norm_num) 1 (fun n => 2 * n + 1) (fun n => 6 * n + 4) (fun n => 2 * n) (fun n => n)
+    (FarAway.up fun n => by push_cast; omega) (FarAway.up fun n => by push_cast; omega)
+    (fun n => by show Odbas.collatz _ = _; unfold Odbas.collatz; split <;> omega) (fun n => Odbas.collatz_even n)
+    (fun n => by push_cast; ring_nf; norm_num) fun n => by push_cast; ring_nf; norm_num
+
 end unary.nat.collatz

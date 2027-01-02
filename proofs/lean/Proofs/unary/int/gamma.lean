@@ -227,4 +227,12 @@ theorem horizontally_asymptotic :
       have := e.1
       omega))
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  FarAway.not_oblique_int
+    (FarAway.fast_on FarAway.int FarAway.int_top (fun n => (n + 3 : ℕ)) (fun n => ((n + 2).factorial : ℕ)) (FarAway.up fun n => by push_cast; linarith) (fun n => ⟨by positivity, by rw [show ((n + 3 : ℕ) : ℤ) - 1 = (n + 2 : ℕ) by push_cast; ring, Int.toNat_natCast]⟩) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.gamma_big n)
+    (FarAway.nothing_slant ((Filter.eventually_lt_atBot 0).mono fun a h x e => by
+      have := e.1
+      omega))
+
 end unary.int.gamma

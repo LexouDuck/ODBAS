@@ -190,4 +190,18 @@ theorem horizontally_asymptotic :
     (FarAway.up fun n => n.le_succ) (fun n => ⟨n.succ_ne_zero, rfl⟩)
     fun n => by rw [Real.norm_natCast]; exact_mod_cast n.le_succ.trans ((Nat.le_succ _).trans (Nat.add_two_le_nth_prime n)))
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  FarAway.not_oblique_nat fun m n m0 ⟨_, t⟩ => by
+  -- if the primes were m·a + n after some point, then after p, there would be p + p·m, which is not a prime
+  obtain ⟨N, h⟩ := Filter.eventually_atTop.mp (t 1 one_pos)
+  have at_ a (ha : N ≤ a) : Nat.nth Nat.Prime a = m * (a + 1) + n := by
+    have := h (a + 1) (by omega) _ ⟨a.succ_ne_zero, rfl⟩
+    by_contra ne; exact absurd (Nat.pairwise_one_le_dist ne) (not_le.mpr this)
+  have p := Nat.prime_nth_prime N
+  have q := Nat.prime_nth_prime (N + Nat.nth Nat.Prime N)
+  have e : Nat.nth Nat.Prime (N + Nat.nth Nat.Prime N) = Nat.nth Nat.Prime N * (m + 1) := by
+    rw [at_ _ (Nat.le_add_right _ _)]; nth_rw 2 [at_ N le_rfl]; rw [at_ N le_rfl]; ring
+  exact Nat.not_prime_mul p.ne_one (by omega) (e ▸ q)
+
 end unary.nat.nth_prime

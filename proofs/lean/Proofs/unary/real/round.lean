@@ -84,6 +84,14 @@ theorem horizontally_asymptotic :
     (FarAway.flees_on FarAway.self (fun n => n) (fun n => n) (FarAway.up fun n => le_rfl) (fun n => FarAway.round_near n _ le_rfl (by linarith)) fun n => by simp)
     (FarAway.flees_on FarAway.self (fun n => -n) (fun n => -n) (FarAway.down fun n => le_rfl) (fun n => FarAway.round_near_neg n _ (by linarith) (by linarith)) fun n => by simp))
 
+theorem obliquely_asymptotic :
+    ¬ Unary.ObliquelyAsymptotic (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) :=
+  FarAway.total_o (FarAway.not_oblique_real
+    (FarAway.steps_on (by norm_num : (1 / 4 : ℝ) ≠ 0) (Filter.tendsto_atTop_add_const_right _ _ Filter.tendsto_id) (fun n => n) (fun n => n)
+      (FarAway.up fun n => by linarith) (fun n => FarAway.round_near n _ (by linarith) (by linarith)) fun n => FarAway.round_near n _ (by linarith) (by linarith))
+    (FarAway.steps_on (by norm_num : (1 / 4 : ℝ) ≠ 0) (Filter.tendsto_atBot_add_const_right _ _ Filter.tendsto_id) (fun n => -n - 1 / 4) (fun n => -n)
+      (FarAway.down fun n => by linarith) (fun n => FarAway.round_near_neg n _ (by linarith) (by linarith)) fun n => FarAway.round_near_neg n _ (by linarith) (by linarith)))
+
 theorem vertically_asymptotic :
     ¬ Unary.VerticallyAsymptotic (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) :=
   FarAway.modest_total 0 1 fun a => by

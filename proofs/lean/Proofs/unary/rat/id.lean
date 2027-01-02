@@ -32,6 +32,9 @@ theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing (id : ℚ → ℚ) :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (id : ℚ → ℚ) :=
   FarAway.continuous (by fun_prop)
 
+theorem obliquely_asymptotic : Unary.ObliquelyAsymptotic (id : ℚ → ℚ) :=
+  FarAway.line 1 0 (by norm_num) (Set.mem_insert _ _) (.of_forall fun a => by simp)
+
 theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (id : ℚ → ℚ) :=
   FarAway.total_h (FarAway.not_horizontal_rat
     (FarAway.flees_on FarAway.rat (fun n => n) (fun n => n) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by simp)

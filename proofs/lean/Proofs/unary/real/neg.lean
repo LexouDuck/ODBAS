@@ -58,6 +58,9 @@ theorem isometry : Unary.Isometry ((- ·) : ℝ → ℝ) :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic ((- ·) : ℝ → ℝ) :=
   FarAway.continuous (by fun_prop)
 
+theorem obliquely_asymptotic : Unary.ObliquelyAsymptotic ((- ·) : ℝ → ℝ) :=
+  FarAway.line (-1) 0 (by norm_num) (Set.mem_insert _ _) (.of_forall fun a => by simp)
+
 theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic ((- ·) : ℝ → ℝ) :=
   FarAway.total_h (FarAway.not_horizontal_real
     (FarAway.flees_on FarAway.self (fun n => n) (fun n => -n) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by simp)

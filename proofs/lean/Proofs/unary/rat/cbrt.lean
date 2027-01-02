@@ -172,4 +172,12 @@ theorem horizontally_asymptotic :
     (FarAway.flees_on FarAway.rat (fun n => n ^ 3) (fun n => n) (FarAway.up (fun n => by exact_mod_cast FarAway.power_up n (k := 3) (by norm_num))) (fun n => rfl) fun n => by simp)
     (FarAway.flees_on FarAway.rat (fun n => -n ^ 3) (fun n => -n) (FarAway.down fun n => neg_le_neg (by exact_mod_cast FarAway.power_up n (k := 3) (by norm_num))) (fun n => by ring) fun n => by simp)
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
+  FarAway.not_oblique_rat
+    (FarAway.slow_on FarAway.rat FarAway.rat_top (fun n => n ^ 3) (fun n => n) (FarAway.up (fun n => by exact_mod_cast FarAway.power_up n (k := 3) (by norm_num))) (fun n => rfl) fun n => by
+      simp only [Rat.cast_pow, Rat.cast_natCast, norm_pow, Real.norm_natCast]; exact_mod_cast FarAway.power_big n (k := 3) (by norm_num))
+    (FarAway.slow_on FarAway.rat FarAway.rat_bot (fun n => -n ^ 3) (fun n => -n) (FarAway.down fun n => neg_le_neg (by exact_mod_cast FarAway.power_up n (k := 3) (by norm_num))) (fun n => by ring) fun n => by
+      simp only [Rat.cast_neg, norm_neg, Rat.cast_pow, Rat.cast_natCast, norm_pow, Real.norm_natCast]; exact_mod_cast FarAway.power_big n (k := 3) (by norm_num))
+
 end unary.rat.cbrt

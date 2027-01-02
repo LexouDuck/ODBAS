@@ -179,6 +179,11 @@ theorem horizontally_asymptotic :
     (⟨by rw [Complex.cosh_zero]; norm_num, Complex.tanh_zero⟩)
     (FarAway.tanh_quarter) Complex.I_ne_zero.symm
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
+  FarAway.periodic_complex_slant (p := 2 * Real.pi * Complex.I) Complex.two_pi_I_ne_zero (fun a x => by simp only [Complex.tanh_eq_sinh_div_cosh, FarAway.sinh_turn, FarAway.cosh_turn])
+    (⟨by rw [Complex.cosh_zero]; norm_num, Complex.tanh_zero⟩)
+
 theorem vertically_asymptotic :
     PartialUnary.VerticallyAsymptotic (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
   FarAway.pole (Real.pi / 2 * Complex.I) FarAway.tanh_near FarAway.tanh_up

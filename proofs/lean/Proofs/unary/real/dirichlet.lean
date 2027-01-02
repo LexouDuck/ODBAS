@@ -125,4 +125,8 @@ theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Odbas.dirichle
     (dirichlet_zero)
     (dirichlet_sqrt) (by norm_num))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Odbas.dirichlet :=
+  FarAway.total_o (FarAway.periodic_real_slant (p := 1) one_pos (fun a x => by simp only [PartialUnary.graph, FarAway.dirichlet_turn])
+    (dirichlet_zero))
+
 end unary.real.dirichlet

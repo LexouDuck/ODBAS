@@ -125,4 +125,8 @@ theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Odbas.weierstr
     (Weierstrass.zero)
     (Weierstrass.one) (by norm_num))
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Odbas.weierstrass :=
+  FarAway.total_o (FarAway.periodic_real_slant (p := 2) two_pos (fun a x => by simp only [PartialUnary.graph, Weierstrass.turn])
+    (Weierstrass.zero))
+
 end unary.real.weierstrass

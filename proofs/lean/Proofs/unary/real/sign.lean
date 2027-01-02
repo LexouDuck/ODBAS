@@ -113,4 +113,10 @@ theorem horizontally_asymptotic :
     Unary.HorizontallyAsymptotic (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
   FarAway.settled 1 (Set.mem_insert _ _) ((Filter.eventually_gt_atTop 0).mono fun a h => if_pos h)
 
+theorem obliquely_asymptotic :
+    ¬ Unary.ObliquelyAsymptotic (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  FarAway.total_o <|
+  have h a x (e : (if 0 < a then 1 else if a < 0 then -1 else 0 : ℝ) = x) : ‖(x : ℝ)‖ ≤ 1 := by rw [← e]; split_ifs <;> simp
+  FarAway.not_oblique_real (FarAway.bounded_slant FarAway.self FarAway.real_top 1 h) (FarAway.bounded_slant FarAway.self FarAway.real_bot 1 h)
+
 end unary.real.sign

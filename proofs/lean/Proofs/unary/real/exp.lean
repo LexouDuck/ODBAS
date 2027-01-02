@@ -93,4 +93,11 @@ theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.exp :=
 theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic Real.exp :=
   FarAway.horizontal_left Real.tendsto_exp_atBot
 
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Real.exp :=
+  FarAway.total_o (FarAway.not_oblique_real
+    (FarAway.fast_up (fun n => 2 * n) (fun n => Real.exp (2 * n)) FarAway.twice (fun n => rfl) FarAway.exp_big)
+    (FarAway.slow_down (fun n => -n) (fun n => Real.exp (-n)) (fun n => le_rfl) (fun n => rfl) fun n => by
+      rw [abs_neg, Nat.abs_cast, Real.abs_exp]
+      exact mul_le_of_le_one_right n.cast_nonneg (Real.exp_le_one_iff.mpr (by linarith [n.cast_nonneg (α := ℝ)]))))
+
 end unary.real.exp

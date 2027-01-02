@@ -120,4 +120,8 @@ theorem horizontally_asymptotic :
     ¬ PartialUnary.HorizontallyAsymptotic (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
   FarAway.not_horizontal_nat (FarAway.nothing ((Filter.eventually_gt_atTop 0).mono fun a h x (e : a + x = 0) => by omega))
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  FarAway.not_oblique_nat (FarAway.nothing_slant ((Filter.eventually_gt_atTop 0).mono fun a h x (e : a + x = 0) => by omega))
+
 end unary.nat.neg

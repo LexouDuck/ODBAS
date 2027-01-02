@@ -203,6 +203,11 @@ theorem horizontally_asymptotic :
     (⟨by rw [Real.cos_zero]; norm_num, Real.tan_zero⟩)
     (⟨by rw [Real.cos_pi_div_four]; positivity, Real.tan_pi_div_four⟩) (by norm_num)
 
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  FarAway.periodic_real_slant (p := Real.pi) Real.pi_pos (fun a x => by simp only [Real.cos_add_pi, Real.tan_add_pi, ne_eq, neg_eq_zero])
+    (⟨by rw [Real.cos_zero]; norm_num, Real.tan_zero⟩)
+
 theorem vertically_asymptotic :
     PartialUnary.VerticallyAsymptotic (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
   FarAway.left_of (Real.pi / 2) FarAway.far_top FarAway.cos_low Real.tendsto_tan_pi_div_two
