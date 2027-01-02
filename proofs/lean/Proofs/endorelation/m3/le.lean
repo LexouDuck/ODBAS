@@ -67,4 +67,7 @@ theorem has_joins : Endorelation.HasJoins (Odbas.rel Odbas.Diamond.le) :=
 theorem has_meets : Endorelation.HasMeets (Odbas.rel Odbas.Diamond.le) :=
   by decide
 
+theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Diamond.le) :=
+  Endorelation.setLike _
+
 end endorelation.m3.le

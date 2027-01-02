@@ -62,4 +62,7 @@ theorem subsets_have_least : Endorelation.SubsetsHaveLeast (Odbas.rel Odbas.Trit
 theorem locally_finite : Endorelation.LocallyFinite (Odbas.rel Odbas.Trit.le) :=
   fun _ _ => ⟨[.«0», .«1», .«2»], fun x _ _ => by cases x <;> decide⟩
 
+theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Trit.le) :=
+  Endorelation.setLike _
+
 end endorelation.trit.le
