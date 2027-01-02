@@ -108,6 +108,8 @@ def lean_classes(body: str) -> str:
 	order = has("Increasing", "Decreasing", "Monotonic", "Subadditive", "Superadditive", "Extensive")
 	if has("Differentiable", "ContinuouslyDifferentiable", "Smooth", "Analytic"):
 		return "[NontriviallyNormedField S] "
+	if has("VerticallyAsymptotic", "HorizontallyAsymptotic", "ObliquelyAsymptotic"):
+		return "[PseudoMetricSpace S] [Odbas.Directions S] " + ("[Semiring S] [Nontrivial S] " if has("ObliquelyAsymptotic") else "")
 	if has("UniformlyContinuous", "Lipschitz", "Isometry"):
 		return "[MetricSpace S] "
 	if has("Exponential", "Logarithmic"):

@@ -4,6 +4,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
+import Odbas.FarAway
 
 /-! The rules of `data/rules.toml` for the `unary` kind. -/
 
@@ -338,5 +339,19 @@ the same. -/
 theorem injective_imp_only_surjective {S : Type u} {x : S → S} (h : Injective x) :
     ∀ a b c, x b = a → x c = a → b = c := fun _ b c p q =>
   Classical.byContradiction fun n => h b c n (p.trans q.symm)
+
+section
+variable [PseudoMetricSpace S] [Directions S]
+
+theorem continuous_imp_not_vertically_asymptotic : Unary.Continuous f → ¬ VerticallyAsymptotic f := FarAway.continuous
+theorem constant_imp_horizontally_asymptotic : Constant f → HorizontallyAsymptotic f := fun h => by
+  obtain ⟨l, k⟩ := Directions.far_nonempty (S := S)
+  obtain ⟨a⟩ := (Directions.far_neBot l k).nonempty
+  exact FarAway.settled (f a) k (.of_forall fun b => h b a)
+theorem identity_imp_obliquely_asymptotic [Semiring S] [Nontrivial S] : Identity f → ObliquelyAsymptotic f := fun h => by
+  obtain ⟨l, k⟩ := Directions.far_nonempty (S := S)
+  exact FarAway.line 1 0 one_ne_zero k (.of_forall fun a => by rw [h a, one_mul, add_zero])
+
+end
 
 end rules.unary

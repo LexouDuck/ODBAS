@@ -888,18 +888,21 @@ wikipedia = "Analytic function"
 name = "vertically asymptotic"
 description = "The curve goes to infinity along a vertical line, as 1/x does at 0."
 definition = "∃(a ∈ S), lim_{x→a±} f(x) = ±∞"
+note = "It is enough that it does so on one side of the line. Among complex numbers, there is only one infinity, and x has to get there in whichever way it approaches a. Among whole numbers, nothing gets close to a without being a."
 structures = ["nat", "int", "rat", "real", "complex"]
 
 [unary.horizontally-asymptotic]
 name = "horizontally asymptotic"
 description = "Far away, the curve gets as close as one wants to a horizontal line, as arctan does."
 definition = "∃(y ∈ S), lim_{x→±∞} f(x) = y"
+note = "It is enough that it does so in one of the two directions. Among complex numbers, there is only one infinity, so that the limit has to be the same in all directions. For a function that is not defined everywhere, only the numbers for which it is are looked at, as long as some of them are as far as one wants."
 structures = ["nat", "int", "rat", "real", "complex"]
 
 [unary.obliquely-asymptotic]
 name = "obliquely asymptotic"
 description = "Far away, the curve gets as close as one wants to a slanted line."
 definition = "∃(m,n ∈ S | m ≠ 0), lim_{x→±∞} f(x) − (m·x + n) = 0"
+note = "It is enough that it does so in one of the two directions: |x| is a line on each side. A slanted line is its own asymptote."
 structures = ["nat", "int", "rat", "real", "complex"]
 
 [binary.well-defined]

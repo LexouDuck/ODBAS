@@ -215,6 +215,9 @@ unary = [
   "constant => lipschitz",
   "lipschitz => uniformly-continuous",
   "uniformly-continuous => continuous",
+  "continuous => !vertically-asymptotic",
+  "constant => horizontally-asymptotic",
+  "identity => obliquely-asymptotic",
 ]
 
 binary = [
