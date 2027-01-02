@@ -1,3 +1,4 @@
+import Odbas.Repeats
 import Odbas.Strings
 
 /-! (Σ₁*, &) -/
@@ -110,5 +111,8 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Binary.RightDivisible ((· ++ ·) : List (Fin 1) → List (Fin 1) → List (Fin 1)) :=
   Strings.not_rightDivisible 0
+
+theorem torsion_free : Binary.TorsionFree ((· ++ ·) : List (Fin 1) → List (Fin 1) → List (Fin 1)) :=
+  Repeats.conical (e := []) (fun a => ⟨List.append_nil a, rfl⟩) fun _ _ h => (List.append_eq_nil_iff.mp h).2
 
 end binary.string_1.concat

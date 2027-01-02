@@ -1,6 +1,7 @@
 import Odbas.NearMisses
 import Odbas.Repeats
 import Odbas.Speeds
+import Odbas.Torsion
 
 /-! ([-1;1], ⊕_E) -/
 
@@ -119,5 +120,8 @@ theorem right_divisible : ¬ Partial.RightDivisible Odbas.Speeds.add := Speeds.n
 
 theorem left_involutory : ¬ Partial.LeftInvolutory Odbas.Speeds.add :=
   Repeats.not_closed closed
+
+theorem torsion_free : Partial.TorsionFree Odbas.Speeds.add :=
+  Torsion.interval_speeds
 
 end binary.interval_11.add_speeds

@@ -1,4 +1,5 @@
 import Odbas
+import Odbas.Repeats
 
 /-! (𝕋, ×) -/
 
@@ -49,5 +50,8 @@ theorem jordan_identity : JordanIdentity Odbas.Trit.mul := by decide
 theorem central : ¬ Central Odbas.Trit.mul := by decide
 theorem left_divisible : ¬ LeftDivisible Odbas.Trit.mul := by decide
 theorem right_divisible : ¬ RightDivisible Odbas.Trit.mul := by decide
+
+theorem torsion_free : ¬ Binary.TorsionFree Odbas.Trit.mul :=
+  Repeats.torsion (e := .«1») .«2» 1 (by decide) (by decide) (by decide)
 
 end binary.trit.mul

@@ -246,4 +246,8 @@ theorem left_involutory :
     ¬ Partial.LeftInvolutory (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
   Repeats.not_closed closed
 
+theorem torsion_free :
+    ¬ Partial.TorsionFree (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Repeats.not_unital well_defined unital
+
 end binary.real.pow

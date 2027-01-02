@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Group.TypeTags.Basic
 import Mathlib.GroupTheory.FreeGroup.Reduce
 import Odbas.Groups
+import Odbas.Torsion
 
 /-! (F₂, ·) -/
 
@@ -167,5 +168,9 @@ theorem centerless :
   rw [same, right, e] at left
   have := (List.cons.inj left).1
   exact absurd (congrArg Prod.fst this) (by simp)⟩
+
+theorem torsion_free :
+    Binary.TorsionFree ((· * ·) : FreeGroup Bool → FreeGroup Bool → FreeGroup Bool) :=
+  Torsion.free_group
 
 end binary.free_group.op

@@ -161,4 +161,20 @@ theorem centerless : ¬ Partial.Centerless (Partial.results Table.product) :=
 theorem left_involutory : ¬ Partial.LeftInvolutory (Odbas.Partial.results Odbas.Table.product) :=
   Repeats.not_closed closed
 
+theorem torsion_free : Partial.TorsionFree (Odbas.Partial.results Odbas.Table.product) :=
+  Repeats.partial_conical (e := unit) (fun a => ⟨product_unit a, unit_product a⟩) fun a b h => by
+    have h : product a b = some unit := h
+    unfold product at h; split at h
+    · have h := Option.some.inj h
+      have c : a.columns ∪ b.columns = ∅ := congrArg columns h
+      have bc : b.columns = ∅ := (Finset.union_eq_empty.mp c).2
+      have row (r) (m : r ∈ b.rows) : r = ∅ := Finset.image_eq_empty.mp ((b.valid r m).2.trans bc)
+      have one : (∅ : Row) ∈ (join a b).rows := by rw [h]; decide
+      obtain ⟨p, m, _⟩ := Finset.mem_image.mp one
+      have m := (Finset.mem_product.mp (Finset.mem_filter.mp m).1).2
+      refine Table.ext bc (Finset.ext fun r => ⟨fun k => by rw [row r k]; decide, fun k => ?_⟩)
+      obtain rfl : r = ∅ := Finset.mem_singleton.mp (Finset.mem_filter.mp k).1
+      rwa [row _ m] at m
+    · exact nomatch h
+
 end binary.relation.cartesian

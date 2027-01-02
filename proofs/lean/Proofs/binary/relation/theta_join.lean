@@ -1,4 +1,5 @@
 import Odbas.PartialTableFacts
+import Odbas.Repeats
 
 /-! (R, ⋈_θ) -/
 
@@ -213,5 +214,11 @@ theorem left_involutory :
   fun h => closed fun θ => by
     have := h θ
     exact fun a b => (this a b).imp fun _ k => k.1
+
+theorem torsion_free :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.TorsionFree (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => unital fun θ => by
+    have := h θ
+    exact Classical.not_not.mp fun u => Repeats.not_unital (well_defined θ) u this
 
 end binary.relation.theta_join

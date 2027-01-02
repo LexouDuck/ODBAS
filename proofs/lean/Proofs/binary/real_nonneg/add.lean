@@ -2,6 +2,7 @@ import Mathlib.Basic.NNReal.Basic
 import Mathlib.Data.Nat.Cast.Field
 import Mathlib.Tactic.Linarith
 import Odbas.Part
+import Odbas.Repeats
 import Proofs.binary.nat.add
 
 /-! (ℝ⁺, +) -/
@@ -77,5 +78,8 @@ theorem conservative : ¬ Binary.Conservative ((· + ·) : NNReal → NNReal →
 
 theorem central : ¬ Binary.Central ((· + ·) : NNReal → NNReal → NNReal) :=
   Part.central part binary.nat.add.central
+
+theorem torsion_free : Binary.TorsionFree ((· + ·) : NNReal → NNReal → NNReal) :=
+  Repeats.conical (e := 0) (fun a => ⟨add_zero a, zero_add a⟩) fun _ _ h => (add_eq_zero.mp h).2
 
 end binary.real_nonneg.add

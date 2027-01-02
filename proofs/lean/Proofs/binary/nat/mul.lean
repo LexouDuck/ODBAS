@@ -1,6 +1,7 @@
 import Mathlib.Tactic.NormNum
 import Odbas
 import Odbas.Generic
+import Odbas.Repeats
 
 /-! (ℕ, ×) -/
 
@@ -64,5 +65,9 @@ theorem regular : ¬ Binary.Regular Nat.mul := fun h => by
 theorem central : ¬ Binary.Central Nat.mul := fun h => absurd (h 0 1) (by norm_num)
 
 -- Not proved here, though the rules may settle it: left-unital, right-unital, inversible, right-inversible, left-absorbant, right-absorbant, right-divisible
+
+theorem torsion_free : Binary.TorsionFree Nat.mul :=
+  Repeats.conical (e := 1) (fun a => ⟨Nat.mul_one a, Nat.one_mul a⟩) fun a b (h : a * b = 1) =>
+    Nat.dvd_one.mp ⟨a, by rw [Nat.mul_comm, h]⟩
 
 end binary.nat.mul

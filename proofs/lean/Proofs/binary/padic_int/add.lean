@@ -1,6 +1,7 @@
 import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Torsion
 
 /-! (ℤₚ, +) -/
 
@@ -55,5 +56,9 @@ theorem left_autodistributive :
 theorem periodic : ¬ Binary.Periodic ((· + ·) : PadicInt p → PadicInt p → PadicInt p) :=
   Generic.add_not_periodic (x := 1) fun n => by
     rw [nsmul_eq_mul, mul_one]; exact Nat.cast_ne_zero.mpr n.succ_ne_zero
+
+theorem torsion_free :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.TorsionFree ((· + ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  fun p _ => Torsion.number (G := PadicInt p)
 
 end binary.padic_int.add

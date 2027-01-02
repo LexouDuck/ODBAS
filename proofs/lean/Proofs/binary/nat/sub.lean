@@ -203,4 +203,8 @@ theorem left_involutory_where_defined :
     Partial.WhereDefined.LeftInvolutory (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
   fun a b x v ⟨h, e⟩ ⟨k, i⟩ => by omega
 
+theorem torsion_free :
+    ¬ Partial.TorsionFree (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  Repeats.not_unital well_defined unital
+
 end binary.nat.sub

@@ -1,3 +1,4 @@
+import Odbas.Torsion
 import Odbas.UnitOctonions
 
 /-! (𝕊⁷, ×) -/
@@ -210,5 +211,10 @@ theorem centerless :
     ¬ Binary.Centerless ((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOctonion) :=
   Binary.not_centerless (z := opposite) neutral (fun a => ext (by
     show -1 * a.1 = a.1 * -1; rw [neg_one_mul, mul_neg_one])) opposite_ne
+
+theorem torsion_free :
+    ¬ Binary.TorsionFree ((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOctonion) :=
+  Repeats.torsion (e := 1) opposite 1 neutral
+    (ext (by show (-1 : Odbas.Octonion) * -1 = 1; rw [neg_mul_neg, one_mul])) opposite_ne
 
 end binary.octonion_unit.mul

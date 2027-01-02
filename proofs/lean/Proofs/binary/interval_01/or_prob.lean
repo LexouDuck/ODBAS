@@ -1,4 +1,5 @@
 import Odbas.NearMisses
+import Odbas.Repeats
 import Odbas.UnitInterval
 
 /-! ([0;1], ∨_P) -/
@@ -143,5 +144,18 @@ theorem left_divisible : ¬ Binary.LeftDivisible Odbas.UnitInterval.probOr :=
 
 theorem right_divisible : ¬ Binary.RightDivisible Odbas.UnitInterval.probOr :=
   Absorbing.not_rightDivisible probOr_monoid ne.symm
+
+theorem torsion_free : Binary.TorsionFree Odbas.UnitInterval.probOr :=
+  by
+  have unit := unital
+  obtain ⟨e, n, _⟩ := unit
+  obtain rfl : e = ⟨0, by norm_num⟩ := Subtype.ext (by
+    have h := congrArg Subtype.val (n ⟨0, by norm_num⟩).1
+    change (0 : ℝ) + e.1 - (0 : ℝ) * e.1 = 0 at h
+    linarith)
+  exact Repeats.conical n fun a b h => Subtype.ext (by
+    have h : a.1 + b.1 - a.1 * b.1 = 0 := congrArg Subtype.val h
+    show b.1 = 0
+    nlinarith [mul_nonneg a.2.1 (sub_nonneg.mpr b.2.2), b.2.1])
 
 end binary.interval_01.or_prob

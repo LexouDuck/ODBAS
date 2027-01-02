@@ -217,4 +217,7 @@ theorem left_involutory_where_defined :
     subst e; rw [← i, div_div_cancel₀]
     rintro rfl; exact x0 (zero_div b)
 
+theorem torsion_free : ¬ Partial.TorsionFree (fun a b c => b ≠ 0 ∧ a / b = c : ℚ → ℚ → ℚ → Prop) :=
+  Repeats.not_unital well_defined unital
+
 end binary.rat.div

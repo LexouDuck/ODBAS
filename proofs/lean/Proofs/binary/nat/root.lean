@@ -228,4 +228,8 @@ theorem left_involutory :
     ¬ Partial.LeftInvolutory (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
   Repeats.not_closed closed
 
+theorem torsion_free :
+    ¬ Partial.TorsionFree (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  Repeats.not_unital well_defined unital
+
 end binary.nat.root

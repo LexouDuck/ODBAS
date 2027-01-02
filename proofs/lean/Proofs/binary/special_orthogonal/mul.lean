@@ -4,6 +4,7 @@ import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Odbas.Groups
+import Odbas.Torsion
 
 /-! (SO(n), ×) -/
 
@@ -221,5 +222,9 @@ theorem centerless :
     ¬ ∀ (n : ℕ) [NeZero n], Binary.Centerless ((· * ·) : Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ) :=
   fun h => Binary.not_centerless (z := turn Real.pi) Groups.neutral turn_comm
     (turn_ne (by rw [Real.cos_pi]; norm_num)) (h 2)
+
+theorem torsion_free :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.TorsionFree ((· * ·) : Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ) :=
+  fun h => Torsion.special_orthogonal (h 2)
 
 end binary.special_orthogonal.mul

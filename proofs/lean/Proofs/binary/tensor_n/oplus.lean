@@ -1,6 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Torsion
 
 /-! (ℝ^{i₁×…×iₙ}, ⊕) -/
 
@@ -65,5 +66,9 @@ theorem periodic :
     ¬ Binary.Periodic ((· + ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
   Generic.add_not_periodic (G := (∀ k, Fin (i k)) → ℝ) (x := fun _ => 1) fun n h =>
   absurd (congrFun h fun _ => 0) (by simpa using Nat.cast_add_one_ne_zero n)
+
+theorem torsion_free :
+    ∀ (n : ℕ) (i : Fin n → ℕ) [∀ k, NeZero (i k)], Binary.TorsionFree ((· + ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  fun n i _ => Torsion.module (G := (∀ k, Fin (i k)) → ℝ)
 
 end binary.tensor_n.oplus

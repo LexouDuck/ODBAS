@@ -3,6 +3,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.ExceptZero
 import Odbas.Generic
+import Odbas.Torsion
 
 /-! (ℍ, ×) -/
 
@@ -132,5 +133,10 @@ theorem inversible_except :
 theorem weakly_inversible_except :
     Binary.Except.WeaklyInversible ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) 0 :=
   ExceptZero.mul_weaklyInversible (fun _ => mul_inv_cancel₀) (fun _ => inv_mul_cancel₀)
+
+theorem torsion_free : ¬ Binary.TorsionFree ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  Torsion.minus (R := Quaternion ℝ) (Torsion.minus_ne fun h => by
+    have h : (2 : ℝ) • (1 : Quaternion ℝ) = 0 := by rw [two_smul]; exact h
+    exact (smul_ne_zero two_ne_zero one_ne_zero) h)
 
 end binary.quaternion.mul

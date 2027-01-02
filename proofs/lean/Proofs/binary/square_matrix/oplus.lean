@@ -3,6 +3,7 @@ import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
 import Odbas.Matrices
+import Odbas.Torsion
 
 /-! (ℝ^{n×n}, ⊕) -/
 
@@ -67,5 +68,9 @@ theorem periodic :
     ¬ Binary.Periodic ((· + ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) :=
   Generic.add_not_periodic (G := Fin n → Fin n → ℝ) (x := fun _ _ => 1) fun n h =>
   absurd (congrFun (congrFun h 0) 0) (by simpa using Nat.cast_add_one_ne_zero n)
+
+theorem torsion_free :
+    ∀ (n : ℕ) [NeZero n], Binary.TorsionFree ((· + ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) :=
+  fun n _ => Torsion.module (G := Fin n → Fin n → ℝ)
 
 end binary.square_matrix.oplus

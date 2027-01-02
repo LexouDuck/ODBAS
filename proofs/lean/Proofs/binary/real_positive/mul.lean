@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Positive.Field
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Torsion
 
 /-! (ℝ⁺*, ×) -/
 
@@ -74,5 +75,9 @@ theorem periodic :
   have e : (2 : ℝ) ^ (n + 1) = 1 := congrArg (fun x : {x : ℝ // 0 < x} => (x : ℝ)) h
   have : (2 : ℕ) ^ (n + 1) = 1 := by exact_mod_cast e
   exact absurd this (Nat.one_lt_two_pow n.succ_ne_zero).ne'
+
+theorem torsion_free :
+    Binary.TorsionFree ((· * ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
+  Torsion.mul fun n a h => Subtype.ext ((pow_eq_one_iff_of_nonneg a.2.le n.succ_ne_zero).mp (congrArg Subtype.val h))
 
 end binary.real_positive.mul

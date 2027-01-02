@@ -3,6 +3,7 @@ import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
 import Odbas.Matrices
+import Odbas.Torsion
 
 /-! (ℝ^{m×n}, ⊙) -/
 
@@ -89,5 +90,9 @@ theorem regular :
   ⟨Matrix.of fun i j => (a i j)⁻¹, funext fun i => funext fun j => by
     show a i j * (a i j)⁻¹ * a i j = a i j
     by_cases h : a i j = 0 <;> simp [h]⟩
+
+theorem torsion_free :
+    ∀ (m n : ℕ) [NeZero m] [NeZero n], ¬ Binary.TorsionFree (Odbas.Matrices.hadamard : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ) :=
+  fun m n _ _ => Torsion.minus (R := Fin m → Fin n → ℝ) fun h => by have h : (-1 : ℝ) = 1 := congrFun (congrFun h 0) 0; norm_num at h
 
 end binary.matrix.hadamard

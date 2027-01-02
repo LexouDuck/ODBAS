@@ -1,4 +1,5 @@
 import Odbas.OpenInterval
+import Odbas.Torsion
 
 /-! (]-1;1[, ⊕_E) -/
 
@@ -44,5 +45,8 @@ theorem unipotent : ¬ Binary.Unipotent Odbas.OpenInterval.addSpeeds :=
 
 theorem periodic : ¬ Binary.Periodic Odbas.OpenInterval.addSpeeds :=
   Generic.add_not_periodic (G := Speed) fast_never
+
+theorem torsion_free : Binary.TorsionFree Odbas.OpenInterval.addSpeeds :=
+  Torsion.speeds
 
 end binary.interval_11_open.add_speeds

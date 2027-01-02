@@ -2,6 +2,7 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.NormNum
 import Odbas.NearMisses
 import Odbas.Partial
+import Odbas.Repeats
 
 /-! (𝔽ₚ, mod) -/
 
@@ -229,5 +230,11 @@ theorem left_involutory :
   fun h => closed fun p _ => by
     have := h p
     exact fun a b => (this a b).imp fun _ k => k.1
+
+theorem torsion_free :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.TorsionFree (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => unital fun p _ => by
+    have := h p
+    exact Classical.not_not.mp fun u => Repeats.not_unital (well_defined p) u this
 
 end binary.fp.mod

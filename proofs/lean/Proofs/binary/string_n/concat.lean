@@ -1,3 +1,4 @@
+import Odbas.Repeats
 import Odbas.Strings
 
 /-! (Σₙ*, &) -/
@@ -150,5 +151,9 @@ theorem centerless_except :
   by_cases e : a.val = 0
   · exact ⟨⟨1, two⟩, fun k => by rw [← k] at e; exact absurd e Nat.one_ne_zero⟩
   · exact ⟨⟨0, by omega⟩, fun k => e (by rw [← k])⟩
+
+theorem torsion_free :
+    ∀ (n : ℕ) [NeZero n], Binary.TorsionFree ((· ++ ·) : List (Fin n) → List (Fin n) → List (Fin n)) :=
+  fun _ _ => Repeats.conical (e := []) (fun a => ⟨List.append_nil a, rfl⟩) fun _ _ h => (List.append_eq_nil_iff.mp h).2
 
 end binary.string_n.concat

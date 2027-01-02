@@ -271,4 +271,8 @@ theorem left_involutory :
     ¬ Partial.LeftInvolutory (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
   Repeats.not_closed closed
 
+theorem torsion_free :
+    ¬ Partial.TorsionFree (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Repeats.not_unital well_defined unital
+
 end binary.quaternion.left_div

@@ -1,4 +1,5 @@
 import Odbas.Part
+import Odbas.Repeats
 import Proofs.binary.nat.add
 
 /-! (ℕ*, ×) -/
@@ -99,5 +100,10 @@ theorem conservative :
 theorem central :
     ¬ Binary.Central (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0}) :=
   Part.central part binary.nat.add.central
+
+theorem torsion_free :
+    Binary.TorsionFree (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0}) :=
+  Repeats.conical (e := ⟨1, one_ne_zero⟩) (fun a => ⟨Subtype.ext (mul_one a.1), Subtype.ext (one_mul a.1)⟩) fun a b h =>
+    Subtype.ext (Nat.dvd_one.mp ⟨a.1, by rw [Nat.mul_comm]; exact (congrArg Subtype.val h).symm⟩)
 
 end binary.nat_nonzero.mul

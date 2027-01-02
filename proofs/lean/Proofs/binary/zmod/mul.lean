@@ -1,6 +1,7 @@
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Torsion
 
 /-! (ℤ/nℤ, ×) -/
 
@@ -75,5 +76,9 @@ theorem right_autodistributive :
 
 theorem regular : ¬ ∀ (n : ℕ) [NeZero n], Binary.Regular ((· * ·) : ZMod n → ZMod n → ZMod n) :=
   fun h => absurd (h 4) (by decide)
+
+theorem torsion_free :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.TorsionFree ((· * ·) : ZMod n → ZMod n → ZMod n) :=
+  fun h => Torsion.minus (R := ZMod 3) (by decide) (h 3)
 
 end binary.zmod.mul

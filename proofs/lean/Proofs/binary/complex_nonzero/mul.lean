@@ -1,6 +1,7 @@
 import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Torsion
 
 /-! (ℂ*, ×) -/
 
@@ -57,5 +58,8 @@ theorem periodic : ¬ Binary.Periodic ((· * ·) : ℂˣ → ℂˣ → ℂˣ) :=
   have e : (2 : ℂ) ^ (n + 1) = 1 := congrArg (fun x : ℂˣ => (x : ℂ)) h
   have : (2 : ℕ) ^ (n + 1) = 1 := by exact_mod_cast e
   exact absurd this (Nat.one_lt_two_pow n.succ_ne_zero).ne'
+
+theorem torsion_free : ¬ Binary.TorsionFree ((· * ·) : ℂˣ → ℂˣ → ℂˣ) :=
+  Torsion.minus (R := ℂˣ) fun h => by have h := congrArg Units.val h; norm_num at h
 
 end binary.complex_nonzero.mul

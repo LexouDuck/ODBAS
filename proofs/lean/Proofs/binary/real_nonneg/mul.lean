@@ -2,6 +2,7 @@ import Mathlib.Basic.NNReal.Basic
 import Mathlib.Data.Nat.Cast.Field
 import Odbas.ExceptZero
 import Odbas.Part
+import Odbas.Torsion
 import Proofs.binary.nat.mul
 
 /-! (ℝ⁺, ×) -/
@@ -107,5 +108,8 @@ theorem right_inversible_except :
 theorem weakly_inversible_except :
     Binary.Except.WeaklyInversible ((· * ·) : NNReal → NNReal → NNReal) 0 :=
   ExceptZero.mul_weaklyInversible (fun _ => mul_inv_cancel₀) (fun _ => inv_mul_cancel₀)
+
+theorem torsion_free : Binary.TorsionFree ((· * ·) : NNReal → NNReal → NNReal) :=
+  Torsion.mul (G := NNReal) fun n _ h => (pow_eq_one_iff.mp h).resolve_right n.succ_ne_zero
 
 end binary.real_nonneg.mul

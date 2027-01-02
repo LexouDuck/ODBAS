@@ -253,4 +253,8 @@ theorem left_involutory_where_defined :
     subst h; rw [Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero b0)] at e; subst e
     rw [Nat.mul_div_cancel _ (Nat.pos_of_ne_zero x0)] at i; exact i.symm
 
+theorem torsion_free :
+    ¬ Partial.TorsionFree (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Repeats.not_unital well_defined unital
+
 end binary.nat.div

@@ -4,6 +4,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.NearMisses
 import Odbas.Repeats
+import Odbas.Torsion
 
 /-! ([-1;1], +) -/
 
@@ -367,5 +368,9 @@ theorem right_divisible :
 theorem left_involutory :
     ¬ Partial.LeftInvolutory (fun a b c => a.1 + b.1 = c.1 : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop) :=
   Repeats.not_closed closed
+
+theorem torsion_free :
+    Partial.TorsionFree (fun a b c => a.1 + b.1 = c.1 : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop) :=
+  Torsion.interval (by norm_num)
 
 end binary.interval_11.add

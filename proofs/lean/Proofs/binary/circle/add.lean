@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Topology.Instances.AddCircle.Defs
 import Odbas.Groups
+import Odbas.Torsion
 
 /-! (𝕊¹, +) -/
 
@@ -150,5 +151,9 @@ theorem left_divisible :
 theorem right_divisible :
     Binary.RightDivisible ((· + ·) : AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi)) :=
   Groups.rightDivisible (G := M)
+
+theorem torsion_free :
+    ¬ Binary.TorsionFree ((· + ·) : AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi)) :=
+  Torsion.circle
 
 end binary.circle.add

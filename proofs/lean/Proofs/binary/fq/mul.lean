@@ -2,6 +2,7 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.NormNum
 import Odbas.ExceptZero
 import Odbas.Generic
+import Odbas.Torsion
 
 /-! (𝔽_q, ×) -/
 
@@ -92,5 +93,11 @@ theorem inversible_except :
 theorem weakly_inversible_except :
     ∀ (F : Type) [Field F] [Finite F], Binary.Except.WeaklyInversible ((· * ·) : F → F → F) 0 :=
   fun _ _ _ => ExceptZero.mul_weaklyInversible (fun _ => mul_inv_cancel₀) (fun _ => inv_mul_cancel₀)
+
+theorem torsion_free : ¬ ∀ (F : Type) [Field F] [Finite F], Binary.TorsionFree ((· * ·) : F → F → F) :=
+  fun h => by
+    have n : (-1 : ZMod 3) ≠ 1 := by decide
+    have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+    exact Torsion.minus n (h (ZMod 3))
 
 end binary.fq.mul

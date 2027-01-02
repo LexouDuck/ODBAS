@@ -239,4 +239,8 @@ theorem left_involutory :
     ¬ Partial.LeftInvolutory (Odbas.Tetration.Tetration (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c) : ℤ → ℤ → ℤ → Prop) :=
   Repeats.not_closed closed
 
+theorem torsion_free :
+    ¬ Partial.TorsionFree (Odbas.Tetration.Tetration (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c) : ℤ → ℤ → ℤ → Prop) :=
+  Repeats.not_unital well_defined unital
+
 end binary.int.tetration

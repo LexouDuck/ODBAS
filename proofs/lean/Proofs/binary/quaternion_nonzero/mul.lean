@@ -2,6 +2,7 @@ import Mathlib.Algebra.Quaternion
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Groups
+import Odbas.Torsion
 
 /-! (ℍ*, ×) -/
 
@@ -162,5 +163,11 @@ theorem centerless :
     ¬ Binary.Centerless ((· * ·) : (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ) :=
   Binary.not_centerless (z := two) Groups.neutral two_central fun h => by
   have := congrArg (fun q : (Quaternion ℝ)ˣ => q.val.re) h; norm_num [two] at this
+
+theorem torsion_free :
+    ¬ Binary.TorsionFree ((· * ·) : (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ) :=
+  Torsion.minus (R := (Quaternion ℝ)ˣ) fun h => Torsion.minus_ne (R := Quaternion ℝ) (fun h => by
+    have h : (2 : ℝ) • (1 : Quaternion ℝ) = 0 := by rw [two_smul]; exact h
+    exact (smul_ne_zero two_ne_zero one_ne_zero) h) (congrArg Units.val h)
 
 end binary.quaternion_nonzero.mul

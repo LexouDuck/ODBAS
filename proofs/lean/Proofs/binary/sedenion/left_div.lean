@@ -251,4 +251,8 @@ theorem left_involutory :
     ¬ Partial.LeftInvolutory (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   Repeats.not_closed closed
 
+theorem torsion_free :
+    ¬ Partial.TorsionFree (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Repeats.not_unital well_defined unital
+
 end binary.sedenion.left_div

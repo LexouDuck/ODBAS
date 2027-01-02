@@ -1,4 +1,5 @@
 import Odbas.Octonions
+import Odbas.Torsion
 
 /-! (𝕆, +) -/
 
@@ -62,5 +63,9 @@ theorem central : ¬ Binary.Central ((· + ·) : Octonion → Octonion → Octon
 
 theorem moufang : Binary.Moufang ((· + ·) : Octonion → Octonion → Octonion) :=
   fun a b c => by show a + (b + (a + c)) = a + b + a + c; abel
+
+theorem torsion_free :
+    Binary.TorsionFree ((· + ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
+  Torsion.module (G := Odbas.Octonion)
 
 end binary.octonion.add

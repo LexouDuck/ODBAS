@@ -2,6 +2,7 @@ import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Torsion
 
 /-! (ℚ*, ×) -/
 
@@ -58,5 +59,8 @@ theorem periodic : ¬ Binary.Periodic ((· * ·) : ℚˣ → ℚˣ → ℚˣ) :=
   have e : (2 : ℚ) ^ (n + 1) = 1 := congrArg (fun x : ℚˣ => (x : ℚ)) h
   have : (2 : ℕ) ^ (n + 1) = 1 := by exact_mod_cast e
   exact absurd this (Nat.one_lt_two_pow n.succ_ne_zero).ne'
+
+theorem torsion_free : ¬ Binary.TorsionFree ((· * ·) : ℚˣ → ℚˣ → ℚˣ) :=
+  Torsion.minus (R := ℚˣ) fun h => by have h := congrArg Units.val h; norm_num at h
 
 end binary.rat_nonzero.mul

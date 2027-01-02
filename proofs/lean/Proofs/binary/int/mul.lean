@@ -1,6 +1,7 @@
 import Mathlib.Tactic.NormNum
 import Odbas
 import Odbas.Generic
+import Odbas.Torsion
 
 /-! (ℤ, ×) -/
 
@@ -65,5 +66,8 @@ theorem regular : ¬ Binary.Regular Int.mul := fun h => by
 theorem central : ¬ Binary.Central Int.mul := fun h => absurd (h 0 1) (by norm_num)
 
 -- Not proved here, though the rules may settle it: left-unital, right-unital, inversible, right-inversible, left-absorbant, right-absorbant, right-divisible
+
+theorem torsion_free : ¬ Binary.TorsionFree Int.mul :=
+  Torsion.minus (R := ℤ) (by norm_num)
 
 end binary.int.mul

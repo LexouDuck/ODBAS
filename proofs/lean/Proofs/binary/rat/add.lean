@@ -2,6 +2,7 @@ import Mathlib.Algebra.Field.Rat
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Torsion
 
 /-! (ℚ, +) -/
 
@@ -58,5 +59,8 @@ theorem central : ¬ Binary.Central ((· + ·) : ℚ → ℚ → ℚ) :=
   fun h => absurd (h 0 0 1) (by norm_num)
 
 theorem moufang : Binary.Moufang ((· + ·) : ℚ → ℚ → ℚ) := by (repeat intro); beta_reduce; ring
+
+theorem torsion_free : Binary.TorsionFree ((· + ·) : ℚ → ℚ → ℚ) :=
+  Torsion.number (G := ℚ)
 
 end binary.rat.add

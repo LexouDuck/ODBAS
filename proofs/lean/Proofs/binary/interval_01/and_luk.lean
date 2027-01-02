@@ -1,3 +1,4 @@
+import Odbas.Repeats
 import Odbas.UnitInterval
 
 /-! ([0;1], ⊗_Ł) -/
@@ -136,5 +137,18 @@ theorem left_divisible : ¬ Binary.LeftDivisible Odbas.UnitInterval.strongAnd :=
 
 theorem right_divisible : ¬ Binary.RightDivisible Odbas.UnitInterval.strongAnd :=
   Absorbing.not_rightDivisible strongAnd_monoid ne
+
+theorem torsion_free : Binary.TorsionFree Odbas.UnitInterval.strongAnd :=
+  by
+  have unit := unital
+  obtain ⟨e, n, _⟩ := unit
+  obtain rfl : e = ⟨1, by norm_num⟩ := Subtype.ext (by
+    have h := congrArg Subtype.val (n ⟨1, by norm_num⟩).1
+    change max ((1 : ℝ) + e.1 - 1) 0 = 1 at h
+    rw [add_sub_cancel_left, max_eq_left e.2.1] at h; exact h)
+  exact Repeats.conical n fun a b h => Subtype.ext (by
+    have h : max (a.1 + b.1 - 1) 0 = 1 := congrArg Subtype.val h
+    show b.1 = 1
+    rcases max_cases (a.1 + b.1 - 1) 0 with k | k <;> linarith [k.1, a.2.2, b.2.2])
 
 end binary.interval_01.and_luk

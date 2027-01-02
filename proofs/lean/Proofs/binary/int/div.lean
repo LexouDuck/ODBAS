@@ -247,4 +247,8 @@ theorem left_involutory_where_defined :
     subst h; rw [Int.mul_ediv_cancel_left _ b0] at e; subst e
     rw [Int.mul_ediv_cancel _ x0] at i; exact i.symm
 
+theorem torsion_free :
+    ¬ Partial.TorsionFree (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
+  Repeats.not_unital well_defined unital
+
 end binary.int.div

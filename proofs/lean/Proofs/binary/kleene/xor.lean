@@ -52,4 +52,13 @@ theorem right_divisible : ¬ RightDivisible Odbas.Kleene.xor := by decide
 
 -- Not proved here, though the rules may settle it: periodic, power-associative
 
+theorem torsion_free : ¬ Binary.TorsionFree Odbas.Kleene.xor :=
+  by
+  rintro ⟨e, n, h⟩
+  cases e <;> first
+    | exact absurd (n .T).1 (by decide)
+    | exact absurd (n .F).1 (by decide)
+    | exact absurd (h .F 1) (by decide)
+    | exact absurd (h .T 1) (by decide)
+
 end binary.kleene.xor

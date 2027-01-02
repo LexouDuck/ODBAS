@@ -3,6 +3,7 @@ import Mathlib.Data.NNRat.Defs
 import Mathlib.Data.Nat.Cast.Field
 import Odbas.ExceptZero
 import Odbas.Part
+import Odbas.Torsion
 import Proofs.binary.nat.mul
 
 /-! (ℚ⁺, ×) -/
@@ -100,5 +101,8 @@ theorem right_inversible_except : Binary.Except.RightInversible ((· * ·) : ℚ
 
 theorem weakly_inversible_except : Binary.Except.WeaklyInversible ((· * ·) : ℚ≥0 → ℚ≥0 → ℚ≥0) 0 :=
   ExceptZero.mul_weaklyInversible (fun _ => mul_inv_cancel₀) (fun _ => inv_mul_cancel₀)
+
+theorem torsion_free : Binary.TorsionFree ((· * ·) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
+  Torsion.mul (G := ℚ≥0) fun n _ h => (pow_eq_one_iff.mp h).resolve_right n.succ_ne_zero
 
 end binary.rat_nonneg.mul

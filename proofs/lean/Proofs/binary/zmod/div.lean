@@ -4,6 +4,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Odbas.NearMisses
 import Odbas.Partial
+import Odbas.Repeats
 
 /-! (ℤ/nℤ, ÷) -/
 
@@ -256,5 +257,11 @@ theorem left_involutory :
 theorem left_involutory_where_defined :
     ∀ (n : ℕ) [NeZero n], Partial.WhereDefined.LeftInvolutory (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
   fun n _ a b x v ⟨h, _⟩ ⟨_, k⟩ => (k b (by rw [mul_comm]; exact h)).symm
+
+theorem torsion_free :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.TorsionFree (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => unital fun n _ => by
+    have := h n
+    exact Classical.not_not.mp fun u => Repeats.not_unital (well_defined n) u this
 
 end binary.zmod.div

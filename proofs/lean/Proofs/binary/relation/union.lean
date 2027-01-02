@@ -157,4 +157,7 @@ theorem right_divisible : ¬ Partial.RightDivisible (Partial.results Table.union
 theorem left_involutory : ¬ Partial.LeftInvolutory (Odbas.Partial.results Odbas.Table.union) :=
   Repeats.not_closed closed
 
+theorem torsion_free : ¬ Partial.TorsionFree (Odbas.Partial.results Odbas.Table.union) :=
+  Repeats.not_unital well_defined unital
+
 end binary.relation.union

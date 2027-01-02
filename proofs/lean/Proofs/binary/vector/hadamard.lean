@@ -1,6 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Torsion
 
 /-! (ℝⁿ, ⊙) -/
 
@@ -75,5 +76,9 @@ theorem regular : Binary.Regular ((· * ·) : (Fin n → ℝ) → (Fin n → ℝ
   ⟨fun i => (a i)⁻¹, funext fun i => by
     show a i * (a i)⁻¹ * a i = a i
     by_cases h : a i = 0 <;> simp [h]⟩
+
+theorem torsion_free :
+    ∀ (n : ℕ) [NeZero n], ¬ Binary.TorsionFree ((· * ·) : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) :=
+  fun n _ => Torsion.minus (R := Fin n → ℝ) fun h => by have h : (-1 : ℝ) = 1 := congrFun h 0; norm_num at h
 
 end binary.vector.hadamard

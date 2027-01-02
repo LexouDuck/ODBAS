@@ -1,4 +1,5 @@
 import Odbas.Octonions
+import Odbas.Torsion
 
 /-! (𝕆*, ×) -/
 
@@ -230,5 +231,12 @@ theorem centerless :
   Binary.not_centerless (z := two) neutral
   (fun a => Subtype.ext ((Hypercomplex.scale_left 2 1 a.1).trans (by
     rw [one_mul]; exact ((Hypercomplex.scale_right 2 a.1 1).trans (by rw [mul_one])).symm))) two_one
+
+theorem torsion_free :
+    ¬ Binary.TorsionFree (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0}) :=
+  Repeats.torsion (e := ⟨1, one_ne_zero⟩) ⟨-1, neg_ne_zero.mpr one_ne_zero⟩ 1 (fun a => ⟨Subtype.ext (mul_one a.1), Subtype.ext (one_mul a.1)⟩)
+    (Subtype.ext (by show (-1 : Odbas.Octonion) * -1 = 1; rw [neg_mul_neg, one_mul])) fun h => Torsion.minus_ne (R := Odbas.Octonion) (fun h => by
+      have h : (2 : ℝ) • (1 : Odbas.Octonion) = 0 := by rw [two_smul]; exact h
+      exact (smul_ne_zero two_ne_zero one_ne_zero) h) (congrArg Subtype.val h)
 
 end binary.octonion_nonzero.mul

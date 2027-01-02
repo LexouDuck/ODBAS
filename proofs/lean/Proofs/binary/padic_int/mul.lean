@@ -2,6 +2,7 @@ import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib.Tactic.NormNum
 import Odbas.ExceptZero
 import Odbas.Generic
+import Odbas.Torsion
 
 /-! (ℤₚ, ×) -/
 
@@ -86,5 +87,9 @@ theorem regular : ¬ Binary.Regular ((· * ·) : PadicInt p → PadicInt p → P
   have p0 : (p : PadicInt p) ≠ 0 := NeZero.ne _
   have e : (p : PadicInt p) * x = 1 := mul_right_cancel₀ p0 (hx.trans (one_mul _).symm)
   exact PadicInt.p_nonunit (IsUnit.of_mul_eq_one x e)
+
+theorem torsion_free :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Binary.TorsionFree ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  fun p _ => Torsion.minus (R := PadicInt p) (Torsion.minus_ne (by rw [one_add_one_eq_two]; exact two_ne_zero))
 
 end binary.padic_int.mul

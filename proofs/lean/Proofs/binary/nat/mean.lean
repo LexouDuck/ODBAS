@@ -178,4 +178,7 @@ theorem left_involutory :
     ¬ Partial.LeftInvolutory (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
   Repeats.not_closed closed
 
+theorem torsion_free : ¬ Partial.TorsionFree (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Repeats.not_unital well_defined unital
+
 end binary.nat.mean

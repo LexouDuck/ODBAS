@@ -2,6 +2,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.Tactic.NormNum
 import Odbas.Groups
+import Odbas.Torsion
 
 /-! (GL(n,ℝ), ×) -/
 
@@ -177,5 +178,9 @@ theorem centerless :
   fun h => by
   have c := Binary.not_centerless (z := two 1) Groups.neutral (commutes 1) fun h => never 1 0 (by rw [zero_add, pow_one]; exact h)
   exact c (h 1)
+
+theorem torsion_free :
+    ∀ (n : ℕ) [NeZero n], ¬ Binary.TorsionFree ((· * ·) : Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ) :=
+  fun n _ => Torsion.general_linear n
 
 end binary.general_linear.mul

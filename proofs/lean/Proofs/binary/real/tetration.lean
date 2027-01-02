@@ -213,4 +213,8 @@ theorem left_involutory :
     ¬ Partial.LeftInvolutory (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
   Repeats.not_closed closed
 
+theorem torsion_free :
+    ¬ Partial.TorsionFree (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
+  Repeats.not_unital well_defined unital
+
 end binary.real.tetration

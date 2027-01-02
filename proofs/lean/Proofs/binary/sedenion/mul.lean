@@ -1,6 +1,7 @@
 import Odbas.ExceptZero
 import Odbas.Generic
 import Odbas.Octonions
+import Odbas.Torsion
 
 /-! (𝕊, ×) -/
 
@@ -162,5 +163,11 @@ theorem inversible_except :
 theorem weakly_inversible_except :
     Binary.Except.WeaklyInversible ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) 0 :=
   ExceptZero.mul_weaklyInversible (fun _ => Hypercomplex.mul_inv) (fun _ => Hypercomplex.inv_mul)
+
+theorem torsion_free :
+    ¬ Binary.TorsionFree ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
+  Torsion.minus (R := Odbas.Sedenion) (Torsion.minus_ne fun h => by
+    have h : (2 : ℝ) • (1 : Odbas.Sedenion) = 0 := by rw [two_smul]; exact h
+    exact (smul_ne_zero two_ne_zero one_ne_zero) h)
 
 end binary.sedenion.mul

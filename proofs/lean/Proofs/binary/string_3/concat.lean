@@ -1,3 +1,4 @@
+import Odbas.Repeats
 import Odbas.Strings
 
 /-! (Σ₃*, &) -/
@@ -124,5 +125,8 @@ theorem right_divisible :
 
 theorem centerless : Binary.Centerless ((· ++ ·) : List (Fin 3) → List (Fin 3) → List (Fin 3)) :=
   Strings.centerless (by decide)
+
+theorem torsion_free : Binary.TorsionFree ((· ++ ·) : List (Fin 3) → List (Fin 3) → List (Fin 3)) :=
+  Repeats.conical (e := []) (fun a => ⟨List.append_nil a, rfl⟩) fun _ _ h => (List.append_eq_nil_iff.mp h).2
 
 end binary.string_3.concat

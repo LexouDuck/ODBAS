@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Order.Ring.Int
 import Odbas.Part
+import Odbas.Repeats
 import Proofs.binary.nat.add
 
 /-! (ℤ*, ×) -/
@@ -100,5 +101,10 @@ theorem conservative :
 theorem central :
     ¬ Binary.Central (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0}) :=
   Part.central part binary.nat.add.central
+
+theorem torsion_free :
+    ¬ Binary.TorsionFree (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0}) :=
+  Repeats.torsion (e := ⟨1, by norm_num⟩) ⟨-1, by norm_num⟩ 1 (fun a => ⟨Subtype.ext (mul_one a.1), Subtype.ext (one_mul a.1)⟩)
+    (Subtype.ext (by show (-1 : ℤ) * -1 = 1; rw [neg_mul_neg, one_mul])) fun h => by have h := congrArg Subtype.val h; change (-1 : ℤ) = 1 at h; norm_num at h
 
 end binary.int_nonzero.mul

@@ -251,4 +251,8 @@ theorem left_involutory_where_defined :
     subst e; rw [← i, div_div_cancel₀]
     rintro rfl; exact x0 (zero_div b)
 
+theorem torsion_free :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.TorsionFree (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun p _ => Repeats.not_unital (well_defined p) (unital p)
+
 end binary.fp.div

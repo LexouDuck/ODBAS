@@ -4,6 +4,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Odbas.NearMisses
 import Odbas.Part
+import Odbas.Repeats
 import Proofs.binary.nat.add
 
 /-! ([0;1], ×) -/
@@ -113,5 +114,19 @@ theorem right_cancellative_except :
     Binary.Except.RightCancellative (fun a b => ⟨a.1 * b.1, ⟨mul_nonneg a.2.1 b.2.1, mul_le_one₀ a.2.2 b.2.1 b.2.2⟩⟩ : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1}) ⟨0, by norm_num, by norm_num⟩ :=
   fun a b c h _ _ e =>
   Subtype.ext (mul_right_cancel₀ (fun k => h (Subtype.ext k)) (congrArg Subtype.val e))
+
+theorem torsion_free :
+    Binary.TorsionFree (fun a b => ⟨a.1 * b.1, ⟨mul_nonneg a.2.1 b.2.1, mul_le_one₀ a.2.2 b.2.1 b.2.2⟩⟩ : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1}) :=
+  by
+  have unit := unital
+  obtain ⟨e, n, _⟩ := unit
+  obtain rfl : e = ⟨1, by norm_num⟩ := Subtype.ext (by
+    have h := congrArg Subtype.val (n ⟨1, by norm_num⟩).1
+    change (1 : ℝ) * e.1 = 1 at h
+    linarith)
+  exact Repeats.conical n fun a b h => Subtype.ext (by
+    have h : a.1 * b.1 = 1 := congrArg Subtype.val h
+    show b.1 = 1
+    nlinarith [a.2.1, a.2.2, b.2.1, b.2.2, mul_nonneg (sub_nonneg.mpr a.2.2) b.2.1])
 
 end binary.interval_01.mul

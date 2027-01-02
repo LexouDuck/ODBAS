@@ -1,4 +1,5 @@
 import Mathlib.Data.Fintype.EquivFin
+import Odbas.Repeats
 import Odbas.Strings
 
 /-! (Σ_∞*, &) -/
@@ -130,5 +131,9 @@ theorem right_divisible :
 
 theorem centerless : Binary.Centerless ((· ++ ·) : List A → List A → List A) :=
   Strings.centerless fun a => exists_ne a
+
+theorem torsion_free :
+    ∀ (A : Type) [Infinite A], Binary.TorsionFree ((· ++ ·) : List A → List A → List A) :=
+  fun _ _ => Repeats.conical (e := []) (fun a => ⟨List.append_nil a, rfl⟩) fun _ _ h => (List.append_eq_nil_iff.mp h).2
 
 end binary.string_inf.concat

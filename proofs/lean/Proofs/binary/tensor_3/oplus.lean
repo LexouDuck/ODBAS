@@ -1,6 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Torsion
 
 /-! (ℝ^{m×n×o}, ⊕) -/
 
@@ -65,5 +66,9 @@ theorem periodic :
     ¬ Binary.Periodic ((· + ·) : (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ)) :=
   Generic.add_not_periodic (G := Fin m → Fin n → Fin o → ℝ) (x := fun _ _ _ => 1) fun n h =>
   absurd (congrFun (congrFun (congrFun h 0) 0) 0) (by simpa using Nat.cast_add_one_ne_zero n)
+
+theorem torsion_free :
+    ∀ (m n o : ℕ) [NeZero m] [NeZero n] [NeZero o], Binary.TorsionFree ((· + ·) : (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ)) :=
+  fun m n o _ _ _ => Torsion.module (G := Fin m → Fin n → Fin o → ℝ)
 
 end binary.tensor_3.oplus

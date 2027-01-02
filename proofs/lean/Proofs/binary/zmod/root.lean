@@ -1,6 +1,7 @@
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Partial
+import Odbas.Repeats
 
 /-! (ℤ/nℤ, √) -/
 
@@ -207,5 +208,11 @@ theorem left_involutory :
   fun h => closed fun n _ => by
     have := h n
     exact fun a b => (this a b).imp fun _ k => k.1
+
+theorem torsion_free :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.TorsionFree (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => unital fun n _ => by
+    have := h n
+    exact Classical.not_not.mp fun u => Repeats.not_unital (well_defined n) u this
 
 end binary.zmod.root

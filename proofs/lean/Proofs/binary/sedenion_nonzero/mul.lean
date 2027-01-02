@@ -1,5 +1,6 @@
 import Odbas.Octonions
 import Odbas.Repeats
+import Odbas.Torsion
 
 /-! (𝕊*, ×) -/
 
@@ -357,5 +358,12 @@ theorem centerless :
 theorem left_involutory :
     ¬ Partial.LeftInvolutory (fun a b c => a.1 * b.1 = c.1 : {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → Prop) :=
   Repeats.not_closed closed
+
+theorem torsion_free :
+    ¬ Partial.TorsionFree (fun a b c => a.1 * b.1 = c.1 : {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → Prop) :=
+  Repeats.partial_torsion (e := ⟨1, one_ne_zero⟩) well_defined ⟨-1, neg_ne_zero.mpr one_ne_zero⟩ 1 (fun a => ⟨mul_one a.1, one_mul a.1⟩)
+    ⟨_, rfl, (by rw [neg_mul_neg, one_mul] : (-1 : Odbas.Sedenion) * -1 = 1)⟩ fun h => Torsion.minus_ne (R := Odbas.Sedenion) (fun h => by
+      have h : (2 : ℝ) • (1 : Odbas.Sedenion) = 0 := by rw [two_smul]; exact h
+      exact (smul_ne_zero two_ne_zero one_ne_zero) h) (congrArg Subtype.val h)
 
 end binary.sedenion_nonzero.mul

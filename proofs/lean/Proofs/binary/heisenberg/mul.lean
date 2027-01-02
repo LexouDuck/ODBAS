@@ -1,6 +1,7 @@
 import Mathlib.Tactic.NormNum
 import Odbas.Groups
 import Odbas.Heisenberg
+import Odbas.Torsion
 
 /-! (H₃(ℝ), ×) -/
 
@@ -154,5 +155,9 @@ theorem centerless :
     ¬ Binary.Centerless ((· * ·) : Odbas.Heisenberg → Odbas.Heisenberg → Odbas.Heisenberg) :=
   Binary.not_centerless (z := c) Groups.neutral
     (fun a => by ext <;> simp [add_comm]) c_one
+
+theorem torsion_free :
+    Binary.TorsionFree ((· * ·) : Odbas.Heisenberg → Odbas.Heisenberg → Odbas.Heisenberg) :=
+  Torsion.heisenberg
 
 end binary.heisenberg.mul

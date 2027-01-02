@@ -1,6 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Torsion
 
 /-! (ℝ^{i₁×…×iₙ}, ⊙) -/
 
@@ -87,5 +88,9 @@ theorem regular :
   ⟨fun i => (a i)⁻¹, funext fun i => by
     show a i * (a i)⁻¹ * a i = a i
     by_cases h : a i = 0 <;> simp [h]⟩
+
+theorem torsion_free :
+    ∀ (n : ℕ) (i : Fin n → ℕ) [∀ k, NeZero (i k)], ¬ Binary.TorsionFree ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  fun n i _ => Torsion.minus (R := (∀ k, Fin (i k)) → ℝ) fun h => by have h : (-1 : ℝ) = 1 := congrFun h 0; norm_num at h
 
 end binary.tensor_n.hadamard

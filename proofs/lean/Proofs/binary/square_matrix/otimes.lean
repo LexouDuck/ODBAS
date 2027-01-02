@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
 import Odbas.Matrices
+import Odbas.Torsion
 
 /-! (ℝ^{n×n}, ⊗) -/
 
@@ -113,5 +114,10 @@ theorem centerless :
     ¬ ∀ (n : ℕ) [NeZero n], Binary.Centerless ((· * ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) :=
   fun h =>
   Generic.mul_not_centerless (h 1)
+
+theorem torsion_free :
+    ∀ (n : ℕ) [NeZero n], ¬ Binary.TorsionFree ((· * ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) :=
+  fun n _ => Torsion.minus (R := Matrix (Fin n) (Fin n) ℝ) fun h => by
+    have h := congrFun (congrFun h 0) 0; rw [Matrix.neg_apply, Matrix.one_apply_eq] at h; norm_num at h
 
 end binary.square_matrix.otimes

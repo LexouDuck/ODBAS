@@ -1,4 +1,5 @@
 import Odbas.Octonions
+import Odbas.Torsion
 
 /-! (𝕊, +) -/
 
@@ -63,5 +64,9 @@ theorem central : ¬ Binary.Central ((· + ·) : Sedenion → Sedenion → Seden
 
 theorem moufang : Binary.Moufang ((· + ·) : Sedenion → Sedenion → Sedenion) :=
   fun a b c => by show a + (b + (a + c)) = a + b + a + c; abel
+
+theorem torsion_free :
+    Binary.TorsionFree ((· + ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
+  Torsion.module (G := Odbas.Sedenion)
 
 end binary.sedenion.add
