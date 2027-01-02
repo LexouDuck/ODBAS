@@ -114,6 +114,12 @@ abbrev Rigid : Prop := ∀ f g : S → S, (∀ a, g (f a) = a) → (∀ a, f (g 
 abbrev LeftDivisible : Prop := ∀ a b, Unique fun x => op x a b
 abbrev RightDivisible : Prop := ∀ a b, Unique fun y => op a y b
 abbrev Divisible : Prop := LeftDivisible op ∧ RightDivisible op
+/-- It is defined everywhere, and it is a nilpotent group. -/
+abbrev Nilpotent : Prop := ∃ f : S → S → S, (∀ a b c, op a b c ↔ f a b = c) ∧ Binary.Nilpotent f
+/-- It is defined everywhere, and it is a solvable group. -/
+abbrev Solvable : Prop := ∃ f : S → S → S, (∀ a b c, op a b c ↔ f a b = c) ∧ Binary.Solvable f
+/-- It is defined everywhere, and it is a simple group. -/
+abbrev Simple : Prop := ∃ f : S → S → S, (∀ a b c, op a b c ↔ f a b = c) ∧ Binary.Simple f
 
 /-! ### When there is no neutral element -/
 
@@ -132,6 +138,19 @@ theorem rightAnticommutative_of_no_neutral : ¬ RightAnticommutative op :=
   fun ⟨e, h, _⟩ => no e h
 theorem periodic_of_no_neutral : ¬ Periodic op := fun ⟨e, h, _⟩ => no e h
 
+end
+
+/-! ### When it is not defined everywhere -/
+
+section
+variable {op} (no : ¬ Closed op)
+include no
+theorem not_semisymmetric_of : ¬ Semisymmetric op := fun h => no fun a b => (h a b).imp fun _ => And.left
+theorem not_inverseProperty_of : ¬ InverseProperty op := fun ⟨_, _, h⟩ => no fun a b => by
+  obtain ⟨_, _, h⟩ := h a; obtain ⟨⟨x, k, _⟩, _⟩ := h b; exact ⟨x, k⟩
+theorem not_nilpotent_of : ¬ Nilpotent op := fun ⟨f, h, _⟩ => no fun a b => ⟨f a b, (h _ _ _).mpr rfl⟩
+theorem not_solvable_of : ¬ Solvable op := fun ⟨f, h, _⟩ => no fun a b => ⟨f a b, (h _ _ _).mpr rfl⟩
+theorem not_simple_of : ¬ Simple op := fun ⟨f, h, _⟩ => no fun a b => ⟨f a b, (h _ _ _).mpr rfl⟩
 end
 
 /-! ### When nothing can be put on the right of some `z`, as with ÷, whose `z` is 0 -/

@@ -189,4 +189,21 @@ theorem functionally_complete :
     ¬ Partial.FunctionallyComplete (fun a b c => a + b = 2 * c : Int → Int → Int → Prop) :=
   Repeats.not_complete_of (z := 0) (b := 1) (fun _ h => by omega) (by decide)
 
+theorem semisymmetric :
+    ¬ Partial.Semisymmetric (fun a b c => a + b = 2 * c : Int → Int → Int → Prop) :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property :
+    ¬ Partial.InverseProperty (fun a b c => a + b = 2 * c : Int → Int → Int → Prop) :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent : ¬ Partial.Nilpotent (fun a b c => a + b = 2 * c : Int → Int → Int → Prop) :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable : ¬ Partial.Solvable (fun a b c => a + b = 2 * c : Int → Int → Int → Prop) :=
+  Partial.not_solvable_of closed
+
+theorem simple : ¬ Partial.Simple (fun a b c => a + b = 2 * c : Int → Int → Int → Prop) :=
+  Partial.not_simple_of closed
+
 end binary.int.mean

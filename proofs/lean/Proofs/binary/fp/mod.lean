@@ -247,4 +247,34 @@ theorem functionally_complete :
     ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.FunctionallyComplete (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
   fun p _ => Repeats.not_complete_of (z := 0) (b := 1) (fun _ h => absurd rfl h.1) one_ne_zero
 
+theorem semisymmetric :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Semisymmetric (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => closed fun p _ => by
+    obtain h := h p
+    exact Classical.byContradiction fun n => Partial.not_semisymmetric_of n h
+
+theorem inverse_property :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.InverseProperty (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => closed fun p _ => by
+    obtain h := h p
+    exact Classical.byContradiction fun n => Partial.not_inverseProperty_of n h
+
+theorem nilpotent :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Nilpotent (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => closed fun p _ => by
+    obtain h := h p
+    exact Classical.byContradiction fun n => Partial.not_nilpotent_of n h
+
+theorem solvable :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Solvable (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => closed fun p _ => by
+    obtain h := h p
+    exact Classical.byContradiction fun n => Partial.not_solvable_of n h
+
+theorem simple :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Simple (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => closed fun p _ => by
+    obtain h := h p
+    exact Classical.byContradiction fun n => Partial.not_simple_of n h
+
 end binary.fp.mod

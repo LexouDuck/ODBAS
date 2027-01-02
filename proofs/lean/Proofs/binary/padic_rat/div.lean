@@ -261,4 +261,24 @@ theorem functionally_complete :
     ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.FunctionallyComplete (fun a b c => b ≠ 0 ∧ a / b = c : Padic p → Padic p → Padic p → Prop) :=
   fun p _ => Repeats.not_complete_of (z := 0) (b := 1) (fun _ h => absurd rfl h.1) one_ne_zero
 
+theorem semisymmetric :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.Semisymmetric (fun a b c => b ≠ 0 ∧ a / b = c : Padic p → Padic p → Padic p → Prop) :=
+  fun p _ => Partial.not_semisymmetric_of (closed p)
+
+theorem inverse_property :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.InverseProperty (fun a b c => b ≠ 0 ∧ a / b = c : Padic p → Padic p → Padic p → Prop) :=
+  fun p _ => Partial.not_inverseProperty_of (closed p)
+
+theorem nilpotent :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.Nilpotent (fun a b c => b ≠ 0 ∧ a / b = c : Padic p → Padic p → Padic p → Prop) :=
+  fun p _ => Partial.not_nilpotent_of (closed p)
+
+theorem solvable :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.Solvable (fun a b c => b ≠ 0 ∧ a / b = c : Padic p → Padic p → Padic p → Prop) :=
+  fun p _ => Partial.not_solvable_of (closed p)
+
+theorem simple :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.Simple (fun a b c => b ≠ 0 ∧ a / b = c : Padic p → Padic p → Padic p → Prop) :=
+  fun p _ => Partial.not_simple_of (closed p)
+
 end binary.padic_rat.div

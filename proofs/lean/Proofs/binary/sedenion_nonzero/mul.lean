@@ -377,4 +377,24 @@ theorem functionally_complete :
       have h : (2 : ℝ) • (1 : Odbas.Sedenion) = 0 := by rw [two_smul]; exact h
       exact (smul_ne_zero two_ne_zero one_ne_zero) h) (congrArg Subtype.val h)
 
+theorem semisymmetric :
+    ¬ Partial.Semisymmetric (fun a b c => a.1 * b.1 = c.1 : {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → Prop) :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property :
+    ¬ Partial.InverseProperty (fun a b c => a.1 * b.1 = c.1 : {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → Prop) :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent :
+    ¬ Partial.Nilpotent (fun a b c => a.1 * b.1 = c.1 : {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → Prop) :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable :
+    ¬ Partial.Solvable (fun a b c => a.1 * b.1 = c.1 : {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → Prop) :=
+  Partial.not_solvable_of closed
+
+theorem simple :
+    ¬ Partial.Simple (fun a b c => a.1 * b.1 = c.1 : {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → Prop) :=
+  Partial.not_simple_of closed
+
 end binary.sedenion_nonzero.mul

@@ -274,4 +274,34 @@ theorem functionally_complete :
     ¬ ∀ (n : ℕ) [NeZero n], Partial.FunctionallyComplete (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
   fun h => Repeats.not_complete_of (S := ZMod 2) (z := 0) (b := 1) (fun v k => (k.2 0 (by simp)).symm) (by decide) (h 2)
 
+theorem semisymmetric :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.Semisymmetric (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => closed fun n _ => by
+    obtain h := h n
+    exact Classical.byContradiction fun n => Partial.not_semisymmetric_of n h
+
+theorem inverse_property :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.InverseProperty (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => closed fun n _ => by
+    obtain h := h n
+    exact Classical.byContradiction fun n => Partial.not_inverseProperty_of n h
+
+theorem nilpotent :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.Nilpotent (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => closed fun n _ => by
+    obtain h := h n
+    exact Classical.byContradiction fun n => Partial.not_nilpotent_of n h
+
+theorem solvable :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.Solvable (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => closed fun n _ => by
+    obtain h := h n
+    exact Classical.byContradiction fun n => Partial.not_solvable_of n h
+
+theorem simple :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.Simple (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => closed fun n _ => by
+    obtain h := h n
+    exact Classical.byContradiction fun n => Partial.not_simple_of n h
+
 end binary.zmod.div

@@ -225,4 +225,24 @@ theorem functionally_complete :
     ¬ Partial.FunctionallyComplete (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
   Repeats.not_complete_of (z := 1) (b := 0) (fun _ h => p.from_one h) zero_ne_one
 
+theorem semisymmetric :
+    ¬ Partial.Semisymmetric (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property :
+    ¬ Partial.InverseProperty (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent :
+    ¬ Partial.Nilpotent (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable :
+    ¬ Partial.Solvable (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_solvable_of closed
+
+theorem simple :
+    ¬ Partial.Simple (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_simple_of closed
+
 end binary.real.tetration

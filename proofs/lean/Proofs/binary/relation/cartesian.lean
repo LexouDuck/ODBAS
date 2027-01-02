@@ -184,4 +184,19 @@ theorem functionally_complete :
     ¬ Partial.FunctionallyComplete (Odbas.Partial.results Odbas.Table.product) :=
   Repeats.not_complete_of (z := blank ∅) (b := blank {0}) (fun v h => Option.some.inj (Eq.trans (Eq.symm h) (by decide))) (by decide)
 
+theorem semisymmetric : ¬ Partial.Semisymmetric (Odbas.Partial.results Odbas.Table.product) :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property : ¬ Partial.InverseProperty (Odbas.Partial.results Odbas.Table.product) :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent : ¬ Partial.Nilpotent (Odbas.Partial.results Odbas.Table.product) :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable : ¬ Partial.Solvable (Odbas.Partial.results Odbas.Table.product) :=
+  Partial.not_solvable_of closed
+
+theorem simple : ¬ Partial.Simple (Odbas.Partial.results Odbas.Table.product) :=
+  Partial.not_simple_of closed
+
 end binary.relation.cartesian

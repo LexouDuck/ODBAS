@@ -234,4 +234,34 @@ theorem functionally_complete :
     rw [thetaJoin_eq] at h
     rw [← h.2]; ext <;> simp [select, join, blank]) (by decide)
 
+theorem semisymmetric :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.Semisymmetric (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => closed fun θ => by
+    obtain h := h θ
+    exact Classical.byContradiction fun n => Partial.not_semisymmetric_of n h
+
+theorem inverse_property :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.InverseProperty (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => closed fun θ => by
+    obtain h := h θ
+    exact Classical.byContradiction fun n => Partial.not_inverseProperty_of n h
+
+theorem nilpotent :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.Nilpotent (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => closed fun θ => by
+    obtain h := h θ
+    exact Classical.byContradiction fun n => Partial.not_nilpotent_of n h
+
+theorem solvable :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.Solvable (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => closed fun θ => by
+    obtain h := h θ
+    exact Classical.byContradiction fun n => Partial.not_solvable_of n h
+
+theorem simple :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.Simple (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => closed fun θ => by
+    obtain h := h θ
+    exact Classical.byContradiction fun n => Partial.not_simple_of n h
+
 end binary.relation.theta_join
