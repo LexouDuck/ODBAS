@@ -1,8 +1,11 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Artin
 import Odbas.InverseLaw
 import Odbas.Octonions
 import Odbas.Radicable
+import Odbas.RealSymmetries
+import Odbas.Symmetries
 import Odbas.Torsion
 
 /-! (𝕆*, ×) -/
@@ -256,5 +259,9 @@ theorem inverse_property :
 theorem radicable :
     Binary.Radicable (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0}) :=
   Radicable.nonzero_octonion
+
+theorem rigid :
+    ¬ Binary.Rigid (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0}) :=
+  Symmetries.octonion_nonzero
 
 end binary.octonion_nonzero.mul

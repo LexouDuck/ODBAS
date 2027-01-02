@@ -1,9 +1,11 @@
 import Mathlib.Basic.NNReal.Basic
 import Mathlib.Data.Nat.Cast.Field
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.ExceptZero
 import Odbas.Part
 import Odbas.Radicable
+import Odbas.Symmetries
 import Odbas.Torsion
 import Proofs.binary.nat.mul
 
@@ -118,5 +120,9 @@ theorem radicable : Binary.Radicable ((· * ·) : NNReal → NNReal → NNReal) 
   Radicable.mul fun n a => by
     obtain ⟨x, p, e⟩ := Radicable.real_root a.2 n
     exact ⟨⟨x, p⟩, NNReal.eq (by push_cast; exact e)⟩
+
+theorem rigid : ¬ Binary.Rigid ((· * ·) : NNReal → NNReal → NNReal) :=
+  Symmetries.not_rigid (·⁻¹) inv_inv mul_inv (a := 2) fun h => by
+    have h := congrArg (· * 2) h; norm_num at h
 
 end binary.real_nonneg.mul

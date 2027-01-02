@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
 import Odbas.Towers
 
 /-! (𝔹, ⊻) -/
@@ -55,5 +58,8 @@ theorem simple : Binary.Simple Bool.xor :=
     by_cases h : N true
     · exact .inr fun a => by cases a; exacts [o, h]
     · exact .inl fun a k => by cases a; exacts [rfl, (h k).elim]⟩
+
+theorem rigid : Binary.Rigid Bool.xor :=
+  by decide
 
 end binary.bool.xor

@@ -2,6 +2,7 @@ import Mathlib.NumberTheory.Padics.PadicNumbers
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Symmetries
 
 /-! (ℚₚ, −), partly from the first drafts of these proofs -/
 
@@ -142,5 +143,9 @@ theorem moufang : ¬ Binary.Moufang ((· - ·) : Padic p → Padic p → Padic p
 theorem left_involutory :
     ∀ (p : ℕ) [Fact p.Prime], Binary.LeftInvolutory ((· - ·) : Padic p → Padic p → Padic p) :=
   fun p _ => fun a b => sub_sub_cancel a b
+
+theorem rigid : ∀ (p : ℕ) [Fact p.Prime], ¬ Binary.Rigid ((· - ·) : Padic p → Padic p → Padic p) :=
+  fun p _ => Symmetries.not_rigid (-·) neg_neg (fun a b => by show -(a - b) = -a - -b; rw [neg_sub_neg, neg_sub]) (a := 1) fun h => two_ne_zero (α := ℚ_[p]) (by
+    rw [← one_add_one_eq_two]; exact eq_neg_iff_add_eq_zero.mp h.symm)
 
 end binary.padic_rat.sub

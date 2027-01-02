@@ -1,5 +1,7 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.GeometricMeans
+import Odbas.Symmetries
 
 /-! (ℝ⁺*, mean_G) -/
 
@@ -203,5 +205,11 @@ theorem left_involutory :
     rw [one_mul, one_mul, show (16 : ℝ) = 4 ^ 2 by norm_num, Real.sqrt_sq (by norm_num), show (4 : ℝ) = 2 ^ 2 by norm_num,
       Real.sqrt_sq (by norm_num)] at h
     norm_num at h
+
+theorem rigid :
+    ¬ Binary.Rigid (fun a b => ⟨√(a.1 * b.1), Real.sqrt_pos.mpr (mul_pos a.2 b.2)⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
+  Symmetries.not_rigid (fun x => ⟨x.1⁻¹, inv_pos.mpr x.2⟩) (fun a => Subtype.ext (inv_inv a.1)) (fun a b => Subtype.ext (by
+    show (√(a.1 * b.1))⁻¹ = √(a.1⁻¹ * b.1⁻¹); rw [← mul_inv, Real.sqrt_inv])) (a := ⟨2, two_pos⟩) fun h => by
+    have h := congrArg Subtype.val h; norm_num at h
 
 end binary.real_positive.mean_geometric

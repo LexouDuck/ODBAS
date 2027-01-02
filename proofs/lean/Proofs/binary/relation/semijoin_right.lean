@@ -1,8 +1,11 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.PairLaws
+import Odbas.Symmetries
 import Odbas.TableFacts
+import Odbas.TableSymmetries
 
 /-! (R, ⋊) -/
 
@@ -195,5 +198,9 @@ theorem diassociative :
 theorem left_regular :
     ¬ Binary.LeftRegular (fun a b => Odbas.Table.semijoin b a : Odbas.Table → Odbas.Table → Odbas.Table) :=
   fun h => absurd (h (table [] [[]]) (table [0] [])) (by decide)
+
+theorem rigid :
+    ¬ Binary.Rigid (fun a b => Odbas.Table.semijoin b a : Odbas.Table → Odbas.Table → Odbas.Table) :=
+  TableSymmetries.total fun a b => TableSymmetries.turn_semijoin b a
 
 end binary.relation.semijoin_right

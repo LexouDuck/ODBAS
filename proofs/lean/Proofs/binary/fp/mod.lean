@@ -1,10 +1,12 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Partial
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (𝔽ₚ, mod) -/
 
@@ -287,5 +289,9 @@ theorem left_regular :
 theorem radicable :
     ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
   fun p _ => Radicable.Parts.not_square (a := 1) fun x ⟨_, e⟩ => by norm_num at e
+
+theorem rigid :
+    ∀ (p : ℕ) [Fact p.Prime], Partial.Rigid (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun _ _ => Symmetries.residues_mod
 
 end binary.fp.mod

@@ -1,7 +1,10 @@
+import Mathlib.Algebra.Order.Ring.Nat
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Radicable
 import Odbas.Repeats
 import Odbas.Strings
+import Odbas.Symmetries
 
 /-! (Σ₁*, &) -/
 
@@ -122,5 +125,22 @@ theorem radicable : ¬ Binary.Radicable ((· ++ ·) : List (Fin 1) → List (Fin
     have h := congrArg List.length h
     have h : (x ++ x).length = 1 := h
     rw [List.length_append] at h; omega
+
+theorem rigid : Binary.Rigid ((· ++ ·) : List (Fin 1) → List (Fin 1) → List (Fin 1)) :=
+  fun f g b k h a => by
+  -- a word is only a length here
+  have same : ∀ a b : List (Fin 1), a.length = b.length → a = b := fun a b h =>
+    List.ext_getElem h fun _ _ _ => Subsingleton.elim _ _
+  have word (n : ℕ) : (List.replicate n (0 : Fin 1)).length = n := List.length_replicate
+  refine same _ _ (?_ : (f a).length = a.length)
+  have := Symmetries.counted (f := fun n => (f (List.replicate n 0)).length) (g := fun n => (g (List.replicate n 0)).length)
+    (fun n => by
+      show (f (List.replicate (g (List.replicate n 0)).length 0)).length = n
+      rw [same (List.replicate (g (List.replicate n 0)).length 0) (g (List.replicate n 0)) (word _), k, word])
+    (fun m n => by
+      show (f (List.replicate (m + n) 0)).length = _
+      rw [List.replicate_add, h, List.length_append]) a.length
+  rw [← same (List.replicate a.length 0) a (word _)]
+  simpa using this
 
 end binary.string_1.concat

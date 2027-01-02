@@ -1,8 +1,10 @@
 import Mathlib.NumberTheory.Padics.PadicNumbers
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.ExceptZero
 import Odbas.Generic
 import Odbas.Radicable
+import Odbas.Symmetries
 import Odbas.Torsion
 
 /-! (ℚₚ, ×), partly from the first drafts of these proofs -/
@@ -112,5 +114,12 @@ theorem torsion_free :
 theorem radicable :
     ∀ (p : ℕ) [Fact p.Prime], ¬ Binary.Radicable ((· * ·) : Padic p → Padic p → Padic p) :=
   fun p _ => Radicable.not_square (a := (p : ℚ_[p])) (Radicable.padic p)
+
+theorem rigid : ∀ (p : ℕ) [Fact p.Prime], ¬ Binary.Rigid ((· * ·) : Padic p → Padic p → Padic p) :=
+  fun p _ => Symmetries.not_rigid (·⁻¹) inv_inv mul_inv (a := 2) fun h => by
+    have h := congrArg (· * (2 : ℚ_[p])) h
+    have h : (1 : ℚ_[p]) = 2 * 2 := (inv_mul_cancel₀ two_ne_zero).symm.trans h
+    have h : ((1 : ℕ) : ℚ_[p]) = ((4 : ℕ) : ℚ_[p]) := by push_cast; rw [h]; norm_num
+    exact absurd (Nat.cast_injective h) (by decide)
 
 end binary.padic_rat.mul

@@ -1,8 +1,11 @@
 import Mathlib.Data.Fintype.EquivFin
+import Mathlib.Logic.Equiv.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Radicable
 import Odbas.Repeats
 import Odbas.Strings
+import Odbas.Symmetries
 
 /-! (Σ_∞*, &) -/
 
@@ -144,5 +147,9 @@ theorem radicable :
     have h := congrArg List.length h
     have h : (x ++ x).length = 1 := h
     rw [List.length_append] at h; omega
+
+theorem rigid : ¬ ∀ (A : Type) [Infinite A], Binary.Rigid ((· ++ ·) : List A → List A → List A) :=
+  fun h => Symmetries.not_rigid (op := ((· ++ ·) : List ℕ → List ℕ → List ℕ)) (List.map (Equiv.swap 0 1)) (fun a => by
+    rw [List.map_map, show (Equiv.swap 0 1 ∘ Equiv.swap 0 1 : ℕ → ℕ) = id from funext (Equiv.symm_apply_apply (Equiv.swap 0 1)), List.map_id]) (fun _ _ => List.map_append) (a := [0]) (by decide) (h ℕ)
 
 end binary.string_inf.concat

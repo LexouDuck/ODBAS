@@ -1,4 +1,9 @@
+import Mathlib.Data.Setoid.Basic
+import Mathlib.Logic.Equiv.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Partitions
+import Odbas.Symmetries
 
 /-! (Part(X), ∧) -/
 
@@ -118,5 +123,14 @@ theorem conservative :
   fun h => (h _ Partitions.a Partitions.b).elim
     (fun k => Partitions.a_bot (k.symm.trans Partitions.meet_ab))
     fun k => Partitions.b_bot (k.symm.trans Partitions.meet_ab)
+
+private theorem back (s : Setoid (Fin 3)) : (s.comap (Equiv.swap 0 1)).comap (Equiv.swap 0 1) = s := by
+  ext a b; show s.r _ _ ↔ s.r _ _; rw [Equiv.swap_apply_self, Equiv.swap_apply_self]
+private theorem moves : (Setoid.ker fun x : Fin 3 => x = 0).comap (Equiv.swap 0 1) ≠ Setoid.ker fun x : Fin 3 => x = 0 := fun h => by
+  have h : ((Equiv.swap (0 : Fin 3) 1 1 = 0) = (Equiv.swap (0 : Fin 3) 1 2 = 0)) ↔ (((1 : Fin 3) = 0) = ((2 : Fin 3) = 0)) := Setoid.ext_iff.mp h 1 2
+  revert h; decide
+
+theorem rigid : ¬ ∀ (X : Type), Binary.Rigid ((· ⊓ ·) : Setoid X → Setoid X → Setoid X) :=
+  fun h => Symmetries.not_rigid (op := ((· ⊓ ·) : Setoid (Fin 3) → Setoid (Fin 3) → Setoid (Fin 3))) (fun s => s.comap (Equiv.swap 0 1)) back (fun a b => rfl) moves (h (Fin 3))
 
 end binary.partition.meet

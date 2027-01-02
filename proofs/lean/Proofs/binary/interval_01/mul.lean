@@ -2,10 +2,13 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 import Odbas.NearMisses
 import Odbas.Part
 import Odbas.Radicable
+import Odbas.RealSymmetries
 import Odbas.Repeats
+import Odbas.Symmetries
 import Proofs.binary.nat.add
 
 /-! ([0;1], ×) -/
@@ -133,5 +136,9 @@ theorem torsion_free :
 theorem radicable :
     Binary.Radicable (fun a b => ⟨a.1 * b.1, ⟨mul_nonneg a.2.1 b.2.1, mul_le_one₀ a.2.2 b.2.1 b.2.2⟩⟩ : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1}) :=
   Radicable.interval_mul fun _ _ => rfl
+
+theorem rigid :
+    ¬ Binary.Rigid (fun a b => ⟨a.1 * b.1, ⟨mul_nonneg a.2.1 b.2.1, mul_le_one₀ a.2.2 b.2.1 b.2.2⟩⟩ : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1}) :=
+  Symmetries.unit_mul fun _ _ => rfl
 
 end binary.interval_01.mul

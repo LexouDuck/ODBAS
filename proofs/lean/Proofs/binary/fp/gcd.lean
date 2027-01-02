@@ -1,7 +1,9 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
 import Odbas.Residues
+import Odbas.Symmetries
 
 /-! (𝔽ₚ, gcd) -/
 
@@ -58,5 +60,11 @@ theorem conservative :
 
 theorem absorbant : Binary.Absorbant (Odbas.Residues.lift Nat.gcd : ZMod p → ZMod p → ZMod p) :=
   Residues.gcd_absorbant
+
+private instance : Fact (Nat.Prime 13) := ⟨by decide⟩
+
+theorem rigid :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Binary.Rigid (Odbas.Residues.lift Nat.gcd : ZMod p → ZMod p → ZMod p) :=
+  fun h => Symmetries.not_rigid (fun x => if x = 7 then 11 else if x = 11 then 7 else x) (by decide) (by decide) (a := (7 : ZMod 13)) (by decide) (h 13)
 
 end binary.fp.gcd

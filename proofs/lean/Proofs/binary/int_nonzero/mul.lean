@@ -1,9 +1,11 @@
 import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Part
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
 import Proofs.binary.nat.add
 
 /-! (ℤ*, ×) -/
@@ -115,5 +117,11 @@ theorem radicable :
   Radicable.not_square (a := ⟨-1, by norm_num⟩) fun x h => by
     have h : x.1 * x.1 = -1 := congrArg Subtype.val h
     nlinarith [mul_self_nonneg x.1]
+
+theorem rigid :
+    ¬ Binary.Rigid (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0}) :=
+  Symmetries.not_rigid (fun x => ⟨Symmetries.twist x.1, Symmetries.twist_ne x.2⟩) (fun _ => Subtype.ext (Symmetries.twist_twist _))
+  (fun _ _ => Subtype.ext (Symmetries.twist_mul _ _)) (a := ⟨2, two_ne_zero⟩) fun h =>
+    absurd (Symmetries.twist_two.symm.trans (congrArg Subtype.val h)) (by decide)
 
 end binary.int_nonzero.mul

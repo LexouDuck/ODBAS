@@ -1,8 +1,10 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.LeftRegular
 import Odbas.PartialAverages
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (ℤ, mean) -/
 
@@ -214,5 +216,8 @@ theorem left_regular : ¬ Partial.LeftRegular (fun a b c => a + b = 2 * c : Int 
 
 theorem radicable : Partial.Radicable (fun a b c => a + b = 2 * c : Int → Int → Int → Prop) :=
   Radicable.Parts.of_idempotent idempotent
+
+theorem rigid : ¬ Partial.Rigid (fun a b c => a + b = 2 * c : Int → Int → Int → Prop) :=
+  Symmetries.not_rigid_part (-·) Int.neg_neg (fun a b v h => by omega) (a := 1) (by decide)
 
 end binary.int.mean

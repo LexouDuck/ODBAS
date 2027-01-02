@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
 
 /-! (𝕋, −) -/
 
@@ -55,5 +58,8 @@ theorem power_associative : ¬ Binary.PowerAssociative Odbas.Trit.sub :=
 
 theorem left_involutory : Binary.LeftInvolutory Odbas.Trit.sub :=
   by decide
+
+theorem rigid : ¬ Binary.Rigid Odbas.Trit.sub :=
+  Symmetries.not_rigid (fun x => match x with | .«0» => .«0» | .«1» => .«2» | .«2» => .«1») (by decide) (by decide) (a := .«1») (by decide)
 
 end binary.trit.sub

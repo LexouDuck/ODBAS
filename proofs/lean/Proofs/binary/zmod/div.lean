@@ -2,11 +2,13 @@ import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Partial
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (ℤ/nℤ, ÷) -/
 
@@ -314,5 +316,9 @@ theorem left_regular :
 theorem radicable :
     ¬ ∀ (n : ℕ) [NeZero n], Partial.Radicable (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
   fun h => Radicable.Parts.not_square (a := (0 : ZMod 2)) (by decide) (h 2)
+
+theorem rigid :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.Rigid (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => Symmetries.not_rigid_part (· ^ 3) (by decide) (by decide) (a := (2 : ZMod 5)) (by decide) (h 5)
 
 end binary.zmod.div

@@ -1,7 +1,9 @@
 import Mathlib.Algebra.Quaternion
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Symmetries
 
 /-! (ℍ, −) -/
 
@@ -123,5 +125,8 @@ theorem central : ¬ Binary.Central ((· - ·) : Quaternion ℝ → Quaternion �
 theorem left_involutory :
     Binary.LeftInvolutory ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   fun a b => sub_sub_cancel a b
+
+theorem rigid : ¬ Binary.Rigid ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  Symmetries.not_rigid (-·) neg_neg (fun a b => by show -(a - b) = -a - -b; rw [neg_sub_neg, neg_sub]) (a := (1 : Quaternion ℝ)) fun h => by have h := congrArg (·.re) h; norm_num at h
 
 end binary.quaternion.sub

@@ -1,6 +1,8 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
 import Odbas.Generic
+import Odbas.Symmetries
 
 /-! (ℤ, −) -/
 
@@ -71,5 +73,8 @@ theorem moufang : ¬ Binary.Moufang Int.sub := fun h => absurd (h 1 0 0) (by dec
 
 theorem left_involutory : Binary.LeftInvolutory Int.sub :=
   fun a b => sub_sub_cancel a b
+
+theorem rigid : ¬ Binary.Rigid Int.sub :=
+  Symmetries.not_rigid Int.neg Int.neg_neg (fun a b => by show -(a - b) = -a - -b; omega) (a := 1) (by decide)
 
 end binary.int.sub

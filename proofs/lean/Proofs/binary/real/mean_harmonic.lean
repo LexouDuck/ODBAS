@@ -3,11 +3,13 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.PartialAverages
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (ℝ, mean_H) -/
 
@@ -276,5 +278,10 @@ theorem radicable :
     have : 2 * x * x = 0 := by rwa [div_eq_zero_iff, or_iff_left b] at e
     have : x = 0 := by simpa using this
     rw [this, add_zero])
+
+theorem rigid :
+    ¬ Partial.Rigid (fun a b c => a + b ≠ 0 ∧ 2 * a * b / (a + b) = c : ℝ → ℝ → ℝ → Prop) :=
+  Symmetries.not_rigid_part (-·) neg_neg (fun a b v ⟨n, e⟩ => ⟨by rw [← neg_add]; exact neg_ne_zero.mpr n, by
+    rw [← e, ← neg_add, div_neg, mul_neg, mul_neg, neg_mul, neg_neg]⟩) (a := 1) (by norm_num)
 
 end binary.real.mean_harmonic

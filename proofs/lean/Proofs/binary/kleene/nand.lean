@@ -1,6 +1,8 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
 import Odbas.Radicable
+import Odbas.Symmetries
 import Odbas.Terms
 
 /-! (K₃, ⊼) -/
@@ -66,5 +68,20 @@ theorem left_regular : ¬ Binary.LeftRegular Odbas.Kleene.nand :=
 
 theorem radicable : ¬ Binary.Radicable Odbas.Kleene.nand :=
   fun h => absurd (h .F 2) (by decide)
+
+/-- What the three elements become. -/
+private def moved (x y z : Kleene) : Kleene → Kleene
+  | .T => x
+  | .U => y
+  | .F => z
+
+theorem rigid : Binary.Rigid Odbas.Kleene.nand :=
+  fun f _ b _ h => by
+  have key : ∀ x y z : Kleene, (∀ a b, moved x y z a = moved x y z b → a = b) →
+      (∀ a b, moved x y z (Odbas.Kleene.nand a b) = Odbas.Kleene.nand (moved x y z a) (moved x y z b)) → ∀ a, moved x y z a = a := by decide
+  have e : f = moved (f .T) (f .U) (f .F) := funext fun a => by cases a <;> rfl
+  have k := key (f .T) (f .U) (f .F)
+  rw [← e] at k
+  exact k (fun x y l => by rw [← b x, l, b]) h
 
 end binary.kleene.nand

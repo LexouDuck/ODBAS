@@ -4,9 +4,11 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
 import Odbas.Matrices
 import Odbas.Radicable
+import Odbas.Symmetries
 import Odbas.Torsion
 
 /-! (ℝ^{n×n}, ⊗) -/
@@ -129,5 +131,19 @@ theorem radicable :
     have e : (x * x) 0 0 = -1 := e.trans (by simp)
     rw [Matrix.mul_apply, Fin.sum_univ_one] at e
     nlinarith [mul_self_nonneg (x 0 0)]) (h 1)
+
+theorem rigid :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.Rigid ((· * ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) :=
+  fun h => Symmetries.not_rigid (fun a => !![0, 1; 1, 0] * a * !![0, 1; 1, 0])
+    (fun a => by
+      have s : (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) ℝ) * !![0, 1; 1, 0] = 1 := by rw [Matrix.one_fin_two]; simp
+      rw [← mul_assoc, ← mul_assoc, s, one_mul, mul_assoc, s, mul_one])
+    (fun a b => by
+      have s : (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) ℝ) * !![0, 1; 1, 0] = 1 := by rw [Matrix.one_fin_two]; simp
+      have t (x : Matrix (Fin 2) (Fin 2) ℝ) : !![0, 1; 1, 0] * (!![0, 1; 1, 0] * x) = x := by rw [← mul_assoc, s, one_mul]
+      simp only [mul_assoc, t])
+    (a := (!![1, 0; 0, 0] : Matrix (Fin 2) (Fin 2) ℝ)) (fun e => by
+      have e := congrFun (congrFun e 0) 0
+      simp at e) (h 2)
 
 end binary.square_matrix.otimes

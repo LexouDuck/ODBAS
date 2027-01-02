@@ -1,8 +1,11 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Radicable
+import Odbas.Symmetries
 import Odbas.TableFacts
+import Odbas.TableSymmetries
 
 /-! (R, ⊲) -/
 
@@ -200,5 +203,9 @@ theorem radicable :
   Radicable.not_square (a := table [0] [[0]]) fun x h => by
     have h := congrArg Table.rows ((antijoin_self x).symm.trans h)
     exact absurd (show (∅ : Finset Row) = (table [0] [[0]]).rows from h) (by decide)
+
+theorem rigid :
+    ¬ Binary.Rigid (fun a b => Odbas.Table.antijoin b a : Odbas.Table → Odbas.Table → Odbas.Table) :=
+  TableSymmetries.total fun a b => TableSymmetries.turn_antijoin b a
 
 end binary.relation.antijoin_right

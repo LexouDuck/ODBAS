@@ -1,6 +1,8 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
 import Odbas.Radicable
+import Odbas.Symmetries
 import Odbas.Terms
 
 /-! (𝔹, ⊬) -/
@@ -72,5 +74,8 @@ theorem radicable : Binary.Radicable Odbas.Bool.notRight :=
   fun a n => match n with
   | 0 => ⟨a, rfl⟩
   | n + 1 => ⟨!a, by show (!(!a)) = a; exact Bool.not_not a⟩
+
+theorem rigid : ¬ Binary.Rigid Odbas.Bool.notRight :=
+  by decide
 
 end binary.bool.not_right

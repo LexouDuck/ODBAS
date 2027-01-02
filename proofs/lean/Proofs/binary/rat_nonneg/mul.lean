@@ -2,9 +2,11 @@ import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Data.NNRat.Defs
 import Mathlib.Data.Nat.Cast.Field
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.ExceptZero
 import Odbas.Part
 import Odbas.Radicable
+import Odbas.Symmetries
 import Odbas.Torsion
 import Proofs.binary.nat.mul
 
@@ -109,5 +111,9 @@ theorem torsion_free : Binary.TorsionFree ((· * ·) : ℚ≥0 → ℚ≥0 → �
 
 theorem radicable : ¬ Binary.Radicable ((· * ·) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
   Radicable.not_square (a := 2) fun x h => Radicable.two_ne x (by exact_mod_cast congrArg NNRat.cast h)
+
+theorem rigid : ¬ Binary.Rigid ((· * ·) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
+  Symmetries.not_rigid (·⁻¹) inv_inv mul_inv (a := 2) fun h => by
+    have h := congrArg (· * 2) h; norm_num at h
 
 end binary.rat_nonneg.mul

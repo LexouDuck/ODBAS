@@ -1,8 +1,11 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.ExceptZero
 import Odbas.Generic
 import Odbas.Octonions
 import Odbas.Radicable
+import Odbas.RealSymmetries
+import Odbas.Symmetries
 import Odbas.Torsion
 
 /-! (𝕊, ×) -/
@@ -174,5 +177,8 @@ theorem torsion_free :
 
 theorem radicable : Binary.Radicable ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
   Radicable.hypercomplex (i := (⟨⟨⟨0, 1, 0, 0⟩, 0⟩, 0⟩ : Sedenion)) (by ext <;> simp)
+
+theorem rigid : ¬ Binary.Rigid ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
+  Symmetries.pairs_mul
 
 end binary.sedenion.mul

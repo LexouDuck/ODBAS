@@ -1,8 +1,11 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.LeftRegular
 import Odbas.Octonions
 import Odbas.Radicable
+import Odbas.RealSymmetries
 import Odbas.Repeats
+import Odbas.Symmetries
 import Odbas.Torsion
 
 /-! (𝕊*, ×) -/
@@ -407,5 +410,9 @@ theorem left_regular :
 theorem radicable :
     Partial.Radicable (fun a b c => a.1 * b.1 = c.1 : {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → Prop) :=
   Radicable.Parts.nonzero (i := (⟨⟨⟨0, 1, 0, 0⟩, 0⟩, 0⟩ : Sedenion)) (by ext <;> simp)
+
+theorem rigid :
+    ¬ Partial.Rigid (fun a b c => a.1 * b.1 = c.1 : {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → Prop) :=
+  Symmetries.pairs_nonzero
 
 end binary.sedenion_nonzero.mul

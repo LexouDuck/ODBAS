@@ -3,7 +3,9 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Averages
+import Odbas.Symmetries
 
 /-! (ℝ⁺*, mean_H) -/
 
@@ -205,5 +207,15 @@ theorem right_divisible :
     ¬ Binary.RightDivisible (fun a b => ⟨2 * a.1 * b.1 / (a.1 + b.1), div_pos (mul_pos (mul_pos zero_lt_two a.2) b.2) (add_pos a.2 b.2)⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
   harmonic.not_rightDivisible (a := one) (b := two) fun x h => by
   have := inv_pos.mpr x.2; norm_num [one, two] at h; exact x.2.ne' h
+
+theorem rigid :
+    ¬ Binary.Rigid (fun a b => ⟨2 * a.1 * b.1 / (a.1 + b.1), div_pos (mul_pos (mul_pos zero_lt_two a.2) b.2) (add_pos a.2 b.2)⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
+  Symmetries.not_rigid_pair (fun x => ⟨2 * x.1, mul_pos two_pos x.2⟩) (fun x => ⟨x.1 / 2, half_pos x.2⟩)
+  (fun a => Subtype.ext (by show 2 * a.1 / 2 = a.1; ring)) (fun a => Subtype.ext (by show 2 * (a.1 / 2) = a.1; ring))
+  (fun a b => Subtype.ext (by
+    show 2 * (2 * a.1 * b.1 / (a.1 + b.1)) = 2 * (2 * a.1) * (2 * b.1) / (2 * a.1 + 2 * b.1)
+    have p := (add_pos a.2 b.2).ne'
+    rw [← mul_add, show 2 * (2 * a.1) * (2 * b.1) = 2 * (2 * (2 * a.1 * b.1)) by ring, mul_div_mul_left _ _ (by norm_num)]; ring))
+  (a := ⟨1, one_pos⟩) fun h => by have h := congrArg Subtype.val h; norm_num at h
 
 end binary.real_positive.mean_harmonic

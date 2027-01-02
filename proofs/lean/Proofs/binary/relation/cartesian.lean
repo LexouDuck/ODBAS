@@ -1,8 +1,11 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.LeftRegular
 import Odbas.PartialTableFacts
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
+import Odbas.TableSymmetries
 
 /-! (R, ×) -/
 
@@ -212,5 +215,8 @@ theorem radicable : ¬ Partial.Radicable (Odbas.Partial.results Odbas.Table.prod
     have c := congrArg Table.columns (Option.some.inj h)
     rw [show (Table.join x x).columns = x.columns ∪ x.columns from rfl, disjoint_self.mp d] at c
     exact absurd c (by decide)
+
+theorem rigid : ¬ Partial.Rigid (Odbas.Partial.results Odbas.Table.product) :=
+  TableSymmetries.part TableSymmetries.turn_product
 
 end binary.relation.cartesian

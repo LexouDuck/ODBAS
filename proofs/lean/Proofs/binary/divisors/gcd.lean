@@ -1,5 +1,8 @@
 import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Divisors
+import Odbas.Symmetries
 
 /-! (Div(n), gcd) -/
 
@@ -134,5 +137,24 @@ theorem conservative :
     ¬ ∀ (n : ℕ) [NeZero n], Binary.Conservative (Odbas.Divisors.gcd : Odbas.Divisors n → Odbas.Divisors n → Odbas.Divisors n) :=
   fun h => by
   rcases h 6 two three with k | k <;> exact absurd (congrArg Subtype.val k) (by decide)
+
+private def turned (x : Divisors 6) : Divisors 6 := if x.1 = 2 then ⟨3, by decide⟩ else if x.1 = 3 then ⟨2, by decide⟩ else x
+private theorem four (x : Divisors 6) : x = ⟨1, by decide⟩ ∨ x = ⟨2, by decide⟩ ∨ x = ⟨3, by decide⟩ ∨ x = ⟨6, by decide⟩ := by
+  have h := Nat.le_of_dvd (by decide) x.2
+  have d := x.2
+  have : x.1 = 1 ∨ x.1 = 2 ∨ x.1 = 3 ∨ x.1 = 6 := by
+    generalize x.1 = y at h d; interval_cases y <;> revert d <;> decide
+  rcases this with e | e | e | e
+  · exact .inl (Divisors.ext e)
+  · exact .inr (.inl (Divisors.ext e))
+  · exact .inr (.inr (.inl (Divisors.ext e)))
+  · exact .inr (.inr (.inr (Divisors.ext e)))
+private theorem turned_back (x : Divisors 6) : turned (turned x) = x := by rcases four x with rfl | rfl | rfl | rfl <;> rfl
+private theorem turned_both (x y : Divisors 6) : turned (Divisors.gcd x y) = Divisors.gcd (turned x) (turned y) := by
+  rcases four x with rfl | rfl | rfl | rfl <;> rcases four y with rfl | rfl | rfl | rfl <;> exact Divisors.ext (by decide)
+
+theorem rigid :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.Rigid (Odbas.Divisors.gcd : Odbas.Divisors n → Odbas.Divisors n → Odbas.Divisors n) :=
+  fun h => Symmetries.not_rigid turned turned_back turned_both (a := (⟨2, by decide⟩ : Divisors 6)) (fun h => absurd (congrArg Subtype.val h) (by decide)) (h 6)
 
 end binary.divisors.gcd

@@ -1,8 +1,10 @@
 import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.ExceptZero
 import Odbas.Generic
 import Odbas.Radicable
+import Odbas.Symmetries
 import Odbas.Torsion
 
 /-! (ℂ, ×) -/
@@ -100,5 +102,8 @@ theorem torsion_free : ¬ Binary.TorsionFree ((· * ·) : ℂ → ℂ → ℂ) :
 
 theorem radicable : Binary.Radicable ((· * ·) : ℂ → ℂ → ℂ) :=
   Radicable.complex
+
+theorem rigid : ¬ Binary.Rigid ((· * ·) : ℂ → ℂ → ℂ) :=
+  Symmetries.not_rigid (·⁻¹) inv_inv mul_inv (a := 2) (by norm_num)
 
 end binary.complex.mul

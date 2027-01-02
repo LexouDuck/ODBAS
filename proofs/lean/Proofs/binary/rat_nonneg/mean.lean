@@ -5,7 +5,9 @@ import Mathlib.Data.NNRat.Defs
 import Mathlib.Data.Rat.Cast.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Averages
+import Odbas.Symmetries
 
 /-! (ℚ⁺, mean) -/
 
@@ -153,5 +155,9 @@ theorem left_divisible : ¬ Binary.LeftDivisible (fun a b => (a + b) / 2 : ℚ�
 theorem right_divisible : ¬ Binary.RightDivisible (fun a b => (a + b) / 2 : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
   halfway.not_rightDivisible (a := 1) (b := 0) fun x h => by
   have := NNRat.coe_nonneg x; rw [NNRat.coe_zero, NNRat.coe_one] at h; linarith
+
+theorem rigid : ¬ Binary.Rigid (fun a b => (a + b) / 2 : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
+  Symmetries.not_rigid_pair (2 * ·) (· / 2) (fun a => mul_div_cancel_left₀ a two_ne_zero) (fun a => mul_div_cancel₀ a two_ne_zero)
+  (fun a b => by ring) (a := 1) (by norm_num)
 
 end binary.rat_nonneg.mean

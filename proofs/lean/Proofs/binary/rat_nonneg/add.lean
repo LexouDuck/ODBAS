@@ -3,9 +3,11 @@ import Mathlib.Data.NNRat.Defs
 import Mathlib.Data.Nat.Cast.Field
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Part
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
 import Proofs.binary.nat.add
 
 /-! (ℚ⁺, +) -/
@@ -85,5 +87,9 @@ theorem torsion_free : Binary.TorsionFree ((· + ·) : ℚ≥0 → ℚ≥0 → �
 
 theorem radicable : Binary.Radicable ((· + ·) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
   Radicable.semifield
+
+theorem rigid : ¬ Binary.Rigid ((· + ·) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
+  Symmetries.not_rigid_pair (2 * ·) (· / 2) (fun a => mul_div_cancel_left₀ a two_ne_zero) (fun a => mul_div_cancel₀ a two_ne_zero)
+  (fun a b => by ring) (a := 1) (by norm_num)
 
 end binary.rat_nonneg.add

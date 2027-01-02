@@ -1,7 +1,9 @@
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.GeometricMeans
 import Odbas.NearMisses
+import Odbas.Symmetries
 
 /-! (ℝ⁺, mean_G) -/
 
@@ -198,5 +200,9 @@ theorem left_regular :
   fun h => by
   have h := h 2 1
   norm_num at h
+
+theorem rigid : ¬ Binary.Rigid (fun a b => NNReal.sqrt (a * b) : NNReal → NNReal → NNReal) :=
+  Symmetries.not_rigid (·⁻¹) inv_inv (fun a b => by show (NNReal.sqrt (a * b))⁻¹ = NNReal.sqrt (a⁻¹ * b⁻¹); rw [← mul_inv, NNReal.sqrt_inv]) (a := 2) fun h => by
+    have h := congrArg (· * 2) h; norm_num at h
 
 end binary.real_nonneg.mean_geometric

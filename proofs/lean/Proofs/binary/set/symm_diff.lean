@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.SetOperations
+import Odbas.Symmetries
 import Odbas.Towers
 
 /-! (Set, ▵) -/
@@ -186,5 +189,8 @@ theorem simple : ¬ Binary.Simple (fun a b => (a \ b) ∪ (b \ a) : ZFSet.{0} �
   (fun h => by
     have k : ({∅} : ZFSet.{0}) ∈ ({∅} : ZFSet.{0}) := h (show ({∅} : ZFSet.{0}) ∈ ({{∅}} : ZFSet.{0}) from ZFSet.mem_singleton.mpr rfl)
     exact one_ne (ZFSet.mem_singleton.mp k))
+
+theorem rigid : ¬ Binary.Rigid (fun a b => (a \ b) ∪ (b \ a) : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  Symmetries.sets (fun a b => a ∧ ¬ b ∨ b ∧ ¬ a) fun _ _ _ => by simp only [ZFSet.mem_union, ZFSet.mem_sdiff]
 
 end binary.set.symm_diff

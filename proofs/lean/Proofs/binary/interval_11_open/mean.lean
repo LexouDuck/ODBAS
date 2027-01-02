@@ -1,4 +1,8 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.OpenInterval
+import Odbas.Symmetries
 
 /-! (]-1;1[, mean) -/
 
@@ -122,5 +126,8 @@ theorem left_divisible : ¬ Binary.LeftDivisible Odbas.OpenInterval.mean :=
 theorem right_divisible : ¬ Binary.RightDivisible Odbas.OpenInterval.mean :=
   halfway.not_rightDivisible (a := minus) (b := half) fun x h => by
   have := x.2; simp only [minus, half] at h; linarith
+
+theorem rigid : ¬ Binary.Rigid Odbas.OpenInterval.mean :=
+  Symmetries.not_rigid (fun x => ⟨-x.1, by linarith [x.2.2], by linarith [x.2.1]⟩) (fun a => Subtype.ext (neg_neg a.1)) (fun a b => Subtype.ext (by show -((a.1 + b.1) / 2) = (-a.1 + -b.1) / 2; ring)) (a := ⟨1 / 2, by norm_num⟩) fun h => by have h := congrArg Subtype.val h; norm_num at h
 
 end binary.interval_11_open.mean

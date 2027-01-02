@@ -1,8 +1,10 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
 import Odbas.Radicable
+import Odbas.Symmetries
 import Odbas.Torsion
 
 /-! (ℝ^{i₁×…×iₙ}, ⊙) -/
@@ -100,5 +102,11 @@ theorem radicable :
   fun n i _ => Radicable.not_square (a := fun _ => -1) fun x h => by
     have h : x (fun _ => 0) * x (fun _ => 0) = -1 := congrFun h (fun _ => 0)
     nlinarith [mul_self_nonneg (x (fun _ => 0))]
+
+theorem rigid :
+    ∀ (n : ℕ) (i : Fin n → ℕ) [∀ k, NeZero (i k)], ¬ Binary.Rigid ((· * ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  fun n i _ => Symmetries.not_rigid (·⁻¹) inv_inv mul_inv (a := fun _ => 2) fun h => by
+    have h := congrFun h fun _ => 0
+    norm_num at h
 
 end binary.tensor_n.hadamard

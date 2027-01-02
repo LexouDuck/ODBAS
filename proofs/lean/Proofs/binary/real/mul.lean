@@ -4,6 +4,7 @@ import Mathlib.Tactic.Ring
 import Odbas.ExceptZero
 import Odbas.Generic
 import Odbas.Radicable
+import Odbas.Symmetries
 import Odbas.Torsion
 
 /-! (ℝ, ×) -/
@@ -101,5 +102,8 @@ theorem torsion_free : ¬ Binary.TorsionFree ((· * ·) : ℝ → ℝ → ℝ) :
 
 theorem radicable : ¬ Binary.Radicable ((· * ·) : ℝ → ℝ → ℝ) :=
   Radicable.not_minus
+
+theorem rigid : ¬ Binary.Rigid ((· * ·) : ℝ → ℝ → ℝ) :=
+  Symmetries.not_rigid (·⁻¹) inv_inv mul_inv (a := 2) (by norm_num)
 
 end binary.real.mul

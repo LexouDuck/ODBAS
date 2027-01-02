@@ -4,8 +4,10 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Averages
 import Odbas.NearMisses
+import Odbas.Symmetries
 
 /-! (ℝ⁺, mean_H) -/
 
@@ -206,5 +208,9 @@ theorem left_regular :
   fun h => by
   have h := h 1 2
   norm_num at h
+
+theorem rigid : ¬ Binary.Rigid (fun a b => 2 * a * b / (a + b) : NNReal → NNReal → NNReal) :=
+  Symmetries.not_rigid_pair (2 * ·) (· / 2) (fun a => mul_div_cancel_left₀ a two_ne_zero) (fun a => mul_div_cancel₀ a two_ne_zero)
+  (fun a b => by field_simp) (a := 1) (by norm_num)
 
 end binary.real_nonneg.mean_harmonic

@@ -1,10 +1,12 @@
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
 import Odbas.Generic
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (ℕ, ×) -/
 
@@ -79,5 +81,8 @@ theorem radicable : ¬ Binary.Radicable Nat.mul :=
     rcases Nat.lt_or_ge x 2 with l | l
     · interval_cases x <;> simp at h
     · nlinarith
+
+theorem rigid : ¬ Binary.Rigid Nat.mul :=
+  Symmetries.nat_mul
 
 end binary.nat.mul

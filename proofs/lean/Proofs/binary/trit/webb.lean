@@ -1,6 +1,8 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
 import Odbas.Radicable
+import Odbas.Symmetries
 import Odbas.Terms
 
 /-! (𝕋, webb) -/
@@ -64,5 +66,20 @@ theorem left_regular : ¬ Binary.LeftRegular Odbas.Trit.webb :=
 
 theorem radicable : ¬ Binary.Radicable Odbas.Trit.webb :=
   fun h => absurd (h .«1» 2) (by decide)
+
+/-- What the three elements become. -/
+private def moved (x y z : Trit) : Trit → Trit
+  | .«0» => x
+  | .«1» => y
+  | .«2» => z
+
+theorem rigid : Binary.Rigid Odbas.Trit.webb :=
+  fun f _ b _ h => by
+  have key : ∀ x y z : Trit, (∀ a b, moved x y z a = moved x y z b → a = b) →
+      (∀ a b, moved x y z (Odbas.Trit.webb a b) = Odbas.Trit.webb (moved x y z a) (moved x y z b)) → ∀ a, moved x y z a = a := by decide
+  have e : f = moved (f .«0») (f .«1») (f .«2») := funext fun a => by cases a <;> rfl
+  have k := key (f .«0») (f .«1») (f .«2»)
+  rw [← e] at k
+  exact k (fun x y l => by rw [← b x, l, b]) h
 
 end binary.trit.webb

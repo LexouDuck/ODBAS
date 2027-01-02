@@ -2,10 +2,13 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 import Odbas.NearMisses
 import Odbas.Part
 import Odbas.Radicable
+import Odbas.RealSymmetries
 import Odbas.Repeats
+import Odbas.Symmetries
 import Proofs.binary.nat.add
 
 /-! ([-1;1], ×) -/
@@ -126,5 +129,9 @@ theorem radicable :
   Radicable.not_square (a := ⟨-1, by norm_num⟩) fun x h => by
     have h : x.1 * x.1 = -1 := congrArg Subtype.val h
     nlinarith [mul_self_nonneg x.1]
+
+theorem rigid :
+    ¬ Binary.Rigid (fun a b => ⟨a.1 * b.1, abs_le.mp ((abs_mul a.1 b.1).trans_le (mul_le_one₀ (abs_le.mpr a.2) (abs_nonneg _) (abs_le.mpr b.2)))⟩ : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1}) :=
+  Symmetries.closed_mul fun _ _ => rfl
 
 end binary.interval_11.mul

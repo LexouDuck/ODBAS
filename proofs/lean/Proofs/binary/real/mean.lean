@@ -1,6 +1,8 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Averages
+import Odbas.Symmetries
 
 /-! (ℝ, mean) -/
 
@@ -142,5 +144,8 @@ theorem right_divisible : Binary.RightDivisible (fun a b => (a + b) / 2 : ℝ �
 
 theorem left_involutory : ¬ Binary.LeftInvolutory (fun a b => (a + b) / 2 : ℝ → ℝ → ℝ) :=
   fun h => by have := h 0 1; norm_num at this
+
+theorem rigid : ¬ Binary.Rigid (fun a b => (a + b) / 2 : ℝ → ℝ → ℝ) :=
+  Symmetries.not_rigid (-·) neg_neg (fun a b => by ring) (a := 1) (by norm_num)
 
 end binary.real.mean

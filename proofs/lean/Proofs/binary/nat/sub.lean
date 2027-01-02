@@ -1,9 +1,11 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Partial
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (ℕ, −) -/
 
@@ -240,5 +242,9 @@ theorem left_regular :
 
 theorem radicable : ¬ Partial.Radicable (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
   Radicable.Parts.not_square (a := 1) fun x ⟨_, e⟩ => by omega
+
+theorem rigid : Partial.Rigid (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  fun f g _ k h a => Symmetries.counted k (fun a b => by
+    have := ((h (a + b) b a).mp ⟨Nat.le_add_left b a, Nat.add_sub_cancel a b⟩); omega) a
 
 end binary.nat.sub

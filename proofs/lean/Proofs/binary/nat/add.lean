@@ -1,8 +1,10 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
 import Odbas.Generic
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (ℕ, +) -/
 
@@ -64,5 +66,8 @@ theorem torsion_free : Binary.TorsionFree Nat.add :=
 
 theorem radicable : ¬ Binary.Radicable Nat.add :=
   Radicable.not_square (a := 1) fun x h => by have h : x + x = 1 := h; omega
+
+theorem rigid : Binary.Rigid Nat.add :=
+  Symmetries.nat_add
 
 end binary.nat.add

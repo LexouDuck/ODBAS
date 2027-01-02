@@ -1,5 +1,8 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
 import Odbas.PairLaws
+import Odbas.Symmetries
 
 /-! (RPSLS, vs) -/
 
@@ -57,5 +60,9 @@ theorem diassociative : Binary.Diassociative Odbas.Hand5.vs :=
 
 theorem left_regular : Binary.LeftRegular Odbas.Hand5.vs :=
   by decide
+
+theorem rigid : ¬ Binary.Rigid Odbas.Hand5.vs :=
+  Symmetries.not_rigid_pair (fun x => match x with | .rock => .paper | .paper => .scissors | .scissors => .Spock | .Spock => .lizard | .lizard => .rock)
+    (fun x => match x with | .rock => .lizard | .paper => .rock | .scissors => .paper | .Spock => .scissors | .lizard => .Spock) (by decide) (by decide) (by decide) (a := .rock) (by decide)
 
 end binary.rpsls.vs

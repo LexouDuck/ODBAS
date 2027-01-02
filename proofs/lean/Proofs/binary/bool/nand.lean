@@ -1,6 +1,8 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
 import Odbas.Radicable
+import Odbas.Symmetries
 import Odbas.Terms
 
 /-! (𝔹, ⊼) -/
@@ -63,5 +65,8 @@ theorem left_regular : ¬ Binary.LeftRegular Odbas.Bool.nand :=
 
 theorem radicable : ¬ Binary.Radicable Odbas.Bool.nand :=
   fun h => absurd (h false 2) (by decide)
+
+theorem rigid : Binary.Rigid Odbas.Bool.nand :=
+  by decide
 
 end binary.bool.nand

@@ -1,9 +1,11 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.ExceptZero
 import Odbas.LeftDivision
 import Odbas.LeftRegular
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
 import Proofs.binary.quaternion.right_div
 
 /-! (ℍ, \) -/
@@ -313,5 +315,20 @@ theorem left_regular :
 theorem radicable :
     ¬ Partial.Radicable (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
   Radicable.Parts.not_square (a := 0) fun x ⟨b, e⟩ => b (by simpa using e)
+
+private def turned (a : Quaternion ℝ) : Quaternion ℝ := ⟨a.re, -a.imI, -a.imJ, a.imK⟩
+private theorem back (a : Quaternion ℝ) : turned (turned a) = a := by ext <;> simp [turned]
+private theorem turned_mul (a b : Quaternion ℝ) : turned (a * b) = turned a * turned b := by ext <;> simp [turned] <;> ring
+private theorem turned_ne {a : Quaternion ℝ} (h : a ≠ 0) : turned a ≠ 0 := fun e => h (by rw [← back a, e]; ext <;> simp [turned])
+private theorem turned_inv {a : Quaternion ℝ} (h : a ≠ 0) : turned a⁻¹ = (turned a)⁻¹ := by
+  refine eq_inv_of_mul_eq_one_left ?_
+  rw [← turned_mul, inv_mul_cancel₀ h]; ext <;> simp [turned]
+private theorem moves : turned ⟨0, 1, 0, 0⟩ ≠ ⟨0, 1, 0, 0⟩ := fun h => by
+  have h : (-1 : ℝ) = 1 := congrArg (·.imI) h
+  norm_num at h
+
+theorem rigid :
+    ¬ Partial.Rigid (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Symmetries.not_rigid_part turned back (fun a b v ⟨n, e⟩ => ⟨turned_ne n, by rw [← e, turned_mul, turned_inv n]⟩) moves
 
 end binary.quaternion.left_div

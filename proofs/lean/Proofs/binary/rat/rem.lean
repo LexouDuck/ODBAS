@@ -3,11 +3,13 @@ import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Data.Rat.Floor
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Radicable
 import Odbas.RealRemainders
 import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (ℚ, rem) -/
 
@@ -266,5 +268,9 @@ theorem radicable :
     · rw [z] at k; norm_num at k
     · have : (1 : ℚ) ≤ |((1 - q : ℤ) : ℚ)| := by exact_mod_cast Int.one_le_abs z
       nlinarith
+
+theorem rigid :
+    ¬ Partial.Rigid (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Symmetries.not_rigid_part (-·) neg_neg (fun a b v ⟨p, l, q, e⟩ => ⟨by rwa [neg_mul_neg], by rwa [abs_neg, abs_neg], q, by rw [e]; ring⟩) (a := 1) (by norm_num)
 
 end binary.rat.rem

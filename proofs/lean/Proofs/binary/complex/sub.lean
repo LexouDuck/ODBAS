@@ -1,6 +1,8 @@
 import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Symmetries
 
 /-! (ℂ, −) -/
 
@@ -96,5 +98,8 @@ theorem central : ¬ Binary.Central ((· - ·) : ℂ → ℂ → ℂ) :=
 
 theorem left_involutory : Binary.LeftInvolutory ((· - ·) : ℂ → ℂ → ℂ) :=
   fun a b => sub_sub_cancel a b
+
+theorem rigid : ¬ Binary.Rigid ((· - ·) : ℂ → ℂ → ℂ) :=
+  Symmetries.not_rigid (-·) neg_neg (fun a b => by show -(a - b) = -a - -b; rw [neg_sub_neg, neg_sub]) (a := 1) (by norm_num)
 
 end binary.complex.sub

@@ -1,9 +1,12 @@
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Radicable
 import Odbas.Repeats
 import Odbas.Speeds
+import Odbas.Symmetries
 import Odbas.Torsion
 
 /-! ([-1;1], ⊕_E) -/
@@ -154,5 +157,8 @@ theorem left_regular : ¬ Partial.LeftRegular Odbas.Speeds.add :=
 
 theorem radicable : Partial.Radicable Odbas.Speeds.add :=
   Radicable.Parts.speeds
+
+theorem rigid : ¬ Partial.Rigid Odbas.Speeds.add :=
+  Symmetries.not_rigid_part (fun x => ⟨-x.1, by linarith [x.2.2], by linarith [x.2.1]⟩) (fun a => Subtype.ext (neg_neg a.1)) (fun a b v ⟨n, e⟩ => ⟨by show 1 + -a.1 * -b.1 ≠ 0; rwa [neg_mul_neg], by show (-a.1 + -b.1) / (1 + -a.1 * -b.1) = -v.1; rw [neg_mul_neg, ← neg_add, neg_div, e]⟩) (a := ⟨1 / 2, by norm_num⟩) fun h => by have h := congrArg Subtype.val h; norm_num at h
 
 end binary.interval_11.add_speeds

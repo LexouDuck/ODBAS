@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
 
 /-! (K₃, ∨) -/
 
@@ -51,5 +54,20 @@ theorem left_divisible : ¬ LeftDivisible Odbas.Kleene.or := by decide
 theorem right_divisible : ¬ RightDivisible Odbas.Kleene.or := by decide
 
 -- Not proved here, though the rules may settle it: periodic, power-associative
+
+/-- What the three elements become. -/
+private def moved (x y z : Kleene) : Kleene → Kleene
+  | .T => x
+  | .U => y
+  | .F => z
+
+theorem rigid : Binary.Rigid Odbas.Kleene.or :=
+  fun f _ b _ h => by
+  have key : ∀ x y z : Kleene, (∀ a b, moved x y z a = moved x y z b → a = b) →
+      (∀ a b, moved x y z (Odbas.Kleene.or a b) = Odbas.Kleene.or (moved x y z a) (moved x y z b)) → ∀ a, moved x y z a = a := by decide
+  have e : f = moved (f .T) (f .U) (f .F) := funext fun a => by cases a <;> rfl
+  have k := key (f .T) (f .U) (f .F)
+  rw [← e] at k
+  exact k (fun x y l => by rw [← b x, l, b]) h
 
 end binary.kleene.or

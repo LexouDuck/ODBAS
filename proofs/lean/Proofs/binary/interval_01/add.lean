@@ -5,7 +5,9 @@ import Mathlib.Tactic.Ring
 import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Radicable
+import Odbas.RealSymmetries
 import Odbas.Repeats
+import Odbas.Symmetries
 import Odbas.Torsion
 
 /-! ([0;1], +) -/
@@ -460,5 +462,9 @@ theorem left_regular :
 theorem radicable :
     Partial.Radicable (fun a b c => a.1 + b.1 = c.1 : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop) :=
   Radicable.Parts.sum fun a t h p l => ⟨mul_nonneg p h.1, mul_le_one₀ l h.1 h.2⟩
+
+theorem rigid :
+    Partial.Rigid (fun a b c => a.1 + b.1 = c.1 : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop) :=
+  Symmetries.unit_add
 
 end binary.interval_01.add

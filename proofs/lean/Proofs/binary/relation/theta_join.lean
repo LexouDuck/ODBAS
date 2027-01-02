@@ -1,8 +1,11 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.LeftRegular
 import Odbas.PartialTableFacts
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
+import Odbas.TableSymmetries
 
 /-! (R, ⋈_θ) -/
 
@@ -280,5 +283,9 @@ theorem radicable :
       rw [show (Table.select θ (Table.join x x)).columns = x.columns ∪ x.columns from rfl, disjoint_self.mp d] at c
       exact absurd c (by decide)
     · cases h
+
+theorem rigid :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.Rigid (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => TableSymmetries.part TableSymmetries.turn_theta (h fun _ => true)
 
 end binary.relation.theta_join

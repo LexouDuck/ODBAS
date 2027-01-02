@@ -1,10 +1,12 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Division
 import Odbas.ExceptZero
 import Odbas.LeftRegular
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (ℝ, ÷) -/
 
@@ -250,5 +252,8 @@ theorem left_regular : ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ a / b = 
 
 theorem radicable : ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ a / b = c : ℝ → ℝ → ℝ → Prop) :=
   Radicable.Parts.not_square (a := 0) fun x ⟨b, e⟩ => b (by simpa using e)
+
+theorem rigid : ¬ Partial.Rigid (fun a b c => b ≠ 0 ∧ a / b = c : ℝ → ℝ → ℝ → Prop) :=
+  Symmetries.not_rigid_part (·⁻¹) inv_inv (fun a b v ⟨n, e⟩ => ⟨inv_ne_zero n, by rw [← e, inv_div_inv, inv_div]⟩) (a := 2) (by norm_num)
 
 end binary.real.div

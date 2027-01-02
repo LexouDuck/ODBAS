@@ -1,4 +1,8 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.Symmetries
 import Odbas.TableFacts
+import Odbas.TableSymmetries
 
 /-! (R, ⋈) -/
 
@@ -93,5 +97,8 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Binary.RightDivisible (Odbas.Table.join : Odbas.Table → Odbas.Table → Odbas.Table) :=
   not_rightDivisible_of_left (fun _ _ => Finset.subset_union_left)
+
+theorem rigid : ¬ Binary.Rigid (Odbas.Table.join : Odbas.Table → Odbas.Table → Odbas.Table) :=
+  TableSymmetries.total TableSymmetries.turn_join
 
 end binary.relation.natural_join

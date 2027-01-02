@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
 import Odbas.Towers
 
 /-! ({∗}, ·) -/
@@ -60,5 +63,8 @@ theorem functionally_complete : Binary.FunctionallyComplete Odbas.Unit.op :=
 
 theorem simple : ¬ Binary.Simple Odbas.Unit.op :=
   Towers.not_simple_one
+
+theorem rigid : Binary.Rigid Odbas.Unit.op :=
+  Symmetries.rigid_one
 
 end binary.unit.op

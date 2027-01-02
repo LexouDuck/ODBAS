@@ -1,7 +1,9 @@
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Symmetries
 
 /-! (ℚ*, ÷) -/
 
@@ -97,5 +99,10 @@ theorem moufang : ¬ Binary.Moufang ((· / ·) : ℚˣ → ℚˣ → ℚˣ) :=
 
 theorem left_involutory : Binary.LeftInvolutory ((· / ·) : ℚˣ → ℚˣ → ℚˣ) :=
   fun a b => div_div_cancel a b
+
+theorem rigid : ¬ Binary.Rigid ((· / ·) : ℚˣ → ℚˣ → ℚˣ) :=
+  Symmetries.not_rigid (·⁻¹) inv_inv (fun a b => by show (a / b)⁻¹ = a⁻¹ / b⁻¹; rw [inv_div_inv, inv_div]) (a := Units.mk0 2 two_ne_zero) fun h => by
+    have h := congrArg (fun x => x.val * 2) h
+    norm_num at h
 
 end binary.rat_nonzero.div

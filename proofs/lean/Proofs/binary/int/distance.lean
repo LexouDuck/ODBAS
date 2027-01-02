@@ -1,6 +1,8 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Distances
+import Odbas.Symmetries
 import Odbas.Terms
 
 /-! (ℤ, dist) -/
@@ -183,5 +185,8 @@ theorem right_divisible :
 theorem functionally_complete :
     ¬ Binary.FunctionallyComplete (fun a b => ((a - b).natAbs : Int) : Int → Int → Int) :=
   Terms.not_complete_of (z := 0) (b := 1) (by simp) one_ne_zero
+
+theorem rigid : Binary.Rigid (fun a b => ((a - b).natAbs : Int) : Int → Int → Int) :=
+  Symmetries.int_distance
 
 end binary.int.distance

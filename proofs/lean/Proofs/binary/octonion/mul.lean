@@ -1,9 +1,12 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Artin
 import Odbas.ExceptZero
 import Odbas.Generic
 import Odbas.Octonions
 import Odbas.Radicable
+import Odbas.RealSymmetries
+import Odbas.Symmetries
 import Odbas.Torsion
 
 /-! (𝕆, ×) -/
@@ -188,5 +191,8 @@ theorem diassociative :
 
 theorem radicable : Binary.Radicable ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
   Radicable.hypercomplex (i := (⟨⟨0, 1, 0, 0⟩, 0⟩ : Octonion)) (by ext <;> simp)
+
+theorem rigid : ¬ Binary.Rigid ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
+  Symmetries.pairs_mul
 
 end binary.octonion.mul

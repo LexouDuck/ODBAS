@@ -1,6 +1,8 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Symmetries
 
 /-! (𝔽_q, −) -/
 
@@ -93,5 +95,10 @@ theorem moufang : ¬ ∀ (F : Type) [Field F] [Finite F], Binary.Moufang ((· - 
 theorem left_involutory :
     ∀ (F : Type) [Field F] [Finite F], Binary.LeftInvolutory ((· - ·) : F → F → F) :=
   fun F _ _ => fun a b => sub_sub_cancel a b
+
+private instance : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+
+theorem rigid : ¬ ∀ (F : Type) [Field F] [Finite F], Binary.Rigid ((· - ·) : F → F → F) :=
+  fun h => Symmetries.not_rigid (-·) (by decide) (by decide) (a := (1 : ZMod 3)) (by decide) (h (ZMod 3))
 
 end binary.fq.sub

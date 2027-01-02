@@ -1,9 +1,12 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.PartialTableFacts
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
+import Odbas.TableSymmetries
 
 /-! (R, ÷) -/
 
@@ -212,5 +215,8 @@ theorem radicable : ¬ Partial.Radicable (Odbas.Partial.results Odbas.Table.divi
   Radicable.Parts.not_square (a := table [0] [[0]]) fun x h => by
     simp only [Partial.results, Table.divide, subset_refl, if_true, Option.some.injEq, Table.ext_iff, sdiff_self] at h
     exact absurd h.1 (by decide)
+
+theorem rigid : ¬ Partial.Rigid (Odbas.Partial.results Odbas.Table.divide) :=
+  TableSymmetries.part TableSymmetries.turn_divide
 
 end binary.relation.relational_division

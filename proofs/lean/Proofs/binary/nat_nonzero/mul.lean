@@ -1,7 +1,9 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Part
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
 import Proofs.binary.nat.add
 
 /-! (ℕ*, ×) -/
@@ -113,5 +115,11 @@ theorem radicable :
   Radicable.not_square (a := ⟨2, two_ne_zero⟩) fun x h => by
     have h : ((x.1 : ℕ) : ℚ) * (x.1 : ℕ) = 2 := by exact_mod_cast congrArg Subtype.val h
     exact Radicable.two_ne _ h
+
+theorem rigid :
+    ¬ Binary.Rigid (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0}) :=
+  Symmetries.not_rigid (fun x => ⟨Symmetries.swap x.1, Symmetries.swap_ne x.2⟩) (fun _ => Subtype.ext (Symmetries.swap_swap _))
+  (fun _ _ => Subtype.ext (Symmetries.swap_mul _ _)) (a := ⟨2, two_ne_zero⟩) fun h =>
+    absurd (Symmetries.swap_two.symm.trans (congrArg Subtype.val h)) (by decide)
 
 end binary.nat_nonzero.mul

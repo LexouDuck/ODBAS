@@ -1,6 +1,8 @@
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Symmetries
 
 /-! (ℤ/nℤ, −) -/
 
@@ -106,5 +108,8 @@ theorem moufang : ¬ ∀ (n : ℕ) [NeZero n], Binary.Moufang ((· - ·) : ZMod 
 theorem left_involutory :
     ∀ (n : ℕ) [NeZero n], Binary.LeftInvolutory ((· - ·) : ZMod n → ZMod n → ZMod n) :=
   fun n _ => fun a b => sub_sub_cancel a b
+
+theorem rigid : ¬ ∀ (n : ℕ) [NeZero n], Binary.Rigid ((· - ·) : ZMod n → ZMod n → ZMod n) :=
+  fun h => Symmetries.not_rigid (-·) (by decide) (by decide) (a := (1 : ZMod 3)) (by decide) (h 3)
 
 end binary.zmod.sub

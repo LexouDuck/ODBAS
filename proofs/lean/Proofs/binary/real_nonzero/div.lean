@@ -1,6 +1,8 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Symmetries
 
 /-! (ℝ*, ÷) -/
 
@@ -96,5 +98,10 @@ theorem moufang : ¬ Binary.Moufang ((· / ·) : ℝˣ → ℝˣ → ℝˣ) :=
 
 theorem left_involutory : Binary.LeftInvolutory ((· / ·) : ℝˣ → ℝˣ → ℝˣ) :=
   fun a b => div_div_cancel a b
+
+theorem rigid : ¬ Binary.Rigid ((· / ·) : ℝˣ → ℝˣ → ℝˣ) :=
+  Symmetries.not_rigid (·⁻¹) inv_inv (fun a b => by show (a / b)⁻¹ = a⁻¹ / b⁻¹; rw [inv_div_inv, inv_div]) (a := Units.mk0 2 two_ne_zero) fun h => by
+    have h := congrArg (fun x => x.val * 2) h
+    norm_num at h
 
 end binary.real_nonzero.div

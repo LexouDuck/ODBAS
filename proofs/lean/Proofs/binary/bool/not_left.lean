@@ -1,6 +1,8 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
 import Odbas.Radicable
+import Odbas.Symmetries
 import Odbas.Terms
 
 /-! (𝔹, ⌿|) -/
@@ -79,5 +81,8 @@ theorem radicable : Binary.Radicable Odbas.Bool.notLeft :=
   rcases Nat.mod_two_eq_zero_or_one n with h | h
   · exact ⟨a, by rw [all, if_pos h]⟩
   · exact ⟨!a, by rw [all, h]; simp⟩
+
+theorem rigid : ¬ Binary.Rigid Odbas.Bool.notLeft :=
+  by decide
 
 end binary.bool.not_left

@@ -1,4 +1,8 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.NearMisses
+import Odbas.RealSymmetries
+import Odbas.Symmetries
 import Odbas.UnitInterval
 
 /-! ([0;1], ⇒_Π) -/
@@ -145,5 +149,8 @@ theorem right_divisible : ¬ Binary.RightDivisible Odbas.UnitInterval.goguen :=
 
 theorem left_autodistributive : ¬ Binary.LeftAutodistributive Odbas.UnitInterval.goguen :=
   goguen_not_leftAutodistributive
+
+theorem rigid : ¬ Binary.Rigid Odbas.UnitInterval.goguen :=
+  Symmetries.unit_goguen
 
 end binary.interval_01.imp_goguen

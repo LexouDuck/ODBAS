@@ -1,8 +1,11 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.LeftRegular
 import Odbas.PartialTableFacts
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
+import Odbas.TableSymmetries
 
 /-! (R, ∩) -/
 
@@ -190,5 +193,8 @@ theorem left_regular : Partial.LeftRegular (Odbas.Partial.results Odbas.Table.in
 
 theorem radicable : Partial.Radicable (Odbas.Partial.results Odbas.Table.inter) :=
   Radicable.Parts.of_idempotent idempotent
+
+theorem rigid : ¬ Partial.Rigid (Odbas.Partial.results Odbas.Table.inter) :=
+  TableSymmetries.part (TableSymmetries.turn_onRows (· ∧ ·) fun _ _ _ => Finset.mem_inter)
 
 end binary.relation.inter

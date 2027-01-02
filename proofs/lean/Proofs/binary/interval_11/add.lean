@@ -6,6 +6,7 @@ import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
 import Odbas.Torsion
 
 /-! ([-1;1], +) -/
@@ -411,5 +412,9 @@ theorem left_regular :
 theorem radicable :
     Partial.Radicable (fun a b c => a.1 + b.1 = c.1 : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop) :=
   Radicable.Parts.sum fun a t h p l => ⟨by nlinarith [h.1, h.2], by nlinarith [h.1, h.2]⟩
+
+theorem rigid :
+    ¬ Partial.Rigid (fun a b c => a.1 + b.1 = c.1 : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop) :=
+  Symmetries.not_rigid_part (fun x => ⟨-x.1, by linarith [x.2.2], by linarith [x.2.1]⟩) (fun a => Subtype.ext (neg_neg a.1)) (fun a b v h => by show -a.1 + -b.1 = -v.1; rw [← neg_add, h]) (a := ⟨1 / 2, by norm_num⟩) fun h => by have h := congrArg Subtype.val h; norm_num at h
 
 end binary.interval_11.add

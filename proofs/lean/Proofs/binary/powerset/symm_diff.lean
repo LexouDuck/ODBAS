@@ -1,7 +1,10 @@
 import Mathlib.Data.Set.Basic
 import Mathlib.Order.SymmDiff
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Tauto
 import Odbas.Subsets
+import Odbas.Symmetries
 import Odbas.Towers
 
 /-! (𝒫(X), ▵) -/
@@ -141,5 +144,8 @@ theorem simple : ¬ ∀ (X : Type), Binary.Simple (symmDiff : Set X → Set X �
     rintro (h | h)
     · exact (Set.singleton_nonempty true).ne_empty h
     · exact absurd (Set.mem_univ false) (h ▸ by simp)) (h Bool)
+
+theorem rigid : ¬ ∀ (X : Type), Binary.Rigid (symmDiff : Set X → Set X → Set X) :=
+  fun h => Symmetries.parts (fun a b => a ∧ ¬ b ∨ b ∧ ¬ a) (fun _ _ _ => Iff.rfl) (h Bool)
 
 end binary.powerset.symm_diff

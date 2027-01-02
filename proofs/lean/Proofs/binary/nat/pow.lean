@@ -1,7 +1,9 @@
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
 import Odbas.Radicable
+import Odbas.Symmetries
 
 /-! (ℕ, ^) -/
 
@@ -80,5 +82,27 @@ theorem radicable : ¬ Binary.Radicable Nat.pow :=
     · have := Nat.pow_le_pow_left l x
       have := Nat.pow_le_pow_right (n := 2) (by decide) l
       omega
+
+private theorem times {f g : ℕ → ℕ} (b : ∀ a, g (f a) = a) (k : ∀ a, f (g a) = a) (h : ∀ a b, f (a ^ b) = f a ^ f b) (n : ℕ) : f n = n := by
+  -- a number x that becomes 2
+  have two : 1 < f (g 2) := by rw [k]; decide
+  have mul (m n : ℕ) : f (m * n) = f m * f n := by
+    have := h (g 2) (m * n)
+    rw [pow_mul, h, h, ← pow_mul] at this
+    exact (Nat.pow_right_injective two this).symm
+  have pow (m n : ℕ) : f (m ^ n) = f m ^ n := by
+    induction n with
+    | zero =>
+      have := mul 1 1; rw [Nat.mul_one] at this
+      have p : f 1 ≠ 0 := fun z => by
+        have := mul 1 (g 2); rw [Nat.one_mul, z, Nat.zero_mul, k] at this; exact absurd this (by decide)
+      rw [Nat.pow_zero, Nat.pow_zero]; exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero p) (by omega)
+    | succ n ih => rw [Nat.pow_succ, mul, ih, Nat.pow_succ]
+  have := h (g 2) n
+  rw [pow] at this
+  exact (Nat.pow_right_injective two this).symm
+
+theorem rigid : Binary.Rigid Nat.pow :=
+  fun _ _ b k h => times b k h
 
 end binary.nat.pow

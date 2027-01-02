@@ -1,7 +1,9 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
 import Odbas.Generic
 import Odbas.Radicable
+import Odbas.Symmetries
 import Odbas.Torsion
 
 /-! (ℤ, ×) -/
@@ -73,5 +75,8 @@ theorem torsion_free : ¬ Binary.TorsionFree Int.mul :=
 
 theorem radicable : ¬ Binary.Radicable Int.mul :=
   Radicable.not_minus
+
+theorem rigid : ¬ Binary.Rigid Int.mul :=
+  Symmetries.int_mul
 
 end binary.int.mul

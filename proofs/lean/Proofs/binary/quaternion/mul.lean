@@ -1,9 +1,11 @@
 import Mathlib.Algebra.Quaternion
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.ExceptZero
 import Odbas.Generic
 import Odbas.Radicable
+import Odbas.Symmetries
 import Odbas.Torsion
 
 /-! (ℍ, ×) -/
@@ -142,5 +144,15 @@ theorem torsion_free : ¬ Binary.TorsionFree ((· * ·) : Quaternion ℝ → Qua
 
 theorem radicable : Binary.Radicable ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   Radicable.hypercomplex (i := (⟨0, 1, 0, 0⟩ : Quaternion ℝ)) (by ext <;> simp)
+
+private def turned (a : Quaternion ℝ) : Quaternion ℝ := ⟨a.re, -a.imI, -a.imJ, a.imK⟩
+private theorem back (a : Quaternion ℝ) : turned (turned a) = a := by ext <;> simp [turned]
+private theorem turned_mul (a b : Quaternion ℝ) : turned (a * b) = turned a * turned b := by ext <;> simp [turned] <;> ring
+private theorem moves : turned ⟨0, 1, 0, 0⟩ ≠ ⟨0, 1, 0, 0⟩ := fun h => by
+  have h : (-1 : ℝ) = 1 := congrArg (·.imI) h
+  norm_num at h
+
+theorem rigid : ¬ Binary.Rigid ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  Symmetries.not_rigid turned back turned_mul moves
 
 end binary.quaternion.mul

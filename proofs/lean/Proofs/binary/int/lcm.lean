@@ -1,7 +1,9 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
 import Odbas.LeftRegular
 import Odbas.Radicable
+import Odbas.Symmetries
 import Proofs.binary.nat.lcm
 
 /-! (ℤ, lcm) -/
@@ -142,5 +144,27 @@ theorem left_regular : Binary.LeftRegular (fun a b => (Int.lcm a b : Int) : Int 
 
 theorem radicable : ¬ Binary.Radicable (fun a b => (Int.lcm a b : Int) : Int → Int → Int) :=
   Radicable.not_square (a := -1) fun x h => by have h : ((Int.lcm x x : Nat) : Int) = -1 := h; omega
+
+private def turned (a : Int) : Int := a.sign * Symmetries.swap a.natAbs
+private theorem turned_abs (a : Int) : (turned a).natAbs = Symmetries.swap a.natAbs := by
+  by_cases h : a = 0
+  · rw [h]; rfl
+  · rw [turned, Int.natAbs_mul, Int.natAbs_sign_of_ne_zero h, Nat.one_mul, Int.natAbs_natCast]
+private theorem turned_nat (n : Nat) : turned n = Symmetries.swap n := by
+  by_cases h : n = 0
+  · rw [h]; rfl
+  · rw [turned, Int.sign_natCast_of_ne_zero h, Int.one_mul, Int.natAbs_natCast]
+private theorem turned_turned (a : Int) : turned (turned a) = a := by
+  by_cases h : a = 0
+  · rw [h]; rfl
+  have p : (Symmetries.swap a.natAbs : Int) ≠ 0 := by exact_mod_cast Symmetries.swap_ne (Int.natAbs_ne_zero.mpr h)
+  have s : (turned a).sign = a.sign := by
+    rw [turned, Int.sign_mul, Int.sign_sign, Int.sign_natCast_of_ne_zero (by exact_mod_cast p), Int.mul_one]
+  rw [turned, s, turned_abs, Symmetries.swap_swap, Int.sign_mul_natAbs]
+
+theorem rigid : ¬ Binary.Rigid (fun a b => (Int.lcm a b : Int) : Int → Int → Int) :=
+  Symmetries.not_rigid turned turned_turned (fun a b => by
+    show turned ((Int.lcm a b : Nat) : Int) = ((Int.lcm (turned a) (turned b) : Nat) : Int)
+    rw [turned_nat, Int.lcm, Int.lcm, turned_abs, turned_abs, Symmetries.swap_lcm]) (a := 2) (by rw [show (2 : Int) = ((2 : Nat) : Int) from rfl, turned_nat, Symmetries.swap_two]; decide)
 
 end binary.int.lcm

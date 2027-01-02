@@ -1,6 +1,9 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Radicable
+import Odbas.RealSymmetries
 import Odbas.Repeats
+import Odbas.Symmetries
 import Odbas.UnitInterval
 
 /-! ([0;1], ⊕_Ł) -/
@@ -154,5 +157,8 @@ theorem torsion_free : Binary.TorsionFree Odbas.UnitInterval.strongOr :=
 
 theorem radicable : Binary.Radicable Odbas.UnitInterval.strongOr :=
   Radicable.strongOr
+
+theorem rigid : Binary.Rigid Odbas.UnitInterval.strongOr :=
+  Symmetries.unit_or
 
 end binary.interval_01.or_luk

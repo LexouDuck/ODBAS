@@ -1,7 +1,10 @@
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Ring.Rat
-import Odbas.Lattices
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Lattices
+import Odbas.Symmetries
 
 /-! (ℚ, min) -/
 
@@ -43,5 +46,8 @@ theorem right_zero : ¬ Binary.RightZero (min : ℚ → ℚ → ℚ) := fun h =>
 theorem conservative : Binary.Conservative (min : ℚ → ℚ → ℚ) := Lattices.meet_conservative
 
 theorem central : ¬ Binary.Central (min : ℚ → ℚ → ℚ) := fun h => absurd (h 0 1 0) (by norm_num)
+
+theorem rigid : ¬ Binary.Rigid (min : ℚ → ℚ → ℚ) :=
+  Symmetries.not_rigid_pair (· + 1) (· - 1) (fun a => add_sub_cancel_right a 1) (fun a => sub_add_cancel a 1) (fun a b => (min_add_add_right a b 1).symm) (a := 0) (by norm_num)
 
 end binary.rat.min

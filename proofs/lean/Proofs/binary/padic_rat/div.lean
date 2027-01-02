@@ -1,10 +1,12 @@
 import Mathlib.NumberTheory.Padics.PadicNumbers
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Division
 import Odbas.ExceptZero
 import Odbas.LeftRegular
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (ℚₚ, ÷) -/
 
@@ -291,5 +293,13 @@ theorem left_regular :
 theorem radicable :
     ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ a / b = c : Padic p → Padic p → Padic p → Prop) :=
   fun p _ => Radicable.Parts.not_square (a := 0) fun x ⟨b, e⟩ => b (by simpa using e)
+
+theorem rigid :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.Rigid (fun a b c => b ≠ 0 ∧ a / b = c : Padic p → Padic p → Padic p → Prop) :=
+  fun p _ => Symmetries.not_rigid_part (·⁻¹) inv_inv (fun a b v ⟨n, e⟩ => ⟨inv_ne_zero n, by rw [← e, inv_div_inv, inv_div]⟩) (a := 2) fun h => by
+    have h := congrArg (· * (2 : ℚ_[p])) h
+    have h : (1 : ℚ_[p]) = 2 * 2 := (inv_mul_cancel₀ two_ne_zero).symm.trans h
+    have h : ((1 : ℕ) : ℚ_[p]) = ((4 : ℕ) : ℚ_[p]) := by push_cast; rw [h]; norm_num
+    exact absurd (Nat.cast_injective h) (by decide)
 
 end binary.padic_rat.div

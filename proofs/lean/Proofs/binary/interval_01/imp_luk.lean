@@ -1,4 +1,8 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.NearMisses
+import Odbas.RealSymmetries
+import Odbas.Symmetries
 import Odbas.UnitInterval
 
 /-! ([0;1], ⇒_Ł) -/
@@ -147,5 +151,8 @@ theorem right_divisible : ¬ Binary.RightDivisible Odbas.UnitInterval.lukasiewic
 
 theorem left_autodistributive : ¬ Binary.LeftAutodistributive Odbas.UnitInterval.lukasiewicz :=
   lukasiewicz_not_leftAutodistributive
+
+theorem rigid : Binary.Rigid Odbas.UnitInterval.lukasiewicz :=
+  Symmetries.unit_imp
 
 end binary.interval_01.imp_luk

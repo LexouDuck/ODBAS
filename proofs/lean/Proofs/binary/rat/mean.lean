@@ -1,7 +1,9 @@
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Averages
+import Odbas.Symmetries
 
 /-! (ℚ, mean) -/
 
@@ -143,5 +145,8 @@ theorem right_divisible : Binary.RightDivisible (fun a b => (a + b) / 2 : ℚ �
 
 theorem left_involutory : ¬ Binary.LeftInvolutory (fun a b => (a + b) / 2 : ℚ → ℚ → ℚ) :=
   fun h => by have := h 0 1; norm_num at this
+
+theorem rigid : ¬ Binary.Rigid (fun a b => (a + b) / 2 : ℚ → ℚ → ℚ) :=
+  Symmetries.not_rigid (-·) neg_neg (fun a b => by ring) (a := 1) (by norm_num)
 
 end binary.rat.mean

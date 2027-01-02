@@ -2,7 +2,9 @@ import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Distances
+import Odbas.Symmetries
 import Odbas.Terms
 
 /-! (ℚ, dist) -/
@@ -137,5 +139,9 @@ theorem right_divisible : ¬ Binary.RightDivisible (fun a b => |a - b| : ℚ →
 
 theorem functionally_complete : ¬ Binary.FunctionallyComplete (fun a b => |a - b| : ℚ → ℚ → ℚ) :=
   Terms.not_complete_of (z := 0) (b := 1) (by simp) one_ne_zero
+
+theorem rigid : ¬ Binary.Rigid (fun a b => |a - b| : ℚ → ℚ → ℚ) :=
+  Symmetries.not_rigid_pair (2 * ·) (· / 2) (fun a => mul_div_cancel_left₀ a two_ne_zero) (fun a => mul_div_cancel₀ a two_ne_zero)
+  (fun a b => by show 2 * |a - b| = |2 * a - 2 * b|; rw [← mul_sub, abs_mul, abs_two]) (a := 1) (by norm_num)
 
 end binary.rat.distance

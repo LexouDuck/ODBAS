@@ -1,10 +1,12 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Division
 import Odbas.ExceptZero
 import Odbas.LeftRegular
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (𝔽ₚ, ÷) -/
 
@@ -295,5 +297,13 @@ theorem left_regular :
 theorem radicable :
     ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
   fun p _ => Radicable.Parts.not_square (a := 0) fun x ⟨b, e⟩ => b (by simpa using e)
+
+private instance : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
+
+theorem rigid :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Rigid (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => Symmetries.not_rigid_part (·⁻¹) inv_inv (fun a b v ⟨n, e⟩ => ⟨inv_ne_zero n, by rw [← e, inv_div_inv, inv_div]⟩) (a := (2 : ZMod 5)) (fun e => by
+    have e := congrArg (· * (2 : ZMod 5)) e
+    exact absurd ((inv_mul_cancel₀ (by decide : (2 : ZMod 5) ≠ 0)).symm.trans e) (by decide)) (h 5)
 
 end binary.fp.div

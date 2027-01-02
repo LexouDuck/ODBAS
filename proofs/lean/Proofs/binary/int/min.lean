@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
 
 /-! (ℤ, min) -/
 
@@ -52,5 +55,8 @@ theorem central : ¬ Central (min : Int → Int → Int) := fun h => absurd (h 0
 theorem moufang : Moufang (min : Int → Int → Int) := by intros; grind
 
 -- Not proved here, though the rules may settle it: unital, right-unital, inversible, right-inversible, absorbant, right-absorbant, right-divisible
+
+theorem rigid : ¬ Binary.Rigid (min : Int → Int → Int) :=
+  Symmetries.not_rigid_pair (· + 1) (· - 1) (by intros; omega) (by intros; omega) (by intros; omega) (a := 0) (by decide)
 
 end binary.int.min

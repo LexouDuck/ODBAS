@@ -1,9 +1,11 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Radicable
 import Odbas.Remainders
 import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (ℤ, rem) -/
 
@@ -259,5 +261,8 @@ theorem left_regular :
 
 theorem radicable : ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
   Radicable.Parts.not_square (a := 1) fun x ⟨_, e⟩ => by norm_num at e
+
+theorem rigid : ¬ Partial.Rigid (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
+  Symmetries.not_rigid_part (-·) Int.neg_neg (fun a b v ⟨n, e⟩ => ⟨Int.neg_ne_zero.mpr n, by rw [Int.tmod_neg, Int.neg_tmod, e]⟩) (a := 1) (by decide)
 
 end binary.int.rem

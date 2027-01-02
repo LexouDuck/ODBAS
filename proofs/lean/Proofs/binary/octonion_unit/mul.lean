@@ -1,7 +1,10 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Artin
 import Odbas.InverseLaw
 import Odbas.Radicable
+import Odbas.RealSymmetries
+import Odbas.Symmetries
 import Odbas.Torsion
 import Odbas.Towers
 import Odbas.UnitOctonions
@@ -235,5 +238,9 @@ theorem inverse_property :
 theorem radicable :
     Binary.Radicable ((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOctonion) :=
   Radicable.unit_octonion
+
+theorem rigid :
+    ¬ Binary.Rigid ((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOctonion) :=
+  Symmetries.octonion_unit
 
 end binary.octonion_unit.mul

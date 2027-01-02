@@ -1,11 +1,13 @@
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Division
 import Odbas.ExceptZero
 import Odbas.LeftRegular
 import Odbas.Radicable
 import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (ℚ, ÷) -/
 
@@ -251,5 +253,8 @@ theorem left_regular : ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ a / b = 
 
 theorem radicable : ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ a / b = c : ℚ → ℚ → ℚ → Prop) :=
   Radicable.Parts.not_square (a := 0) fun x ⟨b, e⟩ => b (by simpa using e)
+
+theorem rigid : ¬ Partial.Rigid (fun a b c => b ≠ 0 ∧ a / b = c : ℚ → ℚ → ℚ → Prop) :=
+  Symmetries.not_rigid_part (·⁻¹) inv_inv (fun a b v ⟨n, e⟩ => ⟨inv_ne_zero n, by rw [← e, inv_div_inv, inv_div]⟩) (a := 2) (by norm_num)
 
 end binary.rat.div

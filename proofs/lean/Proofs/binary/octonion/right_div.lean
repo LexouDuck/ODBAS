@@ -1,9 +1,12 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.ExceptZero
 import Odbas.LeftRegular
 import Odbas.Octonions
 import Odbas.Radicable
+import Odbas.RealSymmetries
 import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (𝕆, /) -/
 
@@ -273,5 +276,9 @@ theorem left_regular :
 theorem radicable :
     ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   Radicable.Parts.not_square (a := 0) fun x ⟨b, e⟩ => by rw [Hypercomplex.div_self b] at e; exact one_ne_zero e
+
+theorem rigid :
+    ¬ Partial.Rigid (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Symmetries.pairs_right
 
 end binary.octonion.right_div

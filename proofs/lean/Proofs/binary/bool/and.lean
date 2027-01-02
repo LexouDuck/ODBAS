@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
 
 /-! (𝔹, ∧) -/
 
@@ -48,5 +51,8 @@ theorem central : ¬ Central Bool.and := by decide
 theorem regular : Regular Bool.and := by decide
 theorem uniquely_regular : UniquelyRegular Bool.and := by decide
 theorem moufang : Moufang Bool.and := by decide
+
+theorem rigid : Binary.Rigid Bool.and :=
+  by decide
 
 end binary.bool.and

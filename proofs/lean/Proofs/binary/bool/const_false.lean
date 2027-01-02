@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
 
 /-! (𝔹, ⊥) -/
 
@@ -51,6 +54,9 @@ theorem power_associative : PowerAssociative Odbas.Bool.constFalse := by intros;
 theorem moufang : Moufang Odbas.Bool.constFalse := by decide
 
 theorem left_regular : Binary.LeftRegular Odbas.Bool.constFalse :=
+  by decide
+
+theorem rigid : Binary.Rigid Odbas.Bool.constFalse :=
   by decide
 
 end binary.bool.const_false

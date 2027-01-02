@@ -1,8 +1,10 @@
 import Mathlib.Algebra.Order.Ring.Nat
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Radicable
 import Odbas.Repeats
 import Odbas.Strings
+import Odbas.Symmetries
 
 /-! (Σₙ*, &) -/
 
@@ -165,5 +167,9 @@ theorem radicable :
     have h := congrArg List.length h
     have h : (x ++ x).length = 1 := h
     rw [List.length_append] at h; omega
+
+theorem rigid :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.Rigid ((· ++ ·) : List (Fin n) → List (Fin n) → List (Fin n)) :=
+  fun h => Symmetries.not_rigid (op := ((· ++ ·) : List (Fin 2) → List (Fin 2) → List (Fin 2))) (List.map (· + 1)) (fun a => by rw [List.map_map, show ((· + 1) ∘ (· + 1) : Fin 2 → Fin 2) = id by decide, List.map_id]) (fun _ _ => List.map_append) (a := [0]) (by decide) (h 2)
 
 end binary.string_n.concat

@@ -2,8 +2,10 @@ import Mathlib.Algebra.Order.Positive.Field
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Part
 import Odbas.Radicable
+import Odbas.Symmetries
 import Odbas.Terms
 
 /-! (ℚ⁺*, +) -/
@@ -123,5 +125,10 @@ theorem left_regular :
 theorem radicable :
     Binary.Radicable ((· + ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x}) :=
   Radicable.positive
+
+theorem rigid : ¬ Binary.Rigid ((· + ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x}) :=
+  Symmetries.not_rigid_pair (fun x => ⟨2 * x.1, mul_pos two_pos x.2⟩) (fun x => ⟨x.1 / 2, half_pos x.2⟩)
+  (fun a => Subtype.ext (mul_div_cancel_left₀ a.1 two_ne_zero)) (fun a => Subtype.ext (mul_div_cancel₀ a.1 two_ne_zero))
+  (fun a b => Subtype.ext (by show 2 * (a.1 + b.1) = 2 * a.1 + 2 * b.1; ring)) (a := ⟨1, one_pos⟩) fun h => by have h := congrArg Subtype.val h; norm_num at h
 
 end binary.rat_positive.add
