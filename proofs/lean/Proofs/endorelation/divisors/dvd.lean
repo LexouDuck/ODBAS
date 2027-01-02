@@ -108,6 +108,10 @@ theorem has_joins :
     ∀ (n : ℕ) [NeZero n], Endorelation.HasJoins (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
   fun n _ a b => ⟨Divisors.lcm a b, Nat.dvd_lcm_left _ _, Nat.dvd_lcm_right _ _, fun _ => Nat.lcm_dvd⟩
 
+theorem has_meets :
+    ∀ (n : ℕ) [NeZero n], Endorelation.HasMeets (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun n _ a b => ⟨Divisors.gcd a b, Nat.gcd_dvd_left _ _, Nat.gcd_dvd_right _ _, fun _ => Nat.dvd_gcd⟩
+
 theorem rigid :
     ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Rigid (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
   fun h => (RelationMoves.twice (R := (Divisors.Dvd : Divisors 6 → Divisors 6 → Prop))

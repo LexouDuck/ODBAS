@@ -61,6 +61,9 @@ theorem dedekind_complete : Endorelation.DedekindComplete (Odbas.rel Odbas.Penta
 theorem has_joins : Endorelation.HasJoins (Odbas.rel Odbas.Pentagon.le) :=
   by decide
 
+theorem has_meets : Endorelation.HasMeets (Odbas.rel Odbas.Pentagon.le) :=
+  by decide
+
 theorem rigid : Endorelation.Rigid (Odbas.rel Odbas.Pentagon.le) :=
   fun f g ⟨_, _, r⟩ => by
   have middle (a b c : Pentagon) (_ : rel Pentagon.le a b) (_ : ¬ rel Pentagon.le b a) (_ : ¬ rel Pentagon.le a c) (_ : ¬ rel Pentagon.le c a)

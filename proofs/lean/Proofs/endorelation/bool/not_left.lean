@@ -64,4 +64,7 @@ theorem rigid : Endorelation.Rigid (Odbas.rel Odbas.Bool.notLeft) :=
 theorem circular : ¬ Endorelation.Circular (Odbas.rel Odbas.Bool.notLeft) :=
   by decide
 
+theorem has_meets : Endorelation.HasMeets (Odbas.rel Odbas.Bool.notLeft) :=
+  by decide
+
 end endorelation.bool.not_left

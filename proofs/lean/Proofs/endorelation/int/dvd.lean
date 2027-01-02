@@ -91,4 +91,7 @@ theorem rigid : ¬ Endorelation.Rigid ((· ∣ ·) : Int → Int → Prop) :=
 theorem has_joins : Endorelation.HasJoins ((· ∣ ·) : Int → Int → Prop) :=
   RelationMoves.joins
 
+theorem has_meets : Endorelation.HasMeets ((· ∣ ·) : Int → Int → Prop) :=
+  RelationMoves.meets
+
 end endorelation.int.dvd

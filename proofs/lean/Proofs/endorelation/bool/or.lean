@@ -66,4 +66,7 @@ theorem rigid : Endorelation.Rigid (Odbas.rel Bool.or) :=
 theorem has_joins : Endorelation.HasJoins (Odbas.rel Bool.or) :=
   by decide
 
+theorem has_meets : Endorelation.HasMeets (Odbas.rel Bool.or) :=
+  by decide
+
 end endorelation.bool.or

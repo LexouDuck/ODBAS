@@ -64,4 +64,7 @@ theorem rigid : ¬ Endorelation.Rigid (Odbas.rel Odbas.Diamond.le) :=
 theorem has_joins : Endorelation.HasJoins (Odbas.rel Odbas.Diamond.le) :=
   by decide
 
+theorem has_meets : Endorelation.HasMeets (Odbas.rel Odbas.Diamond.le) :=
+  by decide
+
 end endorelation.m3.le

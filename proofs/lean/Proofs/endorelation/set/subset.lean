@@ -157,4 +157,7 @@ theorem rigid : ¬ Endorelation.Rigid ((· ⊆ ·) : ZFSet.{0} → ZFSet.{0} →
 theorem has_joins : Endorelation.HasJoins ((· ⊆ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
   fun a b => ⟨a ∪ b, fun _ h => ZFSet.mem_union.mpr (.inl h), fun _ h => ZFSet.mem_union.mpr (.inr h), fun _ p q x h => (ZFSet.mem_union.mp h).elim (p ·) (q ·)⟩
 
+theorem has_meets : Endorelation.HasMeets ((· ⊆ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun a b => ⟨a ∩ b, fun _ h => (ZFSet.mem_inter.mp h).1, fun _ h => (ZFSet.mem_inter.mp h).2, fun _ p q x h => ZFSet.mem_inter.mpr ⟨p h, q h⟩⟩
+
 end endorelation.set.subset

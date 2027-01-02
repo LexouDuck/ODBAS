@@ -205,4 +205,7 @@ theorem rigid : ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Rigid ((· ∣ ·) : Z
 theorem has_joins : ∀ (n : ℕ) [NeZero n], Endorelation.HasJoins ((· ∣ ·) : ZMod n → ZMod n → Prop) :=
   fun n _ => RelationMoves.joins
 
+theorem has_meets : ∀ (n : ℕ) [NeZero n], Endorelation.HasMeets ((· ∣ ·) : ZMod n → ZMod n → Prop) :=
+  fun n _ => RelationMoves.meets
+
 end endorelation.zmod.dvd

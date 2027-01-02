@@ -95,4 +95,7 @@ theorem rigid : ¬ Endorelation.Rigid ((· ∣ ·) : Nat → Nat → Prop) :=
 theorem has_joins : Endorelation.HasJoins ((· ∣ ·) : Nat → Nat → Prop) :=
   fun a b => ⟨Nat.lcm a b, Nat.dvd_lcm_left _ _, Nat.dvd_lcm_right _ _, fun _ => Nat.lcm_dvd⟩
 
+theorem has_meets : Endorelation.HasMeets ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun a b => ⟨Nat.gcd a b, Nat.gcd_dvd_left _ _, Nat.gcd_dvd_right _ _, fun _ => Nat.dvd_gcd⟩
+
 end endorelation.nat.dvd

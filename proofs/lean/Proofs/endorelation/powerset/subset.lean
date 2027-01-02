@@ -183,4 +183,7 @@ theorem rigid : ¬ ∀ (X : Type), Endorelation.Rigid ((· ⊆ ·) : Set X → S
 theorem has_joins : ∀ (X : Type), Endorelation.HasJoins ((· ⊆ ·) : Set X → Set X → Prop) :=
   fun X a b => ⟨a ⊔ b, le_sup_left, le_sup_right, fun _ => sup_le⟩
 
+theorem has_meets : ∀ (X : Type), Endorelation.HasMeets ((· ⊆ ·) : Set X → Set X → Prop) :=
+  fun X a b => ⟨a ⊓ b, inf_le_left, inf_le_right, fun _ => le_inf⟩
+
 end endorelation.powerset.subset
