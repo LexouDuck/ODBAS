@@ -3,6 +3,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Domains
 import Odbas.RealExponentials
 import Odbas.RealOrbits
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, log₁₀) -/
@@ -127,5 +128,11 @@ theorem eventually_periodic :
     PartialUnary.EventuallyPeriodic (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
   Orbits.log_ends well_defined Orbits.log_ten_range.1 Orbits.log_ten_range.2 fun _ _ h =>
     ⟨h.1, by rw [← h.2, Real.logb, div_mul_cancel₀ _ (by linarith [Orbits.log_ten_range.1])]⟩
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential (a := 1) (b := 1) (x := 0) (y := 0) ⟨one_pos, Real.logb_one⟩ ⟨one_pos, Real.logb_one⟩ fun h => by
+    have : 0 < Real.logb 10 (1 + 1) := Real.logb_pos (by norm_num) (by norm_num)
+    rw [h.2, mul_zero] at this; exact this.false
 
 end unary.real.log10

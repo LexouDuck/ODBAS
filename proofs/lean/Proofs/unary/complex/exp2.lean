@@ -95,4 +95,7 @@ theorem eventually_periodic : ¬ Unary.EventuallyPeriodic (fun a => 2 ^ a : ℂ 
   Orbits.of_real (fun r => by
     have := Complex.ofReal_cpow zero_le_two r; push_cast at this; exact this.symm) Orbits.real_exp2
 
+theorem exponential : Unary.Exponential (fun a => 2 ^ a : ℂ → ℂ) :=
+  fun a b => Complex.cpow_add a b two_ne_zero
+
 end unary.complex.exp2

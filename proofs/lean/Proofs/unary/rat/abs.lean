@@ -1,5 +1,6 @@
 import Odbas.Functions
 import Odbas.Pieces
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℚ, |…|) -/
@@ -71,5 +72,8 @@ theorem analytic_except : Unary.Except.Analytic (fun x : ℚ => |x|) 0 := Odbas.
 
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun x : ℚ => |x|) :=
   Twice.two 0 1 (by simp) (by simp) (zero_ne_one)
+
+theorem exponential : ¬ Unary.Exponential (fun x : ℚ => |x|) :=
+  SumsProducts.not_exponential (by norm_num) (1) (by norm_num)
 
 end unary.rat.abs

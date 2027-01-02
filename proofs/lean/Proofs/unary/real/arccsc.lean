@@ -9,6 +9,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Domains
 import Odbas.RealOrbits
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, arccsc) -/
@@ -179,5 +180,10 @@ theorem has_unique_fixed_point :
 theorem eventually_periodic :
     PartialUnary.EventuallyPeriodic (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
   Orbits.arccsc_ends
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential one one fun h => by
+    rw [one_add_one_eq_two] at h; have := well_defined _ _ _ _ rfl h two; nlinarith [Real.pi_gt_three]
 
 end unary.real.arccsc

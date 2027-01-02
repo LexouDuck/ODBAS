@@ -1,4 +1,5 @@
 import Odbas.Functions
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℂ, |…|) -/
@@ -49,5 +50,8 @@ theorem differentiable : ¬ Odbas.Unary.Differentiable (fun z : ℂ => (‖z‖ 
 
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun z : ℂ => (‖z‖ : ℂ)) :=
   Twice.two 0 1 (by simp) (by simp) (zero_ne_one)
+
+theorem exponential : ¬ Unary.Exponential (fun z : ℂ => (‖z‖ : ℂ)) :=
+  SumsProducts.not_exponential (by simp) (1) (by simp)
 
 end unary.complex.abs

@@ -8,6 +8,7 @@ import Mathlib.Tactic.Ring
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.RealOrbits
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, tan) -/
@@ -150,5 +151,9 @@ theorem has_unique_fixed_point :
 theorem eventually_periodic :
     ¬ PartialUnary.EventuallyPeriodic (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
   Orbits.tan_orbit.elim fun x ⟨h, inj⟩ => Orbits.partial well_defined x h inj
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential_zero well_defined zero one one_ne_zero
 
 end unary.real.tan

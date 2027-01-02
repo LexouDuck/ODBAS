@@ -4,6 +4,7 @@ import Mathlib.Tactic.Ring
 import Odbas.Analysis
 import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, tanh) -/
@@ -73,5 +74,8 @@ theorem analytic : Unary.Analytic Real.tanh :=
 
 theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.tanh :=
   ⟨0, Real.tanh_zero, fun _ h => FixedPoints.tanh_eq h⟩
+
+theorem exponential : ¬ Unary.Exponential Real.tanh :=
+  SumsProducts.not_exponential Real.tanh_zero 1 Hyperbolic.tanh_pos.ne'
 
 end unary.real.tanh

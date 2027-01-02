@@ -5,6 +5,7 @@ import Mathlib.Tactic.Ring
 import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.FixedPoints
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℂ, tanh) -/
@@ -143,5 +144,9 @@ theorem eventually_periodic :
     -- tanh(i x) = i tan(x)
     (fun n => ⟨by rw [Complex.cosh_mul_I]; exact_mod_cast (h n).1, by rw [Complex.tanh_mul_I, ← Complex.ofReal_tan, (h n).2]⟩)
     fun _ _ e => inj (Complex.ofReal_injective (mul_right_cancel₀ Complex.I_ne_zero e))
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_exponential_zero well_defined zero one Complex.I_ne_zero
 
 end unary.complex.tanh

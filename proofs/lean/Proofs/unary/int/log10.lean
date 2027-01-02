@@ -2,6 +2,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.ExactRoots
 import Odbas.Exponentials
 import Odbas.RealOrbits
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℤ, log₁₀) -/
@@ -105,5 +106,9 @@ theorem eventually_periodic :
       obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le p
       have e : (x : ℝ) = 10 ^ n := by exact_mod_cast h.symm
       rw [e]; exact ⟨by positivity, by simp [Real.log_pow]⟩
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => 0 ≤ b ∧ 10 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
+  SumsProducts.partial_exponential (a := 1) (b := 1) (x := 0) (y := 0) (by norm_num) (by norm_num) (by norm_num)
 
 end unary.int.log10

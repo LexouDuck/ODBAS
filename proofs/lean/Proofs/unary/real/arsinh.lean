@@ -4,6 +4,7 @@ import Mathlib.Tactic.Ring
 import Odbas.Analysis
 import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, arsinh) -/
@@ -84,5 +85,8 @@ theorem analytic : Unary.Analytic Real.arsinh :=
 
 theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.arsinh :=
   ⟨0, Real.arsinh_zero, fun y h => FixedPoints.sinh_eq (by conv_lhs => rw [← show Real.arsinh y = y from h, Real.sinh_arsinh])⟩
+
+theorem exponential : ¬ Unary.Exponential Real.arsinh :=
+  SumsProducts.not_exponential Real.arsinh_zero 1 (Real.arsinh_pos_iff.mpr one_pos).ne'
 
 end unary.real.arsinh

@@ -98,4 +98,9 @@ theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.dirichlet :=
     · have h : 0 = y := (dirichlet_irrational fun ⟨q, e⟩ => r ⟨q, e⟩).symm.trans h
       exact absurd ⟨0, by rw [Rat.cast_zero, h]⟩ r⟩
 
+theorem exponential : ¬ Unary.Exponential Odbas.dirichlet :=
+  fun h => by
+    have := h √2 (-√2)
+    rw [add_neg_cancel, dirichlet_zero, dirichlet_sqrt, zero_mul] at this; norm_num at this
+
 end unary.real.dirichlet

@@ -68,4 +68,7 @@ theorem potent : ¬ Unary.Potent Odbas.collatz := fun h => by
 theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.collatz :=
   ⟨0, rfl, fun y (h : Odbas.collatz y = y) => by unfold Odbas.collatz at h; split at h <;> omega⟩
 
+theorem exponential : ¬ Unary.Exponential Odbas.collatz :=
+  fun h => absurd (h 0 1) (by decide)
+
 end unary.nat.collatz

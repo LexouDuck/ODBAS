@@ -101,4 +101,7 @@ theorem eventually_periodic :
       obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le h
       show (n : ℤ) < 2 ^ n; exact_mod_cast Nat.lt_two_pow_self⟩
 
+theorem exponential : PartialUnary.Exponential (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  fun a b x y ⟨p, h⟩ ⟨q, k⟩ => ⟨add_nonneg p q, by rw [← h, ← k, Int.natAbs_add_of_nonneg p q, pow_add]⟩
+
 end unary.int.exp2

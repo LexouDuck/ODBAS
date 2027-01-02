@@ -1,6 +1,7 @@
-import Odbas.HypercomplexOrbits
 import Odbas.HypercomplexExp
 import Odbas.HypercomplexFixed
+import Odbas.HypercomplexOrbits
+import Odbas.HypercomplexSums
 
 /-! (𝕊, ln) -/
 
@@ -85,5 +86,11 @@ theorem has_unique_fixed_point :
 theorem eventually_periodic :
     ¬ PartialUnary.EventuallyPeriodic (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   Orbits.hyper_log unit
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  SumsProducts.partial_exponential (Log.one unit) (Log.one unit) fun h => by
+    rw [mul_zero] at h
+    exact Log.one_ne unit (add_eq_left.mp (Log.injective unit _ _ _ h (Log.one unit)))
 
 end unary.sedenion.ln

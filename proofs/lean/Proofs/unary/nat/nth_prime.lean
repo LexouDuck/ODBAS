@@ -133,4 +133,12 @@ theorem eventually_periodic :
     have h : a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = _ := ⟨h, rfl⟩
     ⟨_, h, (Nat.zero_lt_of_lt (above h)).ne', above h⟩
 
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  fun h => by
+    -- 2 and 2 have the product 4, which is not prime
+    have p : Nat.nth Nat.Prime 0 = 2 := Nat.nth_prime_zero_eq_two
+    have := (h 1 1 2 2 ⟨one_ne_zero, p⟩ ⟨one_ne_zero, p⟩).2
+    exact absurd (this ▸ Nat.prime_nth_prime _) (by decide)
+
 end unary.nat.nth_prime

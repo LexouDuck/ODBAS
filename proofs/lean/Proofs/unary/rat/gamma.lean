@@ -1,6 +1,7 @@
 import Odbas.ComplexOrbits
 import Odbas.ExactRoots
 import Odbas.Gamma
+import Odbas.SumsProducts
 
 /-! (ℚ, Γ) -/
 
@@ -151,5 +152,10 @@ theorem eventually_periodic :
     ¬ PartialUnary.EventuallyPeriodic (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
   Orbits.gamma well_defined (Nat.cast : ℕ → ℚ) Nat.cast_injective fun n h =>
     ⟨by exact_mod_cast (Nat.factorial_pos _).ne', by exact_mod_cast Orbits.gamma_up h⟩
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
+  SumsProducts.partial_exponential (a := 2) (b := 2) (x := 1) (y := 1) ⟨by norm_num, by simp [Gamma.two]⟩ ⟨by norm_num, by simp [Gamma.two]⟩ fun h => by
+    have h := h.2; push_cast at h; rw [show (2 + 2 : ℝ) = 4 by norm_num, Gamma.four] at h; norm_num at h
 
 end unary.rat.gamma

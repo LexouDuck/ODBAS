@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Odbas.Analysis
 import Odbas.ComplexOrbits
 import Odbas.FixedPoints
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, sin) -/
@@ -79,5 +80,8 @@ theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.sin :=
 
 theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Real.sin :=
   Orbits.real_sin
+
+theorem exponential : ¬ Unary.Exponential Real.sin :=
+  SumsProducts.not_exponential Real.sin_zero (Real.pi / 2) (by simp)
 
 end unary.real.sin

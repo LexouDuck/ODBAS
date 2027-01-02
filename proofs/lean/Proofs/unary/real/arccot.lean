@@ -4,6 +4,7 @@ import Odbas.Analysis
 import Odbas.ComplexOrbits
 import Odbas.FixedPoints
 import Odbas.Reals
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, arccot) -/
@@ -101,5 +102,10 @@ theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.Reals.arccot :=
 
 theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Odbas.Reals.arccot :=
   Orbits.real_arccot
+
+theorem exponential : ¬ Unary.Exponential Odbas.Reals.arccot :=
+  SumsProducts.not_exponential_zero fun h => by
+    have : Odbas.Reals.arccot 0 = Real.pi / 2 := by rw [Odbas.Reals.arccot, Real.arctan_zero, sub_zero]
+    rw [this] at h; nlinarith [Real.pi_gt_three]
 
 end unary.real.arccot

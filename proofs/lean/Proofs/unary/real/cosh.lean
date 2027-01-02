@@ -87,4 +87,9 @@ theorem analytic : Unary.Analytic Real.cosh :=
 theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Real.cosh :=
   Orbits.real_cosh
 
+theorem exponential : ¬ Unary.Exponential Real.cosh :=
+  fun h => by
+    have := h 1 (-1); rw [add_neg_cancel, Real.cosh_zero, Real.cosh_neg] at this
+    nlinarith [Real.one_lt_cosh.mpr (one_ne_zero (α := ℝ))]
+
 end unary.real.cosh

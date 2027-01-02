@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import Odbas.Analysis
 import Odbas.ComplexOrbits
 import Odbas.FixedPoints
+import Odbas.SumsProducts
 import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.real.sin
@@ -60,5 +61,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Complex.sin :=
 
 theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Complex.sin :=
   Orbits.of_real (fun r => (Complex.ofReal_sin r).symm) Orbits.real_sin
+
+theorem exponential : ¬ Unary.Exponential Complex.sin :=
+  SumsProducts.not_exponential Complex.sin_zero (Real.pi / 2) (by simp)
 
 end unary.complex.sin

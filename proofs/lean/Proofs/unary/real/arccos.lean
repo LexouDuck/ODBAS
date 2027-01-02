@@ -10,6 +10,7 @@ import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.RealOrbits
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, arccos) -/
@@ -167,5 +168,9 @@ theorem has_unique_fixed_point :
 theorem eventually_periodic :
     PartialUnary.EventuallyPeriodic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
   Orbits.arccos_ends
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential one one fun h => by have h := h.1; norm_num at h
 
 end unary.real.arccos

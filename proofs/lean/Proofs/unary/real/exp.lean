@@ -56,4 +56,7 @@ theorem analytic : Odbas.Unary.Analytic Real.exp := fun _ => analyticAt_rexp
 theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing Real.exp :=
   fun h => by have := Real.exp_lt_exp.mp (h 0 1 one_pos); linarith
 
+theorem exponential : Unary.Exponential Real.exp :=
+  Real.exp_add
+
 end unary.real.exp

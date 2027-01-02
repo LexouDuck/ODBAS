@@ -2,6 +2,7 @@ import Odbas.ComplexLogarithms
 import Odbas.ComplexOrbits
 import Odbas.FixedPoints
 import Odbas.NearMisses
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℂ, log₂) -/
@@ -112,5 +113,11 @@ theorem has_unique_fixed_point :
 theorem eventually_periodic :
     ¬ PartialUnary.EventuallyPeriodic (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
   Orbits.logs ComplexLogarithms.two
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_exponential (ComplexLogarithms.one ComplexLogarithms.two) (ComplexLogarithms.one ComplexLogarithms.two) fun h => by
+    rw [mul_zero] at h
+    have := ComplexLogarithms.injective ComplexLogarithms.two _ _ _ h (ComplexLogarithms.one ComplexLogarithms.two); norm_num at this
 
 end unary.complex.log2

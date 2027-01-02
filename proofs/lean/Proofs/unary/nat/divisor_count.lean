@@ -127,4 +127,8 @@ theorem eventually_periodic :
     have : x ≤ a := h.2 ▸ Nat.card_divisors_le_self a
     exact this.eq_or_lt.imp_right fun l => ⟨trivial, l⟩) a trivial
 
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
+  fun h => absurd (h 1 1 1 1 one one) (by decide)
+
 end unary.nat.divisor_count

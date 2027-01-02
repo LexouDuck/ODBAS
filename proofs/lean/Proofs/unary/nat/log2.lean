@@ -1,3 +1,4 @@
+import Mathlib.Tactic.NormNum
 import Odbas.ExactRoots
 import Odbas.Exponentials
 import Odbas.RealOrbits
@@ -84,5 +85,8 @@ theorem eventually_periodic : PartialUnary.EventuallyPeriodic (fun a b => 2 ^ b 
     fun x y h => by
       have e : (x : ℝ) = 2 ^ y := by exact_mod_cast h.symm
       rw [e]; exact ⟨by positivity, Real.log_pow _ _⟩
+
+theorem exponential : ¬ PartialUnary.Exponential (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  fun h => absurd (h 1 1 0 0 (by norm_num) (by norm_num)) (by norm_num)
 
 end unary.nat.log2

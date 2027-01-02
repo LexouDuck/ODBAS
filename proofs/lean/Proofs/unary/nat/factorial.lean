@@ -85,4 +85,7 @@ private theorem up {n : Nat} (h : 3 ≤ n) : n < Odbas.Nat.factorial n := by
 theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Odbas.Nat.factorial :=
   Orbits.rising (fun n => 3 ≤ n) id (a := 3) le_rfl fun n h => ⟨h.trans (up h).le, up h⟩
 
+theorem exponential : ¬ Unary.Exponential Odbas.Nat.factorial :=
+  fun h => absurd (h 2 2) (by decide)
+
 end unary.nat.factorial

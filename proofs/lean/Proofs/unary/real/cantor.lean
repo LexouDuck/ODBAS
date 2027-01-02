@@ -3,6 +3,7 @@ import Mathlib.Algebra.Ring.Periodic
 import Odbas.Analysis
 import Odbas.Cantor
 import Odbas.RealOrbits
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, c) -/
@@ -104,5 +105,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.cantor :=
 
 theorem eventually_periodic : Unary.EventuallyPeriodic Odbas.cantor :=
   Orbits.cantor_ends
+
+theorem exponential : ¬ Unary.Exponential Odbas.cantor :=
+  SumsProducts.not_exponential zero 1 (one.trans_ne one_ne_zero)
 
 end unary.real.cantor

@@ -7,6 +7,7 @@ import Mathlib.Tactic.Ring
 import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.FixedPoints
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℂ, tan) -/
@@ -137,5 +138,9 @@ theorem eventually_periodic :
     ¬ PartialUnary.EventuallyPeriodic (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
   Orbits.tan_orbit.elim fun x ⟨h, inj⟩ => Orbits.partial well_defined (fun n => (x n : ℂ))
     (fun n => ⟨by exact_mod_cast (h n).1, by rw [← Complex.ofReal_tan, (h n).2]⟩) fun _ _ e => inj (Complex.ofReal_injective e)
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_exponential_zero well_defined zero one one_ne_zero
 
 end unary.complex.tan

@@ -5,6 +5,7 @@ import Mathlib.Topology.Instances.Int
 import Odbas.Analysis
 import Odbas.ComplexOrbits
 import Odbas.NumberPowers
+import Odbas.SumsProducts
 import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.nat.fourth_power
@@ -83,5 +84,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 4 : 
 
 theorem eventually_periodic : ¬ Unary.EventuallyPeriodic (fun a => a ^ 4 : ℤ → ℤ) :=
   Orbits.powers (K := ℤ) (by norm_num)
+
+theorem exponential : ¬ Unary.Exponential (fun a => a ^ 4 : ℤ → ℤ) :=
+  SumsProducts.not_exponential (by norm_num) (1) (by norm_num)
 
 end unary.int.fourth_power

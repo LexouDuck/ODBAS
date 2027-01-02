@@ -5,6 +5,7 @@ import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.Hyperbolic
 import Odbas.RealOrbits
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, artanh) -/
@@ -153,5 +154,9 @@ theorem has_unique_fixed_point :
 theorem eventually_periodic :
     PartialUnary.EventuallyPeriodic (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
   Orbits.artanh_ends
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential_zero well_defined zero (reach 1) one_ne_zero
 
 end unary.real.artanh

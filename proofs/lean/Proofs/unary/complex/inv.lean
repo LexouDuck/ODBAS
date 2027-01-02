@@ -5,6 +5,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.NearMisses
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℂ, …⁻¹) -/
@@ -109,5 +110,8 @@ theorem has_unique_fixed_point :
 theorem eventually_periodic :
     PartialUnary.EventuallyPeriodic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℂ → ℂ → Prop) :=
   Orbits.inverse
+
+theorem exponential : ¬ PartialUnary.Exponential (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_exponential one one fun h => by have h := h.2; norm_num at h
 
 end unary.complex.inv

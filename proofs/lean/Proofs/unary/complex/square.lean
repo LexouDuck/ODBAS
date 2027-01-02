@@ -6,6 +6,7 @@ import Odbas.Analysis
 import Odbas.ComplexOrbits
 import Odbas.ComplexRoots
 import Odbas.NumberPowers
+import Odbas.SumsProducts
 import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.nat.square
@@ -68,5 +69,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 2 : 
 
 theorem eventually_periodic : ¬ Unary.EventuallyPeriodic (fun a => a ^ 2 : ℂ → ℂ) :=
   Orbits.of_real (fun r => (Complex.ofReal_pow r 2).symm) (Orbits.powers (K := ℝ) (by norm_num))
+
+theorem exponential : ¬ Unary.Exponential (fun a => a ^ 2 : ℂ → ℂ) :=
+  SumsProducts.not_exponential (by norm_num) (1) (by norm_num)
 
 end unary.complex.square

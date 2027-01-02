@@ -1,5 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Odbas.Functions
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, round) -/
@@ -61,5 +62,8 @@ theorem continuous : ¬ Unary.Continuous (fun x : ℝ => (Odbas.Functions.neares
 theorem has_unique_fixed_point :
     ¬ Unary.HasUniqueFixedPoint (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) :=
   Twice.two 0 1 (by norm_num [nearest]) (by norm_num [nearest]) (zero_ne_one)
+
+theorem exponential : ¬ Unary.Exponential (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) :=
+  SumsProducts.not_exponential (by norm_num [nearest]) (1) (by norm_num [nearest])
 
 end unary.real.round

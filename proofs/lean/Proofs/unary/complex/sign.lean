@@ -1,4 +1,5 @@
 import Odbas.Functions
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℂ, sgn) -/
@@ -61,5 +62,8 @@ theorem continuous_except : Unary.Except.Continuous (fun z : ℂ => z / (‖z‖
 
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun z : ℂ => z / (‖z‖ : ℂ)) :=
   Twice.two 0 1 (by simp) (by simp) (zero_ne_one)
+
+theorem exponential : ¬ Unary.Exponential (fun z : ℂ => z / (‖z‖ : ℂ)) :=
+  SumsProducts.not_exponential (by simp) (1) (by simp)
 
 end unary.complex.sign

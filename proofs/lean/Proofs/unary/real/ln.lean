@@ -5,6 +5,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Domains
 import Odbas.RealOrbits
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, ln) -/
@@ -140,5 +141,10 @@ theorem has_unique_fixed_point :
 theorem eventually_periodic :
     PartialUnary.EventuallyPeriodic (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
   Orbits.log_ends (L := 1) well_defined (by norm_num) (by norm_num) fun _ _ h => ⟨h.1, by rw [h.2, mul_one]⟩
+
+theorem exponential : ¬ PartialUnary.Exponential (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential (a := 1) (b := 1) (x := 0) (y := 0) ⟨one_pos, Real.log_one⟩ ⟨one_pos, Real.log_one⟩ fun h => by
+    have : 0 < Real.log (1 + 1) := Real.log_pos (by norm_num)
+    rw [h.2, mul_zero] at this; exact this.false
 
 end unary.real.ln

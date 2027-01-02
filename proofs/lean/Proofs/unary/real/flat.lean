@@ -4,6 +4,7 @@ import Odbas.Analysis
 import Odbas.Flat
 import Odbas.NearMisses
 import Odbas.Orbits
+import Odbas.SumsProducts
 
 /-! (ℝ, e^{−1/…²}) -/
 
@@ -101,5 +102,8 @@ theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.flat :=
 theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Odbas.flat :=
   Orbits.rising (fun x => 0 < x) (fun x => -x) (a := 1) one_pos fun _ h =>
     ⟨pos h.ne', neg_lt_neg (lt_self h)⟩
+
+theorem exponential : ¬ Unary.Exponential Odbas.flat :=
+  SumsProducts.not_exponential zero 1 (pos one_ne_zero).ne'
 
 end unary.real.flat

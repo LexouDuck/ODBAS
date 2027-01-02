@@ -115,4 +115,9 @@ theorem eventually_periodic :
     ⟨(2 ^ n : ℕ), by rw [h]; push_cast; exact Real.rpow_natCast 2 n, ⟨_, rfl⟩, by
       rw [h]; show (n : ℚ) < (2 ^ n : ℕ); exact_mod_cast Nat.lt_two_pow_self⟩
 
+theorem exponential : PartialUnary.Exponential (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  fun a b x y h k => by
+    show (2 : ℝ) ^ ((a + b : ℚ) : ℝ) = ((x * y : ℚ) : ℝ)
+    rw [Rat.cast_add, Real.rpow_add two_pos, Rat.cast_mul]; exact congrArg₂ (· * ·) h k
+
 end unary.rat.exp2

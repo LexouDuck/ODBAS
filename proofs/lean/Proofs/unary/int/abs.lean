@@ -54,4 +54,7 @@ theorem increasing : ¬ Unary.Increasing (fun n : Int => (n.natAbs : Int)) :=
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun n : Int => (n.natAbs : Int)) :=
   Twice.two 0 1 (by simp) (by simp) (zero_ne_one)
 
+theorem exponential : ¬ Unary.Exponential (fun n : Int => (n.natAbs : Int)) :=
+  fun h => absurd (h 0 1) (by decide)
+
 end unary.int.abs

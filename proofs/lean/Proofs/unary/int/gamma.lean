@@ -6,6 +6,7 @@ import Mathlib.Topology.Instances.Int
 import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.NearMisses
+import Odbas.SumsProducts
 
 /-! (ℤ, Γ) -/
 
@@ -168,5 +169,9 @@ theorem eventually_periodic :
     ¬ PartialUnary.EventuallyPeriodic (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
   Orbits.gamma well_defined (Nat.cast : ℕ → ℤ) Nat.cast_injective fun n h =>
     ⟨by omega, by rw [show ((n : ℤ) - 1).toNat = n - 1 by omega]⟩
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  SumsProducts.partial_exponential (a := 2) (b := 2) (x := 1) (y := 1) (by decide) (by decide) (by decide)
 
 end unary.int.gamma

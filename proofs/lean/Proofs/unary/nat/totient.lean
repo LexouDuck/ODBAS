@@ -77,4 +77,7 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Nat.totient :=
 theorem eventually_periodic : Unary.EventuallyPeriodic Nat.totient :=
   Orbits.total_falls Nat.totient_le
 
+theorem exponential : ¬ Unary.Exponential Nat.totient :=
+  fun h => absurd (h 0 1) (by simp)
+
 end unary.nat.totient

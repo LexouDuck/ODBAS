@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Odbas.Analysis
 import Odbas.FixedPoints
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, arctan) -/
@@ -71,5 +72,8 @@ theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing Real.arctan := fun h =
 
 theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.arctan :=
   ⟨0, Real.arctan_zero, fun _ h => FixedPoints.arctan_eq h⟩
+
+theorem exponential : ¬ Unary.Exponential Real.arctan :=
+  SumsProducts.not_exponential Real.arctan_zero 1 (by rw [Real.arctan_one]; positivity)
 
 end unary.real.arctan

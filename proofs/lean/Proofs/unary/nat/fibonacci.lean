@@ -97,4 +97,7 @@ private theorem up {n : ℕ} (h : 7 ≤ n) : n < Nat.fib n := by
 theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Nat.fib :=
   Orbits.rising (fun n => 7 ≤ n) id (a := 7) le_rfl fun n h => ⟨h.trans (up h).le, up h⟩
 
+theorem exponential : ¬ Unary.Exponential Nat.fib :=
+  fun h => absurd (h 0 1) (by decide)
+
 end unary.nat.fibonacci

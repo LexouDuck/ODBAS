@@ -1,5 +1,6 @@
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.SumsProducts
 import Odbas.Twice
 import Odbas.Weierstrass
 
@@ -91,5 +92,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.weierstrass 
     (continuous.sub continuous_id).continuousOn
     (show (0 : ℝ) ∈ Set.Icc _ _ from ⟨by simp only [one]; norm_num, by simp only [zero]; norm_num⟩)
   exact Twice.two x 2 (sub_eq_zero.mp e) two (by linarith [h.2])
+
+theorem exponential : ¬ Unary.Exponential Odbas.weierstrass :=
+  SumsProducts.not_exponential_zero (by rw [zero]; norm_num)
 
 end unary.real.weierstrass

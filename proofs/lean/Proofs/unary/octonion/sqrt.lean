@@ -1,5 +1,6 @@
 import Odbas.HypercomplexOrbits
 import Odbas.HypercomplexRoots
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (𝕆, ²√…) -/
@@ -85,5 +86,9 @@ theorem has_unique_fixed_point :
 theorem eventually_periodic :
     ¬ PartialUnary.EventuallyPeriodic (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 2 a = b : Odbas.Octonion → Odbas.Octonion → Prop) :=
   Orbits.hyper_roots p (by norm_num)
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 2 a = b : Odbas.Octonion → Odbas.Octonion → Prop) :=
+  SumsProducts.partial_exponential_zero well_defined (by simpa using Roots.real p le_rfl) (Roots.one p) one_ne_zero
 
 end unary.octonion.sqrt

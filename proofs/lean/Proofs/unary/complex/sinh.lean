@@ -3,6 +3,7 @@ import Mathlib.Tactic.LinearCombination
 import Odbas.Analysis
 import Odbas.ComplexOrbits
 import Odbas.FixedPoints
+import Odbas.SumsProducts
 import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.real.sinh
@@ -67,5 +68,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Complex.sinh :=
 
 theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Complex.sinh :=
   Orbits.of_real (fun r => (Complex.ofReal_sinh r).symm) Orbits.real_sinh
+
+theorem exponential : ¬ Unary.Exponential Complex.sinh :=
+  SumsProducts.not_exponential Complex.sinh_zero 1 (by rw [← Complex.ofReal_one, ← Complex.ofReal_sinh]; exact_mod_cast (Real.sinh_pos_iff.mpr one_pos).ne')
 
 end unary.complex.sinh

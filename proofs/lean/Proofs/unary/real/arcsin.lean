@@ -8,6 +8,7 @@ import Mathlib.Tactic.Ring
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.RealOrbits
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, arcsin) -/
@@ -155,5 +156,9 @@ theorem has_unique_fixed_point :
 theorem eventually_periodic :
     PartialUnary.EventuallyPeriodic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
   Orbits.arcsin_ends
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential (a := 1) (b := 1) ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩ fun h => by have h := h.1; norm_num at h
 
 end unary.real.arcsin

@@ -44,4 +44,7 @@ theorem potent : ¬ Unary.Potent Nat.succ := fun h => by
 
 -- Not proved here, though the rules may settle it: surjective
 
+theorem exponential : ¬ Unary.Exponential Nat.succ :=
+  fun h => absurd (h 1 1) (by decide)
+
 end unary.nat.succ

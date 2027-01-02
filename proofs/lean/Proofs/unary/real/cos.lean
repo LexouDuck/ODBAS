@@ -91,4 +91,7 @@ theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.cos :=
 theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Real.cos :=
   Orbits.real_cos
 
+theorem exponential : ¬ Unary.Exponential Real.cos :=
+  fun h => by have := h (Real.pi / 2) (Real.pi / 2); rw [add_halves] at this; norm_num at this
+
 end unary.real.cos

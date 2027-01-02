@@ -77,4 +77,7 @@ theorem analytic : Unary.Analytic (fun a => 2 ^ a : ℝ → ℝ) := fun a => by
   have : (fun a => 2 ^ a : ℝ → ℝ) = fun a => Real.exp (Real.log 2 * a) := funext fun a => Real.rpow_def_of_pos two_pos a
   rw [this]; exact (Real.contDiff_exp.comp (contDiff_const.mul contDiff_id)).contDiffAt.analyticAt
 
+theorem exponential : Unary.Exponential (fun a => 2 ^ a : ℝ → ℝ) :=
+  fun a b => Real.rpow_add two_pos a b
+
 end unary.real.exp2

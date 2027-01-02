@@ -2,6 +2,7 @@ import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.Gamma
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℂ, Γ) -/
@@ -164,5 +165,10 @@ theorem eventually_periodic :
     have e : Complex.Gamma n = ((n - 1).factorial : ℕ) := by
       have := Complex.Gamma_ofReal n; rw [Orbits.gamma_up h] at this; exact_mod_cast this
     exact ⟨by rw [e]; exact_mod_cast (Nat.factorial_pos _).ne', e⟩
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_exponential v2 v2 fun h => by
+    have h := h.2; rw [show (2 + 2 : ℂ) = 4 by norm_num, val4] at h; norm_num at h
 
 end unary.complex.gamma

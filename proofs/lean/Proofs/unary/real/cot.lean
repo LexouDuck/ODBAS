@@ -9,6 +9,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Domains
 import Odbas.RealOrbits
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, cot) -/
@@ -167,5 +168,10 @@ theorem has_unique_fixed_point :
 theorem eventually_periodic :
     ¬ PartialUnary.EventuallyPeriodic (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
   Orbits.cot_orbit.elim fun x ⟨h, inj⟩ => Orbits.partial well_defined x h inj
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential one one fun h => by
+    have h := h.2; rw [show Real.pi / 4 + Real.pi / 4 = Real.pi / 2 by ring] at h; simp at h
 
 end unary.real.cot

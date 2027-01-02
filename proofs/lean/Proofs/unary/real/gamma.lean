@@ -2,6 +2,7 @@ import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.Gamma
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, Γ) -/
@@ -178,5 +179,10 @@ theorem eventually_periodic :
     ¬ PartialUnary.EventuallyPeriodic (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
   Orbits.gamma well_defined (Nat.cast : ℕ → ℝ) Nat.cast_injective fun n h =>
     ⟨by rw [Orbits.gamma_up h]; exact_mod_cast (Nat.factorial_pos _).ne', Orbits.gamma_up h⟩
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential v2 v2 fun h => by
+    have h := h.2; rw [show (2 + 2 : ℝ) = 4 by norm_num, Gamma.four] at h; norm_num at h
 
 end unary.real.gamma

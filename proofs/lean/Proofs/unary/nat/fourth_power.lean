@@ -68,4 +68,7 @@ theorem unipotent : ¬ Unary.Unipotent (fun a => a ^ 4 : ℕ → ℕ) :=
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 4 : ℕ → ℕ) :=
   Twice.two 0 1 (by norm_num) (by norm_num) (zero_ne_one)
 
+theorem exponential : ¬ Unary.Exponential (fun a => a ^ 4 : ℕ → ℕ) :=
+  fun h => absurd (h 0 1) (by decide)
+
 end unary.nat.fourth_power

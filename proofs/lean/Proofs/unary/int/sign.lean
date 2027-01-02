@@ -44,4 +44,7 @@ theorem continuous : Unary.Continuous Int.sign := continuous_of_discreteTopology
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Int.sign :=
   Twice.two 0 1 (by norm_num) (by norm_num) (by norm_num)
 
+theorem exponential : ¬ Unary.Exponential Int.sign :=
+  fun h => absurd (h 0 1) (by decide)
+
 end unary.int.sign

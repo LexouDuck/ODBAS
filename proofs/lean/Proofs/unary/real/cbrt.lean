@@ -1,6 +1,7 @@
 import Odbas.Analysis
 import Odbas.NearMisses
 import Odbas.Reals
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, ³√…) -/
@@ -103,5 +104,8 @@ theorem analytic_except : Unary.Except.Analytic Odbas.Reals.cbrt 0 :=
 
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.Reals.cbrt :=
   Twice.two 0 1 (zero) (one) (zero_ne_one)
+
+theorem exponential : ¬ Unary.Exponential Odbas.Reals.cbrt :=
+  SumsProducts.not_exponential zero 1 (one.trans_ne one_ne_zero)
 
 end unary.real.cbrt

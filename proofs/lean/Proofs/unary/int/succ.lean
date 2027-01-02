@@ -44,4 +44,7 @@ theorem potent : ¬ Unary.Potent ((· + 1) : Int → Int) := fun h => by
   have hn : ((n + 2 : Nat) : Int) = 0 + 1 := hn
   omega
 
+theorem exponential : ¬ Unary.Exponential ((· + 1) : Int → Int) :=
+  fun h => absurd (h 1 1) (by decide)
+
 end unary.int.succ

@@ -6,6 +6,7 @@ import Mathlib.Tactic.Positivity
 import Odbas.Domains
 import Odbas.NearMisses
 import Odbas.RealOrbits
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, ⁴√…) -/
@@ -169,5 +170,8 @@ theorem eventually_periodic :
   refine Orbits.partial well_defined x (fun k => ?_) inj
   have p : 0 ≤ x (k + 1) := by linarith [(h (k + 1)).1]
   exact ⟨by linarith [(h k).1], by rw [(h k).2, show x (k + 1) ^ 4 = (x (k + 1) ^ 2) ^ 2 by ring, Real.sqrt_sq (sq_nonneg _), Real.sqrt_sq p]⟩
+
+theorem exponential : ¬ PartialUnary.Exponential (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential_zero well_defined zero one one_ne_zero
 
 end unary.real.fourth_root

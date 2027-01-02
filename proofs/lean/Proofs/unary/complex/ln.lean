@@ -6,6 +6,7 @@ import Odbas.ComplexRoots
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.NearMisses
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℂ, ln) -/
@@ -135,5 +136,9 @@ theorem eventually_periodic :
     rw [Complex.log_exp] <;> simp [Real.pi_pos.le, Real.pi_pos], Complex.exp_ne_zero 1, fun e => by
     rw [← Complex.ofReal_one, ← Complex.ofReal_exp, Complex.ofReal_inj] at e; linarith [Real.add_one_lt_exp (one_ne_zero (α := ℝ))]⟩
   exact Orbits.partial well_defined x (fun n => ⟨(h n).2.1, by rw [← (h n).2.2, div_one]⟩) inj
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_exponential one one fun h => by rw [mul_zero] at h; have := injective' _ _ _ h one; norm_num at this
 
 end unary.complex.ln

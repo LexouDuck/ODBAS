@@ -3,6 +3,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Analysis
 import Odbas.ComplexOrbits
 import Odbas.ComplexRoots
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℂ, ²√…) -/
@@ -114,5 +115,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ (1 /
 
 theorem eventually_periodic : ¬ Unary.EventuallyPeriodic (fun a => a ^ (1 / 2 : ℂ) : ℂ → ℂ) :=
   by have := Orbits.complex_roots (n := 2) (by norm_num); push_cast at this; exact this
+
+theorem exponential : ¬ Unary.Exponential (fun a => a ^ (1 / 2 : ℂ) : ℂ → ℂ) :=
+  SumsProducts.not_exponential zero 1 (one.trans_ne one_ne_zero)
 
 end unary.complex.sqrt

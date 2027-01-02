@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.Ring.Nat
 import Odbas.Analysis
 import Odbas.Climbing
 import Odbas.Exponentials
@@ -62,5 +63,8 @@ theorem has_fixed_point : ¬ Unary.HasFixedPoint (fun a => 2 ^ a : ℕ → ℕ) 
   fun ⟨x, h⟩ => e.antiIdentity x h
 
 theorem continuous : Unary.Continuous (fun a => 2 ^ a : ℕ → ℕ) := continuous_of_discreteTopology
+
+theorem exponential : Unary.Exponential (fun a => 2 ^ a : ℕ → ℕ) :=
+  fun a b => pow_add 2 a b
 
 end unary.nat.exp2

@@ -1,6 +1,7 @@
-import Odbas.HypercomplexOrbits
 import Odbas.HypercomplexExp
 import Odbas.HypercomplexFixed
+import Odbas.HypercomplexOrbits
+import Odbas.HypercomplexSums
 import Odbas.NearMisses
 
 /-! (ℍ, exp) -/
@@ -70,5 +71,9 @@ theorem has_unique_fixed_point :
 theorem eventually_periodic :
     ¬ Unary.EventuallyPeriodic (Odbas.Hypercomplex.exp : Quaternion ℝ → Quaternion ℝ) :=
   Orbits.hyper_exp unit
+
+theorem exponential : ¬ Unary.Exponential (Odbas.Hypercomplex.exp : Quaternion ℝ → Quaternion ℝ) :=
+  Exp.not_exponential (i := (⟨0, 1, 0, 0⟩ : Quaternion ℝ)) (j := (⟨0, 0, 1, 0⟩ : Quaternion ℝ))
+    (by ext <;> simp) (by ext <;> simp) (by ext <;> simp)
 
 end unary.quaternion.exp

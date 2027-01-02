@@ -8,6 +8,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Odbas.Domains
 import Odbas.RealOrbits
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, arcsec) -/
@@ -174,5 +175,10 @@ theorem has_unique_fixed_point :
 theorem eventually_periodic :
     PartialUnary.EventuallyPeriodic (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
   Orbits.arcsec_ends
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential one one fun h => by
+    rw [one_add_one_eq_two, mul_zero] at h; have := well_defined _ _ _ _ rfl h two; linarith [Real.pi_pos]
 
 end unary.real.arcsec

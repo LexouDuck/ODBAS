@@ -101,4 +101,11 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Complex.cosh :=
 theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Complex.cosh :=
   Orbits.of_real (fun r => (Complex.ofReal_cosh r).symm) Orbits.real_cosh
 
+theorem exponential : ¬ Unary.Exponential Complex.cosh :=
+  fun h => by
+    have := h (1 : ℝ) (-1 : ℝ)
+    rw [← Complex.ofReal_add, ← Complex.ofReal_cosh, ← Complex.ofReal_cosh, ← Complex.ofReal_cosh, ← Complex.ofReal_mul, Complex.ofReal_inj,
+      add_neg_cancel, Real.cosh_zero, Real.cosh_neg] at this
+    nlinarith [Real.one_lt_cosh.mpr (one_ne_zero (α := ℝ))]
+
 end unary.complex.cosh

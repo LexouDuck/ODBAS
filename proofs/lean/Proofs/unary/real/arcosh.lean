@@ -5,6 +5,7 @@ import Odbas.Domains
 import Odbas.Hyperbolic
 import Odbas.NearMisses
 import Odbas.RealOrbits
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, arcosh) -/
@@ -162,5 +163,9 @@ theorem has_unique_fixed_point :
 theorem eventually_periodic :
     PartialUnary.EventuallyPeriodic (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
   Orbits.arcosh_ends
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential one one fun h => by rw [mul_zero] at h; have := injective' _ _ _ h one; norm_num at this
 
 end unary.real.arcosh

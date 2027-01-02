@@ -91,4 +91,7 @@ theorem has_unique_fixed_point :
 theorem eventually_periodic : PartialUnary.EventuallyPeriodic (fun a b => b ^ 4 = a : ℕ → ℕ → Prop) :=
   Orbits.nat_roots well_defined (by norm_num) fun _ _ h => h
 
+theorem exponential : ¬ PartialUnary.Exponential (fun a b => b ^ 4 = a : ℕ → ℕ → Prop) :=
+  fun h => absurd (h 0 1 0 1 (by norm_num) (by norm_num)) (by norm_num)
+
 end unary.nat.fourth_root

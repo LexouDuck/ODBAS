@@ -96,4 +96,7 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Complex.exp :=
 theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Complex.exp :=
   Orbits.of_real (fun r => (Complex.ofReal_exp r).symm) Orbits.real_exp
 
+theorem exponential : Unary.Exponential Complex.exp :=
+  Complex.exp_add
+
 end unary.complex.exp

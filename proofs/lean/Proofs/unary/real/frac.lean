@@ -1,5 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Odbas.Functions
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, frac) -/
@@ -59,5 +60,8 @@ theorem continuous : ¬ Odbas.Unary.Continuous (fun x : ℝ => Int.fract x) :=
 
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun x : ℝ => Int.fract x) :=
   Twice.two 0 (1 / 2) (by simp) (Int.fract_eq_self.mpr (by norm_num)) (by norm_num)
+
+theorem exponential : ¬ Unary.Exponential (fun x : ℝ => Int.fract x) :=
+  SumsProducts.not_exponential (by simp) (1 / 2) (by rw [Int.fract_eq_self.mpr (by norm_num)]; norm_num)
 
 end unary.real.frac

@@ -1,6 +1,7 @@
 import Odbas.Analysis
 import Odbas.FixedPoints
 import Odbas.Reals
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℝ, erf) -/
@@ -97,5 +98,8 @@ theorem smooth : Unary.Smooth Odbas.Reals.erf := erf_smooth
 
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.Reals.erf :=
   FixedPoints.erf_second.elim fun x ⟨n, h⟩ => Twice.two 0 x erf_zero h n.symm
+
+theorem exponential : ¬ Unary.Exponential Odbas.Reals.erf :=
+  SumsProducts.not_exponential erf_zero 1 (erf_zero ▸ erf_strictMono one_pos).ne'
 
 end unary.real.erf

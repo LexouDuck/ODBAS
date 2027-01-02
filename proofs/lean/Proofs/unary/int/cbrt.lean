@@ -1,6 +1,7 @@
 import Mathlib.Tactic.NormNum
 import Odbas.ExactRoots
 import Odbas.RealOrbits
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℤ, ³√…) -/
@@ -95,5 +96,8 @@ theorem has_unique_fixed_point :
 
 theorem eventually_periodic : PartialUnary.EventuallyPeriodic (fun a b => b ^ 3 = a : ℤ → ℤ → Prop) :=
   Orbits.int_roots well_defined (by norm_num) (fun a b h => ⟨h, fun e => by rw [← h, e]; norm_num⟩)
+
+theorem exponential : ¬ PartialUnary.Exponential (fun a b => b ^ 3 = a : ℤ → ℤ → Prop) :=
+  SumsProducts.partial_exponential_zero well_defined (x := 1) (a := 1) (by norm_num) (by norm_num) (by norm_num)
 
 end unary.int.cbrt

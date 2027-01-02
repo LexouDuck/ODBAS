@@ -63,4 +63,7 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Complex.cos :=
 theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Complex.cos :=
   Orbits.of_real (fun r => (Complex.ofReal_cos r).symm) Orbits.real_cos
 
+theorem exponential : ¬ Unary.Exponential Complex.cos :=
+  fun h => by have := h (Real.pi / 2) (Real.pi / 2); rw [add_halves] at this; norm_num at this
+
 end unary.complex.cos

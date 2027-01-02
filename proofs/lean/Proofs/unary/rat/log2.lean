@@ -1,6 +1,7 @@
 import Mathlib.Tactic.NormNum
 import Odbas.RealExponentials
 import Odbas.RealOrbits
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℚ, log₂) -/
@@ -116,5 +117,8 @@ theorem eventually_periodic :
   Orbits.log_ends_part (Rat.cast : ℚ → ℝ) well_defined Orbits.log_two_range.1 Orbits.log_two_range.2
     fun x y h => by
       rw [← h]; exact ⟨by positivity, Real.log_rpow (by norm_num) _⟩
+
+theorem exponential : ¬ PartialUnary.Exponential (fun a b => (2 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  SumsProducts.partial_exponential (a := 1) (b := 1) (x := 0) (y := 0) (by norm_num) (by norm_num) (by norm_num)
 
 end unary.rat.log2

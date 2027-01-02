@@ -83,4 +83,7 @@ theorem has_unique_fixed_point :
 theorem eventually_periodic : PartialUnary.EventuallyPeriodic (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
   Orbits.periodic fun a => Orbits.falls well_defined (fun _ => True) id (fun a x _ h => .inl (by omega)) a trivial
 
+theorem exponential : PartialUnary.Exponential (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  fun _ _ _ _ h k => by simp at h k ⊢; simp [h, k]
+
 end unary.nat.neg

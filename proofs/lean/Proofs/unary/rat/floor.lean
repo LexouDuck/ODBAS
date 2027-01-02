@@ -1,4 +1,5 @@
 import Odbas.Functions
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℚ, ⌊…⌋) -/
@@ -53,5 +54,8 @@ theorem continuous : ¬ Odbas.Unary.Continuous (fun x : ℚ => (⌊x⌋ : ℚ)) 
 
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun x : ℚ => (⌊x⌋ : ℚ)) :=
   Twice.two 0 1 (by simp) (by simp) (zero_ne_one)
+
+theorem exponential : ¬ Unary.Exponential (fun x : ℚ => (⌊x⌋ : ℚ)) :=
+  SumsProducts.not_exponential (by simp) (1) (by simp)
 
 end unary.rat.floor

@@ -111,4 +111,7 @@ theorem eventually_periodic : Unary.EventuallyPeriodic Odbas.thomae :=
       show thomae (thomae (thomae x)) = thomae (thomae x)
       rw [irrational fun ⟨q, e⟩ => h ⟨q, e⟩, zero, one]
 
+theorem exponential : ¬ Unary.Exponential Odbas.thomae :=
+  fun h => by have := h (1 / 2) (1 / 2); rw [add_halves, one, half] at this; norm_num at this
+
 end unary.real.thomae

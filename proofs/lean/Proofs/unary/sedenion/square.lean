@@ -1,6 +1,7 @@
 import Odbas.Analysis
 import Odbas.HypercomplexOrbits
 import Odbas.Slices
+import Odbas.SumsProducts
 import Odbas.Twice
 import Proofs.unary.complex.square
 import Proofs.unary.octonion.square
@@ -81,5 +82,9 @@ theorem has_unique_fixed_point :
 theorem eventually_periodic :
     ¬ Unary.EventuallyPeriodic (Odbas.Hypercomplex.second : Odbas.Sedenion → Odbas.Sedenion) :=
   Orbits.hyper_powers power (by norm_num)
+
+theorem exponential :
+    ¬ Unary.Exponential (Odbas.Hypercomplex.second : Odbas.Sedenion → Odbas.Sedenion) :=
+  SumsProducts.not_exponential (by simp [second, third, fourth]) (1) (by simp [second, third, fourth])
 
 end unary.sedenion.square

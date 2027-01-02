@@ -3,6 +3,7 @@ import Odbas.Analysis
 import Odbas.HypercomplexOrbits
 import Odbas.NumberPowers
 import Odbas.Slices
+import Odbas.SumsProducts
 import Odbas.Twice
 import Proofs.unary.complex.cube
 
@@ -71,5 +72,8 @@ theorem has_unique_fixed_point :
 theorem eventually_periodic :
     ¬ Unary.EventuallyPeriodic (fun a => a ^ 3 : Quaternion ℝ → Quaternion ℝ) :=
   Orbits.hyper_powers power (by norm_num)
+
+theorem exponential : ¬ Unary.Exponential (fun a => a ^ 3 : Quaternion ℝ → Quaternion ℝ) :=
+  SumsProducts.not_exponential (by norm_num) (1) (by norm_num)
 
 end unary.quaternion.cube
