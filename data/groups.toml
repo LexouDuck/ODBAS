@@ -12,6 +12,7 @@ structures = [
 	["padic-int", "padic-rat"],
 	["symmetric", "dihedral", "cyclic", "prufer", "alternating", "dicyclic", "general-linear", "special-orthogonal", "free-group", "heisenberg", "klein", "circle"],
 	["string-1", "string-2", "string-3", "string-n", "string-inf"],
+	["vector-2", "vector-3", "vector-4", "vector-5", "matrix-2", "matrix-3"],
 	["vector", "square-matrix", "matrix", "tensor-3", "tensor-n"],
 	["plane", "plane-oriented", "plane-elliptic", "plane-elliptic-oriented", "plane-hyperbolic", "plane-hyperbolic-oriented"],
 	["m3", "n5", "divisors", "rps", "rpsls"],

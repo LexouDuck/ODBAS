@@ -785,11 +785,51 @@ cayley_table = [
 
 # Vectors, matrices and tensors. ⊙ multiplies the entries one by one.
 
+["binary/vector-2/oplus"]
+lean = "((· + ·) : (Fin 2 → ℝ) → (Fin 2 → ℝ) → (Fin 2 → ℝ))"
+
+["binary/vector-3/oplus"]
+lean = "((· + ·) : (Fin 3 → ℝ) → (Fin 3 → ℝ) → (Fin 3 → ℝ))"
+
+["binary/vector-4/oplus"]
+lean = "((· + ·) : (Fin 4 → ℝ) → (Fin 4 → ℝ) → (Fin 4 → ℝ))"
+
+["binary/vector-5/oplus"]
+lean = "((· + ·) : (Fin 5 → ℝ) → (Fin 5 → ℝ) → (Fin 5 → ℝ))"
+
 ["binary/vector/oplus"]
 lean = "((· + ·) : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))"
 
+["binary/vector-2/hadamard"]
+lean = "((· * ·) : (Fin 2 → ℝ) → (Fin 2 → ℝ) → (Fin 2 → ℝ))"
+
+["binary/vector-3/hadamard"]
+lean = "((· * ·) : (Fin 3 → ℝ) → (Fin 3 → ℝ) → (Fin 3 → ℝ))"
+
+["binary/vector-4/hadamard"]
+lean = "((· * ·) : (Fin 4 → ℝ) → (Fin 4 → ℝ) → (Fin 4 → ℝ))"
+
+["binary/vector-5/hadamard"]
+lean = "((· * ·) : (Fin 5 → ℝ) → (Fin 5 → ℝ) → (Fin 5 → ℝ))"
+
 ["binary/vector/hadamard"]
 lean = "((· * ·) : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))"
+
+["pair/vector-2/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : (Fin 2 → ℝ) → (Fin 2 → ℝ) → (Fin 2 → ℝ)) (· * ·)"
+
+["pair/vector-3/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : (Fin 3 → ℝ) → (Fin 3 → ℝ) → (Fin 3 → ℝ)) (· * ·)"
+
+["pair/vector-4/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : (Fin 4 → ℝ) → (Fin 4 → ℝ) → (Fin 4 → ℝ)) (· * ·)"
+
+["pair/vector-5/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : (Fin 5 → ℝ) → (Fin 5 → ℝ) → (Fin 5 → ℝ)) (· * ·)"
 
 ["pair/vector/oplus-hadamard"]
 operations = ["oplus", "hadamard"]
@@ -825,18 +865,52 @@ lean = "(Odbas.Matrices.hadamard : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m)
 operations = ["oplus", "hadamard"]
 lean = "((· + ·) : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ) (Odbas.Matrices.hadamard : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ)"
 
+["binary/matrix-2/oplus"]
+lean = "((· + ·) : Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ)"
+
+["binary/matrix-3/oplus"]
+lean = "((· + ·) : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ)"
+
 ["binary/square-matrix/oplus"]
 lean = "((· + ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ)"
 
+["binary/matrix-2/otimes"]
+lean = "((· * ·) : Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ)"
+
+["binary/matrix-3/otimes"]
+lean = "((· * ·) : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ)"
+
 ["binary/square-matrix/otimes"]
 lean = "((· * ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ)"
+
+["pair/matrix-2/oplus-otimes"]
+operations = ["oplus", "otimes"]
+lean = "((· + ·) : Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ) (· * ·)"
+
+["pair/matrix-3/oplus-otimes"]
+operations = ["oplus", "otimes"]
+lean = "((· + ·) : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ) (· * ·)"
 
 ["pair/square-matrix/oplus-otimes"]
 operations = ["oplus", "otimes"]
 lean = "((· + ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) (· * ·)"
 
+["binary/matrix-2/hadamard"]
+lean = "(Odbas.Matrices.hadamard : Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ)"
+
+["binary/matrix-3/hadamard"]
+lean = "(Odbas.Matrices.hadamard : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ)"
+
 ["binary/square-matrix/hadamard"]
 lean = "(Odbas.Matrices.hadamard : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ)"
+
+["pair/matrix-2/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ) (Odbas.Matrices.hadamard : Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ)"
+
+["pair/matrix-3/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ) (Odbas.Matrices.hadamard : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ)"
 
 ["pair/square-matrix/oplus-hadamard"]
 operations = ["oplus", "hadamard"]
@@ -1466,11 +1540,29 @@ lean = "(id : List (Fin n) → List (Fin n))"
 ["unary/string-inf/id"]
 lean = "(id : List A → List A)"
 
+["unary/vector-2/id"]
+lean = "(id : (Fin 2 → ℝ) → (Fin 2 → ℝ))"
+
+["unary/vector-3/id"]
+lean = "(id : (Fin 3 → ℝ) → (Fin 3 → ℝ))"
+
+["unary/vector-4/id"]
+lean = "(id : (Fin 4 → ℝ) → (Fin 4 → ℝ))"
+
+["unary/vector-5/id"]
+lean = "(id : (Fin 5 → ℝ) → (Fin 5 → ℝ))"
+
 ["unary/vector/id"]
 lean = "(id : (Fin n → ℝ) → (Fin n → ℝ))"
 
 ["unary/matrix/id"]
 lean = "(id : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ)"
+
+["unary/matrix-2/id"]
+lean = "(id : Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ)"
+
+["unary/matrix-3/id"]
+lean = "(id : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ)"
 
 ["unary/square-matrix/id"]
 lean = "(id : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ)"
@@ -2931,8 +3023,32 @@ lean = "((· = ·) : List A → List A → Prop)"
 ["endorelation/string-inf/ne"]
 lean = "((· ≠ ·) : List A → List A → Prop)"
 
+["endorelation/vector-2/eq"]
+lean = "((· = ·) : (Fin 2 → ℝ) → (Fin 2 → ℝ) → Prop)"
+
+["endorelation/vector-3/eq"]
+lean = "((· = ·) : (Fin 3 → ℝ) → (Fin 3 → ℝ) → Prop)"
+
+["endorelation/vector-4/eq"]
+lean = "((· = ·) : (Fin 4 → ℝ) → (Fin 4 → ℝ) → Prop)"
+
+["endorelation/vector-5/eq"]
+lean = "((· = ·) : (Fin 5 → ℝ) → (Fin 5 → ℝ) → Prop)"
+
 ["endorelation/vector/eq"]
 lean = "((· = ·) : (Fin n → ℝ) → (Fin n → ℝ) → Prop)"
+
+["endorelation/vector-2/ne"]
+lean = "((· ≠ ·) : (Fin 2 → ℝ) → (Fin 2 → ℝ) → Prop)"
+
+["endorelation/vector-3/ne"]
+lean = "((· ≠ ·) : (Fin 3 → ℝ) → (Fin 3 → ℝ) → Prop)"
+
+["endorelation/vector-4/ne"]
+lean = "((· ≠ ·) : (Fin 4 → ℝ) → (Fin 4 → ℝ) → Prop)"
+
+["endorelation/vector-5/ne"]
+lean = "((· ≠ ·) : (Fin 5 → ℝ) → (Fin 5 → ℝ) → Prop)"
 
 ["endorelation/vector/ne"]
 lean = "((· ≠ ·) : (Fin n → ℝ) → (Fin n → ℝ) → Prop)"
@@ -2943,8 +3059,20 @@ lean = "((· = ·) : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ �
 ["endorelation/matrix/ne"]
 lean = "((· ≠ ·) : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ → Prop)"
 
+["endorelation/matrix-2/eq"]
+lean = "((· = ·) : Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ → Prop)"
+
+["endorelation/matrix-3/eq"]
+lean = "((· = ·) : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ → Prop)"
+
 ["endorelation/square-matrix/eq"]
 lean = "((· = ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Prop)"
+
+["endorelation/matrix-2/ne"]
+lean = "((· ≠ ·) : Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ → Prop)"
+
+["endorelation/matrix-3/ne"]
+lean = "((· ≠ ·) : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ → Prop)"
 
 ["endorelation/square-matrix/ne"]
 lean = "((· ≠ ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Prop)"

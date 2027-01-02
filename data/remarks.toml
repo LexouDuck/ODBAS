@@ -808,6 +808,42 @@ right-unital = "1"
 left-divisible = "b² ÷ a"
 right-divisible = "b² ÷ a"
 
+["binary/vector-2/hadamard"]
+unital = "1 in each place"
+left-unital = "1 in each place"
+right-unital = "1 in each place"
+uniquely-regular = "1 ÷ a in each place, or 0 where a has 0"
+
+["binary/vector-3/hadamard"]
+unital = "1 in each place"
+left-unital = "1 in each place"
+right-unital = "1 in each place"
+uniquely-regular = "1 ÷ a in each place, or 0 where a has 0"
+
+["binary/vector-4/hadamard"]
+unital = "1 in each place"
+left-unital = "1 in each place"
+right-unital = "1 in each place"
+uniquely-regular = "1 ÷ a in each place, or 0 where a has 0"
+
+["binary/vector-5/hadamard"]
+unital = "1 in each place"
+left-unital = "1 in each place"
+right-unital = "1 in each place"
+uniquely-regular = "1 ÷ a in each place, or 0 where a has 0"
+
+["binary/matrix-2/hadamard"]
+unital = "1 in each place"
+left-unital = "1 in each place"
+right-unital = "1 in each place"
+uniquely-regular = "1 ÷ a in each place, or 0 where a has 0"
+
+["binary/matrix-3/hadamard"]
+unital = "1 in each place"
+left-unital = "1 in each place"
+right-unital = "1 in each place"
+uniquely-regular = "1 ÷ a in each place, or 0 where a has 0"
+
 ["binary/vector/hadamard"]
 unital = "1 in each place"
 left-unital = "1 in each place"

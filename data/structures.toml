@@ -645,6 +645,68 @@ wikipedia = "Free monoid"
 parameters = ["infinite Σ"]
 lean_parameters = "(A : Type) [Infinite A]"
 
+[vector-2]
+symbol = "ℝ²"
+name = "Real plane"
+kind = "set"
+description = "Pairs of real numbers: the points, or the arrows, of a plane. The complex numbers are also these pairs, with a multiplication of their own."
+lean_imports = ["Mathlib.Basic.Real.Basic"]
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Cartesian coordinate system"
+
+[vector-3]
+symbol = "ℝ³"
+name = "Real three-dimensional space"
+kind = "set"
+description = "Triples of real numbers: the points, or the arrows, of the space around us."
+lean_imports = ["Mathlib.Basic.Real.Basic"]
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Three-dimensional space"
+
+[vector-4]
+symbol = "ℝ⁴"
+name = "Real four-dimensional space"
+kind = "set"
+description = "Lists of four real numbers. The quaternions are also these lists, with a multiplication of their own. In physics, three of them say where and one says when."
+lean_imports = ["Mathlib.Basic.Real.Basic"]
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Four-dimensional space"
+
+[vector-5]
+symbol = "ℝ⁵"
+name = "Real five-dimensional space"
+kind = "set"
+description = "Lists of five real numbers."
+lean_imports = ["Mathlib.Basic.Real.Basic"]
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Five-dimensional space"
+
+[matrix-2]
+symbol = "ℝ^{2×2}"
+name = "Real 2 × 2 matrices"
+notations = ["M₂(ℝ)"]
+kind = "set"
+description = "Tables of real numbers with two rows and two columns. They describe the linear functions from the plane to itself: rotations, reflections, stretches, projections…"
+lean_imports = ["Mathlib.Basic.Real.Basic", "Mathlib.Data.Matrix.Mul", "Odbas.Matrices"]
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "2 × 2 real matrices"
+
+[matrix-3]
+symbol = "ℝ^{3×3}"
+name = "Real 3 × 3 matrices"
+notations = ["M₃(ℝ)"]
+kind = "set"
+description = "Tables of real numbers with three rows and three columns. They describe the linear functions from the space ℝ³ to itself."
+lean_imports = ["Mathlib.Basic.Real.Basic", "Mathlib.Data.Matrix.Mul", "Odbas.Matrices"]
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Square matrix"
+
 [vector]
 symbol = "ℝⁿ"
 name = "Real vectors"
