@@ -99,8 +99,10 @@ wikipedia = "Three-valued logic"
 [relation]
 symbol = "R"
 name = "Database relations"
-description = "Tables of data in the sense of relational algebra, the theory behind SQL: sets of rows which have the same columns."
+description = "Tables of data in the sense of relational algebra, the theory behind SQL: sets of rows which have the same columns. There are finitely many rows in each, and the names of the columns and the values come from a countable set, so there are countably many tables."
 kind = "set"
+cardinality = "ℵ₀"
+cardinality_class = "countable"
 lean_imports = ["Odbas.Tables"]
 wikipedia = "Relational algebra"
 
@@ -637,7 +639,8 @@ lean_parameters = "(n : ℕ) [NeZero n]"
 symbol = "Σ_∞*"
 name = "Strings over an infinite alphabet"
 kind = "set"
-description = "The words, each of finite length, that can be written with infinitely many letters. ε is the empty word."
+description = "The words, each of finite length, that can be written with infinitely many letters. ε is the empty word. There are as many words as letters: infinitely many, and only countably many if there are ℵ₀ letters."
+cardinality = "|Σ|"
 wikipedia = "Free monoid"
 parameters = ["infinite Σ"]
 lean_parameters = "(A : Type) [Infinite A]"
