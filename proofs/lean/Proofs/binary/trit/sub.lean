@@ -53,4 +53,7 @@ theorem right_divisible : RightDivisible Odbas.Trit.sub := by decide
 theorem power_associative : ¬ Binary.PowerAssociative Odbas.Trit.sub :=
   fun h => absurd (h .«1» 0 1) (by decide)
 
+theorem left_involutory : Binary.LeftInvolutory Odbas.Trit.sub :=
+  by decide
+
 end binary.trit.sub

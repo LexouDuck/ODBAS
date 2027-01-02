@@ -1,4 +1,5 @@
 import Odbas.NearMisses
+import Odbas.Repeats
 import Odbas.Speeds
 
 /-! ([-1;1], ⊕_E) -/
@@ -115,5 +116,8 @@ theorem central : ¬ Partial.Central Odbas.Speeds.add := Speeds.not_central
 theorem left_divisible : ¬ Partial.LeftDivisible Odbas.Speeds.add := Speeds.not_leftDivisible
 
 theorem right_divisible : ¬ Partial.RightDivisible Odbas.Speeds.add := Speeds.not_rightDivisible
+
+theorem left_involutory : ¬ Partial.LeftInvolutory Odbas.Speeds.add :=
+  Repeats.not_closed closed
 
 end binary.interval_11.add_speeds

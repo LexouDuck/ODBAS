@@ -50,4 +50,7 @@ theorem central : ¬ Central Odbas.Trit.third := by decide
 theorem left_divisible : LeftDivisible Odbas.Trit.third := by decide
 theorem right_divisible : RightDivisible Odbas.Trit.third := by decide
 
+theorem left_involutory : Binary.LeftInvolutory Odbas.Trit.third :=
+  by decide
+
 end binary.trit.third

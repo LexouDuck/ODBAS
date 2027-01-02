@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Group.Basic
 import Odbas.Octonions
 
 /-! (𝕆, −) -/
@@ -110,5 +111,9 @@ theorem moufang : ¬ Binary.Moufang ((· - ·) : Octonion → Octonion → Octon
 
 theorem central : ¬ Binary.Central ((· - ·) : Octonion → Octonion → Octonion) :=
   fun h => absurd (h 0 0 1) (by norm_num)
+
+theorem left_involutory :
+    Binary.LeftInvolutory ((· - ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
+  fun a b => sub_sub_cancel a b
 
 end binary.octonion.sub

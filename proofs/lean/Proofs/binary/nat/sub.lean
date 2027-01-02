@@ -1,6 +1,7 @@
 import Mathlib.Tactic.NormNum
 import Odbas.NearMisses
 import Odbas.Partial
+import Odbas.Repeats
 
 /-! (ℕ, −) -/
 
@@ -193,5 +194,13 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
   fun h => by obtain ⟨_, ⟨_, _⟩, _⟩ := h 0 1; omega
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  Repeats.not_closed closed
+
+theorem left_involutory_where_defined :
+    Partial.WhereDefined.LeftInvolutory (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  fun a b x v ⟨h, e⟩ ⟨k, i⟩ => by omega
 
 end binary.nat.sub

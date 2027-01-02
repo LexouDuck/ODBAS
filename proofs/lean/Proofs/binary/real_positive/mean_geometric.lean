@@ -194,4 +194,14 @@ theorem right_divisible :
     Binary.RightDivisible (fun a b => ⟨√(a.1 * b.1), Real.sqrt_pos.mpr (mul_pos a.2 b.2)⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
   geometric.rightDivisible fun x => ⟨⟨Real.exp x, Real.exp_pos x⟩, Real.log_exp x⟩
 
+theorem left_involutory :
+    ¬ Binary.LeftInvolutory (fun a b => ⟨√(a.1 * b.1), Real.sqrt_pos.mpr (mul_pos a.2 b.2)⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
+  fun h => by
+    -- √(1 × √(1 × 16)) = 2
+    have h := congrArg Subtype.val (h ⟨1, one_pos⟩ ⟨16, by norm_num⟩)
+    have h : √(1 * √(1 * 16)) = (16 : ℝ) := h
+    rw [one_mul, one_mul, show (16 : ℝ) = 4 ^ 2 by norm_num, Real.sqrt_sq (by norm_num), show (4 : ℝ) = 2 ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)] at h
+    norm_num at h
+
 end binary.real_positive.mean_geometric

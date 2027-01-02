@@ -3,6 +3,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.NearMisses
+import Odbas.Repeats
 
 /-! ([0;1], +) -/
 
@@ -411,5 +412,9 @@ theorem right_divisible :
   obtain ⟨x, h, _⟩ := h one zero
   have h : 1 + x.1 = 0 := h
   linarith [x.2.1]
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => a.1 + b.1 = c.1 : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop) :=
+  Repeats.not_closed closed
 
 end binary.interval_01.add

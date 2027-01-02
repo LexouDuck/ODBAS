@@ -1,5 +1,6 @@
 import Odbas.ExceptZero
 import Odbas.LeftDivision
+import Odbas.Repeats
 import Proofs.binary.quaternion.right_div
 
 /-! (ℍ, \) -/
@@ -265,5 +266,9 @@ theorem right_divisible :
 theorem right_divisible_except :
     Partial.Except.RightDivisible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) 0 :=
   ExceptZero.under_rightDivisible ExceptZero.ofField
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Repeats.not_closed closed
 
 end binary.quaternion.left_div

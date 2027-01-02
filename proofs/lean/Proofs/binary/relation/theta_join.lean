@@ -208,4 +208,10 @@ theorem centerless :
   fun h => by
     obtain ⟨_, h, _⟩ := h fun _ => false; exact thetaJoin_false (h unit).1
 
+theorem left_involutory :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.LeftInvolutory (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => closed fun θ => by
+    have := h θ
+    exact fun a b => (this a b).imp fun _ k => k.1
+
 end binary.relation.theta_join

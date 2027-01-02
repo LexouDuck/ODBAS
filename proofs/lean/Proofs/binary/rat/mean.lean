@@ -141,4 +141,7 @@ theorem left_divisible : Binary.LeftDivisible (fun a b => (a + b) / 2 : ℚ → 
 theorem right_divisible : Binary.RightDivisible (fun a b => (a + b) / 2 : ℚ → ℚ → ℚ) :=
   halfway.rightDivisible fun x => ⟨x, rfl⟩
 
+theorem left_involutory : ¬ Binary.LeftInvolutory (fun a b => (a + b) / 2 : ℚ → ℚ → ℚ) :=
+  fun h => by have := h 0 1; norm_num at this
+
 end binary.rat.mean

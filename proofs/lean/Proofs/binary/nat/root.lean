@@ -1,5 +1,6 @@
 import Mathlib.Tactic.IntervalCases
 import Odbas.NearMisses
+import Odbas.Repeats
 import Odbas.Roots
 
 /-! (ℕ, √) -/
@@ -222,5 +223,9 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
   Roots.not_rightDivisible small
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  Repeats.not_closed closed
 
 end binary.nat.root

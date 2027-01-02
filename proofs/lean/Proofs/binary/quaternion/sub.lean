@@ -120,4 +120,8 @@ theorem moufang : ¬ Binary.Moufang ((· - ·) : Quaternion ℝ → Quaternion �
 theorem central : ¬ Binary.Central ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   fun h => absurd (h 0 0 1) (by norm_num)
 
+theorem left_involutory :
+    Binary.LeftInvolutory ((· - ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  fun a b => sub_sub_cancel a b
+
 end binary.quaternion.sub

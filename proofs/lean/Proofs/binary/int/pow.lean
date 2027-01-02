@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Partial
+import Odbas.Repeats
 
 /-! (ℤ, ^) -/
 
@@ -221,5 +222,9 @@ theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c : Int → Int → Int → Prop) :=
   fun h => by
   obtain ⟨y, ⟨_, g⟩, _⟩ := h 1 0; norm_num at g
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c : Int → Int → Int → Prop) :=
+  Repeats.not_closed closed
 
 end binary.int.pow

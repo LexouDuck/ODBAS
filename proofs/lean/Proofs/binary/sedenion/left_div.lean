@@ -1,5 +1,6 @@
 import Odbas.ExceptZero
 import Odbas.LeftDivision
+import Odbas.Repeats
 import Proofs.binary.sedenion.right_div
 
 /-! (𝕊, \) -/
@@ -245,5 +246,9 @@ theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   (Mirror.rightDivisible (conj _) LeftDivision.pairs).not.mpr
     binary.sedenion.right_div.left_divisible
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Repeats.not_closed closed
 
 end binary.sedenion.left_div

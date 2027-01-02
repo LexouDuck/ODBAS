@@ -94,4 +94,7 @@ theorem power_associative : ¬ Binary.PowerAssociative ((· / ·) : ℂˣ → �
 theorem moufang : ¬ Binary.Moufang ((· / ·) : ℂˣ → ℂˣ → ℂˣ) :=
   Generic.sub_not_moufang (G := Additive ℂˣ) four_ne
 
+theorem left_involutory : Binary.LeftInvolutory ((· / ·) : ℂˣ → ℂˣ → ℂˣ) :=
+  fun a b => div_div_cancel a b
+
 end binary.complex_nonzero.div

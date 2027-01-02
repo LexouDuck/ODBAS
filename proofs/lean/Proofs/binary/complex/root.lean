@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import Odbas.NearMisses
 import Odbas.Powers
+import Odbas.Repeats
 
 /-! (ℂ, √) -/
 
@@ -207,5 +208,9 @@ theorem periodic :
 theorem power_associative :
     ¬ Partial.PowerAssociative (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop) :=
   Powers.not_powerAssociative r ⟨2, two_ne_zero, rfl, rfl⟩ ⟨2, two_ne_zero, rfl, rfl⟩
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop) :=
+  Repeats.not_closed closed
 
 end binary.complex.root

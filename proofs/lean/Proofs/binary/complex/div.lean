@@ -1,6 +1,7 @@
 import Mathlib.Basic.Complex.Basic
 import Odbas.Division
 import Odbas.ExceptZero
+import Odbas.Repeats
 
 /-! (ℂ, ÷) -/
 
@@ -204,5 +205,15 @@ theorem right_divisible :
 theorem right_divisible_except :
     Partial.Except.RightDivisible (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) 0 := by
   rw [ExceptZero.div_eq_over]; exact ExceptZero.over_rightDivisible ExceptZero.ofField
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
+  Repeats.not_closed closed
+
+theorem left_involutory_where_defined :
+    Partial.WhereDefined.LeftInvolutory (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
+  fun a b x v ⟨b0, e⟩ ⟨x0, i⟩ => by
+    subst e; rw [← i, div_div_cancel₀]
+    rintro rfl; exact x0 (zero_div b)
 
 end binary.complex.div

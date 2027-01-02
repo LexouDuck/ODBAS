@@ -102,4 +102,8 @@ theorem power_associative :
 theorem moufang : ¬ Binary.Moufang ((· - ·) : PadicInt p → PadicInt p → PadicInt p) :=
   Generic.sub_not_moufang (x := 1) (by norm_num)
 
+theorem left_involutory :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.LeftInvolutory ((· - ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  fun p _ => fun a b => sub_sub_cancel a b
+
 end binary.padic_int.sub

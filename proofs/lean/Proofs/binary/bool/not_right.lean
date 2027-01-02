@@ -52,4 +52,7 @@ theorem moufang : Moufang Odbas.Bool.notRight := by decide
 theorem power_associative : ¬ Binary.PowerAssociative Odbas.Bool.notRight :=
   fun h => absurd (h true 0 1) (by decide)
 
+theorem left_involutory : Binary.LeftInvolutory Odbas.Bool.notRight :=
+  by decide
+
 end binary.bool.not_right

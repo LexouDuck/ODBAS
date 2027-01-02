@@ -98,4 +98,8 @@ theorem moufang :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Binary.Moufang ((· - ·) : ZMod p → ZMod p → ZMod p) :=
   fun h => absurd (h 3 1 0 0) (by decide)
 
+theorem left_involutory :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.LeftInvolutory ((· - ·) : ZMod p → ZMod p → ZMod p) :=
+  fun p _ => fun a b => sub_sub_cancel a b
+
 end binary.fp.sub

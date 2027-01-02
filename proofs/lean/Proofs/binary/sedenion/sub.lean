@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Group.Basic
 import Odbas.Octonions
 
 /-! (𝕊, −) -/
@@ -116,5 +117,9 @@ theorem moufang : ¬ Binary.Moufang ((· - ·) : Sedenion → Sedenion → Seden
 
 theorem central : ¬ Binary.Central ((· - ·) : Sedenion → Sedenion → Sedenion) :=
   fun h => absurd (h 0 0 1) (by norm_num)
+
+theorem left_involutory :
+    Binary.LeftInvolutory ((· - ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
+  fun a b => sub_sub_cancel a b
 
 end binary.sedenion.sub

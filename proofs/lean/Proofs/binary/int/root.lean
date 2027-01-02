@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Algebra.Ring.Parity
 import Mathlib.Tactic.IntervalCases
 import Odbas.NearMisses
+import Odbas.Repeats
 import Odbas.Roots
 
 /-! (ℤ, √) -/
@@ -263,5 +264,9 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => 0 < b ∧ c ^ b.toNat = a ∧ (0 ≤ c ∨ b % 2 = 1) : Int → Int → Int → Prop) :=
   Roots.not_rightDivisible small
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => 0 < b ∧ c ^ b.toNat = a ∧ (0 ≤ c ∨ b % 2 = 1) : Int → Int → Int → Prop) :=
+  Repeats.not_closed closed
 
 end binary.int.root

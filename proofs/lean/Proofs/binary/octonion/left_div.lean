@@ -1,5 +1,6 @@
 import Odbas.ExceptZero
 import Odbas.LeftDivision
+import Odbas.Repeats
 import Proofs.binary.octonion.right_div
 
 /-! (𝕆, \) -/
@@ -265,5 +266,9 @@ theorem right_divisible :
 theorem right_divisible_except :
     Partial.Except.RightDivisible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) 0 :=
   ExceptZero.under_rightDivisible ExceptZero.ofOctonion
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Repeats.not_closed closed
 
 end binary.octonion.left_div

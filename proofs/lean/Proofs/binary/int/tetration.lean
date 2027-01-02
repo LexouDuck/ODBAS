@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Order.Ring.Int
 import Odbas.NearMisses
+import Odbas.Repeats
 import Odbas.Tetration
 import Proofs.binary.nat.tetration
 
@@ -233,5 +234,9 @@ theorem well_defined :
 theorem right_unital :
     Partial.RightUnital (Odbas.Tetration.Tetration (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c) : ℤ → ℤ → ℤ → Prop) :=
   p.rightUnital
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (Odbas.Tetration.Tetration (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c) : ℤ → ℤ → ℤ → Prop) :=
+  Repeats.not_closed closed
 
 end binary.int.tetration

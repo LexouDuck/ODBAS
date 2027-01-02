@@ -1,4 +1,5 @@
 import Odbas.Powers
+import Odbas.Repeats
 import Proofs.binary.nat.pow
 
 /-! (ℚ, ^) -/
@@ -240,5 +241,9 @@ theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => Odbas.Powers.Defined a b ∧ (a : ℝ) ^ (b : ℝ) = c : ℚ → ℚ → ℚ → Prop) :=
   fun h => by
   obtain ⟨x, h, _⟩ := h 1 0; exact zero_ne_one (one_left x 0 h)
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => Odbas.Powers.Defined a b ∧ (a : ℝ) ^ (b : ℝ) = c : ℚ → ℚ → ℚ → Prop) :=
+  Repeats.not_closed closed
 
 end binary.rat.pow

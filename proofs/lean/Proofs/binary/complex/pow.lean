@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import Odbas.Powers
+import Odbas.Repeats
 import Proofs.binary.nat.pow
 
 /-! (ℂ, ^) -/
@@ -256,5 +257,9 @@ theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c : ℂ → ℂ → ℂ → Prop) :=
   fun h => by
   obtain ⟨x, h, _⟩ := h 1 0; exact zero_ne_one (one_left x 0 h)
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c : ℂ → ℂ → ℂ → Prop) :=
+  Repeats.not_closed closed
 
 end binary.complex.pow

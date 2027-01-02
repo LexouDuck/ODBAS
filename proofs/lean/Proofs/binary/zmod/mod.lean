@@ -218,4 +218,10 @@ theorem right_divisible :
     ¬ ∀ (n : ℕ) [NeZero n], Partial.RightDivisible (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod n) = c : ZMod n → ZMod n → ZMod n → Prop) :=
   fun h => absurd (h 5) (by decide)
 
+theorem left_involutory :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.LeftInvolutory (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod n) = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => closed fun n _ => by
+    have := h n
+    exact fun a b => (this a b).imp fun _ k => k.1
+
 end binary.zmod.mod

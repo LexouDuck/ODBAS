@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import Mathlib.Tactic.NormNum
 import Odbas.NearMisses
+import Odbas.Repeats
 import Odbas.Tetration
 import Proofs.binary.nat.tetration
 
@@ -208,5 +209,9 @@ theorem well_defined :
 theorem right_unital :
     Partial.RightUnital (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
   p.rightUnital
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  Repeats.not_closed closed
 
 end binary.complex.tetration

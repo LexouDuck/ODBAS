@@ -69,4 +69,7 @@ theorem moufang : ¬ Binary.Moufang Int.sub := fun h => absurd (h 1 0 0) (by dec
 
 -- Not proved here, though the rules may settle it: unital, left-inversible, right-inversible, absorbant
 
+theorem left_involutory : Binary.LeftInvolutory Int.sub :=
+  fun a b => sub_sub_cancel a b
+
 end binary.int.sub

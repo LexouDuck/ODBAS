@@ -1,5 +1,6 @@
 import Odbas.NearMisses
 import Odbas.Remainders
+import Odbas.Repeats
 
 /-! (ℕ, mod) -/
 
@@ -209,5 +210,9 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
   Remainders.not_rightDivisible small
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Repeats.not_closed closed
 
 end binary.nat.mod

@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Basic.Real.Basic
 import Odbas.NearMisses
 import Odbas.RealRemainders
+import Odbas.Repeats
 
 /-! (ℝ, mod) -/
 
@@ -208,5 +209,9 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
   Remainders.not_rightDivisible Remainders.mod_small
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
+  Repeats.not_closed closed
 
 end binary.real.mod

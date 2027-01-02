@@ -2,6 +2,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.NormNum.DivMod
 import Odbas.NearMisses
 import Odbas.Partial
+import Odbas.Repeats
 
 /-! (ℕ, ÷) -/
 
@@ -241,5 +242,15 @@ theorem left_divisible_except :
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
   fun h => by obtain ⟨y, ⟨_, _, e⟩, _⟩ := h 0 1; simp at e
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  Repeats.not_closed closed
+
+theorem left_involutory_where_defined :
+    Partial.WhereDefined.LeftInvolutory (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Nat → Nat → Nat → Prop) :=
+  fun a b x v ⟨b0, ⟨c, h⟩, e⟩ ⟨x0, _, i⟩ => by
+    subst h; rw [Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero b0)] at e; subst e
+    rw [Nat.mul_div_cancel _ (Nat.pos_of_ne_zero x0)] at i; exact i.symm
 
 end binary.nat.div

@@ -2,6 +2,7 @@ import Mathlib.Algebra.Quaternion
 import Mathlib.Basic.Real.Basic
 import Odbas.Division
 import Odbas.ExceptZero
+import Odbas.Repeats
 
 /-! (ℍ, /) -/
 
@@ -256,5 +257,9 @@ theorem right_divisible_except :
     Partial.Except.RightDivisible (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) 0 :=
   by
   rw [ExceptZero.div_eq_over]; exact ExceptZero.over_rightDivisible ExceptZero.ofField
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Repeats.not_closed closed
 
 end binary.quaternion.right_div

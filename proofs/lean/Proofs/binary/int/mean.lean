@@ -1,4 +1,5 @@
 import Odbas.PartialAverages
+import Odbas.Repeats
 
 /-! (ℤ, mean) -/
 
@@ -172,5 +173,9 @@ theorem left_divisible :
 theorem right_divisible :
     Partial.RightDivisible (fun a b c => a + b = 2 * c : Int → Int → Int → Prop) :=
   halfway.rightDivisible (fun x => ⟨x, rfl⟩)
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => a + b = 2 * c : Int → Int → Int → Prop) :=
+  Repeats.not_closed closed
 
 end binary.int.mean

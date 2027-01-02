@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Real.Sqrt
 import Odbas.NearMisses
 import Odbas.Powers
+import Odbas.Repeats
 
 /-! (ℝ, √) -/
 
@@ -211,5 +212,9 @@ theorem power_associative :
   Powers.not_powerAssociative r (x := √2) (v := √√2)
     ⟨2, two_ne_zero, rfl, by simp, .inl (Real.sqrt_nonneg _)⟩
     ⟨2, two_ne_zero, rfl, Real.sq_sqrt (Real.sqrt_nonneg _), .inl (Real.sqrt_nonneg _)⟩
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℝ → ℝ → ℝ → Prop) :=
+  Repeats.not_closed closed
 
 end binary.real.root

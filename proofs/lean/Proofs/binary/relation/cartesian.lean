@@ -1,4 +1,5 @@
 import Odbas.PartialTableFacts
+import Odbas.Repeats
 
 /-! (R, ×) -/
 
@@ -156,5 +157,8 @@ theorem centerless : ¬ Partial.Centerless (Partial.results Table.product) :=
   have all (z : Table) : ∀ a v, product z a = some v ↔ product a z = some v :=
     product_commutative z
   exact absurd ((h unit (all _)).trans (h (blank ∅) (all _)).symm) (by decide)
+
+theorem left_involutory : ¬ Partial.LeftInvolutory (Odbas.Partial.results Odbas.Table.product) :=
+  Repeats.not_closed closed
 
 end binary.relation.cartesian

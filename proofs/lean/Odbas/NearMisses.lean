@@ -309,6 +309,7 @@ abbrev RightUnar : Prop := ∀ a b c u v, op b a u → op c a v → u = v
 abbrev LeftZero : Prop := ∀ a b v, op a b v → v = a
 abbrev RightZero : Prop := ∀ a b v, op a b v → v = b
 abbrev Central : Prop := ∀ a b c x y v, op a b x → op b c y → op x y v → v = b
+abbrev LeftInvolutory : Prop := ∀ a b x v, op a b x → op a x v → v = b
 
 end Partial.WhereDefined
 

@@ -1,5 +1,6 @@
 import Odbas.ExceptZero
 import Odbas.Octonions
+import Odbas.Repeats
 
 /-! (𝕊, /) -/
 
@@ -205,5 +206,9 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   Hypercomplex.not_rightDivisible
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Repeats.not_closed closed
 
 end binary.sedenion.right_div

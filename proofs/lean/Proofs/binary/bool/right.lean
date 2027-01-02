@@ -54,4 +54,7 @@ theorem uniquely_regular_not_unique : Binary.NotUnique.UniquelyRegular Odbas.Boo
 
 theorem left_unital_not_unique : Binary.NotUnique.LeftUnital Odbas.Bool.right := by decide
 
+theorem left_involutory : Binary.LeftInvolutory Odbas.Bool.right :=
+  by decide
+
 end binary.bool.right

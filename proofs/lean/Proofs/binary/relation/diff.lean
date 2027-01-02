@@ -1,4 +1,5 @@
 import Odbas.PartialTableFacts
+import Odbas.Repeats
 
 /-! (R, ∖) -/
 
@@ -158,5 +159,8 @@ theorem left_divisible : ¬ Partial.LeftDivisible (Partial.results Table.diff) :
 
 theorem right_divisible : ¬ Partial.RightDivisible (Partial.results Table.diff) :=
   same_not_rightDivisible onRows_same
+
+theorem left_involutory : ¬ Partial.LeftInvolutory (Odbas.Partial.results Odbas.Table.diff) :=
+  Repeats.not_closed closed
 
 end binary.relation.diff

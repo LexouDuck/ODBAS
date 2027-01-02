@@ -5,6 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.NearMisses
 import Odbas.PartialAverages
+import Odbas.Repeats
 
 /-! (ℝ, mean_H) -/
 
@@ -226,5 +227,9 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => a + b ≠ 0 ∧ 2 * a * b / (a + b) = c : ℝ → ℝ → ℝ → Prop) :=
   not_harmonic_rightDivisible
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => a + b ≠ 0 ∧ 2 * a * b / (a + b) = c : ℝ → ℝ → ℝ → Prop) :=
+  Repeats.not_closed closed
 
 end binary.real.mean_harmonic

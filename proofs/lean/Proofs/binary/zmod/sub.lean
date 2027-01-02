@@ -103,4 +103,8 @@ theorem power_associative :
 theorem moufang : ¬ ∀ (n : ℕ) [NeZero n], Binary.Moufang ((· - ·) : ZMod n → ZMod n → ZMod n) :=
   fun h => absurd (h 3 1 0 0) (by decide)
 
+theorem left_involutory :
+    ∀ (n : ℕ) [NeZero n], Binary.LeftInvolutory ((· - ·) : ZMod n → ZMod n → ZMod n) :=
+  fun n _ => fun a b => sub_sub_cancel a b
+
 end binary.zmod.sub

@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Field.ZMod
 import Odbas.Division
 import Odbas.ExceptZero
+import Odbas.Repeats
 
 /-! (𝔽ₚ, ÷) -/
 
@@ -239,5 +240,15 @@ theorem right_divisible_except :
     ∀ (p : ℕ) [Fact p.Prime], Partial.Except.RightDivisible (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) 0 :=
   fun _ _ => by
   rw [ExceptZero.div_eq_over]; exact ExceptZero.over_rightDivisible ExceptZero.ofField
+
+theorem left_involutory :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.LeftInvolutory (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun p _ => Repeats.not_closed (closed p)
+
+theorem left_involutory_where_defined :
+    ∀ (p : ℕ) [Fact p.Prime], Partial.WhereDefined.LeftInvolutory (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun p _ a b x v ⟨b0, e⟩ ⟨x0, i⟩ => by
+    subst e; rw [← i, div_div_cancel₀]
+    rintro rfl; exact x0 (zero_div b)
 
 end binary.fp.div

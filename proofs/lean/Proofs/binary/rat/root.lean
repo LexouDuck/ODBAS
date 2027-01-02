@@ -3,6 +3,7 @@ import Mathlib.Algebra.Ring.Parity
 import Mathlib.Data.Rat.Lemmas
 import Mathlib.Tactic.IntervalCases
 import Odbas.NearMisses
+import Odbas.Repeats
 import Odbas.Roots
 
 /-! (ℚ, √) -/
@@ -274,5 +275,9 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℚ → ℚ → ℚ → Prop) :=
   Roots.not_rightDivisible small
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℚ → ℚ → ℚ → Prop) :=
+  Repeats.not_closed closed
 
 end binary.rat.root

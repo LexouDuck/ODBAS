@@ -1,5 +1,6 @@
 import Odbas.NearMisses
 import Odbas.Powers
+import Odbas.Repeats
 import Odbas.Tetration
 import Proofs.binary.nat.tetration
 
@@ -213,5 +214,9 @@ theorem well_defined :
 theorem right_unital :
     Partial.RightUnital (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ (a : ℝ) ^ (b : ℝ) = c) : ℚ → ℚ → ℚ → Prop) :=
   p.rightUnital
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ (a : ℝ) ^ (b : ℝ) = c) : ℚ → ℚ → ℚ → Prop) :=
+  Repeats.not_closed closed
 
 end binary.rat.tetration

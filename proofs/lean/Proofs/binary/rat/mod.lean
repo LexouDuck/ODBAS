@@ -3,6 +3,7 @@ import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Data.Rat.Floor
 import Odbas.NearMisses
 import Odbas.RealRemainders
+import Odbas.Repeats
 
 /-! (ℚ, mod) -/
 
@@ -209,5 +210,9 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
   Remainders.not_rightDivisible Remainders.mod_small
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Repeats.not_closed closed
 
 end binary.rat.mod

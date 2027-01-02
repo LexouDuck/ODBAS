@@ -94,4 +94,7 @@ theorem moufang : ¬ Binary.Moufang ((· - ·) : ℂ → ℂ → ℂ) :=
 theorem central : ¬ Binary.Central ((· - ·) : ℂ → ℂ → ℂ) :=
   fun h => absurd (h 0 0 1) (by norm_num)
 
+theorem left_involutory : Binary.LeftInvolutory ((· - ·) : ℂ → ℂ → ℂ) :=
+  fun a b => sub_sub_cancel a b
+
 end binary.complex.sub

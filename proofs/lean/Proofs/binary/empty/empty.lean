@@ -50,4 +50,7 @@ theorem uniquely_regular : UniquelyRegular Odbas.Empty.op := by decide
 theorem power_associative : PowerAssociative Odbas.Empty.op := by decide
 theorem moufang : Moufang Odbas.Empty.op := by decide
 
+theorem left_involutory : Binary.LeftInvolutory Odbas.Empty.op :=
+  nofun
+
 end binary.empty.empty

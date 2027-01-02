@@ -1,4 +1,5 @@
 import Odbas.Octonions
+import Odbas.Repeats
 
 /-! (𝕊*, ×) -/
 
@@ -352,5 +353,9 @@ theorem centerless :
       rw [one_mul]; exact ((Hypercomplex.scale_right 2 a.1 1).trans (by rw [mul_one])).symm)
     show two.1 * a.1 = v.1 ↔ a.1 * two.1 = v.1
     rw [this]).trans (only n))
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => a.1 * b.1 = c.1 : {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → Prop) :=
+  Repeats.not_closed closed
 
 end binary.sedenion_nonzero.mul

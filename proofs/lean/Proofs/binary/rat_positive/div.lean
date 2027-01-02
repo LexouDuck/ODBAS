@@ -125,4 +125,8 @@ theorem moufang :
     ¬ Binary.Moufang ((· / ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x}) :=
   Generic.sub_not_moufang (G := Additive {x : ℚ // 0 < x}) four_ne
 
+theorem left_involutory :
+    Binary.LeftInvolutory ((· / ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x}) :=
+  fun a b => div_div_cancel a b
+
 end binary.rat_positive.div

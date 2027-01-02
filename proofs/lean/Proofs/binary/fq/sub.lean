@@ -90,4 +90,8 @@ theorem power_associative :
 theorem moufang : ¬ ∀ (F : Type) [Field F] [Finite F], Binary.Moufang ((· - ·) : F → F → F) :=
   fun h => absurd (@h (ZMod 3) (@ZMod.instField 3 ⟨by decide⟩) inferInstance 1 0 0) (by decide)
 
+theorem left_involutory :
+    ∀ (F : Type) [Field F] [Finite F], Binary.LeftInvolutory ((· - ·) : F → F → F) :=
+  fun F _ _ => fun a b => sub_sub_cancel a b
+
 end binary.fq.sub

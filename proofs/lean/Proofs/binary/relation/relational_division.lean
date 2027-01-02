@@ -1,5 +1,6 @@
 import Odbas.NearMisses
 import Odbas.PartialTableFacts
+import Odbas.Repeats
 
 /-! (R, ÷) -/
 
@@ -170,5 +171,8 @@ theorem right_divisible : ¬ Partial.RightDivisible (Partial.results Table.divid
   fun h => by
     obtain ⟨_, h, _⟩ := h (blank ∅) (blank {0})
     exact absurd ((divide_defined h).2.trans (Finset.empty_sdiff _)) (by decide)
+
+theorem left_involutory : ¬ Partial.LeftInvolutory (Odbas.Partial.results Odbas.Table.divide) :=
+  Repeats.not_closed closed
 
 end binary.relation.relational_division

@@ -140,4 +140,7 @@ theorem left_divisible : Binary.LeftDivisible (fun a b => (a + b) / 2 : ℂ → 
 theorem right_divisible : Binary.RightDivisible (fun a b => (a + b) / 2 : ℂ → ℂ → ℂ) :=
   halfway.rightDivisible fun x => ⟨x, rfl⟩
 
+theorem left_involutory : ¬ Binary.LeftInvolutory (fun a b => (a + b) / 2 : ℂ → ℂ → ℂ) :=
+  fun h => by have := h 0 1; norm_num at this
+
 end binary.complex.mean
