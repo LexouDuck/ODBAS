@@ -1,8 +1,10 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Bounds
 import Odbas.ExactRoots
 import Odbas.Exponentials
+import Odbas.Jumps
 import Odbas.Orbits
 import Odbas.Steepness
 import Odbas.SumsProducts
@@ -134,5 +136,13 @@ theorem bounded : ¬ PartialUnary.Bounded (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs =
 
 theorem isometry : ¬ PartialUnary.Isometry (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
   Steepness.not_isometry_part (a := 0) (x := 1) (by decide) (b := 2) (y := 4) (by decide) (by norm_num [Int.dist_eq])
+
+theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  Steepness.faster_part (fun n => (n + 1 : ℕ)) (fun n => n) (fun n => 2 ^ (n + 1)) (fun n => 2 ^ n)
+    (fun n => ⟨Int.natCast_nonneg _, by rw [Int.natAbs_natCast]⟩) (fun n => ⟨Int.natCast_nonneg _, by rw [Int.natAbs_natCast]⟩) fun n => by
+    have : (n : ℝ) < 2 ^ n := by exact_mod_cast Nat.lt_two_pow_self (n := n)
+    rw [Int.dist_eq, Int.dist_eq]; push_cast
+    rw [show (n : ℝ) + 1 - n = 1 by ring, abs_one, mul_one]
+    refine lt_of_lt_of_le ?_ (le_abs_self _); rw [pow_succ]; linarith
 
 end unary.int.exp2

@@ -4,6 +4,7 @@ import Odbas.Analysis
 import Odbas.Bounds
 import Odbas.NearMisses
 import Odbas.Reals
+import Odbas.Slopes
 import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -117,5 +118,8 @@ theorem bounded : ¬ Unary.Bounded Odbas.Reals.cbrt :=
 
 theorem isometry : ¬ Unary.Isometry Odbas.Reals.cbrt :=
   Steepness.not_isometry 1 8 (by rw [Reals.cbrt_eq (show (1 : ℝ) ^ 3 = 1 by norm_num), Reals.cbrt_eq (show (2 : ℝ) ^ 3 = 8 by norm_num)]; norm_num [Real.dist_eq])
+
+theorem lipschitz : ¬ Unary.Lipschitz Odbas.Reals.cbrt :=
+  Slopes.cbrt
 
 end unary.real.cbrt

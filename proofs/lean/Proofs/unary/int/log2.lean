@@ -4,6 +4,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Bounds
 import Odbas.ExactRoots
 import Odbas.Exponentials
+import Odbas.Jumps
 import Odbas.RealOrbits
 import Odbas.Steepness
 import Odbas.SumsProducts
@@ -137,5 +138,12 @@ theorem bounded : ¬ PartialUnary.Bounded (fun a b => 0 ≤ b ∧ 2 ^ b.natAbs =
 
 theorem isometry : ¬ PartialUnary.Isometry (fun a b => 0 ≤ b ∧ 2 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
   Steepness.not_isometry_part (a := 1) (x := 0) (by decide) (b := 4) (y := 2) (by decide) (by norm_num [Int.dist_eq])
+
+theorem lipschitz : PartialUnary.Lipschitz (fun a b => 0 ≤ b ∧ 2 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
+  Jumps.contracting_int fun a b x y h k l => by
+    obtain ⟨x0, rfl⟩ := h; obtain ⟨y0, rfl⟩ := k
+    lift x to ℕ using x0; lift y to ℕ using y0
+    rw [Int.natAbs_natCast, Int.natAbs_natCast]
+    exact_mod_cast Jumps.exp_step (b := 2) (by decide) (by exact_mod_cast l)
 
 end unary.int.log2

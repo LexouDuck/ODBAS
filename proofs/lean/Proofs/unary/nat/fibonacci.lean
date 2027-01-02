@@ -4,6 +4,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
 import Odbas.Bounds
+import Odbas.Jumps
 import Odbas.NearMisses
 import Odbas.Orbits
 import Odbas.Twice
@@ -111,5 +112,8 @@ theorem superadditive : ¬ Unary.Superadditive Nat.fib :=
 
 theorem bounded : ¬ Unary.Bounded Nat.fib :=
   Bounds.not_bounded fun n => ⟨n + 5, (Nat.lt_add_of_pos_right (by decide)).trans_le (Nat.le_fib_self (Nat.le_add_left 5 n))⟩
+
+theorem lipschitz : ¬ Unary.Lipschitz Nat.fib :=
+  Jumps.fibonacci
 
 end unary.nat.fibonacci

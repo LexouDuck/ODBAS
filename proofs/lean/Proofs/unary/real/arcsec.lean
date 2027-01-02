@@ -8,6 +8,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Odbas.Domains
 import Odbas.RealOrbits
+import Odbas.Slopes
 import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -219,5 +220,9 @@ theorem isometry : ¬ PartialUnary.Isometry (fun a b => 1 ≤ |a| ∧ Real.arcco
     have h : |Real.pi - 0| = 2 := h.trans (by norm_num [Real.dist_eq])
     have := le_abs_self (Real.pi - 0)
     linarith [Real.pi_gt_three])
+
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  Slopes.arcsec
 
 end unary.real.arcsec

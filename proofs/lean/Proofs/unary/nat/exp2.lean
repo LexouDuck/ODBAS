@@ -5,6 +5,7 @@ import Odbas.Analysis
 import Odbas.Bounds
 import Odbas.Climbing
 import Odbas.Exponentials
+import Odbas.Jumps
 import Odbas.Steepness
 
 /-! (ℕ, 2^{…}) -/
@@ -82,5 +83,8 @@ theorem bounded : ¬ Unary.Bounded (fun a => 2 ^ a : ℕ → ℕ) :=
 
 theorem isometry : ¬ Unary.Isometry (fun a => 2 ^ a : ℕ → ℕ) :=
   Steepness.not_isometry 0 2 (by norm_num [Nat.dist_eq])
+
+theorem lipschitz : ¬ Unary.Lipschitz (fun a => 2 ^ a : ℕ → ℕ) :=
+  Jumps.exp2
 
 end unary.nat.exp2

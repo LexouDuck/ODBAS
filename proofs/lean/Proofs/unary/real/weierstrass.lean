@@ -2,6 +2,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Odbas.Analysis
+import Odbas.Slopes
 import Odbas.SumsProducts
 import Odbas.Twice
 import Odbas.Weierstrass
@@ -108,5 +109,8 @@ theorem superadditive : ¬ Unary.Superadditive Odbas.weierstrass :=
 
 theorem bounded : Unary.Bounded Odbas.weierstrass :=
   ⟨-2, 2, fun a => abs_le.mp (Weierstrass.range a)⟩
+
+theorem lipschitz : ¬ Unary.Lipschitz Odbas.weierstrass :=
+  Slopes.weierstrass
 
 end unary.real.weierstrass

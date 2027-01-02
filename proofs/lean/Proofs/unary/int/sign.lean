@@ -4,6 +4,7 @@ import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
+import Odbas.Jumps
 import Odbas.Twice
 
 /-! (ℤ, sgn) -/
@@ -51,5 +52,15 @@ theorem exponential : ¬ Unary.Exponential Int.sign :=
 
 theorem bounded : Unary.Bounded Int.sign :=
   ⟨-1, 1, fun a => by rcases Int.lt_trichotomy a 0 with h | h | h <;> simp [h, Int.sign_eq_one_of_pos, Int.sign_eq_neg_one_of_neg]⟩
+
+theorem lipschitz : Unary.Lipschitz Int.sign :=
+  Steepness.lipschitz 2 zero_le_two fun a b => by
+    rcases eq_or_ne a b with rfl | n
+    · simp
+    · have l : (1 : ℝ) ≤ dist a b := by
+        rw [Int.dist_eq]; exact_mod_cast Int.one_le_abs (sub_ne_zero.mpr n)
+      refine le_trans ?_ (mul_le_mul_of_nonneg_left l zero_le_two)
+      rw [Int.dist_eq]
+      rcases Int.sign_trichotomy a with h | h | h <;> rcases Int.sign_trichotomy b with k | k | k <;> rw [h, k] <;> norm_num
 
 end unary.int.sign

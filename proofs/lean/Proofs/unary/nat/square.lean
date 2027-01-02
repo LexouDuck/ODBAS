@@ -5,6 +5,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Topology.Instances.Nat
 import Odbas.Analysis
 import Odbas.Bounds
+import Odbas.Jumps
 import Odbas.NumberPowers
 import Odbas.Steepness
 import Odbas.Twice
@@ -89,5 +90,8 @@ theorem bounded : ¬ Unary.Bounded (fun a => a ^ 2 : ℕ → ℕ) :=
 
 theorem isometry : ¬ Unary.Isometry (fun a => a ^ 2 : ℕ → ℕ) :=
   Steepness.not_isometry 0 2 (by norm_num [Nat.dist_eq])
+
+theorem lipschitz : ¬ Unary.Lipschitz (fun a => a ^ 2 : ℕ → ℕ) :=
+  Jumps.neighbors id fun n => .inl (by show n ^ 2 + n + 1 ≤ (n + 1) ^ 2; ring_nf; nlinarith [sq_nonneg n, pow_pos (Nat.succ_pos n) 3, Nat.zero_le (n ^ 3), Nat.zero_le (n ^ 2)])
 
 end unary.nat.square

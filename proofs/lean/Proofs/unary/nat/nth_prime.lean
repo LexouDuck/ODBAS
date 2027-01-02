@@ -4,6 +4,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Bounds
 import Odbas.Domains
 import Odbas.ExactRoots
+import Odbas.Jumps
 import Odbas.NearMisses
 import Odbas.Orbits
 import Odbas.Steepness
@@ -173,5 +174,9 @@ theorem bounded :
 theorem isometry :
     ¬ PartialUnary.Isometry (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
   Steepness.not_isometry_part ⟨two_ne_zero, Nat.nth_prime_one_eq_three⟩ ⟨three_ne_zero, Nat.nth_prime_two_eq_five⟩ (by norm_num [Nat.dist_eq])
+
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  Jumps.nth_prime
 
 end unary.nat.nth_prime

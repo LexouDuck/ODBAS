@@ -7,6 +7,7 @@ import Mathlib.Tactic.Positivity
 import Odbas.Analysis
 import Odbas.ComplexOrbits
 import Odbas.FixedPoints
+import Odbas.Slopes
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -89,5 +90,8 @@ theorem exponential : ¬ Unary.Exponential Real.sin :=
 
 theorem bounded : Unary.Bounded Real.sin :=
   ⟨-1, 1, fun a => ⟨Real.neg_one_le_sin a, Real.sin_le_one a⟩⟩
+
+theorem lipschitz : Unary.Lipschitz Real.sin :=
+  Slopes.sin
 
 end unary.real.sin

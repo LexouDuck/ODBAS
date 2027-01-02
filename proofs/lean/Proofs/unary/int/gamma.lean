@@ -3,10 +3,12 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
 import Mathlib.Topology.Instances.Int
 import Odbas.Bounds
 import Odbas.ComplexOrbits
 import Odbas.Domains
+import Odbas.Jumps
 import Odbas.NearMisses
 import Odbas.Steepness
 import Odbas.SumsProducts
@@ -201,5 +203,15 @@ theorem bounded :
 theorem isometry :
     ¬ PartialUnary.Isometry (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
   Steepness.not_isometry_part (a := 1) (x := 1) (by decide) (b := 2) (y := 1) (by decide) (by norm_num [Int.dist_eq])
+
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  Steepness.faster_part (fun n => (n + 3 : ℕ) + 1) (fun n => (n + 2 : ℕ) + 1) (fun n => (n + 3).factorial) (fun n => (n + 2).factorial)
+    (fun n => ⟨by omega, by rw [add_sub_cancel_right, Int.toNat_natCast]⟩) (fun n => ⟨by omega, by rw [add_sub_cancel_right, Int.toNat_natCast]⟩) fun n => by
+    have : (n + 2 : ℝ) ≤ (n + 2).factorial := by exact_mod_cast Nat.self_le_factorial (n + 2)
+    have n0 := (Nat.cast_nonneg n : (0 : ℝ) ≤ n)
+    rw [Int.dist_eq, Int.dist_eq, Nat.factorial_succ (n + 2)]; push_cast
+    rw [show (n : ℝ) + 3 + 1 - (n + 2 + 1) = 1 by ring, abs_one, mul_one]
+    refine lt_of_lt_of_le ?_ (le_abs_self _); nlinarith
 
 end unary.int.gamma

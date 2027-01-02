@@ -3,6 +3,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Analysis
 import Odbas.Bounds
 import Odbas.Collatz
+import Odbas.Jumps
 import Odbas.NearMisses
 
 /-! (ℕ, C) -/
@@ -82,5 +83,8 @@ theorem superadditive : ¬ Unary.Superadditive Odbas.collatz :=
 
 theorem bounded : ¬ Unary.Bounded Odbas.collatz :=
   Bounds.of_surjective surjective
+
+theorem lipschitz : ¬ Unary.Lipschitz Odbas.collatz :=
+  Jumps.collatz
 
 end unary.nat.collatz

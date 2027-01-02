@@ -5,6 +5,7 @@ import Odbas.Analysis
 import Odbas.Flat
 import Odbas.NearMisses
 import Odbas.Orbits
+import Odbas.Slopes
 import Odbas.SumsProducts
 
 /-! (ℝ, e^{−1/…²}) -/
@@ -121,5 +122,8 @@ theorem superadditive : ¬ Unary.Superadditive Odbas.flat :=
 
 theorem bounded : Unary.Bounded Odbas.flat :=
   ⟨0, 1, fun a => ⟨Flat.nonneg a, (Flat.lt_one a).le⟩⟩
+
+theorem lipschitz : Unary.Lipschitz Odbas.flat :=
+  Slopes.flat
 
 end unary.real.flat

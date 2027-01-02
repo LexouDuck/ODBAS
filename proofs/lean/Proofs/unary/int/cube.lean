@@ -4,6 +4,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Int
 import Odbas.Analysis
 import Odbas.Bounds
+import Odbas.Jumps
 import Odbas.NumberPowers
 import Odbas.Steepness
 import Odbas.SumsProducts
@@ -91,5 +92,14 @@ theorem bounded : ¬ Unary.Bounded (fun a => a ^ 3 : ℤ → ℤ) :=
 
 theorem isometry : ¬ Unary.Isometry (fun a => a ^ 3 : ℤ → ℤ) :=
   Steepness.not_isometry 0 2 (by norm_num [Int.dist_eq])
+
+theorem lipschitz : ¬ Unary.Lipschitz (fun a => a ^ 3 : ℤ → ℤ) :=
+  Steepness.faster (fun n => n + 1) (fun _ => 0) fun n => by
+    have n0 := (Nat.cast_nonneg n : (0 : ℝ) ≤ n)
+    have l := pow_le_pow_right₀ (show (1 : ℝ) ≤ n + 1 by linarith) (show 2 ≤ 3 by decide)
+    have e : |(n : ℝ) + 1| = n + 1 := abs_of_pos (by positivity)
+    rw [Int.dist_eq, Int.dist_eq]; push_cast
+    norm_num
+    rw [e]; nlinarith
 
 end unary.int.cube

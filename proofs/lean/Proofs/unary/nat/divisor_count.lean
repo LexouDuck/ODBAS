@@ -5,6 +5,7 @@ import Mathlib.Tactic.Positivity
 import Odbas.Bounds
 import Odbas.Domains
 import Odbas.ExactRoots
+import Odbas.Jumps
 import Odbas.NearMisses
 import Odbas.Orbits
 import Odbas.Steepness
@@ -154,5 +155,8 @@ theorem bounded : ¬ PartialUnary.Bounded (fun a b => a ≠ 0 ∧ a.divisors.car
 
 theorem isometry : ¬ PartialUnary.Isometry (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
   Steepness.not_isometry_part (a := 1) (x := 1) (by decide) (b := 4) (y := 3) (by decide) (by norm_num [Nat.dist_eq])
+
+theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
+  Jumps.divisor_count
 
 end unary.nat.divisor_count

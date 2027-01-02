@@ -1,3 +1,6 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.ComplexSlopes
 import Odbas.Functions
 import Odbas.Twice
 
@@ -44,5 +47,8 @@ theorem differentiable : ¬ Odbas.Unary.Differentiable (fun z : ℂ => (z.re : �
 
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun z : ℂ => (z.re : ℂ)) :=
   Twice.two 0 1 (by simp) (by simp) (zero_ne_one)
+
+theorem lipschitz : Unary.Lipschitz (fun z : ℂ => (z.re : ℂ)) :=
+  ComplexSlopes.re
 
 end unary.complex.re

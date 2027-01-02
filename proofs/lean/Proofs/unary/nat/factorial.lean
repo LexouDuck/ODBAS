@@ -5,6 +5,7 @@ import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
 import Odbas.Bounds
+import Odbas.Jumps
 import Odbas.Orbits
 import Odbas.Twice
 
@@ -108,5 +109,13 @@ theorem superadditive : ¬ Unary.Superadditive Odbas.Nat.factorial :=
 
 theorem bounded : ¬ Unary.Bounded Odbas.Nat.factorial :=
   Bounds.of_extensive extensive
+
+theorem lipschitz : ¬ Unary.Lipschitz Odbas.Nat.factorial :=
+  fun h => Jumps.factorial (by
+    have e : Odbas.Nat.factorial = _root_.Nat.factorial := funext fun n => by
+      induction n with
+      | zero => rfl
+      | succ n ih => show (n + 1) * Odbas.Nat.factorial n = _; rw [ih]; rfl
+    rwa [e] at h)
 
 end unary.nat.factorial

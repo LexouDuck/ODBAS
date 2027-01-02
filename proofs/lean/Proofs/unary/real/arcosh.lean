@@ -9,6 +9,7 @@ import Odbas.Domains
 import Odbas.Hyperbolic
 import Odbas.NearMisses
 import Odbas.RealOrbits
+import Odbas.Slopes
 import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -223,5 +224,8 @@ theorem isometry : ¬ PartialUnary.Isometry (fun a b => 1 ≤ a ∧ Real.arcosh 
       rw [show (2 : ℝ) = 2 * 1 by norm_num, Real.cosh_two_mul, Real.cosh_sq]; ring
     have l : 3 < Real.cosh 2 := by rw [e]; nlinarith
     rw [Real.dist_eq, Real.dist_eq, abs_of_pos (show 0 < Real.cosh 2 - 1 by linarith)]; norm_num; intro; linarith)
+
+theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  Slopes.arcosh
 
 end unary.real.arcosh

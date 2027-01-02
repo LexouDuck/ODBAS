@@ -5,6 +5,7 @@ import Mathlib.Tactic.Ring
 import Odbas.Analysis
 import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.Slopes
 import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -90,5 +91,8 @@ theorem isometry : ¬ Unary.Isometry Real.tanh :=
     rw [Real.tanh_zero, Real.dist_eq, Real.dist_eq, sub_zero]
     have := abs_lt.mpr ⟨b, a⟩
     norm_num; intro; linarith)
+
+theorem lipschitz : Unary.Lipschitz Real.tanh :=
+  Slopes.tanh
 
 end unary.real.tanh

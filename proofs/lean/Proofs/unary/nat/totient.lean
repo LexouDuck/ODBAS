@@ -5,6 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
 import Odbas.Bounds
+import Odbas.Jumps
 import Odbas.Orbits
 import Odbas.Twice
 
@@ -94,5 +95,8 @@ theorem bounded : ¬ Unary.Bounded Nat.totient :=
   Bounds.not_bounded fun n => by
     obtain ⟨p, l, h⟩ := Nat.exists_infinite_primes (n + 2)
     exact ⟨p, by rw [Nat.totient_prime h]; omega⟩
+
+theorem lipschitz : ¬ Unary.Lipschitz Nat.totient :=
+  Jumps.totient
 
 end unary.nat.totient

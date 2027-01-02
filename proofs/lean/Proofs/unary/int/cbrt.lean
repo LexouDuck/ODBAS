@@ -3,6 +3,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Bounds
 import Odbas.ExactRoots
+import Odbas.Jumps
 import Odbas.RealOrbits
 import Odbas.Steepness
 import Odbas.SumsProducts
@@ -127,5 +128,18 @@ theorem bounded : ¬ PartialUnary.Bounded (fun a b => b ^ 3 = a : ℤ → ℤ �
 
 theorem isometry : ¬ PartialUnary.Isometry (fun a b => b ^ 3 = a : ℤ → ℤ → Prop) :=
   Steepness.not_isometry_part (a := 1) (x := 1) (by decide) (b := 8) (y := 2) (by decide) (by norm_num [Int.dist_eq])
+
+theorem lipschitz : PartialUnary.Lipschitz (fun a b => b ^ 3 = a : ℤ → ℤ → Prop) :=
+  Jumps.contracting_int fun a b x y h k l => by
+    subst h k
+    rcases l.eq_or_lt with rfl | l
+    · exact le_rfl
+    · have q : 1 ≤ x ^ 2 + x * y + y ^ 2 := by
+        by_contra n
+        have : x ^ 2 + x * y + y ^ 2 = 0 := by nlinarith [sq_nonneg (x + y), sq_nonneg x, sq_nonneg y]
+        have a : x = 0 := by nlinarith [sq_nonneg (x + y), sq_nonneg x, sq_nonneg y]
+        have b : y = 0 := by nlinarith [sq_nonneg (x + y), sq_nonneg x, sq_nonneg y]
+        omega
+      nlinarith [mul_nonneg (sub_nonneg.mpr l.le) (sub_nonneg.mpr q)]
 
 end unary.int.cbrt

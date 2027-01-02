@@ -3,6 +3,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Functions
 import Odbas.Pieces
+import Odbas.Slopes
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -81,5 +82,9 @@ theorem exponential : ¬ Unary.Exponential (fun x : ℝ => |x|) :=
 
 theorem extensive : Unary.Extensive (fun x : ℝ => |x|) :=
   le_abs_self
+
+theorem lipschitz : Unary.Lipschitz (fun x : ℝ => |x|) :=
+  Steepness.lipschitz 1 zero_le_one fun a b => by
+    rw [Real.dist_eq, Real.dist_eq, one_mul]; exact abs_abs_sub_abs_le _ _
 
 end unary.real.abs

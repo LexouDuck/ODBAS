@@ -5,6 +5,7 @@ import Odbas.Bounds
 import Odbas.ComplexOrbits
 import Odbas.ExactRoots
 import Odbas.Gamma
+import Odbas.RationalSlopes
 import Odbas.Steepness
 import Odbas.SumsProducts
 
@@ -199,5 +200,8 @@ theorem concave : ¬ PartialUnary.Concave (fun a b => b ≠ 0 ∧ Real.Gamma a =
 
 theorem isometry : ¬ PartialUnary.Isometry (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
   Steepness.not_isometry_part (a := 1) (x := 1) ⟨one_ne_zero, by push_cast; exact Real.Gamma_one⟩ (b := 2) (y := 1) ⟨one_ne_zero, by push_cast; exact Gamma.two⟩ (by norm_num [Rat.dist_eq])
+
+theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
+  RationalSlopes.gamma
 
 end unary.rat.gamma

@@ -5,6 +5,7 @@ import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
 import Odbas.Bounds
+import Odbas.Jumps
 import Odbas.Twice
 
 /-! (ℤ, |…|) -/
@@ -65,5 +66,11 @@ theorem extensive : Unary.Extensive (fun n : Int => (n.natAbs : Int)) :=
 
 theorem bounded : ¬ Unary.Bounded (fun n : Int => (n.natAbs : Int)) :=
   Bounds.of_extensive extensive
+
+theorem lipschitz : Unary.Lipschitz (fun n : Int => (n.natAbs : Int)) :=
+  Steepness.lipschitz 1 zero_le_one fun a b => by
+    rw [Int.dist_eq, Int.dist_eq, one_mul]
+    have := abs_abs_sub_abs_le (a : ℝ) b
+    simpa using this
 
 end unary.int.abs

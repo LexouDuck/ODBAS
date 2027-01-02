@@ -4,6 +4,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Bounds
 import Odbas.ExactRoots
 import Odbas.Radicable
+import Odbas.RationalSlopes
 import Odbas.RealOrbits
 import Odbas.Steepness
 import Odbas.SumsProducts
@@ -142,5 +143,8 @@ theorem concave : ¬ PartialUnary.Concave (fun a b => 0 ≤ b ∧ b ^ 4 = a : �
 
 theorem isometry : ¬ PartialUnary.Isometry (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
   Steepness.not_isometry_part (a := 1) (x := 1) (by norm_num) (b := 16) (y := 2) (by norm_num) (by norm_num [Rat.dist_eq])
+
+theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  RationalSlopes.root (k := 4) (by decide) fun _ h => ⟨h, rfl⟩
 
 end unary.rat.fourth_root

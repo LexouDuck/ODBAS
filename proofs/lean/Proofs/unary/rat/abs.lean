@@ -2,6 +2,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Functions
 import Odbas.Pieces
+import Odbas.RationalSlopes
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -80,5 +81,8 @@ theorem exponential : ¬ Unary.Exponential (fun x : ℚ => |x|) :=
 
 theorem extensive : Unary.Extensive (fun x : ℚ => |x|) :=
   le_abs_self
+
+theorem lipschitz : Unary.Lipschitz (fun x : ℚ => |x|) :=
+  RationalSlopes.abs
 
 end unary.rat.abs

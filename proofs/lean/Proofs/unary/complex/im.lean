@@ -1,3 +1,6 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.ComplexSlopes
 import Odbas.Functions
 
 /-! (ℂ, im) -/
@@ -61,5 +64,8 @@ theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint (fun z : ℂ => (z.im
     have h : (z.im : ℂ) = z := h
     have i : z.im = 0 := by have := congrArg Complex.im h; simpa using this.symm
     rw [← h, i, Complex.ofReal_zero]⟩
+
+theorem lipschitz : Unary.Lipschitz (fun z : ℂ => (z.im : ℂ)) :=
+  ComplexSlopes.im
 
 end unary.complex.im

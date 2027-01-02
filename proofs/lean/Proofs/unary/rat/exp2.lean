@@ -3,6 +3,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Bounds
 import Odbas.Orbits
+import Odbas.RationalSlopes
 import Odbas.RealExponentials
 import Odbas.Steepness
 import Odbas.SumsProducts
@@ -160,5 +161,8 @@ theorem concave : ¬ PartialUnary.Concave (fun a b => (2 : ℝ) ^ (a : ℝ) = b 
 
 theorem isometry : ¬ PartialUnary.Isometry (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
   Steepness.not_isometry_part (a := 0) (x := 1) (by norm_num) (b := 2) (y := 4) (by norm_num) (by norm_num [Rat.dist_eq])
+
+theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  RationalSlopes.exp (q := 2) le_rfl (by norm_num)
 
 end unary.rat.exp2

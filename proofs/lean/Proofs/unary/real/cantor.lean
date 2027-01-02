@@ -6,6 +6,7 @@ import Mathlib.Tactic.Positivity
 import Odbas.Analysis
 import Odbas.Cantor
 import Odbas.RealOrbits
+import Odbas.Slopes
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -117,5 +118,8 @@ theorem extensive : ¬ Unary.Extensive Odbas.cantor :=
 
 theorem bounded : Unary.Bounded Odbas.cantor :=
   ⟨0, 1, fun a => ⟨Cantor.nonneg a, Cantor.le_one a⟩⟩
+
+theorem lipschitz : ¬ Unary.Lipschitz Odbas.cantor :=
+  Slopes.cantor
 
 end unary.real.cantor

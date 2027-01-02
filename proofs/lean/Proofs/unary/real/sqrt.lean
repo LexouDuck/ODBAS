@@ -10,6 +10,7 @@ import Odbas.Bounds
 import Odbas.Domains
 import Odbas.NearMisses
 import Odbas.RealOrbits
+import Odbas.Slopes
 import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -195,5 +196,8 @@ theorem concave : PartialUnary.Concave (fun a b => 0 ≤ a ∧ √a = b : ℝ �
 
 theorem isometry : ¬ PartialUnary.Isometry (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
   Steepness.not_isometry_part (a := 1) (x := 1) ⟨zero_le_one, Real.sqrt_one⟩ (b := 4) (y := 2) ⟨by norm_num, by rw [show (4 : ℝ) = 2 ^ 2 by norm_num]; exact Real.sqrt_sq two_pos.le⟩ (by norm_num [Real.dist_eq])
+
+theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  Slopes.root le_rfl fun x h => ⟨by positivity, Real.sqrt_sq h⟩
 
 end unary.real.sqrt

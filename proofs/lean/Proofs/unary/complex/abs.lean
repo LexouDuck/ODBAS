@@ -1,3 +1,6 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.ComplexSlopes
 import Odbas.Functions
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -53,5 +56,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun z : ℂ => (�
 
 theorem exponential : ¬ Unary.Exponential (fun z : ℂ => (‖z‖ : ℂ)) :=
   SumsProducts.not_exponential (by simp) (1) (by simp)
+
+theorem lipschitz : Unary.Lipschitz (fun z : ℂ => (‖z‖ : ℂ)) :=
+  ComplexSlopes.abs
 
 end unary.complex.abs

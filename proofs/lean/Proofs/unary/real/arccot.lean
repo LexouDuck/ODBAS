@@ -7,6 +7,7 @@ import Odbas.Analysis
 import Odbas.ComplexOrbits
 import Odbas.FixedPoints
 import Odbas.Reals
+import Odbas.Slopes
 import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -131,5 +132,8 @@ theorem isometry : ¬ Unary.Isometry Odbas.Reals.arccot :=
     have h : |Real.pi / 2 - Real.arctan (-4) - (Real.pi / 2 - Real.arctan 4)| = 8 := h.trans (by norm_num [Real.dist_eq])
     have := abs_le.mpr (show -Real.pi ≤ Real.pi / 2 - Real.arctan (-4) - (Real.pi / 2 - Real.arctan 4) ∧ Real.pi / 2 - Real.arctan (-4) - (Real.pi / 2 - Real.arctan 4) ≤ Real.pi by rw [Real.arctan_neg]; constructor <;> linarith)
     linarith)
+
+theorem lipschitz : Unary.Lipschitz Odbas.Reals.arccot :=
+  Slopes.arccot
 
 end unary.real.arccot

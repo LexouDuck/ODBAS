@@ -4,6 +4,7 @@ import Mathlib.Tactic.Positivity
 import Odbas.Analysis
 import Odbas.FixedPoints
 import Odbas.Reals
+import Odbas.Slopes
 import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -117,5 +118,8 @@ theorem isometry : ¬ Unary.Isometry Odbas.Reals.erf :=
     intro h
     have := abs_le.mpr (show -6 ≤ -Reals.erf 10 - Reals.erf 10 ∧ -Reals.erf 10 - Reals.erf 10 ≤ 6 by constructor <;> linarith)
     linarith)
+
+theorem lipschitz : Unary.Lipschitz Odbas.Reals.erf :=
+  Slopes.erf
 
 end unary.real.erf

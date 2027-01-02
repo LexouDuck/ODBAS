@@ -8,6 +8,7 @@ import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Analysis
 import Odbas.ComplexOrbits
 import Odbas.FixedPoints
+import Odbas.Slopes
 import Odbas.Twice
 
 /-! (ℝ, cos) -/
@@ -107,5 +108,8 @@ theorem superadditive : ¬ Unary.Superadditive Real.cos :=
 
 theorem bounded : Unary.Bounded Real.cos :=
   ⟨-1, 1, fun a => ⟨Real.neg_one_le_cos a, Real.cos_le_one a⟩⟩
+
+theorem lipschitz : Unary.Lipschitz Real.cos :=
+  Slopes.cos
 
 end unary.real.cos
