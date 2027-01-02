@@ -260,6 +260,66 @@ theorem identity_imp_concave [Field S] [LinearOrder S] [IsStrictOrderedRing S] :
 theorem constant_imp_concave [Field S] [LinearOrder S] [IsStrictOrderedRing S] :
     Constant f → Concave f := fun h a b t _ => by rw [h a (t * a + (1 - t) * b), h b (t * a + (1 - t) * b)]; linarith
 section
+variable [CommSemiring S] [IsCancelAdd S] [LinearOrder S] [IsStrictOrderedRing S] [ExistsAddOfLE S] [Archimedean S]
+theorem subadditive_and_superadditive_imp_additive : Subadditive f → Superadditive f → Additive f := fun h k a b =>
+  le_antisymm (h a b) (k a b)
+end
+section
+variable [CommRing S] [IsDomain S] [LinearOrder S] [IsStrictOrderedRing S] [ExistsAddOfLE S] [Archimedean S]
+theorem odd_and_superadditive_imp_additive : Unary.Odd f → Superadditive f → Additive f := fun o h a b => by
+  refine le_antisymm ?_ (h a b)
+  have := h (-a) (-b)
+  rw [← neg_add, o, o, o] at this
+  linarith
+theorem odd_and_extensive_imp_identity : Unary.Odd f → Extensive f → Identity f := fun o h a => by
+  have := h (-a); rw [o] at this
+  exact le_antisymm (neg_le_neg_iff.mp this) (h a)
+end
+section
+variable [Field S] [LinearOrder S] [IsStrictOrderedRing S]
+private theorem middle (h : Concave f) (a b : S) : (f a + f b) / 2 ≤ f ((a + b) / 2) := by
+  have := h a b (1 / 2) ⟨by positivity, by rw [div_le_one two_pos]; exact one_le_two⟩
+  rw [show 1 / 2 * f a + (1 - 1 / 2) * f b = (f a + f b) / 2 by ring, show 1 / 2 * a + (1 - 1 / 2) * b = (a + b) / 2 by ring] at this
+  exact this
+theorem odd_and_concave_imp_additive : Unary.Odd f → Concave f → Additive f := fun o h => by
+  have same (a b : S) : f ((a + b) / 2) = (f a + f b) / 2 := by
+    refine le_antisymm ?_ (middle f h a b)
+    have := middle f h (-a) (-b)
+    rw [show (-a + -b) / 2 = -((a + b) / 2) by ring, o, o, o] at this
+    linarith
+  have zero : f 0 = 0 := by have := o 0; rw [neg_zero] at this; linarith
+  intro a b
+  have s := same (a + b) 0
+  rw [add_zero, zero, add_zero, same] at s
+  linarith
+theorem even_and_convex_and_concave_imp_constant : Unary.Even f → Convex f → Concave f → Constant f := fun e v h => by
+  have all (a : S) : f a = f 0 := by
+    have p := middle f h a (-a)
+    have q := v a (-a) (1 / 2) ⟨by positivity, by rw [div_le_one two_pos]; exact one_le_two⟩
+    rw [show 1 / 2 * a + (1 - 1 / 2) * -a = 0 by ring, e] at q
+    rw [show (a + -a) / 2 = 0 by ring, e] at p
+    linarith
+  exact fun a b => (all a).trans (all b).symm
+/-- Without any bound, a line that goes down somewhere goes down for ever. -/
+theorem bounded_and_concave_imp_constant : Unary.Bounded f → Concave f → Constant f := fun ⟨m, n, l⟩ h => by
+  have all (a b : S) : ¬ f a < f b := fun d => by
+    have p : 0 < f b - m + 1 := by linarith [(l b).1]
+    let t := (f b - f a) / (f b - m + 1)
+    have t0 : 0 < t := div_pos (by linarith) p
+    have t1 : t ≤ 1 := by rw [div_le_one p]; linarith [(l a).1]
+    have := h (b + (a - b) / t) b t ⟨t0.le, t1⟩
+    rw [show t * (b + (a - b) / t) + (1 - t) * b = a by field_simp; ring] at this
+    have low := mul_le_mul_of_nonneg_left (l (b + (a - b) / t)).1 t0.le
+    have e : t * (f b - m + 1) = f b - f a := div_mul_cancel₀ _ p.ne'
+    nlinarith
+  exact fun a b => le_antisymm (not_lt.mp (all b a)) (not_lt.mp (all a b))
+theorem bounded_and_convex_imp_constant : Unary.Bounded f → Convex f → Constant f := fun ⟨m, n, l⟩ h => by
+  have := bounded_and_concave_imp_constant (fun a => -f a) ⟨-n, -m, fun a => ⟨neg_le_neg (l a).2, neg_le_neg (l a).1⟩⟩ fun a b t i => by
+    have := h a b t i
+    show t * -f a + (1 - t) * -f b ≤ -f (t * a + (1 - t) * b); linarith
+  exact fun a b => neg_injective (this a b)
+end
+section
 variable [MetricSpace S]
 theorem identity_imp_isometry : Identity f → Unary.Isometry f := fun h a b => by rw [h, h]
 theorem isometry_imp_injective : Unary.Isometry f → Injective f := fun h _ _ n e => n (h.injective e)

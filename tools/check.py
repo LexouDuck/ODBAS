@@ -105,14 +105,14 @@ def lean_classes(body: str) -> str:
 	"""What S needs for a rule between these properties to be true. The rules are only applied to the
 	`structures` of each property, which must all be like that."""
 	has = lambda *names: re.search(rf"\.Unary\.({'|'.join(names)})\b", body)
-	order = has("Increasing", "Decreasing", "Monotonic", "Subadditive", "Superadditive")
+	order = has("Increasing", "Decreasing", "Monotonic", "Subadditive", "Superadditive", "Extensive")
 	if has("Differentiable", "ContinuouslyDifferentiable", "Smooth", "Analytic"):
 		return "[NontriviallyNormedField S] "
 	if has("UniformlyContinuous", "Lipschitz", "Isometry"):
 		return "[MetricSpace S] "
 	if has("Exponential", "Logarithmic"):
 		return "[NonUnitalNonAssocSemiring S] [IsCancelAdd S] "
-	if has("Extensive"):
+	if has("Extensive") and not has("Even", "Odd"):
 		return "[Preorder S] "
 	if has("StrictlyIncreasing") and has("EventuallyPeriodic"):
 		return "[LinearOrder S] "
@@ -211,6 +211,8 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 				f"{elements.steps(entry)} : {lean_quantified(kind, premise + lean_literal(kind, (prop, True)))}"
 	for name in theorems:
 		namespace, _, last = name.rpartition(".")
+		if last == "congr_simp":  # Lean makes these by itself, for `simp`
+			continue
 		if name in only:
 			lines.append(f"#odbas_only {name} {only[name]}")
 			continue
