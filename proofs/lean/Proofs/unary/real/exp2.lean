@@ -101,4 +101,9 @@ theorem superadditive : ¬ Unary.Superadditive (fun a => 2 ^ a : ℝ → ℝ) :=
   have := h 0 0
   norm_num at this
 
+theorem concave : ¬ Unary.Concave (fun a => 2 ^ a : ℝ → ℝ) :=
+  fun h => by
+  have h := h 0 2 (1 / 2) ⟨by norm_num, by norm_num⟩
+  norm_num at h
+
 end unary.real.exp2

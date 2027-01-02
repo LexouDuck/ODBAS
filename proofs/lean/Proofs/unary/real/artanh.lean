@@ -186,4 +186,19 @@ theorem bounded :
     ¬ PartialUnary.Bounded (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
   Bounds.of_surjective_part surjective
 
+theorem concave :
+    ¬ PartialUnary.Concave (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- half of tanh(2) is less than tanh(1)
+  obtain ⟨v, ⟨⟨k0, k1⟩, k⟩, l⟩ := h 0 (Real.tanh 2) (1 / 2) 0 2 ⟨by norm_num, Real.artanh_zero⟩ ⟨⟨Real.neg_one_lt_tanh _, Real.tanh_lt_one _⟩, Real.artanh_tanh _⟩ ⟨by norm_num, by norm_num⟩
+  have l : Real.artanh (Real.tanh 1) ≤ v := by rw [Real.artanh_tanh]; linarith
+  rw [← k, Real.artanh_le_artanh_iff ⟨Real.neg_one_lt_tanh _, Real.tanh_lt_one _⟩ ⟨k0, k1⟩] at l
+  have c := Real.cosh_pos 1
+  have s : 0 < Real.sinh 1 := Real.sinh_pos_iff.mpr one_pos
+  have d : Real.tanh 2 = 2 * Real.sinh 1 * Real.cosh 1 / (Real.cosh 1 ^ 2 + Real.sinh 1 ^ 2) := by
+    rw [Real.tanh_eq_sinh_div_cosh, show (2 : ℝ) = 2 * 1 by norm_num, Real.sinh_two_mul, Real.cosh_two_mul, mul_one]
+  rw [d, Real.tanh_eq_sinh_div_cosh, show 1 / 2 * 0 + (1 - 1 / 2) * (2 * Real.sinh 1 * Real.cosh 1 / (Real.cosh 1 ^ 2 + Real.sinh 1 ^ 2)) =
+    Real.sinh 1 * Real.cosh 1 / (Real.cosh 1 ^ 2 + Real.sinh 1 ^ 2) by ring, div_le_div_iff₀ c (by positivity)] at l
+  nlinarith [pow_pos s 3]
+
 end unary.real.artanh

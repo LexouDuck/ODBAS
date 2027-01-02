@@ -133,4 +133,11 @@ theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => 0 ≤ b ∧ b 
 theorem bounded : ¬ PartialUnary.Bounded (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
   Bounds.not_bounded_part fun n => ⟨((⌈n⌉₊ + 1 : ℕ) : ℚ) ^ 4, (⌈n⌉₊ + 1 : ℕ), ⟨Nat.cast_nonneg _, rfl⟩, (Nat.le_ceil n).trans_lt (by push_cast; linarith)⟩
 
+theorem concave : ¬ PartialUnary.Concave (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  fun h => by
+  obtain ⟨v, k, l⟩ := h 1 0 (1 / 2) 1 0 (by norm_num) (by norm_num) ⟨by norm_num, by norm_num⟩
+  obtain ⟨_, k⟩ := k
+  norm_num at k
+  exact Radicable.two_ne (2 * v ^ 2) (by nlinarith)
+
 end unary.rat.fourth_root

@@ -7,6 +7,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Topology.Instances.Rat
 import Odbas
 import Odbas.Analysis
+import Odbas.Steepness
 
 /-! (ℚ, −…) -/
 
@@ -48,5 +49,8 @@ theorem analytic : Unary.Analytic ((- ·) : ℚ → ℚ) := fun _ => analyticAt_
 
 theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint ((- ·) : ℚ → ℚ) :=
   ⟨0, neg_zero, fun y (h : -y = y) => by linarith⟩
+
+theorem concave : Unary.Concave ((- ·) : ℚ → ℚ) :=
+  fun a b t _ => le_of_eq (by ring)
 
 end unary.rat.neg

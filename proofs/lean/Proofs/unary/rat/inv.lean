@@ -152,4 +152,9 @@ theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => a ≠ 0 ∧ a�
 theorem bounded : ¬ PartialUnary.Bounded (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
   Bounds.not_bounded_part fun n => ⟨((⌈n⌉₊ + 1 : ℕ) : ℚ)⁻¹, (⌈n⌉₊ + 1 : ℕ), ⟨inv_ne_zero (Nat.cast_ne_zero.mpr (Nat.succ_ne_zero _)), inv_inv _⟩, (Nat.le_ceil n).trans_lt (by push_cast; linarith)⟩
 
+theorem concave : ¬ PartialUnary.Concave (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  fun h => by
+  obtain ⟨v, k, l⟩ := h 1 (1 / 3) (1 / 2) 1 3 ⟨one_ne_zero, inv_one⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
+  rw [← k.2] at l; norm_num at l
+
 end unary.rat.inv

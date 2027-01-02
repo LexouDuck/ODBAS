@@ -203,4 +203,11 @@ theorem bounded :
     have e : Real.sin (Real.arcsin (|n| + 1)⁻¹) = (|n| + 1)⁻¹ := Real.sin_arcsin (by have := inv_pos.mpr p; linarith) q
     exact ⟨Real.arcsin (|n| + 1)⁻¹, |n| + 1, ⟨by rw [e]; exact inv_ne_zero p.ne', by rw [e, inv_inv]⟩, by linarith [le_abs_self n]⟩
 
+theorem concave :
+    ¬ PartialUnary.Concave (fun a b => Real.sin a ≠ 0 ∧ (Real.sin a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- there is no result halfway
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h (Real.pi / 2) (-(Real.pi / 2)) (1 / 2) _ _ ⟨by rw [Real.sin_pi_div_two]; exact one_ne_zero, rfl⟩ ⟨by rw [Real.sin_neg, Real.sin_pi_div_two]; norm_num, rfl⟩ ⟨by norm_num, by norm_num⟩
+  exact k (by rw [show 1 / 2 * (Real.pi / 2) + (1 - 1 / 2) * -(Real.pi / 2) = 0 by ring, Real.sin_zero])
+
 end unary.real.csc

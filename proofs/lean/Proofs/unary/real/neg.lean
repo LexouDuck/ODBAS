@@ -5,6 +5,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas
 import Odbas.Analysis
+import Odbas.Steepness
 
 /-! (ℝ, −…) -/
 
@@ -46,5 +47,8 @@ theorem analytic : Unary.Analytic ((- ·) : ℝ → ℝ) := fun _ => analyticAt_
 
 theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint ((- ·) : ℝ → ℝ) :=
   ⟨0, neg_zero, fun y (h : -y = y) => by linarith⟩
+
+theorem concave : Unary.Concave ((- ·) : ℝ → ℝ) :=
+  fun a b t _ => le_of_eq (by ring)
 
 end unary.real.neg

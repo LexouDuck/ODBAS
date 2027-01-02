@@ -203,4 +203,17 @@ theorem superadditive :
 theorem bounded : ¬ PartialUnary.Bounded (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
   Bounds.not_bounded_part fun n => ⟨Real.cosh (|n| + 1), |n| + 1, ⟨Real.one_le_cosh _, Real.arcosh_cosh (by positivity)⟩, by linarith [le_abs_self n]⟩
 
+theorem concave : PartialUnary.Concave (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  fun a b t x y ⟨ha, hx⟩ ⟨hb, hy⟩ ⟨t0, t1⟩ => by
+  have s0 : 0 ≤ 1 - t := sub_nonneg.mpr t1
+  have c : 1 ≤ t * a + (1 - t) * b := by nlinarith
+  refine ⟨_, ⟨c, rfl⟩, ?_⟩
+  have x0 := Real.arcosh_nonneg ha; rw [hx] at x0
+  have y0 := Real.arcosh_nonneg hb; rw [hy] at y0
+  have h := Real.cosh_arcosh ha; rw [hx] at h
+  have k := Real.cosh_arcosh hb; rw [hy] at k
+  have v := unary.real.cosh.convex x y t ⟨t0, t1⟩
+  rw [h, k, ← Real.cosh_arcosh c, Real.cosh_le_cosh, abs_of_nonneg (by positivity), abs_of_nonneg (Real.arcosh_nonneg c)] at v
+  exact v
+
 end unary.real.arcosh

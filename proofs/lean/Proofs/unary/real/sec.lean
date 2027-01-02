@@ -204,4 +204,11 @@ theorem bounded :
     have e : Real.cos (Real.arccos (|n| + 1)⁻¹) = (|n| + 1)⁻¹ := Real.cos_arccos (by have := inv_pos.mpr p; linarith) q
     exact ⟨Real.arccos (|n| + 1)⁻¹, |n| + 1, ⟨by rw [e]; exact inv_ne_zero p.ne', by rw [e, inv_inv]⟩, by linarith [le_abs_self n]⟩
 
+theorem concave :
+    ¬ PartialUnary.Concave (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- there is no result halfway
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h 0 Real.pi (1 / 2) _ _ ⟨by rw [Real.cos_zero]; exact one_ne_zero, rfl⟩ ⟨by rw [Real.cos_pi]; norm_num, rfl⟩ ⟨by norm_num, by norm_num⟩
+  exact k (by rw [show 1 / 2 * 0 + (1 - 1 / 2) * Real.pi = Real.pi / 2 by ring, Real.cos_pi_div_two])
+
 end unary.real.sec

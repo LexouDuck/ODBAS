@@ -75,4 +75,9 @@ theorem bounded : ¬ Unary.Bounded (fun x : ℝ => (⌊x⌋ : ℝ)) :=
     have l : n < ((⌈n⌉₊ + 1 : ℕ) : ℝ) := (Nat.le_ceil n).trans_lt (by push_cast; linarith)
     exact l.trans_eq (by simp)⟩
 
+theorem concave : ¬ Unary.Concave (fun x : ℝ => (⌊x⌋ : ℝ)) :=
+  fun h => by
+  have h := h 0 1 (1 / 2) ⟨by norm_num, by norm_num⟩
+  norm_num at h
+
 end unary.real.floor

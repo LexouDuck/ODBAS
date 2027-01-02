@@ -69,4 +69,9 @@ theorem extensive : Unary.Extensive (fun x : ℝ => (⌈x⌉ : ℝ)) :=
 theorem bounded : ¬ Unary.Bounded (fun x : ℝ => (⌈x⌉ : ℝ)) :=
   Bounds.of_extensive extensive
 
+theorem concave : ¬ Unary.Concave (fun x : ℝ => (⌈x⌉ : ℝ)) :=
+  fun h => by
+  have h := h (1 / 2) (3 / 2) (1 / 2) ⟨by norm_num, by norm_num⟩
+  norm_num at h
+
 end unary.real.ceil

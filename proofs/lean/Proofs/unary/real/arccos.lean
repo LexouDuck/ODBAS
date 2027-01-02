@@ -196,4 +196,13 @@ theorem bounded :
     PartialUnary.Bounded (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
   ⟨0, Real.pi, fun a x ⟨_, e⟩ => e ▸ ⟨Real.arccos_nonneg a, Real.arccos_le_pi a⟩⟩
 
+theorem concave :
+    ¬ PartialUnary.Concave (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h (-1) 0 (1 / 2) Real.pi (Real.pi / 2) ⟨by norm_num, Real.arccos_neg_one⟩ ⟨by norm_num, Real.arccos_zero⟩ ⟨by norm_num, by norm_num⟩
+  have e : Real.arcsin (1 / 2) = Real.pi / 6 := by
+    rw [← Real.sin_pi_div_six, Real.arcsin_sin] <;> linarith [Real.pi_pos]
+  rw [show (1 / 2 * -1 + (1 - 1 / 2) * 0 : ℝ) = -(1 / 2) by norm_num, Real.arccos, Real.arcsin_neg, e] at k
+  linarith [Real.pi_pos]
+
 end unary.real.arccos

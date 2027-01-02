@@ -216,4 +216,12 @@ theorem bounded :
     · have : ((⌈n⌉₊ + 1 : ℕ) : ℝ) ≤ ((⌈n⌉₊ + 1).factorial : ℝ) := by exact_mod_cast Nat.self_le_factorial _
       push_cast at this; linarith [Nat.le_ceil n]
 
+theorem concave :
+    ¬ PartialUnary.Concave (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  obtain ⟨v, k, l⟩ := h 1 3 (1 / 2) 1 2 ⟨by rw [Real.Gamma_one]; exact one_ne_zero, Real.Gamma_one⟩ ⟨by rw [Gamma.three]; exact two_ne_zero, Gamma.three⟩ ⟨by norm_num, by norm_num⟩
+  obtain ⟨_, k⟩ := k
+  rw [show (1 / 2 * 1 + (1 - 1 / 2) * 3 : ℝ) = 2 by norm_num, Gamma.two] at k
+  linarith
+
 end unary.real.gamma

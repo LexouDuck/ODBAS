@@ -126,4 +126,12 @@ theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => b ^ 3 = a : �
 theorem bounded : ¬ PartialUnary.Bounded (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
   Bounds.of_surjective_part surjective
 
+theorem concave : ¬ PartialUnary.Concave (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
+  fun h => by
+  obtain ⟨v, k, l⟩ := h (-1) 0 (1 / 2) (-1) 0 (by norm_num) (by norm_num) ⟨by norm_num, by norm_num⟩
+  have k : v ^ 3 = -1 / 2 := k.trans (by norm_num)
+  have l : -1 / 2 ≤ v := by linarith
+  have : (-1 / 2 : ℚ) ^ 3 ≤ v ^ 3 := (show Odd 3 by decide).strictMono_pow.monotone l
+  rw [k] at this; norm_num at this
+
 end unary.rat.cbrt

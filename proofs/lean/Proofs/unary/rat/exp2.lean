@@ -151,4 +151,11 @@ theorem superadditive :
 theorem bounded : ¬ PartialUnary.Bounded (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
   Bounds.not_bounded_part fun n => ⟨(⌈n⌉₊ : ℕ), 2 ^ ⌈n⌉₊, by push_cast; exact_mod_cast Real.rpow_natCast 2 ⌈n⌉₊, (Nat.le_ceil n).trans_lt (by exact_mod_cast Nat.lt_two_pow_self)⟩
 
+theorem concave : ¬ PartialUnary.Concave (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  fun h => by
+  obtain ⟨v, k, l⟩ := h 0 2 (1 / 2) 1 4 (by norm_num) (by push_cast; rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]; norm_num) ⟨by norm_num, by norm_num⟩
+  rw [show ((1 / 2 * 0 + (1 - 1 / 2) * 2 : ℚ) : ℝ) = 1 by norm_num, Real.rpow_one] at k
+  have k : (2 : ℚ) = v := by exact_mod_cast k
+  linarith
+
 end unary.rat.exp2

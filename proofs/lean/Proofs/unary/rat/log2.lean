@@ -142,4 +142,20 @@ theorem superadditive :
 theorem bounded : ¬ PartialUnary.Bounded (fun a b => (2 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
   Bounds.not_bounded_part fun n => ⟨2 ^ (⌈n⌉₊ + 1), (⌈n⌉₊ + 1 : ℕ), by push_cast; exact_mod_cast Real.rpow_natCast 2 (⌈n⌉₊ + 1), (Nat.le_ceil n).trans_lt (by push_cast; linarith)⟩
 
+theorem concave : ¬ PartialUnary.Concave (fun a b => (2 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  fun h => by
+  obtain ⟨v, k, l⟩ := h 4 2 (1 / 2) 2 1 (by norm_num) (by norm_num) ⟨by norm_num, by norm_num⟩
+  -- v would be a whole number, but it is between two of them
+  obtain ⟨m, rfl⟩ := Exponential.whole le_rfl (by norm_num) two k
+  have a : ((m : ℚ) : ℝ) < 2 := by
+    by_contra n
+    have := Real.rpow_le_rpow_of_exponent_le (show (1 : ℝ) ≤ 2 by norm_num) (not_lt.mp n)
+    rw [k] at this; norm_num at this
+  have a : (m : ℝ) < 2 := by exact_mod_cast a
+  have a : m < 2 := by exact_mod_cast a
+  have b : (3 / 2 : ℚ) ≤ m := l.trans' (by norm_num)
+  have b : ((1 : ℚ)) < ((m : ℤ) : ℚ) := lt_of_lt_of_le (by norm_num) b
+  have b : (1 : ℤ) < m := by exact_mod_cast b
+  omega
+
 end unary.rat.log2

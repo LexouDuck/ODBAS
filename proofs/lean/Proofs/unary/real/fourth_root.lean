@@ -198,4 +198,17 @@ theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => 0 ≤ a ∧ �
 theorem bounded : ¬ PartialUnary.Bounded (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
   Bounds.not_bounded_part fun n => ⟨((|n| + 1) ^ 2) ^ 2, |n| + 1, ⟨by positivity, by rw [Real.sqrt_sq (by positivity), Real.sqrt_sq (by positivity)]⟩, by linarith [le_abs_self n]⟩
 
+theorem concave : PartialUnary.Concave (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  fun a b t x y ⟨ha, hx⟩ ⟨hb, hy⟩ ⟨t0, t1⟩ => by
+  have s0 : 0 ≤ 1 - t := sub_nonneg.mpr t1
+  have root {a x : ℝ} (ha : 0 ≤ a) (hx : √(√a) = x) : 0 ≤ x ∧ x ^ 4 = a := by
+    refine ⟨hx ▸ Real.sqrt_nonneg _, ?_⟩
+    rw [← hx, show √(√a) ^ 4 = (√(√a) ^ 2) ^ 2 by ring, Real.sq_sqrt (Real.sqrt_nonneg _), Real.sq_sqrt ha]
+  obtain ⟨x0, h⟩ := root ha hx
+  obtain ⟨y0, k⟩ := root hb hy
+  refine ⟨_, ⟨by positivity, rfl⟩, Real.le_sqrt_of_sq_le (Real.le_sqrt_of_sq_le ?_)⟩
+  have := (convexOn_pow 4).2 (show x ∈ Set.Ici (0 : ℝ) from x0) (show y ∈ Set.Ici (0 : ℝ) from y0) t0 s0 (by ring)
+  simp only [smul_eq_mul] at this
+  rw [← pow_mul, ← h, ← k]; exact this
+
 end unary.real.fourth_root

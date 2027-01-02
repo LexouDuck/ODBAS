@@ -169,4 +169,10 @@ theorem superadditive :
 theorem bounded : ¬ PartialUnary.Bounded (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
   Bounds.of_surjective_part surjective
 
+theorem concave : PartialUnary.Concave (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  fun a b t x y ⟨ha, hx⟩ ⟨hb, hy⟩ ⟨t0, t1⟩ => by
+  have := strictConcaveOn_log_Ioi.concaveOn.2 ha hb t0 (sub_nonneg.mpr t1) (add_sub_cancel t 1)
+  simp only [smul_eq_mul, hx, hy] at this
+  exact ⟨_, ⟨convex_Ioi (0 : ℝ) ha hb t0 (sub_nonneg.mpr t1) (add_sub_cancel t 1), rfl⟩, this⟩
+
 end unary.real.ln

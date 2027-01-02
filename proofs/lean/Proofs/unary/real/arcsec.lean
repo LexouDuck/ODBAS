@@ -207,4 +207,10 @@ theorem superadditive :
 theorem bounded : PartialUnary.Bounded (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
   ⟨0, Real.pi, fun a x ⟨_, e⟩ => e ▸ ⟨Real.arccos_nonneg _, Real.arccos_le_pi _⟩⟩
 
+theorem concave : ¬ PartialUnary.Concave (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- there is no result for 0
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h 1 (-1) (1 / 2) _ _ ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩ ⟨by norm_num, by norm_num⟩
+  norm_num at k
+
 end unary.real.arcsec

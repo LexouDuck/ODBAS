@@ -189,4 +189,12 @@ theorem bounded : ¬ PartialUnary.Bounded (fun a b => b ≠ 0 ∧ Real.Gamma a =
     · have : ((⌈n⌉₊ + 1 : ℕ) : ℚ) ≤ ((⌈n⌉₊ + 1).factorial : ℕ) := by exact_mod_cast Nat.self_le_factorial _
       push_cast at this ⊢; linarith [Nat.le_ceil n]
 
+theorem concave : ¬ PartialUnary.Concave (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
+  fun h => by
+  obtain ⟨v, k, l⟩ := h 1 3 (1 / 2) 1 2 ⟨one_ne_zero, by push_cast; exact Real.Gamma_one⟩ ⟨two_ne_zero, by push_cast; exact Gamma.three⟩ ⟨by norm_num, by norm_num⟩
+  obtain ⟨_, k⟩ := k
+  rw [show ((1 / 2 * 1 + (1 - 1 / 2) * 3 : ℚ) : ℝ) = 2 by norm_num, Gamma.two] at k
+  have k : (1 : ℚ) = v := by exact_mod_cast k
+  linarith
+
 end unary.rat.gamma

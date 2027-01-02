@@ -184,4 +184,13 @@ theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => 0 ≤ a ∧ �
 theorem bounded : ¬ PartialUnary.Bounded (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
   Bounds.not_bounded_part fun n => ⟨(|n| + 1) ^ 2, |n| + 1, ⟨by positivity, Real.sqrt_sq (by positivity)⟩, by linarith [le_abs_self n]⟩
 
+theorem concave : PartialUnary.Concave (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  fun a b t x y ⟨ha, hx⟩ ⟨hb, hy⟩ ⟨t0, t1⟩ => by
+  have s0 : 0 ≤ 1 - t := sub_nonneg.mpr t1
+  refine ⟨_, ⟨by positivity, rfl⟩, Real.le_sqrt_of_sq_le ?_⟩
+  have h := Real.sq_sqrt ha; have k := Real.sq_sqrt hb
+  rw [hx] at h; rw [hy] at k
+  rw [← h, ← k]
+  nlinarith [mul_nonneg (mul_nonneg t0 s0) (sq_nonneg (x - y))]
+
 end unary.real.sqrt

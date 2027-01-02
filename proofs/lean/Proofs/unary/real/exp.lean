@@ -70,4 +70,11 @@ theorem superadditive : ¬ Unary.Superadditive Real.exp :=
   have := h 0 0
   rw [add_zero, Real.exp_zero] at this; norm_num at this
 
+theorem concave : ¬ Unary.Concave Real.exp :=
+  fun h => by
+  have h := h 0 2 (1 / 2) ⟨by norm_num, by norm_num⟩
+  rw [show (1 / 2 * 0 + (1 - 1 / 2) * 2 : ℝ) = 1 by norm_num, show (2 : ℝ) = 1 + 1 by norm_num, Real.exp_add, Real.exp_zero] at h
+  have := Real.add_one_le_exp 1
+  nlinarith
+
 end unary.real.exp
