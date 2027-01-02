@@ -1,4 +1,6 @@
+import Mathlib.Data.Nat.Bitwise
 import Odbas
+import Odbas.Towers
 
 /-! (ℕ, ⊕) -/
 
@@ -59,5 +61,12 @@ theorem right_autodistributive : ¬ Binary.RightAutodistributive Nat.xor :=
   fun h => absurd (h 1 0 0) (by decide)
 
 theorem central : ¬ Binary.Central Nat.xor := fun h => absurd (h 1 0 0) (by decide)
+
+theorem simple : ¬ Binary.Simple Nat.xor :=
+  Towers.not_simple_of (e := 0) (a := 1) (b := 2) (N := (· < 2)) (fun a => ⟨Nat.xor_zero a, Nat.zero_xor a⟩)
+  ⟨by decide, fun a b h k => Nat.xor_lt_two_pow (n := 1) h k, fun a b h k => by
+    rwa [← Nat.xor_eq_zero_iff.mp h], fun a b n h k => by
+    obtain rfl := Nat.xor_eq_zero_iff.mp h
+    rwa [show Nat.xor (Nat.xor a n) a = n by rw [show Nat.xor a n = Nat.xor n a from Nat.xor_comm a n]; exact (Nat.xor_assoc n a a).trans ((congrArg (Nat.xor n) (Nat.xor_self a)).trans (Nat.xor_zero n))]⟩ (by decide) (by decide) (by decide)
 
 end binary.nat.bit_xor

@@ -3,6 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.Tactic.NormNum
 import Odbas.Groups
 import Odbas.Torsion
+import Odbas.Towers
 
 /-! (GL(n,ℝ), ×) -/
 
@@ -182,5 +183,17 @@ theorem centerless :
 theorem torsion_free :
     ∀ (n : ℕ) [NeZero n], ¬ Binary.TorsionFree ((· * ·) : Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ) :=
   fun n _ => Torsion.general_linear n
+
+theorem solvable :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.Solvable ((· * ·) : Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ) :=
+  fun h =>
+  -- the matrices of the permutations of 5 elements
+  Towers.not_solvable_bigger (Matrix.permMatrixHom (n := Fin 5) (R := ℝ)).toHomUnits
+    (fun _ _ e => Towers.permMatrix_injective (congrArg Units.val e)) Towers.not_solvable_symmetric (h 5)
+
+theorem simple :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.Simple ((· * ·) : Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ) :=
+  fun h => commutative fun n _ => Classical.byContradiction fun c =>
+  Towers.not_simple_center (fun a => (commutes n a).symm) (fun e => never n 0 ((pow_one _).trans e)) c (h n)
 
 end binary.general_linear.mul

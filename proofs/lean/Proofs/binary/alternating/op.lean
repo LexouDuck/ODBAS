@@ -1,5 +1,6 @@
 import Mathlib.GroupTheory.SpecificGroups.Alternating
 import Odbas.Groups
+import Odbas.Towers
 
 /-! (Aₙ, ·) -/
 
@@ -175,5 +176,20 @@ theorem centerless :
 theorem centerless_except :
     ∀ (n : ℕ) [Fact (2 ≤ n)], n ≠ 3 → Binary.Centerless ((· * ·) : alternatingGroup (Fin n) → alternatingGroup (Fin n) → alternatingGroup (Fin n)) :=
   Groups.alternating_centerless
+
+private instance : Fact (2 ≤ 2) := ⟨le_refl 2⟩
+
+theorem simple :
+    ¬ ∀ (n : ℕ) [Fact (2 ≤ n)], Binary.Simple ((· * ·) : alternatingGroup (Fin n) → alternatingGroup (Fin n) → alternatingGroup (Fin n)) :=
+  fun h => by
+  have all : ∀ x : Equiv.Perm (Fin 2), Equiv.Perm.sign x = 1 → x = 1 := by decide
+  have : Subsingleton (alternatingGroup (Fin 2)) := ⟨fun a b => Subtype.ext ((all _ (Equiv.Perm.mem_alternatingGroup.mp a.2)).trans (all _ (Equiv.Perm.mem_alternatingGroup.mp b.2)).symm)⟩
+  exact Towers.not_simple_one (h 2)
+
+private instance : Fact (2 ≤ 5) := ⟨by decide⟩
+
+theorem solvable :
+    ¬ ∀ (n : ℕ) [Fact (2 ≤ n)], Binary.Solvable ((· * ·) : alternatingGroup (Fin n) → alternatingGroup (Fin n) → alternatingGroup (Fin n)) :=
+  fun h => Towers.not_solvable Towers.not_solvable_alternating (h 5)
 
 end binary.alternating.op

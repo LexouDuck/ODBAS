@@ -1,7 +1,11 @@
 import Mathlib.Algebra.Group.TypeTags.Basic
+import Mathlib.Data.ZMod.Basic
 import Mathlib.GroupTheory.FreeGroup.Reduce
+import Mathlib.GroupTheory.Perm.Closure
+import Mathlib.GroupTheory.Perm.Fin
 import Odbas.Groups
 import Odbas.Torsion
+import Odbas.Towers
 
 /-! (F₂, ·) -/
 
@@ -172,5 +176,21 @@ theorem centerless :
 theorem torsion_free :
     Binary.TorsionFree ((· * ·) : FreeGroup Bool → FreeGroup Bool → FreeGroup Bool) :=
   Torsion.free_group
+
+theorem simple : ¬ Binary.Simple ((· * ·) : FreeGroup Bool → FreeGroup Bool → FreeGroup Bool) :=
+  Towers.not_simple_hom (FreeGroup.lift fun _ : Bool => (Multiplicative.ofAdd (1 : ZMod 2)))
+  (a := .of true * .of true) (b := .of true) (by simp; decide) (by decide) (by simp)
+
+theorem solvable : ¬ Binary.Solvable ((· * ·) : FreeGroup Bool → FreeGroup Bool → FreeGroup Bool) :=
+  Towers.not_solvable fun h => by
+  -- it gives all the permutations of 5 elements, from two of them
+  have s : Function.Surjective (FreeGroup.lift fun b : Bool => if b then finRotate 5 else Equiv.swap 0 1) := by
+    rw [← MonoidHom.range_eq_top, FreeGroup.range_lift_eq_closure, eq_top_iff]
+    rw [← Equiv.Perm.closure_cycle_adjacent_swap (σ := finRotate 5) (isCycle_finRotate_of_le (by decide)) (support_finRotate_of_le (by decide)) 0]
+    refine Subgroup.closure_mono ?_
+    rintro _ (rfl | rfl)
+    · exact ⟨true, rfl⟩
+    · exact ⟨false, by decide⟩
+  exact Towers.not_solvable_symmetric (solvable_of_surjective s)
 
 end binary.free_group.op

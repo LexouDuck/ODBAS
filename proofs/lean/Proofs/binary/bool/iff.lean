@@ -1,4 +1,5 @@
 import Odbas
+import Odbas.Towers
 
 /-! (𝔹, ⇔) -/
 
@@ -48,5 +49,11 @@ theorem central : ¬ Central Odbas.Bool.iff := by decide
 theorem regular : Regular Odbas.Bool.iff := by decide
 theorem uniquely_regular : UniquelyRegular Odbas.Bool.iff := by decide
 theorem moufang : Moufang Odbas.Bool.iff := by decide
+
+theorem simple : Binary.Simple Odbas.Bool.iff :=
+  ⟨by decide, true, by decide, ⟨false, by decide⟩, fun N ⟨o, m, _, _⟩ => by
+    by_cases h : N false
+    · exact .inr fun a => by cases a; exacts [h, o]
+    · exact .inl fun a k => by cases a; exacts [(h k).elim, rfl]⟩
 
 end binary.bool.iff

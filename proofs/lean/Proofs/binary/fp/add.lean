@@ -1,6 +1,8 @@
 import Mathlib.Algebra.Field.ZMod
+import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Odbas.Finite
 import Odbas.Generic
+import Odbas.Towers
 
 /-! (𝔽ₚ, +) -/
 
@@ -49,5 +51,10 @@ theorem left_autodistributive :
   Generic.add_not_leftAutodistributive one_ne_zero
 
 theorem periodic : Binary.Periodic ((· + ·) : ZMod p → ZMod p → ZMod p) := Finite.add_periodic
+
+theorem simple : ∀ (p : ℕ) [Fact p.Prime], Binary.Simple ((· + ·) : ZMod p → ZMod p → ZMod p) :=
+  fun p _ =>
+  have : IsSimpleGroup (Multiplicative (ZMod p)) := isSimpleGroup_of_prime_card (p := p) (by simp)
+  Towers.simple (G := Multiplicative (ZMod p))
 
 end binary.fp.add

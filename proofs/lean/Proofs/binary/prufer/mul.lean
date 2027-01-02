@@ -1,6 +1,8 @@
+import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Tactic.NormNum.Prime
 import Odbas.Groups
 import Odbas.Prufer
+import Odbas.Towers
 
 /-! (ℤ(p^∞), ×) -/
 
@@ -138,5 +140,20 @@ theorem periodic :
 theorem centerless :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Binary.Centerless ((· * ·) : Odbas.Prufer p → Odbas.Prufer p → Odbas.Prufer p) :=
   fun h => Binary.not_centerless Groups.neutral (mul_comm i) (Groups.ne_one ii) (h 2)
+
+theorem simple :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Binary.Simple ((· * ·) : Odbas.Prufer p → Odbas.Prufer p → Odbas.Prufer p) :=
+  fun p _ => by
+  have root (k : ℕ) : ∃ z : Prufer p, z ^ p ^ k = 1 ∧ ∀ l, l < k → z ^ p ^ l ≠ 1 := by
+    have h := Complex.isPrimitiveRoot_exp (p ^ k) (pow_ne_zero k (Fact.out (p := p.Prime)).ne_zero)
+    have h := h.isUnit_unit (pow_ne_zero k (Fact.out (p := p.Prime)).ne_zero)
+    refine ⟨⟨_, k, h.pow_eq_one⟩, Subtype.ext h.pow_eq_one, fun l m e => ?_⟩
+    have := h.dvd_of_pow_eq_one _ (congrArg Subtype.val e)
+    exact absurd ((Nat.pow_dvd_pow_iff_le_right (Fact.out (p := p.Prime)).one_lt).mp this) (not_le.mpr m)
+  obtain ⟨a, h, k⟩ := root 1
+  obtain ⟨b, _, m⟩ := root 2
+  rw [pow_one] at h
+  have m := m 1 one_lt_two; rw [pow_one] at m
+  exact Towers.not_simple_pow p h (fun e => k 0 zero_lt_one (by rw [e, one_pow])) m
 
 end binary.prufer.mul

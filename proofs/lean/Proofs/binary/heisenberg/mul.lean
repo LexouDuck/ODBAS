@@ -1,7 +1,9 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Groups
 import Odbas.Heisenberg
 import Odbas.Torsion
+import Odbas.Towers
 
 /-! (H₃(ℝ), ×) -/
 
@@ -159,5 +161,14 @@ theorem centerless :
 theorem torsion_free :
     Binary.TorsionFree ((· * ·) : Odbas.Heisenberg → Odbas.Heisenberg → Odbas.Heisenberg) :=
   Torsion.heisenberg
+
+theorem simple : ¬ Binary.Simple ((· * ·) : Odbas.Heisenberg → Odbas.Heisenberg → Odbas.Heisenberg) :=
+  Towers.not_simple_center (z := (⟨0, 0, 1⟩ : Heisenberg)) (fun a => by ext <;> simp [add_comm])
+  (fun h => one_ne_zero (congrArg Heisenberg.z h)) commutative
+
+theorem nilpotent :
+    Binary.Nilpotent ((· * ·) : Odbas.Heisenberg → Odbas.Heisenberg → Odbas.Heisenberg) :=
+  ⟨Towers.group, 1, Groups.neutral, 2, fun a b => ⟨⟨0, 0, a.x * b.y - b.x * a.y⟩, fun d => ⟨1, rfl, by ext <;> simp [add_comm]⟩,
+    by ext <;> simp [add_comm] <;> ring⟩⟩
 
 end binary.heisenberg.mul

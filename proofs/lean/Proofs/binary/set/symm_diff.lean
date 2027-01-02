@@ -1,4 +1,5 @@
 import Odbas.SetOperations
+import Odbas.Towers
 
 /-! (Set, ▵) -/
 
@@ -159,5 +160,31 @@ theorem central :
     ¬ Binary.Central (fun a b => (a \ b) ∪ (b \ a) : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
   fun h => by
   simpa using h (of false false false) (of false false false) (of true false false)
+
+private theorem same {a b : ZFSet.{0}} (e : (a \ b) ∪ (b \ a) = ∅) : a = b := ZFSet.ext fun x => by
+  have := ZFSet.ext_iff.mp e x
+  simp only [ZFSet.mem_union, ZFSet.mem_sdiff, ZFSet.notMem_empty, iff_false] at this
+  tauto
+
+private theorem one_ne : ({∅} : ZFSet.{0}) ≠ ∅ := fun h => by
+  have : (∅ : ZFSet.{0}) ∈ ({∅} : ZFSet.{0}) := ZFSet.mem_singleton.mpr rfl
+  rw [h] at this; exact ZFSet.notMem_empty ∅ this
+
+theorem simple : ¬ Binary.Simple (fun a b => (a \ b) ∪ (b \ a) : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  Towers.not_simple_of (e := (∅ : ZFSet.{0})) (a := {∅}) (b := {{∅}}) (N := fun s => s ⊆ {∅})
+  (fun a => ⟨by ext; simp, by ext; simp⟩)
+  ⟨fun x h => absurd h (ZFSet.notMem_empty x), fun a b h k x m => by
+      simp only [ZFSet.mem_union, ZFSet.mem_sdiff] at m
+      exact m.elim (fun m => h m.1) fun m => k m.1,
+    fun a b e k => by rwa [← same e], fun a b n e k => by
+      obtain rfl := same e
+      intro x m
+      refine k ?_
+      simp only [ZFSet.mem_union, ZFSet.mem_sdiff] at m
+      tauto⟩
+  (fun _ h => h) one_ne
+  (fun h => by
+    have k : ({∅} : ZFSet.{0}) ∈ ({∅} : ZFSet.{0}) := h (show ({∅} : ZFSet.{0}) ∈ ({{∅}} : ZFSet.{0}) from ZFSet.mem_singleton.mpr rfl)
+    exact one_ne (ZFSet.mem_singleton.mp k))
 
 end binary.set.symm_diff

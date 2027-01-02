@@ -1,5 +1,8 @@
+import Mathlib.Data.Set.Basic
+import Mathlib.Order.SymmDiff
 import Mathlib.Tactic.Tauto
 import Odbas.Subsets
+import Odbas.Towers
 
 /-! (𝒫(X), ▵) -/
 
@@ -128,5 +131,15 @@ theorem jordan_identity : Binary.JordanIdentity (symmDiff : Set X → Set X → 
 
 theorem central : ¬ ∀ (X : Type), Binary.Central (symmDiff : Set X → Set X → Set X) :=
   fun h => absurd (h Bool) (by subsets)
+
+theorem simple : ¬ ∀ (X : Type), Binary.Simple (symmDiff : Set X → Set X → Set X) :=
+  fun h => Towers.not_simple_of (e := (∅ : Set Bool)) (a := Set.univ) (b := {true}) (N := fun s => s = ∅ ∨ s = Set.univ)
+  (fun a => ⟨by ext; simp [symmDiff], by ext; simp [symmDiff]⟩)
+  ⟨.inl rfl, by rintro a b (rfl | rfl) (rfl | rfl) <;> simp [symmDiff], fun a b e k => by rwa [← symmDiff_eq_bot.mp e],
+    fun a b n e k => by obtain rfl := symmDiff_eq_bot.mp e; rwa [symmDiff_comm a, symmDiff_symmDiff_cancel_right]⟩
+  (.inr rfl) Set.univ_nonempty.ne_empty (by
+    rintro (h | h)
+    · exact (Set.singleton_nonempty true).ne_empty h
+    · exact absurd (Set.mem_univ false) (h ▸ by simp)) (h Bool)
 
 end binary.powerset.symm_diff

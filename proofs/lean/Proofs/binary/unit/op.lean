@@ -1,4 +1,5 @@
 import Odbas
+import Odbas.Towers
 
 /-! ({∗}, ·) -/
 
@@ -56,5 +57,8 @@ theorem functionally_complete : Binary.FunctionallyComplete Odbas.Unit.op :=
   fun _ f => by
     have : f = fun x => x 0 := funext fun _ => rfl
     rw [this]; exact .variable 0
+
+theorem simple : ¬ Binary.Simple Odbas.Unit.op :=
+  Towers.not_simple_one
 
 end binary.unit.op
