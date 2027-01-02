@@ -80,6 +80,44 @@ function RowFilter({ name, answer, go }: { name: string; answer?: Answer; go: (b
 }
 const Funnel = () => <svg className="funnel" viewBox="0 0 16 16" aria-hidden><path d="M2.5 3.5h11L9.5 8.5v4l-3-1.5v-2.5z" /></svg>;
 
+/** Also at the start of a row: keeps it under the head of the table, whatever the text filter says. */
+function Pin({ name, pinned, go }: { name: string; pinned: boolean; go: () => void }) {
+	const says = pinned ? `Unpin “${name}”` : `Pin “${name}”: it stays in view, at the top of the table`;
+	return (
+		<button type="button" className="row-pin" aria-pressed={pinned} aria-label={says} title={says} onClick={go}>
+			<svg viewBox="0 0 16 16" aria-hidden><path d="M5.5 2.5h5M6.5 2.5v4L4 9.5h8L9.5 6.5v-4M8 9.5v4.5" /></svg>
+		</button>
+	);
+}
+
+/** Which rows a text asks for: those with all its words, in their name or in one of their other names. With
+ *  commas, there are several such texts: "left, commut" has the rows about the left and about commuting. */
+function wording(text: string): (r: Row) => boolean {
+	const simple = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’-]/g, "");
+	const asked = text.split(",").map((part) => simple(part).split(/\s+/).filter(Boolean)).filter((words) => words.length);
+	if (!asked.length) return () => true;
+	return (r) => {
+		const names = `${simple(r.name)} ${simple(r.slug)} ${simple(r.aliases ?? "")}`;
+		return asked.some((words) => words.every((word) => names.includes(word)));
+	};
+}
+
+/** What is typed shows at once. The table follows when the typing stops for a moment, as it takes longer. */
+function RowSearch({ text, go }: { text: string; go: (text: string) => void }) {
+	const [typed, setTyped] = useState(text);
+	const sent = useRef(text);
+	useEffect(() => {
+		// the address changed from elsewhere, as with "Show all"
+		if (text !== sent.current) { sent.current = text; setTyped(text); }
+	}, [text]);
+	useEffect(() => {
+		if (typed === sent.current) return;
+		const timer = setTimeout(() => { sent.current = typed; go(typed); }, 150);
+		return () => clearTimeout(timer);
+	}, [typed]);
+	return <input type="search" placeholder="Filter the rows" aria-label="Filter the rows by the names of the properties" title="Keeps the properties with these words in one of their names, and those that are pinned. With commas, the ones with any of several texts: “left, commut”" value={typed} onChange={(event) => setTyped(event.target.value)} />;
+}
+
 // The usual height of a row and the least width of a column, in pixels.
 const ROW = 26, COLUMN = 28;
 
@@ -143,13 +181,17 @@ interface Filters {
 	operations?: string | null;
 	/** Slugs of properties, each with the answer that is asked for: "associative.holds,commutative.fails". */
 	answers?: string | null;
+	/** Words that the names of the properties must have. */
+	text?: string | null;
+	/** Slugs of the properties that are shown in any case. */
+	pins?: string | null;
 }
 
 export function TablePage(props: { kind: Kind } & Filters) {
 	return <main className="full"><Table {...props} /></main>;
 }
 
-function Table({ kind, structures: ofStructures, operations: ofOperations, answers: ofProperties }: { kind: Kind } & Filters) {
+function Table({ kind, structures: ofStructures, operations: ofOperations, answers: ofProperties, text: ofText, pins: ofPins }: { kind: Kind } & Filters) {
 	// partial magma holds of everything, so an algebra with a single known property has none
 	const columns = useQuery<Column>(`
 		SELECT a.id, a.slug, s.slug AS structure, s.symbol AS structure_symbol, s.name AS structure_name,
@@ -188,11 +230,12 @@ function Table({ kind, structures: ofStructures, operations: ofOperations, answe
 	};
 	// Only written for the cell under the pointer: for all of them, it would take longer than the rest
 	// of the table.
-	const explain = (event: PointerEvent, shown: Column[], rows: Row[]) => {
+	const explain = (event: PointerEvent, shown: Column[], lists: Row[][]) => {
 		const link = (event.target as Element).closest<HTMLAnchorElement>("tbody td a");
 		if (!link || link.title) return;
 		const cell = link.closest("td")!;
-		const c = shown[cell.cellIndex - 1], r = rows[(cell.parentElement as HTMLTableRowElement).sectionRowIndex];
+		const row = cell.parentElement as HTMLTableRowElement;
+		const c = shown[cell.cellIndex - 1], r = lists[row.closest("tbody")!.className === "pinned" ? 0 : 1][row.sectionRowIndex];
 		const { status, detail } = lookup.get(c.id * 10000 + r.id)!;
 		const formula = spoken(r, { kind, structure: c.structure_symbol, operations: c.signs.split(" ") });
 		link.title = `${plain(`(${c.structure_symbol}, ${c.signs})`)} ${r.name}: ${STATUS[status].name}${detail ? `, ${plain(detail)}` : ""}${formula ? `\n${formula}` : ""}`;
@@ -208,10 +251,12 @@ function Table({ kind, structures: ofStructures, operations: ofOperations, answe
 		structures: listed(ofStructures),
 		operations: listed(ofOperations),
 		answers: new Map([...listed(ofProperties)].map((x) => x.split(".") as [string, Answer]).filter(([slug, answer]) => ids.has(slug) && ANSWERS.includes(answer))),
+		text: ofText ?? "",
+		pins: new Set([...listed(ofPins)].filter((slug) => ids.has(slug))),
 	};
 	const address = (next: Partial<typeof chosen>): [string, Record<string, string>] => {
-		const { structures, operations, answers } = { ...chosen, ...next };
-		return [`table/${kind}`, { on: [...structures].join(), op: [...operations].join(), with: [...answers].map((x) => x.join(".")).join() }];
+		const { structures, operations, answers, text, pins } = { ...chosen, ...next };
+		return [`table/${kind}`, { on: [...structures].join(), op: [...operations].join(), with: [...answers].map((x) => x.join(".")).join(), rows: text, pin: [...pins].join() }];
 	};
 	const link = (next: Partial<typeof chosen>) => href(...address(next));
 	const answerOf = (c: Column, property: string): Answer => lookup.get(c.id * 10000 + ids.get(property)!)?.status ?? "none";
@@ -234,8 +279,13 @@ function Table({ kind, structures: ofStructures, operations: ofOperations, answe
 	const groups = structures.map((s) => ({ ...s, size: shown.filter((c) => c.structure === s.slug).length })).filter((g) => g.size);
 	// all of them stay in place when one of them is used as a filter
 	const usedRows = rows.filter((r) => filtered || before.some((c) => lookup.has(c.id * 10000 + r.id)));
+	// a row that filters the columns cannot be out of sight
+	const named = wording(chosen.text);
+	const pinned = usedRows.filter((r) => chosen.pins.has(r.slug));
+	const unpinned = usedRows.filter((r) => !chosen.pins.has(r.slug) && (named(r) || chosen.answers.has(r.slug)));
+	const hidden = usedRows.length - pinned.length - unpinned.length;
 	// "group", "monoid"… close the list: a line sets them apart from the properties they are made of
-	const firstNamed = usedRows.findLastIndex((r) => !r.composite) + 1;
+	const firstNamed = unpinned.findLastIndex((r) => !r.composite) + 1;
 	const next = (property: string, back: boolean) => {
 		const found = new Set(before.filter((c) => answersWell(c, property)).map((c) => answerOf(c, property)));
 		const steps = [undefined, ...ANSWERS.filter((a) => found.has(a))];
@@ -244,7 +294,21 @@ function Table({ kind, structures: ofStructures, operations: ofOperations, answe
 		if (step) answers.set(property, step); else answers.delete(property);
 		replace(...address({ answers }));
 	};
+	const pin = (property: string) => {
+		const pins = new Set(chosen.pins);
+		if (!pins.delete(property)) pins.add(property);
+		replace(...address({ pins }));
+	};
 	const starts = new Set(groups.map((g) => shown.find((c) => c.structure === g.slug)!.id));
+
+	const line = (r: Row, i: number, first = false) => (
+		<Line key={r.id} index={i} className={first ? "first-named" : ""} width={shown.length}
+			head={<><Pin name={r.name} pinned={chosen.pins.has(r.slug)} go={() => pin(r.slug)} /><RowFilter name={r.name} answer={chosen.answers.get(r.slug)} go={(back) => next(r.slug, back)} /><PropertyLink kind={kind} slug={r.slug} name={r.name} title={spoken(r)} /> <Aliases names={r.aliases} /></>}
+			cells={() => shown.slice(0, reach).map((c) => {
+				const cell = lookup.get(c.id * 10000 + r.id);
+				return <td key={c.id} className={starts.has(c.id) ? "start" : ""}>{cell && <a href={algebraHref(c.slug, r.slug)}><Mark {...cell} /></a>}</td>;
+			})} />
+	);
 
 	return (
 		<>
@@ -257,12 +321,14 @@ function Table({ kind, structures: ofStructures, operations: ofOperations, answe
 			{shown.length === 0 && <p>Nothing goes with all these filters. <a href={href(`table/${kind}`)}>Show all</a></p>}
 			<div className="matrix" ref={matrix} onScroll={extend} tabIndex={0} role="region" aria-label="Properties by algebra">
 				<style ref={column} />
-				<table onPointerOver={(event) => { highlight(event); explain(event, shown, usedRows); }} onPointerLeave={highlight}>
+				<table onPointerOver={(event) => { highlight(event); explain(event, shown, [pinned, unpinned]); }} onPointerLeave={highlight}>
 					<thead>
 						<tr>
 							<th rowSpan={2} className="corner">
+								<RowSearch key={kind} text={chosen.text} go={(text) => replace(...address({ text }))} />
+								{(chosen.answers.size > 0 || chosen.text) && <a href={link({ answers: new Map(), text: "" })} title="Clear the filters of the rows. The pins stay">Clear</a>}
 								{shown.length} {shown.length === 1 ? "column" : "columns"}
-								{chosen.answers.size > 0 && <a href={link({ answers: new Map() })}>Clear the filters of the rows</a>}
+								{hidden > 0 && <span className="rows">, {usedRows.length - hidden} of {usedRows.length} rows</span>}
 							</th>
 							{groups.map((g) => (
 								<th key={g.slug} colSpan={g.size} scope="colgroup" className="start">
@@ -278,15 +344,10 @@ function Table({ kind, structures: ofStructures, operations: ofOperations, answe
 							))}
 						</tr>
 					</thead>
+					{pinned.length > 0 && <tbody className="pinned">{pinned.map((r, i) => line(r, i))}</tbody>}
 					<tbody>
-						{usedRows.map((r, i) => (
-							<Line key={r.id} index={i} className={i === firstNamed && i > 0 ? "first-named" : ""} width={shown.length}
-								head={<><RowFilter name={r.name} answer={chosen.answers.get(r.slug)} go={(back) => next(r.slug, back)} /><PropertyLink kind={kind} slug={r.slug} name={r.name} title={spoken(r)} /> <Aliases names={r.aliases} /></>}
-								cells={() => shown.slice(0, reach).map((c) => {
-									const cell = lookup.get(c.id * 10000 + r.id);
-									return <td key={c.id} className={starts.has(c.id) ? "start" : ""}>{cell && <a href={algebraHref(c.slug, r.slug)}><Mark {...cell} /></a>}</td>;
-								})} />
-						))}
+						{unpinned.map((r, i) => line(r, i, i === firstNamed && i > 0))}
+						{hidden > 0 && unpinned.length + pinned.length === 0 && <tr><th scope="row" className="none">No property is called that</th><td colSpan={shown.length} /></tr>}
 					</tbody>
 				</table>
 			</div>
