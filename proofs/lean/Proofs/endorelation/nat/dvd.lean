@@ -92,4 +92,7 @@ theorem dedekind_complete : Endorelation.DedekindComplete ((· ∣ ·) : Nat →
 theorem rigid : ¬ Endorelation.Rigid ((· ∣ ·) : Nat → Nat → Prop) :=
   RelationMoves.nat_dvd.not_rigid
 
+theorem has_joins : Endorelation.HasJoins ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun a b => ⟨Nat.lcm a b, Nat.dvd_lcm_left _ _, Nat.dvd_lcm_right _ _, fun _ => Nat.lcm_dvd⟩
+
 end endorelation.nat.dvd

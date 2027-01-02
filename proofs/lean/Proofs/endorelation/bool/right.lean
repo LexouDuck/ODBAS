@@ -64,4 +64,7 @@ theorem rigid : Endorelation.Rigid (Odbas.rel Odbas.Bool.right) :=
 theorem circular : ¬ Endorelation.Circular (Odbas.rel Odbas.Bool.right) :=
   by decide
 
+theorem has_joins : Endorelation.HasJoins (Odbas.rel Odbas.Bool.right) :=
+  by decide
+
 end endorelation.bool.right

@@ -180,4 +180,7 @@ theorem dedekind_complete :
 theorem rigid : ¬ ∀ (X : Type), Endorelation.Rigid ((· ⊆ ·) : Set X → Set X → Prop) :=
   fun h => RelationMoves.parts.not_rigid (h Bool)
 
+theorem has_joins : ∀ (X : Type), Endorelation.HasJoins ((· ⊆ ·) : Set X → Set X → Prop) :=
+  fun X a b => ⟨a ⊔ b, le_sup_left, le_sup_right, fun _ => sup_le⟩
+
 end endorelation.powerset.subset

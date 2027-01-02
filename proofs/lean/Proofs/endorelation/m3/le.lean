@@ -61,4 +61,7 @@ theorem dedekind_complete : Endorelation.DedekindComplete (Odbas.rel Odbas.Diamo
 theorem rigid : ¬ Endorelation.Rigid (Odbas.rel Odbas.Diamond.le) :=
   (RelationMoves.twice (fun | .a => .b | .b => .a | x => x) (fun a => by cases a <;> rfl) (fun a b => by cases a <;> cases b <;> decide) .a (by decide)).not_rigid
 
+theorem has_joins : Endorelation.HasJoins (Odbas.rel Odbas.Diamond.le) :=
+  by decide
+
 end endorelation.m3.le

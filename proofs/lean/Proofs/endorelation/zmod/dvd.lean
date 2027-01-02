@@ -202,4 +202,7 @@ theorem dedekind_complete :
 theorem rigid : ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Rigid ((· ∣ ·) : ZMod n → ZMod n → Prop) :=
   fun h => (RelationMoves.dvd_opposite (A := ZMod 3) (a := 1) (by decide)).not_rigid (h 3)
 
+theorem has_joins : ∀ (n : ℕ) [NeZero n], Endorelation.HasJoins ((· ∣ ·) : ZMod n → ZMod n → Prop) :=
+  fun n _ => RelationMoves.joins
+
 end endorelation.zmod.dvd

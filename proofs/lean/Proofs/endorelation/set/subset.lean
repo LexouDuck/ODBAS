@@ -154,4 +154,7 @@ theorem dedekind_complete : Endorelation.DedekindComplete ((· ⊆ ·) : ZFSet.{
 theorem rigid : ¬ Endorelation.Rigid ((· ⊆ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
   RelationMoves.sets.not_rigid
 
+theorem has_joins : Endorelation.HasJoins ((· ⊆ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun a b => ⟨a ∪ b, fun _ h => ZFSet.mem_union.mpr (.inl h), fun _ h => ZFSet.mem_union.mpr (.inr h), fun _ p q x h => (ZFSet.mem_union.mp h).elim (p ·) (q ·)⟩
+
 end endorelation.set.subset

@@ -58,6 +58,9 @@ theorem locally_finite : Endorelation.LocallyFinite (Odbas.rel Odbas.Pentagon.le
 theorem dedekind_complete : Endorelation.DedekindComplete (Odbas.rel Odbas.Pentagon.le) :=
   Listed.dedekind_complete [.«0», .a, .b, .c, .«1»] (fun x => by cases x <;> decide) (by decide)
 
+theorem has_joins : Endorelation.HasJoins (Odbas.rel Odbas.Pentagon.le) :=
+  by decide
+
 theorem rigid : Endorelation.Rigid (Odbas.rel Odbas.Pentagon.le) :=
   fun f g ⟨_, _, r⟩ => by
   have middle (a b c : Pentagon) (_ : rel Pentagon.le a b) (_ : ¬ rel Pentagon.le b a) (_ : ¬ rel Pentagon.le a c) (_ : ¬ rel Pentagon.le c a)

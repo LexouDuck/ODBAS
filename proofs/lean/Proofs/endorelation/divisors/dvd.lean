@@ -104,6 +104,10 @@ theorem dedekind_complete :
   fun n _ => Complete.of_sup Divisors.lcm (fun a => Nat.dvd_refl a.1) (fun _ _ _ => Nat.dvd_trans)
     (fun a b => Nat.dvd_lcm_left a.1 b.1) (fun a b => Nat.dvd_lcm_right a.1 b.1) fun _ _ _ => Nat.lcm_dvd
 
+theorem has_joins :
+    ∀ (n : ℕ) [NeZero n], Endorelation.HasJoins (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun n _ a b => ⟨Divisors.lcm a b, Nat.dvd_lcm_left _ _, Nat.dvd_lcm_right _ _, fun _ => Nat.lcm_dvd⟩
+
 theorem rigid :
     ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Rigid (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
   fun h => (RelationMoves.twice (R := (Divisors.Dvd : Divisors 6 → Divisors 6 → Prop))

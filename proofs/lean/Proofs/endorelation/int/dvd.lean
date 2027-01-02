@@ -88,4 +88,7 @@ theorem dedekind_complete : Endorelation.DedekindComplete ((· ∣ ·) : Int →
 theorem rigid : ¬ Endorelation.Rigid ((· ∣ ·) : Int → Int → Prop) :=
   (RelationMoves.dvd_opposite (A := Int) (a := 1) (by norm_num)).not_rigid
 
+theorem has_joins : Endorelation.HasJoins ((· ∣ ·) : Int → Int → Prop) :=
+  RelationMoves.joins
+
 end endorelation.int.dvd
