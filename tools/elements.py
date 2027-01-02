@@ -81,11 +81,17 @@ NAMES = {
 	"true": "T", "false": "F", "()": "∗", "[]": "ε", "Set.univ": "X",
 	"Odbas.Table.unit": "no column, one row", "Odbas.Table.blank ∅": "no column, no row"}
 ENDS = {
-	"interval-01": {"⊥": "0", "⊤": "1"}, "divisors": {"⊥": "1", "⊤": "n"}, "partition": {"⊥": "{{x} | x ∈ X}", "⊤": "{X}"}}
+	"interval-01": {"⊥": "0", "⊤": "1"}, "divisors": {"⊥": "1", "⊤": "n"}, "partition": {"⊥": "{{x} | x ∈ X}", "⊤": "{X}"},
+	"finite-cofinite": {"⊥": "∅", "⊤": "ℕ"}, "open-sets": {"⊥": "∅", "⊤": "ℝ"},
+	"bits": {"⊥": "0…0", "⊤": "1…1", "Odbas.Bits.all false": "0…0", "Odbas.Bits.all true": "1…1"}}
+# Those where ⊔ and ⊓ are ∪ and ∩.
+SETS = ("finite-cofinite", "open-sets")
 
 
-def ordinary(catalogue: Catalogue, algebra: str, text: str) -> str:
-	"""`b + -a` is written b − a."""
+def ordinary(catalogue: Catalogue, algebra: str, text: str) -> str | None:
+	"""`b + -a` is written b − a. Nothing, for what does not say more than the definition does."""
+	if "List.foldr" in text:
+		return None
 	kind, structure, operation = algebra.split("/")
 	symbol = catalogue.operations.get(f"{kind}/{operation}", {}).get("symbol")  # a pair has two
 	entry = catalogue.structures[structure]
@@ -98,9 +104,12 @@ def ordinary(catalogue: Catalogue, algebra: str, text: str) -> str:
 	text = re.sub(r"^(\S+)\.add (\S+)$", r"\1 + \2", text)
 	text = re.sub(r"^(\w)\.neg$", r"-\1", text)
 	text = re.sub(r"(?<!\w)\((-?\w)\)", r"\1", text)
+	text = re.sub(r"^(\w)\.not$", r"¬\1", text)
 	# the operation itself, which does not depend on the order
-	if re.fullmatch(r"symmDiff \w \w|\w\.xor \w|(\w) \\ (\w) ∪ \2 \\ \1", text):
+	if re.fullmatch(r"symmDiff \w \w|\w\.xor \w|Odbas\.Bits\.each \S+ \w \w|(\w) \\ (\w) ∪ \2 \\ \1", text):
 		return f"a {symbol} b"
+	if structure in SETS:
+		text = text.replace("⊔", "∪").replace("⊓", "∩")
 	text = re.sub(r"^(\w)\.(gcd|lcm) (\w)$", r"\2(\1, \3)", text).replace("⊔", "∨").replace("⊓", "∧")
 	text = re.sub(r"^\((\w+ [-+] \w+)\)$", r"\1", text)
 	text = re.sub(r"\b2 \* (\w)\b", r"2\1", text)

@@ -288,7 +288,8 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 				found["verdict"] = NEAR_MISSES[sort]
 				# 0 among the numbers from 0 to 1 is ⟨0, …⟩, with a proof that it is one of them
 				exception = re.sub(r"^⟨(.+?), .*⟩$", r"\1", found["exception"] or "")
-				found["detail"] = f"except {NAMES.get(exception, exception)}" if sort == "except" else "not unique" if sort == "not-unique" else None
+				ends = elements.ENDS.get(found["algebra"].split("/")[1], {})
+				found["detail"] = f"except {NAMES.get(exception) or ends.get(exception, exception)}" if sort == "except" else "not unique" if sort == "not-unique" else None
 			proofs.append(found)
 		found["theorems"] = libraries.theorems(found)
 	return {"proofs": proofs, "rules": proved_rules, "definitions": operations,

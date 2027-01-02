@@ -236,6 +236,8 @@ class Elements(unittest.TestCase):
 			("binary/trit/min", "Odbas.Trit.«2»", "2"),
 			("binary/set/symm-diff", "b \\ a ∪ a \\ b", "a ▵ b"),
 			("binary/bool/and", "true", "T"),
+			("binary/bits/xor", "Odbas.Bits.each xor b a", "a ⊻ b"),
+			("endorelation/open-sets/subset", "a ⊔ b", "a ∪ b"),
 		):
 			self.assertEqual(elements.ordinary(c, algebra, lean), said)
 

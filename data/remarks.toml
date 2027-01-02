@@ -1273,6 +1273,9 @@ divisible = "b − a₀ − … − aₙ"
 inversible = "a"
 divisible = "a₀ ⊻ … ⊻ aₙ ⊻ b"
 
+["nary/bits/xor"]
+divisible = "a₀ ⊻ … ⊻ aₙ ⊻ b"
+
 ["nary/zmod/gcd"]
 absorbant = "1"
 
