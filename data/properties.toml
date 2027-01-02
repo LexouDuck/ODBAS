@@ -47,8 +47,8 @@ definition = "(a ○ a)"
 wikipedia = "Reflexive relation"
 
 [endorelation.anti-reflexive]
-name = "anti-reflexive"
-aliases = ["irreflexive", "strict"]
+name = "irreflexive"
+aliases = ["anti-reflexive", "strict"]
 description = "No element is related to itself, as with ≠ or <. This says more than “not reflexive”, for which one such element is enough."
 definition = "¬(a ○ a)"
 
@@ -59,7 +59,7 @@ definition = "(a ○ b) ⇒ (a = b)"
 
 [endorelation.anti-coreflexive]
 name = "anti-coreflexive"
-description = "Related elements are always different. It says the same as anti-reflexive, in other words."
+description = "Related elements are always different. It says the same as irreflexive, in other words."
 definition = "(a ○ b) ⇒ (a ≠ b)"
 
 [endorelation.quasi-reflexive]
@@ -100,7 +100,7 @@ wikipedia = "Antisymmetric relation"
 
 [endorelation.anti-asymmetric]
 name = "anti-asymmetric"
-description = "The relation goes both ways only between different elements. It says the same as anti-reflexive: take a = b."
+description = "The relation goes both ways only between different elements. It says the same as irreflexive: take a = b."
 definition = "(a ○ b) ∧ (b ○ a) ⇒ (a ≠ b)"
 
 [endorelation.transitive]
@@ -286,15 +286,15 @@ variables = "a, b"
 wikipedia = "Locally finite poset"
 
 [endorelation.complete]
-name = "complete"
-aliases = ["connected", "pseudo-antisymmetry"]
+name = "connected"
+aliases = ["complete", "pseudo-antisymmetry"]
 description = "Any two different elements are related, in one direction or the other."
 definition = "(a ≠ b) ⇒ (a ○ b) ∨ (b ○ a)"
 note = "Also written ¬((a ○ b) ∨ (b ○ a)) ⇒ a = b: two elements that are not related, either way, are the same."
 
 [endorelation.comparable]
-name = "comparable"
-aliases = ["strongly connected"]
+name = "strongly connected"
+aliases = ["comparable"]
 description = "Any two elements are related, in one direction or the other. In particular, each is related to itself."
 definition = "(a ○ b) ∨ (b ○ a)"
 
@@ -398,7 +398,7 @@ wikipedia = "Tolerance relation"
 [endorelation.apartness]
 name = "apartness relation"
 description = "A way to say that two elements are different. If a and c are apart, then any b is apart from a or from c."
-definition = "anti-reflexive ∧ symmetric ∧ cotransitive"
+definition = "irreflexive ∧ symmetric ∧ cotransitive"
 all_of = ["anti-reflexive", "symmetric", "cotransitive"]
 wikipedia = "Apartness relation"
 
@@ -433,15 +433,15 @@ wikipedia = "Weak ordering"
 name = "strict total order"
 aliases = ["strict linear order"]
 description = "An order without ties, where nothing comes before itself, such as < on numbers."
-definition = "irreflexive ∧ asymmetric ∧ transitive ∧ complete"
+definition = "irreflexive ∧ asymmetric ∧ transitive ∧ connected"
 all_of = ["strict-partial-order", "complete"]
 wikipedia = "Total order"
 
 [endorelation.weak-order]
-name = "weak order"
-aliases = ["total preorder"]
+name = "total preorder"
+aliases = ["weak order"]
 description = "A ranking with ties, where tied elements are related both ways."
-definition = "reflexive ∧ transitive ∧ comparable"
+definition = "reflexive ∧ transitive ∧ strongly connected"
 all_of = ["preorder", "comparable"]
 wikipedia = "Weak ordering"
 
@@ -449,7 +449,7 @@ wikipedia = "Weak ordering"
 name = "total order"
 aliases = ["linear order"]
 description = "An order where any two elements can be compared, such as ≤ on numbers: the elements form a line."
-definition = "reflexive ∧ anti-symmetric ∧ transitive ∧ comparable"
+definition = "reflexive ∧ anti-symmetric ∧ transitive ∧ strongly connected"
 all_of = ["partial-order", "comparable"]
 wikipedia = "Total order"
 
@@ -499,7 +499,7 @@ all_of = ["partial-order", "has-increasing-pair"]
 [endorelation.prewellordering]
 name = "prewellordering"
 description = "A well-order with ties."
-definition = "reflexive ∧ transitive ∧ comparable ∧ every subset has a least element"
+definition = "reflexive ∧ transitive ∧ strongly connected ∧ every subset has a least element"
 all_of = ["weak-order", "subsets-have-least"]
 note = "Was the same formula as weak order."
 wikipedia = "Prewellordering"
@@ -938,20 +938,20 @@ definition = "∃!(e ∈ S), ∀(a ∈ S), a ○ e = a"
 defined = true
 
 [binary.inversible]
-name = "inversible"
-aliases = ["has inverse", "invertible"]
+name = "invertible"
+aliases = ["has inverse", "inversible"]
 description = "Every element can be undone: some other brings it back to the neutral element, as −a does for + and 1/a for ×."
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e = a⁻¹ ○ a"
 only_when = ["associative", "left-cancellative", "right-cancellative"]
 where = { e = "the neutral element of ○" }
 requires = ["unital"]
-note = "The neutral element must be two-sided. The tables also called subtraction inversible, for which 0 is only neutral on the right: that is now weakly inversible."
+note = "The neutral element must be two-sided. The tables also called subtraction invertible, for which 0 is only neutral on the right: that is now weakly invertible."
 wikipedia = "Inverse element"
 defined = true
 
 [binary.left-inversible]
-name = "left-inversible"
-aliases = ["has left-inverse", "left-invertible"]
+name = "left-invertible"
+aliases = ["has left-inverse", "left-inversible"]
 description = "For every element, some other on its left brings it back to the neutral element."
 definition = "∃(a⁻¹ ∈ S), a⁻¹ ○ a = e"
 only_when = ["right-cancellative"]
@@ -960,8 +960,8 @@ requires = ["unital"]
 defined = true
 
 [binary.right-inversible]
-name = "right-inversible"
-aliases = ["has right-inverse", "right-invertible"]
+name = "right-invertible"
+aliases = ["has right-inverse", "right-inversible"]
 description = "For every element, some other on its right brings it back to the neutral element."
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e"
 only_when = ["left-cancellative"]
@@ -970,9 +970,9 @@ requires = ["unital"]
 defined = true
 
 [binary.weakly-inversible]
-name = "weakly inversible"
-aliases = ["weakly invertible"]
-description = "As inversible, but the neutral element need only be neutral on one side. For subtraction, each number is its own inverse: a − a = 0, and a − 0 = a."
+name = "weakly invertible"
+aliases = ["weakly inversible"]
+description = "As invertible, but the neutral element need only be neutral on one side. For subtraction, each number is its own inverse: a − a = 0, and a − 0 = a."
 definition = "∃(a⁻¹ ∈ S), a ○ a⁻¹ = e = a⁻¹ ○ a"
 only_when = ["cancellative"]
 where = { e = "an element that is neutral on at least one side" }
@@ -1085,8 +1085,8 @@ requires = ["inversible"]
 defined = true
 
 [binary.absorbant]
-name = "absorbant"
-aliases = ["annihilant", "absorbing"]
+name = "absorbing"
+aliases = ["annihilant", "absorbant"]
 description = "There is an element that swallows all others, as 0 for ×."
 definition = "∃(z ∈ S), ∀(a ∈ S), a ○ z = z = z ○ a"
 only_when = ["always"]
@@ -1094,16 +1094,16 @@ wikipedia = "Absorbing element"
 defined = true
 
 [binary.left-absorbant]
-name = "left-absorbant"
-aliases = ["left-annihilant", "left-absorbing"]
+name = "left-absorbing"
+aliases = ["left-annihilant", "left-absorbant"]
 description = "There is an element that swallows whatever is on its right."
 definition = "∃(z ∈ S), ∀(a ∈ S), z ○ a = z"
 only_when = ["right-absorbant"]
 defined = true
 
 [binary.right-absorbant]
-name = "right-absorbant"
-aliases = ["right-annihilant", "right-absorbing"]
+name = "right-absorbing"
+aliases = ["right-annihilant", "right-absorbant"]
 description = "There is an element that swallows whatever is on its left."
 definition = "∃(z ∈ S), ∀(a ∈ S), a ○ z = z"
 only_when = ["left-absorbant"]
@@ -1211,21 +1211,21 @@ wikipedia = "Null semigroup"
 defined = true
 
 [binary.autodistributive]
-name = "autodistributive"
-aliases = ["self-distributive"]
+name = "self-distributive"
+aliases = ["autodistributive"]
 description = "The operation distributes over itself, on both sides."
 definition = "(a ○ (b ○ c) = (a ○ b) ○ (a ○ c)) ∧ ((b ○ c) ○ a = (b ○ a) ○ (c ○ a))"
 all_of = ["left-autodistributive", "right-autodistributive"]
 
 [binary.left-autodistributive]
-name = "left-autodistributive"
-aliases = ["left-self-distributive"]
+name = "left-self-distributive"
+aliases = ["left-autodistributive"]
 description = "Combining with a, on the left, respects the operation itself. Quandles, which are used to tell knots apart, have this property."
 definition = "a ○ (b ○ c) = (a ○ b) ○ (a ○ c)"
 
 [binary.right-autodistributive]
-name = "right-autodistributive"
-aliases = ["right-self-distributive"]
+name = "right-self-distributive"
+aliases = ["right-autodistributive"]
 description = "Combining with a, on the right, respects the operation itself."
 definition = "(b ○ c) ○ a = (b ○ a) ○ (c ○ a)"
 
@@ -1293,7 +1293,7 @@ definition = "(a ○ b) ○ (c ○ d) = (a ○ c) ○ (b ○ d)"
 wikipedia = "Medial magma"
 
 [binary.jordan-identity]
-name = "jordan identity"
+name = "Jordan identity"
 description = "A weak form of associative, which the product (ab + ba) / 2 of matrices has. It comes from quantum mechanics."
 definition = "(a ○ b) ○ (a ○ a) = a ○ (b ○ (a ○ a))"
 wikipedia = "Jordan algebra"
@@ -1362,7 +1362,7 @@ wikipedia = "Category (mathematics)"
 [binary.groupoid]
 name = "groupoid"
 description = "As a group, but the operation need not be defined everywhere."
-definition = "associative ∧ unital ∧ inversible"
+definition = "associative ∧ unital ∧ invertible"
 all_of = ["associative", "unital", "inversible"]
 note = "Was \"associative ∧ unital ∧ cancellative\", which only suffices on finite sets."
 wikipedia = "Groupoid"
@@ -1542,14 +1542,14 @@ wikipedia = "Semilattice"
 [binary.group]
 name = "group"
 description = "An associative operation with a neutral element, where each element has an inverse. Groups describe symmetries: one can do nothing, do one then another, and undo."
-definition = "total ∧ associative ∧ unital ∧ inversible"
+definition = "total ∧ associative ∧ unital ∧ invertible"
 all_of = ["monoid", "inversible"]
 note = "Was \"total ∧ associative ∧ unital ∧ cancellative\", which made (ℕ,+) a group."
 wikipedia = "Group (mathematics)"
 
 [binary.commutative-group]
-name = "commutative group"
-aliases = ["abelian group"]
+name = "abelian group"
+aliases = ["commutative group"]
 description = "A group where the order of a and b does not matter, such as numbers with +."
 definition = "group ∧ commutative"
 all_of = ["group", "commutative"]
@@ -1591,7 +1591,7 @@ wikipedia = "Elementary abelian group"
 [binary.rack]
 name = "rack"
 description = "Each element acts on all of them, as a symmetry which respects the operation itself. Racks and quandles are used to tell knots apart."
-definition = "total ∧ left-autodistributive ∧ right-divisible"
+definition = "total ∧ left-self-distributive ∧ right-divisible"
 all_of = ["magma", "left-autodistributive", "right-divisible"]
 wikipedia = "Racks and quandles"
 note = "The left racks. In the right ones, it is the element on the right that acts."
@@ -1641,8 +1641,8 @@ definition = "∃!(e ∈ S), ○(…,aᵢ,e,aᵢ₊₁,…) = ○(…,aᵢ,aᵢ�
 variables = "a₀, …, aₙ"
 
 [nary.inversible]
-name = "inversible"
-aliases = ["has inverse", "invertible"]
+name = "invertible"
+aliases = ["has inverse", "inversible"]
 description = "Every element can be undone by another."
 definition = "∃(b ∈ S), ○(a,b) = e ∧ ○(b,a) = e"
 only_when = ["associative"]
@@ -1730,8 +1730,8 @@ where = { e = "the neutral element of ○" }
 variables = "a, b"
 
 [nary.absorbant]
-name = "absorbant"
-aliases = ["annihilant", "absorbing"]
+name = "absorbing"
+aliases = ["annihilant", "absorbant"]
 description = "There is an element that swallows all the others."
 definition = "∃(z ∈ S), ○(…,aᵢ,z,aᵢ₊₁,…) = z"
 only_when = ["always"]
@@ -1816,7 +1816,8 @@ note = "In other words a ⊗ b = −(b ⊗ a), where − is the inverse for ⊕.
 wikipedia = "Anticommutative property"
 
 [pair.non-zero-inversible]
-name = "non-zero inversible"
+name = "non-zero invertible"
+aliases = ["non-zero inversible"]
 description = "Every element except the zero has an inverse for ⊗, so one can divide by anything but zero."
 definition = "a ≠ z ⇒ ∃(b ∈ S), a ⊗ b = e = b ⊗ a"
 only_when = ["2.associative"]
@@ -1866,14 +1867,14 @@ wikipedia = "Semiring"
 name = "rng"
 aliases = ["non-unital ring", "ring without identity"]
 description = "A ring without the i for identity: its multiplication may have no neutral element, as on the even numbers."
-definition = "(S,⊕) commutative group ∧ (S,⊗) semigroup ∧ distributive"
+definition = "(S,⊕) abelian group ∧ (S,⊗) semigroup ∧ distributive"
 all_of = ["1.commutative-group", "2.semigroup", "distributive"]
 wikipedia = "Rng (algebra)"
 
 [pair.nonassociative-ring]
 name = "nonassociative ring"
 description = "A ring where multiplication does not have to be associative, nor to have a neutral element: the octonions, or vectors in space with the cross product."
-definition = "(S,⊕) commutative group ∧ (S,⊗) magma ∧ distributive"
+definition = "(S,⊕) abelian group ∧ (S,⊗) magma ∧ distributive"
 all_of = ["1.commutative-group", "2.magma", "distributive"]
 wikipedia = "Non-associative algebra"
 
@@ -1888,7 +1889,7 @@ note = "A right near-ring. The left ones are left-distributive."
 [pair.ring]
 name = "ring"
 description = "Addition, subtraction and multiplication, with the usual rules, except that a ⊗ b may differ from b ⊗ a. The integers and square matrices are examples."
-definition = "(S,⊕) commutative group ∧ (S,⊗) monoid ∧ distributive"
+definition = "(S,⊕) abelian group ∧ (S,⊗) monoid ∧ distributive"
 all_of = ["1.commutative-group", "2.monoid", "distributive"]
 wikipedia = "Ring (mathematics)"
 
@@ -1924,14 +1925,14 @@ wikipedia = "Integral domain"
 name = "division ring"
 aliases = ["skew field"]
 description = "A ring where one can divide by anything but zero, such as the quaternions."
-definition = "ring ∧ non-zero inversible"
+definition = "ring ∧ non-zero invertible"
 all_of = ["ring", "non-zero-inversible"]
 wikipedia = "Division ring"
 
 [pair.field]
 name = "field"
 description = "Addition, subtraction, multiplication and division, with the usual rules. ℚ, ℝ and ℂ are fields; ℤ is not, for lack of division."
-definition = "commutative ring ∧ non-zero inversible"
+definition = "commutative ring ∧ non-zero invertible"
 all_of = ["commutative-ring", "non-zero-inversible"]
 wikipedia = "Field (mathematics)"
 
