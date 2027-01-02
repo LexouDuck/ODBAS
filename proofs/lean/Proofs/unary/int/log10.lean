@@ -132,4 +132,7 @@ theorem superadditive :
   have : v.natAbs < 2 := by omega
   interval_cases v.natAbs <;> omega
 
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => 0 ≤ b ∧ 10 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
+  Bounds.not_bounded_part fun n => ⟨10 ^ (n.natAbs + 1), n.natAbs + 1, ⟨by omega, by congr 1⟩, by omega⟩
+
 end unary.int.log10

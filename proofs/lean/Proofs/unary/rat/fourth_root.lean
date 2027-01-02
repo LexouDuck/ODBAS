@@ -130,4 +130,7 @@ theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => 0 ≤ b ∧ b 
   obtain ⟨v, ⟨p, k⟩, l⟩ := h 1 1 1 1 (by norm_num) (by norm_num)
   exact Radicable.two_ne v (by nlinarith)
 
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  Bounds.not_bounded_part fun n => ⟨((⌈n⌉₊ + 1 : ℕ) : ℚ) ^ 4, (⌈n⌉₊ + 1 : ℕ), ⟨Nat.cast_nonneg _, rfl⟩, (Nat.le_ceil n).trans_lt (by push_cast; linarith)⟩
+
 end unary.rat.fourth_root

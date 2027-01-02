@@ -181,4 +181,7 @@ theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => 0 ≤ a ∧ �
   have := Real.sq_sqrt (show (0 : ℝ) ≤ 1 + 1 by norm_num)
   rw [k] at this; nlinarith
 
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  Bounds.not_bounded_part fun n => ⟨(|n| + 1) ^ 2, |n| + 1, ⟨by positivity, Real.sqrt_sq (by positivity)⟩, by linarith [le_abs_self n]⟩
+
 end unary.real.sqrt

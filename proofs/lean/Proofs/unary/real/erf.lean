@@ -1,6 +1,10 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Odbas.Analysis
 import Odbas.FixedPoints
 import Odbas.Reals
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -101,5 +105,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.Reals.erf :=
 
 theorem exponential : ¬ Unary.Exponential Odbas.Reals.erf :=
   SumsProducts.not_exponential erf_zero 1 (erf_zero ▸ erf_strictMono one_pos).ne'
+
+theorem bounded : Unary.Bounded Odbas.Reals.erf :=
+  ⟨-3, 3, fun a => ⟨by have := Reals.erf_lt (-a); rw [Reals.erf_neg] at this; linarith, (Reals.erf_lt a).le⟩⟩
 
 end unary.real.erf

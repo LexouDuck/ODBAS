@@ -1,7 +1,10 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
+import Odbas.Bounds
 
 /-! (ℕ, +…) -/
 
@@ -27,5 +30,8 @@ theorem constant : ¬ Constant (id : Nat → Nat) := fun h => absurd (h 0 1) (by
 theorem continuous : Unary.Continuous (id : Nat → Nat) := continuous_of_discreteTopology
 
 -- Not proved here, though the rules may settle it: has-fixed-point
+
+theorem bounded : ¬ Unary.Bounded (id : Nat → Nat) :=
+  Bounds.of_surjective surjective
 
 end unary.nat.pos

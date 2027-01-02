@@ -1,3 +1,5 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
@@ -24,5 +26,8 @@ theorem continuous : Unary.Continuous (id : Unit → Unit) := continuous_of_disc
 
 theorem decreasing : Decreasing (id : Unit → Unit) := fun _ _ _ => le_rfl
 theorem strictly_decreasing : StrictlyDecreasing (id : Unit → Unit) := fun _ _ h => absurd h (lt_irrefl _)
+
+theorem bounded : Unary.Bounded (id : Unit → Unit) :=
+  by decide
 
 end unary.unit.pos

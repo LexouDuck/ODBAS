@@ -173,4 +173,7 @@ theorem superadditive :
   obtain ⟨v, ⟨k, _⟩, _⟩ := h (Real.pi / 4) (Real.pi / 4) _ _ ⟨by rw [Real.cos_pi_div_four]; positivity, rfl⟩ ⟨by rw [Real.cos_pi_div_four]; positivity, rfl⟩
   exact k (by rw [show Real.pi / 4 + Real.pi / 4 = Real.pi / 2 by ring, Real.cos_pi_div_two])
 
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  Bounds.of_surjective_part surjective
+
 end unary.real.tan

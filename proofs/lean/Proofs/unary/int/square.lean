@@ -95,4 +95,7 @@ theorem extensive : Unary.Extensive (fun a => a ^ 2 : ℤ → ℤ) :=
 theorem superadditive : ¬ Unary.Superadditive (fun a => a ^ 2 : ℤ → ℤ) :=
   fun h => absurd (h 1 (-1)) (by decide)
 
+theorem bounded : ¬ Unary.Bounded (fun a => a ^ 2 : ℤ → ℤ) :=
+  Bounds.of_extensive extensive
+
 end unary.int.square

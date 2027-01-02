@@ -1,9 +1,11 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
 import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -77,5 +79,8 @@ theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.tanh :=
 
 theorem exponential : ¬ Unary.Exponential Real.tanh :=
   SumsProducts.not_exponential Real.tanh_zero 1 Hyperbolic.tanh_pos.ne'
+
+theorem bounded : Unary.Bounded Real.tanh :=
+  ⟨-1, 1, fun a => ⟨(Real.neg_one_lt_tanh a).le, (Real.tanh_lt_one a).le⟩⟩
 
 end unary.real.tanh

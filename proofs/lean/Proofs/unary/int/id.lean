@@ -1,4 +1,7 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.Bounds
 
 /-! (ℤ, id) -/
 
@@ -24,5 +27,8 @@ theorem decreasing : ¬ Unary.Decreasing (id : Int → Int) :=
 
 theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing (id : Int → Int) :=
   fun h => absurd (h 0 1 (by decide)) (by decide)
+
+theorem bounded : ¬ Unary.Bounded (id : Int → Int) :=
+  Bounds.of_extensive fun a => Int.le_refl a
 
 end unary.int.id

@@ -193,4 +193,8 @@ theorem superadditive :
   obtain ⟨v, ⟨k, _⟩, _⟩ := h (Real.pi / 2) (Real.pi / 2) _ _ ⟨s, rfl⟩ ⟨s, rfl⟩
   exact k (by rw [add_halves, Real.sin_pi])
 
+theorem bounded :
+    ¬ PartialUnary.Bounded (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  Bounds.of_surjective_part surjective
+
 end unary.real.cot

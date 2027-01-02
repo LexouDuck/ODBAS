@@ -123,4 +123,7 @@ theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => b ^ 3 = a : �
   have k : v ^ 3 = 1 + 1 := k
   rw [k] at this; norm_num at this
 
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
+  Bounds.of_surjective_part surjective
+
 end unary.rat.cbrt

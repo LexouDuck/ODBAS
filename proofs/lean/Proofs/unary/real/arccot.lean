@@ -119,4 +119,9 @@ theorem extensive : ¬ Unary.Extensive Odbas.Reals.arccot :=
   have : (4 : ℝ) ≤ Real.pi / 2 - Real.arctan 4 := this
   linarith [Real.pi_lt_four]
 
+theorem bounded : Unary.Bounded Odbas.Reals.arccot :=
+  ⟨0, Real.pi, fun a => by
+  show 0 ≤ Real.pi / 2 - Real.arctan a ∧ Real.pi / 2 - Real.arctan a ≤ Real.pi
+  constructor <;> linarith [Real.neg_pi_div_two_lt_arctan a, Real.arctan_lt_pi_div_two a]⟩
+
 end unary.real.arccot

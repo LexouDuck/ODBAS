@@ -179,4 +179,8 @@ theorem superadditive :
   obtain ⟨v, ⟨k, _⟩, _⟩ := h 1 1 _ _ ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩
   norm_num at k
 
+theorem bounded :
+    PartialUnary.Bounded (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  ⟨-(Real.pi / 2), Real.pi / 2, fun a x ⟨_, e⟩ => e ▸ ⟨Real.neg_pi_div_two_le_arcsin a, Real.arcsin_le_pi_div_two a⟩⟩
+
 end unary.real.arcsin

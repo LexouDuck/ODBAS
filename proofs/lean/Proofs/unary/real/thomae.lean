@@ -122,4 +122,13 @@ theorem superadditive : ¬ Unary.Superadditive Odbas.thomae :=
   have := h 0 0
   rw [add_zero, Thomae.zero] at this; norm_num at this
 
+theorem bounded : Unary.Bounded Odbas.thomae :=
+  ⟨0, 1, fun a => by
+  by_cases h : Irrational a
+  · rw [Thomae.irrational h]; norm_num
+  · obtain ⟨q, rfl⟩ := not_not.mp h
+    rw [Thomae.rat]
+    have : (1 : ℝ) ≤ q.den := by exact_mod_cast q.den_pos
+    exact ⟨by positivity, by rw [div_le_one (by linarith)]; exact this⟩⟩
+
 end unary.real.thomae

@@ -166,4 +166,7 @@ theorem superadditive :
   rw [Real.log_mul (by norm_num) (by norm_num)] at a
   linarith
 
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  Bounds.of_surjective_part surjective
+
 end unary.real.ln

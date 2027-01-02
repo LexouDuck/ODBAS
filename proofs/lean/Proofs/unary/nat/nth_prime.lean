@@ -166,4 +166,8 @@ theorem superadditive :
   have k : Nat.nth Nat.Prime 1 = v := k
   rw [Nat.nth_prime_one_eq_three] at k; omega
 
+theorem bounded :
+    ¬ PartialUnary.Bounded (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  Bounds.not_bounded_part fun n => ⟨n + 1, _, ⟨n.succ_ne_zero, rfl⟩, extensive (n + 1) _ ⟨n.succ_ne_zero, rfl⟩⟩
+
 end unary.nat.nth_prime

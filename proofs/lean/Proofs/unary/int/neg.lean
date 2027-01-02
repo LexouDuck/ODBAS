@@ -1,7 +1,11 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
+import Odbas.Bounds
+import Odbas.Steepness
 
 /-! (ℤ, −…) -/
 
@@ -37,5 +41,8 @@ theorem continuous : Unary.Continuous Int.neg := continuous_of_discreteTopology
 
 theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Int.neg :=
   ⟨0, neg_zero, fun y h => by have h : -y = y := h; omega⟩
+
+theorem bounded : ¬ Unary.Bounded Int.neg :=
+  Bounds.of_surjective fun b => ⟨-b, Int.neg_neg b⟩
 
 end unary.int.neg

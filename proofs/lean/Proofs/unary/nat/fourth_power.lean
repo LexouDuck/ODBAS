@@ -84,4 +84,7 @@ theorem superadditive : Unary.Superadditive (fun a => a ^ 4 : ℕ → ℕ) :=
   have : (a + b) ^ 4 = a ^ 4 + b ^ 4 + (4 * a ^ 3 * b + 6 * a ^ 2 * b ^ 2 + 4 * a * b ^ 3) := by ring
   omega
 
+theorem bounded : ¬ Unary.Bounded (fun a => a ^ 4 : ℕ → ℕ) :=
+  Bounds.of_extensive extensive
+
 end unary.nat.fourth_power

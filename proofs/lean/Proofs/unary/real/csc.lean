@@ -195,4 +195,12 @@ theorem superadditive :
   obtain ⟨v, ⟨k, _⟩, _⟩ := h (Real.pi / 2) (Real.pi / 2) _ _ ⟨s, rfl⟩ ⟨s, rfl⟩
   exact k (by rw [add_halves, Real.sin_pi])
 
+theorem bounded :
+    ¬ PartialUnary.Bounded (fun a b => Real.sin a ≠ 0 ∧ (Real.sin a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  Bounds.not_bounded_part fun n => by
+    have p : (0 : ℝ) < |n| + 1 := by positivity
+    have q : (|n| + 1)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by linarith [abs_nonneg n])
+    have e : Real.sin (Real.arcsin (|n| + 1)⁻¹) = (|n| + 1)⁻¹ := Real.sin_arcsin (by have := inv_pos.mpr p; linarith) q
+    exact ⟨Real.arcsin (|n| + 1)⁻¹, |n| + 1, ⟨by rw [e]; exact inv_ne_zero p.ne', by rw [e, inv_inv]⟩, by linarith [le_abs_self n]⟩
+
 end unary.real.csc

@@ -195,4 +195,7 @@ theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => 0 ≤ a ∧ �
   have c : 4 ≤ √(1 + 1) := by rw [← b]; nlinarith
   nlinarith
 
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  Bounds.not_bounded_part fun n => ⟨((|n| + 1) ^ 2) ^ 2, |n| + 1, ⟨by positivity, by rw [Real.sqrt_sq (by positivity), Real.sqrt_sq (by positivity)]⟩, by linarith [le_abs_self n]⟩
+
 end unary.real.fourth_root

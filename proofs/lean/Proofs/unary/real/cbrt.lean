@@ -1,6 +1,10 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.Bounds
 import Odbas.NearMisses
 import Odbas.Reals
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -107,5 +111,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.Reals.cbrt :
 
 theorem exponential : ¬ Unary.Exponential Odbas.Reals.cbrt :=
   SumsProducts.not_exponential zero 1 (one.trans_ne one_ne_zero)
+
+theorem bounded : ¬ Unary.Bounded Odbas.Reals.cbrt :=
+  Bounds.of_surjective surjective
 
 end unary.real.cbrt

@@ -77,4 +77,7 @@ theorem extensive : Unary.Extensive (fun a => 2 ^ a : ℕ → ℕ) :=
 theorem superadditive : ¬ Unary.Superadditive (fun a => 2 ^ a : ℕ → ℕ) :=
   fun h => absurd (h 0 0) (by decide)
 
+theorem bounded : ¬ Unary.Bounded (fun a => 2 ^ a : ℕ → ℕ) :=
+  Bounds.of_extensive extensive
+
 end unary.nat.exp2

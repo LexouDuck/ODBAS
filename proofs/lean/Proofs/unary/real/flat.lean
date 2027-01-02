@@ -119,4 +119,7 @@ theorem superadditive : ¬ Unary.Superadditive Odbas.flat :=
   rw [Flat.ne two_ne_zero] at a
   norm_num at b a; linarith
 
+theorem bounded : Unary.Bounded Odbas.flat :=
+  ⟨0, 1, fun a => ⟨Flat.nonneg a, (Flat.lt_one a).le⟩⟩
+
 end unary.real.flat

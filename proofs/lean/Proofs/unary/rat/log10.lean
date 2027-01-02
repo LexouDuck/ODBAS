@@ -145,4 +145,7 @@ theorem superadditive :
   have a : (10 : ℝ) ^ ((2 + 2 : ℚ) : ℝ) ≤ 10 ^ (v : ℝ) := Real.rpow_le_rpow_of_exponent_le (by norm_num) (by exact_mod_cast l)
   rw [k] at a; norm_num at a
 
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Bounds.not_bounded_part fun n => ⟨10 ^ (⌈n⌉₊ + 1), (⌈n⌉₊ + 1 : ℕ), by push_cast; exact_mod_cast Real.rpow_natCast 10 (⌈n⌉₊ + 1), (Nat.le_ceil n).trans_lt (by push_cast; linarith)⟩
+
 end unary.rat.log10

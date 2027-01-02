@@ -1,4 +1,6 @@
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.Functions
 import Odbas.Pieces
 import Odbas.SumsProducts
@@ -98,5 +100,8 @@ theorem has_unique_fixed_point :
 theorem exponential :
     ¬ Unary.Exponential (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
   SumsProducts.not_exponential (by norm_num) (1) (by norm_num)
+
+theorem bounded : Unary.Bounded (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  ⟨-1, 1, fun a => by show -1 ≤ (if 0 < a then (1 : ℝ) else if a < 0 then -1 else 0) ∧ (if 0 < a then (1 : ℝ) else if a < 0 then -1 else 0) ≤ 1; split_ifs <;> norm_num⟩
 
 end unary.real.sign

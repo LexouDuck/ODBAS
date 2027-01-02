@@ -148,4 +148,7 @@ theorem superadditive :
   have k : (1 : ℚ) = v := by exact_mod_cast k
   linarith
 
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  Bounds.not_bounded_part fun n => ⟨(⌈n⌉₊ : ℕ), 2 ^ ⌈n⌉₊, by push_cast; exact_mod_cast Real.rpow_natCast 2 ⌈n⌉₊, (Nat.le_ceil n).trans_lt (by exact_mod_cast Nat.lt_two_pow_self)⟩
+
 end unary.rat.exp2

@@ -204,4 +204,7 @@ theorem superadditive :
   obtain ⟨v, ⟨k, _⟩, _⟩ := h 1 (-1) _ _ ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩
   norm_num at k
 
+theorem bounded : PartialUnary.Bounded (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  ⟨0, Real.pi, fun a x ⟨_, e⟩ => e ▸ ⟨Real.arccos_nonneg _, Real.arccos_le_pi _⟩⟩
+
 end unary.real.arcsec

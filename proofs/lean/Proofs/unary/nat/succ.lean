@@ -54,4 +54,7 @@ theorem exponential : ¬ Unary.Exponential Nat.succ :=
 theorem extensive : Unary.Extensive Nat.succ :=
   fun a => Nat.le_succ a
 
+theorem bounded : ¬ Unary.Bounded Nat.succ :=
+  Bounds.of_extensive extensive
+
 end unary.nat.succ

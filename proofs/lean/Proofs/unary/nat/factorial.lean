@@ -106,4 +106,7 @@ theorem extensive : Unary.Extensive Odbas.Nat.factorial :=
 theorem superadditive : ¬ Unary.Superadditive Odbas.Nat.factorial :=
   fun h => absurd (h 0 0) (by decide)
 
+theorem bounded : ¬ Unary.Bounded Odbas.Nat.factorial :=
+  Bounds.of_extensive extensive
+
 end unary.nat.factorial

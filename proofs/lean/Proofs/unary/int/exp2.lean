@@ -126,4 +126,10 @@ theorem superadditive :
   have k : (1 : Int) = v := k
   omega
 
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  Bounds.not_bounded_part fun n => ⟨n.natAbs, 2 ^ n.natAbs, ⟨by omega, by rw [Int.natAbs_natCast]⟩, by
+    have := Nat.lt_two_pow_self (n := n.natAbs)
+    have : (n.natAbs : Int) < 2 ^ n.natAbs := by exact_mod_cast this
+    omega⟩
+
 end unary.int.exp2

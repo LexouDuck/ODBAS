@@ -69,4 +69,7 @@ theorem exponential : ¬ Unary.Exponential (fun x : ℝ => Int.fract x) :=
 theorem extensive : ¬ Unary.Extensive (fun x : ℝ => Int.fract x) :=
   fun h => by have := h (3 / 2); norm_num at this
 
+theorem bounded : Unary.Bounded (fun x : ℝ => Int.fract x) :=
+  ⟨0, 1, fun a => ⟨Int.fract_nonneg a, (Int.fract_lt_one a).le⟩⟩
+
 end unary.real.frac

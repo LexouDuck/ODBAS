@@ -106,4 +106,7 @@ theorem superadditive : ¬ Unary.Superadditive Odbas.weierstrass :=
   have := h 0 0
   rw [add_zero, Weierstrass.zero] at this; norm_num at this
 
+theorem bounded : Unary.Bounded Odbas.weierstrass :=
+  ⟨-2, 2, fun a => abs_le.mp (Weierstrass.range a)⟩
+
 end unary.real.weierstrass

@@ -113,4 +113,7 @@ theorem superadditive : ¬ Unary.Superadditive Odbas.dirichlet :=
   have := h 0 0
   rw [add_zero, dirichlet_zero] at this; norm_num at this
 
+theorem bounded : Unary.Bounded Odbas.dirichlet :=
+  ⟨0, 1, fun a => by unfold dirichlet; split_ifs <;> norm_num⟩
+
 end unary.real.dirichlet

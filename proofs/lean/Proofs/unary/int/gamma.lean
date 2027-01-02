@@ -192,4 +192,10 @@ theorem superadditive :
   have k : (1 : Int) = v := k
   omega
 
+theorem bounded :
+    ¬ PartialUnary.Bounded (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  Bounds.not_bounded_part fun n => ⟨n.natAbs + 2, ((n.natAbs + 1).factorial : ℤ), ⟨by omega, by congr 2; omega⟩, by
+    have := Nat.self_le_factorial (n.natAbs + 1)
+    omega⟩
+
 end unary.int.gamma

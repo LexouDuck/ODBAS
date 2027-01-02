@@ -95,4 +95,7 @@ theorem extensive : Unary.Extensive (fun a => a ^ 4 : ℤ → ℤ) :=
 theorem superadditive : ¬ Unary.Superadditive (fun a => a ^ 4 : ℤ → ℤ) :=
   fun h => absurd (h 1 (-1)) (by decide)
 
+theorem bounded : ¬ Unary.Bounded (fun a => a ^ 4 : ℤ → ℤ) :=
+  Bounds.of_extensive extensive
+
 end unary.int.fourth_power

@@ -200,4 +200,7 @@ theorem superadditive :
   rw [Real.cosh_two_mul, Real.sinh_sq, c, Real.cosh_arcosh (by norm_num)] at this
   norm_num at this
 
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  Bounds.not_bounded_part fun n => ⟨Real.cosh (|n| + 1), |n| + 1, ⟨Real.one_le_cosh _, Real.arcosh_cosh (by positivity)⟩, by linarith [le_abs_self n]⟩
+
 end unary.real.arcosh

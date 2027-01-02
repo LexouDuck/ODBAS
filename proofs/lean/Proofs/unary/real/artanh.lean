@@ -182,4 +182,8 @@ theorem superadditive :
   obtain ⟨v, ⟨k, _⟩, _⟩ := h (1 / 2) (1 / 2) _ _ ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩
   norm_num at k
 
+theorem bounded :
+    ¬ PartialUnary.Bounded (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  Bounds.of_surjective_part surjective
+
 end unary.real.artanh

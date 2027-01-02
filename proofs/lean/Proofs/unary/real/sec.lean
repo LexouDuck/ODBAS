@@ -196,4 +196,12 @@ theorem superadditive :
   obtain ⟨v, ⟨_, k⟩, l⟩ := h 0 0 1 1 o o
   rw [add_zero, o.2] at k; linarith
 
+theorem bounded :
+    ¬ PartialUnary.Bounded (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  Bounds.not_bounded_part fun n => by
+    have p : (0 : ℝ) < |n| + 1 := by positivity
+    have q : (|n| + 1)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by linarith [abs_nonneg n])
+    have e : Real.cos (Real.arccos (|n| + 1)⁻¹) = (|n| + 1)⁻¹ := Real.cos_arccos (by have := inv_pos.mpr p; linarith) q
+    exact ⟨Real.arccos (|n| + 1)⁻¹, |n| + 1, ⟨by rw [e]; exact inv_ne_zero p.ne', by rw [e, inv_inv]⟩, by linarith [le_abs_self n]⟩
+
 end unary.real.sec

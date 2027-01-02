@@ -84,4 +84,7 @@ theorem superadditive : Unary.Superadditive (fun a => a ^ 2 : ℕ → ℕ) :=
   have : (a + b) ^ 2 = a ^ 2 + b ^ 2 + 2 * a * b := by ring
   omega
 
+theorem bounded : ¬ Unary.Bounded (fun a => a ^ 2 : ℕ → ℕ) :=
+  Bounds.of_extensive extensive
+
 end unary.nat.square

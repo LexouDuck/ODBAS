@@ -68,4 +68,7 @@ theorem exponential : ¬ Unary.Exponential (fun n : Nat => if 0 < n then 1 else 
 theorem extensive : ¬ Unary.Extensive (fun n : Nat => if 0 < n then 1 else 0) :=
   fun h => absurd (h 2) (by decide)
 
+theorem bounded : Unary.Bounded (fun n : Nat => if 0 < n then 1 else 0) :=
+  ⟨0, 1, by intro a; show 0 ≤ (if 0 < a then 1 else 0) ∧ (if 0 < a then 1 else 0) ≤ 1; split <;> decide⟩
+
 end unary.nat.sign

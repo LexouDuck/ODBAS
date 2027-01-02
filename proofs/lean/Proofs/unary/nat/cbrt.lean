@@ -113,4 +113,7 @@ theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => b ^ 3 = a : �
   have a : v < 2 := by by_contra l; have := Nat.pow_le_pow_left (not_lt.mp l) 3; omega
   interval_cases v <;> omega
 
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => b ^ 3 = a : ℕ → ℕ → Prop) :=
+  Bounds.of_surjective_part surjective
+
 end unary.nat.cbrt

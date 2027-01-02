@@ -153,4 +153,7 @@ theorem superadditive :
   rw [Real.logb, Real.logb, ← add_div, div_le_div_iff_of_pos_right p] at l
   linarith
 
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => 0 < a ∧ Real.logb 2 a = b : ℝ → ℝ → Prop) :=
+  Bounds.of_surjective_part surjective
+
 end unary.real.log2

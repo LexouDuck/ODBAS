@@ -1,3 +1,5 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas
 
 /-! (𝔹, id) -/
@@ -24,5 +26,8 @@ theorem decreasing : ¬ Unary.Decreasing (id : Bool → Bool) :=
 
 theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing (id : Bool → Bool) :=
   fun h => absurd (h false true (by decide)) (by decide)
+
+theorem bounded : Unary.Bounded (id : Bool → Bool) :=
+  by decide
 
 end unary.bool.id

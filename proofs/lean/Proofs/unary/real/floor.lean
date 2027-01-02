@@ -70,4 +70,9 @@ theorem superadditive : Unary.Superadditive (fun x : ℝ => (⌊x⌋ : ℝ)) :=
   show (⌊a⌋ : ℝ) + (⌊b⌋ : ℝ) ≤ (⌊a + b⌋ : ℝ)
   exact_mod_cast Int.le_floor_add a b
 
+theorem bounded : ¬ Unary.Bounded (fun x : ℝ => (⌊x⌋ : ℝ)) :=
+  Bounds.not_bounded fun n => ⟨((⌈n⌉₊ + 1 : ℕ) : ℝ), by
+    have l : n < ((⌈n⌉₊ + 1 : ℕ) : ℝ) := (Nat.le_ceil n).trans_lt (by push_cast; linarith)
+    exact l.trans_eq (by simp)⟩
+
 end unary.real.floor

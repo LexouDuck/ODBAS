@@ -97,4 +97,7 @@ theorem extensive : PartialUnary.Extensive (fun a b => a + b = 0 : ℕ → ℕ �
 theorem superadditive : PartialUnary.Superadditive (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
   fun a b x y h k => ⟨0, by omega, by omega⟩
 
+theorem bounded : PartialUnary.Bounded (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  ⟨0, 0, fun a x h => by omega⟩
+
 end unary.nat.neg

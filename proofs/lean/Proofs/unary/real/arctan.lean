@@ -1,8 +1,12 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Odbas.Analysis
 import Odbas.FixedPoints
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -75,5 +79,8 @@ theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.arctan :=
 
 theorem exponential : ¬ Unary.Exponential Real.arctan :=
   SumsProducts.not_exponential Real.arctan_zero 1 (by rw [Real.arctan_one]; positivity)
+
+theorem bounded : Unary.Bounded Real.arctan :=
+  ⟨-(Real.pi / 2), Real.pi / 2, fun a => ⟨(Real.neg_pi_div_two_lt_arctan a).le, (Real.arctan_lt_pi_div_two a).le⟩⟩
 
 end unary.real.arctan

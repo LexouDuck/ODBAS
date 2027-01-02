@@ -63,4 +63,7 @@ theorem exponential : ¬ Unary.Exponential (fun n : Int => (n.natAbs : Int)) :=
 theorem extensive : Unary.Extensive (fun n : Int => (n.natAbs : Int)) :=
   fun a => Int.le_natAbs
 
+theorem bounded : ¬ Unary.Bounded (fun n : Int => (n.natAbs : Int)) :=
+  Bounds.of_extensive extensive
+
 end unary.int.abs

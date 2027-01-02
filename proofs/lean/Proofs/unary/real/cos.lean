@@ -105,4 +105,7 @@ theorem superadditive : ¬ Unary.Superadditive Real.cos :=
   have := h 0 0
   rw [add_zero, Real.cos_zero] at this; norm_num at this
 
+theorem bounded : Unary.Bounded Real.cos :=
+  ⟨-1, 1, fun a => ⟨Real.neg_one_le_cos a, Real.cos_le_one a⟩⟩
+
 end unary.real.cos

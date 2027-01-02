@@ -115,4 +115,7 @@ theorem exponential : ¬ Unary.Exponential Odbas.cantor :=
 theorem extensive : ¬ Unary.Extensive Odbas.cantor :=
   fun h => by have := h 2; linarith [Cantor.le_one 2]
 
+theorem bounded : Unary.Bounded Odbas.cantor :=
+  ⟨0, 1, fun a => ⟨Cantor.nonneg a, Cantor.le_one a⟩⟩
+
 end unary.real.cantor

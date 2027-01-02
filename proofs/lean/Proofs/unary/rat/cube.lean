@@ -5,7 +5,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Rat
 import Odbas.Analysis
+import Odbas.Bounds
 import Odbas.NumberPowers
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 import Odbas.UnaryPart
@@ -88,5 +90,11 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 3 : 
 
 theorem exponential : ¬ Unary.Exponential (fun a => a ^ 3 : ℚ → ℚ) :=
   SumsProducts.not_exponential (by norm_num) (1) (by norm_num)
+
+theorem bounded : ¬ Unary.Bounded (fun a => a ^ 3 : ℚ → ℚ) :=
+  Bounds.not_bounded fun n => ⟨((⌈n⌉₊ + 1 : ℕ) : ℚ), by
+    have l : n < ((⌈n⌉₊ + 1 : ℕ) : ℚ) := (Nat.le_ceil n).trans_lt (by push_cast; linarith)
+    have o : (1 : ℚ) ≤ ((⌈n⌉₊ + 1 : ℕ) : ℚ) := by exact_mod_cast Nat.succ_le_succ (Nat.zero_le _)
+    exact l.trans_le (le_self_pow₀ o (by norm_num))⟩
 
 end unary.rat.cube

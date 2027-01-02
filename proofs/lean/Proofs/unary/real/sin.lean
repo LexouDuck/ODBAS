@@ -1,6 +1,9 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Odbas.Analysis
 import Odbas.ComplexOrbits
 import Odbas.FixedPoints
@@ -83,5 +86,8 @@ theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Real.sin :=
 
 theorem exponential : ¬ Unary.Exponential Real.sin :=
   SumsProducts.not_exponential Real.sin_zero (Real.pi / 2) (by simp)
+
+theorem bounded : Unary.Bounded Real.sin :=
+  ⟨-1, 1, fun a => ⟨Real.neg_one_le_sin a, Real.sin_le_one a⟩⟩
 
 end unary.real.sin

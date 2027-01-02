@@ -108,4 +108,7 @@ theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => 10 ^ b = a : �
   have : v < 2 := by omega
   interval_cases v <;> omega
 
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => 10 ^ b = a : ℕ → ℕ → Prop) :=
+  Bounds.of_surjective_part surjective
+
 end unary.nat.log10

@@ -2,8 +2,10 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
+import Odbas.Bounds
 import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -88,5 +90,8 @@ theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.arsinh :=
 
 theorem exponential : ¬ Unary.Exponential Real.arsinh :=
   SumsProducts.not_exponential Real.arsinh_zero 1 (Real.arsinh_pos_iff.mpr one_pos).ne'
+
+theorem bounded : ¬ Unary.Bounded Real.arsinh :=
+  Bounds.of_surjective surjective
 
 end unary.real.arsinh

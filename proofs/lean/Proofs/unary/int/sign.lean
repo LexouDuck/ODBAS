@@ -1,3 +1,5 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
@@ -46,5 +48,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Int.sign :=
 
 theorem exponential : ¬ Unary.Exponential Int.sign :=
   fun h => absurd (h 0 1) (by decide)
+
+theorem bounded : Unary.Bounded Int.sign :=
+  ⟨-1, 1, fun a => by rcases Int.lt_trichotomy a 0 with h | h | h <;> simp [h, Int.sign_eq_one_of_pos, Int.sign_eq_neg_one_of_neg]⟩
 
 end unary.int.sign

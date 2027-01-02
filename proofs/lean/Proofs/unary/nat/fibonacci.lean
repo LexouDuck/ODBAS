@@ -109,4 +109,7 @@ theorem extensive : ¬ Unary.Extensive Nat.fib :=
 theorem superadditive : ¬ Unary.Superadditive Nat.fib :=
   fun h => absurd (h 1 1) (by decide)
 
+theorem bounded : ¬ Unary.Bounded Nat.fib :=
+  Bounds.not_bounded fun n => ⟨n + 5, (Nat.lt_add_of_pos_right (by decide)).trans_le (Nat.le_fib_self (Nat.le_add_left 5 n))⟩
+
 end unary.nat.fibonacci

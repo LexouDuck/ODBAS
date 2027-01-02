@@ -127,4 +127,7 @@ theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => 0 ≤ b ∧ b 
   have a : v.natAbs < 2 := by by_contra l; have := Nat.pow_le_pow_left (not_lt.mp l) 2; omega
   interval_cases v.natAbs <;> omega
 
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  Bounds.not_bounded_part fun n => ⟨((n.natAbs : Int) + 1) ^ 2, n.natAbs + 1, ⟨by omega, rfl⟩, by omega⟩
+
 end unary.int.sqrt

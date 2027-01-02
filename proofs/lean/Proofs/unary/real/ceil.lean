@@ -66,4 +66,7 @@ theorem exponential : ¬ Unary.Exponential (fun x : ℝ => (⌈x⌉ : ℝ)) :=
 theorem extensive : Unary.Extensive (fun x : ℝ => (⌈x⌉ : ℝ)) :=
   Int.le_ceil
 
+theorem bounded : ¬ Unary.Bounded (fun x : ℝ => (⌈x⌉ : ℝ)) :=
+  Bounds.of_extensive extensive
+
 end unary.real.ceil

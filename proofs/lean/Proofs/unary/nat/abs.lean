@@ -1,7 +1,10 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
+import Odbas.Bounds
 
 /-! (ℕ, |…|) -/
 
@@ -33,5 +36,8 @@ theorem continuous : Unary.Continuous (fun n : Nat => (n : Int).natAbs) :=
   continuous_of_discreteTopology
 
 -- Not proved here, though the rules may settle it: has-fixed-point
+
+theorem bounded : ¬ Unary.Bounded (fun n : Nat => (n : Int).natAbs) :=
+  Bounds.of_surjective surjective
 
 end unary.nat.abs

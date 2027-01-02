@@ -180,4 +180,13 @@ theorem superadditive :
   have k : (1 : ℚ) = v := by exact_mod_cast k
   linarith
 
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
+  Bounds.not_bounded_part fun n => by
+    have e : Real.Gamma (((⌈n⌉₊ + 2 : ℕ) : ℚ) : ℝ) = (((⌈n⌉₊ + 1).factorial : ℕ) : ℚ) := by
+      have := Real.Gamma_nat_eq_factorial (⌈n⌉₊ + 1); push_cast at this ⊢; rw [← this]; congr 1; ring
+    refine ⟨((⌈n⌉₊ + 2 : ℕ) : ℚ), ((⌈n⌉₊ + 1).factorial : ℕ), ?_, ?_⟩
+    · exact ⟨Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _), e⟩
+    · have : ((⌈n⌉₊ + 1 : ℕ) : ℚ) ≤ ((⌈n⌉₊ + 1).factorial : ℕ) := by exact_mod_cast Nat.self_le_factorial _
+      push_cast at this ⊢; linarith [Nat.le_ceil n]
+
 end unary.rat.gamma

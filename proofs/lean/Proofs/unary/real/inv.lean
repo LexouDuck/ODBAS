@@ -147,4 +147,7 @@ theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => a ≠ 0 ∧ a�
   obtain ⟨v, ⟨_, k⟩, l⟩ := h 1 1 1 1 ⟨one_ne_zero, inv_one⟩ ⟨one_ne_zero, inv_one⟩
   rw [← k] at l; norm_num at l
 
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℝ → ℝ → Prop) :=
+  Bounds.not_bounded_part fun n => ⟨((⌈n⌉₊ + 1 : ℕ) : ℝ)⁻¹, (⌈n⌉₊ + 1 : ℕ), ⟨inv_ne_zero (Nat.cast_ne_zero.mpr (Nat.succ_ne_zero _)), inv_inv _⟩, (Nat.le_ceil n).trans_lt (by push_cast; linarith)⟩
+
 end unary.real.inv

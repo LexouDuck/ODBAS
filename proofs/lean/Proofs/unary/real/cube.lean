@@ -4,8 +4,10 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.Bounds
 import Odbas.NumberPowers
 import Odbas.Reals
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 import Odbas.UnaryPart
@@ -87,5 +89,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 3 : 
 
 theorem exponential : ¬ Unary.Exponential (fun a => a ^ 3 : ℝ → ℝ) :=
   SumsProducts.not_exponential (by norm_num) (1) (by norm_num)
+
+theorem bounded : ¬ Unary.Bounded (fun a => a ^ 3 : ℝ → ℝ) :=
+  Bounds.of_surjective surjective
 
 end unary.real.cube

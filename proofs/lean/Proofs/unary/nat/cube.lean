@@ -80,4 +80,7 @@ theorem extensive : Unary.Extensive (fun a => a ^ 3 : ℕ → ℕ) :=
 theorem superadditive : Unary.Superadditive (fun a => a ^ 3 : ℕ → ℕ) :=
   fun a b => by show a ^ 3 + b ^ 3 ≤ (a + b) ^ 3; nlinarith [Nat.zero_le (a * b * (a + b))]
 
+theorem bounded : ¬ Unary.Bounded (fun a => a ^ 3 : ℕ → ℕ) :=
+  Bounds.of_extensive extensive
+
 end unary.nat.cube

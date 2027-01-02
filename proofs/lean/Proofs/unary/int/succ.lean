@@ -54,4 +54,7 @@ theorem exponential : ¬ Unary.Exponential ((· + 1) : Int → Int) :=
 theorem extensive : Unary.Extensive ((· + 1) : Int → Int) :=
   fun a => by show a ≤ a + 1; omega
 
+theorem bounded : ¬ Unary.Bounded ((· + 1) : Int → Int) :=
+  Bounds.of_surjective surjective
+
 end unary.int.succ

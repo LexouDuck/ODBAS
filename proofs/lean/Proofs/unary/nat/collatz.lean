@@ -80,4 +80,7 @@ theorem extensive : ¬ Unary.Extensive Odbas.collatz :=
 theorem superadditive : ¬ Unary.Superadditive Odbas.collatz :=
   fun h => absurd (h 1 1) (by decide)
 
+theorem bounded : ¬ Unary.Bounded Odbas.collatz :=
+  Bounds.of_surjective surjective
+
 end unary.nat.collatz

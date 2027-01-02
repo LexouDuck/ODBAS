@@ -90,4 +90,9 @@ theorem extensive : ¬ Unary.Extensive Nat.totient :=
 theorem superadditive : ¬ Unary.Superadditive Nat.totient :=
   fun h => absurd (h 1 1) (by decide)
 
+theorem bounded : ¬ Unary.Bounded Nat.totient :=
+  Bounds.not_bounded fun n => by
+    obtain ⟨p, l, h⟩ := Nat.exists_infinite_primes (n + 2)
+    exact ⟨p, by rw [Nat.totient_prime h]; omega⟩
+
 end unary.nat.totient

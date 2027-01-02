@@ -149,4 +149,7 @@ theorem superadditive :
   have : v = 2 := k.2.symm
   omega
 
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
+  Bounds.not_bounded_part fun n => ⟨2 ^ n, n + 1, ⟨pow_ne_zero n two_ne_zero, by rw [Nat.divisors_prime_pow Nat.prime_two, Finset.card_map, Finset.card_range]⟩, Nat.lt_succ_self n⟩
+
 end unary.nat.divisor_count
