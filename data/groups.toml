@@ -2,7 +2,7 @@
 # in: a line separates these in the filters of the table. Each one must be in exactly one group.
 
 structures = [
-	["empty", "unit", "set", "powerset", "partition", "relation"],
+	["empty", "unit", "set", "powerset", "finite-cofinite", "partition", "relation"],
 	["bool", "bits", "trit", "kleene", "belnap"],
 	["nat", "int", "rat", "real", "complex", "quaternion", "octonion", "sedenion"],
 	["nat-nonzero", "int-nonzero", "rat-nonzero", "real-nonzero", "complex-nonzero", "quaternion-nonzero", "octonion-nonzero", "sedenion-nonzero"],

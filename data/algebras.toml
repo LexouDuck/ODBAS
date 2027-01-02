@@ -4381,3 +4381,42 @@ lean = "(List.foldr (Odbas.Bits.each Bool.or) (fun _ => false) : List (Odbas.Bit
 
 ["nary/bits/xor"]
 lean = "(List.foldr (Odbas.Bits.each Bool.xor) (fun _ => false) : List (Odbas.Bits n) → Odbas.Bits n)"
+
+["unary/finite-cofinite/id"]
+lean = "(id : Odbas.FiniteCofinite → Odbas.FiniteCofinite)"
+
+["unary/finite-cofinite/compl"]
+lean = "((·ᶜ) : Odbas.FiniteCofinite → Odbas.FiniteCofinite)"
+note = "The complement of a finite set has all but finitely many numbers, and the other way round."
+
+["binary/finite-cofinite/union"]
+lean = "((· ⊔ ·) : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Odbas.FiniteCofinite)"
+
+["binary/finite-cofinite/inter"]
+lean = "((· ⊓ ·) : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Odbas.FiniteCofinite)"
+
+["binary/finite-cofinite/diff"]
+lean = "((· \\ ·) : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Odbas.FiniteCofinite)"
+
+["binary/finite-cofinite/symm-diff"]
+lean = "(symmDiff : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Odbas.FiniteCofinite)"
+
+["endorelation/finite-cofinite/eq"]
+lean = "((· = ·) : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Prop)"
+
+["endorelation/finite-cofinite/ne"]
+lean = "((· ≠ ·) : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Prop)"
+
+["endorelation/finite-cofinite/subset"]
+lean = "((· ≤ ·) : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Prop)"
+
+["endorelation/finite-cofinite/ssubset"]
+lean = "((· < ·) : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Prop)"
+
+["pair/finite-cofinite/union-inter"]
+operations = ["union", "inter"]
+lean = "((· ⊔ ·) : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Odbas.FiniteCofinite) (· ⊓ ·)"
+
+["pair/finite-cofinite/symm-diff-inter"]
+operations = ["symm-diff", "inter"]
+lean = "(symmDiff : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Odbas.FiniteCofinite) (· ⊓ ·)"

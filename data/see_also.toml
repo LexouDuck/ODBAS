@@ -22,6 +22,8 @@ structures = [
 	["m3", "bool"],
 	["divisors", "powerset"],
 	["divisors", "nat"],
+	["finite-cofinite", "powerset"],
+	["finite-cofinite", "nat"],
 	["partition", "powerset"],
 	["partition", "relation"],
 	["partition", "m3", "n5"],

@@ -4,6 +4,7 @@ import Mathlib.Order.SymmDiff
 import Odbas.BoundedLattices
 import Odbas.Operations
 import Odbas.Part
+import Odbas.Relations
 
 /-! Proofs for everything that behaves like the subsets of some set: rows of bits, the finite sets of
 numbers and their complements… or nearly so, like the open sets of ℝ. -/
@@ -108,3 +109,12 @@ theorem hasJoins : HasJoins ((· ≤ ·) : L → L → Prop) := fun a b => ⟨a 
 theorem hasMeets : HasMeets ((· ≤ ·) : L → L → Prop) := fun a b => ⟨a ⊓ b, inf_le_left, inf_le_right, fun _ => le_inf⟩
 theorem wellDefined_lt : Transitive ((· < ·) : L → L → Prop) := fun _ _ _ => lt_trans
 end Odbas.Bounded.Order
+
+namespace Odbas.Bounded.Strict
+open Relations
+variable {L : Type*} [PartialOrder L]
+theorem strict : Strict ((· < ·) : L → L → Prop) := ⟨lt_irrefl, fun h k => lt_trans h k⟩
+/-- Something between the least and the greatest element. -/
+theorem chain [BoundedOrder L] {a : L} (b : a ≠ ⊥) (t : a ≠ ⊤) : Chain ((· < ·) : L → L → Prop) :=
+  .of strict ⟨⊥, a, ⊤, bot_lt_iff_ne_bot.mpr b, lt_top_iff_ne_top.mpr t⟩
+end Odbas.Bounded.Strict

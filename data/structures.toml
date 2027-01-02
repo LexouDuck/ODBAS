@@ -50,6 +50,17 @@ lean_parameters = "(X : Type)"
 lean_imports = ["Mathlib.Data.Set.SymmDiff"]
 wikipedia = "Power set"
 
+[finite-cofinite]
+symbol = "FC(ℕ)"
+name = "Finite and cofinite sets of numbers"
+aliases = ["Finite–cofinite algebra"]
+kind = "set"
+description = "The sets of natural numbers that are finite, such as {2, 5}, and those that have all numbers but finitely many, such as all but 7. Unions, intersections and complements of these are of one of the two sorts again, so that they make a Boolean algebra. But it is not all the subsets of some set: the sets {0}, {2}, {4}… have no least upper bound here, since the even numbers and the odd ones are both infinite."
+cardinality = "ℵ₀"
+cardinality_class = "countable"
+lean_imports = ["Odbas.FiniteCofinite"]
+wikipedia = "Cofiniteness"
+
 [partition]
 symbol = "Part(X)"
 name = "Partitions of a set"
