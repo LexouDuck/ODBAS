@@ -223,4 +223,8 @@ theorem diassociative :
     ¬ Partial.Diassociative (fun a b c => b ≠ 0 ∧ a % b = c : Int → Int → Int → Prop) :=
   Repeats.not_flexible flexible
 
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (fun a b c => b ≠ 0 ∧ a % b = c : Int → Int → Int → Prop) :=
+  Repeats.not_complete_of (z := 0) (b := 1) (fun _ h => absurd rfl h.1) (by decide)
+
 end binary.int.mod

@@ -1,4 +1,5 @@
 import Odbas
+import Odbas.Terms
 
 /-! (𝔹, ⊼) -/
 
@@ -51,5 +52,8 @@ theorem moufang : ¬ Moufang Odbas.Bool.nand := by decide
 
 theorem power_associative : ¬ Binary.PowerAssociative Odbas.Bool.nand :=
   fun h => absurd (h true 1 1) (by decide)
+
+theorem functionally_complete : Binary.FunctionallyComplete Odbas.Bool.nand :=
+  Terms.nand
 
 end binary.bool.nand

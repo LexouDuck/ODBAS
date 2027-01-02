@@ -3,6 +3,7 @@ import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Distances
+import Odbas.Terms
 
 /-! (ℚ, dist) -/
 
@@ -133,5 +134,8 @@ theorem left_divisible : ¬ Binary.LeftDivisible (fun a b => |a - b| : ℚ → �
 
 theorem right_divisible : ¬ Binary.RightDivisible (fun a b => |a - b| : ℚ → ℚ → ℚ) :=
   far.not_rightDivisible
+
+theorem functionally_complete : ¬ Binary.FunctionallyComplete (fun a b => |a - b| : ℚ → ℚ → ℚ) :=
+  Terms.not_complete_of (z := 0) (b := 1) (by simp) one_ne_zero
 
 end binary.rat.distance

@@ -53,4 +53,9 @@ theorem moufang : Moufang Odbas.Empty.op := by decide
 theorem left_involutory : Binary.LeftInvolutory Odbas.Empty.op :=
   nofun
 
+theorem functionally_complete : Binary.FunctionallyComplete Odbas.Empty.op :=
+  fun _ f => by
+    have : f = fun x => x 0 := funext fun x => nomatch x 0
+    rw [this]; exact .variable 0
+
 end binary.empty.empty

@@ -219,4 +219,8 @@ theorem diassociative :
     ¬ Partial.Diassociative (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   Repeats.not_flexible flexible
 
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Repeats.not_complete_of (z := 0) (b := 1) (fun _ h => absurd rfl h.1) one_ne_zero
+
 end binary.sedenion.right_div

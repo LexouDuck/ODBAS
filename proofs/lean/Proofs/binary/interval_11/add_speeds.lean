@@ -127,4 +127,8 @@ theorem torsion_free : Partial.TorsionFree Odbas.Speeds.add :=
 theorem diassociative : Partial.Diassociative Odbas.Speeds.add :=
   Repeats.associative associative
 
+theorem functionally_complete : ¬ Partial.FunctionallyComplete Odbas.Speeds.add :=
+  Repeats.not_complete_of (z := ⟨0, by norm_num⟩) (b := ⟨1 / 2, by norm_num⟩) (fun v h => Subtype.ext (by
+    have h : ((0 : ℝ) + 0) / (1 + 0 * 0) = v.1 := h.2; rw [← h]; norm_num)) fun h => by have h := congrArg Subtype.val h; norm_num at h
+
 end binary.interval_11.add_speeds

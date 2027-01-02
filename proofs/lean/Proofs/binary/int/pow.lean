@@ -235,4 +235,8 @@ theorem diassociative :
     ¬ Partial.Diassociative (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c : Int → Int → Int → Prop) :=
   Repeats.not_flexible flexible
 
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c : Int → Int → Int → Prop) :=
+  Repeats.not_complete_of (z := 1) (b := 0) (fun _ h => by have := h.2; simp at this; exact this.symm) (by decide)
+
 end binary.int.pow

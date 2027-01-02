@@ -1,6 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Distances
+import Odbas.Terms
 
 /-! (ℤ, dist) -/
 
@@ -178,5 +179,9 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Binary.RightDivisible (fun a b => ((a - b).natAbs : Int) : Int → Int → Int) :=
   far.not_rightDivisible
+
+theorem functionally_complete :
+    ¬ Binary.FunctionallyComplete (fun a b => ((a - b).natAbs : Int) : Int → Int → Int) :=
+  Terms.not_complete_of (z := 0) (b := 1) (by simp) one_ne_zero
 
 end binary.int.distance

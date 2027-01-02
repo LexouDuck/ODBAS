@@ -277,4 +277,8 @@ theorem diassociative :
     ¬ Partial.Diassociative (fun a b c => 0 < b ∧ c ^ b.toNat = a ∧ (0 ≤ c ∨ b % 2 = 1) : Int → Int → Int → Prop) :=
   Repeats.not_flexible flexible
 
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (fun a b c => 0 < b ∧ c ^ b.toNat = a ∧ (0 ≤ c ∨ b % 2 = 1) : Int → Int → Int → Prop) :=
+  Repeats.not_complete_of (z := 0) (b := 1) (fun _ h => absurd h.1 (lt_irrefl _)) one_ne_zero
+
 end binary.int.root

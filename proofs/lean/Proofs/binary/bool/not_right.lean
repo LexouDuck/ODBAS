@@ -1,4 +1,5 @@
 import Odbas
+import Odbas.Terms
 
 /-! (𝔹, ⊬) -/
 
@@ -54,5 +55,12 @@ theorem power_associative : ¬ Binary.PowerAssociative Odbas.Bool.notRight :=
 
 theorem left_involutory : Binary.LeftInvolutory Odbas.Bool.notRight :=
   by decide
+
+theorem functionally_complete : ¬ Binary.FunctionallyComplete Odbas.Bool.notRight :=
+  Terms.not_complete_unary (fun f => f false ≠ f true) (by decide)
+    (fun f g hf hg => by
+      show Odbas.Bool.notRight (f false) (g false) ≠ Odbas.Bool.notRight (f true) (g true)
+      generalize f false = a at *; generalize f true = b at *; generalize g false = c at *; generalize g true = d at *
+      revert a b c d; decide) (f := fun _ => true) (by decide)
 
 end binary.bool.not_right

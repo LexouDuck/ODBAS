@@ -377,4 +377,9 @@ theorem diassociative :
     ¬ Partial.Diassociative (fun a b c => a.1 + b.1 = c.1 : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop) :=
   Repeats.not_left_alternative left_alternative
 
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (fun a b c => a.1 + b.1 = c.1 : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop) :=
+  Repeats.not_complete_of (z := ⟨0, by norm_num⟩) (b := ⟨1 / 2, by norm_num⟩) (fun v h => Subtype.ext (by
+    have h : (0 : ℝ) + 0 = v.1 := h; rw [← h, add_zero])) fun h => by have h := congrArg Subtype.val h; norm_num at h
+
 end binary.interval_11_open.add

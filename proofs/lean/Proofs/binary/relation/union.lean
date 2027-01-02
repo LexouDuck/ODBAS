@@ -163,4 +163,8 @@ theorem torsion_free : ¬ Partial.TorsionFree (Odbas.Partial.results Odbas.Table
 theorem diassociative : Partial.Diassociative (Odbas.Partial.results Odbas.Table.union) :=
   Repeats.associative associative
 
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (Odbas.Partial.results Odbas.Table.union) :=
+  Repeats.not_complete_of (z := blank ∅) (b := blank {0}) (fun v h => Option.some.inj (Eq.trans (Eq.symm h) (by decide))) (by decide)
+
 end binary.relation.union

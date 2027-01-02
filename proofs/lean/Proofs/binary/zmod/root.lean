@@ -221,4 +221,8 @@ theorem diassociative :
     have := h n
     exact Classical.not_not.mp fun u => Repeats.not_flexible u this
 
+theorem functionally_complete :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.FunctionallyComplete (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => Repeats.not_complete_of (S := ZMod 2) (z := 0) (b := 1) (fun _ h => absurd rfl h.1) (by decide) (h 2)
+
 end binary.zmod.root

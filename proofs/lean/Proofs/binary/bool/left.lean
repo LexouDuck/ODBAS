@@ -1,4 +1,5 @@
 import Odbas
+import Odbas.Terms
 
 /-! (𝔹, ⊣) -/
 
@@ -53,5 +54,8 @@ theorem uniquely_regular_not_unique : Binary.NotUnique.UniquelyRegular Odbas.Boo
   by decide
 
 theorem right_unital_not_unique : Binary.NotUnique.RightUnital Odbas.Bool.left := by decide
+
+theorem functionally_complete : ¬ Binary.FunctionallyComplete Odbas.Bool.left :=
+  Terms.not_complete_of (z := false) (b := true) rfl (by decide)
 
 end binary.bool.left

@@ -247,4 +247,8 @@ theorem diassociative :
     ¬ Partial.Diassociative (Odbas.Tetration.Tetration (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c) : ℤ → ℤ → ℤ → Prop) :=
   Repeats.not_flexible flexible
 
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (Odbas.Tetration.Tetration (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c) : ℤ → ℤ → ℤ → Prop) :=
+  Repeats.not_complete_of (z := 1) (b := 0) (fun _ h => p.from_one h) zero_ne_one
+
 end binary.int.tetration

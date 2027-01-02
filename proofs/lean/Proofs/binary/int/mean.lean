@@ -185,4 +185,8 @@ theorem diassociative :
     ¬ Partial.Diassociative (fun a b c => a + b = 2 * c : Int → Int → Int → Prop) :=
   Repeats.not_left_alternative left_alternative
 
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (fun a b c => a + b = 2 * c : Int → Int → Int → Prop) :=
+  Repeats.not_complete_of (z := 0) (b := 1) (fun _ h => by omega) (by decide)
+
 end binary.int.mean

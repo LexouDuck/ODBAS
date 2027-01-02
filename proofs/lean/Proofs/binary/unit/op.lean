@@ -52,4 +52,9 @@ theorem moufang : Moufang Odbas.Unit.op := by decide
 
 theorem centerless : Binary.Centerless Odbas.Unit.op := by decide
 
+theorem functionally_complete : Binary.FunctionallyComplete Odbas.Unit.op :=
+  fun _ f => by
+    have : f = fun x => x 0 := funext fun _ => rfl
+    rw [this]; exact .variable 0
+
 end binary.unit.op

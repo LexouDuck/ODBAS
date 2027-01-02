@@ -254,4 +254,8 @@ theorem diassociative :
     ¬ Partial.Diassociative (fun a b c => Odbas.Powers.Defined a b ∧ (a : ℝ) ^ (b : ℝ) = c : ℚ → ℚ → ℚ → Prop) :=
   Repeats.not_flexible flexible
 
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (fun a b c => Odbas.Powers.Defined a b ∧ (a : ℝ) ^ (b : ℝ) = c : ℚ → ℚ → ℚ → Prop) :=
+  Repeats.not_complete_of (z := 1) (b := 0) (fun v h => by have := h.2; simp at this; exact_mod_cast this.symm) zero_ne_one
+
 end binary.rat.pow

@@ -1,4 +1,5 @@
 import Odbas
+import Odbas.Terms
 
 /-! (𝕋, webb) -/
 
@@ -52,5 +53,8 @@ theorem right_divisible : ¬ RightDivisible Odbas.Trit.webb := by decide
 
 theorem power_associative : ¬ Binary.PowerAssociative Odbas.Trit.webb :=
   fun h => absurd (h .«0» 1 1) (by decide)
+
+theorem functionally_complete : Binary.FunctionallyComplete Odbas.Trit.webb :=
+  Terms.webb
 
 end binary.trit.webb

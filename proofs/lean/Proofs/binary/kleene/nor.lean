@@ -1,4 +1,5 @@
 import Odbas
+import Odbas.Terms
 
 /-! (K₃, ⊽) -/
 
@@ -54,5 +55,8 @@ theorem power_associative : ¬ Binary.PowerAssociative Odbas.Kleene.nor :=
   fun h => absurd (h .F 1 1) (by decide)
 
 -- Not proved here, though the rules may settle it: periodic, power-associative
+
+theorem functionally_complete : ¬ Binary.FunctionallyComplete Odbas.Kleene.nor :=
+  Terms.not_complete_of (z := .U) (b := .T) rfl (by decide)
 
 end binary.kleene.nor

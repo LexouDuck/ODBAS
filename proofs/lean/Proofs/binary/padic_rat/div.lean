@@ -257,4 +257,8 @@ theorem diassociative :
     ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.Diassociative (fun a b c => b ≠ 0 ∧ a / b = c : Padic p → Padic p → Padic p → Prop) :=
   fun p _ => Repeats.not_flexible (flexible p)
 
+theorem functionally_complete :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.FunctionallyComplete (fun a b c => b ≠ 0 ∧ a / b = c : Padic p → Padic p → Padic p → Prop) :=
+  fun p _ => Repeats.not_complete_of (z := 0) (b := 1) (fun _ h => absurd rfl h.1) one_ne_zero
+
 end binary.padic_rat.div

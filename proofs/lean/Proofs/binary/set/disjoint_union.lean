@@ -1,4 +1,5 @@
 import Odbas.SetOperations
+import Odbas.Terms
 
 /-! (Set, ⊔) -/
 
@@ -155,5 +156,12 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Binary.RightDivisible (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
   disjointUnion_free.not_rightDivisible
+
+theorem functionally_complete :
+    ¬ Binary.FunctionallyComplete (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  Terms.not_complete_of (z := ∅) (b := {∅}) (by
+      ext x; simp) fun h => by
+    have : ∅ ∈ ({∅} : ZFSet.{0}) := ZFSet.mem_singleton.mpr rfl
+    rw [h] at this; exact ZFSet.notMem_empty ∅ this
 
 end binary.set.disjoint_union

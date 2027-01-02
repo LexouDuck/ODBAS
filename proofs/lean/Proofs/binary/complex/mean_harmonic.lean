@@ -236,4 +236,8 @@ theorem diassociative :
     ¬ Partial.Diassociative (fun a b c => a + b ≠ 0 ∧ 2 * a * b / (a + b) = c : ℂ → ℂ → ℂ → Prop) :=
   Repeats.not_left_alternative left_alternative
 
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (fun a b c => a + b ≠ 0 ∧ 2 * a * b / (a + b) = c : ℂ → ℂ → ℂ → Prop) :=
+  Repeats.not_complete_of (z := 0) (b := 1) (fun _ h => absurd (add_zero 0) h.1) one_ne_zero
+
 end binary.complex.mean_harmonic

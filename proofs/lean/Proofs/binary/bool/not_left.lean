@@ -1,4 +1,5 @@
 import Odbas
+import Odbas.Terms
 
 /-! (𝔹, ⌿|) -/
 
@@ -54,5 +55,12 @@ theorem uniquely_regular_not_unique : Binary.NotUnique.UniquelyRegular Odbas.Boo
 
 theorem power_associative : ¬ Binary.PowerAssociative Odbas.Bool.notLeft :=
   fun h => absurd (h true 0 1) (by decide)
+
+theorem functionally_complete : ¬ Binary.FunctionallyComplete Odbas.Bool.notLeft :=
+  Terms.not_complete_unary (fun f => f false ≠ f true) (by decide)
+    (fun f g hf hg => by
+      show Odbas.Bool.notLeft (f false) (g false) ≠ Odbas.Bool.notLeft (f true) (g true)
+      generalize f false = a at *; generalize f true = b at *; generalize g false = c at *; generalize g true = d at *
+      revert a b c d; decide) (f := fun _ => true) (by decide)
 
 end binary.bool.not_left

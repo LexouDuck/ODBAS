@@ -227,4 +227,11 @@ theorem diassociative :
     have := h θ
     exact Classical.not_not.mp fun u => Repeats.not_left_alternative u this
 
+theorem functionally_complete :
+    ∀ (θ : Odbas.Row → Bool), ¬ Partial.FunctionallyComplete (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun θ => Repeats.not_complete_of (z := blank ∅) (b := blank {0}) (fun v h => by
+    have h : thetaJoin θ (blank ∅) (blank ∅) = some v := h
+    rw [thetaJoin_eq] at h
+    rw [← h.2]; ext <;> simp [select, join, blank]) (by decide)
+
 end binary.relation.theta_join

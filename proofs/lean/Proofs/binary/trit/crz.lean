@@ -1,4 +1,5 @@
 import Odbas
+import Odbas.Terms
 
 /-! (𝕋, crz) -/
 
@@ -56,5 +57,18 @@ theorem power_associative : ¬ Binary.PowerAssociative Odbas.Trit.crz :=
   fun h => absurd (h .«0» 0 1) (by decide)
 
 -- Not proved here, though the rules may settle it: periodic, power-associative
+
+/-- All the functions of one variable that it can make, as their three values: six out of 27, and none of them
+always has the same value. -/
+private abbrev made : List (Trit × Trit × Trit) := [(.«0», .«1», .«0»), (.«0», .«1», .«1»), (.«0», .«1», .«2»), (.«1», .«0», .«0»), (.«1», .«0», .«1»), (.«1», .«0», .«2»)]
+
+theorem functionally_complete : ¬ Binary.FunctionallyComplete Odbas.Trit.crz :=
+  Terms.not_complete_unary (fun f => (f .«0», f .«1», f .«2») ∈ made) (by decide)
+    (fun f g hf hg => by
+      show (Trit.crz _ _, Trit.crz _ _, Trit.crz _ _) ∈ made
+      generalize f .«0» = a at *; generalize f .«1» = b at *; generalize f .«2» = c at *
+      generalize g .«0» = a' at *; generalize g .«1» = b' at *; generalize g .«2» = c' at *
+      have all : ∀ p ∈ made, ∀ q ∈ made, (Trit.crz p.1 q.1, Trit.crz p.2.1 q.2.1, Trit.crz p.2.2 q.2.2) ∈ made := by decide
+      exact all _ hf _ hg) (f := fun _ => .«0») (by decide)
 
 end binary.trit.crz

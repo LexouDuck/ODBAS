@@ -3,6 +3,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Part
+import Odbas.Terms
 
 /-! (ℝ⁺*, +) -/
 
@@ -106,5 +107,10 @@ theorem central :
   fun h => by
   have := congrArg Subtype.val (h 1 1 1)
   norm_num at this
+
+theorem functionally_complete :
+    ¬ Binary.FunctionallyComplete ((· + ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
+  Terms.not_complete (fun x => 1 ≤ x.1) (z := ⟨1, one_pos⟩) (b := ⟨1 / 2, by norm_num⟩) le_rfl
+    (fun a b h _ => h.trans (le_add_of_nonneg_right b.2.le)) (by norm_num)
 
 end binary.real_positive.add

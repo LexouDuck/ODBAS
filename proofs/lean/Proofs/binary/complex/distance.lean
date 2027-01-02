@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Basic.Complex.Basic
 import Odbas.Distances
+import Odbas.Terms
 
 /-! (ℂ, dist) -/
 
@@ -139,5 +140,8 @@ theorem left_divisible : ¬ Binary.LeftDivisible (fun a b => (‖a - b‖ : ℂ)
 
 theorem right_divisible : ¬ Binary.RightDivisible (fun a b => (‖a - b‖ : ℂ) : ℂ → ℂ → ℂ) :=
   far.not_rightDivisible
+
+theorem functionally_complete : ¬ Binary.FunctionallyComplete (fun a b => (‖a - b‖ : ℂ) : ℂ → ℂ → ℂ) :=
+  Terms.not_complete_of (z := 0) (b := 1) (by simp) one_ne_zero
 
 end binary.complex.distance
