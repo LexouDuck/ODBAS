@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.NormNum
+import Odbas.Between
 import Odbas.Generic
 import Odbas.Orders
 
@@ -32,5 +33,8 @@ theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair ((· ≤ ·) : �
   Orders.le_not_hasIncreasingPair
 
 theorem set_like : Endorelation.SetLike ((· ≤ ·) : ℚ → ℚ → Prop) := Endorelation.setLike _
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≤ ·) : ℚ → ℚ → Prop) :=
+  Between.not_le (zero_lt_one : (0 : ℚ) < 1)
 
 end endorelation.rat.le

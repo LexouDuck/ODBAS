@@ -52,4 +52,7 @@ theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair ((· ≠ ·) : O
 
 theorem set_like : Endorelation.SetLike ((· ≠ ·) : Odbas.Hand → Odbas.Hand → Prop) := Endorelation.setLike _
 
+theorem locally_finite : Endorelation.LocallyFinite ((· ≠ ·) : Odbas.Hand → Odbas.Hand → Prop) :=
+  fun _ _ => ⟨[.rock, .paper, .scissors], fun x _ _ => by cases x <;> decide⟩
+
 end endorelation.rps.ne

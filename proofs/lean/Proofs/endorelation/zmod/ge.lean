@@ -1,4 +1,5 @@
 import Mathlib.Data.ZMod.Basic
+import Odbas.Between
 import Odbas.PartOrders
 
 /-! (ℤ/nℤ, ≥) -/
@@ -150,5 +151,9 @@ theorem many_to_many :
 theorem set_like :
     ∀ (n : ℕ) [NeZero n], Endorelation.SetLike (fun a b => a.val ≥ b.val : ZMod n → ZMod n → Prop) :=
   fun n _ => Endorelation.setLike _
+
+theorem locally_finite :
+    ∀ (n : ℕ) [NeZero n], Endorelation.LocallyFinite (fun a b => a.val ≥ b.val : ZMod n → ZMod n → Prop) :=
+  fun n _ => Between.finite
 
 end endorelation.zmod.ge

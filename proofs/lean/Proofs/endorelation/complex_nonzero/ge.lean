@@ -1,5 +1,6 @@
 import Mathlib.Algebra.GroupWithZero.Units.Equiv
 import Mathlib.LinearAlgebra.Complex.Module
+import Odbas.Between
 import Odbas.Relations
 
 /-! (ℂ*, ≥) -/
@@ -173,5 +174,9 @@ theorem downward_directed :
 
 theorem set_like : Endorelation.SetLike (fun a b => Odbas.RealStep.le b.1 a.1 : ℂˣ → ℂˣ → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (fun a b => Odbas.RealStep.le b.1 a.1 : ℂˣ → ℂˣ → Prop) :=
+  Between.conv (Between.not_step (Units.val : ℂˣ → ℂ) fun r h => ⟨Units.mk0 (r • 1) (smul_ne_zero h one_ne_zero), rfl⟩)
 
 end endorelation.complex_nonzero.ge

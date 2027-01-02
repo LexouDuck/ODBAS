@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Topology.Instances.AddCircle.Defs
+import Odbas.Between
 import Odbas.Groups
 import Odbas.Relations
 import Odbas.Sizes
@@ -173,5 +174,9 @@ theorem subsets_have_least :
 theorem set_like :
     Endorelation.SetLike ((· ≠ ·) : AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi) → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite ((· ≠ ·) : AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi) → Prop) :=
+  Between.ne
 
 end endorelation.circle.ne

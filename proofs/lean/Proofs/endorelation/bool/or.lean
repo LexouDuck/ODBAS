@@ -52,4 +52,7 @@ theorem set_like : Endorelation.SetLike (Odbas.rel Bool.or) := Endorelation.setL
 
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair, subsets-have-least
 
+theorem locally_finite : Endorelation.LocallyFinite (Odbas.rel Bool.or) :=
+  fun _ _ => ⟨[false, true], fun x _ _ => by cases x <;> decide⟩
+
 end endorelation.bool.or

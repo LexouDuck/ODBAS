@@ -1,4 +1,6 @@
 import Mathlib.Tactic.Tauto
+import Odbas.Between
+import Odbas.Sizes
 import Odbas.ZeroDivisors
 
 /-! (𝕊, ∣) -/
@@ -174,5 +176,12 @@ theorem subsets_have_least :
 theorem set_like :
     Endorelation.SetLike (fun a b => ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   Endorelation.setLike _
+
+private instance : Infinite Odbas.Sedenion := .of_injective (fun r : ℝ => r • 1) fun _ _ h => Hypercomplex.real_injective h
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (fun a b => ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Between.infinite 1 0 (id : Odbas.Sedenion → Odbas.Sedenion) (fun _ _ h => h) fun n =>
+    ⟨⟨n, (one_mul n).symm⟩, ⟨0, (mul_zero n).symm⟩⟩
 
 end endorelation.sedenion.dvd

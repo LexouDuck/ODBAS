@@ -59,4 +59,7 @@ theorem subsets_have_least : Endorelation.SubsetsHaveLeast (Odbas.rel Odbas.Klee
 
 theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Kleene.le) := Endorelation.setLike _
 
+theorem locally_finite : Endorelation.LocallyFinite (Odbas.rel Odbas.Kleene.le) :=
+  fun _ _ => ⟨[.T, .U, .F], fun x _ _ => by cases x <;> decide⟩
+
 end endorelation.kleene.le

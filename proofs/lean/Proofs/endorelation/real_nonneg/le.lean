@@ -1,4 +1,7 @@
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.Between
 import Odbas.PartOrders
 
 /-! (ℝ⁺, ≤) -/
@@ -146,5 +149,9 @@ theorem trichotomous :
 
 theorem set_like : Endorelation.SetLike ((· ≤ ·) : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite ((· ≤ ·) : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → Prop) :=
+  Between.not_part (K := ℝ) (p := fun x => 0 ≤ x) (a := 1/4) (b := 1/2) (by norm_num) fun x _ _ => by linarith
 
 end endorelation.real_nonneg.le

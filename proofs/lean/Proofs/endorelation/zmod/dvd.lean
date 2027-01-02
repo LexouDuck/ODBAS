@@ -1,6 +1,7 @@
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Tauto
+import Odbas.Between
 import Odbas.Endorelation
 
 /-! (ℤ/nℤ, ∣) -/
@@ -184,5 +185,9 @@ theorem set_like : ∀ (n : ℕ) [NeZero n], Endorelation.SetLike ((· ∣ ·) :
 theorem many_to_many :
     ¬ ∀ (n : ℕ) [NeZero n], Endorelation.ManyToMany ((· ∣ ·) : ZMod n → ZMod n → Prop) :=
   fun h => (h 1).1 (by unfold Endorelation.LeftUnique; decide)
+
+theorem locally_finite :
+    ∀ (n : ℕ) [NeZero n], Endorelation.LocallyFinite ((· ∣ ·) : ZMod n → ZMod n → Prop) :=
+  fun n _ => Between.finite
 
 end endorelation.zmod.dvd

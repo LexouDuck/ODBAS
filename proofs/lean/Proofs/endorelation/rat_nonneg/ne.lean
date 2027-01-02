@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.NormNum
+import Odbas.Between
 import Odbas.Relations
 import Odbas.Sizes
 
@@ -166,5 +167,9 @@ theorem subsets_have_least :
 
 theorem set_like : Endorelation.SetLike ((· ≠ ·) : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite ((· ≠ ·) : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → Prop) :=
+  Between.ne
 
 end endorelation.rat_nonneg.ne

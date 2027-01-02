@@ -1,4 +1,7 @@
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.Between
 import Odbas.PartOrders
 
 /-! (ℝ*, ≥) -/
@@ -115,5 +118,8 @@ theorem trichotomous : ¬ Endorelation.Trichotomous ((· ≥ ·) : ℝˣ → ℝ
   Relations.Strict.Weak.not_trichotomous le t.toStrict
 
 theorem set_like : Endorelation.SetLike ((· ≥ ·) : ℝˣ → ℝˣ → Prop) := Endorelation.setLike _
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≥ ·) : ℝˣ → ℝˣ → Prop) :=
+  Between.conv (Between.not_units (K := ℝ))
 
 end endorelation.real_nonzero.ge

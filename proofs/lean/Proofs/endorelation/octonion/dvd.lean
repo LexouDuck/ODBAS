@@ -1,6 +1,8 @@
+import Odbas.Between
 import Odbas.Divisibility
 import Odbas.NearMisses
 import Odbas.Octonions
+import Odbas.Sizes
 
 /-! (𝕆, ∣) -/
 
@@ -190,5 +192,12 @@ theorem downward_directed :
 theorem set_like :
     Endorelation.SetLike (fun a b => ∃ c, b = a * c : Odbas.Octonion → Odbas.Octonion → Prop) :=
   Endorelation.setLike _
+
+private instance : Infinite Odbas.Octonion := .of_injective (fun r : ℝ => r • 1) fun _ _ h => Hypercomplex.real_injective h
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (fun a b => ∃ c, b = a * c : Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Between.infinite 1 0 (id : Odbas.Octonion → Odbas.Octonion) (fun _ _ h => h) fun n =>
+    ⟨⟨n, (one_mul n).symm⟩, ⟨0, (mul_zero n).symm⟩⟩
 
 end endorelation.octonion.dvd

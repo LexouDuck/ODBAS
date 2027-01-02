@@ -1,4 +1,5 @@
 import Mathlib.NumberTheory.Padics.PadicNumbers
+import Odbas.Between
 import Odbas.Relations
 import Odbas.Sizes
 
@@ -174,5 +175,9 @@ theorem set_like :
 theorem many_to_many :
     ∀ (p : ℕ) [Fact p.Prime], Endorelation.ManyToMany ((· ≠ ·) : Padic p → Padic p → Prop) :=
   fun p _ => Relations.Ne.many_to_many
+
+theorem locally_finite :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Endorelation.LocallyFinite ((· ≠ ·) : Padic p → Padic p → Prop) :=
+  fun p _ => Between.ne
 
 end endorelation.padic_rat.ne

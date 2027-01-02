@@ -1,6 +1,7 @@
 import Mathlib.Data.Int.Notation
 import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.NormNum
+import Odbas.Between
 import Odbas.Relations
 import Odbas.Sizes
 
@@ -167,5 +168,9 @@ theorem subsets_have_least :
 
 theorem set_like : Endorelation.SetLike ((· ≠ ·) : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite ((· ≠ ·) : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → Prop) :=
+  Between.ne
 
 end endorelation.nat_nonzero.ne

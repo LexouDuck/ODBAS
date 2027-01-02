@@ -1,3 +1,4 @@
+import Odbas.Between
 import Odbas.LineFacts
 
 /-! (ℒ⁺(H²), ⦦) -/
@@ -88,5 +89,9 @@ theorem has_greatest :
 theorem set_like :
     Endorelation.SetLike (Odbas.Line.Obtuse : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (Odbas.Line.Obtuse : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
+  (Lines.directed Lines.obtuse_comm).not_locallyFinite Lines.obtuses Lines.obtuses_apart Lines.obtuses_obtuse
 
 end endorelation.plane_hyperbolic_oriented.obtuse

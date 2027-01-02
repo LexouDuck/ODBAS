@@ -1,3 +1,4 @@
+import Odbas.Between
 import Odbas.Relations
 import Odbas.Slices
 
@@ -175,5 +176,9 @@ theorem downward_directed :
 theorem set_like :
     Endorelation.SetLike (fun a b => Odbas.RealStep.le a.1 b.1 : {x : Odbas.Sedenion // x ≠ 0} → {x : Odbas.Sedenion // x ≠ 0} → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (fun a b => Odbas.RealStep.le a.1 b.1 : {x : Odbas.Sedenion // x ≠ 0} → {x : Odbas.Sedenion // x ≠ 0} → Prop) :=
+  Between.not_step (Subtype.val : {x : Odbas.Sedenion // x ≠ 0} → Odbas.Sedenion) fun r h => ⟨⟨r • 1, Between.real_ne_zero h⟩, rfl⟩
 
 end endorelation.sedenion_nonzero.le

@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.NormNum
+import Odbas.Between
 import Odbas.Relations
 import Odbas.Sizes
 
@@ -124,5 +125,8 @@ theorem subsets_have_least : ¬ Endorelation.SubsetsHaveLeast ((· ≠ ·) : ℚ
   Relations.Ne.not_subsets_have_least
 
 theorem set_like : Endorelation.SetLike ((· ≠ ·) : ℚˣ → ℚˣ → Prop) := Endorelation.setLike _
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≠ ·) : ℚˣ → ℚˣ → Prop) :=
+  Between.ne
 
 end endorelation.rat_nonzero.ne

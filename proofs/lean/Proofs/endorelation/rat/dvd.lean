@@ -1,7 +1,9 @@
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.NormNum
+import Odbas.Between
 import Odbas.Divisibility
 import Odbas.NearMisses
+import Odbas.Sizes
 
 /-! (ℚ, ∣) -/
 
@@ -122,5 +124,8 @@ theorem downward_directed : Endorelation.DownwardDirected ((· ∣ ·) : ℚ →
   d.downward_directed
 
 theorem set_like : Endorelation.SetLike ((· ∣ ·) : ℚ → ℚ → Prop) := Endorelation.setLike _
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ∣ ·) : ℚ → ℚ → Prop) :=
+  Between.infinite 1 0 (id : ℚ → ℚ) (fun _ _ h => h) fun n => ⟨one_dvd n, dvd_zero n⟩
 
 end endorelation.rat.dvd

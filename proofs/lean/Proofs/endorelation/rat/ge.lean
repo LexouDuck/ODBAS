@@ -1,6 +1,7 @@
 import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Ring.Rat
+import Odbas.Between
 import Odbas.Relations
 
 /-! (ℚ, ≥) -/
@@ -112,5 +113,8 @@ theorem comparable : Endorelation.Comparable ((· ≥ ·) : ℚ → ℚ → Prop
   Relations.Total.Weak.comparable le o.toTotal
 
 theorem set_like : Endorelation.SetLike ((· ≥ ·) : ℚ → ℚ → Prop) := Endorelation.setLike _
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≥ ·) : ℚ → ℚ → Prop) :=
+  Between.not_ge (zero_lt_one : (0 : ℚ) < 1)
 
 end endorelation.rat.ge

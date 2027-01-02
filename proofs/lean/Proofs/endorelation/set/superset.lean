@@ -1,5 +1,7 @@
 import Mathlib.SetTheory.ZFC.Basic
+import Odbas.Between
 import Odbas.Sets
+import Odbas.Sizes
 
 /-! (Set, ⊇) -/
 
@@ -123,5 +125,20 @@ theorem semitransitive : ¬ Endorelation.Semitransitive ((· ⊇ ·) : ZFSet.{0}
 theorem has_increasing_pair :
     ¬ Endorelation.HasIncreasingPair ((· ⊇ ·) : ZFSet.{0} → ZFSet.{0} → Prop) := fun h => by
   obtain ⟨i, j, h, s⟩ := h fun n => {element n}; exact singletons h.ne' s
+
+/-- Endlessly many elements, all in one set. -/
+private noncomputable def many : ℕ ↪ ZFSet.{0} := Infinite.natEmbedding ZFSet.{0}
+private noncomputable def all : ZFSet.{0} := ZFSet.range many
+private theorem mem (n : ℕ) : many n ∈ all := ZFSet.mem_range.mpr ⟨n, rfl⟩
+private theorem single (n : ℕ) : {many n} ⊆ all := fun _ h => ZFSet.mem_singleton.mp h ▸ mem n
+private theorem injective : Function.Injective fun n => ({many n} : ZFSet) := fun _ _ h =>
+  many.injective (ZFSet.singleton_injective h)
+private theorem empty_ssubset (n : ℕ) : ∅ ⊂ ({many n} : ZFSet) :=
+  ⟨ZFSet.empty_subset _, fun h => ZFSet.notMem_empty _ (h (ZFSet.mem_singleton.mpr rfl))⟩
+private theorem ssubset_all (n : ℕ) : {many n} ⊂ all :=
+  ⟨single n, fun h => absurd (many.injective (ZFSet.mem_singleton.mp (h (mem (n + 1))))) (by omega)⟩
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ⊇ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  Between.infinite all ∅ _ injective fun n => ⟨single n, ZFSet.empty_subset _⟩
 
 end endorelation.set.superset

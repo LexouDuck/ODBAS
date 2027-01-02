@@ -1,4 +1,6 @@
+import Mathlib.Order.Interval.Finset.Nat
 import Odbas
+import Odbas.Between
 
 /-! (ℕ, <) -/
 
@@ -11,7 +13,7 @@ theorem empty : ¬ Empty ((· < ·) : Nat → Nat → Prop) := fun h => absurd (
 theorem identity : ¬ Identity ((· < ·) : Nat → Nat → Prop) := fun h => absurd (h 0 0) (by decide)
 theorem anti_identity : ¬ AntiIdentity ((· < ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 1 0) (by decide)
-theorem reflexive : ¬ Reflexive ((· < ·) : Nat → Nat → Prop) := by grind
+theorem reflexive : ¬ Endorelation.Reflexive ((· < ·) : Nat → Nat → Prop) := by grind
 theorem anti_reflexive : AntiReflexive ((· < ·) : Nat → Nat → Prop) := by intros; grind
 theorem coreflexive : ¬ Coreflexive ((· < ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 1) (by decide)
@@ -20,12 +22,12 @@ theorem left_quasi_reflexive : ¬ LeftQuasiReflexive ((· < ·) : Nat → Nat �
   fun h => absurd (h 0 1) (by decide)
 theorem right_quasi_reflexive : ¬ RightQuasiReflexive ((· < ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 1) (by decide)
-theorem symmetric : ¬ Symmetric ((· < ·) : Nat → Nat → Prop) :=
+theorem symmetric : ¬ Endorelation.Symmetric ((· < ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 1) (by decide)
-theorem asymmetric : Asymmetric ((· < ·) : Nat → Nat → Prop) := by intros; grind
+theorem asymmetric : Endorelation.Asymmetric ((· < ·) : Nat → Nat → Prop) := by intros; grind
 theorem anti_symmetric : AntiSymmetric ((· < ·) : Nat → Nat → Prop) := by intros; grind
 theorem anti_asymmetric : AntiAsymmetric ((· < ·) : Nat → Nat → Prop) := by intros; grind
-theorem transitive : Transitive ((· < ·) : Nat → Nat → Prop) := by intros; grind
+theorem transitive : Endorelation.Transitive ((· < ·) : Nat → Nat → Prop) := by intros; grind
 theorem anti_transitive : ¬ AntiTransitive ((· < ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 1 2) (by decide)
 theorem cotransitive : Cotransitive ((· < ·) : Nat → Nat → Prop) := by intros; grind
@@ -62,7 +64,7 @@ theorem right_total : ¬ RightTotal ((· < ·) : Nat → Nat → Prop) :=
 theorem right_total_except : Endorelation.Except.RightTotal ((· < ·) : Nat → Nat → Prop) 0 :=
   fun a h => ⟨0, Nat.pos_of_ne_zero h⟩
 
-theorem dense : ¬ Dense ((· < ·) : Nat → Nat → Prop) :=
+theorem dense : ¬ Endorelation.Dense ((· < ·) : Nat → Nat → Prop) :=
   fun h => have ⟨x, h₀, h₁⟩ := h 0 1 (by decide); by omega
 
 theorem has_least : ¬ HasLeast ((· < ·) : Nat → Nat → Prop) := fun ⟨m, h⟩ => Nat.lt_irrefl m (h m)
@@ -91,5 +93,8 @@ theorem upward_directed : Endorelation.UpwardDirected ((· < ·) : Nat → Nat �
 theorem set_like : Endorelation.SetLike ((· < ·) : Nat → Nat → Prop) := Endorelation.setLike _
 
 -- Not proved here, though the rules may settle it: has-increasing-pair, subsets-have-least
+
+theorem locally_finite : Endorelation.LocallyFinite ((· < ·) : Nat → Nat → Prop) :=
+  Between.lt
 
 end endorelation.nat.lt

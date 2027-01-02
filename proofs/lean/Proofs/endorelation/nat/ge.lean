@@ -1,4 +1,6 @@
+import Mathlib.Order.Interval.Finset.Nat
 import Odbas
+import Odbas.Between
 
 /-! (ℕ, ≥) -/
 
@@ -11,7 +13,7 @@ theorem empty : ¬ Empty ((· ≥ ·) : Nat → Nat → Prop) := fun h => absurd
 theorem identity : ¬ Identity ((· ≥ ·) : Nat → Nat → Prop) := fun h => absurd (h 1 0) (by decide)
 theorem anti_identity : ¬ AntiIdentity ((· ≥ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 0) (by decide)
-theorem reflexive : Reflexive ((· ≥ ·) : Nat → Nat → Prop) := by intros; grind
+theorem reflexive : Endorelation.Reflexive ((· ≥ ·) : Nat → Nat → Prop) := by intros; grind
 theorem anti_reflexive : ¬ AntiReflexive ((· ≥ ·) : Nat → Nat → Prop) := by grind
 theorem coreflexive : ¬ Coreflexive ((· ≥ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 1) (by decide)
@@ -20,13 +22,13 @@ theorem anti_coreflexive : ¬ AntiCoreflexive ((· ≥ ·) : Nat → Nat → Pro
 theorem left_quasi_reflexive : LeftQuasiReflexive ((· ≥ ·) : Nat → Nat → Prop) := by intros; grind
 theorem right_quasi_reflexive : RightQuasiReflexive ((· ≥ ·) : Nat → Nat → Prop) :=
   by intros; grind
-theorem symmetric : ¬ Symmetric ((· ≥ ·) : Nat → Nat → Prop) := fun h => absurd (h 1) (by decide)
-theorem asymmetric : ¬ Asymmetric ((· ≥ ·) : Nat → Nat → Prop) :=
+theorem symmetric : ¬ Endorelation.Symmetric ((· ≥ ·) : Nat → Nat → Prop) := fun h => absurd (h 1) (by decide)
+theorem asymmetric : ¬ Endorelation.Asymmetric ((· ≥ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0) (by decide)
 theorem anti_symmetric : AntiSymmetric ((· ≥ ·) : Nat → Nat → Prop) := by intros; grind
 theorem anti_asymmetric : ¬ AntiAsymmetric ((· ≥ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0) (by decide)
-theorem transitive : Transitive ((· ≥ ·) : Nat → Nat → Prop) := by intros; grind
+theorem transitive : Endorelation.Transitive ((· ≥ ·) : Nat → Nat → Prop) := by intros; grind
 theorem anti_transitive : ¬ AntiTransitive ((· ≥ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 0 0) (by decide)
 theorem cotransitive : Cotransitive ((· ≥ ·) : Nat → Nat → Prop) := by intros; grind
@@ -71,5 +73,8 @@ theorem difunctional : ¬ Difunctional ((· ≥ ·) : Nat → Nat → Prop) :=
 theorem set_like : Endorelation.SetLike ((· ≥ ·) : Nat → Nat → Prop) := Endorelation.setLike _
 
 -- Not proved here, though the rules may settle it: well-founded, left-total, right-total, dense
+
+theorem locally_finite : Endorelation.LocallyFinite ((· ≥ ·) : Nat → Nat → Prop) :=
+  Between.ge
 
 end endorelation.nat.ge

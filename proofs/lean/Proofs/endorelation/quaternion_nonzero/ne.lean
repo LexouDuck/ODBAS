@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Quaternion
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
+import Odbas.Between
 import Odbas.Relations
 import Odbas.Sizes
 
@@ -172,5 +173,9 @@ theorem subsets_have_least :
 theorem set_like :
     Endorelation.SetLike ((· ≠ ·) : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite ((· ≠ ·) : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop) :=
+  Between.ne
 
 end endorelation.quaternion_nonzero.ne

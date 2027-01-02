@@ -1,4 +1,5 @@
 import Mathlib.Tactic.NormNum
+import Odbas.Between
 import Odbas.Octonions
 import Odbas.Relations
 import Odbas.Sizes
@@ -171,5 +172,9 @@ theorem subsets_have_least :
 theorem set_like :
     Endorelation.SetLike ((· ≠ ·) : {x : Odbas.Octonion // x ≠ 0} → {x : Odbas.Octonion // x ≠ 0} → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite ((· ≠ ·) : {x : Odbas.Octonion // x ≠ 0} → {x : Odbas.Octonion // x ≠ 0} → Prop) :=
+  Between.ne
 
 end endorelation.octonion_nonzero.ne

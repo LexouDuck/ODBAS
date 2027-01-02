@@ -1,4 +1,5 @@
 import Mathlib.GroupTheory.SpecificGroups.Quaternion
+import Odbas.Between
 import Odbas.Relations
 import Odbas.Sizes
 
@@ -174,5 +175,9 @@ theorem set_like :
 theorem many_to_many :
     ∀ (n : ℕ) [Fact (2 ≤ n)], Endorelation.ManyToMany ((· ≠ ·) : QuaternionGroup n → QuaternionGroup n → Prop) :=
   fun n _ => Relations.Ne.many_to_many
+
+theorem locally_finite :
+    ∀ (n : ℕ) [Fact (2 ≤ n)], Endorelation.LocallyFinite ((· ≠ ·) : QuaternionGroup n → QuaternionGroup n → Prop) :=
+  fun n _ => Between.finite
 
 end endorelation.dicyclic.ne

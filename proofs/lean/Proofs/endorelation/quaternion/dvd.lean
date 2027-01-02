@@ -1,8 +1,10 @@
 import Mathlib.Algebra.Quaternion
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
+import Odbas.Between
 import Odbas.Divisibility
 import Odbas.NearMisses
+import Odbas.Sizes
 
 /-! (ℍ, ∣) -/
 
@@ -168,5 +170,10 @@ theorem downward_directed :
 
 theorem set_like : Endorelation.SetLike ((· ∣ ·) : Quaternion ℝ → Quaternion ℝ → Prop) :=
   Endorelation.setLike _
+
+private instance : Infinite (Quaternion ℝ) := .of_injective (fun r : ℝ => r • 1) fun _ _ h => Hypercomplex.real_injective h
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ∣ ·) : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Between.infinite 1 0 (id : Quaternion ℝ → Quaternion ℝ) (fun _ _ h => h) fun n => ⟨one_dvd n, dvd_zero n⟩
 
 end endorelation.quaternion.dvd

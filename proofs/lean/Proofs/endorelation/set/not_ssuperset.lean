@@ -1,5 +1,7 @@
 import Mathlib.SetTheory.ZFC.Basic
+import Odbas.Between
 import Odbas.Sets
+import Odbas.Sizes
 
 /-! (Set, ⊅) -/
 
@@ -128,5 +130,17 @@ theorem subsets_have_least : ¬ Endorelation.SubsetsHaveLeast (fun a b : ZFSet.{
   -- {0, 1, 2…} ⊃ {1, 2…} ⊃ {2…} … never ends
   obtain ⟨m, ⟨n, rfl⟩, h⟩ := h (fun x => ∃ n, shrinking n = x) ⟨_, 0, rfl⟩
   exact h _ ⟨n + 1, rfl⟩ (shrinking_ssubset n.lt_succ_self)
+
+/-- The sets {{∅}}, {{{∅}}}…: one for each set. None has ∅ in it. -/
+private def one (x : ZFSet.{0}) : ZFSet.{0} := {{x}}
+private theorem one_injective : Function.Injective one := fun x y h =>
+  ZFSet.singleton_injective (ZFSet.singleton_injective h)
+private theorem one_ne (x : ZFSet.{0}) : ({x} : ZFSet) ≠ ∅ := fun h => ZFSet.notMem_empty x (h ▸ ZFSet.mem_singleton.mpr rfl)
+private theorem not_empty_mem (x : ZFSet.{0}) : ∅ ∉ one x := fun h => one_ne x (ZFSet.mem_singleton.mp h).symm
+private theorem not_sub (x : ZFSet.{0}) : ¬ {∅} ⊆ one x := fun h => not_empty_mem x (h (ZFSet.mem_singleton.mpr rfl))
+private theorem not_sub_empty (x : ZFSet.{0}) : ¬ one x ⊆ ∅ := fun h => ZFSet.notMem_empty _ (h (ZFSet.mem_singleton.mpr rfl))
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite (fun a b : ZFSet.{0} => ¬ a ⊃ b) :=
+  Between.infinite ∅ {∅} one one_injective fun x => ⟨fun h => not_sub_empty x h.1, fun h => not_sub x h.1⟩
 
 end endorelation.set.not_ssuperset

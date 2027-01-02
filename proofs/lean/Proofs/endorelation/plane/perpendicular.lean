@@ -1,3 +1,4 @@
+import Odbas.Between
 import Odbas.LineFacts
 
 /-! (ℒ(ℝ²), ∟) -/
@@ -93,5 +94,9 @@ theorem difunctional :
 theorem set_like :
     Endorelation.SetLike (Odbas.Undirected.rel Odbas.Line.Perpendicular : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (Odbas.Undirected.rel Odbas.Line.Perpendicular : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  (Lines.undirected Lines.perp_comm Lines.perp_reverse).not_locallyFinite Lines.crossings Lines.crossings_apart Lines.crossings_perp
 
 end endorelation.plane.perpendicular

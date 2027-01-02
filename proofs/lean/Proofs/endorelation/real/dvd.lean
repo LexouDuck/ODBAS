@@ -1,7 +1,9 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
+import Odbas.Between
 import Odbas.Divisibility
 import Odbas.NearMisses
+import Odbas.Sizes
 
 /-! (ℝ, ∣) -/
 
@@ -122,5 +124,8 @@ theorem downward_directed : Endorelation.DownwardDirected ((· ∣ ·) : ℝ →
   d.downward_directed
 
 theorem set_like : Endorelation.SetLike ((· ∣ ·) : ℝ → ℝ → Prop) := Endorelation.setLike _
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ∣ ·) : ℝ → ℝ → Prop) :=
+  Between.infinite 1 0 (id : ℝ → ℝ) (fun _ _ h => h) fun n => ⟨one_dvd n, dvd_zero n⟩
 
 end endorelation.real.dvd

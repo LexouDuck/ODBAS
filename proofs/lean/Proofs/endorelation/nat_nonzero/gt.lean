@@ -1,3 +1,5 @@
+import Mathlib.Order.Interval.Finset.Nat
+import Odbas.Between
 import Odbas.NearMisses
 import Odbas.PartOrders
 
@@ -183,5 +185,9 @@ theorem downward_directed :
 
 theorem set_like : Endorelation.SetLike ((· > ·) : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    Endorelation.LocallyFinite ((· > ·) : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → Prop) :=
+  Between.part (S := ℕ) Between.gt _
 
 end endorelation.nat_nonzero.gt

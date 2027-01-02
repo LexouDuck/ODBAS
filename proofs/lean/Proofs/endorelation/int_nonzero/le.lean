@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Order.Group.Int
+import Mathlib.Data.Int.Interval
+import Odbas.Between
 import Odbas.PartOrders
 
 /-! (ℤ*, ≤) -/
@@ -145,5 +148,9 @@ theorem trichotomous :
 
 theorem set_like : Endorelation.SetLike ((· ≤ ·) : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0} → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    Endorelation.LocallyFinite ((· ≤ ·) : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0} → Prop) :=
+  Between.part (S := ℤ) Between.le _
 
 end endorelation.int_nonzero.le

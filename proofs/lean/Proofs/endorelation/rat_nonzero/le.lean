@@ -1,4 +1,8 @@
 import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.Between
 import Odbas.PartOrders
 
 /-! (ℚ*, ≤) -/
@@ -114,5 +118,8 @@ theorem trichotomous : ¬ Endorelation.Trichotomous ((· ≤ ·) : ℚˣ → ℚ
   Relations.Strict.Weak.not_trichotomous le t.toStrict
 
 theorem set_like : Endorelation.SetLike ((· ≤ ·) : ℚˣ → ℚˣ → Prop) := Endorelation.setLike _
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≤ ·) : ℚˣ → ℚˣ → Prop) :=
+  Between.not_units (K := ℚ)
 
 end endorelation.rat_nonzero.le

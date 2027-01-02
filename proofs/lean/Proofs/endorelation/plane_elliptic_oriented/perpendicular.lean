@@ -1,3 +1,4 @@
+import Odbas.Between
 import Odbas.LineFacts
 
 /-! (ℒ⁺(ℝP²), ∟) -/
@@ -89,5 +90,9 @@ theorem has_greatest :
 theorem set_like :
     Endorelation.SetLike (Odbas.Line.Perpendicular : Odbas.Line 1 → Odbas.Line 1 → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (Odbas.Line.Perpendicular : Odbas.Line 1 → Odbas.Line 1 → Prop) :=
+  (Lines.directed Lines.perp_comm).not_locallyFinite Lines.through Lines.through_apart Lines.through_perp
 
 end endorelation.plane_elliptic_oriented.perpendicular

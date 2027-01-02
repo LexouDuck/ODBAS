@@ -52,4 +52,7 @@ theorem upward_directed : ¬ UpwardDirected (Odbas.rel Odbas.Hand5.beats) := by 
 
 theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Hand5.beats) := Endorelation.setLike _
 
+theorem locally_finite : Endorelation.LocallyFinite (Odbas.rel Odbas.Hand5.beats) :=
+  fun _ _ => ⟨[.rock, .paper, .scissors, .Spock, .lizard], fun x _ _ => by cases x <;> decide⟩
+
 end endorelation.rpsls.beats

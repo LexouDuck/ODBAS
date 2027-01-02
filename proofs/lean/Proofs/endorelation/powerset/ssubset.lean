@@ -1,4 +1,5 @@
 import Mathlib.Tactic.Tauto
+import Odbas.Between
 import Odbas.NearMisses
 import Odbas.Subsets
 
@@ -201,5 +202,9 @@ theorem subsets_have_least :
     ¬ ∀ (X : Type), Endorelation.SubsetsHaveLeast ((· ⊂ ·) : Set X → Set X → Prop) :=
   fun h => by
     obtain ⟨m, _, g⟩ := h Bool (fun _ => True) ⟨∅, trivial⟩; exact ssubset_irrefl m (g m trivial)
+
+theorem locally_finite : ¬ ∀ (X : Type), Endorelation.LocallyFinite ((· ⊂ ·) : Set X → Set X → Prop) :=
+  fun h => Between.infinite (S := Set ℕ) ∅ Set.univ (fun n : ℕ => {n}) Set.singleton_injective (fun n =>
+    ⟨Set.empty_ssubset_singleton, (Set.ssubset_univ_iff.mpr (Set.ne_univ_iff_exists_notMem _ |>.mpr ⟨n + 1, by simp⟩))⟩) (h ℕ)
 
 end endorelation.powerset.ssubset

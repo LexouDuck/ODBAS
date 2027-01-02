@@ -1,3 +1,4 @@
+import Odbas.Between
 import Odbas.LineFacts
 
 /-! (ℒ⁺(H²), ∟) -/
@@ -94,5 +95,9 @@ theorem difunctional :
 theorem set_like :
     Endorelation.SetLike (Odbas.Line.Perpendicular : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (Odbas.Line.Perpendicular : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
+  (Lines.directed Lines.perp_comm).not_locallyFinite Lines.across Lines.across_apart Lines.across_perp
 
 end endorelation.plane_hyperbolic_oriented.perpendicular

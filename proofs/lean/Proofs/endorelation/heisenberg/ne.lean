@@ -1,4 +1,5 @@
 import Mathlib.Tactic.NormNum
+import Odbas.Between
 import Odbas.Heisenberg
 import Odbas.Relations
 import Odbas.Sizes
@@ -166,5 +167,9 @@ theorem subsets_have_least :
 
 theorem set_like : Endorelation.SetLike ((· ≠ ·) : Odbas.Heisenberg → Odbas.Heisenberg → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite ((· ≠ ·) : Odbas.Heisenberg → Odbas.Heisenberg → Prop) :=
+  Between.ne
 
 end endorelation.heisenberg.ne

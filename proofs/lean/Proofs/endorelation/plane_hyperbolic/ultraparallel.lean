@@ -1,3 +1,4 @@
+import Odbas.Between
 import Odbas.LineFacts
 
 /-! (ℒ(H²), ∥) -/
@@ -83,5 +84,9 @@ theorem has_greatest :
 theorem set_like :
     Endorelation.SetLike (Odbas.Undirected.rel Odbas.Line.Ultraparallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (Odbas.Undirected.rel Odbas.Line.Ultraparallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
+  (Lines.undirected Lines.ultra_comm Lines.ultra_reverse).not_locallyFinite Lines.afar Lines.afar_apart Lines.afar_ultra
 
 end endorelation.plane_hyperbolic.ultraparallel

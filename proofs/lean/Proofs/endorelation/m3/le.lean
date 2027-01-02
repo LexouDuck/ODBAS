@@ -50,4 +50,7 @@ theorem has_increasing_pair : Endorelation.HasIncreasingPair (Odbas.rel Odbas.Di
 
 -- Not proved here, though the rules may settle it: well-founded, compatible, set-like, subsets-have-least
 
+theorem locally_finite : Endorelation.LocallyFinite (Odbas.rel Odbas.Diamond.le) :=
+  fun _ _ => ⟨[.«0», .a, .b, .c, .«1»], fun x _ _ => by cases x <;> decide⟩
+
 end endorelation.m3.le

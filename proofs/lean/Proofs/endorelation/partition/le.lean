@@ -1,4 +1,6 @@
+import Odbas.Between
 import Odbas.Partitions
+import Odbas.Sizes
 
 /-! (Part(X), ≤) -/
 
@@ -72,5 +74,10 @@ theorem semitransitive :
 theorem transitivity_of_incomparability :
     ¬ ∀ (X : Type), Endorelation.TransitivityOfIncomparability ((· ≤ ·) : Setoid X → Setoid X → Prop) :=
   fun h => Bounded.Order.not_transitivityOfIncomparability pr rp pq rq qr (h _)
+
+theorem locally_finite :
+    ¬ ∀ (X : Type), Endorelation.LocallyFinite ((· ≤ ·) : Setoid X → Setoid X → Prop) :=
+  fun h => Between.infinite (S := Setoid ℕ) ⊥ ⊤ Partitions.with_zero (fun _ _ h => Partitions.with_zero_le h.le)
+    (fun _ => ⟨bot_le, le_top⟩) (h ℕ)
 
 end endorelation.partition.le

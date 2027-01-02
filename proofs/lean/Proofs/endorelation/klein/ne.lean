@@ -57,4 +57,7 @@ theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair ((· ≠ ·) : O
 
 theorem set_like : Endorelation.SetLike ((· ≠ ·) : Odbas.Klein → Odbas.Klein → Prop) := Endorelation.setLike _
 
+theorem locally_finite : Endorelation.LocallyFinite ((· ≠ ·) : Odbas.Klein → Odbas.Klein → Prop) :=
+  fun _ _ => ⟨[.e, .a, .b, .c], fun x _ _ => by cases x <;> decide⟩
+
 end endorelation.klein.ne

@@ -1,4 +1,5 @@
 import Mathlib.Tactic.Tauto
+import Odbas.Between
 import Odbas.Subsets
 
 /-! (𝒫(X), ⊆) -/
@@ -165,5 +166,9 @@ theorem subsets_have_least :
     obtain ⟨m, k | k, l⟩ := h Bool (fun s => s = of true false ∨ s = of false true) ⟨_, .inl rfl⟩
     · have := l _ (.inr rfl); simp [k, of_subset] at this
     · have := l _ (.inl rfl); simp [k, of_subset] at this
+
+theorem locally_finite : ¬ ∀ (X : Type), Endorelation.LocallyFinite ((· ⊆ ·) : Set X → Set X → Prop) :=
+  fun h => Between.infinite (S := Set ℕ) ∅ Set.univ (fun n : ℕ => {n}) Set.singleton_injective (fun n =>
+    ⟨Set.empty_subset _, Set.subset_univ _⟩) (h ℕ)
 
 end endorelation.powerset.subset

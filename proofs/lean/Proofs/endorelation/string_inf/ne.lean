@@ -1,5 +1,7 @@
 import Mathlib.Data.Fintype.EquivFin
+import Odbas.Between
 import Odbas.Relations
+import Odbas.Sizes
 import Odbas.Strings
 
 /-! (Σ_∞*, ≠) -/
@@ -173,5 +175,9 @@ theorem set_like :
 theorem many_to_many :
     ∀ (A : Type) [Infinite A], Endorelation.ManyToMany ((· ≠ ·) : List A → List A → Prop) :=
   fun A _ => Relations.Ne.many_to_many
+
+theorem locally_finite :
+    ∀ (A : Type) [Infinite A], ¬ Endorelation.LocallyFinite ((· ≠ ·) : List A → List A → Prop) :=
+  fun A _ => Between.ne
 
 end endorelation.string_inf.ne

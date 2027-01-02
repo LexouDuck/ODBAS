@@ -1,4 +1,6 @@
 import Odbas
+import Odbas.Between
+import Odbas.Sizes
 
 /-! (ℕ, ≠) -/
 
@@ -10,7 +12,7 @@ theorem universal : ¬ Universal ((· ≠ ·) : Nat → Nat → Prop) :=
 theorem empty : ¬ Empty ((· ≠ ·) : Nat → Nat → Prop) := fun h => absurd (h 0 1) (by decide)
 theorem identity : ¬ Identity ((· ≠ ·) : Nat → Nat → Prop) := by grind
 theorem anti_identity : AntiIdentity ((· ≠ ·) : Nat → Nat → Prop) := by intros; grind
-theorem reflexive : ¬ Reflexive ((· ≠ ·) : Nat → Nat → Prop) := by grind
+theorem reflexive : ¬ Endorelation.Reflexive ((· ≠ ·) : Nat → Nat → Prop) := by grind
 theorem anti_reflexive : AntiReflexive ((· ≠ ·) : Nat → Nat → Prop) := by intros; grind
 theorem coreflexive : ¬ Coreflexive ((· ≠ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 1) (by decide)
@@ -19,13 +21,13 @@ theorem left_quasi_reflexive : ¬ LeftQuasiReflexive ((· ≠ ·) : Nat → Nat 
   fun h => absurd (h 0 1) (by decide)
 theorem right_quasi_reflexive : ¬ RightQuasiReflexive ((· ≠ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 1) (by decide)
-theorem symmetric : Symmetric ((· ≠ ·) : Nat → Nat → Prop) := by intros; grind
-theorem asymmetric : ¬ Asymmetric ((· ≠ ·) : Nat → Nat → Prop) :=
+theorem symmetric : Endorelation.Symmetric ((· ≠ ·) : Nat → Nat → Prop) := by intros; grind
+theorem asymmetric : ¬ Endorelation.Asymmetric ((· ≠ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 1) (by decide)
 theorem anti_symmetric : ¬ AntiSymmetric ((· ≠ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 1) (by decide)
 theorem anti_asymmetric : AntiAsymmetric ((· ≠ ·) : Nat → Nat → Prop) := by intros; grind
-theorem transitive : ¬ Transitive ((· ≠ ·) : Nat → Nat → Prop) :=
+theorem transitive : ¬ Endorelation.Transitive ((· ≠ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 1 0) (by decide)
 theorem anti_transitive : ¬ AntiTransitive ((· ≠ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 1 2) (by decide)
@@ -73,5 +75,8 @@ theorem dense : Endorelation.Dense ((· ≠ ·) : Nat → Nat → Prop) :=
 theorem set_like : Endorelation.SetLike ((· ≠ ·) : Nat → Nat → Prop) := Endorelation.setLike _
 
 -- Not proved here, though the rules may settle it: well-founded, left-total, right-total, downward-directed, dense, has-increasing-pair, subsets-have-least
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≠ ·) : Nat → Nat → Prop) :=
+  Between.ne
 
 end endorelation.nat.ne

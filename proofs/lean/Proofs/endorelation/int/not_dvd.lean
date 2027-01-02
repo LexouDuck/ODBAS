@@ -1,3 +1,4 @@
+import Odbas.Between
 import Odbas.Endorelation
 import Odbas.NearMisses
 import Proofs.endorelation.nat.not_dvd
@@ -164,5 +165,9 @@ theorem set_like : Endorelation.SetLike (fun a b => ¬ a ∣ b : Int → Int →
 
 theorem complete : ¬ Endorelation.Complete (fun a b => ¬ a ∣ b : Int → Int → Prop) :=
   fun h => absurd (h 1 (-1)) (by decide)
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite (fun a b => ¬ a ∣ b : Int → Int → Prop) :=
+  Between.infinite 2 1 (fun n : ℕ => (2 * n + 3 : ℤ)) (fun m n h => by have h : (2 * m + 3 : ℤ) = 2 * n + 3 := h; omega) fun n =>
+    ⟨by omega, fun h => by have := Int.le_of_dvd one_pos h; omega⟩
 
 end endorelation.int.not_dvd

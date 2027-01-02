@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Order.Positive.Field
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
+import Odbas.Between
 import Odbas.Relations
 import Odbas.Sizes
 
@@ -167,5 +168,9 @@ theorem subsets_have_least :
 
 theorem set_like : Endorelation.SetLike ((· ≠ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite ((· ≠ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop) :=
+  Between.ne
 
 end endorelation.real_positive.ne

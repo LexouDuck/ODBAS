@@ -1,4 +1,5 @@
 import Mathlib.Tactic.NormNum
+import Odbas.Between
 import Odbas.LineFacts
 import Odbas.Relations
 import Odbas.Sizes
@@ -162,5 +163,9 @@ theorem subsets_have_least :
 
 theorem set_like : Endorelation.SetLike ((· ≠ ·) : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite ((· ≠ ·) : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
+  Between.ne
 
 end endorelation.plane_hyperbolic_oriented.ne

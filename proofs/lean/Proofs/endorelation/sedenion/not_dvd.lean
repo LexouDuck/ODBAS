@@ -1,5 +1,7 @@
 import Mathlib.Tactic.Tauto
+import Odbas.Between
 import Odbas.NearMisses
+import Odbas.Sizes
 import Odbas.ZeroDivisors
 
 /-! (𝕊, ∤) -/
@@ -192,5 +194,13 @@ theorem subsets_have_least :
 theorem set_like :
     Endorelation.SetLike (fun a b => ¬ ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (fun a b => ¬ ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Between.infinite y y (fun n : ℕ => ((n + 1 : ℕ) : ℝ) • z) (fun m n h => by
+      have := (smul_left_injective ℝ z_ne h); simpa using this) fun n =>
+    ⟨fun ⟨c, h⟩ => y_not_z ⟨((n + 1 : ℕ) : ℝ)⁻¹ • c, by
+      rw [Hypercomplex.scale_right, ← h, smul_smul, inv_mul_cancel₀ (by positivity), one_smul]⟩,
+    fun ⟨c, h⟩ => z_not_y ⟨((n + 1 : ℕ) : ℝ) • c, by rw [Hypercomplex.scale_right, ← Hypercomplex.scale_left, h]⟩⟩
 
 end endorelation.sedenion.not_dvd

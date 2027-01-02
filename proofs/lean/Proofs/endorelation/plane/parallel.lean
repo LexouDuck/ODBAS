@@ -1,3 +1,4 @@
+import Odbas.Between
 import Odbas.LineFacts
 
 /-! (ℒ(ℝ²), ∥) -/
@@ -80,5 +81,9 @@ theorem has_greatest :
 theorem set_like :
     Endorelation.SetLike (Odbas.Undirected.rel Odbas.Line.Parallel : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (Odbas.Undirected.rel Odbas.Line.Parallel : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  (Lines.undirected Lines.par_comm Lines.par_reverse).not_locallyFinite Lines.parallels Lines.parallels_apart Lines.parallels_par
 
 end endorelation.plane.parallel

@@ -1,3 +1,4 @@
+import Odbas.Between
 import Odbas.Partitions
 import Odbas.Relations
 import Odbas.Sizes
@@ -176,5 +177,9 @@ theorem set_like : ∀ (X : Type), Endorelation.SetLike ((· ≠ ·) : Setoid X 
 theorem many_to_many :
     ¬ ∀ (X : Type), Endorelation.ManyToMany ((· ≠ ·) : Setoid X → Setoid X → Prop) :=
   fun h => Relations.Ne.not_many_to_many_of_one (S := Setoid Empty) (h Empty)
+
+theorem locally_finite :
+    ¬ ∀ (X : Type), Endorelation.LocallyFinite ((· ≠ ·) : Setoid X → Setoid X → Prop) :=
+  fun h => Between.ne (S := Setoid ℕ) (h ℕ)
 
 end endorelation.partition.ne

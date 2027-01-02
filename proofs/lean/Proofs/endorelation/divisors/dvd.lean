@@ -1,5 +1,7 @@
 import Mathlib.Tactic.IntervalCases
+import Odbas.Between
 import Odbas.Divisors
+import Odbas.Sizes
 
 /-! (Div(n), ∣) -/
 
@@ -90,5 +92,9 @@ theorem transitivity_of_incomparability :
   fun h => Bounded.Order.not_transitivityOfIncomparability
     (a := two') (b := three') (c := four) (by decide) (by decide) (by decide)
     (by decide) (by decide) (h 12)
+
+theorem locally_finite :
+    ∀ (n : ℕ) [NeZero n], Endorelation.LocallyFinite (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun n _ => Between.finite
 
 end endorelation.divisors.dvd

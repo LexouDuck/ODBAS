@@ -1,3 +1,5 @@
+import Mathlib.Order.Interval.Finset.Nat
+import Odbas.Between
 import Odbas.PartOrders
 
 /-! (ℕ*, ≤) -/
@@ -144,5 +146,9 @@ theorem trichotomous :
 
 theorem set_like : Endorelation.SetLike ((· ≤ ·) : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    Endorelation.LocallyFinite ((· ≤ ·) : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → Prop) :=
+  Between.part (S := ℕ) Between.le _
 
 end endorelation.nat_nonzero.le

@@ -1,5 +1,7 @@
 import Mathlib.GroupTheory.SpecificGroups.Dihedral
+import Odbas.Between
 import Odbas.Relations
+import Odbas.Sizes
 
 /-! (D₂ₙ, ≠) -/
 
@@ -177,5 +179,9 @@ theorem set_like :
 theorem many_to_many :
     ¬ ∀ (n : ℕ) [NeZero n], Endorelation.ManyToMany ((· ≠ ·) : DihedralGroup n → DihedralGroup n → Prop) :=
   fun h => Relations.Ne.not_many_to_many_of_two two (h 1)
+
+theorem locally_finite :
+    ∀ (n : ℕ) [NeZero n], Endorelation.LocallyFinite ((· ≠ ·) : DihedralGroup n → DihedralGroup n → Prop) :=
+  fun n _ => Between.finite
 
 end endorelation.dihedral.ne

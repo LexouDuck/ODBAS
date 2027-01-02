@@ -1,6 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Tactic.NormNum
+import Odbas.Between
 import Odbas.Relations
 import Odbas.Sizes
 
@@ -176,5 +177,9 @@ theorem set_like :
 theorem many_to_many :
     ¬ ∀ (n : ℕ) [NeZero n], Endorelation.ManyToMany ((· ≠ ·) : Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ → Prop) :=
   fun h => Relations.Ne.not_many_to_many_of_one (S := Matrix.specialOrthogonalGroup (Fin 1) ℝ) (h 1)
+
+theorem locally_finite :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.LocallyFinite ((· ≠ ·) : Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ → Prop) :=
+  fun h => Between.ne (S := Matrix.specialOrthogonalGroup (Fin 2) ℝ) (h 2)
 
 end endorelation.special_orthogonal.ne
