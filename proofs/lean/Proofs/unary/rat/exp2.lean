@@ -140,4 +140,12 @@ theorem extensive : PartialUnary.Extensive (fun a b => (2 : ℝ) ^ (a : ℝ) = b
       push_cast at a; linarith
   have := two a; rw [h] at this; exact_mod_cast this
 
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  fun h => by
+  obtain ⟨v, k, l⟩ := h 0 0 1 1 (by norm_num) (by norm_num)
+  have k : (1 : ℝ) = v := by rw [← k]; norm_num
+  have k : (1 : ℚ) = v := by exact_mod_cast k
+  linarith
+
 end unary.rat.exp2

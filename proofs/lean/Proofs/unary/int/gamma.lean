@@ -185,4 +185,11 @@ theorem extensive :
     ¬ PartialUnary.Extensive (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
   fun h => absurd (h 3 2 (by decide)) (by decide)
 
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  fun h => by
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h 1 1 1 1 (by decide) (by decide)
+  have k : (1 : Int) = v := k
+  omega
+
 end unary.int.gamma

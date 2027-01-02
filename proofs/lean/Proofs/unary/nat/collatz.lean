@@ -77,4 +77,7 @@ theorem exponential : ¬ Unary.Exponential Odbas.collatz :=
 theorem extensive : ¬ Unary.Extensive Odbas.collatz :=
   fun h => absurd (h 2) (by decide)
 
+theorem superadditive : ¬ Unary.Superadditive Odbas.collatz :=
+  fun h => absurd (h 1 1) (by decide)
+
 end unary.nat.collatz

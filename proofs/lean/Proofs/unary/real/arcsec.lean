@@ -197,4 +197,11 @@ theorem extensive :
   have := h 1 0 ⟨by norm_num, by rw [inv_one, Real.arccos_one]⟩
   norm_num at this
 
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- there is no result for 1 − 1
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h 1 (-1) _ _ ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩
+  norm_num at k
+
 end unary.real.arcsec

@@ -132,4 +132,11 @@ theorem logarithmic : PartialUnary.Logarithmic (fun a b => (2 : ℝ) ^ (b : ℝ)
 theorem extensive : ¬ PartialUnary.Extensive (fun a b => (2 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
   fun h => absurd (h 1 0 (by norm_num)) (by norm_num)
 
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => (2 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  fun h => by
+  obtain ⟨v, k, l⟩ := h 4 4 2 2 (by norm_num) (by norm_num)
+  have a : (2 : ℝ) ^ ((2 + 2 : ℚ) : ℝ) ≤ 2 ^ (v : ℝ) := Real.rpow_le_rpow_of_exponent_le (by norm_num) (by exact_mod_cast l)
+  rw [k] at a; norm_num at a
+
 end unary.rat.log2

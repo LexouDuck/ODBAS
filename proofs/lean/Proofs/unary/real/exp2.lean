@@ -96,4 +96,9 @@ theorem extensive : Unary.Extensive (fun a => 2 ^ a : ℝ → ℝ) :=
       push_cast at a; linarith
   exact two
 
+theorem superadditive : ¬ Unary.Superadditive (fun a => 2 ^ a : ℝ → ℝ) :=
+  fun h => by
+  have := h 0 0
+  norm_num at this
+
 end unary.real.exp2

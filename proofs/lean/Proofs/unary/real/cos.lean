@@ -100,4 +100,9 @@ theorem exponential : ¬ Unary.Exponential Real.cos :=
 theorem extensive : ¬ Unary.Extensive Real.cos :=
   fun h => absurd (h 2) (by linarith [Real.cos_le_one 2])
 
+theorem superadditive : ¬ Unary.Superadditive Real.cos :=
+  fun h => by
+  have := h 0 0
+  rw [add_zero, Real.cos_zero] at this; norm_num at this
+
 end unary.real.cos

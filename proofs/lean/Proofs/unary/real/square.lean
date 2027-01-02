@@ -97,4 +97,7 @@ theorem exponential : ¬ Unary.Exponential (fun a => a ^ 2 : ℝ → ℝ) :=
 theorem extensive : ¬ Unary.Extensive (fun a => a ^ 2 : ℝ → ℝ) :=
   fun h => absurd (h (1 / 2)) (by norm_num)
 
+theorem superadditive : ¬ Unary.Superadditive (fun a => a ^ 2 : ℝ → ℝ) :=
+  fun h => absurd (h 1 (-1)) (by norm_num)
+
 end unary.real.square

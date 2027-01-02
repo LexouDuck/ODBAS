@@ -97,4 +97,7 @@ theorem exponential : ¬ Unary.Exponential (fun a => a ^ 4 : ℚ → ℚ) :=
 theorem extensive : ¬ Unary.Extensive (fun a => a ^ 4 : ℚ → ℚ) :=
   fun h => absurd (h (1 / 2)) (by norm_num)
 
+theorem superadditive : ¬ Unary.Superadditive (fun a => a ^ 4 : ℚ → ℚ) :=
+  fun h => absurd (h 1 (-1)) (by norm_num)
+
 end unary.rat.fourth_power

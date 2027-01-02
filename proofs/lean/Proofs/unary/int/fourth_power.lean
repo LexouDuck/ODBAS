@@ -92,4 +92,7 @@ theorem exponential : ¬ Unary.Exponential (fun a => a ^ 4 : ℤ → ℤ) :=
 theorem extensive : Unary.Extensive (fun a => a ^ 4 : ℤ → ℤ) :=
   fun a => (Int.le_self_sq a).trans ((Int.le_self_sq _).trans (by show (a ^ 2) ^ 2 ≤ a ^ 4; rw [← pow_mul]))
 
+theorem superadditive : ¬ Unary.Superadditive (fun a => a ^ 4 : ℤ → ℤ) :=
+  fun h => absurd (h 1 (-1)) (by decide)
+
 end unary.int.fourth_power

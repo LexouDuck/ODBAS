@@ -77,4 +77,7 @@ theorem exponential : ¬ Unary.Exponential (fun a => a ^ 3 : ℕ → ℕ) :=
 theorem extensive : Unary.Extensive (fun a => a ^ 3 : ℕ → ℕ) :=
   fun a => Nat.le_self_pow (n := 3) (by decide) a
 
+theorem superadditive : Unary.Superadditive (fun a => a ^ 3 : ℕ → ℕ) :=
+  fun a b => by show a ^ 3 + b ^ 3 ≤ (a + b) ^ 3; nlinarith [Nat.zero_le (a * b * (a + b))]
+
 end unary.nat.cube

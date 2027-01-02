@@ -103,4 +103,7 @@ theorem extensive : Unary.Extensive Odbas.Nat.factorial :=
     show n + 1 ≤ (n + 1) * Odbas.Nat.factorial n
     exact Nat.le_mul_of_pos_right _ (p n)
 
+theorem superadditive : ¬ Unary.Superadditive Odbas.Nat.factorial :=
+  fun h => absurd (h 0 0) (by decide)
+
 end unary.nat.factorial

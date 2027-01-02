@@ -175,4 +175,11 @@ theorem extensive :
   have := h (Real.tanh (-1)) (-1) ⟨⟨Real.neg_one_lt_tanh _, Real.tanh_lt_one _⟩, Real.artanh_tanh _⟩
   linarith [Real.neg_one_lt_tanh (-1)]
 
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- 1/2 + 1/2 is too much
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h (1 / 2) (1 / 2) _ _ ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩
+  norm_num at k
+
 end unary.real.artanh

@@ -110,4 +110,16 @@ theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => b ^ 3 = a : ℤ �
 theorem extensive : ¬ PartialUnary.Extensive (fun a b => b ^ 3 = a : ℤ → ℤ → Prop) :=
   fun h => absurd (h 8 2 (by decide)) (by decide)
 
+theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => b ^ 3 = a : ℤ → ℤ → Prop) :=
+  fun h => by
+  -- 1 + 1 has no root here
+  obtain ⟨v, k, _⟩ := h 1 1 1 1 (by decide) (by decide)
+  skip
+  have k : v ^ 3 = 2 := k
+  have k := congrArg Int.natAbs k
+  rw [Int.natAbs_pow] at k
+  have k : v.natAbs ^ 3 = 2 := k
+  have a : v.natAbs < 2 := by by_contra l; have := Nat.pow_le_pow_left (not_lt.mp l) 3; omega
+  interval_cases v.natAbs <;> omega
+
 end unary.int.cbrt

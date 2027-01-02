@@ -78,4 +78,10 @@ theorem exponential : ¬ Unary.Exponential (fun a => a ^ 4 : ℕ → ℕ) :=
 theorem extensive : Unary.Extensive (fun a => a ^ 4 : ℕ → ℕ) :=
   fun a => Nat.le_self_pow (n := 4) (by decide) a
 
+theorem superadditive : Unary.Superadditive (fun a => a ^ 4 : ℕ → ℕ) :=
+  fun a b => by
+  show a ^ 4 + b ^ 4 ≤ (a + b) ^ 4
+  have : (a + b) ^ 4 = a ^ 4 + b ^ 4 + (4 * a ^ 3 * b + 6 * a ^ 2 * b ^ 2 + 4 * a * b ^ 3) := by ring
+  omega
+
 end unary.nat.fourth_power

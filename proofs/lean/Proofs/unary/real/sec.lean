@@ -189,4 +189,11 @@ theorem extensive :
     ¬ PartialUnary.Extensive (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
   fun h => absurd (h Real.pi (-1) ⟨by rw [Real.cos_pi]; norm_num, by rw [Real.cos_pi]; norm_num⟩) (not_le.mpr (by linarith [Real.pi_pos]))
 
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  have o : Real.cos 0 ≠ 0 ∧ (Real.cos 0)⁻¹ = 1 := by rw [Real.cos_zero]; norm_num
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h 0 0 1 1 o o
+  rw [add_zero, o.2] at k; linarith
+
 end unary.real.sec

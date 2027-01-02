@@ -187,4 +187,12 @@ theorem extensive :
   have := h (5 * (Real.pi / 2)) 1 ⟨by rw [s]; exact one_ne_zero, by rw [s, inv_one]⟩
   linarith [Real.pi_gt_three]
 
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => Real.sin a ≠ 0 ∧ (Real.sin a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- there is no result for half a turn
+  have s : Real.sin (Real.pi / 2) ≠ 0 := by rw [Real.sin_pi_div_two]; exact one_ne_zero
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h (Real.pi / 2) (Real.pi / 2) _ _ ⟨s, rfl⟩ ⟨s, rfl⟩
+  exact k (by rw [add_halves, Real.sin_pi])
+
 end unary.real.csc

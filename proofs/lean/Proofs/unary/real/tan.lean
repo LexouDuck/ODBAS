@@ -166,4 +166,11 @@ theorem extensive :
     ¬ PartialUnary.Extensive (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
   fun h => absurd (h Real.pi 0 ⟨by rw [Real.cos_pi]; norm_num, Real.tan_pi⟩) (not_le.mpr Real.pi_pos)
 
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- there is no result for a quarter of a turn
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h (Real.pi / 4) (Real.pi / 4) _ _ ⟨by rw [Real.cos_pi_div_four]; positivity, rfl⟩ ⟨by rw [Real.cos_pi_div_four]; positivity, rfl⟩
+  exact k (by rw [show Real.pi / 4 + Real.pi / 4 = Real.pi / 2 by ring, Real.cos_pi_div_two])
+
 end unary.real.tan

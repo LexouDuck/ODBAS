@@ -142,4 +142,9 @@ theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => a ≠ 0 ∧ a⁻¹
 theorem extensive : ¬ PartialUnary.Extensive (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℝ → ℝ → Prop) :=
   fun h => absurd (h 2 2⁻¹ ⟨two_ne_zero, rfl⟩) (by norm_num)
 
+theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h 1 1 1 1 ⟨one_ne_zero, inv_one⟩ ⟨one_ne_zero, inv_one⟩
+  rw [← k] at l; norm_num at l
+
 end unary.real.inv

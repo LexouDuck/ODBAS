@@ -108,4 +108,9 @@ theorem exponential : ¬ Unary.Exponential Odbas.dirichlet :=
 theorem extensive : ¬ Unary.Extensive Odbas.dirichlet :=
   fun h => by have := h 2; rw [dirichlet_two] at this; norm_num at this
 
+theorem superadditive : ¬ Unary.Superadditive Odbas.dirichlet :=
+  fun h => by
+  have := h 0 0
+  rw [add_zero, dirichlet_zero] at this; norm_num at this
+
 end unary.real.dirichlet

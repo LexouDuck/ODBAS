@@ -115,4 +115,12 @@ theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => b ^ 3 = a : ℚ �
 theorem extensive : ¬ PartialUnary.Extensive (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
   fun h => absurd (h 8 2 (by norm_num)) (by norm_num)
 
+theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
+  fun h => by
+  obtain ⟨v, k, l⟩ := h 1 1 1 1 (by norm_num) (by norm_num)
+  have l : (2 : ℚ) ≤ v := by linarith
+  have := pow_le_pow_left₀ (by norm_num) l 3
+  have k : v ^ 3 = 1 + 1 := k
+  rw [k] at this; norm_num at this
+
 end unary.rat.cbrt

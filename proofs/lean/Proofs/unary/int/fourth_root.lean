@@ -115,4 +115,16 @@ theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => 0 ≤ b ∧ b ^ 4 
 theorem extensive : ¬ PartialUnary.Extensive (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℤ → ℤ → Prop) :=
   fun h => absurd (h 16 2 (by decide)) (by decide)
 
+theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℤ → ℤ → Prop) :=
+  fun h => by
+  -- 1 + 1 has no root here
+  obtain ⟨v, k, _⟩ := h 1 1 1 1 (by decide) (by decide)
+  have k := k.2
+  have k : v ^ 4 = 2 := k
+  have k := congrArg Int.natAbs k
+  rw [Int.natAbs_pow] at k
+  have k : v.natAbs ^ 4 = 2 := k
+  have a : v.natAbs < 2 := by by_contra l; have := Nat.pow_le_pow_left (not_lt.mp l) 4; omega
+  interval_cases v.natAbs <;> omega
+
 end unary.int.fourth_root

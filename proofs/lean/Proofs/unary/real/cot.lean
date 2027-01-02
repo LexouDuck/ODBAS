@@ -185,4 +185,12 @@ theorem extensive :
     ¬ PartialUnary.Extensive (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
   fun h => absurd (h (Real.pi / 2) 0 ⟨by rw [Real.sin_pi_div_two]; norm_num, by rw [Real.cos_pi_div_two, zero_div]⟩) (not_le.mpr (by linarith [Real.pi_pos]))
 
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- there is no result for half a turn
+  have s : Real.sin (Real.pi / 2) ≠ 0 := by rw [Real.sin_pi_div_two]; exact one_ne_zero
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h (Real.pi / 2) (Real.pi / 2) _ _ ⟨s, rfl⟩ ⟨s, rfl⟩
+  exact k (by rw [add_halves, Real.sin_pi])
+
 end unary.real.cot

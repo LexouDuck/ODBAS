@@ -198,4 +198,12 @@ theorem extensive :
     ¬ PartialUnary.Extensive (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
   fun h => absurd (h 2 1 ⟨by rw [Gamma.two]; exact one_ne_zero, Gamma.two⟩) (by norm_num)
 
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  have g : Real.Gamma 1 = 1 := Real.Gamma_one
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h 1 1 1 1 ⟨by rw [g]; exact one_ne_zero, g⟩ ⟨by rw [g]; exact one_ne_zero, g⟩
+  rw [one_add_one_eq_two, Gamma.two] at k
+  linarith
+
 end unary.real.gamma

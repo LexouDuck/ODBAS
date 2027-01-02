@@ -170,4 +170,14 @@ theorem logarithmic :
 theorem extensive : ¬ PartialUnary.Extensive (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
   fun h => absurd (h 2 1 ⟨one_ne_zero, by push_cast; exact Gamma.two⟩) (by norm_num)
 
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
+  fun h => by
+  have one : Real.Gamma ((1 : ℚ) : ℝ) = ((1 : ℚ) : ℝ) := by push_cast; exact Real.Gamma_one
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h 1 1 1 1 ⟨one_ne_zero, one⟩ ⟨one_ne_zero, one⟩
+  have two : Real.Gamma ((1 + 1 : ℚ) : ℝ) = 1 := by push_cast; rw [one_add_one_eq_two]; exact Gamma.two
+  rw [two] at k
+  have k : (1 : ℚ) = v := by exact_mod_cast k
+  linarith
+
 end unary.rat.gamma

@@ -64,4 +64,9 @@ theorem exponential : ¬ Unary.Exponential (fun x : ℚ => (⌊x⌋ : ℚ)) :=
 theorem extensive : ¬ Unary.Extensive (fun x : ℚ => (⌊x⌋ : ℚ)) :=
   fun h => by have := h (3 / 2); norm_num at this
 
+theorem superadditive : Unary.Superadditive (fun x : ℚ => (⌊x⌋ : ℚ)) :=
+  fun a b => by
+  show (⌊a⌋ : ℚ) + (⌊b⌋ : ℚ) ≤ (⌊a + b⌋ : ℚ)
+  exact_mod_cast Int.le_floor_add a b
+
 end unary.rat.floor

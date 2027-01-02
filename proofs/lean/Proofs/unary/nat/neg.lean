@@ -94,4 +94,7 @@ theorem logarithmic : PartialUnary.Logarithmic (fun a b => a + b = 0 : ℕ → �
 theorem extensive : PartialUnary.Extensive (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
   fun a b h => by omega
 
+theorem superadditive : PartialUnary.Superadditive (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  fun a b x y h k => ⟨0, by omega, by omega⟩
+
 end unary.nat.neg

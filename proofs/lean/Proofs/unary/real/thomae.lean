@@ -117,4 +117,9 @@ theorem exponential : ¬ Unary.Exponential Odbas.thomae :=
 theorem extensive : ¬ Unary.Extensive Odbas.thomae :=
   fun h => by have := h 2; rw [show (2 : ℝ) = ((2 : ℤ) : ℝ) by norm_num, Thomae.whole] at this; norm_num at this
 
+theorem superadditive : ¬ Unary.Superadditive Odbas.thomae :=
+  fun h => by
+  have := h 0 0
+  rw [add_zero, Thomae.zero] at this; norm_num at this
+
 end unary.real.thomae

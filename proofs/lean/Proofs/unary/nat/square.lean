@@ -78,4 +78,10 @@ theorem exponential : ¬ Unary.Exponential (fun a => a ^ 2 : ℕ → ℕ) :=
 theorem extensive : Unary.Extensive (fun a => a ^ 2 : ℕ → ℕ) :=
   fun a => Nat.le_self_pow (n := 2) (by decide) a
 
+theorem superadditive : Unary.Superadditive (fun a => a ^ 2 : ℕ → ℕ) :=
+  fun a b => by
+  show a ^ 2 + b ^ 2 ≤ (a + b) ^ 2
+  have : (a + b) ^ 2 = a ^ 2 + b ^ 2 + 2 * a * b := by ring
+  omega
+
 end unary.nat.square

@@ -158,4 +158,12 @@ theorem extensive :
   have := Nat.add_two_le_nth_prime (a - 1)
   omega
 
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  fun h => by
+  -- 3 and 3 are the second prime number twice, and the fourth one is 7; but 2 and 2 are the first one, and the second one is 3
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h 1 1 2 2 ⟨one_ne_zero, Nat.nth_prime_zero_eq_two⟩ ⟨one_ne_zero, Nat.nth_prime_zero_eq_two⟩
+  have k : Nat.nth Nat.Prime 1 = v := k
+  rw [Nat.nth_prime_one_eq_three] at k; omega
+
 end unary.nat.nth_prime

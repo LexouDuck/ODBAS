@@ -99,4 +99,13 @@ theorem logarithmic : PartialUnary.Logarithmic (fun a b => 2 ^ b = a : ℕ → �
 theorem extensive : ¬ PartialUnary.Extensive (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
   fun h => absurd (h 1 0 (by decide)) (by decide)
 
+theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  fun h => by
+  -- 1 + 2 is not a power of 2
+  obtain ⟨v, k, _⟩ := h 1 2 0 1 (by decide) (by decide)
+  have k : 2 ^ v = 3 := k
+  have := Nat.lt_two_pow_self (n := v)
+  have : v < 3 := by omega
+  interval_cases v <;> omega
+
 end unary.nat.log2

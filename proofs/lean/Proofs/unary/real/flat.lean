@@ -110,4 +110,13 @@ theorem exponential : ¬ Unary.Exponential Odbas.flat :=
 theorem extensive : ¬ Unary.Extensive Odbas.flat :=
   fun h => by have := h 1; linarith [Flat.lt_one 1]
 
+theorem superadditive : ¬ Unary.Superadditive Odbas.flat :=
+  fun h => by
+  have a := h 2 2
+  rw [show (2 : ℝ) + 2 = 4 by norm_num] at a
+  have l := Flat.lt_one 4
+  have b := Real.add_one_le_exp (-1 / 2 ^ 2 : ℝ)
+  rw [Flat.ne two_ne_zero] at a
+  norm_num at b a; linarith
+
 end unary.real.flat

@@ -101,4 +101,9 @@ theorem exponential : ¬ Unary.Exponential Odbas.weierstrass :=
 theorem extensive : ¬ Unary.Extensive Odbas.weierstrass :=
   fun h => by have := h 3; linarith [(abs_le.mp (Weierstrass.range 3)).2]
 
+theorem superadditive : ¬ Unary.Superadditive Odbas.weierstrass :=
+  fun h => by
+  have := h 0 0
+  rw [add_zero, Weierstrass.zero] at this; norm_num at this
+
 end unary.real.weierstrass

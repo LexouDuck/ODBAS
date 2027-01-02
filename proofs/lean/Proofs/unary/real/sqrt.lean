@@ -175,4 +175,10 @@ theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => 0 ≤ a ∧ √a =
 theorem extensive : ¬ PartialUnary.Extensive (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
   fun h => absurd (h 4 2 ⟨by norm_num, by rw [show (4 : ℝ) = 2 ^ 2 by norm_num]; exact Real.sqrt_sq two_pos.le⟩) (by norm_num)
 
+theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h 1 1 1 1 ⟨zero_le_one, Real.sqrt_one⟩ ⟨zero_le_one, Real.sqrt_one⟩
+  have := Real.sq_sqrt (show (0 : ℝ) ≤ 1 + 1 by norm_num)
+  rw [k] at this; nlinarith
+
 end unary.real.sqrt

@@ -121,4 +121,10 @@ theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => 0 ≤ b ∧ b ^ 2 
 theorem extensive : ¬ PartialUnary.Extensive (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℚ → ℚ → Prop) :=
   fun h => absurd (h 4 2 (by norm_num)) (by norm_num)
 
+theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℚ → ℚ → Prop) :=
+  fun h => by
+  -- 1 + 1 has no root among the rational numbers
+  obtain ⟨v, ⟨p, k⟩, l⟩ := h 1 1 1 1 (by norm_num) (by norm_num)
+  exact Radicable.two_ne v (by nlinarith)
+
 end unary.rat.sqrt

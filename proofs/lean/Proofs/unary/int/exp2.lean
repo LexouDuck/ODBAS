@@ -119,4 +119,11 @@ theorem extensive : PartialUnary.Extensive (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs 
   have : (a.natAbs : Int) < 2 ^ a.natAbs := by exact_mod_cast this
   rw [← e]; omega
 
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  fun h => by
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h 0 0 1 1 (by decide) (by decide)
+  have k : (1 : Int) = v := k
+  omega
+
 end unary.int.exp2

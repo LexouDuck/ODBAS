@@ -187,4 +187,17 @@ theorem extensive : ¬ PartialUnary.Extensive (fun a b => 1 ≤ a ∧ Real.arcos
   have := h 1 0 ⟨le_rfl, Real.arcosh_zero⟩
   norm_num at this
 
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- cosh(2x) = 2cosh²(x) − 1 is more than 2cosh(x), when cosh(x) is 2
+  have c : Real.cosh (Real.arcosh 2) = 2 := Real.cosh_arcosh (by norm_num)
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h 2 2 _ _ ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩
+  rw [← k, ← two_mul] at l
+  have n := Real.arcosh_nonneg (show (1 : ℝ) ≤ 2 by norm_num)
+  have := Real.cosh_le_cosh.mpr (show |2 * Real.arcosh 2| ≤ |Real.arcosh (2 + 2)| by
+    rw [abs_of_nonneg (by linarith), abs_of_nonneg (Real.arcosh_nonneg (by norm_num))]; exact l)
+  rw [Real.cosh_two_mul, Real.sinh_sq, c, Real.cosh_arcosh (by norm_num)] at this
+  norm_num at this
+
 end unary.real.arcosh

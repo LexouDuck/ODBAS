@@ -92,4 +92,7 @@ theorem exponential : ¬ Unary.Exponential (fun a => a ^ 2 : ℤ → ℤ) :=
 theorem extensive : Unary.Extensive (fun a => a ^ 2 : ℤ → ℤ) :=
   fun a => by show a ≤ a ^ 2; nlinarith [Int.emod_emod_of_dvd a (dvd_refl 2), sq_nonneg a, sq_nonneg (a - 1)]
 
+theorem superadditive : ¬ Unary.Superadditive (fun a => a ^ 2 : ℤ → ℤ) :=
+  fun h => absurd (h 1 (-1)) (by decide)
+
 end unary.int.square

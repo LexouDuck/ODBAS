@@ -74,4 +74,7 @@ theorem exponential : Unary.Exponential (fun a => 2 ^ a : ℕ → ℕ) :=
 theorem extensive : Unary.Extensive (fun a => 2 ^ a : ℕ → ℕ) :=
   fun a => (Nat.lt_two_pow_self).le
 
+theorem superadditive : ¬ Unary.Superadditive (fun a => 2 ^ a : ℕ → ℕ) :=
+  fun h => absurd (h 0 0) (by decide)
+
 end unary.nat.exp2

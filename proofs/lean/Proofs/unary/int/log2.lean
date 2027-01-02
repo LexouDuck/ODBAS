@@ -121,4 +121,15 @@ theorem logarithmic : PartialUnary.Logarithmic (fun a b => 0 ≤ b ∧ 2 ^ b.nat
 theorem extensive : ¬ PartialUnary.Extensive (fun a b => 0 ≤ b ∧ 2 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
   fun h => absurd (h 1 0 (by decide)) (by decide)
 
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => 0 ≤ b ∧ 2 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
+  fun h => by
+  -- 1 + 2 is not a power of 2
+  obtain ⟨v, ⟨_, k⟩, _⟩ := h 1 2 0 1 (by decide) (by decide)
+  have k : (2 : Int) ^ v.natAbs = 3 := k
+  have k : 2 ^ v.natAbs = 3 := by exact_mod_cast k
+  have := Nat.lt_two_pow_self (n := v.natAbs)
+  have : v.natAbs < 3 := by omega
+  interval_cases v.natAbs <;> omega
+
 end unary.int.log2

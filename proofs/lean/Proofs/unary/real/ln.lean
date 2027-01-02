@@ -156,4 +156,14 @@ theorem logarithmic : PartialUnary.Logarithmic (fun a b => 0 < a ∧ Real.log a 
 theorem extensive : ¬ PartialUnary.Extensive (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
   fun h => absurd (h 1 0 ⟨one_pos, Real.log_one⟩) (by norm_num)
 
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- 3 × 3 is more than 3 + 3
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h 3 3 _ _ ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩
+  rw [← k] at l
+  have a : Real.log (3 + 3) < Real.log (3 * 3) := Real.log_lt_log (by norm_num) (by norm_num)
+  rw [Real.log_mul (by norm_num) (by norm_num)] at a
+  linarith
+
 end unary.real.ln

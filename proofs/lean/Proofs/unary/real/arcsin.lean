@@ -172,4 +172,11 @@ theorem extensive :
   have := h (-1) _ ⟨by norm_num, Real.arcsin_neg_one⟩
   linarith [Real.pi_gt_three]
 
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- 1 + 1 is too much
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h 1 1 _ _ ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩
+  norm_num at k
+
 end unary.real.arcsin

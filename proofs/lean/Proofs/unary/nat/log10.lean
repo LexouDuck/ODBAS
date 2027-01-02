@@ -99,4 +99,13 @@ theorem logarithmic : PartialUnary.Logarithmic (fun a b => 10 ^ b = a : ℕ → 
 theorem extensive : ¬ PartialUnary.Extensive (fun a b => 10 ^ b = a : ℕ → ℕ → Prop) :=
   fun h => absurd (h 1 0 (by decide)) (by decide)
 
+theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => 10 ^ b = a : ℕ → ℕ → Prop) :=
+  fun h => by
+  -- 1 + 1 is not a power of 10
+  obtain ⟨v, k, _⟩ := h 1 1 0 0 (by decide) (by decide)
+  have k : 10 ^ v = 2 := k
+  have := Nat.lt_pow_self (n := v) (show 1 < 10 by decide)
+  have : v < 2 := by omega
+  interval_cases v <;> omega
+
 end unary.nat.log10

@@ -142,4 +142,11 @@ theorem logarithmic :
 theorem extensive : ¬ PartialUnary.Extensive (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
   fun h => absurd (h 3 2 (by decide)) (by decide)
 
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
+  fun h => by
+  obtain ⟨v, k, l⟩ := h 2 1 2 1 (by decide) (by decide)
+  have : v = 2 := k.2.symm
+  omega
+
 end unary.nat.divisor_count

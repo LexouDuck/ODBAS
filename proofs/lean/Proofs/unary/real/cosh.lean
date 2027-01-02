@@ -101,4 +101,9 @@ theorem extensive : Unary.Extensive Real.cosh :=
   · have := Real.quadratic_le_exp_of_nonneg (show 0 ≤ a by linarith)
     rw [Real.cosh_eq]; nlinarith [Real.exp_pos (-a), sq_nonneg (a - 1)]
 
+theorem superadditive : ¬ Unary.Superadditive Real.cosh :=
+  fun h => by
+  have := h 0 0
+  rw [add_zero, Real.cosh_zero] at this; norm_num at this
+
 end unary.real.cosh

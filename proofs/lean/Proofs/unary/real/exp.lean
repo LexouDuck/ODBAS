@@ -65,4 +65,9 @@ theorem exponential : Unary.Exponential Real.exp :=
 theorem extensive : Unary.Extensive Real.exp :=
   fun a => by linarith [Real.add_one_le_exp a]
 
+theorem superadditive : ¬ Unary.Superadditive Real.exp :=
+  fun h => by
+  have := h 0 0
+  rw [add_zero, Real.exp_zero] at this; norm_num at this
+
 end unary.real.exp

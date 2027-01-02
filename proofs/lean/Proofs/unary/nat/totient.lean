@@ -87,4 +87,7 @@ theorem exponential : ¬ Unary.Exponential Nat.totient :=
 theorem extensive : ¬ Unary.Extensive Nat.totient :=
   fun h => absurd (h 2) (by decide)
 
+theorem superadditive : ¬ Unary.Superadditive Nat.totient :=
+  fun h => absurd (h 1 1) (by decide)
+
 end unary.nat.totient
