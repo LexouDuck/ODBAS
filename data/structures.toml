@@ -61,6 +61,16 @@ cardinality_class = "countable"
 lean_imports = ["Odbas.FiniteCofinite"]
 wikipedia = "Cofiniteness"
 
+[open-sets]
+symbol = "𝒪(ℝ)"
+name = "Open sets of real numbers"
+kind = "set"
+description = "The sets of real numbers that have, around each of their elements, a whole interval: ]0;1[ is one, [0;1] is not, and all numbers but 0 are one. Any union of these is one too. They are what open propositions are like, those that one can be sure of once they are true: a ⇒ b is the largest open set whose elements are in b if they are in a, and ¬a the largest one without an element of a. Here ¬¬a can be larger than a, and a ∪ ¬a is not always everything, so that the laws are those of intuitionistic logic, not those of 𝔹."
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+lean_imports = ["Mathlib.Topology.Sets.Opens", "Mathlib.Topology.Instances.Real.Lemmas"]
+wikipedia = "Heyting algebra"
+
 [partition]
 symbol = "Part(X)"
 name = "Partitions of a set"

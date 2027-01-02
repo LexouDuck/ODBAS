@@ -4420,3 +4420,36 @@ lean = "((· ⊔ ·) : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Odbas.F
 ["pair/finite-cofinite/symm-diff-inter"]
 operations = ["symm-diff", "inter"]
 lean = "(symmDiff : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Odbas.FiniteCofinite) (· ⊓ ·)"
+
+["unary/open-sets/id"]
+lean = "(id : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ)"
+
+["unary/open-sets/not"]
+lean = "((·ᶜ) : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ)"
+note = "The largest open set that has no element of a. For all numbers but 0 this is ∅, and so is it for all numbers: two open sets can have the same negation."
+
+["binary/open-sets/union"]
+lean = "((· ⊔ ·) : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ)"
+
+["binary/open-sets/inter"]
+lean = "((· ⊓ ·) : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ)"
+
+["binary/open-sets/imp"]
+lean = "((· ⇨ ·) : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ)"
+note = "The largest open set whose intersection with a is inside b."
+
+["endorelation/open-sets/eq"]
+lean = "((· = ·) : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ → Prop)"
+
+["endorelation/open-sets/ne"]
+lean = "((· ≠ ·) : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ → Prop)"
+
+["endorelation/open-sets/subset"]
+lean = "((· ≤ ·) : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ → Prop)"
+
+["endorelation/open-sets/ssubset"]
+lean = "((· < ·) : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ → Prop)"
+
+["pair/open-sets/union-inter"]
+operations = ["union", "inter"]
+lean = "((· ⊔ ·) : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ) (· ⊓ ·)"
