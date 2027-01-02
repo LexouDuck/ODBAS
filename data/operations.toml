@@ -1280,3 +1280,9 @@ symbol = "mean_H"
 name = "Harmonic mean"
 description = "How many numbers there are, divided by the sum of their inverses. Its inverse is the arithmetic mean of their inverses."
 wikipedia = "Harmonic mean"
+
+[nary.median]
+symbol = "median"
+name = "Median"
+description = "The number in the middle, once they are sorted. When there is an even number of them, two are in the middle, and the median is halfway between these two. One number that is very far from the others changes the mean, but not the median."
+wikipedia = "Median"

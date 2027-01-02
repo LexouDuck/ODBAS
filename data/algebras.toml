@@ -3908,6 +3908,61 @@ lean = "(Odbas.Mean.of (fun x => x.1⁻¹ : {x : ℝ // 0 < x} → ℝ))"
 partial = true
 note = "Not defined for an empty list."
 
+["nary/nat/median"]
+lean = "(Odbas.Median.of ((↑) : ℕ → ℚ))"
+partial = true
+note = "Only defined when the median is also such a number."
+
+["nary/int/median"]
+lean = "(Odbas.Median.of ((↑) : ℤ → ℚ))"
+partial = true
+note = "Only defined when the median is also such a number."
+
+["nary/rat/median"]
+lean = "(Odbas.Median.of (id : ℚ → ℚ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real/median"]
+lean = "(Odbas.Median.of (id : ℝ → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/rat-nonneg/median"]
+lean = "(Odbas.Median.of ((↑) : ℚ≥0 → ℚ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real-nonneg/median"]
+lean = "(Odbas.Median.of ((↑) : NNReal → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/rat-positive/median"]
+lean = "(Odbas.Median.of (Subtype.val : {x : ℚ // 0 < x} → ℚ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real-positive/median"]
+lean = "(Odbas.Median.of (Subtype.val : {x : ℝ // 0 < x} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/interval-01/median"]
+lean = "(Odbas.Median.of (Subtype.val : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/interval-11/median"]
+lean = "(Odbas.Median.of (Subtype.val : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/interval-11-open/median"]
+lean = "(Odbas.Median.of (Subtype.val : {x : ℝ // -1 < x ∧ x < 1} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
 ["nary/empty/empty"]
 lean = "(fun _ _ => False : List Empty → Empty → Prop)"
 partial = true
