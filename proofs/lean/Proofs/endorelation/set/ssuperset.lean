@@ -180,4 +180,10 @@ theorem confluent : Endorelation.Confluent ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0
     · exact .inl e
     · exact .inr ⟨ZFSet.empty_subset a, fun h => n (by ext x; exact ⟨fun k => h k, fun k => absurd k (ZFSet.notMem_empty x)⟩)⟩
 
+theorem conversely_well_founded :
+    ¬ Endorelation.ConverselyWellFounded ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  obtain ⟨m, ⟨n, rfl⟩, l⟩ := h (fun s => ∃ n, s = shrinking n) ⟨_, 0, rfl⟩
+  exact l _ ⟨n + 1, rfl⟩ (shrinking_ssubset (Nat.lt_succ_self n))
+
 end endorelation.set.ssuperset

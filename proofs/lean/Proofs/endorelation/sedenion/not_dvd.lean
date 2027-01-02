@@ -217,4 +217,8 @@ theorem confluent :
     have e : (2 : ℝ) • (1 : Sedenion) = 0 := by rw [two_smul]; nth_rw 1 [h]; exact neg_add_cancel _
     exact (smul_eq_zero.mp e).resolve_left two_ne_zero)) (fun x h => h ⟨x, (one_mul x).symm⟩) (fun x h => h ⟨-x, by simp⟩)
 
+theorem circular :
+    ¬ Endorelation.Circular (fun a b => ¬ ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  fun h => h y z y y_not_z z_not_y (divides_refl y)
+
 end endorelation.sedenion.not_dvd

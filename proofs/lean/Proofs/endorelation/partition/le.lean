@@ -95,4 +95,8 @@ theorem has_joins : ∀ (X : Type), Endorelation.HasJoins ((· ≤ ·) : Setoid 
 theorem has_meets : ∀ (X : Type), Endorelation.HasMeets ((· ≤ ·) : Setoid X → Setoid X → Prop) :=
   fun X a b => ⟨a ⊓ b, inf_le_left, inf_le_right, fun _ => le_inf⟩
 
+theorem many_to_many :
+    ¬ ∀ (X : Type), Endorelation.ManyToMany ((· ≤ ·) : Setoid X → Setoid X → Prop) :=
+  fun h => (h Empty).1 fun _ _ _ _ _ => Setoid.ext fun x => x.elim
+
 end endorelation.partition.le

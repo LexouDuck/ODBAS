@@ -186,4 +186,7 @@ theorem has_joins : ∀ (X : Type), Endorelation.HasJoins ((· ⊆ ·) : Set X �
 theorem has_meets : ∀ (X : Type), Endorelation.HasMeets ((· ⊆ ·) : Set X → Set X → Prop) :=
   fun X a b => ⟨a ⊓ b, inf_le_left, inf_le_right, fun _ => le_inf⟩
 
+theorem many_to_many : ¬ ∀ (X : Type), Endorelation.ManyToMany ((· ⊆ ·) : Set X → Set X → Prop) :=
+  fun h => (h Empty).1 fun a _ c _ _ => Subsingleton.elim a c
+
 end endorelation.powerset.subset

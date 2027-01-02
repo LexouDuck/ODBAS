@@ -234,4 +234,7 @@ theorem circular : ¬ ∀ (X : Type), Endorelation.Circular ((· ⊂ ·) : Set X
     have b : ({true} : Set Bool) ⊂ Set.univ := Set.ssubset_univ_iff.mpr fun e => by have := Set.ext_iff.mp e false; simp at this
     exact (h Bool ∅ {true} Set.univ a b).2 (Set.empty_subset _)
 
+theorem many_to_many : ¬ ∀ (X : Type), Endorelation.ManyToMany ((· ⊂ ·) : Set X → Set X → Prop) :=
+  fun h => (h Empty).1 fun a _ c _ _ => Subsingleton.elim a c
+
 end endorelation.powerset.ssubset
