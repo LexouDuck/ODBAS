@@ -1,6 +1,7 @@
 import Odbas.Between
 import Odbas.Complete
 import Odbas.LineFacts
+import Odbas.LineJoins
 import Odbas.Moves
 
 /-! (ℒ⁺(H²), ⫴) -/
@@ -90,5 +91,21 @@ theorem homogeneous :
 theorem dedekind_complete :
     ¬ Endorelation.DedekindComplete (Odbas.Line.Parallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
   Complete.not_limiting_parallel (Lines.directed Lines.par_comm)
+
+theorem downward_directed :
+    Endorelation.DownwardDirected (Odbas.Line.Parallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
+  Lines.downwardDirected (Lines.directed (κ := -1) Lines.par_comm) LineJoins.parallel_both
+
+theorem upward_directed :
+    Endorelation.UpwardDirected (Odbas.Line.Parallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
+  LineJoins.upwardDirected (Lines.directed (κ := -1) Lines.par_comm) LineJoins.parallel_both
+
+theorem has_joins :
+    ¬ Endorelation.HasJoins (Odbas.Line.Parallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
+  LineJoins.not_joins (Lines.directed (κ := -1) Lines.par_comm) Lines.east Lines.north LineJoins.par_no_join
+
+theorem has_meets :
+    ¬ Endorelation.HasMeets (Odbas.Line.Parallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
+  fun h => LineJoins.not_joins (Lines.directed (κ := -1) Lines.par_comm) Lines.east Lines.north LineJoins.par_no_join ((LineJoins.meets_iff (Lines.directed (κ := -1) Lines.par_comm)).mp h)
 
 end endorelation.plane_hyperbolic_oriented.limiting_parallel

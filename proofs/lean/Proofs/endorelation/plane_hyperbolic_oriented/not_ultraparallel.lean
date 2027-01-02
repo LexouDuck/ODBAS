@@ -1,5 +1,6 @@
 import Odbas.Between
 import Odbas.LineFacts
+import Odbas.LineJoins
 import Odbas.Moves
 
 /-! (ℒ⁺(H²), ∦) -/
@@ -89,5 +90,21 @@ theorem locally_finite :
 theorem homogeneous :
     Endorelation.Homogeneous (Odbas.Line.NotUltraparallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
   Moves.lines fun _ _ _ _ h => by rw [Line.NotUltraparallel, Line.Ultraparallel, h, Line.NotUltraparallel, Line.Ultraparallel]
+
+theorem downward_directed :
+    Endorelation.DownwardDirected (Odbas.Line.NotUltraparallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
+  Lines.downwardDirected (Lines.directed (κ := -1) Lines.nultra_comm) (fun a b => (LineJoins.nultra_join a b).imp fun _ h => ⟨Lines.nultra_comm _ _ h.1, Lines.nultra_comm _ _ h.2.1⟩)
+
+theorem upward_directed :
+    Endorelation.UpwardDirected (Odbas.Line.NotUltraparallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
+  LineJoins.upwardDirected (Lines.directed (κ := -1) Lines.nultra_comm) (fun a b => (LineJoins.nultra_join a b).imp fun _ h => ⟨Lines.nultra_comm _ _ h.1, Lines.nultra_comm _ _ h.2.1⟩)
+
+theorem has_joins :
+    Endorelation.HasJoins (Odbas.Line.NotUltraparallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
+  LineJoins.joins (Lines.directed (κ := -1) Lines.nultra_comm) LineJoins.nultra_join
+
+theorem has_meets :
+    Endorelation.HasMeets (Odbas.Line.NotUltraparallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
+  (LineJoins.meets_iff (Lines.directed (κ := -1) Lines.nultra_comm)).mpr (LineJoins.joins (Lines.directed (κ := -1) Lines.nultra_comm) LineJoins.nultra_join)
 
 end endorelation.plane_hyperbolic_oriented.not_ultraparallel

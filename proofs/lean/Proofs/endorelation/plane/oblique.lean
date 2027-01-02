@@ -1,5 +1,6 @@
 import Odbas.Between
 import Odbas.LineFacts
+import Odbas.LineJoins
 import Odbas.Moves
 
 /-! (ℒ(ℝ²), ∠) -/
@@ -93,5 +94,13 @@ theorem locally_finite :
 theorem homogeneous :
     Endorelation.Homogeneous (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
   Moves.undirected fun _ _ _ _ h => by rw [Line.Oblique, h, Line.Oblique]
+
+theorem downward_directed :
+    Endorelation.DownwardDirected (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Lines.downwardDirected (Lines.undirected (κ := 0) Lines.oblique_comm Lines.oblique_reverse) (LineJoins.oblique_both le_rfl)
+
+theorem upward_directed :
+    Endorelation.UpwardDirected (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  LineJoins.upwardDirected (Lines.undirected (κ := 0) Lines.oblique_comm Lines.oblique_reverse) (LineJoins.oblique_both le_rfl)
 
 end endorelation.plane.oblique
