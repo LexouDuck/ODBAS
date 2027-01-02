@@ -409,13 +409,13 @@ def build(target: Path) -> None:
 		structure_id[slug] = number
 		insert("structure", {"id": number, "slug": slug, "kind": entry.get("kind", "set"),
 			"elements": " ".join(entry.get("elements", [])),
-			**common(entry, "symbol", "name", "description", "cardinality", "cardinality_class", "wikipedia", "mathworld")})
+			**common(entry, "grouping", "symbol", "name", "description", "cardinality", "cardinality_class", "wikipedia", "mathworld")})
 		aliases("structure_id", number, entry)
 	for number, (key, entry) in enumerate(catalogue.operations.items(), 1):
 		operation_id[key] = number
 		kind, slug = key.split("/")
 		insert("operation", {"id": number, "kind": kind, "slug": slug,
-			**common(entry, "symbol", "name", "description", "wikipedia", "mathworld")})
+			**common(entry, "grouping", "symbol", "name", "description", "wikipedia", "mathworld")})
 		aliases("operation_id", number, entry)
 	for number, (key, entry) in enumerate(catalogue.properties.items(), 1):
 		property_id[key] = number

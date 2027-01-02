@@ -15,6 +15,9 @@ interface Column {
 	names: string;
 	/** Where its operations are in the catalogue. */
 	rank: string;
+	/** Which groups its structure and its first operation are in. */
+	structure_group: number;
+	operation_group: number;
 	known: number;
 }
 /** Something to filter the columns by. */
@@ -22,6 +25,7 @@ interface Choice {
 	slug: string;
 	symbol: string;
 	name: string;
+	group: number;
 }
 interface Row {
 	id: number;
@@ -95,6 +99,16 @@ function Line({ index, className, head, width, cells }: { index: number; classNa
 	return <tr ref={row} className={className}><th scope="row">{head}</th>{own}{own.length < width && <td colSpan={width - own.length} />}</tr>;
 }
 
+/** Cuts a list where the group changes. */
+function grouped(choices: Choice[]): Choice[][] {
+	const groups: Choice[][] = [];
+	for (const choice of choices) {
+		if (groups.at(-1)?.[0].group === choice.group) groups.at(-1)!.push(choice);
+		else groups.push([choice]);
+	}
+	return groups;
+}
+
 /** One line of filters. What has no column among the other filters' choices is dimmed. */
 function Chips({ label, choices, chosen, available, known, link }: {
 	label: string;
@@ -113,11 +127,11 @@ function Chips({ label, choices, chosen, available, known, link }: {
 		<div className="filter" role="group" aria-label={`${label} to show`}>
 			<div className="label">{label} {chosen.size > 0 && <a href={link(new Set())}>Show all</a>}</div>
 			<div className="chips">
-				{choices.map(({ slug, symbol, name }) => available.has(slug) || chosen.has(slug)
+				{grouped(choices).map((group) => <div key={group[0].slug} className="group">{group.map(({ slug, symbol, name }) => available.has(slug) || chosen.has(slug)
 					? <a key={slug} href={link(toggled(slug))} aria-current={chosen.has(slug) || undefined}
 						className={!available.has(slug) ? "off" : known.has(slug) ? "" : "blank"}
 						title={name + (!available.has(slug) ? " (not with the other filters)" : known.has(slug) ? "" : " (next to nothing known yet)")}><Sym>{symbol}</Sym></a>
-					: <span key={slug} className="off" title={`${name} (not with the other filters)`}><Sym>{symbol}</Sym></span>)}
+					: <span key={slug} className="off" title={`${name} (not with the other filters)`}><Sym>{symbol}</Sym></span>)}</div>)}
 			</div>
 		</div>
 	);
@@ -142,6 +156,7 @@ function Table({ kind, structures: ofStructures, operations: ofOperations, answe
 			(SELECT group_concat(o.symbol, ' ') FROM algebra_operation ao JOIN operation o ON o.id = ao.operation_id WHERE ao.algebra_id = a.id) AS signs,
 			(SELECT group_concat(o.name, ' and ') FROM algebra_operation ao JOIN operation o ON o.id = ao.operation_id WHERE ao.algebra_id = a.id) AS names,
 			(SELECT group_concat(printf('%04d', operation_id), ' ') FROM algebra_operation WHERE algebra_id = a.id) AS rank,
+			s.grouping AS structure_group, (SELECT o.grouping FROM algebra_operation ao JOIN operation o ON o.id = ao.operation_id WHERE ao.algebra_id = a.id AND ao.position = 1) AS operation_group,
 			(SELECT count(*) FROM assertion x WHERE x.algebra_id = a.id) AS known
 		FROM algebra a JOIN structure s ON s.id = a.structure_id WHERE a.kind = ? ORDER BY a.id`, [kind]);
 	const rows = useQuery<Row>(`
@@ -203,8 +218,8 @@ function Table({ kind, structures: ofStructures, operations: ofOperations, answe
 	/** Whether a column has the answers that are asked for, apart from one of the rows. */
 	const answersWell = (c: Column, apart?: string) => [...chosen.answers].every(([slug, answer]) => slug === apart || answerOf(c, slug) === answer);
 	const operationOf = (c: Column) => c.slug.split("/")[2]; // "add", or "add-mul" for a pair
-	const structures = [...new Map(columns.map((c) => [c.structure, { slug: c.structure, symbol: c.structure_symbol, name: c.structure_name }])).values()];
-	const operations = [...new Map([...columns].sort((a, b) => a.rank < b.rank ? -1 : a.rank > b.rank ? 1 : 0).map((c) => [operationOf(c), { slug: operationOf(c), symbol: c.signs, name: c.names }])).values()];
+	const structures = [...new Map(columns.map((c) => [c.structure, { slug: c.structure, symbol: c.structure_symbol, name: c.structure_name, group: c.structure_group }])).values()];
+	const operations = [...new Map([...columns].sort((a, b) => a.rank < b.rank ? -1 : a.rank > b.rank ? 1 : 0).map((c) => [operationOf(c), { slug: operationOf(c), symbol: c.signs, name: c.names, group: c.operation_group }])).values()];
 	// each line of filters depends on what is chosen in the others
 	const matching = columns.filter((c) => answersWell(c));
 	const onStructures = matching.filter((c) => !chosen.structures.size || chosen.structures.has(c.structure));

@@ -102,8 +102,11 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .filter { display: grid; grid-template-columns: 6rem 1fr; align-items: start; }
 .filter .label { padding-top: .125rem; font-size: .875rem; color: var(--soft); }
 .filter .label a { display: block; width: max-content; }
-.chips { display: flex; flex-wrap: wrap; gap: .25rem; }
-.chips > * { min-width: 2rem; padding: .0625rem .5rem; text-align: center; text-decoration: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 3px; }
+/* A line before each group. The ones at the start of a row are cut off at the left edge. */
+.chips { display: flex; flex-wrap: wrap; gap: .25rem 0; overflow: hidden; }
+.chips .group { display: flex; flex-wrap: wrap; gap: .25rem; margin-left: calc(-.5rem - 1px); padding: 0 1rem 0 .5rem; border-left: 1px solid var(--soft); }
+.chips .group > * { min-width: 2rem; padding: .0625rem .5rem; text-align: center; text-decoration: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 3px; }
+.chips a:focus-visible { outline-offset: -2px; }
 .chips a:hover { border-color: var(--ink); }
 .chips a[aria-current] { background: var(--ink); color: var(--page); border-color: var(--ink); }
 .chips .blank:not([aria-current]) { color: var(--soft); border-style: dashed; }
@@ -283,8 +286,10 @@ button:hover { border-color: var(--ink); }
 	.search, .search input { width: 100%; }
 	.certainty div { grid-template-columns: 1fr; }
 	.filter { grid-template-columns: minmax(0, 1fr); }
-	/* four lines that scroll sideways, or they would fill the screen */
-	.chips { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; }
+	/* four lines that scroll sideways, or they would fill the screen: each group is read from top to bottom */
+	.chips { flex-wrap: nowrap; overflow-x: auto; }
+	.chips .group { flex: none; display: grid; grid-template-rows: repeat(4, max-content); grid-auto-flow: column; grid-auto-columns: auto; margin-left: 0; padding: 0 .5rem; }
+	.chips .group:first-child { padding-left: 0; border-left: 0; }
 	.filter .label a { display: inline; margin-left: .75rem; }
 	.matrix .aliases { display: none; }
 	.matrix tbody th { max-width: 9.5rem; white-space: normal; line-height: 1.1; }

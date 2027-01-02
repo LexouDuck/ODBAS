@@ -1,0 +1,65 @@
+# The order of the structures and of the operations, everywhere on the site, and the groups that they are
+# in: a line separates these in the filters of the table. Each one must be in exactly one group.
+
+structures = [
+	["empty", "unit", "set", "powerset", "partition", "relation"],
+	["bool", "trit", "kleene"],
+	["nat", "int", "rat", "real", "complex", "quaternion", "octonion", "sedenion"],
+	["nat-nonzero", "int-nonzero", "rat-nonzero", "real-nonzero", "complex-nonzero", "quaternion-nonzero", "octonion-nonzero", "sedenion-nonzero"],
+	["rat-nonneg", "real-nonneg", "rat-positive", "real-positive", "octonion-unit"],
+	["zmod", "fp", "fq"],
+	["interval-01", "interval-11", "interval-11-open"],
+	["padic-int", "padic-rat"],
+	["symmetric", "dihedral", "cyclic", "prufer", "alternating", "dicyclic", "general-linear", "special-orthogonal", "free-group", "heisenberg", "klein", "circle"],
+	["string-1", "string-2", "string-3", "string-n", "string-inf"],
+	["vector", "square-matrix", "matrix", "tensor-3", "tensor-n"],
+	["plane", "plane-oriented", "plane-elliptic", "plane-elliptic-oriented", "plane-hyperbolic", "plane-hyperbolic-oriented"],
+	["m3", "n5", "divisors", "rps", "rpsls"],
+]
+
+[operations]
+endorelation = [
+	["empty", "eq", "ne"],
+	["le", "lt", "gt", "ge", "le-known"],
+	["ssubset", "ssuperset", "not-ssubset", "not-ssuperset", "subset", "superset", "not-subset", "not-superset"],
+	["const-true", "const-false", "and", "nand", "or", "nor", "xor", "iff", "imp", "nimp", "conv", "nconv", "right", "not-right", "left", "not-left"],
+	["dvd", "not-dvd"],
+	["parallel", "not-parallel", "limiting-parallel", "not-limiting-parallel", "ultraparallel", "not-ultraparallel", "perpendicular", "oblique", "acute", "obtuse"],
+	["beats"],
+]
+unary = [
+	["empty", "id", "not"],
+	["succ", "pos", "neg", "inv"],
+	["abs", "sign", "floor", "ceil", "round", "trunc", "frac"],
+	["square", "cube", "fourth-power", "sqrt", "cbrt", "fourth-root"],
+	["factorial", "gamma"],
+	["exp", "ln", "exp2", "log2", "log10", "erf"],
+	["sin", "cos", "tan", "arcsin", "arccos", "arctan"],
+	["cot", "sec", "csc", "arccot", "arcsec", "arccsc"],
+	["sinh", "cosh", "tanh", "arsinh", "arcosh", "artanh"],
+	["re", "im", "conj"],
+	["cycle", "is-known", "certain", "possible"],
+	["compl"],
+	["select", "project", "rename", "aggregate"],
+	["circle-height", "double-angle", "dirichlet", "thomae", "weierstrass", "flat", "cantor", "totient", "divisor-count", "nth-prime", "fibonacci", "collatz"],
+]
+binary = [
+	["empty", "op"],
+	["inter", "union", "diff", "disjoint-union", "symm-diff", "cartesian"],
+	["meet", "join"],
+	["const-true", "const-false", "and", "nand", "or", "nor", "xor", "iff", "imp", "nimp", "conv", "nconv", "right", "not-right", "left", "not-left"],
+	["add", "sub", "mul", "div", "right-div", "left-div", "pow", "root", "tetration"],
+	["mod", "min", "max", "gcd", "lcm", "rem", "carry", "distance", "mean", "mean-geometric", "mean-harmonic"],
+	["relational-division", "natural-join", "theta-join", "semijoin-left", "semijoin-right", "outer-join", "outer-join-right", "outer-join-left", "antijoin-left", "antijoin-right"],
+	["oplus", "otimes", "hadamard"],
+	["concat", "bit-xor", "add-speeds"],
+	["imp-luk", "iff-luk", "imp-godel", "imp-goguen", "and-luk", "or-luk", "or-prob", "xor-prob", "coalesce", "and-then", "or-else", "and-weak", "or-weak", "consensus", "crz", "third", "webb", "vs"],
+]
+nary = [
+	["empty", "op"],
+	["inter", "union", "disjoint-union"],
+	["const-true", "const-false", "and", "or", "xor"],
+	["sum", "prod", "alternating-sum"],
+	["min", "max", "gcd", "lcm", "mean", "mean-geometric", "mean-harmonic", "median"],
+	["concat", "bit-xor"],
+]

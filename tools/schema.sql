@@ -17,6 +17,7 @@ CREATE TABLE structure (
 	name              TEXT NOT NULL,
 	description       TEXT,
 	kind              TEXT NOT NULL CHECK (kind IN ('set', 'class')),
+	grouping          INTEGER NOT NULL, -- those with the same number belong together: see data/groups.toml
 	cardinality       TEXT,           -- as written: "2", "ℵ₀", "2^{ℵ₀}", "n!"
 	cardinality_class TEXT CHECK (cardinality_class IN ('finite', 'countable', 'continuum', 'larger', 'proper-class')),
 	wikipedia         TEXT,           -- page title
@@ -34,6 +35,7 @@ CREATE TABLE operation (
 	description TEXT,
 	wikipedia   TEXT,
 	mathworld   TEXT,
+	grouping    INTEGER NOT NULL,        -- as for structures
 	UNIQUE (kind, slug)
 );
 
