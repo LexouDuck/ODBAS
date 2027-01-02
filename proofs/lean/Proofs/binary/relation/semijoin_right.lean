@@ -1,3 +1,5 @@
+import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.PairLaws
 import Odbas.TableFacts
@@ -189,5 +191,9 @@ theorem diassociative :
       refine ⟨And.left, fun h => ⟨h, ?_⟩⟩
       obtain ⟨m, s, hs, k⟩ := h
       exact ⟨s, mem_semijoin.mpr ⟨hs, r, m, agree_comm.mp k⟩, k⟩))
+
+theorem left_regular :
+    ¬ Binary.LeftRegular (fun a b => Odbas.Table.semijoin b a : Odbas.Table → Odbas.Table → Odbas.Table) :=
+  fun h => absurd (h (table [] [[]]) (table [0] [])) (by decide)
 
 end binary.relation.semijoin_right

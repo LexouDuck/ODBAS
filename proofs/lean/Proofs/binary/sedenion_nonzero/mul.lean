@@ -1,3 +1,4 @@
+import Odbas.LeftRegular
 import Odbas.Octonions
 import Odbas.Repeats
 import Odbas.Torsion
@@ -396,5 +397,9 @@ theorem solvable :
 theorem simple :
     ¬ Partial.Simple (fun a b c => a.1 * b.1 = c.1 : {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → Prop) :=
   Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => a.1 * b.1 = c.1 : {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
 
 end binary.sedenion_nonzero.mul

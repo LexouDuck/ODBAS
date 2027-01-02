@@ -1,3 +1,4 @@
+import Odbas.LeftRegular
 import Odbas.Powers
 import Odbas.Repeats
 import Proofs.binary.nat.pow
@@ -277,5 +278,9 @@ theorem solvable :
 theorem simple :
     ¬ Partial.Simple (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
   Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
 
 end binary.real.pow

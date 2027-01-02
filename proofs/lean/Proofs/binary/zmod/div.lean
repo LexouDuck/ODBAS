@@ -2,6 +2,7 @@ import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Partial
 import Odbas.Repeats
@@ -303,5 +304,10 @@ theorem simple :
   fun h => closed fun n _ => by
     obtain h := h n
     exact Classical.byContradiction fun n => Partial.not_simple_of n h
+
+theorem left_regular :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.LeftRegular (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => by
+  exact LeftRegular.not_of (well_defined 5) (a := 2) (b := 1) (v := 2) (by decide) (by decide) (h 5)
 
 end binary.zmod.div

@@ -1,4 +1,5 @@
 import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Partial
 import Odbas.Repeats
@@ -231,5 +232,9 @@ theorem solvable : ¬ Partial.Solvable (fun a b c => b ≤ a ∧ a - b = c : Nat
 
 theorem simple : ¬ Partial.Simple (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
   Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
 
 end binary.nat.sub

@@ -1,3 +1,4 @@
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Repeats
 import Odbas.Speeds
@@ -145,5 +146,8 @@ theorem solvable : ¬ Partial.Solvable Odbas.Speeds.add :=
 
 theorem simple : ¬ Partial.Simple Odbas.Speeds.add :=
   Partial.not_simple_of closed
+
+theorem left_regular : ¬ Partial.LeftRegular Odbas.Speeds.add :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
 
 end binary.interval_11.add_speeds

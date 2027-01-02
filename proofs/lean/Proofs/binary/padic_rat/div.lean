@@ -1,6 +1,8 @@
 import Mathlib.NumberTheory.Padics.PadicNumbers
+import Mathlib.Tactic.NormNum
 import Odbas.Division
 import Odbas.ExceptZero
+import Odbas.LeftRegular
 import Odbas.Repeats
 
 /-! (ℚₚ, ÷) -/
@@ -280,5 +282,9 @@ theorem solvable :
 theorem simple :
     ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.Simple (fun a b c => b ≠ 0 ∧ a / b = c : Padic p → Padic p → Padic p → Prop) :=
   fun p _ => Partial.not_simple_of (closed p)
+
+theorem left_regular :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ a / b = c : Padic p → Padic p → Padic p → Prop) :=
+  fun p _ => LeftRegular.not_of_unital (well_defined p) (right_unital p) (idempotent p)
 
 end binary.padic_rat.div

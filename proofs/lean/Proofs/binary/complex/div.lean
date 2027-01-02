@@ -1,6 +1,7 @@
 import Mathlib.Basic.Complex.Basic
 import Odbas.Division
 import Odbas.ExceptZero
+import Odbas.LeftRegular
 import Odbas.Repeats
 
 /-! (ℂ, ÷) -/
@@ -241,5 +242,8 @@ theorem solvable : ¬ Partial.Solvable (fun a b c => b ≠ 0 ∧ a / b = c : ℂ
 
 theorem simple : ¬ Partial.Simple (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
   Partial.not_simple_of closed
+
+theorem left_regular : ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
 
 end binary.complex.div

@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.LeftRegular
 import Proofs.binary.nat.lcm
 
 /-! (ℤ, lcm) -/
@@ -131,5 +133,10 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Binary.RightDivisible (fun a b => (Int.lcm a b : Int) : Int → Int → Int) :=
   fun h => (h 0 (-1)).elim fun _ h => never h.1
+
+theorem left_regular : Binary.LeftRegular (fun a b => (Int.lcm a b : Int) : Int → Int → Int) :=
+  fun a b => by
+  show ((Nat.lcm (Int.natAbs ((Nat.lcm a.natAbs b.natAbs : Nat) : Int)) a.natAbs : Nat) : Int) = ((Nat.lcm a.natAbs b.natAbs : Nat) : Int)
+  rw [Int.natAbs_natCast, Nat.lcm_comm, ← Nat.lcm_assoc, Nat.lcm_self]
 
 end binary.int.lcm

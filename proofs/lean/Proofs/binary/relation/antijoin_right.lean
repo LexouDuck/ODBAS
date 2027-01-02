@@ -1,3 +1,5 @@
+import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.TableFacts
 
@@ -187,5 +189,9 @@ theorem right_divisible :
     obtain ⟨x, hx, _⟩ := h unit unit
     have := mem_unit.mpr rfl; rw [← hx] at this; beta_reduce at this
     obtain ⟨k, m⟩ := mem_antijoin.mp this; exact m (matches_unit k)
+
+theorem left_regular :
+    ¬ Binary.LeftRegular (fun a b => Odbas.Table.antijoin b a : Odbas.Table → Odbas.Table → Odbas.Table) :=
+  fun h => absurd (h (table [] [[]]) (table [] [])) (by decide)
 
 end binary.relation.antijoin_right

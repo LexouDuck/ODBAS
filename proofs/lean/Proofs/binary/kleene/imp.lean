@@ -58,4 +58,7 @@ theorem power_associative : ¬ Binary.PowerAssociative Odbas.Kleene.imp :=
 
 -- Not proved here, though the rules may settle it: periodic, power-associative
 
+theorem left_regular : ¬ Binary.LeftRegular Odbas.Kleene.imp :=
+  by decide
+
 end binary.kleene.imp

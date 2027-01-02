@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Odbas.LeftRegular
 import Odbas.Partial
 import Odbas.Repeats
 
@@ -258,5 +259,9 @@ theorem solvable :
 theorem simple :
     ¬ Partial.Simple (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c : Int → Int → Int → Prop) :=
   Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c : Int → Int → Int → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
 
 end binary.int.pow

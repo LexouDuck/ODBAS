@@ -1,3 +1,5 @@
+import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.TableFacts
 
@@ -179,5 +181,9 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Binary.RightDivisible (Odbas.Table.antijoin : Odbas.Table → Odbas.Table → Odbas.Table) :=
   not_rightDivisible_of_left (fun _ _ => subset_rfl)
+
+theorem left_regular :
+    ¬ Binary.LeftRegular (Odbas.Table.antijoin : Odbas.Table → Odbas.Table → Odbas.Table) :=
+  fun h => absurd (h (table [] [[]]) (table [] [])) (by decide)
 
 end binary.relation.antijoin_left

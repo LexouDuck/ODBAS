@@ -57,4 +57,7 @@ theorem power_associative : ¬ Binary.PowerAssociative Odbas.Trit.webb :=
 theorem functionally_complete : Binary.FunctionallyComplete Odbas.Trit.webb :=
   Terms.webb
 
+theorem left_regular : ¬ Binary.LeftRegular Odbas.Trit.webb :=
+  by decide
+
 end binary.trit.webb

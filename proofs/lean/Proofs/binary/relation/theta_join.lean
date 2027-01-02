@@ -1,3 +1,5 @@
+import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.PartialTableFacts
 import Odbas.Repeats
 
@@ -263,5 +265,9 @@ theorem simple :
   fun h => closed fun θ => by
     obtain h := h θ
     exact Classical.byContradiction fun n => Partial.not_simple_of n h
+
+theorem left_regular :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.LeftRegular (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => LeftRegular.not_of (well_defined _) (a := table [0] [[0]]) (b := table [] [[]]) (v := table [0] [[0]]) (by decide) (by decide) (h fun _ => true)
 
 end binary.relation.theta_join

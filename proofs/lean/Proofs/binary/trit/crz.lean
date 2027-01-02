@@ -71,4 +71,7 @@ theorem functionally_complete : ¬ Binary.FunctionallyComplete Odbas.Trit.crz :=
       have all : ∀ p ∈ made, ∀ q ∈ made, (Trit.crz p.1 q.1, Trit.crz p.2.1 q.2.1, Trit.crz p.2.2 q.2.2) ∈ made := by decide
       exact all _ hf _ hg) (f := fun _ => .«0») (by decide)
 
+theorem left_regular : ¬ Binary.LeftRegular Odbas.Trit.crz :=
+  by decide
+
 end binary.trit.crz

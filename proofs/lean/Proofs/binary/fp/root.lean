@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Partial
 import Odbas.Repeats
@@ -280,5 +281,10 @@ theorem simple :
   fun h => closed fun p _ => by
     obtain h := h p
     exact Classical.byContradiction fun n => Partial.not_simple_of n h
+
+theorem left_regular :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.LeftRegular (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => by
+  exact LeftRegular.not_of (well_defined 5) (a := 2) (b := 1) (v := 2) (by decide) (by decide) (h 5)
 
 end binary.fp.root

@@ -1,3 +1,5 @@
+import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.PartialTableFacts
 import Odbas.Repeats
@@ -199,5 +201,10 @@ theorem solvable : ¬ Partial.Solvable (Odbas.Partial.results Odbas.Table.divide
 
 theorem simple : ¬ Partial.Simple (Odbas.Partial.results Odbas.Table.divide) :=
   Partial.not_simple_of closed
+
+theorem left_regular : ¬ Partial.LeftRegular (Odbas.Partial.results Odbas.Table.divide) :=
+  fun h => by
+  have h := h (table [0] []) (table [] [[]]) (table [] [])
+  revert h; decide
 
 end binary.relation.relational_division

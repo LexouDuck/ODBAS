@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Repeats
 import Odbas.Tetration
@@ -245,5 +246,9 @@ theorem solvable :
 theorem simple :
     ¬ Partial.Simple (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
   Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (Odbas.Tetration.Tetration (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c) : ℂ → ℂ → ℂ → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
 
 end binary.complex.tetration

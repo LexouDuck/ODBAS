@@ -1,3 +1,5 @@
+import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.SetOperations
 
@@ -139,5 +141,12 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Binary.RightDivisible (ZFSet.prod : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
   prod_free.not_rightDivisible
+
+theorem left_regular : ¬ Binary.LeftRegular (ZFSet.prod : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  fun h => by
+  have h := (ZFSet.ext_iff.mp (h {∅} {∅}) (ZFSet.pair (ZFSet.pair ∅ ∅) ∅)).mp (by simp)
+  simp only [ZFSet.pair_mem_prod, ZFSet.mem_singleton, and_true] at h
+  have k : ({∅} : ZFSet.{0}) ∈ ZFSet.pair ∅ ∅ := by simp [ZFSet.pair]
+  rw [h] at k; exact ZFSet.notMem_empty _ k
 
 end binary.set.cartesian

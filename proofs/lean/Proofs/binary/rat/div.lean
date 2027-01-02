@@ -2,6 +2,7 @@ import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Ring.Rat
 import Odbas.Division
 import Odbas.ExceptZero
+import Odbas.LeftRegular
 import Odbas.Repeats
 
 /-! (ℚ, ÷) -/
@@ -242,5 +243,8 @@ theorem solvable : ¬ Partial.Solvable (fun a b c => b ≠ 0 ∧ a / b = c : ℚ
 
 theorem simple : ¬ Partial.Simple (fun a b c => b ≠ 0 ∧ a / b = c : ℚ → ℚ → ℚ → Prop) :=
   Partial.not_simple_of closed
+
+theorem left_regular : ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ a / b = c : ℚ → ℚ → ℚ → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
 
 end binary.rat.div

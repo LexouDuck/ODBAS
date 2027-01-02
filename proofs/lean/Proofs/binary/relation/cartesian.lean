@@ -1,3 +1,4 @@
+import Odbas.LeftRegular
 import Odbas.PartialTableFacts
 import Odbas.Repeats
 
@@ -198,5 +199,8 @@ theorem solvable : ¬ Partial.Solvable (Odbas.Partial.results Odbas.Table.produc
 
 theorem simple : ¬ Partial.Simple (Odbas.Partial.results Odbas.Table.product) :=
   Partial.not_simple_of closed
+
+theorem left_regular : ¬ Partial.LeftRegular (Odbas.Partial.results Odbas.Table.product) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
 
 end binary.relation.cartesian

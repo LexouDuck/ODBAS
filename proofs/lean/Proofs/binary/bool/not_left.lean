@@ -63,4 +63,7 @@ theorem functionally_complete : ¬ Binary.FunctionallyComplete Odbas.Bool.notLef
       generalize f false = a at *; generalize f true = b at *; generalize g false = c at *; generalize g true = d at *
       revert a b c d; decide) (f := fun _ => true) (by decide)
 
+theorem left_regular : ¬ Binary.LeftRegular Odbas.Bool.notLeft :=
+  by decide
+
 end binary.bool.not_left

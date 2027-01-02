@@ -1,3 +1,5 @@
+import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.SetOperations
 import Odbas.Terms
 
@@ -163,5 +165,14 @@ theorem functionally_complete :
       ext x; simp) fun h => by
     have : ∅ ∈ ({∅} : ZFSet.{0}) := ZFSet.mem_singleton.mpr rfl
     rw [h] at this; exact ZFSet.notMem_empty ∅ this
+
+theorem left_regular :
+    ¬ Binary.LeftRegular (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  fun h => by
+  -- ∅ is in the first set with the mark ∅, then the pair (∅, ∅) is
+  have h := (ZFSet.ext_iff.mp (h {∅} ∅) (ZFSet.pair ∅ (ZFSet.pair ∅ ∅))).mp (by simp)
+  simp only [ZFSet.mem_union, ZFSet.pair_mem_prod, ZFSet.mem_singleton, ZFSet.notMem_empty, and_false, or_false, true_and] at h
+  have k : ({∅} : ZFSet.{0}) ∈ ZFSet.pair ∅ ∅ := by simp [ZFSet.pair]
+  rw [h] at k; exact ZFSet.notMem_empty _ k
 
 end binary.set.disjoint_union

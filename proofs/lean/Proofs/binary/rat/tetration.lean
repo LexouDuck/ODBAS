@@ -1,3 +1,4 @@
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Powers
 import Odbas.Repeats
@@ -250,5 +251,9 @@ theorem solvable :
 theorem simple :
     ¬ Partial.Simple (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ (a : ℝ) ^ (b : ℝ) = c) : ℚ → ℚ → ℚ → Prop) :=
   Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ (a : ℝ) ^ (b : ℝ) = c) : ℚ → ℚ → ℚ → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
 
 end binary.rat.tetration

@@ -1,3 +1,5 @@
+import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.PairLaws
 import Odbas.TableFacts
 
@@ -165,5 +167,9 @@ theorem right_divisible :
 theorem diassociative :
     Binary.Diassociative (Odbas.Table.fullJoin : Odbas.Table → Odbas.Table → Odbas.Table) :=
   PairLaws.commutative fullJoin_self fullJoin_comm fullJoin_same
+
+theorem left_regular :
+    Binary.LeftRegular (Odbas.Table.fullJoin : Odbas.Table → Odbas.Table → Odbas.Table) :=
+  fun a b => (fullJoin_comm _ _).trans (fullJoin_same a b)
 
 end binary.relation.outer_join

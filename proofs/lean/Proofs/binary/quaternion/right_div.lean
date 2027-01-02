@@ -2,6 +2,7 @@ import Mathlib.Algebra.Quaternion
 import Mathlib.Basic.Real.Basic
 import Odbas.Division
 import Odbas.ExceptZero
+import Odbas.LeftRegular
 import Odbas.Repeats
 
 /-! (ℍ, /) -/
@@ -293,5 +294,9 @@ theorem solvable :
 theorem simple :
     ¬ Partial.Simple (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
   Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
 
 end binary.quaternion.right_div

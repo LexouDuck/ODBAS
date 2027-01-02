@@ -59,4 +59,7 @@ theorem power_associative : ¬ Binary.PowerAssociative Odbas.Kleene.nand :=
 theorem functionally_complete : ¬ Binary.FunctionallyComplete Odbas.Kleene.nand :=
   Terms.not_complete_of (z := .U) (b := .T) rfl (by decide)
 
+theorem left_regular : ¬ Binary.LeftRegular Odbas.Kleene.nand :=
+  by decide
+
 end binary.kleene.nand

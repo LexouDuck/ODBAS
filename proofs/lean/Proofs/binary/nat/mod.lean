@@ -1,3 +1,5 @@
+import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Remainders
 import Odbas.Repeats
@@ -243,5 +245,9 @@ theorem solvable : ¬ Partial.Solvable (fun a b c => b ≠ 0 ∧ a % b = c : Nat
 
 theorem simple : ¬ Partial.Simple (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
   Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  LeftRegular.not_of well_defined (a := 1) (b := 2) (v := 1) (by norm_num) (by norm_num)
 
 end binary.nat.mod

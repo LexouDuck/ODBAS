@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Algebra.Ring.Parity
 import Mathlib.Tactic.IntervalCases
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Repeats
 import Odbas.Roots
@@ -300,5 +301,9 @@ theorem solvable :
 theorem simple :
     ¬ Partial.Simple (fun a b c => 0 < b ∧ c ^ b.toNat = a ∧ (0 ≤ c ∨ b % 2 = 1) : Int → Int → Int → Prop) :=
   Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => 0 < b ∧ c ^ b.toNat = a ∧ (0 ≤ c ∨ b % 2 = 1) : Int → Int → Int → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
 
 end binary.int.root

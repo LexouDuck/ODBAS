@@ -50,4 +50,7 @@ theorem uniquely_regular : ¬ UniquelyRegular Odbas.Bool.constTrue := by decide
 theorem power_associative : PowerAssociative Odbas.Bool.constTrue := by intros; grind
 theorem moufang : Moufang Odbas.Bool.constTrue := by decide
 
+theorem left_regular : Binary.LeftRegular Odbas.Bool.constTrue :=
+  by decide
+
 end binary.bool.const_true

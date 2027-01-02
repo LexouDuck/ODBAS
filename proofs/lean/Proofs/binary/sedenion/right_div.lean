@@ -1,4 +1,5 @@
 import Odbas.ExceptZero
+import Odbas.LeftRegular
 import Odbas.Octonions
 import Odbas.Repeats
 
@@ -242,5 +243,9 @@ theorem solvable :
 theorem simple :
     ¬ Partial.Simple (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
 
 end binary.sedenion.right_div

@@ -189,4 +189,9 @@ theorem right_divisible :
     ¬ Binary.RightDivisible (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
   harmonic.zeroed.not_rightDivisible
 
+theorem left_regular : ¬ Binary.LeftRegular (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
+  fun h => by
+  have h := h 1 2
+  norm_num at h
+
 end binary.rat_nonneg.mean_harmonic

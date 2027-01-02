@@ -201,4 +201,10 @@ theorem right_divisible :
     ¬ Binary.RightDivisible (fun a b => 2 * a * b / (a + b) : NNReal → NNReal → NNReal) :=
   harmonic.zeroed.not_rightDivisible
 
+theorem left_regular :
+    ¬ Binary.LeftRegular (fun a b => 2 * a * b / (a + b) : NNReal → NNReal → NNReal) :=
+  fun h => by
+  have h := h 1 2
+  norm_num at h
+
 end binary.real_nonneg.mean_harmonic

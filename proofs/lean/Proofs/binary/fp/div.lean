@@ -1,6 +1,8 @@
 import Mathlib.Algebra.Field.ZMod
+import Mathlib.Tactic.NormNum
 import Odbas.Division
 import Odbas.ExceptZero
+import Odbas.LeftRegular
 import Odbas.Repeats
 
 /-! (𝔽ₚ, ÷) -/
@@ -284,5 +286,9 @@ theorem solvable :
 theorem simple :
     ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.Simple (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
   fun p _ => Partial.not_simple_of (closed p)
+
+theorem left_regular :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun p _ => LeftRegular.not_of_unital (well_defined p) (right_unital p) (idempotent p)
 
 end binary.fp.div

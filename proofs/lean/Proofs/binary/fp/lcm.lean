@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Residues
 
@@ -101,5 +102,10 @@ theorem uniquely_regular_not_unique :
 theorem moufang :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Binary.Moufang (Odbas.Residues.lift Nat.lcm : ZMod p → ZMod p → ZMod p) :=
   fun h => absurd (h 5 2 1 3) (by decide)
+
+theorem left_regular :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Binary.LeftRegular (Odbas.Residues.lift Nat.lcm : ZMod p → ZMod p → ZMod p) :=
+  fun h => by
+  exact absurd (h 5 2 3) (by decide)
 
 end binary.fp.lcm

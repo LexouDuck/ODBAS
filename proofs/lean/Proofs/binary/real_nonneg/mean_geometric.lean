@@ -193,4 +193,10 @@ theorem right_divisible :
     ¬ Binary.RightDivisible (fun a b => NNReal.sqrt (a * b) : NNReal → NNReal → NNReal) :=
   geometric.not_rightDivisible
 
+theorem left_regular :
+    ¬ Binary.LeftRegular (fun a b => NNReal.sqrt (a * b) : NNReal → NNReal → NNReal) :=
+  fun h => by
+  have h := h 2 1
+  norm_num at h
+
 end binary.real_nonneg.mean_geometric

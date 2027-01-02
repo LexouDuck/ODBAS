@@ -53,4 +53,7 @@ theorem right_divisible : ¬ RightDivisible Odbas.Trit.carry := by decide
 theorem power_associative : ¬ Binary.PowerAssociative Odbas.Trit.carry :=
   fun h => absurd (h .«2» 1 1) (by decide)
 
+theorem left_regular : ¬ Binary.LeftRegular Odbas.Trit.carry :=
+  by decide
+
 end binary.trit.carry

@@ -1,3 +1,5 @@
+import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.OpenInterval
 
@@ -91,5 +93,10 @@ theorem right_cancellative_except :
     Binary.Except.RightCancellative Odbas.OpenInterval.mul ⟨0, by norm_num⟩ :=
   fun a b c h _ _ k => mul_cancel h <|
   (mul_commutative a b).trans (k.trans (mul_commutative c a))
+
+theorem left_regular : ¬ Binary.LeftRegular Odbas.OpenInterval.mul :=
+  fun h => by
+  have h := congrArg Subtype.val (h ⟨1 / 2, by norm_num⟩ ⟨1 / 2, by norm_num⟩)
+  norm_num [OpenInterval.mul] at h
 
 end binary.interval_11_open.mul

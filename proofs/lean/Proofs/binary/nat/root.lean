@@ -1,4 +1,5 @@
 import Mathlib.Tactic.IntervalCases
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Repeats
 import Odbas.Roots
@@ -256,5 +257,9 @@ theorem solvable : ¬ Partial.Solvable (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat
 
 theorem simple : ¬ Partial.Simple (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
   Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
 
 end binary.nat.root

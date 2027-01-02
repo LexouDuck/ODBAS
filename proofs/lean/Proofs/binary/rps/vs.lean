@@ -55,4 +55,7 @@ theorem moufang : ¬ Moufang Odbas.Hand.vs := by decide
 theorem diassociative : Binary.Diassociative Odbas.Hand.vs :=
   PairLaws.commutative (by decide) (by decide) (by decide)
 
+theorem left_regular : Binary.LeftRegular Odbas.Hand.vs :=
+  by decide
+
 end binary.rps.vs

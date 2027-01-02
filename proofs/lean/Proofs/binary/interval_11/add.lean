@@ -2,6 +2,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Repeats
 import Odbas.Torsion
@@ -401,5 +402,9 @@ theorem solvable :
 theorem simple :
     ¬ Partial.Simple (fun a b c => a.1 + b.1 = c.1 : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop) :=
   Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => a.1 + b.1 = c.1 : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
 
 end binary.interval_11.add

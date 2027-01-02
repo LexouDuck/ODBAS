@@ -52,4 +52,7 @@ theorem right_divisible : ¬ RightDivisible Odbas.Kleene.andThen := by decide
 
 theorem uniquely_regular_not_unique : Binary.NotUnique.UniquelyRegular Odbas.Kleene.andThen := by decide
 
+theorem left_regular : Binary.LeftRegular Odbas.Kleene.andThen :=
+  by decide
+
 end binary.kleene.and_then

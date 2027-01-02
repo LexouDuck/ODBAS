@@ -1,3 +1,5 @@
+import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.PartialTableFacts
 import Odbas.Repeats
 
@@ -187,5 +189,10 @@ theorem solvable : ¬ Partial.Solvable (Odbas.Partial.results Odbas.Table.diff) 
 
 theorem simple : ¬ Partial.Simple (Odbas.Partial.results Odbas.Table.diff) :=
   Partial.not_simple_of closed
+
+theorem left_regular : ¬ Partial.LeftRegular (Odbas.Partial.results Odbas.Table.diff) :=
+  fun h => by
+  have h := h (table [] [[]]) (table [] []) (table [] [[]])
+  revert h; decide
 
 end binary.relation.diff

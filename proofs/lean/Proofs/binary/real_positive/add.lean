@@ -113,4 +113,10 @@ theorem functionally_complete :
   Terms.not_complete (fun x => 1 ≤ x.1) (z := ⟨1, one_pos⟩) (b := ⟨1 / 2, by norm_num⟩) le_rfl
     (fun a b h _ => h.trans (le_add_of_nonneg_right b.2.le)) (by norm_num)
 
+theorem left_regular :
+    ¬ Binary.LeftRegular ((· + ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
+  fun h => by
+  have h := h ⟨1, by norm_num⟩ ⟨2, by norm_num⟩
+  have h := congrArg Subtype.val h; norm_num at h
+
 end binary.real_positive.add

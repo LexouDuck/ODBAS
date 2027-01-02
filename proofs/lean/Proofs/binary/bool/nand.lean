@@ -56,4 +56,7 @@ theorem power_associative : ¬ Binary.PowerAssociative Odbas.Bool.nand :=
 theorem functionally_complete : Binary.FunctionallyComplete Odbas.Bool.nand :=
   Terms.nand
 
+theorem left_regular : ¬ Binary.LeftRegular Odbas.Bool.nand :=
+  by decide
+
 end binary.bool.nand

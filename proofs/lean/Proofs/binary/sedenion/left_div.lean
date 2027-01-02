@@ -1,5 +1,7 @@
+import Mathlib.Tactic.NormNum
 import Odbas.ExceptZero
 import Odbas.LeftDivision
+import Odbas.LeftRegular
 import Odbas.Repeats
 import Proofs.binary.sedenion.right_div
 
@@ -282,5 +284,17 @@ theorem solvable :
 theorem simple :
     ¬ Partial.Simple (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   Partial.not_simple_of closed
+
+private theorem inv_neg : (-1 : Sedenion)⁻¹ = -1 := by
+  have h := Hypercomplex.mul_inv (a := (-1 : Sedenion)) (neg_ne_zero.mpr one_ne_zero)
+  rw [neg_mul, _root_.one_mul] at h; exact neg_eq_iff_eq_neg.mp h
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  LeftRegular.not_of well_defined (a := -1) (b := 1) (v := -1) ⟨neg_ne_zero.mpr one_ne_zero, by rw [inv_neg, _root_.mul_one]⟩
+    (fun h => by
+      have h := h.2; rw [inv_neg, neg_mul_neg, _root_.mul_one] at h
+      have k : (1 + 1) • (1 : Sedenion) = 0 := by rw [succ_nsmul, one_nsmul]; exact eq_neg_iff_add_eq_zero.mp h
+      exact Hypercomplex.nsmul_ne 1 k)
 
 end binary.sedenion.left_div

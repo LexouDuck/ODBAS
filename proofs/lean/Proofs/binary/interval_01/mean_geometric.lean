@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas.GeometricMeans
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.UnitInterval
 
@@ -144,5 +146,13 @@ theorem left_divisible : ¬ Binary.LeftDivisible Odbas.UnitInterval.geometricMea
 
 theorem right_divisible : ¬ Binary.RightDivisible Odbas.UnitInterval.geometricMean :=
   geometric.not_rightDivisible
+
+theorem left_regular : ¬ Binary.LeftRegular Odbas.UnitInterval.geometricMean :=
+  fun h => by
+  -- √(√(1 × 1/16) × 1) = 1/2
+  have h := congrArg Subtype.val (h ⟨1, by norm_num⟩ ⟨1 / 16, by norm_num⟩)
+  have h : √(√(1 * (1 / 16)) * 1) = √(1 * (1 / 16) : ℝ) := h
+  rw [mul_one, one_mul, show (1 / 16 : ℝ) = (1 / 4) ^ 2 by norm_num, Real.sqrt_sq (by norm_num), show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)] at h
+  norm_num at h
 
 end binary.interval_01.mean_geometric

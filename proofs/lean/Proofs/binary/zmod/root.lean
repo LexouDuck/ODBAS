@@ -1,5 +1,6 @@
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.Partial
 import Odbas.Repeats
 
@@ -254,5 +255,10 @@ theorem simple :
   fun h => closed fun n _ => by
     obtain h := h n
     exact Classical.byContradiction fun n => Partial.not_simple_of n h
+
+theorem left_regular :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.LeftRegular (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => by
+  exact LeftRegular.not_of (well_defined 5) (a := 2) (b := 1) (v := 2) (by decide) (by decide) (h 5)
 
 end binary.zmod.root

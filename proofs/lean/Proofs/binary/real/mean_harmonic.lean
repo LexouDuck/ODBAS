@@ -3,6 +3,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.PartialAverages
 import Odbas.Repeats
@@ -263,5 +264,9 @@ theorem solvable :
 theorem simple :
     ¬ Partial.Simple (fun a b c => a + b ≠ 0 ∧ 2 * a * b / (a + b) = c : ℝ → ℝ → ℝ → Prop) :=
   Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => a + b ≠ 0 ∧ 2 * a * b / (a + b) = c : ℝ → ℝ → ℝ → Prop) :=
+  LeftRegular.not_of well_defined (a := 1) (b := 3) (v := (3 / 2)) (by norm_num) (by norm_num)
 
 end binary.real.mean_harmonic

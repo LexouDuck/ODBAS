@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Powers
 import Odbas.Repeats
@@ -244,5 +245,9 @@ theorem solvable :
 theorem simple :
     ¬ Partial.Simple (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop) :=
   Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
 
 end binary.complex.root
