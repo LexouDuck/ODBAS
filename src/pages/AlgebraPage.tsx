@@ -8,7 +8,7 @@ import { Relation } from "../visual/relation";
 import { Surface } from "../visual/surface";
 import { Venn } from "../visual/venn";
 import { SeeAlsoAlgebra } from "../seealso";
-import { algebraHref, Aliases, article, Code, EvidenceTag, indices, Loading, lower, Mark, Missing, PartialOperation, spoken, Sym, Wikipedia } from "../ui";
+import { algebraHref, Aliases, article, Code, EvidenceTag, Folded, indices, Loading, lower, Mark, Missing, PartialOperation, spoken, Sym, Wikipedia } from "../ui";
 
 interface Head {
 	id: number;
@@ -68,8 +68,7 @@ function InProofs({ language, expression, definitions }: { language: Language; e
 	const shown = enough ? [] : definitions.filter((d) => !d.used);
 	const used = definitions.filter((d) => !shown.includes(d));
 	return (
-		<div>
-			<h3>{LANGUAGE[language]}</h3>
+		<Folded title={LANGUAGE[language]} count={1 + shown.length}>
 			<Code source={expression} language={language} />
 			{shown.map((d) => <DefinitionItem key={d.id} definition={d} />)}
 			{used.length > 0 && (
@@ -78,7 +77,7 @@ function InProofs({ language, expression, definitions }: { language: Language; e
 					{used.map((d) => <DefinitionItem key={d.id} definition={d} />)}
 				</details>
 			)}
-		</div>
+		</Folded>
 	);
 }
 
@@ -95,7 +94,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 		SELECT o.slug, o.kind, o.name, o.symbol, o.description, o.wikipedia FROM algebra a JOIN algebra_operation ao ON ao.algebra_id = a.id
 		JOIN operation o ON o.id = ao.operation_id WHERE a.slug = ? ORDER BY ao.position`, [slug]);
 	const expressions = useQuery<{ language: Language; expression: string }>(`
-		SELECT e.language, e.expression FROM algebra a JOIN algebra_expression e ON e.algebra_id = a.id WHERE a.slug = ? ORDER BY e.language = 'lean' DESC, e.language`, [slug]);
+		SELECT e.language, e.expression FROM algebra a JOIN algebra_expression e ON e.algebra_id = a.id WHERE a.slug = ? ORDER BY e.language = 'lean' DESC, e.language = 'rocq' DESC`, [slug]);
 	const definitions = useQuery<Definition>(`
 		SELECT d.id, d.language, d.source, d.library, d.path, d.line, d.end_line, x.used FROM algebra a JOIN algebra_definition x ON x.algebra_id = a.id
 		JOIN definition d ON d.id = x.definition_id WHERE a.slug = ? ORDER BY x.position`, [slug]);
@@ -154,7 +153,7 @@ export function AlgebraPage({ slug }: { slug: string }) {
 			</div>
 			{expressions.length > 0 && (
 				<section>
-					<h2>In proofs</h2>
+					<h2>Definitions</h2>
 					{expressions.map((e) => <InProofs key={e.language} {...e} definitions={definitions.filter((d) => d.language === e.language)} />)}
 				</section>
 			)}

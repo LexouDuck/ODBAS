@@ -261,6 +261,9 @@ sub sub, sup sub { font-size: .8em; }
 .proof summary .mark { margin-right: .375rem; }
 .proof summary span { color: var(--soft); }
 .proof.incomplete summary span { color: var(--doubt); }
+.folded { border-bottom: 1px solid var(--rule); }
+.folded > summary { padding: .5rem 0; cursor: pointer; }
+.folded[open] { padding-bottom: .75rem; }
 .written { margin-top: .75rem; }
 .written pre { margin-bottom: .25rem; }
 .written .links { margin-bottom: .5rem; }

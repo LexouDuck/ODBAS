@@ -2,7 +2,7 @@ import { useQuery } from "../db";
 import { ALIASES, KINDS, LANGUAGE, sourceUrl, STATUS, STATUSES, type Algebra, type Assertion, type Kind, type Language, type Property, type Status } from "../model";
 import { href } from "../router";
 import { SeeAlso } from "../seealso";
-import { algebraHref, article, Aliases, Code, Definition, indices, Loading, Mark, Missing, PropertyLink, Rule, Sym, Wikipedia } from "../ui";
+import { algebraHref, article, Aliases, Code, Definition, Folded, indices, Loading, Mark, Missing, PropertyLink, Rule, Sym, Wikipedia } from "../ui";
 import { KindTabs } from "./TablePage";
 import { useSorted, type Column } from "../sort";
 
@@ -16,13 +16,26 @@ interface Details extends Property {
 	note: string | null;
 }
 
+interface Formal {
+	language: Language;
+	source: string;
+	path: string;
+	partial: number;
+	near_miss: "" | "except" | "not-unique" | "where-defined";
+}
+
 /** What a definition says, when it is not that the property holds. */
 const NEAR_MISS = {
 	"": "",
-	except: ": it holds for all but one element",
-	"not-unique": ": it holds but for the uniqueness",
-	"where-defined": ": it holds where the operation is defined",
+	except: "It holds for all but one element",
+	"not-unique": "It holds but for the uniqueness",
+	"where-defined": "It holds where the operation is defined",
 };
+function variant({ partial, near_miss }: Formal): string {
+	if (!partial || near_miss === "where-defined") return NEAR_MISS[near_miss];
+	const partly = "or an operation that is not defined everywhere";
+	return near_miss ? `${NEAR_MISS[near_miss]}, f${partly}` : `F${partly}`;
+}
 
 /** Of these, one wants to know for which element they hold, or don't. */
 const DETAILED = new Set<Status>(["holds", "where-defined", "nearly"]);
@@ -75,8 +88,8 @@ export function PropertyPage({ kind, slug }: { kind: Kind; slug: string }) {
 function PropertyDetails({ p }: { p: Details }) {
 	const aliases = useQuery<{ value: string }>(`
 		SELECT value FROM alias WHERE property_id = ?`, [p.id]);
-	const formal = useQuery<{ language: Language; source: string; path: string; partial: number; near_miss: keyof typeof NEAR_MISS }>(`
-		SELECT language, source, path, partial, near_miss FROM property_definition WHERE property_id = ? ORDER BY near_miss, partial, language = 'lean' DESC`, [p.id]);
+	const formal = useQuery<Formal>(`
+		SELECT language, source, path, partial, near_miss FROM property_definition WHERE property_id = ? ORDER BY language = 'lean' DESC, language = 'rocq' DESC, near_miss, partial`, [p.id]);
 	const rules = useQuery<{ id: number; kind: Kind; slug: string; text: string; origin: string }>(`
 		SELECT DISTINCT r.id, r.kind, r.slug, r.text, r.origin FROM rule_property rp JOIN rule r ON r.id = rp.rule_id
 		WHERE rp.property_id = ? ORDER BY r.origin, r.id`, [p.id]);
@@ -120,8 +133,21 @@ function PropertyDetails({ p }: { p: Details }) {
 			})}
 			{formal && formal.length > 0 && (
 				<section>
-					<h2>In proofs</h2>
-					{formal.map((f) => <div key={f.path + f.near_miss + f.partial}><h3><a href={sourceUrl(f.path)}>{LANGUAGE[f.language]}</a>{NEAR_MISS[f.near_miss]}{f.partial > 0 && f.near_miss !== "where-defined" && ", for an operation that is not defined everywhere"}</h3><Code source={f.source} language={f.language} /></div>)}
+					<h2>Definitions</h2>
+					{[...new Set(formal.map((f) => f.language))].map((language) => {
+						const list = formal.filter((f) => f.language === language);
+						return (
+							<Folded key={language} title={LANGUAGE[language]} count={list.length}>
+								{list.map((f) => (
+									<div key={f.near_miss + f.partial} className="written">
+										{(f.near_miss || f.partial > 0) && <h3>{variant(f)}</h3>}
+										<Code source={f.source} language={language} />
+										<p className="links"><a href={sourceUrl(f.path)}>{f.path}</a></p>
+									</div>
+								))}
+							</Folded>
+						);
+					})}
 				</section>
 			)}
 			<SeeAlso type="property" id={p.id} slug={p.slug} kind={p.kind} />
