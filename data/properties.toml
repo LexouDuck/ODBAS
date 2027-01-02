@@ -1376,20 +1376,20 @@ all_of = ["groupoid", "commutative"]
 [binary.magma]
 name = "magma"
 description = "An operation that is defined everywhere, with nothing more to ask of it."
-definition = "total"
+definition = "closed"
 all_of = ["closed"]
 wikipedia = "Magma (algebra)"
 
 [binary.commutative-magma]
 name = "commutative magma"
 description = "A magma where the order of a and b does not matter."
-definition = "total ∧ commutative"
+definition = "closed ∧ commutative"
 all_of = ["magma", "commutative"]
 
 [binary.quasigroup]
 name = "quasigroup"
 description = "An operation where one can always divide. For a finite set, its table is a Latin square: each element appears once in each row and column, as in a sudoku."
-definition = "total ∧ divisible"
+definition = "closed ∧ divisible"
 all_of = ["magma", "divisible"]
 note = "Was \"total ∧ cancellative\", which only suffices on finite sets: (ℕ,+) is cancellative but not a quasigroup."
 wikipedia = "Quasigroup"
@@ -1415,13 +1415,13 @@ all_of = ["quasigroup", "associative", "commutative"]
 [binary.unital-magma]
 name = "unital magma"
 description = "An operation that is defined everywhere and has a neutral element."
-definition = "total ∧ unital"
+definition = "closed ∧ unital"
 all_of = ["magma", "unital"]
 
 [binary.commutative-unital-magma]
 name = "commutative unital magma"
 description = "A unital magma where the order of a and b does not matter."
-definition = "total ∧ unital ∧ commutative"
+definition = "closed ∧ unital ∧ commutative"
 all_of = ["unital-magma", "commutative"]
 
 [binary.loop]
@@ -1448,14 +1448,14 @@ wikipedia = "Moufang loop"
 [binary.semigroup]
 name = "semigroup"
 description = "An operation that is defined everywhere and where the parentheses do not matter."
-definition = "total ∧ associative"
+definition = "closed ∧ associative"
 all_of = ["magma", "associative"]
 wikipedia = "Semigroup"
 
 [binary.commutative-semigroup]
 name = "commutative semigroup"
 description = "A semigroup where the order of a and b does not matter."
-definition = "total ∧ associative ∧ commutative"
+definition = "closed ∧ associative ∧ commutative"
 all_of = ["semigroup", "commutative"]
 
 [binary.null-semigroup]
@@ -1521,14 +1521,14 @@ wikipedia = "Band (algebra)"
 [binary.monoid]
 name = "monoid"
 description = "An associative operation with a neutral element. Words with concatenation are the typical example; numbers with + or with × are others."
-definition = "total ∧ associative ∧ unital"
+definition = "closed ∧ associative ∧ unital"
 all_of = ["semigroup", "unital"]
 wikipedia = "Monoid"
 
 [binary.commutative-monoid]
 name = "commutative monoid"
 description = "A monoid where the order of a and b does not matter."
-definition = "total ∧ associative ∧ unital ∧ commutative"
+definition = "closed ∧ associative ∧ unital ∧ commutative"
 all_of = ["monoid", "commutative"]
 
 [binary.bounded-semilattice]
@@ -1542,7 +1542,7 @@ wikipedia = "Semilattice"
 [binary.group]
 name = "group"
 description = "An associative operation with a neutral element, where each element has an inverse. Groups describe symmetries: one can do nothing, do one then another, and undo."
-definition = "total ∧ associative ∧ unital ∧ invertible"
+definition = "closed ∧ associative ∧ unital ∧ invertible"
 all_of = ["monoid", "inversible"]
 note = "Was \"total ∧ associative ∧ unital ∧ cancellative\", which made (ℕ,+) a group."
 wikipedia = "Group (mathematics)"
@@ -1591,7 +1591,7 @@ wikipedia = "Elementary abelian group"
 [binary.rack]
 name = "rack"
 description = "Each element acts on all of them, as a symmetry which respects the operation itself. Racks and quandles are used to tell knots apart."
-definition = "total ∧ left-self-distributive ∧ right-divisible"
+definition = "closed ∧ left-self-distributive ∧ right-divisible"
 all_of = ["magma", "left-autodistributive", "right-divisible"]
 wikipedia = "Racks and quandles"
 note = "The left racks. In the right ones, it is the element on the right that acts."
