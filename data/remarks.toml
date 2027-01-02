@@ -1245,3 +1245,33 @@ divisible = "(n + 2)b − a₀ − … − aₙ"
 
 ["nary/real-positive/mean-geometric"]
 divisible = "bⁿ⁺² / (a₀ × … × aₙ)"
+
+["nary/fp/alternating-sum"]
+divisible = "±(b − the others, with their signs)"
+
+["nary/zmod/alternating-sum"]
+divisible = "±(b − the others, with their signs)"
+
+["nary/int/alternating-sum"]
+divisible = "±(b − the others, with their signs)"
+
+["nary/rat/alternating-sum"]
+divisible = "±(b − the others, with their signs)"
+
+["nary/real/alternating-sum"]
+divisible = "±(b − the others, with their signs)"
+
+["nary/complex/alternating-sum"]
+divisible = "±(b − the others, with their signs)"
+
+["nary/octonion/alternating-sum"]
+divisible = "±(b − the others, with their signs)"
+
+["nary/sedenion/alternating-sum"]
+divisible = "±(b − the others, with their signs)"
+
+["nary/padic-int/alternating-sum"]
+divisible = "±(b − the others, with their signs)"
+
+["nary/padic-rat/alternating-sum"]
+divisible = "±(b − the others, with their signs)"

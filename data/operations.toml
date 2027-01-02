@@ -1286,3 +1286,9 @@ symbol = "median"
 name = "Median"
 description = "The number in the middle, once they are sorted. When there is an even number of them, two are in the middle, and the median is halfway between these two. One number that is very far from the others changes the mean, but not the median."
 wikipedia = "Median"
+
+[nary.alternating-sum]
+symbol = "∑±"
+name = "Alternating sum"
+description = "The first number minus the second, plus the third, minus the fourth, and so on. For an empty list, it is 0."
+wikipedia = "Alternating series"

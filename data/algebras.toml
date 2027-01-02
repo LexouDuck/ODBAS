@@ -3963,6 +3963,36 @@ lean = "(Odbas.Median.of (Subtype.val : {x : ℝ // -1 < x ∧ x < 1} → ℝ))"
 partial = true
 note = "Not defined for an empty list."
 
+["nary/fp/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List (ZMod p) → ZMod p)"
+
+["nary/zmod/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List (ZMod n) → ZMod n)"
+
+["nary/int/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List ℤ → ℤ)"
+
+["nary/rat/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List ℚ → ℚ)"
+
+["nary/real/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List ℝ → ℝ)"
+
+["nary/complex/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List ℂ → ℂ)"
+
+["nary/octonion/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List Odbas.Octonion → Odbas.Octonion)"
+
+["nary/sedenion/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List Odbas.Sedenion → Odbas.Sedenion)"
+
+["nary/padic-int/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List (PadicInt p) → PadicInt p)"
+
+["nary/padic-rat/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List (Padic p) → Padic p)"
+
 ["nary/empty/empty"]
 lean = "(fun _ _ => False : List Empty → Empty → Prop)"
 partial = true
