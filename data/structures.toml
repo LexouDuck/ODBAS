@@ -96,6 +96,18 @@ elements = ["T", "U", "F"]
 lean_elements = "Odbas.Kleene."
 wikipedia = "Three-valued logic"
 
+[belnap]
+symbol = "B₄"
+name = "Truth values of Belnap"
+aliases = ["Four-valued logic", "FOUR"]
+kind = "set"
+description = "What one has been told of something: that it is true (T), that it is false (F), both (B) when two sources disagree, or neither (N) when nobody said anything. Nuel Belnap made it for computers that have to answer from contradictory data: one contradiction does not make everything true. There are two orders on it, from false to true and from nothing known to too much, each of which makes a lattice."
+cardinality = "4"
+cardinality_class = "finite"
+elements = ["T", "B", "N", "F"]
+lean_elements = "Odbas.Belnap."
+wikipedia = "Four-valued logic"
+
 [relation]
 symbol = "R"
 name = "Database relations"

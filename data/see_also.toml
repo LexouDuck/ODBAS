@@ -11,6 +11,8 @@ structures = [
 	["kleene", "trit"],
 	["trit", "fp"],
 	["bool", "kleene"],
+	["belnap", "kleene"],
+	["belnap", "bool"],
 	["kleene", "relation"],
 	["set", "powerset"],
 	["bool", "powerset"],

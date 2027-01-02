@@ -4176,3 +4176,150 @@ note = "Defined when the sum is between −1 and 1."
 ["binary/padic-rat/pow"]
 
 ["binary/padic-rat/root"]
+
+["unary/belnap/id"]
+lean = "(id : Odbas.Belnap → Odbas.Belnap)"
+
+["unary/belnap/not"]
+lean = "Odbas.Belnap.not"
+cayley_table = ["F B N T"]
+
+["unary/belnap/conflation"]
+lean = "Odbas.Belnap.conflation"
+cayley_table = ["T N B F"]
+
+["binary/belnap/and"]
+lean = "Odbas.Belnap.and"
+cayley_table = [
+	"T B N F",
+	"B B F F",
+	"N F N F",
+	"F F F F",
+]
+
+["binary/belnap/or"]
+lean = "Odbas.Belnap.or"
+cayley_table = [
+	"T T T T",
+	"T B T B",
+	"T T N N",
+	"T B N F",
+]
+
+["binary/belnap/nand"]
+lean = "Odbas.Belnap.nand"
+cayley_table = [
+	"F B N T",
+	"B B T T",
+	"N T N T",
+	"T T T T",
+]
+
+["binary/belnap/nor"]
+lean = "Odbas.Belnap.nor"
+cayley_table = [
+	"F F F F",
+	"F B F B",
+	"F F N N",
+	"F B N T",
+]
+
+["binary/belnap/xor"]
+lean = "Odbas.Belnap.xor"
+cayley_table = [
+	"F B N T",
+	"B B F B",
+	"N F N N",
+	"T B N F",
+]
+
+["binary/belnap/iff"]
+lean = "Odbas.Belnap.iff"
+cayley_table = [
+	"T B N F",
+	"B B T B",
+	"N T N N",
+	"F B N T",
+]
+
+["binary/belnap/imp"]
+lean = "Odbas.Belnap.imp"
+cayley_table = [
+	"T B N F",
+	"T B T B",
+	"T T N N",
+	"T T T T",
+]
+note = "This is ¬a ∨ b. Even p ⇒ p is not always true: it is B when p is B, and N when p is N."
+
+["binary/belnap/consensus"]
+lean = "Odbas.Belnap.consensus"
+cayley_table = [
+	"T T N N",
+	"T B N F",
+	"N N N N",
+	"N F N F",
+]
+note = "With ⊕, it makes another lattice, for the order ⊑."
+
+["binary/belnap/gullibility"]
+lean = "Odbas.Belnap.gullibility"
+cayley_table = [
+	"T B T B",
+	"B B B B",
+	"T B N F",
+	"B B F F",
+]
+note = "With ⊗, it makes another lattice, for the order ⊑."
+
+["endorelation/belnap/eq"]
+lean = "((· = ·) : Odbas.Belnap → Odbas.Belnap → Prop)"
+cayley_table = [
+	"T F F F",
+	"F T F F",
+	"F F T F",
+	"F F F T",
+]
+
+["endorelation/belnap/ne"]
+lean = "((· ≠ ·) : Odbas.Belnap → Odbas.Belnap → Prop)"
+cayley_table = [
+	"F T T T",
+	"T F T T",
+	"T T F T",
+	"T T T F",
+]
+
+["endorelation/belnap/le"]
+lean = "(Odbas.rel Odbas.Belnap.le)"
+cayley_table = [
+	"T F F F",
+	"T T F F",
+	"T F T F",
+	"T T T T",
+]
+note = "T is above all the others and F below them, while B and N are not compared."
+
+["endorelation/belnap/le-known"]
+lean = "(Odbas.rel Odbas.Belnap.leKnown)"
+cayley_table = [
+	"T T F F",
+	"F T F F",
+	"T T T T",
+	"F T F T",
+]
+note = "B is above all the others and N below them, while T and F are not compared."
+
+["pair/belnap/or-and"]
+operations = ["or", "and"]
+lean = "Odbas.Belnap.or Odbas.Belnap.and"
+
+["pair/belnap/gullibility-consensus"]
+operations = ["gullibility", "consensus"]
+lean = "Odbas.Belnap.gullibility Odbas.Belnap.consensus"
+
+["nary/belnap/and"]
+lean = "(List.foldr Odbas.Belnap.and .T)"
+
+["nary/belnap/or"]
+lean = "(List.foldr Odbas.Belnap.or .F)"

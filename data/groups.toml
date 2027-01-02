@@ -3,7 +3,7 @@
 
 structures = [
 	["empty", "unit", "set", "powerset", "partition", "relation"],
-	["bool", "trit", "kleene"],
+	["bool", "trit", "kleene", "belnap"],
 	["nat", "int", "rat", "real", "complex", "quaternion", "octonion", "sedenion"],
 	["nat-nonzero", "int-nonzero", "rat-nonzero", "real-nonzero", "complex-nonzero", "quaternion-nonzero", "octonion-nonzero", "sedenion-nonzero"],
 	["rat-nonneg", "real-nonneg", "rat-positive", "real-positive", "octonion-unit"],
@@ -39,7 +39,7 @@ unary = [
 	["cot", "sec", "csc", "arccot", "arcsec", "arccsc"],
 	["sinh", "cosh", "tanh", "arsinh", "arcosh", "artanh"],
 	["re", "im", "conj"],
-	["cycle", "is-known", "certain", "possible"],
+	["cycle", "conflation", "is-known", "certain", "possible"],
 	["compl"],
 	["select", "project", "rename", "aggregate"],
 	["circle-height", "double-angle", "dirichlet", "thomae", "weierstrass", "flat", "cantor", "totient", "divisor-count", "nth-prime", "fibonacci", "collatz"],
@@ -54,7 +54,7 @@ binary = [
 	["relational-division", "natural-join", "theta-join", "semijoin-left", "semijoin-right", "outer-join", "outer-join-right", "outer-join-left", "antijoin-left", "antijoin-right"],
 	["oplus", "otimes", "hadamard"],
 	["concat", "bit-xor", "add-speeds"],
-	["imp-luk", "iff-luk", "imp-godel", "imp-goguen", "and-luk", "or-luk", "or-prob", "xor-prob", "coalesce", "and-then", "or-else", "and-weak", "or-weak", "consensus", "crz", "third", "webb", "vs"],
+	["imp-luk", "iff-luk", "imp-godel", "imp-goguen", "and-luk", "or-luk", "or-prob", "xor-prob", "coalesce", "and-then", "or-else", "and-weak", "or-weak", "consensus", "gullibility", "crz", "third", "webb", "vs"],
 ]
 nary = [
 	["empty", "op"],

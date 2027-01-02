@@ -1326,3 +1326,42 @@ divisible = "±(b − the others, with their signs)"
 
 ["nary/padic-rat/alternating-sum"]
 divisible = "±(b − the others, with their signs)"
+
+["binary/belnap/and"]
+uniquely-regular = "a"
+
+["binary/belnap/or"]
+uniquely-regular = "a"
+
+["binary/belnap/consensus"]
+uniquely-regular = "a"
+
+["binary/belnap/gullibility"]
+uniquely-regular = "a"
+
+["endorelation/belnap/eq"]
+left-total = "a"
+right-total = "a"
+
+["endorelation/belnap/le"]
+has-joins = "a ∨ b"
+has-meets = "a ∧ b"
+
+["endorelation/belnap/le-known"]
+has-joins = "a ⊕ b"
+has-meets = "a ⊗ b"
+
+["pair/belnap/or-and"]
+complemented = "∼¬a"
+
+["pair/belnap/gullibility-consensus"]
+complemented = "∼¬a"
+
+["unary/belnap/id"]
+surjective = "a"
+
+["unary/belnap/not"]
+surjective = "¬a"
+
+["unary/belnap/conflation"]
+surjective = "∼a"

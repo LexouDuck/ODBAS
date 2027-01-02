@@ -275,6 +275,12 @@ name = "Logical negation"
 description = "Turns true into false, and false into true. For a probability or a degree of truth a, it is 1 − a."
 wikipedia = "Negation"
 
+[unary.conflation]
+symbol = "∼…"
+name = "Conflation"
+description = "Takes what was not denied for true, and what was not asserted for false. It turns “both” into “neither” and “neither” into “both”, and leaves true and false as they are."
+wikipedia = "Four-valued logic"
+
 [unary.cycle]
 symbol = "↻"
 name = "Cyclic negation"
@@ -826,7 +832,14 @@ wikipedia = "Many-valued logic"
 [binary.consensus]
 symbol = "⊗"
 name = "Consensus"
-description = "What a and b agree on: their value if it is the same, and unknown if not."
+description = "What a and b agree on: their value if it is the same, and unknown if not. Of two things that one was told, it only keeps what both say."
+wikipedia = "Four-valued logic"
+
+[binary.gullibility]
+symbol = "⊕"
+name = "Gullibility"
+aliases = ["Accept-all"]
+description = "All that one is told by a or by b, as if both could be trusted: when they contradict each other, the result is both true and false."
 wikipedia = "Four-valued logic"
 
 [binary.nimp]
