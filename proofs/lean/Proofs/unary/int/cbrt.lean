@@ -147,4 +147,11 @@ theorem vertically_asymptotic :
     ¬ PartialUnary.VerticallyAsymptotic (fun a b => b ^ 3 = a : ℤ → ℤ → Prop) :=
   FarAway.discrete
 
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => b ^ 3 = a : ℤ → ℤ → Prop) :=
+  FarAway.not_horizontal_int
+    (FarAway.flees_on FarAway.int (fun n => n ^ 3) (fun n => n) (FarAway.up fun n => by exact_mod_cast FarAway.power_up n (k := 3) (by norm_num)) (fun n => rfl) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast le_rfl)
+    (FarAway.flees_on FarAway.int (fun n => (-n) ^ 3) (fun n => -n) (FarAway.down fun n => by
+      rw [Odd.neg_pow (by decide)]; exact neg_le_neg (by exact_mod_cast FarAway.power_up n (k := 3) (by norm_num))) (fun n => rfl) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast le_rfl)
+
 end unary.int.cbrt

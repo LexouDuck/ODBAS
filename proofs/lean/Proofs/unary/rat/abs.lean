@@ -89,4 +89,9 @@ theorem lipschitz : Unary.Lipschitz (fun x : ℚ => |x|) :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun x : ℚ => |x|) :=
   FarAway.continuous (by fun_prop)
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun x : ℚ => |x|) :=
+  FarAway.total_h (FarAway.not_horizontal_rat
+    (FarAway.flees_on FarAway.rat (fun n => n) (fun n => n) (FarAway.up fun n => le_rfl) (fun n => abs_of_nonneg n.cast_nonneg) fun n => by simp)
+    (FarAway.flees_on FarAway.rat (fun n => -n) (fun n => n) (FarAway.down fun n => le_rfl) (fun n => (abs_neg _).trans (abs_of_nonneg n.cast_nonneg)) fun n => by simp))
+
 end unary.rat.abs

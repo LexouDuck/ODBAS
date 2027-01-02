@@ -164,6 +164,12 @@ theorem vertically_asymptotic :
     ¬ PartialUnary.VerticallyAsymptotic (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
   FarAway.discrete
 
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
+  FarAway.not_horizontal_nat (FarAway.flees_on FarAway.nat (fun n => 2 ^ n) (fun n => n + 1) (FarAway.up fun n => Nat.lt_two_pow_self.le)
+    (fun n => ⟨by positivity, by rw [Nat.divisors_prime_pow Nat.prime_two, Finset.card_map, Finset.card_range]⟩)
+    fun n => by rw [Real.norm_natCast]; exact_mod_cast n.le_succ)
+
 private theorem primes (n : ℕ) : ∃ p, 2 * n + 2 ≤ p ∧ p.Prime := Nat.exists_infinite_primes _
 
 end unary.nat.divisor_count

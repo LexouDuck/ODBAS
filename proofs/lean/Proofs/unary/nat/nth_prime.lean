@@ -184,4 +184,10 @@ theorem vertically_asymptotic :
     ¬ PartialUnary.VerticallyAsymptotic (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
   FarAway.discrete
 
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  FarAway.not_horizontal_nat (FarAway.flees_on FarAway.nat (fun n => n + 1) (fun n => Nat.nth Nat.Prime n)
+    (FarAway.up fun n => n.le_succ) (fun n => ⟨n.succ_ne_zero, rfl⟩)
+    fun n => by rw [Real.norm_natCast]; exact_mod_cast n.le_succ.trans ((Nat.le_succ _).trans (Nat.add_two_le_nth_prime n)))
+
 end unary.nat.nth_prime

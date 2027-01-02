@@ -117,4 +117,7 @@ theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => 2 ^ a : �
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => 2 ^ a : ℝ → ℝ) :=
   FarAway.continuous (Real.continuous_const_rpow (by norm_num))
 
+theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic (fun a => 2 ^ a : ℝ → ℝ) :=
+  FarAway.horizontal_left (tendsto_rpow_atBot_of_base_gt_one 2 (by norm_num))
+
 end unary.real.exp2

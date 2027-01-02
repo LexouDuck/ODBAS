@@ -149,4 +149,8 @@ theorem vertically_asymptotic :
     PartialUnary.VerticallyAsymptotic (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 10 = b : ℂ → ℂ → Prop) :=
   FarAway.pole 0 FarAway.not_zero (FarAway.log_up (q := 10) (by norm_num) (by norm_num))
 
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 10 = b : ℂ → ℂ → Prop) :=
+  FarAway.not_horizontal_complex (FarAway.flees_on FarAway.self (fun n => ((10 : ℕ) : ℂ) ^ (2 * n)) (fun n => (2 * n : ℕ)) (FarAway.away (FarAway.power_size (q := 10) (by norm_num))) (fun n => FarAway.log_power (q := 10) (by norm_num) (by norm_num) n) fun n => by rw [Complex.norm_natCast]; exact_mod_cast (Nat.le_mul_of_pos_left n two_pos))
+
 end unary.complex.log10

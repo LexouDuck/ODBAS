@@ -226,6 +226,12 @@ theorem lipschitz :
     ¬ PartialUnary.Lipschitz (fun a b => Real.sin a ≠ 0 ∧ (Real.sin a)⁻¹ = b : ℝ → ℝ → Prop) :=
   fun h => uniformly_continuous (Steepness.uniform_part h)
 
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => Real.sin a ≠ 0 ∧ (Real.sin a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  FarAway.periodic_real (p := 2 * Real.pi) Real.two_pi_pos (fun a x => by simp only [Real.sin_add_two_pi])
+    (show Real.sin (Real.pi / 2) ≠ 0 ∧ _ = (1 : ℝ) by rw [Real.sin_pi_div_two]; norm_num)
+    (show Real.sin (-(Real.pi / 2)) ≠ 0 ∧ _ = (-1 : ℝ) by rw [Real.sin_neg, Real.sin_pi_div_two]; norm_num) (by norm_num)
+
 theorem vertically_asymptotic :
     PartialUnary.VerticallyAsymptotic (fun a b => Real.sin a ≠ 0 ∧ (Real.sin a)⁻¹ = b : ℝ → ℝ → Prop) :=
   FarAway.right_of 0 FarAway.far_top FarAway.sin_high Slopes.csc_up

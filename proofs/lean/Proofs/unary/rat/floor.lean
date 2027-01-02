@@ -84,4 +84,11 @@ theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun x : ℚ => (�
   FarAway.modest_total 0 1 fun a => by
   rw [Rat.dist_eq]; exact_mod_cast abs_le.mpr ⟨by linarith [Int.lt_floor_add_one a], by linarith [Int.floor_le a]⟩
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun x : ℚ => (⌊x⌋ : ℚ)) :=
+  FarAway.total_h (FarAway.not_horizontal_rat
+    (FarAway.flees_on FarAway.rat (fun n => n) (fun n => n) (FarAway.up fun n => le_rfl) (fun n => by simp [PartialUnary.graph]) fun n => by simp)
+    (FarAway.flees_on FarAway.rat (fun n => -n) (fun n => -n) (FarAway.down fun n => le_rfl) (fun n => by
+        have : ⌊(-n : ℚ)⌋ = -n := Int.floor_eq_iff.mpr (by push_cast; constructor <;> linarith)
+        simp only [PartialUnary.graph, this]; push_cast; rfl) fun n => by simp))
+
 end unary.rat.floor

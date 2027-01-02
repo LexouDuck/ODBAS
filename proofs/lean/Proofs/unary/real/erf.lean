@@ -130,4 +130,7 @@ theorem analytic : Unary.Analytic Odbas.Reals.erf :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.Reals.erf :=
   FarAway.continuous (continuous_iff_continuousAt.mpr fun x => (Reals.erf_hasDerivAt x).continuousAt)
 
+theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic Odbas.Reals.erf :=
+  FarAway.levels_off Reals.erf_strictMono.monotone 3 fun a => (Reals.erf_lt a).le
+
 end unary.real.erf

@@ -99,4 +99,7 @@ theorem lipschitz : Unary.Lipschitz Real.arctan :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.arctan :=
   FarAway.continuous Real.continuous_arctan
 
+theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic Real.arctan :=
+  FarAway.horizontal (Real.tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds)
+
 end unary.real.arctan

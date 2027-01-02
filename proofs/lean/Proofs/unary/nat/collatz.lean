@@ -91,4 +91,9 @@ theorem lipschitz : ¬ Unary.Lipschitz Odbas.collatz :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.collatz :=
   FarAway.discrete_total
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Odbas.collatz :=
+  FarAway.total_h (FarAway.not_horizontal_nat (FarAway.flees_on FarAway.nat (fun n => 2 * n + 1) (fun n => 6 * n + 4)
+    (FarAway.up fun n => by push_cast; omega) (fun n => by show Odbas.collatz _ = _; unfold Odbas.collatz; split <;> omega)
+    fun n => by rw [Real.norm_natCast]; exact_mod_cast (by omega : n ≤ 6 * n + 4)))
+
 end unary.nat.collatz

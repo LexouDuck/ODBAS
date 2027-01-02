@@ -51,4 +51,7 @@ theorem isometry : Unary.Isometry (star : ℂ → ℂ) :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (star : ℂ → ℂ) :=
   FarAway.continuous continuous_star
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (star : ℂ → ℂ) :=
+  FarAway.total_h (FarAway.not_horizontal_complex (FarAway.flees_on FarAway.self (fun n => n) (fun n => n) (FarAway.away fun n => (Complex.norm_natCast n).ge) (fun n => Complex.conj_natCast n) fun n => by simp))
+
 end unary.complex.conj

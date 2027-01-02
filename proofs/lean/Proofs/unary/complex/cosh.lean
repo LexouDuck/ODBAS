@@ -119,4 +119,9 @@ theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Complex.cosh :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Complex.cosh :=
   FarAway.continuous Complex.continuous_cosh
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Complex.cosh :=
+  FarAway.total_h (FarAway.periodic_complex (p := 2 * Real.pi * Complex.I) Complex.two_pi_I_ne_zero (fun a x => by simp only [PartialUnary.graph, FarAway.cosh_turn])
+    (Complex.cosh_zero)
+    (FarAway.cosh_one) (by norm_num))
+
 end unary.complex.cosh

@@ -114,4 +114,10 @@ theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Real.cosh :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.cosh :=
   FarAway.continuous Real.continuous_cosh
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Real.cosh :=
+  FarAway.total_h (FarAway.not_horizontal_real
+    (FarAway.flees_up (fun n => 4 * n) (fun n => Real.cosh (4 * n)) FarAway.four (fun n => rfl) FarAway.cosh_up)
+    (FarAway.flees_down (fun n => -(4 * n)) (fun n => Real.cosh (4 * n)) (fun n => neg_le_neg (FarAway.four n)) (fun n => Real.cosh_neg _) fun n => by
+      rw [abs_of_nonneg (n.cast_nonneg.trans (FarAway.cosh_up n))]; exact FarAway.cosh_up n))
+
 end unary.real.cosh

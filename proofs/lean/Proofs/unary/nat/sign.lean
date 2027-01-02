@@ -86,4 +86,8 @@ theorem lipschitz : Unary.Lipschitz (fun n : Nat => if 0 < n then 1 else 0) :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun n : Nat => if 0 < n then 1 else 0) :=
   FarAway.discrete_total
 
+theorem horizontally_asymptotic :
+    Unary.HorizontallyAsymptotic (fun n : Nat => if 0 < n then 1 else 0) :=
+  FarAway.settled 1 (Set.mem_singleton _) ((Filter.eventually_gt_atTop 0).mono fun a h => if_pos h)
+
 end unary.nat.sign

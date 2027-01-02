@@ -223,6 +223,12 @@ theorem uniformly_continuous :
     PartialUnary.UniformlyContinuous (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
   Slopes.root_uniform four_ne_zero fun _ _ => Slopes.fourth_root_power
 
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  FarAway.not_horizontal_real
+    (FarAway.flees_up (fun n => n ^ 4) (fun n => n) (fun n => by exact_mod_cast FarAway.power_up n (k := 4) (by norm_num)) (fun n => Slopes.power_fourth_root n n.cast_nonneg) (fun n => le_rfl))
+    (FarAway.below 0 fun a x e => e.1)
+
 theorem vertically_asymptotic :
     ¬ PartialUnary.VerticallyAsymptotic (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
   FarAway.continuous_part fun _ => (Real.continuous_sqrt.comp Real.continuous_sqrt).continuousAt

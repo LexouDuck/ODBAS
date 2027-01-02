@@ -129,4 +129,10 @@ theorem uniformly_continuous : Unary.UniformlyContinuous Odbas.Reals.cbrt :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.Reals.cbrt :=
   FarAway.continuous Reals.cbrt_continuous
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Odbas.Reals.cbrt :=
+  FarAway.total_h (FarAway.not_horizontal_real
+    (FarAway.flees_up (fun n => n ^ 3) (fun n => n) (fun n => by exact_mod_cast FarAway.power_up n (k := 3) (by norm_num)) (fun n => Reals.cbrt_eq rfl) fun n => le_rfl)
+    (FarAway.flees_down (fun n => -n ^ 3) (fun n => -n) (fun n => neg_le_neg (by exact_mod_cast FarAway.power_up n (k := 3) (by norm_num))) (fun n => Reals.cbrt_eq (by ring)) fun n => by
+      rw [abs_neg, Nat.abs_cast]))
+
 end unary.real.cbrt

@@ -109,4 +109,8 @@ theorem vertically_asymptotic :
     ¬ Unary.VerticallyAsymptotic (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
   FarAway.bounded 0 1 fun a => by split_ifs <;> simp
 
+theorem horizontally_asymptotic :
+    Unary.HorizontallyAsymptotic (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  FarAway.settled 1 (Set.mem_insert _ _) ((Filter.eventually_gt_atTop 0).mono fun a h => if_pos h)
+
 end unary.real.sign

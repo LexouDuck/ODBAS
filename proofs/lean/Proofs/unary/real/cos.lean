@@ -116,4 +116,9 @@ theorem lipschitz : Unary.Lipschitz Real.cos :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.cos :=
   FarAway.continuous Real.continuous_cos
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Real.cos :=
+  FarAway.total_h (FarAway.periodic_real (p := 2 * Real.pi) Real.two_pi_pos (fun a x => by simp only [PartialUnary.graph, Real.cos_add_two_pi])
+    (Real.cos_zero)
+    (Real.cos_pi_div_two) (by norm_num))
+
 end unary.real.cos

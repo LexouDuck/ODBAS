@@ -77,4 +77,9 @@ theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Complex.cos :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Complex.cos :=
   FarAway.continuous Complex.continuous_cos
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Complex.cos :=
+  FarAway.total_h (FarAway.periodic_complex (p := 2 * Real.pi) FarAway.two_pi (fun a x => by simp only [PartialUnary.graph, Complex.cos_add_two_pi])
+    (Complex.cos_zero)
+    (Complex.cos_pi_div_two) (by norm_num))
+
 end unary.complex.cos

@@ -109,4 +109,9 @@ theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => 2 ^ a : �
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => 2 ^ a : ℂ → ℂ) :=
   FarAway.continuous (continuous_const_cpow 2)
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun a => 2 ^ a : ℂ → ℂ) :=
+  FarAway.total_h (FarAway.periodic_complex (p := 2 * Real.pi * Complex.I / Complex.log 2) FarAway.exp2_period (fun a x => by simp only [PartialUnary.graph, FarAway.exp2_turn])
+    (Complex.cpow_zero _)
+    (FarAway.exp2_one) (by norm_num))
+
 end unary.complex.exp2

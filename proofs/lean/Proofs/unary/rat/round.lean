@@ -77,6 +77,12 @@ theorem bounded : ¬ Unary.Bounded (fun x : ℚ => (Odbas.Functions.nearest x : 
     show _ = ((Functions.nearest _ : ℤ) : ℚ)
     push_cast at this ⊢; rw [this]; push_cast; rfl⟩
 
+theorem horizontally_asymptotic :
+    ¬ Unary.HorizontallyAsymptotic (fun x : ℚ => (Odbas.Functions.nearest x : ℚ)) :=
+  FarAway.total_h (FarAway.not_horizontal_rat
+    (FarAway.flees_on FarAway.rat (fun n => n) (fun n => n) (FarAway.up fun n => le_rfl) (fun n => FarAway.round_near n _ le_rfl (by linarith)) fun n => by simp)
+    (FarAway.flees_on FarAway.rat (fun n => -n) (fun n => -n) (FarAway.down fun n => le_rfl) (fun n => FarAway.round_near_neg n _ (by linarith) (by linarith)) fun n => by simp))
+
 theorem vertically_asymptotic :
     ¬ Unary.VerticallyAsymptotic (fun x : ℚ => (Odbas.Functions.nearest x : ℚ)) :=
   FarAway.modest_total 0 1 fun a => by

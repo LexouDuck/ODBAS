@@ -64,4 +64,7 @@ theorem isometry : Unary.Isometry Nat.succ :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Nat.succ :=
   FarAway.discrete_total
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Nat.succ :=
+  FarAway.total_h (FarAway.not_horizontal_nat (FarAway.flees_on FarAway.nat (fun n => n) (fun n => n + 1) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by rw [Real.norm_natCast]; exact_mod_cast n.le_succ))
+
 end unary.nat.succ

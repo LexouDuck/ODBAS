@@ -129,4 +129,7 @@ theorem uniformly_continuous : Unary.UniformlyContinuous Odbas.cantor :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.cantor :=
   FarAway.continuous Cantor.continuous
 
+theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic Odbas.cantor :=
+  FarAway.settled 1 (Set.mem_insert _ _) ((Filter.eventually_ge_atTop 1).mono fun a h => Cantor.right h)
+
 end unary.real.cantor

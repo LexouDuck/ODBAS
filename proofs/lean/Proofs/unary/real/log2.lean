@@ -177,6 +177,12 @@ theorem uniformly_continuous :
 theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => 0 < a ∧ Real.logb 2 a = b : ℝ → ℝ → Prop) :=
   fun h => uniformly_continuous (Steepness.uniform_part h)
 
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => 0 < a ∧ Real.logb 2 a = b : ℝ → ℝ → Prop) :=
+  FarAway.not_horizontal_real
+    (FarAway.flees_up (fun n => ((2 : ℕ) : ℝ) ^ (2 * n : ℝ)) (fun n => 2 * n) (FarAway.rpow_up (by norm_num)) (fun n => ⟨by positivity, Real.logb_rpow (by norm_num) (by norm_num)⟩) FarAway.twice)
+    (FarAway.below 0 fun a x e => e.1.le)
+
 theorem vertically_asymptotic :
     PartialUnary.VerticallyAsymptotic (fun a b => 0 < a ∧ Real.logb 2 a = b : ℝ → ℝ → Prop) :=
   FarAway.right_of 0 FarAway.far_bot FarAway.after (Real.tendsto_logb_nhdsGT_zero (by norm_num))

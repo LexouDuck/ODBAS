@@ -56,4 +56,7 @@ theorem lipschitz : Unary.Lipschitz (fun z : ℂ => (z.re : ℂ)) :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun z : ℂ => (z.re : ℂ)) :=
   FarAway.continuous (Complex.continuous_ofReal.comp Complex.continuous_re)
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun z : ℂ => (z.re : ℂ)) :=
+  FarAway.total_h (FarAway.not_horizontal_complex (FarAway.flees_on FarAway.self (fun n => n) (fun n => n) (FarAway.away fun n => (Complex.norm_natCast n).ge) (fun n => by simp [PartialUnary.graph]) fun n => by simp))
+
 end unary.complex.re

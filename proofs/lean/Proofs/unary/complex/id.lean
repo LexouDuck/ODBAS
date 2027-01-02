@@ -25,4 +25,7 @@ theorem unipotent : ¬ Unary.Unipotent (id : ℂ → ℂ) := fun h => two (h _ _
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (id : ℂ → ℂ) :=
   FarAway.continuous continuous_id
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (id : ℂ → ℂ) :=
+  FarAway.total_h (FarAway.not_horizontal_complex (FarAway.flees_on FarAway.self (fun n => n) (fun n => n) (FarAway.away fun n => (Complex.norm_natCast n).ge) (fun n => rfl) fun n => by simp))
+
 end unary.complex.id

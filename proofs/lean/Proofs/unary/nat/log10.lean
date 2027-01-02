@@ -123,4 +123,8 @@ theorem vertically_asymptotic :
     ¬ PartialUnary.VerticallyAsymptotic (fun a b => 10 ^ b = a : ℕ → ℕ → Prop) :=
   FarAway.discrete
 
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => 10 ^ b = a : ℕ → ℕ → Prop) :=
+  FarAway.not_horizontal_nat (FarAway.flees_on FarAway.nat (fun n => 10 ^ (2 * n)) (fun n => 2 * n) (FarAway.up fun n => (Nat.le_mul_of_pos_left n two_pos).trans (Nat.lt_pow_self (by norm_num)).le) (fun n => rfl) fun n => by rw [Real.norm_natCast]; exact_mod_cast (Nat.le_mul_of_pos_left n two_pos))
+
 end unary.nat.log10

@@ -176,4 +176,8 @@ theorem vertically_asymptotic :
     ¬ PartialUnary.VerticallyAsymptotic (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
   FarAway.exp2_bounded
 
+theorem horizontally_asymptotic :
+    PartialUnary.HorizontallyAsymptotic (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  FarAway.exp2_settles
+
 end unary.rat.exp2

@@ -128,4 +128,8 @@ theorem vertically_asymptotic :
     ¬ PartialUnary.VerticallyAsymptotic (fun a b => b ^ 2 = a : ℕ → ℕ → Prop) :=
   FarAway.discrete
 
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => b ^ 2 = a : ℕ → ℕ → Prop) :=
+  FarAway.not_horizontal_nat (FarAway.flees_on FarAway.nat (fun n => n ^ 2) (fun n => n) (FarAway.up fun n => FarAway.power_up n (k := 2) (by norm_num)) (fun n => rfl) fun n => (Real.norm_natCast n).ge)
+
 end unary.nat.sqrt

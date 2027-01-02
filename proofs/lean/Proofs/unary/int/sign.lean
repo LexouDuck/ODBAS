@@ -67,4 +67,7 @@ theorem lipschitz : Unary.Lipschitz Int.sign :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Int.sign :=
   FarAway.discrete_total
 
+theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic Int.sign :=
+  FarAway.settled 1 (Set.mem_insert _ _) ((Filter.eventually_gt_atTop 0).mono fun a h => Int.sign_eq_one_of_pos h)
+
 end unary.int.sign

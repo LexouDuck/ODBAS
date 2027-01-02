@@ -135,4 +135,9 @@ theorem bounded : Unary.Bounded Odbas.thomae :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.thomae :=
   FarAway.bounded 0 1 FarAway.thomae_range
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Odbas.thomae :=
+  FarAway.total_h (FarAway.periodic_real (p := 1) one_pos (fun a x => by simp only [PartialUnary.graph, Thomae.turn])
+    (Thomae.zero)
+    (Thomae.sqrt) (by norm_num))
+
 end unary.real.thomae

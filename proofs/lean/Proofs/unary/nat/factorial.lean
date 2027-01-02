@@ -126,4 +126,7 @@ private theorem usual : ∀ n, Odbas.Nat.factorial n = n.factorial
   | 0 => rfl
   | n + 1 => by rw [_root_.Nat.factorial_succ, ← usual n]; rfl
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Odbas.Nat.factorial :=
+  FarAway.total_h (FarAway.not_horizontal_nat (FarAway.flees_on FarAway.nat (fun n => n + 2) (fun n => (n + 2).factorial) (FarAway.up fun n => Nat.le_add_right _ _) (fun n => usual _) fun n => by rw [Real.norm_natCast]; exact_mod_cast (Nat.le_add_right n 2).trans (Nat.self_le_factorial _)))
+
 end unary.nat.factorial

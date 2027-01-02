@@ -91,4 +91,7 @@ theorem lipschitz : ¬ Unary.Lipschitz (fun a => 2 ^ a : ℕ → ℕ) :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => 2 ^ a : ℕ → ℕ) :=
   FarAway.discrete_total
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun a => 2 ^ a : ℕ → ℕ) :=
+  FarAway.total_h (FarAway.not_horizontal_nat (FarAway.flees_on FarAway.nat (fun n => 2 * n) (fun n => 2 ^ (2 * n)) (FarAway.up fun n => (Nat.le_mul_of_pos_left n two_pos)) (fun n => rfl) fun n => by rw [Real.norm_natCast]; exact_mod_cast (Nat.le_mul_of_pos_left n two_pos).trans Nat.lt_two_pow_self.le))
+
 end unary.nat.exp2

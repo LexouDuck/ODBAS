@@ -136,4 +136,8 @@ theorem vertically_asymptotic :
     PartialUnary.VerticallyAsymptotic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℂ → ℂ → Prop) :=
   FarAway.pole 0 FarAway.not_zero FarAway.inv_up
 
+theorem horizontally_asymptotic :
+    PartialUnary.HorizontallyAsymptotic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℂ → ℂ → Prop) :=
+  ⟨0, _, rfl, FarAway.tends_part (FarAway.leaves 0) Filter.tendsto_inv₀_cobounded⟩
+
 end unary.complex.inv

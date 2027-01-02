@@ -242,4 +242,12 @@ theorem vertically_asymptotic :
     PartialUnary.VerticallyAsymptotic (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
   FarAway.right_of 0 FarAway.far_top (FarAway.after.mono fun _ h => (Real.Gamma_pos_of_pos h).ne') Slopes.gamma_up
 
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  FarAway.not_horizontal_real
+    (FarAway.flees_up (fun n => n + 3) (fun n => (n + 2).factorial) (fun n => by linarith) (fun n => by
+      rw [show (n : ℝ) + 3 = (n + 2 : ℕ) + 1 by push_cast; ring, Real.Gamma_nat_eq_factorial]; exact ⟨by positivity, rfl⟩) fun n => by exact_mod_cast (Nat.le_add_right n 2).trans (Nat.self_le_factorial _))
+    (FarAway.flees_down (fun n => (FarAway.gamma_down n).choose) (fun n => Real.Gamma (FarAway.gamma_down n).choose) (fun n => (FarAway.gamma_down n).choose_spec.1)
+      (fun n => ⟨(FarAway.gamma_down n).choose_spec.2.1, rfl⟩) fun n => (FarAway.gamma_down n).choose_spec.2.2.1)
+
 end unary.real.gamma

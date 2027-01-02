@@ -171,4 +171,8 @@ theorem vertically_asymptotic :
     PartialUnary.VerticallyAsymptotic (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) :=
   FarAway.pole 0 FarAway.not_zero FarAway.ln_up
 
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) :=
+  FarAway.not_horizontal_complex (FarAway.flees_on FarAway.self (fun n => Complex.exp (2 * n : ℝ)) (fun n => (2 * n : ℝ)) (FarAway.away fun n => by rw [← Complex.ofReal_exp, Complex.norm_real]; exact (FarAway.exp_up n).trans (le_abs_self _)) (fun n => ⟨Complex.exp_ne_zero _, by rw [← Complex.ofReal_exp, ← Complex.ofReal_log (Real.exp_pos _).le, Real.log_exp]⟩) fun n => by rw [Complex.norm_real]; exact (FarAway.twice n).trans (le_abs_self _))
+
 end unary.complex.ln

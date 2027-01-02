@@ -140,4 +140,7 @@ theorem lipschitz : Unary.Lipschitz Odbas.Reals.arccot :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.Reals.arccot :=
   FarAway.continuous (continuous_const.sub Real.continuous_arctan)
 
+theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic Odbas.Reals.arccot :=
+  FarAway.horizontal (tendsto_const_nhds.sub (Real.tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds))
+
 end unary.real.arccot

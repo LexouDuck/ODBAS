@@ -126,4 +126,9 @@ private theorem big (n : ℕ) : n * (2 * (n + 5) + 1) ≤ Nat.fib (2 * (n + 5) +
   have := Nat.le_fib_self (show 5 ≤ n + 5 by omega); have := Nat.le_fib_self (show 5 ≤ n + 5 + 1 by omega)
   nlinarith
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Nat.fib :=
+  FarAway.total_h (FarAway.not_horizontal_nat (FarAway.flees_on FarAway.nat (fun n => 2 * (n + 5) + 1) (fun n => Nat.fib (2 * (n + 5) + 1))
+    (FarAway.up fun n => by push_cast; omega) (fun n => rfl)
+    fun n => by rw [Real.norm_natCast]; exact_mod_cast (Nat.le_mul_of_pos_right n (by omega)).trans (big n)))
+
 end unary.nat.fibonacci

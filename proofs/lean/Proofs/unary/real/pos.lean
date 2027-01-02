@@ -32,4 +32,9 @@ theorem strictly_increasing : Unary.StrictlyIncreasing (id : ℝ → ℝ) := fun
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (id : ℝ → ℝ) :=
   FarAway.continuous (by fun_prop)
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (id : ℝ → ℝ) :=
+  FarAway.total_h (FarAway.not_horizontal_real
+    (FarAway.flees_on FarAway.self (fun n => n) (fun n => n) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by simp)
+    (FarAway.flees_on FarAway.self (fun n => -n) (fun n => -n) (FarAway.down fun n => le_rfl) (fun n => rfl) fun n => by simp))
+
 end unary.real.pos

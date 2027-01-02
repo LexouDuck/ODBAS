@@ -105,4 +105,9 @@ theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Nat.totient :=
 
 private theorem primes (n : ℕ) : ∃ p, 2 * n + 2 ≤ p ∧ p.Prime := Nat.exists_infinite_primes _
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Nat.totient :=
+  FarAway.total_h (FarAway.not_horizontal_nat (FarAway.flees_on FarAway.nat (fun n => (primes n).choose) (fun n => (primes n).choose - 1)
+    (FarAway.up fun n => by have := (primes n).choose_spec.1; push_cast; omega) (fun n => Nat.totient_prime (primes n).choose_spec.2)
+    fun n => by rw [Real.norm_natCast]; have := (primes n).choose_spec.1; exact_mod_cast (by omega : n ≤ _ - 1)))
+
 end unary.nat.totient

@@ -76,4 +76,11 @@ theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun x : ℚ => In
   FarAway.bounded 0 1 fun a => by
   rw [dist_zero_right]; rw [← Rat.norm_cast_real, Real.norm_eq_abs, ← Rat.cast_abs]; exact_mod_cast abs_le.mpr ⟨by linarith [Int.fract_nonneg a], (Int.fract_lt_one a).le⟩
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun x : ℚ => Int.fract x) :=
+  FarAway.total_h (FarAway.not_horizontal_rat
+    (FarAway.two_on (x := 0) (y := 1 / 2) (by norm_num) (FarAway.up (u := fun n => (n : ℚ)) fun n => le_rfl) (FarAway.up (u := fun n => (n + 1 / 2 : ℚ)) fun n => by linarith)
+      (fun n => Int.fract_natCast n) fun n => Int.fract_eq_iff.mpr ⟨by norm_num, by norm_num, n, by push_cast; ring⟩)
+    (FarAway.two_on (x := 0) (y := 1 / 2) (by norm_num) (FarAway.down (u := fun n => (-n : ℚ)) fun n => le_rfl) (FarAway.down (u := fun n => (-n - 1 / 2 : ℚ)) fun n => by linarith)
+      (fun n => Int.fract_eq_iff.mpr ⟨by norm_num, by norm_num, -n, by push_cast; ring⟩) fun n => Int.fract_eq_iff.mpr ⟨by norm_num, by norm_num, -n - 1, by push_cast; ring⟩))
+
 end unary.rat.frac

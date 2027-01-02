@@ -151,4 +151,12 @@ theorem vertically_asymptotic :
     ¬ PartialUnary.VerticallyAsymptotic (fun a b => 0 ≤ b ∧ 10 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
   FarAway.discrete
 
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => 0 ≤ b ∧ 10 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
+  FarAway.not_horizontal_int
+    (FarAway.flees_on FarAway.int (fun n => 10 ^ (2 * n)) (fun n => 2 * n) (FarAway.up fun n => by exact_mod_cast (Nat.le_mul_of_pos_left n two_pos).trans (Nat.lt_pow_self (a := 10) (by norm_num)).le) (fun n => ⟨by positivity, by simp [Int.natAbs_mul]⟩) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast (Nat.le_mul_of_pos_left n two_pos))
+    (FarAway.nothing ((Filter.eventually_lt_atBot 0).mono fun a h x e => by
+      have : 0 ≤ a := e.2 ▸ by positivity
+      omega))
+
 end unary.int.log10

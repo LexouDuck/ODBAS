@@ -233,6 +233,12 @@ theorem uniformly_continuous :
     PartialUnary.UniformlyContinuous (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
   Slopes.arcosh_uniform
 
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  FarAway.not_horizontal_real
+    (FarAway.flees_up (fun n => Real.cosh (4 * n)) (fun n => 4 * n) FarAway.cosh_up (fun n => ⟨Real.one_le_cosh _, Real.arcosh_cosh (by positivity)⟩) FarAway.four)
+    (FarAway.below 1 fun a x e => e.1)
+
 theorem vertically_asymptotic :
     ¬ PartialUnary.VerticallyAsymptotic (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
   FarAway.modest 0 0 fun a x e => by

@@ -76,4 +76,9 @@ theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Complex.sin :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Complex.sin :=
   FarAway.continuous Complex.continuous_sin
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Complex.sin :=
+  FarAway.total_h (FarAway.periodic_complex (p := 2 * Real.pi) FarAway.two_pi (fun a x => by simp only [PartialUnary.graph, Complex.sin_add_two_pi])
+    (Complex.sin_zero)
+    (Complex.sin_pi_div_two) (by norm_num))
+
 end unary.complex.sin

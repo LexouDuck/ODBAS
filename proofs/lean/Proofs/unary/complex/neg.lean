@@ -52,4 +52,7 @@ theorem isometry : Unary.Isometry ((- ·) : ℂ → ℂ) :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic ((- ·) : ℂ → ℂ) :=
   FarAway.continuous continuous_neg
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic ((- ·) : ℂ → ℂ) :=
+  FarAway.total_h (FarAway.not_horizontal_complex (FarAway.flees_on FarAway.self (fun n => n) (fun n => -n) (FarAway.away fun n => (Complex.norm_natCast n).ge) (fun n => rfl) fun n => by simp))
+
 end unary.complex.neg

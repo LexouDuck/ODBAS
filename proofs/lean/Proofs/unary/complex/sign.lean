@@ -71,4 +71,8 @@ theorem exponential : ¬ Unary.Exponential (fun z : ℂ => z / (‖z‖ : ℂ)) 
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun z : ℂ => z / (‖z‖ : ℂ)) :=
   FarAway.bounded 0 1 FarAway.sign_range
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun z : ℂ => z / (‖z‖ : ℂ)) :=
+  FarAway.total_h (FarAway.not_horizontal_complex (FarAway.two_on (u := fun n => n + 1) (v := fun n => -(n + 1)) (x := 1) (y := -1) (by norm_num)
+    (FarAway.away fun n => by rw [FarAway.size]; linarith) (FarAway.away fun n => by rw [norm_neg, FarAway.size]; linarith) FarAway.sign_right FarAway.sign_left))
+
 end unary.complex.sign

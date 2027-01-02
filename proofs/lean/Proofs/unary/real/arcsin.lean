@@ -215,4 +215,8 @@ theorem vertically_asymptotic :
   FarAway.bounded_real_v (Real.pi / 2) fun a x e => by
   rw [← e.2]; exact abs_le.mpr ⟨Real.neg_pi_div_two_le_arcsin _, Real.arcsin_le_pi_div_two _⟩
 
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  FarAway.none_h (-1) 1 fun a x e => e.1
+
 end unary.real.arcsin

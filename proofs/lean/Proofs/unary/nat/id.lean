@@ -35,4 +35,7 @@ theorem bounded : ¬ Unary.Bounded (id : Nat → Nat) :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (id : Nat → Nat) :=
   FarAway.discrete_total
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (id : Nat → Nat) :=
+  FarAway.total_h (FarAway.not_horizontal_nat (FarAway.flees_on FarAway.nat (fun n => n) (fun n => n) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => (Real.norm_natCast n).ge))
+
 end unary.nat.id

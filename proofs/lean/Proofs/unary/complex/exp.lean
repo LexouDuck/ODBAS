@@ -110,4 +110,9 @@ theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Complex.exp :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Complex.exp :=
   FarAway.continuous Complex.continuous_exp
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Complex.exp :=
+  FarAway.total_h (FarAway.periodic_complex (p := 2 * Real.pi * Complex.I) Complex.two_pi_I_ne_zero (fun a x => by simp only [PartialUnary.graph, FarAway.exp_turn])
+    (Complex.exp_zero)
+    (Complex.exp_pi_mul_I) (by norm_num))
+
 end unary.complex.exp

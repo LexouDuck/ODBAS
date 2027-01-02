@@ -107,4 +107,10 @@ theorem lipschitz : Unary.Lipschitz Real.arsinh :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.arsinh :=
   FarAway.continuous Real.continuous_arsinh
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Real.arsinh :=
+  FarAway.total_h (FarAway.not_horizontal_real
+    (FarAway.flees_up (fun n => Real.sinh (4 * n)) (fun n => 4 * n) FarAway.sinh_up (fun n => Real.arsinh_sinh _) FarAway.four)
+    (FarAway.flees_down (fun n => -Real.sinh (4 * n)) (fun n => -(4 * n)) (fun n => neg_le_neg (FarAway.sinh_up n)) (fun n => by rw [PartialUnary.graph, Real.arsinh_neg, Real.arsinh_sinh]) fun n => by
+      rw [abs_neg, abs_of_nonneg (by positivity : (0 : ℝ) ≤ 4 * n)]; exact FarAway.four n))
+
 end unary.real.arsinh

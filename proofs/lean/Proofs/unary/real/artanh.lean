@@ -221,4 +221,8 @@ theorem vertically_asymptotic :
     PartialUnary.VerticallyAsymptotic (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
   FarAway.left_of 1 FarAway.far_top (Filter.mem_of_superset (Ioo_mem_nhdsLT (by norm_num : (-1 : ℝ) < 1)) fun _ h => h) FarAway.artanh_up
 
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  FarAway.none_h (-1) 1 fun a x e => ⟨e.1.1.le, e.1.2.le⟩
+
 end unary.real.artanh

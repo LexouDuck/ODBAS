@@ -79,4 +79,11 @@ theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun x : ℝ => (�
   FarAway.modest_total 0 1 fun a => by
   rw [Real.dist_eq]; exact abs_le.mpr ⟨by linarith [Int.le_ceil a], by linarith [Int.ceil_lt_add_one a]⟩
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun x : ℝ => (⌈x⌉ : ℝ)) :=
+  FarAway.total_h (FarAway.not_horizontal_real
+    (FarAway.flees_on FarAway.self (fun n => n) (fun n => n) (FarAway.up fun n => le_rfl) (fun n => by simp [PartialUnary.graph]) fun n => by simp)
+    (FarAway.flees_on FarAway.self (fun n => -n) (fun n => -n) (FarAway.down fun n => le_rfl) (fun n => by
+        have : ⌈(-n : ℝ)⌉ = -n := Int.ceil_eq_iff.mpr (by push_cast; constructor <;> linarith)
+        simp only [PartialUnary.graph, this]; push_cast; rfl) fun n => by simp))
+
 end unary.real.ceil

@@ -98,4 +98,9 @@ theorem lipschitz : Unary.Lipschitz Real.sin :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.sin :=
   FarAway.continuous Real.continuous_sin
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Real.sin :=
+  FarAway.total_h (FarAway.periodic_real (p := 2 * Real.pi) Real.two_pi_pos (fun a x => by simp only [PartialUnary.graph, Real.sin_add_two_pi])
+    (Real.sin_zero)
+    (Real.sin_pi_div_two) (by norm_num))
+
 end unary.real.sin

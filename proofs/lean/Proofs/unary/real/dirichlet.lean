@@ -120,4 +120,9 @@ theorem bounded : Unary.Bounded Odbas.dirichlet :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.dirichlet :=
   FarAway.bounded 0 1 fun a => by unfold dirichlet; split_ifs <;> simp
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Odbas.dirichlet :=
+  FarAway.total_h (FarAway.periodic_real (p := 1) one_pos (fun a x => by simp only [PartialUnary.graph, FarAway.dirichlet_turn])
+    (dirichlet_zero)
+    (dirichlet_sqrt) (by norm_num))
+
 end unary.real.dirichlet

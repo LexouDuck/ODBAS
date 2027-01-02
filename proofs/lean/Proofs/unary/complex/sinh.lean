@@ -83,4 +83,9 @@ theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Complex.sinh :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Complex.sinh :=
   FarAway.continuous Complex.continuous_sinh
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Complex.sinh :=
+  FarAway.total_h (FarAway.periodic_complex (p := 2 * Real.pi * Complex.I) Complex.two_pi_I_ne_zero (fun a x => by simp only [PartialUnary.graph, FarAway.sinh_turn])
+    (Complex.sinh_zero)
+    (FarAway.sinh_one) Complex.I_ne_zero.symm)
+
 end unary.complex.sinh

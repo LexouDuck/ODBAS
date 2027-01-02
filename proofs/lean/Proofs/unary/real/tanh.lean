@@ -100,4 +100,7 @@ theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.tanh :=
   FarAway.bounded 0 1 fun a => by
   rw [Real.dist_eq, sub_zero]; exact (Real.abs_tanh_lt_one a).le
 
+theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic Real.tanh :=
+  FarAway.levels_off tanh_strictMono.monotone 1 fun a => (Real.tanh_lt_one a).le
+
 end unary.real.tanh

@@ -170,6 +170,10 @@ theorem uniformly_continuous :
 theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
   fun h => uniformly_continuous (Steepness.uniform_part h)
 
+theorem horizontally_asymptotic :
+    PartialUnary.HorizontallyAsymptotic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  ⟨0, _, Set.mem_insert _ _, FarAway.tends_part (Filter.eventually_ne_atTop 0) tendsto_inv_atTop_zero⟩
+
 theorem vertically_asymptotic :
     PartialUnary.VerticallyAsymptotic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
   ⟨0, _, Set.mem_insert_of_mem _ rfl, _, Set.mem_insert _ _,

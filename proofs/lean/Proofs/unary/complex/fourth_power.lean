@@ -82,4 +82,8 @@ theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => a ^ 4 : �
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => a ^ 4 : ℂ → ℂ) :=
   FarAway.continuous (continuous_pow 4)
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun a => a ^ 4 : ℂ → ℂ) :=
+  FarAway.total_h (FarAway.not_horizontal_complex (FarAway.flees_on FarAway.self (fun n => n) (fun n => n ^ 4) (FarAway.away fun n => (Complex.norm_natCast n).ge) (fun n => rfl) fun n => by
+    rw [norm_pow, Complex.norm_natCast]; exact_mod_cast FarAway.power_up n (k := 4) (by norm_num)))
+
 end unary.complex.fourth_power

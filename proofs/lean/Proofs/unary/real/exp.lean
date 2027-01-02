@@ -90,4 +90,7 @@ theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Real.exp :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.exp :=
   FarAway.continuous Real.continuous_exp
 
+theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic Real.exp :=
+  FarAway.horizontal_left Real.tendsto_exp_atBot
+
 end unary.real.exp

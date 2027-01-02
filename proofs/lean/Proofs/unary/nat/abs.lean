@@ -44,4 +44,7 @@ theorem bounded : ¬ Unary.Bounded (fun n : Nat => (n : Int).natAbs) :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun n : Nat => (n : Int).natAbs) :=
   FarAway.discrete_total
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun n : Nat => (n : Int).natAbs) :=
+  FarAway.total_h (FarAway.not_horizontal_nat (FarAway.flees_on FarAway.nat (fun n => n) (fun n => n) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => (Real.norm_natCast n).ge))
+
 end unary.nat.abs

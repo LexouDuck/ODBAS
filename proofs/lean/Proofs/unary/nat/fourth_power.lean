@@ -98,4 +98,7 @@ theorem lipschitz : ¬ Unary.Lipschitz (fun a => a ^ 4 : ℕ → ℕ) :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => a ^ 4 : ℕ → ℕ) :=
   FarAway.discrete_total
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun a => a ^ 4 : ℕ → ℕ) :=
+  FarAway.total_h (FarAway.not_horizontal_nat (FarAway.flees_on FarAway.nat (fun n => n) (fun n => n ^ 4) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by rw [Real.norm_natCast]; exact_mod_cast FarAway.power_up n (k := 4) (by norm_num)))
+
 end unary.nat.fourth_power

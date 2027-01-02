@@ -99,4 +99,10 @@ theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Real.sinh :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.sinh :=
   FarAway.continuous Real.continuous_sinh
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Real.sinh :=
+  FarAway.total_h (FarAway.not_horizontal_real
+    (FarAway.flees_up (fun n => 4 * n) (fun n => Real.sinh (4 * n)) FarAway.four (fun n => rfl) FarAway.sinh_up)
+    (FarAway.flees_down (fun n => -(4 * n)) (fun n => -Real.sinh (4 * n)) (fun n => neg_le_neg (FarAway.four n)) (fun n => Real.sinh_neg _) fun n => by
+      rw [abs_neg, abs_of_nonneg (n.cast_nonneg.trans (FarAway.sinh_up n))]; exact FarAway.sinh_up n))
+
 end unary.real.sinh

@@ -120,4 +120,9 @@ theorem uniformly_continuous : Unary.UniformlyContinuous Odbas.weierstrass :=
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.weierstrass :=
   FarAway.continuous Weierstrass.continuous
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Odbas.weierstrass :=
+  FarAway.total_h (FarAway.periodic_real (p := 2) two_pos (fun a x => by simp only [PartialUnary.graph, Weierstrass.turn])
+    (Weierstrass.zero)
+    (Weierstrass.one) (by norm_num))
+
 end unary.real.weierstrass

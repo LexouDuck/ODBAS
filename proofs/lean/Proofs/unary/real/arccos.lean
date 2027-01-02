@@ -228,4 +228,8 @@ theorem vertically_asymptotic :
   FarAway.bounded_real_v (Real.pi) fun a x e => by
   rw [← e.2, abs_of_nonneg (Real.arccos_nonneg _)]; exact Real.arccos_le_pi _
 
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  FarAway.none_h (-1) 1 fun a x e => e.1
+
 end unary.real.arccos

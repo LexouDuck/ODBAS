@@ -169,4 +169,10 @@ theorem vertically_asymptotic :
     ¬ PartialUnary.VerticallyAsymptotic (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℚ → ℚ → Prop) :=
   FarAway.modest 0 1 fun a x e => FarAway.root_small (k := 2) (by norm_num) e.2
 
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℚ → ℚ → Prop) :=
+  FarAway.not_horizontal_rat
+    (FarAway.flees_on FarAway.rat (fun n => n ^ 2) (fun n => n) (FarAway.up (fun n => by exact_mod_cast FarAway.power_up n (k := 2) (by norm_num))) (fun n => ⟨n.cast_nonneg, rfl⟩) fun n => by simp)
+    (FarAway.nothing (FarAway.negative fun a x e => e.2 ▸ by positivity))
+
 end unary.rat.sqrt

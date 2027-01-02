@@ -129,4 +129,7 @@ theorem exponential : ¬ Unary.Exponential (fun a => a ^ (1 / 3 : ℂ) : ℂ →
 theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => a ^ (1 / 3 : ℂ) : ℂ → ℂ) :=
   FarAway.locally_bounded_total (FarAway.croot_bounded (k := 3) (by norm_num))
 
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun a => a ^ (1 / 3 : ℂ) : ℂ → ℂ) :=
+  FarAway.total_h (FarAway.not_horizontal_complex (FarAway.flees_on FarAway.self (fun n => n ^ 3) (fun n => n) (FarAway.away fun n => by rw [norm_pow, Complex.norm_natCast]; exact_mod_cast FarAway.power_up n (k := 3) (by norm_num)) (fun n => FarAway.croot n (k := 3) (by norm_num)) fun n => by rw [Complex.norm_natCast]))
+
 end unary.complex.cbrt
