@@ -3818,6 +3818,21 @@ lean = "(List.foldr (Odbas.Residues.lift Nat.gcd) 0 : List (ZMod n) → ZMod n)"
 ["nary/fp/gcd"]
 lean = "(List.foldr (Odbas.Residues.lift Nat.gcd) 0 : List (ZMod p) → ZMod p)"
 
+["nary/string-1/concat"]
+lean = "(List.flatten : List (List (Fin 1)) → List (Fin 1))"
+
+["nary/string-2/concat"]
+lean = "(List.flatten : List (List (Fin 2)) → List (Fin 2))"
+
+["nary/string-3/concat"]
+lean = "(List.flatten : List (List (Fin 3)) → List (Fin 3))"
+
+["nary/string-n/concat"]
+lean = "(List.flatten : List (List (Fin n)) → List (Fin n))"
+
+["nary/string-inf/concat"]
+lean = "(List.flatten : List (List A) → List A)"
+
 ["nary/empty/empty"]
 lean = "(fun _ _ => False : List Empty → Empty → Prop)"
 partial = true
