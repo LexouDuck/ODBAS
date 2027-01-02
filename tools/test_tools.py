@@ -182,6 +182,11 @@ protected def add : (@& Nat) → @& Nat → Nat
 		self.assertEqual(definitions.declaration(lines, 6, 6), (5, 6))
 		self.assertEqual(definitions.declaration(lines, 5, 5), (5, 5))
 
+	def test_what_a_proof_refers_to(self):
+		self.assertEqual(definitions.referred("theorem a : ¬ Constant Real.sinh := not_constant Real.sinh_strictMono"), {"not_constant", "Real.sinh_strictMono"})
+		self.assertEqual(definitions.referred("theorem a : P (n := b) :=\n  c.1 -- as d"), {"c.1"})
+		self.assertEqual(definitions.referred("theorem a : P := by" + 5 * "\n  simp"), set())
+
 
 class Repository(unittest.TestCase):
 	def test_builds_the_same_file_twice(self):

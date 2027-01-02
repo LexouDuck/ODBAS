@@ -51,6 +51,37 @@ function Source({ id, language }: Proof) {
 	return rows ? <Code source={rows[0]?.source ?? ""} language={language} /> : <Loading />;
 }
 
+interface Theorem {
+	name: string;
+	source: string;
+	library: string | null;
+	path: string;
+	line: number;
+	end_line: number;
+}
+
+/** A proof may be no more than the name of a theorem: this is what that theorem says. */
+function Theorems({ id, language }: Proof) {
+	const rows = useQuery<Theorem>(`
+		SELECT t.name, t.source, t.library, t.path, t.line, t.end_line FROM proof_theorem p JOIN theorem t ON t.id = p.theorem_id
+		WHERE p.proof_id = ? ORDER BY p.position`, [id], "all");
+	if (!rows?.length) return null;
+	return (
+		<div className="referred">
+			<h3>What it refers to</h3>
+			{rows.map((t) => (
+				<div key={t.path + t.name} className="written">
+					<Code source={t.source} language={language} />
+					<p className="links">
+						<a href={t.library ? `${t.path}#L${t.line}-L${t.end_line}` : sourceUrl(t.path, t.line, t.end_line)}>{t.name}</a>
+						{t.library && <span>from {t.library}</span>}
+					</p>
+				</div>
+			))}
+		</div>
+	);
+}
+
 function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) {
 	const [open, setOpen] = useState(initially);
 	return (
@@ -65,6 +96,7 @@ function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) 
 				{proof.axioms && <span>Axioms: {proof.axioms.replaceAll(" ", ", ")}</span>}
 				{proof.updated && <span className="updated">Last updated <time>{proof.updated}</time></span>}
 			</p>
+			{open && <Theorems {...proof} />}
 		</details>
 	);
 }

@@ -25,19 +25,36 @@ partial def dependencies (env : Environment) (name : Name) : Array Name := Id.ru
       else if u != name then found := found.insert u
   return found.toArray
 
+/-- The theorems that a proof refers to by itself, other than those about logic in general. Which ones
+are in its text, and which ones come from `simp` and the like, is for the build script to see. -/
+def theorems (env : Environment) (name : Name) : Array Name := Id.run do
+  let some value := (env.find? name).bind (·.value? (allowOpaque := true)) | return #[]
+  let logic := [`Init.Prelude, `Init.Core, `Init.Classical, `Init.PropLemmas, `Init.SimpLemmas, `Init.Grind, `Init.Omega,
+    `Mathlib.Tactic, `Mathlib.Logic.Basic]
+  let mut found := #[]
+  for c in value.getUsedConstants do
+    let some i := env.getModuleIdxFor? c | continue
+    let module := env.header.moduleNames[i.toNat]!
+    if logic.any (·.isPrefixOf module) || ((privateToUserName? c).getD c).isInternal then continue
+    if env.find? c matches some (.thmInfo _) then found := found.push c
+  return if found.size ≤ 30 then found else #[]
+
+/-- Where `n` is. -/
+def place (n : Name) : MetaM (List (String × Json)) := do
+  let env ← getEnv
+  let range ← findDeclarationRanges? n
+  return [("name", toJson ((privateToUserName? n).getD n).toString),
+    ("module", toJson (((env.getModuleIdxFor? n).map fun i => env.header.moduleNames[i.toNat]!.toString).getD "")),
+    ("line", toJson ((range.map (·.range.pos.line)).getD 0)), ("end_line", toJson ((range.map (·.range.endPos.line)).getD 0))]
+
 def report (name : Name) (verdict : String) (extra : List (String × Json) := []) :
     TermElabM Unit := do
   let env ← getEnv
   let axioms ← collectAxioms name
-  let range ← findDeclarationRanges? name
-  let module := (env.getModuleIdxFor? name).map fun i => env.header.moduleNames[i.toNat]!
-  let j := Json.mkObj <| [
-    ("name", toJson name.toString), ("verdict", toJson verdict),
-    ("module", toJson ((module.map toString).getD "")),
+  let j := Json.mkObj <| (← place name) ++ [("verdict", toJson verdict),
     ("axioms", toJson (axioms.map toString)),
     ("uses", toJson ((dependencies env name).map toString)),
-    ("line", toJson ((range.map (·.range.pos.line)).getD 0)),
-    ("end_line", toJson ((range.map (·.range.endPos.line)).getD 0))] ++ extra
+    ("theorems", toJson (← (theorems env name).mapM fun n => return Json.mkObj (← place n)))] ++ extra
   IO.println s!"ODBAS {j.compress}"
 
 /-- What a near miss leaves aside: 0, for a proof of `Except.Cancellative (· * ·) 0`, n = 2, for
@@ -388,11 +405,8 @@ elab "#odbas_define " key:str " : " e:term : command => liftTermElabM do
   let mut further : Array Name := #[]
   for n in (← (direct.map (·.name) ++ types).flatMapM (uses ·)) do
     unless direct.any (·.name == n) || further.contains n do further := further.push n
-  let say (n : Name) (fields : Array String) (used : Bool) : MetaM Json := do
-    let range ← findDeclarationRanges? n
-    return Json.mkObj [("name", toJson ((privateToUserName? n).getD n).toString), ("used", toJson used), ("fields", toJson fields),
-      ("module", toJson (((env.getModuleIdxFor? n).map fun i => env.header.moduleNames[i.toNat]!.toString).getD "")),
-      ("line", toJson ((range.map (·.range.pos.line)).getD 0)), ("end_line", toJson ((range.map (·.range.endPos.line)).getD 0))]
+  let say (n : Name) (fields : Array String) (used : Bool) : MetaM Json :=
+    return Json.mkObj ((← place n) ++ [("used", toJson used), ("fields", toJson fields)])
   let found := (← direct.mapM fun d => say d.name d.fields false) ++ (← further.mapM (say · #[] true))
   IO.println s!"ODBAS {(Json.mkObj [("algebra", toJson key.getString), ("definitions", toJson found)]).compress}"
 

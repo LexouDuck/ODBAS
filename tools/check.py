@@ -288,6 +288,7 @@ def check_lean(catalogue: Catalogue, errors: list[str]) -> dict:
 				exception = re.sub(r"^⟨(.+?), .*⟩$", r"\1", found["exception"] or "")
 				found["detail"] = f"except {NAMES.get(exception, exception)}" if sort == "except" else "not unique" if sort == "not-unique" else None
 			proofs.append(found)
+		found["theorems"] = libraries.theorems(found)
 	return {"proofs": proofs, "rules": proved_rules, "definitions": operations,
 		"elements": [] if errors else lean_elements(catalogue, head, scratch, proofs, proved_rules, errors)}
 

@@ -218,6 +218,23 @@ CREATE TABLE proof_use (
 	uses_id  INTEGER NOT NULL REFERENCES proof,
 	PRIMARY KEY (proof_id, uses_id)
 ) WITHOUT ROWID;
+-- What short proofs refer to: theorems of ours, or of the library of the language.
+CREATE TABLE theorem (
+	id       INTEGER PRIMARY KEY,
+	language TEXT NOT NULL,
+	name     TEXT NOT NULL,              -- "Nat.add_comm"
+	source   TEXT NOT NULL,
+	library  TEXT,                       -- "Mathlib", or nothing when it is one of ours
+	path     TEXT,                       -- in this repository, or an address
+	line     INTEGER,
+	end_line INTEGER
+);
+CREATE TABLE proof_theorem (
+	proof_id   INTEGER NOT NULL REFERENCES proof,
+	position   INTEGER NOT NULL,
+	theorem_id INTEGER NOT NULL REFERENCES theorem,
+	PRIMARY KEY (proof_id, position)
+) WITHOUT ROWID;
 
 ------------------------------------------------------------------ for the pages
 

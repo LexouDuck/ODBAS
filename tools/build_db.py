@@ -500,6 +500,14 @@ def build(target: Path) -> None:
 			"created": created, "updated": updated,
 			**common(proof, "language", "state", "verdict", "statement", "path", "line", "end_line")})
 		insert("proof_source", {"proof_id": number, "source": proof["source"]})
+	theorems: dict[tuple, int] = {}
+	for number, proof in enumerate(proofs, 1):
+		for position, theorem in enumerate(proof.get("theorems", []), 1):
+			place = (theorem["path"], theorem["name"])
+			if place not in theorems:
+				theorems[place] = len(theorems) + 1
+				insert("theorem", {"id": theorems[place], "language": proof["language"], **common(theorem, "name", "source", "library", "path", "line", "end_line")})
+			insert("proof_theorem", {"proof_id": number, "position": position, "theorem_id": theorems[place]})
 	for proof in proofs:
 		for used in proof.get("uses", []):
 			if used in numbers and proof["name"] in numbers:
@@ -532,7 +540,7 @@ def build(target: Path) -> None:
 
 
 # How the facts are proved: most of the database, and only for the page of a fact.
-PROOFS = ("proof_use", "proof_source", "proof", "derivation_premise", "derivation")
+PROOFS = ("proof_theorem", "theorem", "proof_use", "proof_source", "proof", "derivation_premise", "derivation")
 
 
 def build_facts(source: Path, target: Path) -> None:

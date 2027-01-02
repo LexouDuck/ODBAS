@@ -22,7 +22,11 @@ def after_brackets(text: str) -> str:
 	depth = i = 0
 	while i < len(text):
 		if text.startswith("/-", i):
-			i = text.index("-/", i) + 2
+			# the comment may go on after the lines that we have
+			end = text.find("-/", i)
+			if end < 0:
+				return ""
+			i = end + 2
 			continue
 		depth += {"[": 1, "]": -1}.get(text[i], 0)
 		i += 1
@@ -83,6 +87,11 @@ def declaration(lines: list[str], first: int, last: int) -> tuple[int, int]:
 	return first, last
 
 
+@cache
+def lines_of(path: Path) -> list[str]:
+	return path.read_text(encoding="utf-8").split("\n")
+
+
 class LeanLibraries:
 	"""Finds the file of a Lean module, and its page on GitHub."""
 
@@ -95,6 +104,7 @@ class LeanLibraries:
 			name = package["name"]
 			self.folders.append((LEAN / ".lake" / "packages" / name, name.capitalize(), f"{package['url'].removesuffix('.git')}/blob/{package['rev']}/"))
 
+	@cache
 	def find(self, module: str) -> tuple[Path, str, str] | None:
 		"""The file, the name of the library, and the address. The last two are only for those of others."""
 		for folder, library, address in self.folders:
@@ -109,12 +119,43 @@ class LeanLibraries:
 		if not place or not found["line"]:
 			return None
 		path, library, address = place
-		lines = path.read_text(encoding="utf-8").split("\n")
+		lines = lines_of(path)
 		first, last = declaration(lines, found["line"], found["end_line"])
 		source = tidy("\n".join(lines[first - 1:last]), found["fields"])
 		if last > found["end_line"]:
 			source = f"-- {TRANSLATED['dual' if 'to_dual' in lines[first - 1] else 'additive']}\n{source}"
 		return {"name": found["name"], "used": found["used"], "source": source, "library": library, "path": address, "line": first, "end_line": last}
+
+
+	def theorems(self, proof: dict) -> list[dict]:
+		"""Those that a short proof refers to, which says little to a reader who cannot see them. Of a long
+		one, only what it states is shown."""
+		words = referred(proof["source"])
+		named = [found for found in proof["theorems"] if found["name"] in words or found["name"].rpartition(".")[2] in {w.rpartition(".")[2] for w in words}]
+		if not words or len(named) > MANY_THEOREMS:
+			return []
+		shown = [d for d in (self.definition(found | {"fields": [], "used": False}) for found in named) if d]
+		return [d | {"source": shortened(d["source"])} for d in shown]
+
+
+# A proof refers to more theorems than this when it says by itself what it does.
+MANY_THEOREMS = 4
+SHORT_PROOF, LONG_PROOF = 3, 30
+
+
+def referred(source: str) -> set[str]:
+	"""The names in a proof, without what it proves. None, when the proof is more than a few lines long."""
+	_, _, body = re.sub(r"--.*", "", source).partition(" :=")
+	# `(n := 2)` in the statement is not where the proof starts
+	while re.match(r"[^()]*\)", body) and " :=" in body:
+		body = body.partition(" :=")[2]
+	lines = [line for line in body.split("\n") if line.strip()]
+	return set(re.findall(r"[^\W\d][\w.'!?]*", body)) if len(lines) <= SHORT_PROOF else set()
+
+
+def shortened(source: str) -> str:
+	lines = source.split("\n")
+	return source if len(lines) <= LONG_PROOF else "\n".join([*lines[:LONG_PROOF], "  -- …"])
 
 
 @cache
