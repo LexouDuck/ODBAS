@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Which algebras behave alike, going by their properties alone. `make db` puts the answer in the
+"""
+Which algebras behave alike, going by their properties alone. `make db` puts the answer in the
 database, for the end of the pages. To look at it from here:
 
 	make similar                      how many look-alikes there are, and the most surprising ones
 	make similar OF=binary/int/add    those of an algebra
 	make similar OF=int               those of a structure
 
-A plain tally would not do: most algebras lack most properties, so that any two of them agree on more
-than half. So an answer counts for as much as it is rare among the algebras of the same kind: that two
-operations are both groups says a lot, that neither is says little. With I(x) = −log(how often x is the
-answer), the similarity of a and b is, over the properties that are known of both,
+A plain tally would not do: most algebras lack most properties, so that any two of them agree on more than half.
+So an answer counts for as much as it is rare among the algebras of the same kind:
+the fact that two operations are both groups says a lot, but the fact that neither is says little.
+With I(x) = −log(how often x is the answer), the similarity of a and b is, over the properties that are known of both,
 
 	sum of I(a) + I(b) where a and b agree  /  sum of I(a) + I(b)
 

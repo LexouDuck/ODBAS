@@ -12,10 +12,16 @@ To check proofs, install any of:
 - [Rocq](https://rocq-prover.org/install)
 - [Agda](https://agda.readthedocs.io/en/latest/getting-started/installation.html)
 
-```
-make          # check proofs, build public/odbas.db, build the site into dist/
-make dev      # the site on localhost
-make test
+```sh
+make all           #! everything: check the proofs, build the database, build the website into ./dist/
+make proofs        #! check the proofs with the provers that are installed
+make db            #! generate the database (from the last `make proofs`)
+make similar       #! compute which algebras behave alike; OF=binary/int/add for one of them, OF=int for a structure
+make node_modules  #! update the website library packages
+make site          #! build the website for deployment, in ./dist/
+make dev           #! run the website on localhost, with hot-reloading as ./src/ changes
+make test          #! run the test suite to ensure that the tools reject what they should
+make clean         #! delete all generated files
 ```
 
 A language that is not installed is skipped, and its proofs are then missing from your local database.
