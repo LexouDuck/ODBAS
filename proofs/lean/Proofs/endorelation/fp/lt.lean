@@ -2,6 +2,7 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.ZMod.Basic
 import Odbas.Between
+import Odbas.Moves
 import Odbas.NearMisses
 import Odbas.PartOrders
 
@@ -215,5 +216,9 @@ theorem set_like :
 theorem locally_finite :
     ∀ (p : ℕ) [Fact p.Prime], Endorelation.LocallyFinite (fun a b => a.val < b.val : ZMod p → ZMod p → Prop) :=
   fun p _ => Between.finite
+
+theorem homogeneous :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Endorelation.Homogeneous (fun a b => a.val < b.val : ZMod p → ZMod p → Prop) :=
+  fun h => Moves.not_of_last (S := ZMod 2) (a := 0) (b := 1) (c := 1) (by decide) (by decide) (h 2)
 
 end endorelation.fp.lt

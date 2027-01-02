@@ -1,5 +1,6 @@
 import Odbas.Between
 import Odbas.LineFacts
+import Odbas.Moves
 
 /-! (ℒ(ℝ²), ∟) -/
 
@@ -98,5 +99,9 @@ theorem set_like :
 theorem locally_finite :
     ¬ Endorelation.LocallyFinite (Odbas.Undirected.rel Odbas.Line.Perpendicular : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
   (Lines.undirected Lines.perp_comm Lines.perp_reverse).not_locallyFinite Lines.crossings Lines.crossings_apart Lines.crossings_perp
+
+theorem homogeneous :
+    Endorelation.Homogeneous (Odbas.Undirected.rel Odbas.Line.Perpendicular : Odbas.Undirected 0 → Odbas.Undirected 0 → Prop) :=
+  Moves.undirected fun _ _ _ _ h => by rw [Line.Perpendicular, h, Line.Perpendicular]
 
 end endorelation.plane.perpendicular

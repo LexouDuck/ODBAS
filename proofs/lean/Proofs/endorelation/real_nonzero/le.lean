@@ -2,6 +2,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Between
+import Odbas.Moves
 import Odbas.PartOrders
 
 /-! (ℝ*, ≤) -/
@@ -120,5 +121,8 @@ theorem set_like : Endorelation.SetLike ((· ≤ ·) : ℝˣ → ℝˣ → Prop)
 
 theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≤ ·) : ℝˣ → ℝˣ → Prop) :=
   Between.not_units (K := ℝ)
+
+theorem homogeneous : ¬ Endorelation.Homogeneous ((· ≤ ·) : ℝˣ → ℝˣ → Prop) :=
+  Moves.real_nonzero
 
 end endorelation.real_nonzero.le

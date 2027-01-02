@@ -1,4 +1,5 @@
 import Odbas.Between
+import Odbas.Moves
 import Odbas.Relations
 import Odbas.Slices
 
@@ -180,5 +181,14 @@ theorem set_like :
 theorem locally_finite :
     ¬ Endorelation.LocallyFinite (fun a b => Odbas.RealStep.le a.1 b.1 : {x : Odbas.Sedenion // x ≠ 0} → {x : Odbas.Sedenion // x ≠ 0} → Prop) :=
   Between.not_step (Subtype.val : {x : Odbas.Sedenion // x ≠ 0} → Odbas.Sedenion) fun r h => ⟨⟨r • 1, Between.real_ne_zero h⟩, rfl⟩
+
+/-- ≤ has a gap at 0 on the line of the real numbers, and none on the line of i. -/
+private theorem uneven : ¬ Endorelation.Homogeneous (fun a b : {x : Odbas.Sedenion // x ≠ 0} => RealStep.le a.1 b.1) :=
+  Moves.not_step (Subtype.val : {x : Odbas.Sedenion // x ≠ 0} → Odbas.Sedenion) Subtype.val_injective (fun x => x.2) (fun y h => ⟨⟨y, h⟩, rfl⟩)
+    (i := (⟨⟨⟨0, 1, 0, 0⟩, 0⟩, 0⟩ : Odbas.Sedenion)) one_ne_zero fun r h => by have := congrArg (·.1.1.imI) h; simp at this
+
+theorem homogeneous :
+    ¬ Endorelation.Homogeneous (fun a b => Odbas.RealStep.le a.1 b.1 : {x : Odbas.Sedenion // x ≠ 0} → {x : Odbas.Sedenion // x ≠ 0} → Prop) :=
+  uneven
 
 end endorelation.sedenion_nonzero.le

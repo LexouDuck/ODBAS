@@ -1,3 +1,4 @@
+import Odbas.Moves
 import Odbas.Relations
 import Odbas.Slices
 
@@ -170,5 +171,9 @@ theorem downward_directed :
 theorem set_like :
     Endorelation.SetLike (Odbas.RealStep.lt : Odbas.Octonion → Odbas.Octonion → Prop) :=
   Endorelation.setLike _
+
+theorem homogeneous :
+    Endorelation.Homogeneous (Odbas.RealStep.lt : Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Moves.step
 
 end endorelation.octonion.lt

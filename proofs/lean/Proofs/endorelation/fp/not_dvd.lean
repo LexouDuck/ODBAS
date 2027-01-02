@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.Nat.Prime.Basic
 import Odbas.Divisibility
+import Odbas.Moves
 import Odbas.NearMisses
 
 /-! (𝔽ₚ, ∤) -/
@@ -232,5 +233,9 @@ theorem one_to_many :
 theorem set_like :
     ∀ (p : ℕ) [Fact p.Prime], Endorelation.SetLike (fun a b => ¬ a ∣ b : ZMod p → ZMod p → Prop) :=
   fun p _ => Endorelation.setLike _
+
+theorem homogeneous :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Endorelation.Homogeneous (fun a b => ¬ a ∣ b : ZMod p → ZMod p → Prop) :=
+  fun h => Moves.not_of_last (S := ZMod 2) (a := 0) (b := 1) (c := 1) (by simp) (by simp) (h 2)
 
 end endorelation.fp.not_dvd

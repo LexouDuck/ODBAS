@@ -1,6 +1,7 @@
 import Mathlib.Algebra.GroupWithZero.Units.Equiv
 import Mathlib.LinearAlgebra.Complex.Module
 import Odbas.Between
+import Odbas.Moves
 import Odbas.Relations
 
 /-! (ℂ*, ≤) -/
@@ -178,5 +179,14 @@ theorem set_like : Endorelation.SetLike (fun a b => Odbas.RealStep.le a.1 b.1 : 
 theorem locally_finite :
     ¬ Endorelation.LocallyFinite (fun a b => Odbas.RealStep.le a.1 b.1 : ℂˣ → ℂˣ → Prop) :=
   Between.not_step (Units.val : ℂˣ → ℂ) fun r h => ⟨Units.mk0 (r • 1) (smul_ne_zero h one_ne_zero), rfl⟩
+
+/-- ≤ has a gap at 0 on the line of the real numbers, and none on the line of i. -/
+private theorem uneven : ¬ Endorelation.Homogeneous (fun a b : ℂˣ => RealStep.le a.1 b.1) :=
+  Moves.not_step (Units.val : ℂˣ → ℂ) Units.val_injective (fun x => x.ne_zero) (fun y h => ⟨Units.mk0 y h, rfl⟩)
+    (i := Complex.I) one_ne_zero fun r h => by have := congrArg Complex.im h; simp at this
+
+theorem homogeneous :
+    ¬ Endorelation.Homogeneous (fun a b => Odbas.RealStep.le a.1 b.1 : ℂˣ → ℂˣ → Prop) :=
+  uneven
 
 end endorelation.complex_nonzero.le

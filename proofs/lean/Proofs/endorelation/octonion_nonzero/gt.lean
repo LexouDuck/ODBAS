@@ -1,3 +1,4 @@
+import Odbas.Moves
 import Odbas.Relations
 import Odbas.Slices
 
@@ -173,5 +174,14 @@ theorem downward_directed :
 theorem set_like :
     Endorelation.SetLike (fun a b => Odbas.RealStep.lt b.1 a.1 : {x : Odbas.Octonion // x ≠ 0} → {x : Odbas.Octonion // x ≠ 0} → Prop) :=
   Endorelation.setLike _
+
+/-- ≤ has a gap at 0 on the line of the real numbers, and none on the line of i. -/
+private theorem uneven : ¬ Endorelation.Homogeneous (fun a b : {x : Odbas.Octonion // x ≠ 0} => RealStep.le a.1 b.1) :=
+  Moves.not_step (Subtype.val : {x : Odbas.Octonion // x ≠ 0} → Odbas.Octonion) Subtype.val_injective (fun x => x.2) (fun y h => ⟨⟨y, h⟩, rfl⟩)
+    (i := (⟨⟨0, 1, 0, 0⟩, 0⟩ : Odbas.Octonion)) one_ne_zero fun r h => by have := congrArg (·.1.imI) h; simp at this
+
+theorem homogeneous :
+    ¬ Endorelation.Homogeneous (fun a b => Odbas.RealStep.lt b.1 a.1 : {x : Odbas.Octonion // x ≠ 0} → {x : Odbas.Octonion // x ≠ 0} → Prop) :=
+  fun h => uneven (Moves.weak (fun a b => (RealStep.le_iff a.1 b.1).trans (or_congr_right Subtype.val_injective.eq_iff)) (Moves.conv h))
 
 end endorelation.octonion_nonzero.gt

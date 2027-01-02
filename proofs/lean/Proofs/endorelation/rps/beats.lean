@@ -52,4 +52,20 @@ theorem upward_directed : ¬ UpwardDirected (Odbas.rel Odbas.Hand.beats) := by d
 
 theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Hand.beats) := Endorelation.setLike _
 
+theorem acyclic : ¬ Endorelation.Acyclic (Odbas.rel Odbas.Hand.beats) :=
+  fun h => h .rock (.tail (.tail (.single (b := .scissors) rfl) (c := .paper) rfl) rfl)
+
+/-- Each hand takes the place of the one that it beats, or of the one that beats it. -/
+private def next : Hand → Hand
+  | .rock => .scissors | .scissors => .paper | .paper => .rock
+private def before : Hand → Hand
+  | .scissors => .rock | .paper => .scissors | .rock => .paper
+
+theorem homogeneous : Endorelation.Homogeneous (Odbas.rel Odbas.Hand.beats) :=
+  fun a b => by
+  cases a <;> cases b <;> first
+    | exact ⟨id, id, by decide, rfl⟩
+    | exact ⟨next, before, by decide, rfl⟩
+    | exact ⟨before, next, by decide, rfl⟩
+
 end endorelation.rps.beats

@@ -1,5 +1,6 @@
 import Mathlib.Data.ZMod.Basic
 import Odbas.Between
+import Odbas.Moves
 import Odbas.NearMisses
 import Odbas.PartOrders
 
@@ -208,5 +209,9 @@ theorem set_like :
 theorem locally_finite :
     ∀ (n : ℕ) [NeZero n], Endorelation.LocallyFinite (fun a b => a.val > b.val : ZMod n → ZMod n → Prop) :=
   fun n _ => Between.finite
+
+theorem homogeneous :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Homogeneous (fun a b => a.val > b.val : ZMod n → ZMod n → Prop) :=
+  fun h => Moves.not_of_last (S := ZMod 2) (a := 1) (b := 0) (c := 0) (by decide) (by decide) (h 2)
 
 end endorelation.zmod.gt

@@ -1,4 +1,5 @@
 import Odbas.Between
+import Odbas.Moves
 import Odbas.Relations
 import Odbas.Slices
 
@@ -176,5 +177,9 @@ theorem set_like :
 theorem locally_finite :
     ¬ Endorelation.LocallyFinite (Odbas.RealStep.le : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   Between.not_step (id : Odbas.Sedenion → Odbas.Sedenion) fun r _ => ⟨r • 1, rfl⟩
+
+theorem homogeneous :
+    Endorelation.Homogeneous (Odbas.RealStep.le : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Moves.weak RealStep.le_iff Moves.step
 
 end endorelation.sedenion.le

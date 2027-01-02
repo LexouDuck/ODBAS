@@ -2,6 +2,7 @@ import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Ring.Rat
 import Odbas.Between
+import Odbas.Moves
 import Odbas.Relations
 
 /-! (ℚ, ≥) -/
@@ -116,5 +117,8 @@ theorem set_like : Endorelation.SetLike ((· ≥ ·) : ℚ → ℚ → Prop) := 
 
 theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≥ ·) : ℚ → ℚ → Prop) :=
   Between.not_ge (zero_lt_one : (0 : ℚ) < 1)
+
+theorem homogeneous : Endorelation.Homogeneous ((· ≥ ·) : ℚ → ℚ → Prop) :=
+  (Moves.even_group (S := ℚ)).ge
 
 end endorelation.rat.ge

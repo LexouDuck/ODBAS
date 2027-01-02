@@ -1,4 +1,5 @@
 import Odbas.Between
+import Odbas.Moves
 import Odbas.Relations
 import Odbas.Slices
 
@@ -178,5 +179,9 @@ theorem set_like :
 theorem locally_finite :
     ¬ Endorelation.LocallyFinite (fun a b => Odbas.RealStep.le b a : Quaternion ℝ → Quaternion ℝ → Prop) :=
   Between.conv (Between.not_step (id : Quaternion ℝ → Quaternion ℝ) fun r _ => ⟨r • 1, rfl⟩)
+
+theorem homogeneous :
+    Endorelation.Homogeneous (fun a b => Odbas.RealStep.le b a : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Moves.conv (Moves.weak RealStep.le_iff Moves.step)
 
 end endorelation.quaternion.ge

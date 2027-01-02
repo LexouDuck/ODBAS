@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Group.Int
 import Mathlib.Data.Int.Interval
 import Odbas
 import Odbas.Between
+import Odbas.Moves
 
 /-! (ℤ, ≤) -/
 
@@ -82,5 +83,8 @@ theorem set_like : Endorelation.SetLike ((· ≤ ·) : Int → Int → Prop) := 
 
 theorem locally_finite : Endorelation.LocallyFinite ((· ≤ ·) : Int → Int → Prop) :=
   Between.le
+
+theorem homogeneous : Endorelation.Homogeneous ((· ≤ ·) : Int → Int → Prop) :=
+  (Moves.even_group (S := ℤ)).le
 
 end endorelation.int.le

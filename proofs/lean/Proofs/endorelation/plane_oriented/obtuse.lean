@@ -1,5 +1,6 @@
 import Odbas.Between
 import Odbas.LineFacts
+import Odbas.Moves
 
 /-! (ℒ⁺(ℝ²), ⦦) -/
 
@@ -93,5 +94,9 @@ theorem set_like :
 theorem locally_finite :
     ¬ Endorelation.LocallyFinite (Odbas.Line.Obtuse : Odbas.Line 0 → Odbas.Line 0 → Prop) :=
   (Lines.directed Lines.obtuse_comm).not_locallyFinite Lines.obtuses Lines.obtuses_apart Lines.obtuses_obtuse
+
+theorem homogeneous :
+    Endorelation.Homogeneous (Odbas.Line.Obtuse : Odbas.Line 0 → Odbas.Line 0 → Prop) :=
+  Moves.lines fun _ _ _ _ h => by rw [Line.Obtuse, h, Line.Obtuse]
 
 end endorelation.plane_oriented.obtuse

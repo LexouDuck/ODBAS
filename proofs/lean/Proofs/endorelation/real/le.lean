@@ -2,6 +2,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Between
 import Odbas.Generic
+import Odbas.Moves
 import Odbas.Orders
 
 /-! (ℝ, ≤) -/
@@ -35,5 +36,8 @@ theorem set_like : Endorelation.SetLike ((· ≤ ·) : ℝ → ℝ → Prop) := 
 
 theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≤ ·) : ℝ → ℝ → Prop) :=
   Between.not_le (zero_lt_one : (0 : ℝ) < 1)
+
+theorem homogeneous : Endorelation.Homogeneous ((· ≤ ·) : ℝ → ℝ → Prop) :=
+  (Moves.even_group (S := ℝ)).le
 
 end endorelation.real.le

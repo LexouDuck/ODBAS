@@ -1,5 +1,6 @@
 import Odbas.Between
 import Odbas.LineFacts
+import Odbas.Moves
 
 /-! (ℒ(H²), ⫴) -/
 
@@ -80,5 +81,9 @@ theorem set_like :
 theorem locally_finite :
     ¬ Endorelation.LocallyFinite (Odbas.Undirected.rel Odbas.Line.Parallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
   (Lines.undirected Lines.par_comm Lines.par_reverse).not_locallyFinite Lines.limits Lines.limits_apart Lines.limits_par
+
+theorem homogeneous :
+    Endorelation.Homogeneous (Odbas.Undirected.rel Odbas.Line.Parallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
+  Moves.undirected fun _ _ _ _ h => by rw [Line.Parallel, h, Line.Parallel]
 
 end endorelation.plane_hyperbolic.limiting_parallel

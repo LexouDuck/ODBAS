@@ -1,4 +1,5 @@
 import Mathlib.Basic.Real.Basic
+import Odbas.Moves
 import Odbas.PartOrders
 
 /-! (ℝ*, <) -/
@@ -130,5 +131,8 @@ theorem downward_directed : Endorelation.DownwardDirected ((· < ·) : ℝˣ →
   t.downward_directed down
 
 theorem set_like : Endorelation.SetLike ((· < ·) : ℝˣ → ℝˣ → Prop) := Endorelation.setLike _
+
+theorem homogeneous : ¬ Endorelation.Homogeneous ((· < ·) : ℝˣ → ℝˣ → Prop) :=
+  fun h => Moves.real_nonzero (Moves.weak (fun _ _ => le_iff_lt_or_eq) h)
 
 end endorelation.real_nonzero.lt

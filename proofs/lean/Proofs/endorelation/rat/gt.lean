@@ -1,6 +1,7 @@
 import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Ring.Rat
+import Odbas.Moves
 import Odbas.Relations
 
 /-! (ℚ, >) -/
@@ -129,5 +130,8 @@ theorem downward_directed : Endorelation.DownwardDirected ((· > ·) : ℚ → �
   Relations.Line.downward_directed o
 
 theorem set_like : Endorelation.SetLike ((· > ·) : ℚ → ℚ → Prop) := Endorelation.setLike _
+
+theorem homogeneous : Endorelation.Homogeneous ((· > ·) : ℚ → ℚ → Prop) :=
+  (Moves.even_group (S := ℚ)).gt
 
 end endorelation.rat.gt

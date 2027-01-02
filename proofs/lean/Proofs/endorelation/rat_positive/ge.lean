@@ -3,6 +3,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Between
+import Odbas.Moves
 import Odbas.PartOrders
 
 /-! (ℚ⁺*, ≥) -/
@@ -156,5 +157,9 @@ theorem set_like : Endorelation.SetLike ((· ≥ ·) : {x : ℚ // 0 < x} → {x
 theorem locally_finite :
     ¬ Endorelation.LocallyFinite ((· ≥ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop) :=
   Between.conv (Between.not_part (K := ℚ) (p := fun x => 0 < x) (a := 1/4) (b := 1/2) (by norm_num) fun x _ _ => by linarith)
+
+theorem homogeneous :
+    Endorelation.Homogeneous ((· ≥ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop) :=
+  (Moves.even_positive (K := ℚ)).ge
 
 end endorelation.rat_positive.ge

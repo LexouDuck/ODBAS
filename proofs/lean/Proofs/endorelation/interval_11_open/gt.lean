@@ -1,4 +1,5 @@
 import Mathlib.Basic.Real.Basic
+import Odbas.Moves
 import Odbas.PartOrders
 
 /-! (]-1;1[, >) -/
@@ -178,5 +179,9 @@ theorem downward_directed :
 theorem set_like :
     Endorelation.SetLike ((· > ·) : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop) :=
   Endorelation.setLike _
+
+theorem homogeneous :
+    Endorelation.Homogeneous ((· > ·) : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop) :=
+  (Moves.even_open (K := ℝ)).gt
 
 end endorelation.interval_11_open.gt

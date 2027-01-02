@@ -1,5 +1,6 @@
 import Odbas.Between
 import Odbas.LineFacts
+import Odbas.Moves
 
 /-! (ℒ⁺(H²), ∦) -/
 
@@ -84,5 +85,9 @@ theorem set_like :
 theorem locally_finite :
     ¬ Endorelation.LocallyFinite (Odbas.Line.NotUltraparallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
   (Lines.directed Lines.nultra_comm).not_locallyFinite Lines.acutes Lines.acutes_apart Lines.acutes_nultra
+
+theorem homogeneous :
+    Endorelation.Homogeneous (Odbas.Line.NotUltraparallel : Odbas.Line (-1) → Odbas.Line (-1) → Prop) :=
+  Moves.lines fun _ _ _ _ h => by rw [Line.NotUltraparallel, Line.Ultraparallel, h, Line.NotUltraparallel, Line.Ultraparallel]
 
 end endorelation.plane_hyperbolic_oriented.not_ultraparallel

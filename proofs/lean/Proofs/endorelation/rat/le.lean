@@ -3,6 +3,7 @@ import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.NormNum
 import Odbas.Between
 import Odbas.Generic
+import Odbas.Moves
 import Odbas.Orders
 
 /-! (ℚ, ≤) -/
@@ -36,5 +37,8 @@ theorem set_like : Endorelation.SetLike ((· ≤ ·) : ℚ → ℚ → Prop) := 
 
 theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≤ ·) : ℚ → ℚ → Prop) :=
   Between.not_le (zero_lt_one : (0 : ℚ) < 1)
+
+theorem homogeneous : Endorelation.Homogeneous ((· ≤ ·) : ℚ → ℚ → Prop) :=
+  (Moves.even_group (S := ℚ)).le
 
 end endorelation.rat.le
