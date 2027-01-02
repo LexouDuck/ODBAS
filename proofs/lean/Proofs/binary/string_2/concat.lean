@@ -1,4 +1,9 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.Radicable
+import Odbas.Repeats
 import Odbas.Strings
+import Odbas.Symmetries
 
 /-! (Σ₂*, &) -/
 
@@ -124,5 +129,17 @@ theorem right_divisible :
 
 theorem centerless : Binary.Centerless ((· ++ ·) : List (Fin 2) → List (Fin 2) → List (Fin 2)) :=
   Strings.centerless (by decide)
+
+theorem torsion_free : Binary.TorsionFree ((· ++ ·) : List (Fin 2) → List (Fin 2) → List (Fin 2)) :=
+  Repeats.conical (e := []) (fun a => ⟨List.append_nil a, rfl⟩) fun _ _ h => (List.append_eq_nil_iff.mp h).2
+
+theorem radicable : ¬ Binary.Radicable ((· ++ ·) : List (Fin 2) → List (Fin 2) → List (Fin 2)) :=
+  Radicable.not_square (a := [0]) fun x h => by
+    have h := congrArg List.length h
+    have h : (x ++ x).length = 1 := h
+    rw [List.length_append] at h; omega
+
+theorem rigid : ¬ Binary.Rigid ((· ++ ·) : List (Fin 2) → List (Fin 2) → List (Fin 2)) :=
+  Symmetries.not_rigid (List.map (· + 1)) (fun a => by rw [List.map_map, show ((· + 1) ∘ (· + 1) : Fin 2 → Fin 2) = id by decide, List.map_id]) (fun _ _ => List.map_append) (a := [0]) (by decide)
 
 end binary.string_2.concat

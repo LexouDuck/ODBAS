@@ -1,8 +1,13 @@
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Positive.Field
 import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.Between
+import Odbas.Complete
 import Odbas.Generic
+import Odbas.Moves
 import Odbas.Orders
 
 /-! (ℚ⁺*, ≤) -/
@@ -48,5 +53,17 @@ theorem subsets_have_least :
 
 theorem set_like : Endorelation.SetLike ((· ≤ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite ((· ≤ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop) :=
+  Between.not_part (K := ℚ) (p := fun x => 0 < x) (a := 1/4) (b := 1/2) (by norm_num) fun x _ _ => by linarith
+
+theorem homogeneous :
+    Endorelation.Homogeneous ((· ≤ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop) :=
+  (Moves.even_positive (K := ℚ)).le
+
+theorem dedekind_complete :
+    ¬ Endorelation.DedekindComplete ((· ≤ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop) :=
+  Complete.not_rat Subtype.val (fun r h => ⟨⟨r, h⟩, rfl⟩) fun _ _ => Iff.rfl
 
 end endorelation.rat_positive.le

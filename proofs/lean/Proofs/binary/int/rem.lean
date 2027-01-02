@@ -1,5 +1,11 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.LeftRegular
 import Odbas.NearMisses
+import Odbas.Radicable
 import Odbas.Remainders
+import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (ℤ, rem) -/
 
@@ -215,5 +221,48 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
   Remainders.not_rightDivisible small
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
+  Repeats.not_closed closed
+
+theorem torsion_free :
+    ¬ Partial.TorsionFree (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
+  Repeats.not_unital well_defined unital
+
+theorem diassociative :
+    ¬ Partial.Diassociative (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
+  Repeats.not_flexible flexible
+
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
+  Repeats.not_complete_of (z := 0) (b := 1) (fun _ h => absurd rfl h.1) (by decide)
+
+theorem semisymmetric :
+    ¬ Partial.Semisymmetric (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property :
+    ¬ Partial.InverseProperty (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent : ¬ Partial.Nilpotent (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable : ¬ Partial.Solvable (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
+  Partial.not_solvable_of closed
+
+theorem simple : ¬ Partial.Simple (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
+  Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
+  LeftRegular.not_of well_defined (a := 1) (b := 2) (v := 1) (by norm_num) (by norm_num)
+
+theorem radicable : ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
+  Radicable.Parts.not_square (a := 1) fun x ⟨_, e⟩ => by norm_num at e
+
+theorem rigid : ¬ Partial.Rigid (fun a b c => b ≠ 0 ∧ a.tmod b = c : Int → Int → Int → Prop) :=
+  Symmetries.not_rigid_part (-·) Int.neg_neg (fun a b v ⟨n, e⟩ => ⟨Int.neg_ne_zero.mpr n, by rw [Int.tmod_neg, Int.neg_tmod, e]⟩) (a := 1) (by decide)
 
 end binary.int.rem

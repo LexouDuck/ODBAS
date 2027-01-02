@@ -17,4 +17,7 @@ theorem unipotent : ¬ Unipotent Odbas.Kleene.certain := by decide
 theorem injective : ¬ Injective Odbas.Kleene.certain := by decide
 theorem surjective : ¬ Surjective Odbas.Kleene.certain := by decide
 
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.Kleene.certain :=
+  by decide
+
 end unary.kleene.certain

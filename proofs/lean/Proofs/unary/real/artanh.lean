@@ -1,8 +1,19 @@
+import Mathlib.Analysis.Convex.Mul
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Odbas.Bounds
 import Odbas.Domains
+import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.RealAsymptotes
+import Odbas.RealOrbits
+import Odbas.Slopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℝ, artanh) -/
 
@@ -142,5 +153,80 @@ theorem smooth :
 theorem analytic :
     PartialUnary.Analytic (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
   regular.analytic
+
+theorem has_unique_fixed_point :
+    PartialUnary.HasUniqueFixedPoint (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  ⟨0, by simp, fun y ⟨h, e⟩ => FixedPoints.tanh_eq (by conv_lhs => rw [← e, Real.tanh_artanh h])⟩
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  Orbits.artanh_ends
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential_zero well_defined zero (reach 1) one_ne_zero
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic (reach 1) (reach 1) fun h => by
+    have l := climbs h (reach 1) (by nlinarith [tanh_pos, (tanh_range 1).2]); norm_num at l
+
+theorem extensive :
+    ¬ PartialUnary.Extensive (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  have := h (Real.tanh (-1)) (-1) ⟨⟨Real.neg_one_lt_tanh _, Real.tanh_lt_one _⟩, Real.artanh_tanh _⟩
+  linarith [Real.neg_one_lt_tanh (-1)]
+
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- 1/2 + 1/2 is too much
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h (1 / 2) (1 / 2) _ _ ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩
+  norm_num at k
+
+theorem bounded :
+    ¬ PartialUnary.Bounded (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  Bounds.of_surjective_part surjective
+
+theorem concave :
+    ¬ PartialUnary.Concave (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- half of tanh(2) is less than tanh(1)
+  obtain ⟨v, ⟨⟨k0, k1⟩, k⟩, l⟩ := h 0 (Real.tanh 2) (1 / 2) 0 2 ⟨by norm_num, Real.artanh_zero⟩ ⟨⟨Real.neg_one_lt_tanh _, Real.tanh_lt_one _⟩, Real.artanh_tanh _⟩ ⟨by norm_num, by norm_num⟩
+  have l : Real.artanh (Real.tanh 1) ≤ v := by rw [Real.artanh_tanh]; linarith
+  rw [← k, Real.artanh_le_artanh_iff ⟨Real.neg_one_lt_tanh _, Real.tanh_lt_one _⟩ ⟨k0, k1⟩] at l
+  have c := Real.cosh_pos 1
+  have s : 0 < Real.sinh 1 := Real.sinh_pos_iff.mpr one_pos
+  have d : Real.tanh 2 = 2 * Real.sinh 1 * Real.cosh 1 / (Real.cosh 1 ^ 2 + Real.sinh 1 ^ 2) := by
+    rw [Real.tanh_eq_sinh_div_cosh, show (2 : ℝ) = 2 * 1 by norm_num, Real.sinh_two_mul, Real.cosh_two_mul, mul_one]
+  rw [d, Real.tanh_eq_sinh_div_cosh, show 1 / 2 * 0 + (1 - 1 / 2) * (2 * Real.sinh 1 * Real.cosh 1 / (Real.cosh 1 ^ 2 + Real.sinh 1 ^ 2)) =
+    Real.sinh 1 * Real.cosh 1 / (Real.cosh 1 ^ 2 + Real.sinh 1 ^ 2) by ring, div_le_div_iff₀ c (by positivity)] at l
+  nlinarith [pow_pos s 3]
+
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := Real.tanh 2) (x := 2) ⟨⟨Real.neg_one_lt_tanh _, Real.tanh_lt_one _⟩, Real.artanh_tanh _⟩ (b := 0) (y := 0) ⟨by norm_num, Real.artanh_zero⟩ (by
+    have := abs_lt.mpr ⟨Real.neg_one_lt_tanh 2, Real.tanh_lt_one 2⟩
+    rw [Real.dist_eq, Real.dist_eq, sub_zero, sub_zero]; norm_num; intro; linarith)
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  Slopes.artanh
+
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  FarAway.left_of 1 FarAway.far_top (Filter.mem_of_superset (Ioo_mem_nhdsLT (by norm_num : (-1 : ℝ) < 1)) fun _ h => h) FarAway.artanh_up
+
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  FarAway.none_h (-1) 1 fun a x e => ⟨e.1.1.le, e.1.2.le⟩
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  FarAway.none_o (-1) 1 fun a x e => ⟨e.1.1.le, e.1.2.le⟩
 
 end unary.real.artanh

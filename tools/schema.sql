@@ -17,6 +17,7 @@ CREATE TABLE structure (
 	name              TEXT NOT NULL,
 	description       TEXT,
 	kind              TEXT NOT NULL CHECK (kind IN ('set', 'class')),
+	grouping          INTEGER NOT NULL, -- those with the same number belong together: see data/groups.toml
 	cardinality       TEXT,           -- as written: "2", "ℵ₀", "2^{ℵ₀}", "n!"
 	cardinality_class TEXT CHECK (cardinality_class IN ('finite', 'countable', 'continuum', 'larger', 'proper-class')),
 	wikipedia         TEXT,           -- page title
@@ -34,6 +35,7 @@ CREATE TABLE operation (
 	description TEXT,
 	wikipedia   TEXT,
 	mathworld   TEXT,
+	grouping    INTEGER NOT NULL,        -- as for structures
 	UNIQUE (kind, slug)
 );
 
@@ -131,11 +133,14 @@ CREATE INDEX alias_by_property ON alias (property_id);
 CREATE TABLE rule (
 	id     INTEGER PRIMARY KEY,
 	kind   TEXT NOT NULL,
+	slug   TEXT NOT NULL,                -- "associative-and-commutative-imp-medial", or the property that it defines
 	origin TEXT NOT NULL CHECK (origin IN ('definition', 'theorem')),
 	text   TEXT NOT NULL,                -- "associative & commutative => medial"
+	uses   INTEGER NOT NULL,             -- how many assertions are derived with it
 	path   TEXT,
 	line   INTEGER,
-	source TEXT
+	source TEXT,
+	UNIQUE (kind, slug)
 );
 CREATE TABLE rule_property (
 	property_id INTEGER NOT NULL REFERENCES property,
@@ -176,6 +181,7 @@ CREATE TABLE derivation (
 	PRIMARY KEY (algebra_id, property_id),
 	FOREIGN KEY (algebra_id, property_id) REFERENCES assertion
 ) WITHOUT ROWID;
+CREATE INDEX derivation_by_rule ON derivation (rule_id);
 CREATE TABLE derivation_premise (
 	algebra_id          INTEGER NOT NULL,
 	property_id         INTEGER NOT NULL,
@@ -211,6 +217,23 @@ CREATE TABLE proof_use (
 	proof_id INTEGER NOT NULL REFERENCES proof,
 	uses_id  INTEGER NOT NULL REFERENCES proof,
 	PRIMARY KEY (proof_id, uses_id)
+) WITHOUT ROWID;
+-- What short proofs refer to: theorems of ours, or of the library of the language.
+CREATE TABLE theorem (
+	id       INTEGER PRIMARY KEY,
+	language TEXT NOT NULL,
+	name     TEXT NOT NULL,              -- "Nat.add_comm"
+	source   TEXT NOT NULL,
+	library  TEXT,                       -- "Mathlib", or nothing when it is one of ours
+	path     TEXT,                       -- in this repository, or an address
+	line     INTEGER,
+	end_line INTEGER
+);
+CREATE TABLE proof_theorem (
+	proof_id   INTEGER NOT NULL REFERENCES proof,
+	position   INTEGER NOT NULL,
+	theorem_id INTEGER NOT NULL REFERENCES theorem,
+	PRIMARY KEY (proof_id, position)
 ) WITHOUT ROWID;
 
 ------------------------------------------------------------------ for the pages

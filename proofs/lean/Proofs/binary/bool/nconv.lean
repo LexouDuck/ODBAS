@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
 
 /-! (𝔹, ⤂) -/
 
@@ -54,5 +57,8 @@ theorem uniquely_regular_not_unique : Binary.NotUnique.UniquelyRegular Odbas.Boo
 
 theorem power_associative : ¬ Binary.PowerAssociative Odbas.Bool.nconv :=
   fun h => absurd (h true 0 1) (by decide)
+
+theorem rigid : Binary.Rigid Odbas.Bool.nconv :=
+  by decide
 
 end binary.bool.nconv

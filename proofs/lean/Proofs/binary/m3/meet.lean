@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
 
 /-! (M₃, ∧) -/
 
@@ -51,5 +54,8 @@ theorem left_divisible : ¬ LeftDivisible Odbas.Diamond.meet := by decide
 theorem right_divisible : ¬ RightDivisible Odbas.Diamond.meet := by decide
 
 -- Not proved here, though the rules may settle it: periodic, power-associative
+
+theorem rigid : ¬ Binary.Rigid Odbas.Diamond.meet :=
+  Symmetries.not_rigid (fun x => match x with | .«0» => .«0» | .a => .a | .b => .c | .c => .b | .«1» => .«1») (by decide) (by decide) (a := .b) (by decide)
 
 end binary.m3.meet

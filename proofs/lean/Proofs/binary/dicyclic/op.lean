@@ -1,5 +1,8 @@
 import Mathlib.GroupTheory.SpecificGroups.Quaternion
+import Mathlib.Tactic.NormNum
 import Odbas.Groups
+import Odbas.Radicable
+import Odbas.Towers
 
 /-! (Q₄ₙ, ·) -/
 
@@ -166,5 +169,26 @@ theorem right_divisible :
 theorem centerless :
     ¬ ∀ (n : ℕ) [Fact (2 ≤ n)], Binary.Centerless ((· * ·) : QuaternionGroup n → QuaternionGroup n → QuaternionGroup n) :=
   fun h => absurd (h 2) (by decide)
+
+theorem simple :
+    ¬ ∀ (n : ℕ) [Fact (2 ≤ n)], Binary.Simple ((· * ·) : QuaternionGroup n → QuaternionGroup n → QuaternionGroup n) :=
+  fun h => Towers.not_simple_center (z := (.a 2 : QuaternionGroup 2)) (by decide) (by decide)
+  (fun c => absurd (c (.a 1) (.xa 0)) (by decide)) (h 2)
+
+theorem solvable :
+    ∀ (n : ℕ) [Fact (2 ≤ n)], Binary.Solvable ((· * ·) : QuaternionGroup n → QuaternionGroup n → QuaternionGroup n) :=
+  fun n _ => Towers.solvable_twice (P := fun x => ∃ i : ZMod (2 * n), x = .a i) ⟨0, rfl⟩
+  (by rintro _ _ ⟨i, rfl⟩ ⟨j, rfl⟩; exact ⟨i + j, rfl⟩) (by rintro (a | a) (b | b) <;> exact ⟨_, rfl⟩)
+  (by rintro _ _ ⟨i, rfl⟩ ⟨j, rfl⟩; exact congrArg QuaternionGroup.a (add_comm i j))
+
+private instance : Fact (2 ≤ 3) := ⟨by decide⟩
+
+theorem nilpotent :
+    ¬ ∀ (n : ℕ) [Fact (2 ≤ n)], Binary.Nilpotent ((· * ·) : QuaternionGroup n → QuaternionGroup n → QuaternionGroup n) :=
+  fun h => Towers.not_nilpotent_of (K := fun x => x = (1 : QuaternionGroup 3) ∨ x = .a 3) (.inl rfl) (by decide) (x := .a 1) (by decide) (h 3)
+
+theorem radicable :
+    ∀ (n : ℕ) [Fact (2 ≤ n)], ¬ Binary.Radicable ((· * ·) : QuaternionGroup n → QuaternionGroup n → QuaternionGroup n) :=
+  fun n _ => Radicable.not_square (a := .xa 0) fun x h => by cases x <;> cases h
 
 end binary.dicyclic.op

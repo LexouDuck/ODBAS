@@ -26,4 +26,7 @@ theorem potent : ¬ Unary.Potent Odbas.Kleene.isKnown := fun h => by
   obtain ⟨n, h⟩ := h .U
   rw [this] at h; exact absurd h (by decide)
 
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.Kleene.isKnown :=
+  by decide
+
 end unary.kleene.is_known

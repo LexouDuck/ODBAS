@@ -35,4 +35,13 @@ theorem idempotent : ¬ Nary.Idempotent (List.prod : List ℝ → ℝ) :=
 theorem anticommutative : ¬ Nary.Anticommutative (List.prod : List ℝ → ℝ) :=
   Lists.not_anticommutative folds (a := (0 : ℝ)) (b := 0) (by norm_num)
 
+theorem near_unanimity : ¬ Nary.NearUnanimity (List.prod : List ℝ → ℝ) :=
+  Lists.not_nearUnanimity folds (a := (1 : ℝ)) (b := 0) (by norm_num)
+
+theorem malcev : ¬ Nary.Malcev (List.prod : List ℝ → ℝ) :=
+  Lists.not_malcev folds (a := (0 : ℝ)) (b := 1) (by norm_num)
+
+theorem conical : ¬ Nary.Conical (List.prod : List ℝ → ℝ) :=
+  Lists.not_conical folds (a := (-1 : ℝ)) (b := -1) (by norm_num) (by norm_num)
+
 end nary.real.prod

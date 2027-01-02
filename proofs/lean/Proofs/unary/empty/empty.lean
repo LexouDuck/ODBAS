@@ -1,3 +1,5 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
@@ -25,5 +27,8 @@ theorem continuous : Unary.Continuous (id : Empty → Empty) := continuous_of_di
 
 theorem decreasing : Decreasing (id : Empty → Empty) := nofun
 theorem strictly_decreasing : StrictlyDecreasing (id : Empty → Empty) := nofun
+
+theorem bounded : ¬ Unary.Bounded (id : Empty → Empty) :=
+  fun ⟨m, _⟩ => m.elim
 
 end unary.empty.empty

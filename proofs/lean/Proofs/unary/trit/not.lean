@@ -19,4 +19,7 @@ theorem surjective : Surjective Odbas.Trit.not := by decide
 
 -- Not proved here, though the rules may settle it: potent, increasing, strictly-increasing, decreasing, strictly-decreasing, even, odd, periodic, additive, multiplicative, subadditive, convex, continuous, differentiable, continuously-differentiable, smooth, analytic
 
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.Trit.not :=
+  by decide
+
 end unary.trit.not

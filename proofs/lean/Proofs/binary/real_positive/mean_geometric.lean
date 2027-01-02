@@ -1,5 +1,7 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.GeometricMeans
+import Odbas.Symmetries
 
 /-! (ℝ⁺*, mean_G) -/
 
@@ -193,5 +195,21 @@ theorem left_divisible :
 theorem right_divisible :
     Binary.RightDivisible (fun a b => ⟨√(a.1 * b.1), Real.sqrt_pos.mpr (mul_pos a.2 b.2)⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
   geometric.rightDivisible fun x => ⟨⟨Real.exp x, Real.exp_pos x⟩, Real.log_exp x⟩
+
+theorem left_involutory :
+    ¬ Binary.LeftInvolutory (fun a b => ⟨√(a.1 * b.1), Real.sqrt_pos.mpr (mul_pos a.2 b.2)⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
+  fun h => by
+    -- √(1 × √(1 × 16)) = 2
+    have h := congrArg Subtype.val (h ⟨1, one_pos⟩ ⟨16, by norm_num⟩)
+    have h : √(1 * √(1 * 16)) = (16 : ℝ) := h
+    rw [one_mul, one_mul, show (16 : ℝ) = 4 ^ 2 by norm_num, Real.sqrt_sq (by norm_num), show (4 : ℝ) = 2 ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)] at h
+    norm_num at h
+
+theorem rigid :
+    ¬ Binary.Rigid (fun a b => ⟨√(a.1 * b.1), Real.sqrt_pos.mpr (mul_pos a.2 b.2)⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
+  Symmetries.not_rigid (fun x => ⟨x.1⁻¹, inv_pos.mpr x.2⟩) (fun a => Subtype.ext (inv_inv a.1)) (fun a b => Subtype.ext (by
+    show (√(a.1 * b.1))⁻¹ = √(a.1⁻¹ * b.1⁻¹); rw [← mul_inv, Real.sqrt_inv])) (a := ⟨2, two_pos⟩) fun h => by
+    have h := congrArg Subtype.val h; norm_num at h
 
 end binary.real_positive.mean_geometric

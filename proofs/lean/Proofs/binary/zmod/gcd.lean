@@ -1,7 +1,9 @@
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
 import Odbas.Residues
+import Odbas.Symmetries
 
 /-! (ℤ/nℤ, gcd) -/
 
@@ -58,5 +60,9 @@ theorem conservative :
 
 theorem absorbant : Binary.Absorbant (Odbas.Residues.lift Nat.gcd : ZMod n → ZMod n → ZMod n) :=
   Residues.gcd_absorbant
+
+theorem rigid :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.Rigid (Odbas.Residues.lift Nat.gcd : ZMod n → ZMod n → ZMod n) :=
+  fun h => Symmetries.not_rigid (fun x => match x with | 0 => 0 | 1 => 1 | 2 => 3 | 3 => 2) (by decide) (by decide) (a := (2 : ZMod 4)) (by decide) (h 4)
 
 end binary.zmod.gcd

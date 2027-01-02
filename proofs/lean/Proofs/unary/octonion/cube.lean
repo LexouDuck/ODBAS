@@ -1,5 +1,8 @@
 import Odbas.Analysis
+import Odbas.HypercomplexOrbits
 import Odbas.Slices
+import Odbas.SumsProducts
+import Odbas.Twice
 import Proofs.unary.complex.cube
 import Proofs.unary.quaternion.cube
 
@@ -67,5 +70,17 @@ theorem multiplicative :
     ¬ Unary.Multiplicative (Odbas.Hypercomplex.third : Odbas.Octonion → Odbas.Octonion) :=
   not_multiplicative_up
     (fun a => by simp only [third, up_mul, pow_succ, pow_zero, one_mul]) unary.quaternion.cube.multiplicative
+
+theorem has_unique_fixed_point :
+    ¬ Unary.HasUniqueFixedPoint (Odbas.Hypercomplex.third : Odbas.Octonion → Odbas.Octonion) :=
+  Twice.two 0 1 (by simp [second, third, fourth]) (by simp [second, third, fourth]) (zero_ne_one)
+
+theorem eventually_periodic :
+    ¬ Unary.EventuallyPeriodic (Odbas.Hypercomplex.third : Odbas.Octonion → Odbas.Octonion) :=
+  Orbits.hyper_powers power (by norm_num)
+
+theorem exponential :
+    ¬ Unary.Exponential (Odbas.Hypercomplex.third : Odbas.Octonion → Odbas.Octonion) :=
+  SumsProducts.not_exponential (by simp [second, third, fourth]) (1) (by simp [second, third, fourth])
 
 end unary.octonion.cube

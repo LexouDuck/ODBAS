@@ -1,7 +1,11 @@
+import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Tauto
+import Odbas.Between
+import Odbas.Complete
 import Odbas.Endorelation
+import Odbas.RelationMoves
 
 /-! (ℤ/nℤ, ∣) -/
 
@@ -184,5 +188,24 @@ theorem set_like : ∀ (n : ℕ) [NeZero n], Endorelation.SetLike ((· ∣ ·) :
 theorem many_to_many :
     ¬ ∀ (n : ℕ) [NeZero n], Endorelation.ManyToMany ((· ∣ ·) : ZMod n → ZMod n → Prop) :=
   fun h => (h 1).1 (by unfold Endorelation.LeftUnique; decide)
+
+theorem locally_finite :
+    ∀ (n : ℕ) [NeZero n], Endorelation.LocallyFinite ((· ∣ ·) : ZMod n → ZMod n → Prop) :=
+  fun n _ => Between.finite
+
+theorem dedekind_complete :
+    ∀ (n : ℕ) [NeZero n], Endorelation.DedekindComplete ((· ∣ ·) : ZMod n → ZMod n → Prop) :=
+  fun n _ =>
+    have : IsPrincipalIdealRing (ZMod n) := .of_surjective (Int.castRingHom (ZMod n)) ZMod.intCast_surjective
+    Complete.dvd
+
+theorem rigid : ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Rigid ((· ∣ ·) : ZMod n → ZMod n → Prop) :=
+  fun h => (RelationMoves.dvd_opposite (A := ZMod 3) (a := 1) (by decide)).not_rigid (h 3)
+
+theorem has_joins : ∀ (n : ℕ) [NeZero n], Endorelation.HasJoins ((· ∣ ·) : ZMod n → ZMod n → Prop) :=
+  fun n _ => RelationMoves.joins
+
+theorem has_meets : ∀ (n : ℕ) [NeZero n], Endorelation.HasMeets ((· ∣ ·) : ZMod n → ZMod n → Prop) :=
+  fun n _ => RelationMoves.meets
 
 end endorelation.zmod.dvd

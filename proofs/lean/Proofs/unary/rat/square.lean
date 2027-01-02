@@ -5,7 +5,12 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Rat
 import Odbas.Analysis
+import Odbas.ComplexOrbits
+import Odbas.FarAway
 import Odbas.NumberPowers
+import Odbas.RationalSlopes
+import Odbas.SumsProducts
+import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.nat.square
 
@@ -81,5 +86,36 @@ theorem convex : Unary.Convex (fun a => a ^ 2 : ℚ → ℚ) := fun a b t ⟨h, 
 theorem surjective : ¬ Unary.Surjective (fun a => a ^ 2 : ℚ → ℚ) := fun h => by
   obtain ⟨x, h⟩ := h 2
   exact NumberPowers.not_two_rat (n := 2) (by decide) x h
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 2 : ℚ → ℚ) :=
+  Twice.two 0 1 (by norm_num) (by norm_num) (zero_ne_one)
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic (fun a => a ^ 2 : ℚ → ℚ) :=
+  Orbits.powers (K := ℚ) (by norm_num)
+
+theorem exponential : ¬ Unary.Exponential (fun a => a ^ 2 : ℚ → ℚ) :=
+  SumsProducts.not_exponential (by norm_num) (1) (by norm_num)
+
+theorem extensive : ¬ Unary.Extensive (fun a => a ^ 2 : ℚ → ℚ) :=
+  fun h => absurd (h (1 / 2)) (by norm_num)
+
+theorem superadditive : ¬ Unary.Superadditive (fun a => a ^ 2 : ℚ → ℚ) :=
+  fun h => absurd (h 1 (-1)) (by norm_num)
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => a ^ 2 : ℚ → ℚ) :=
+  RationalSlopes.power (k := 2) (by decide)
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => a ^ 2 : ℚ → ℚ) :=
+  FarAway.continuous (by fun_prop)
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun a => a ^ 2 : ℚ → ℚ) :=
+  FarAway.total_h (FarAway.not_horizontal_rat
+    (FarAway.flees_on FarAway.rat (fun n => n) (fun n => n ^ 2) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by simp only [Rat.cast_neg, Rat.cast_pow, Rat.cast_mul, Rat.cast_natCast, Rat.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_up n (k := 2) (by norm_num))
+    (FarAway.flees_on FarAway.rat (fun n => -n) (fun n => (-n) ^ 2) (FarAway.down fun n => le_rfl) (fun n => rfl) fun n => by simp only [Rat.cast_neg, Rat.cast_pow, Rat.cast_mul, Rat.cast_natCast, Rat.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_up n (k := 2) (by norm_num)))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun a => a ^ 2 : ℚ → ℚ) :=
+  FarAway.total_o (FarAway.not_oblique_rat
+    (FarAway.fast_on FarAway.rat FarAway.rat_top (fun n => n) (fun n => n ^ 2) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by simp only [Rat.cast_neg, Rat.cast_pow, Rat.cast_mul, Rat.cast_natCast, Rat.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_big n (k := 2) (by norm_num))
+    (FarAway.fast_on FarAway.rat FarAway.rat_bot (fun n => -n) (fun n => (-n) ^ 2) (FarAway.down fun n => le_rfl) (fun n => rfl) fun n => by simp only [Rat.cast_neg, Rat.cast_pow, Rat.cast_mul, Rat.cast_natCast, Rat.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_big n (k := 2) (by norm_num)))
 
 end unary.rat.square

@@ -1,4 +1,6 @@
+import Odbas.Orbits
 import Odbas.PartialTableFacts
+import Odbas.Twice
 
 /-! (R, γ) -/
 
@@ -79,5 +81,25 @@ theorem surjective :
     ¬ ∀ (X : Finset ℕ) (y : ℕ) (g : Finset Row → Option ℕ), PartialUnary.Surjective (PartialUnary.results (aggregate X y g)) :=
   fun h => by
     obtain ⟨_, h⟩ := h ∅ 0 count (blank ∅); exact absurd (aggregate_columns h) (by decide)
+
+theorem has_unique_fixed_point :
+    ¬ ∀ (X : Finset ℕ) (y : ℕ) (g : Finset Odbas.Row → Option ℕ), PartialUnary.HasUniqueFixedPoint (Odbas.PartialUnary.results (Odbas.Table.aggregate X y g)) :=
+  fun h => Twice.two (blank {0}) (table [0] [[1]]) (by decide) (by decide) (by decide) (h ∅ 0 count)
+
+/-- A table with one number, and how to count on from it. -/
+private def number (n : ℕ) : Table := ⟨{0}, {{(0, some n)}}, by simp [Functional]⟩
+private def next (r : Finset Row) : Option ℕ := some ((r.biUnion id).sum (fun p => p.2.getD 0) + 1)
+
+theorem eventually_periodic :
+    ¬ ∀ (X : Finset ℕ) (y : ℕ) (g : Finset Odbas.Row → Option ℕ), PartialUnary.EventuallyPeriodic (Odbas.PartialUnary.results (Odbas.Table.aggregate X y g)) :=
+  fun h => by
+  have step (n : ℕ) : aggregate ∅ 0 next (number n) = some (number (n + 1)) := by
+    rw [aggregate, dite_eq_left (Finset.empty_subset _), Option.some.injEq]
+    refine Table.ext rfl ?_
+    show ((({{(0, some n)}} : Finset Row).image (restrict ∅)).image _) = {{(0, some (n + 1))}}
+    simp [restrict, next, number]
+  refine Orbits.partial (f := PartialUnary.results (aggregate ∅ 0 next)) (fun _ _ _ _ e p q => Option.some.inj (p.symm.trans (e ▸ q)))
+    number step (fun m n e => ?_) (h ∅ 0 next)
+  have := congrArg rows e; simpa [number] using this
 
 end unary.relation.aggregate

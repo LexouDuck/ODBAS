@@ -1,7 +1,9 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.Nat.Prime.Basic
 import Odbas.Divisibility
+import Odbas.Moves
 import Odbas.NearMisses
+import Odbas.RelationMoves
 
 /-! (𝔽ₚ, ∤) -/
 
@@ -232,5 +234,32 @@ theorem one_to_many :
 theorem set_like :
     ∀ (p : ℕ) [Fact p.Prime], Endorelation.SetLike (fun a b => ¬ a ∣ b : ZMod p → ZMod p → Prop) :=
   fun p _ => Endorelation.setLike _
+
+theorem homogeneous :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Endorelation.Homogeneous (fun a b => ¬ a ∣ b : ZMod p → ZMod p → Prop) :=
+  fun h => Moves.not_of_last (S := ZMod 2) (a := 0) (b := 1) (c := 1) (by simp) (by simp) (h 2)
+
+theorem conversely_well_founded :
+    ∀ (p : ℕ) [Fact p.Prime], Endorelation.ConverselyWellFounded (fun a b => ¬ a ∣ b : ZMod p → ZMod p → Prop) :=
+  fun p _ => RelationMoves.one_step (fun a b c h k => by
+    have a0 : a = 0 := by by_contra n; exact h (isUnit_iff_ne_zero.mpr n).dvd
+    have b0 : b = 0 := by by_contra n; exact k (isUnit_iff_ne_zero.mpr n).dvd
+    exact h (by rw [a0, b0]))
+
+theorem circular :
+    ∀ (p : ℕ) [Fact p.Prime], Endorelation.Circular (fun a b => ¬ a ∣ b : ZMod p → ZMod p → Prop) :=
+  fun p _ a b c h k => by
+    have a0 : a = 0 := by by_contra n; exact h (isUnit_iff_ne_zero.mpr n).dvd
+    have b0 : b = 0 := by by_contra n; exact k (isUnit_iff_ne_zero.mpr n).dvd
+    exact absurd (by rw [a0, b0]) h
+
+theorem rigid :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Endorelation.Rigid (fun a b => ¬ a ∣ b : ZMod p → ZMod p → Prop) :=
+  fun h => (RelationMoves.dvd_opposite (A := ZMod 3) (a := 1) (by decide)).compl.not_rigid (@h 3 ⟨Nat.prime_three⟩)
+
+theorem confluent :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Endorelation.Confluent (fun a b => ¬ a ∣ b : ZMod p → ZMod p → Prop) :=
+  fun h => RelationMoves.stuck (a := (0 : ZMod 3)) (b := 1) (c := 2) (fun h => absurd (zero_dvd_iff.mp h) (by decide)) (fun h => absurd (zero_dvd_iff.mp h) (by decide))
+    (by decide) (fun x h => h (one_dvd x)) (fun x h => h ⟨2 * x, by rw [← mul_assoc]; exact (one_mul x).symm⟩) (@h 3 ⟨Nat.prime_three⟩)
 
 end endorelation.fp.not_dvd

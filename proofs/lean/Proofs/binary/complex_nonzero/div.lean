@@ -1,6 +1,8 @@
 import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Symmetries
 
 /-! (ℂ*, ÷) -/
 
@@ -93,5 +95,13 @@ theorem power_associative : ¬ Binary.PowerAssociative ((· / ·) : ℂˣ → �
 
 theorem moufang : ¬ Binary.Moufang ((· / ·) : ℂˣ → ℂˣ → ℂˣ) :=
   Generic.sub_not_moufang (G := Additive ℂˣ) four_ne
+
+theorem left_involutory : Binary.LeftInvolutory ((· / ·) : ℂˣ → ℂˣ → ℂˣ) :=
+  fun a b => div_div_cancel a b
+
+theorem rigid : ¬ Binary.Rigid ((· / ·) : ℂˣ → ℂˣ → ℂˣ) :=
+  Symmetries.not_rigid (·⁻¹) inv_inv (fun a b => by show (a / b)⁻¹ = a⁻¹ / b⁻¹; rw [inv_div_inv, inv_div]) (a := Units.mk0 2 two_ne_zero) fun h => by
+    have h := congrArg (fun x => x.val * 2) h
+    norm_num at h
 
 end binary.complex_nonzero.div

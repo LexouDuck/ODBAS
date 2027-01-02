@@ -1,5 +1,6 @@
 import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic.NormNum
+import Odbas.Between
 import Odbas.Relations
 import Odbas.Sizes
 
@@ -123,5 +124,8 @@ theorem subsets_have_least : ¬ Endorelation.SubsetsHaveLeast ((· ≠ ·) : ℂ
   Relations.Ne.not_subsets_have_least
 
 theorem set_like : Endorelation.SetLike ((· ≠ ·) : ℂˣ → ℂˣ → Prop) := Endorelation.setLike _
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≠ ·) : ℂˣ → ℂˣ → Prop) :=
+  Between.ne
 
 end endorelation.complex_nonzero.ne

@@ -51,6 +51,37 @@ function Source({ id, language }: Proof) {
 	return rows ? <Code source={rows[0]?.source ?? ""} language={language} /> : <Loading />;
 }
 
+interface Theorem {
+	name: string;
+	source: string;
+	library: string | null;
+	path: string;
+	line: number;
+	end_line: number;
+}
+
+/** A proof may be no more than the name of a theorem: this is what that theorem says. */
+function Theorems({ id, language }: Proof) {
+	const rows = useQuery<Theorem>(`
+		SELECT t.name, t.source, t.library, t.path, t.line, t.end_line FROM proof_theorem p JOIN theorem t ON t.id = p.theorem_id
+		WHERE p.proof_id = ? ORDER BY p.position`, [id], "all");
+	if (!rows?.length) return null;
+	return (
+		<div className="referred">
+			<h3>What it refers to</h3>
+			{rows.map((t) => (
+				<div key={t.path + t.name} className="written">
+					<Code source={t.source} language={language} />
+					<p className="links">
+						<a href={t.library ? `${t.path}#L${t.line}-L${t.end_line}` : sourceUrl(t.path, t.line, t.end_line)}>{t.name}</a>
+						{t.library && <span>from {t.library}</span>}
+					</p>
+				</div>
+			))}
+		</div>
+	);
+}
+
 function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) {
 	const [open, setOpen] = useState(initially);
 	return (
@@ -65,6 +96,7 @@ function ProofItem({ proof, open: initially }: { proof: Proof; open: boolean }) 
 				{proof.axioms && <span>Axioms: {proof.axioms.replaceAll(" ", ", ")}</span>}
 				{proof.updated && <span className="updated">Last updated <time>{proof.updated}</time></span>}
 			</p>
+			{open && <Theorems {...proof} />}
 		</details>
 	);
 }
@@ -90,8 +122,8 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 	const proofs = useQuery<Proof>(`
 		SELECT id, language, state, verdict, path, line, end_line, axioms, updated FROM proof WHERE algebra_id = ? AND property_id = ?
 		ORDER BY CASE state WHEN 'checked' THEN 1 WHEN 'incomplete' THEN 2 ELSE 3 END, verdict IN ('nearly', 'where-defined') DESC, language = 'lean' DESC, id`, key, "all");
-	const rules = useQuery<{ kind: Kind; text: string; origin: string; path: string | null; line: number | null }>(`
-		SELECT r.kind, r.text, r.origin, r.path, r.line FROM derivation d JOIN rule r ON r.id = d.rule_id WHERE d.algebra_id = ? AND d.property_id = ?`, key, "all");
+	const rules = useQuery<{ kind: Kind; slug: string; text: string; origin: string }>(`
+		SELECT r.kind, r.slug, r.text, r.origin FROM derivation d JOIN rule r ON r.id = d.rule_id WHERE d.algebra_id = ? AND d.property_id = ?`, key, "all");
 	const premises = useQuery<Premise>(`
 		SELECT a.slug AS algebra, a.symbol, p.slug, p.name, x.status, x.detail FROM derivation_premise d
 		JOIN algebra a ON a.id = d.premise_algebra_id JOIN property p ON p.id = d.premise_property_id
@@ -122,8 +154,7 @@ function Answer({ head, operations, algebra, property }: { head: Head; operation
 				<section key={r.text}>
 					<h2>Why</h2>
 					<p>
-						{r.origin === "definition" ? "By definition, " : "By the rule "}<Rule {...r} />
-						{r.path && <> (<a href={sourceUrl(r.path, r.line)}>proof</a>)</>}
+						{r.origin === "definition" ? <>By <a href={href(`rule/${r.kind}/${r.slug}`)}>definition</a>, </> : <>By <a href={href(`rule/${r.kind}/${r.slug}`)}>the rule</a> </>}<Rule {...r} />
 						{premises && premises.length > 0 && ", since:"}
 					</p>
 					<ul className="facts">

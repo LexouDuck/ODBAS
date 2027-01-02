@@ -1,4 +1,6 @@
+import Odbas.Between
 import Odbas.Relations
+import Odbas.Sizes
 import Odbas.Slices
 
 /-! (ℍ, ≠) -/
@@ -149,5 +151,8 @@ theorem subsets_have_least :
 
 theorem set_like : Endorelation.SetLike ((· ≠ ·) : Quaternion ℝ → Quaternion ℝ → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≠ ·) : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Between.ne
 
 end endorelation.quaternion.ne

@@ -1,10 +1,19 @@
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Normed.Field.Lemmas
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Rat
+import Odbas.Bounds
+import Odbas.ComplexOrbits
 import Odbas.Domains
+import Odbas.FarAway
 import Odbas.NearMisses
+import Odbas.RationalAsymptotes
+import Odbas.RationalSlopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℚ, …⁻¹) -/
 
@@ -120,5 +129,62 @@ theorem smooth : PartialUnary.Smooth (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ �
 
 theorem analytic : PartialUnary.Analytic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
   regular.analytic
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  Twice.two 1 (-1) (one) (minus) (by norm_num)
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  Orbits.inverse
+
+theorem exponential : ¬ PartialUnary.Exponential (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  SumsProducts.partial_exponential one one fun h => by have h := h.2; norm_num at h
+
+theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined one one_ne_zero
+
+theorem extensive : ¬ PartialUnary.Extensive (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  fun h => absurd (h 2 2⁻¹ ⟨two_ne_zero, rfl⟩) (by norm_num)
+
+theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  fun h => by
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h 1 1 1 1 ⟨one_ne_zero, inv_one⟩ ⟨one_ne_zero, inv_one⟩
+  rw [← k] at l; norm_num at l
+
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  Bounds.not_bounded_part fun n => ⟨((⌈n⌉₊ + 1 : ℕ) : ℚ)⁻¹, (⌈n⌉₊ + 1 : ℕ), ⟨inv_ne_zero (Nat.cast_ne_zero.mpr (Nat.succ_ne_zero _)), inv_inv _⟩, (Nat.le_ceil n).trans_lt (by push_cast; linarith)⟩
+
+theorem concave : ¬ PartialUnary.Concave (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  fun h => by
+  obtain ⟨v, k, l⟩ := h 1 (1 / 3) (1 / 2) 1 3 ⟨one_ne_zero, inv_one⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
+  rw [← k.2] at l; norm_num at l
+
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 1) ⟨one_ne_zero, inv_one⟩ (b := 2) (y := 2⁻¹) ⟨two_ne_zero, rfl⟩ (by norm_num [Rat.dist_eq])
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  RationalSlopes.inv
+
+theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem horizontally_asymptotic :
+    PartialUnary.HorizontallyAsymptotic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  ⟨0, _, Set.mem_insert _ _, FarAway.tends_part (Filter.eventually_ne_atTop 0) tendsto_inv_atTop_zero⟩
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  ⟨0, _, Set.mem_insert_of_mem _ rfl, _, Set.mem_insert _ _,
+    FarAway.tends_part (Filter.Eventually.mono (p := (0 < ·)) self_mem_nhdsWithin fun _ h => ne_of_gt h) tendsto_inv_nhdsGT_zero⟩
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  FarAway.not_oblique_rat
+    (FarAway.slow_on FarAway.rat FarAway.rat_top (fun n => n + 1) (fun n => (n + 1)⁻¹) (FarAway.up fun n => by linarith) (fun n => ⟨by positivity, rfl⟩) fun n => by
+      simp only [Rat.cast_add, Rat.cast_inv, Rat.cast_natCast, Rat.cast_one]; exact FarAway.inv_small n)
+    (FarAway.slow_on FarAway.rat FarAway.rat_bot (fun n => -(n + 1)) (fun n => (-(n + 1))⁻¹) (FarAway.down fun n => by linarith) (fun n => ⟨neg_ne_zero.mpr (by positivity), rfl⟩) fun n => by
+      simp only [Rat.cast_add, Rat.cast_inv, Rat.cast_neg, inv_neg, norm_neg, Rat.cast_natCast, Rat.cast_one]; exact FarAway.inv_small n)
 
 end unary.rat.inv

@@ -1,5 +1,10 @@
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.Between
+import Odbas.Complete
 import Odbas.PartOrders
+import Odbas.RelationMoves
 
 /-! (ℝ⁺, ≤) -/
 
@@ -146,5 +151,16 @@ theorem trichotomous :
 
 theorem set_like : Endorelation.SetLike ((· ≤ ·) : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite ((· ≤ ·) : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → Prop) :=
+  Between.not_part (K := ℝ) (p := fun x => 0 ≤ x) (a := 1/4) (b := 1/2) (by norm_num) fun x _ _ => by linarith
+
+theorem dedekind_complete :
+    Endorelation.DedekindComplete ((· ≤ ·) : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → Prop) :=
+  Complete.real_le fun _ _ _ ha _ h _ => ha.trans h
+
+theorem rigid : ¬ Endorelation.Rigid ((· ≤ ·) : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → Prop) :=
+  ((RelationMoves.nonneg (K := ℝ)).weak (W := (· ≤ ·)) fun _ _ => le_iff_lt_or_eq).not_rigid
 
 end endorelation.real_nonneg.le

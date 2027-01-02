@@ -1,5 +1,10 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Nat
 import Odbas.Analysis
+import Odbas.FarAway
+import Odbas.Orbits
+import Odbas.Steepness
 
 /-! (ℕ, −…) -/
 
@@ -74,5 +79,49 @@ theorem continuous : PartialUnary.Continuous (fun a b => a + b = 0 : ℕ → ℕ
 theorem periodic : ¬ PartialUnary.Periodic (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
   fun ⟨p, n, h⟩ => n <| by
   have : 0 + p + 0 = 0 := (h 0 0).mp rfl; omega
+
+theorem has_unique_fixed_point :
+    PartialUnary.HasUniqueFixedPoint (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  ⟨0, rfl, fun y h => by omega⟩
+
+theorem eventually_periodic : PartialUnary.EventuallyPeriodic (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  Orbits.periodic fun a => Orbits.falls well_defined (fun _ => True) id (fun a x _ h => .inl (by omega)) a trivial
+
+theorem exponential : PartialUnary.Exponential (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  fun _ _ _ _ h k => by simp at h k ⊢; simp [h, k]
+
+theorem logarithmic : PartialUnary.Logarithmic (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  fun _ _ _ _ h k => by simp at h k ⊢; simp [h, k]
+
+theorem extensive : PartialUnary.Extensive (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  fun a b h => by omega
+
+theorem superadditive : PartialUnary.Superadditive (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  fun a b x y h k => ⟨0, by omega, by omega⟩
+
+theorem bounded : PartialUnary.Bounded (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  ⟨0, 0, fun a x h => by omega⟩
+
+theorem isometry : PartialUnary.Isometry (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  fun a b x y h k => by
+  obtain ⟨rfl, rfl⟩ : a = 0 ∧ x = 0 := by omega
+  obtain ⟨rfl, rfl⟩ : b = 0 ∧ y = 0 := by omega
+  rfl
+
+theorem lipschitz : PartialUnary.Lipschitz (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  (isometry : PartialUnary.Isometry _) |> fun h => Steepness.lipschitz_of 1 zero_le_one fun a b x y p q => by
+    rw [one_mul, dist_edist, dist_edist, h a b x y p q]
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  FarAway.discrete
+
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  FarAway.not_horizontal_nat (FarAway.nothing ((Filter.eventually_gt_atTop 0).mono fun a h x (e : a + x = 0) => by omega))
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  FarAway.not_oblique_nat (FarAway.nothing_slant ((Filter.eventually_gt_atTop 0).mono fun a h x (e : a + x = 0) => by omega))
 
 end unary.nat.neg

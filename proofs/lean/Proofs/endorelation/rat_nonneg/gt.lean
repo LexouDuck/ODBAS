@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Order.Ring.Rat
 import Odbas.NearMisses
 import Odbas.PartOrders
+import Odbas.RelationMoves
 
 /-! (ℚ⁺, >) -/
 
@@ -185,5 +186,8 @@ theorem downward_directed :
 
 theorem set_like : Endorelation.SetLike ((· > ·) : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → Prop) :=
   Endorelation.setLike _
+
+theorem rigid : ¬ Endorelation.Rigid ((· > ·) : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → Prop) :=
+  (RelationMoves.nonneg (K := ℚ)).conv.not_rigid
 
 end endorelation.rat_nonneg.gt

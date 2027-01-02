@@ -1,5 +1,7 @@
 import Mathlib.Algebra.GroupWithZero.Units.Equiv
 import Mathlib.LinearAlgebra.Complex.Module
+import Odbas.Moves
+import Odbas.RelationMoves
 import Odbas.Relations
 
 /-! (ℂ*, >) -/
@@ -171,5 +173,20 @@ theorem downward_directed :
 
 theorem set_like : Endorelation.SetLike (fun a b => Odbas.RealStep.lt b.1 a.1 : ℂˣ → ℂˣ → Prop) :=
   Endorelation.setLike _
+
+/-- ≤ has a gap at 0 on the line of the real numbers, and none on the line of i. -/
+private theorem uneven : ¬ Endorelation.Homogeneous (fun a b : ℂˣ => RealStep.le a.1 b.1) :=
+  Moves.not_step (Units.val : ℂˣ → ℂ) Units.val_injective (fun x => x.ne_zero) (fun y h => ⟨Units.mk0 y h, rfl⟩)
+    (i := Complex.I) one_ne_zero fun r h => by have := congrArg Complex.im h; simp at this
+
+theorem homogeneous :
+    ¬ Endorelation.Homogeneous (fun a b => Odbas.RealStep.lt b.1 a.1 : ℂˣ → ℂˣ → Prop) :=
+  fun h => uneven (Moves.weak (fun a b => (RealStep.le_iff a.1 b.1).trans (or_congr_right Units.val_injective.eq_iff)) (Moves.conv h))
+
+theorem rigid : ¬ Endorelation.Rigid (fun a b => Odbas.RealStep.lt b.1 a.1 : ℂˣ → ℂˣ → Prop) :=
+  RelationMoves.step_units.conv.not_rigid
+
+theorem confluent : Endorelation.Confluent (fun a b => Odbas.RealStep.lt b.1 a.1 : ℂˣ → ℂˣ → Prop) :=
+  RelationMoves.confluent_gt one_ne_zero Units.val Units.val_injective
 
 end endorelation.complex_nonzero.gt

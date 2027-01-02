@@ -180,3 +180,13 @@ export class Failure extends Component<{ children: ReactNode }, { error?: unknow
 		);
 	}
 }
+
+/** What is only there for those who open it. */
+export function Folded({ title, count, children }: { title: string; count: number; children: ReactNode }) {
+	return (
+		<details className="folded">
+			<summary><strong>{title}</strong> <span className="count">{count}</span></summary>
+			{children}
+		</details>
+	);
+}

@@ -50,4 +50,11 @@ theorem anticommutative :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Nary.Anticommutative (List.sum : List (ZMod p) → ZMod p) :=
   fun h => Lists.not_anticommutative folds (a := (1 : ZMod 3)) (b := 1) (by decide) (h 3)
 
+theorem near_unanimity :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Nary.NearUnanimity (List.sum : List (ZMod p) → ZMod p) :=
+  fun _ _ => Lists.not_nearUnanimity folds (a := 1) (b := 0) (by rw [add_zero]; exact fun h => one_ne_zero (add_eq_left.mp h))
+
+theorem malcev : ¬ ∀ (p : ℕ) [Fact p.Prime], Nary.Malcev (List.sum : List (ZMod p) → ZMod p) :=
+  fun h => Lists.not_malcev folds (a := (1 : ZMod 3)) (b := 0) (by decide) (h 3)
+
 end nary.fp.sum

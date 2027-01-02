@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
 
 /-! (ℕ, gcd) -/
 
@@ -48,5 +51,8 @@ theorem central : ¬ Central Nat.gcd := fun h => absurd (h 0 0 1) (by decide)
 theorem moufang : Moufang Nat.gcd := by intros; grind
 
 -- Not proved here, though the rules may settle it: left-unital, right-unital, inversible, right-inversible, left-absorbant, right-absorbant, right-divisible
+
+theorem rigid : ¬ Binary.Rigid Nat.gcd :=
+  Symmetries.nat_gcd
 
 end binary.nat.gcd

@@ -18,6 +18,24 @@ abbrev Inversible : Prop := ∃ e, Neutral op e ∧ ∀ a, ∃ b, op [a, b] e �
 abbrev Cancellative : Prop := ∀ l m a b x, op (l ++ a :: m) x → op (l ++ b :: m) x → a = b
 abbrev Associative : Prop :=
   ∀ l m k v, m ≠ [] → ((∃ x, op m x ∧ op (l ++ x :: k) v) ↔ op (l ++ m ++ k) v)
+abbrev Preassociative : Prop := ∀ l m n k, m ≠ [] → n ≠ [] → (∀ v, op m v ↔ op n v) →
+  ∀ v, op (l ++ m ++ k) v ↔ op (l ++ n ++ k) v
+/-- It is about the parts that have a result. -/
+abbrev BarycentricallyAssociative : Prop := ∀ l m k b, m ≠ [] → op m b →
+  ∀ v, op (l ++ List.replicate m.length b ++ k) v ↔ op (l ++ m ++ k) v
+/-- It is about the grids where each row and each column has a result. -/
+abbrev Medial : Prop := ∀ (m n : Nat) (a : Fin (m + 1) → Fin (n + 1) → S) (r : Fin (m + 1) → S) (c : Fin (n + 1) → S),
+  (∀ i, op (List.ofFn fun j => a i j) (r i)) → (∀ j, op (List.ofFn fun i => a i j) (c j)) →
+  ∀ v, op (List.ofFn r) v ↔ op (List.ofFn c) v
+abbrev Cyclic : Prop := ∀ a l v, op (a :: l) v ↔ op (l ++ [a]) v
+abbrev TotallySymmetric : Prop := ∀ l m, l ≠ [] → m ≠ [] → (∀ a, a ∈ l ↔ a ∈ m) → ∀ v, op l v ↔ op m v
+abbrev ReplicationInvariant : Prop := ∀ l n, l ≠ [] → ∀ v, op (List.replicate (n + 1) l).flatten v ↔ op l v
+abbrev Divisible : Prop := ∀ l m b, Unique fun x => op (l ++ x :: m) b
+abbrev Conservative : Prop := ∀ l, l ≠ [] → ∃ v, op l v ∧ v ∈ l
+abbrev Conical : Prop := ∃ e, Neutral op e ∧ ∀ l, l ≠ [] → op l e → ∀ a ∈ l, a = e
+abbrev NearUnanimity : Prop :=
+  ∀ a b m n, 2 ≤ m + n → op (List.replicate m a ++ b :: List.replicate n a) a
+abbrev Malcev : Prop := ∀ a b, op [a, a, b] b ∧ op [b, a, a] b
 abbrev Flexible : Prop := ∀ a b v, (∃ x, op [a, b] x ∧ op [x, a] v) ↔ ∃ x, op [b, a] x ∧ op [a, x] v
 abbrev Commutative : Prop := ∀ (l m : List S) (v : S), l.Perm m → (op l v ↔ op m v)
 abbrev Anticommutative : Prop :=

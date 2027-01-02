@@ -2,7 +2,11 @@ import Mathlib.Algebra.Order.Positive.Field
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Part
+import Odbas.Radicable
+import Odbas.Symmetries
+import Odbas.Terms
 
 /-! (ℝ⁺*, +) -/
 
@@ -106,5 +110,25 @@ theorem central :
   fun h => by
   have := congrArg Subtype.val (h 1 1 1)
   norm_num at this
+
+theorem functionally_complete :
+    ¬ Binary.FunctionallyComplete ((· + ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
+  Terms.not_complete (fun x => 1 ≤ x.1) (z := ⟨1, one_pos⟩) (b := ⟨1 / 2, by norm_num⟩) le_rfl
+    (fun a b h _ => h.trans (le_add_of_nonneg_right b.2.le)) (by norm_num)
+
+theorem left_regular :
+    ¬ Binary.LeftRegular ((· + ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
+  fun h => by
+  have h := h ⟨1, by norm_num⟩ ⟨2, by norm_num⟩
+  have h := congrArg Subtype.val h; norm_num at h
+
+theorem radicable :
+    Binary.Radicable ((· + ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
+  Radicable.positive
+
+theorem rigid : ¬ Binary.Rigid ((· + ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
+  Symmetries.not_rigid_pair (fun x => ⟨2 * x.1, mul_pos two_pos x.2⟩) (fun x => ⟨x.1 / 2, half_pos x.2⟩)
+  (fun a => Subtype.ext (mul_div_cancel_left₀ a.1 two_ne_zero)) (fun a => Subtype.ext (mul_div_cancel₀ a.1 two_ne_zero))
+  (fun a b => Subtype.ext (by show 2 * (a.1 + b.1) = 2 * a.1 + 2 * b.1; ring)) (a := ⟨1, one_pos⟩) fun h => by have h := congrArg Subtype.val h; norm_num at h
 
 end binary.real_positive.add

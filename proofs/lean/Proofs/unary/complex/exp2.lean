@@ -1,7 +1,15 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.ComplexAsymptotes
 import Odbas.ComplexLogarithms
+import Odbas.ComplexOrbits
+import Odbas.ComplexSlopes
+import Odbas.FarAway
+import Odbas.FixedPoints
 import Odbas.NearMisses
+import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.real.exp2
 
@@ -77,5 +85,37 @@ theorem has_fixed_point : Unary.HasFixedPoint (fun a => 2 ^ a : ℂ → ℂ) := 
 theorem analytic : Unary.Analytic (fun a => 2 ^ a : ℂ → ℂ) := fun a => by
   have : (fun a => 2 ^ a : ℂ → ℂ) = fun a => Complex.exp (Complex.log 2 * a) := funext formula
   rw [this]; exact analyticAt_cexp.comp (analyticAt_const.mul analyticAt_id)
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => 2 ^ a : ℂ → ℂ) :=
+  by
+  obtain ⟨c, e, c1, c2⟩ := ComplexLogarithms.two.real
+  obtain ⟨z, i, h, k⟩ := FixedPoints.log c1 c2
+  rw [← e] at h k
+  have exp {z : ℂ} (h : ComplexLogarithms.L (Complex.log 2) z z) : (2 : ℂ) ^ z = z := by
+    have := (div_eq_iff ln_ne).mp h.2
+    rw [formula, mul_comm, ← this, Complex.exp_log h.1]
+  exact FixedPoints.conj (f := fun a b => (2 : ℂ) ^ a = b) (exp h) i (exp k)
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic (fun a => 2 ^ a : ℂ → ℂ) :=
+  Orbits.of_real (fun r => by
+    have := Complex.ofReal_cpow zero_le_two r; push_cast at this; exact this.symm) Orbits.real_exp2
+
+theorem exponential : Unary.Exponential (fun a => 2 ^ a : ℂ → ℂ) :=
+  fun a b => Complex.cpow_add a b two_ne_zero
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => 2 ^ a : ℂ → ℂ) :=
+  ComplexSlopes.exp2
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => 2 ^ a : ℂ → ℂ) :=
+  FarAway.continuous (continuous_const_cpow 2)
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun a => 2 ^ a : ℂ → ℂ) :=
+  FarAway.total_h (FarAway.periodic_complex (p := 2 * Real.pi * Complex.I / Complex.log 2) FarAway.exp2_period (fun a x => by simp only [PartialUnary.graph, FarAway.exp2_turn])
+    (Complex.cpow_zero _)
+    (FarAway.exp2_one) (by norm_num))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun a => 2 ^ a : ℂ → ℂ) :=
+  FarAway.total_o (FarAway.periodic_complex_slant (p := 2 * Real.pi * Complex.I / Complex.log 2) FarAway.exp2_period (fun a x => by simp only [PartialUnary.graph, FarAway.exp2_turn])
+    (Complex.cpow_zero _))
 
 end unary.complex.exp2

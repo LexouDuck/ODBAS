@@ -1,5 +1,15 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.ComplexAsymptotes
 import Odbas.ComplexLogarithms
+import Odbas.ComplexOrbits
+import Odbas.ComplexSlopes
+import Odbas.FarAway
+import Odbas.FixedPoints
 import Odbas.NearMisses
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℂ, log₂) -/
 
@@ -97,5 +107,58 @@ theorem smooth :
 theorem analytic :
     ¬ PartialUnary.Analytic (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
   ComplexLogarithms.not_analytic ComplexLogarithms.two
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  by
+  obtain ⟨c, e, c1, c2⟩ := ComplexLogarithms.two.real
+  obtain ⟨z, i, h, k⟩ := FixedPoints.log c1 c2
+  rw [← e] at h k
+  exact FixedPoints.conj h i k
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  Orbits.logs ComplexLogarithms.two
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_exponential (ComplexLogarithms.one ComplexLogarithms.two) (ComplexLogarithms.one ComplexLogarithms.two) fun h => by
+    rw [mul_zero] at h
+    have := ComplexLogarithms.injective ComplexLogarithms.two _ _ _ h (ComplexLogarithms.one ComplexLogarithms.two); norm_num at this
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_logarithmic (a := -1) (b := -1) ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩ fun h => by
+    rw [neg_mul_neg, one_mul] at h
+    have := ComplexLogarithms.minus ComplexLogarithms.two ⟨by norm_num, rfl⟩
+    have h := h.2; rw [Complex.log_one, zero_div] at h; exact this (add_self_eq_zero.mp h.symm)
+
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 0) ⟨one_ne_zero, by rw [Complex.log_one, zero_div]⟩ (b := 4) (y := 2) ⟨by norm_num, by
+    have l : Complex.log 2 ≠ 0 := by rw [← Complex.ofReal_ofNat, ← Complex.ofReal_log (by norm_num)]; exact_mod_cast (Real.log_pos one_lt_two).ne'
+    have : Complex.log 4 = 2 * Complex.log 2 := by
+      rw [← Complex.ofReal_ofNat, ← Complex.ofReal_ofNat, ← Complex.ofReal_log (by norm_num), ← Complex.ofReal_log (by norm_num), show ((OfNat.ofNat 4 : ℝ)) = 2 ^ 2 by norm_num, Real.log_pow]; push_cast; rfl
+    rw [this, mul_div_cancel_right₀ _ l]⟩ (by norm_num [Complex.dist_eq])
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexSlopes.log2
+
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  FarAway.pole 0 FarAway.not_zero (FarAway.log_up (q := 2) (by norm_num) (by norm_num))
+
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  FarAway.not_horizontal_complex (FarAway.flees_on FarAway.self (fun n => ((2 : ℕ) : ℂ) ^ (2 * n)) (fun n => (2 * n : ℕ)) (FarAway.away (FarAway.power_size (q := 2) (by norm_num))) (fun n => FarAway.log_power (q := 2) (by norm_num) (by norm_num) n) fun n => by rw [Complex.norm_natCast]; exact_mod_cast (Nat.le_mul_of_pos_left n two_pos))
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  FarAway.not_oblique_complex (FarAway.slow_on FarAway.self FarAway.complex_far (fun n => ((2 : ℕ) : ℂ) ^ (2 * n)) (fun n => (2 * n : ℕ)) (FarAway.away (FarAway.power_size (q := 2) (by norm_num))) (fun n => FarAway.log_power (q := 2) (by norm_num) (by norm_num) n) (FarAway.power_far (q := 2) (by norm_num)))
 
 end unary.complex.log2

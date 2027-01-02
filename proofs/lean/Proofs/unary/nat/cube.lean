@@ -1,8 +1,15 @@
 import Mathlib.Algebra.Order.Ring.Nat
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Mathlib.Topology.Instances.Nat
 import Odbas.Analysis
+import Odbas.Bounds
+import Odbas.FarAway
+import Odbas.Jumps
 import Odbas.NumberPowers
+import Odbas.Steepness
+import Odbas.Twice
 
 /-! (ℕ, …³) -/
 
@@ -63,5 +70,35 @@ theorem idempotent : ¬ Unary.Idempotent (fun a => a ^ 3 : ℕ → ℕ) :=
 
 theorem unipotent : ¬ Unary.Unipotent (fun a => a ^ 3 : ℕ → ℕ) :=
   fun h => absurd (h 0 1) (by decide)
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 3 : ℕ → ℕ) :=
+  Twice.two 0 1 (by norm_num) (by norm_num) (zero_ne_one)
+
+theorem exponential : ¬ Unary.Exponential (fun a => a ^ 3 : ℕ → ℕ) :=
+  fun h => absurd (h 0 1) (by decide)
+
+theorem extensive : Unary.Extensive (fun a => a ^ 3 : ℕ → ℕ) :=
+  fun a => Nat.le_self_pow (n := 3) (by decide) a
+
+theorem superadditive : Unary.Superadditive (fun a => a ^ 3 : ℕ → ℕ) :=
+  fun a b => by show a ^ 3 + b ^ 3 ≤ (a + b) ^ 3; nlinarith [Nat.zero_le (a * b * (a + b))]
+
+theorem bounded : ¬ Unary.Bounded (fun a => a ^ 3 : ℕ → ℕ) :=
+  Bounds.of_extensive extensive
+
+theorem isometry : ¬ Unary.Isometry (fun a => a ^ 3 : ℕ → ℕ) :=
+  Steepness.not_isometry 0 2 (by norm_num [Nat.dist_eq])
+
+theorem lipschitz : ¬ Unary.Lipschitz (fun a => a ^ 3 : ℕ → ℕ) :=
+  Jumps.neighbors id fun n => .inl (by show n ^ 3 + n + 1 ≤ (n + 1) ^ 3; ring_nf; nlinarith [sq_nonneg n, pow_pos (Nat.succ_pos n) 3, Nat.zero_le (n ^ 3), Nat.zero_le (n ^ 2)])
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => a ^ 3 : ℕ → ℕ) :=
+  FarAway.discrete_total
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun a => a ^ 3 : ℕ → ℕ) :=
+  FarAway.total_h (FarAway.not_horizontal_nat (FarAway.flees_on FarAway.nat (fun n => n) (fun n => n ^ 3) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by rw [Real.norm_natCast]; exact_mod_cast FarAway.power_up n (k := 3) (by norm_num)))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun a => a ^ 3 : ℕ → ℕ) :=
+  FarAway.total_o (FarAway.not_oblique_nat (FarAway.fast_on FarAway.nat FarAway.nat_top (fun n => n) (fun n => n ^ 3) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by rw [Real.norm_natCast, Real.norm_natCast]; exact_mod_cast FarAway.power_big n (k := 3) (by norm_num)))
 
 end unary.nat.cube

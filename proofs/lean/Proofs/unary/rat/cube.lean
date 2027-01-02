@@ -5,7 +5,13 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Rat
 import Odbas.Analysis
+import Odbas.Bounds
+import Odbas.FarAway
 import Odbas.NumberPowers
+import Odbas.RationalSlopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.nat.cube
 
@@ -80,5 +86,36 @@ theorem convex : ¬ Unary.Convex (fun a => a ^ 3 : ℚ → ℚ) :=
 theorem surjective : ¬ Unary.Surjective (fun a => a ^ 3 : ℚ → ℚ) := fun h => by
   obtain ⟨x, h⟩ := h 2
   exact NumberPowers.not_two_rat (n := 3) (by decide) x h
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 3 : ℚ → ℚ) :=
+  Twice.two 0 1 (by norm_num) (by norm_num) (zero_ne_one)
+
+theorem exponential : ¬ Unary.Exponential (fun a => a ^ 3 : ℚ → ℚ) :=
+  SumsProducts.not_exponential (by norm_num) (1) (by norm_num)
+
+theorem bounded : ¬ Unary.Bounded (fun a => a ^ 3 : ℚ → ℚ) :=
+  Bounds.not_bounded fun n => ⟨((⌈n⌉₊ + 1 : ℕ) : ℚ), by
+    have l : n < ((⌈n⌉₊ + 1 : ℕ) : ℚ) := (Nat.le_ceil n).trans_lt (by push_cast; linarith)
+    have o : (1 : ℚ) ≤ ((⌈n⌉₊ + 1 : ℕ) : ℚ) := by exact_mod_cast Nat.succ_le_succ (Nat.zero_le _)
+    exact l.trans_le (le_self_pow₀ o (by norm_num))⟩
+
+theorem isometry : ¬ Unary.Isometry (fun a => a ^ 3 : ℚ → ℚ) :=
+  Steepness.not_isometry 0 2 (by norm_num [Rat.dist_eq])
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => a ^ 3 : ℚ → ℚ) :=
+  RationalSlopes.power (k := 3) (by decide)
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => a ^ 3 : ℚ → ℚ) :=
+  FarAway.continuous (by fun_prop)
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun a => a ^ 3 : ℚ → ℚ) :=
+  FarAway.total_h (FarAway.not_horizontal_rat
+    (FarAway.flees_on FarAway.rat (fun n => n) (fun n => n ^ 3) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by simp only [Rat.cast_neg, Rat.cast_pow, Rat.cast_mul, Rat.cast_natCast, Rat.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_up n (k := 3) (by norm_num))
+    (FarAway.flees_on FarAway.rat (fun n => -n) (fun n => (-n) ^ 3) (FarAway.down fun n => le_rfl) (fun n => rfl) fun n => by simp only [Rat.cast_neg, Rat.cast_pow, Rat.cast_mul, Rat.cast_natCast, Rat.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_up n (k := 3) (by norm_num)))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun a => a ^ 3 : ℚ → ℚ) :=
+  FarAway.total_o (FarAway.not_oblique_rat
+    (FarAway.fast_on FarAway.rat FarAway.rat_top (fun n => n) (fun n => n ^ 3) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by simp only [Rat.cast_neg, Rat.cast_pow, Rat.cast_mul, Rat.cast_natCast, Rat.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_big n (k := 3) (by norm_num))
+    (FarAway.fast_on FarAway.rat FarAway.rat_bot (fun n => -n) (fun n => (-n) ^ 3) (FarAway.down fun n => le_rfl) (fun n => rfl) fun n => by simp only [Rat.cast_neg, Rat.cast_pow, Rat.cast_mul, Rat.cast_natCast, Rat.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_big n (k := 3) (by norm_num)))
 
 end unary.rat.cube

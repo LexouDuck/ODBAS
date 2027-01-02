@@ -1,4 +1,6 @@
 import Odbas.PartialTableFacts
+import Odbas.TableFacts
+import Odbas.Twice
 
 /-! (R, σ_φ) -/
 
@@ -45,5 +47,15 @@ theorem surjective : ¬ ∀ (φ : Row → Bool), Unary.Surjective (select φ) :=
     obtain ⟨x, hx⟩ := h (fun _ => false) unit
     have := mem_unit.mpr rfl; rw [← hx] at this
     exact Bool.false_ne_true (Finset.mem_filter.mp this).2
+
+/-- A table without rows has none to leave out. -/
+private theorem blank (φ : Row → Bool) (n : ℕ) : Table.select φ (Table.blank {n}) = Table.blank {n} := by
+  ext <;> simp [Table.select, Table.blank]
+private theorem ne : Table.blank {0} ≠ Table.blank {1} := fun h => by
+  have := congrArg Table.columns h; simp [Table.blank] at this
+
+theorem has_unique_fixed_point :
+    ∀ (φ : Odbas.Row → Bool), ¬ Unary.HasUniqueFixedPoint (Odbas.Table.select φ) :=
+  fun φ => Twice.two (Odbas.Table.blank {0}) (Odbas.Table.blank {1}) (blank φ 0) (blank φ 1) ne
 
 end unary.relation.select

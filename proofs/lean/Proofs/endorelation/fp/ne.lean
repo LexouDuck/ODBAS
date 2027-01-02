@@ -2,7 +2,9 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.ZMod.Basic
+import Odbas.Between
 import Odbas.Relations
+import Odbas.Sizes
 
 /-! (𝔽ₚ, ≠) -/
 
@@ -181,5 +183,9 @@ theorem set_like :
 theorem many_to_many :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Endorelation.ManyToMany ((· ≠ ·) : ZMod p → ZMod p → Prop) :=
   fun h => Relations.Ne.not_many_to_many_of_two two (h 2)
+
+theorem locally_finite :
+    ∀ (p : ℕ) [Fact p.Prime], Endorelation.LocallyFinite ((· ≠ ·) : ZMod p → ZMod p → Prop) :=
+  fun p _ => Between.finite
 
 end endorelation.fp.ne

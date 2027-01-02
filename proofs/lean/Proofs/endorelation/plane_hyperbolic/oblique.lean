@@ -1,4 +1,7 @@
+import Odbas.Between
 import Odbas.LineFacts
+import Odbas.LineJoins
+import Odbas.Moves
 
 /-! (ℒ(H²), ∠) -/
 
@@ -83,5 +86,21 @@ theorem has_greatest :
 theorem set_like :
     Endorelation.SetLike (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
+  (Lines.undirected Lines.oblique_comm Lines.oblique_reverse).not_locallyFinite Lines.acutes Lines.acutes_apart Lines.acutes_oblique
+
+theorem homogeneous :
+    Endorelation.Homogeneous (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
+  Moves.undirected fun _ _ _ _ h => by rw [Line.Oblique, h, Line.Oblique]
+
+theorem downward_directed :
+    Endorelation.DownwardDirected (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
+  Lines.downwardDirected (Lines.undirected (κ := -1) Lines.oblique_comm Lines.oblique_reverse) LineJoins.oblique_far
+
+theorem upward_directed :
+    Endorelation.UpwardDirected (Odbas.Undirected.rel Odbas.Line.Oblique : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
+  LineJoins.upwardDirected (Lines.undirected (κ := -1) Lines.oblique_comm Lines.oblique_reverse) LineJoins.oblique_far
 
 end endorelation.plane_hyperbolic.oblique

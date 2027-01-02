@@ -1,4 +1,8 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
+import Odbas.Towers
 
 /-! ({∗}, ·) -/
 
@@ -51,5 +55,16 @@ theorem power_associative : PowerAssociative Odbas.Unit.op := by intros; grind
 theorem moufang : Moufang Odbas.Unit.op := by decide
 
 theorem centerless : Binary.Centerless Odbas.Unit.op := by decide
+
+theorem functionally_complete : Binary.FunctionallyComplete Odbas.Unit.op :=
+  fun _ f => by
+    have : f = fun x => x 0 := funext fun _ => rfl
+    rw [this]; exact .variable 0
+
+theorem simple : ¬ Binary.Simple Odbas.Unit.op :=
+  Towers.not_simple_one
+
+theorem rigid : Binary.Rigid Odbas.Unit.op :=
+  Symmetries.rigid_one
 
 end binary.unit.op

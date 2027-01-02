@@ -1,5 +1,8 @@
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Powers
+import Odbas.Radicable
+import Odbas.Repeats
 import Odbas.Tetration
 import Proofs.binary.nat.tetration
 
@@ -207,5 +210,49 @@ theorem well_defined :
 theorem right_unital :
     Partial.RightUnital (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
   p.rightUnital
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
+  Repeats.not_closed closed
+
+theorem torsion_free :
+    ¬ Partial.TorsionFree (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
+  Repeats.not_unital well_defined unital
+
+theorem diassociative :
+    ¬ Partial.Diassociative (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
+  Repeats.not_flexible flexible
+
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
+  Repeats.not_complete_of (z := 1) (b := 0) (fun _ h => p.from_one h) zero_ne_one
+
+theorem semisymmetric :
+    ¬ Partial.Semisymmetric (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property :
+    ¬ Partial.InverseProperty (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent :
+    ¬ Partial.Nilpotent (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable :
+    ¬ Partial.Solvable (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_solvable_of closed
+
+theorem simple :
+    ¬ Partial.Simple (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable :
+    ¬ Partial.Radicable (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
+  Radicable.Parts.not_tetration p
 
 end binary.real.tetration

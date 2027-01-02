@@ -1,8 +1,13 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Odbas.Analysis
 import Odbas.Flat
 import Odbas.NearMisses
+import Odbas.Orbits
+import Odbas.RealAsymptotes
+import Odbas.Slopes
+import Odbas.SumsProducts
 
 /-! (ℝ, e^{−1/…²}) -/
 
@@ -89,5 +94,47 @@ theorem smooth : Unary.Smooth Odbas.flat := Flat.smooth
 theorem analytic : ¬ Unary.Analytic Odbas.flat := fun h => not_analyticAt (h 0)
 
 theorem analytic_except : Unary.Except.Analytic Odbas.flat 0 := fun _ => analyticAt
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.flat :=
+  ⟨0, zero, fun y h => by
+    rcases lt_trichotomy y 0 with l | l | l
+    · have : flat y = y := h; linarith [nonneg y]
+    · exact l
+    · exact absurd h (lt_self l).ne⟩
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Odbas.flat :=
+  Orbits.rising (fun x => 0 < x) (fun x => -x) (a := 1) one_pos fun _ h =>
+    ⟨pos h.ne', neg_lt_neg (lt_self h)⟩
+
+theorem exponential : ¬ Unary.Exponential Odbas.flat :=
+  SumsProducts.not_exponential zero 1 (pos one_ne_zero).ne'
+
+theorem extensive : ¬ Unary.Extensive Odbas.flat :=
+  fun h => by have := h 1; linarith [Flat.lt_one 1]
+
+theorem superadditive : ¬ Unary.Superadditive Odbas.flat :=
+  fun h => by
+  have a := h 2 2
+  rw [show (2 : ℝ) + 2 = 4 by norm_num] at a
+  have l := Flat.lt_one 4
+  have b := Real.add_one_le_exp (-1 / 2 ^ 2 : ℝ)
+  rw [Flat.ne two_ne_zero] at a
+  norm_num at b a; linarith
+
+theorem bounded : Unary.Bounded Odbas.flat :=
+  ⟨0, 1, fun a => ⟨Flat.nonneg a, (Flat.lt_one a).le⟩⟩
+
+theorem lipschitz : Unary.Lipschitz Odbas.flat :=
+  Slopes.flat
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.flat :=
+  FarAway.continuous (Flat.smooth (n := 0)).continuous
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Odbas.flat :=
+  FarAway.total_o (FarAway.bounded_real (1) fun a x e => by
+  rw [← (show flat a = x from e), abs_of_nonneg (Flat.nonneg a)]; exact (Flat.lt_one a).le)
+
+theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic Odbas.flat :=
+  FarAway.horizontal FarAway.flat_settles
 
 end unary.real.flat

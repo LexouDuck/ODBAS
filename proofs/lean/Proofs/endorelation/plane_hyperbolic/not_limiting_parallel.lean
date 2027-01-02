@@ -1,4 +1,7 @@
+import Odbas.Between
 import Odbas.LineFacts
+import Odbas.LineJoins
+import Odbas.Moves
 
 /-! (ℒ(H²), ⫴̸) -/
 
@@ -83,5 +86,21 @@ theorem has_greatest :
 theorem set_like :
     Endorelation.SetLike (Odbas.Undirected.rel Odbas.Line.NotParallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (Odbas.Undirected.rel Odbas.Line.NotParallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
+  (Lines.undirected Lines.npar_comm Lines.npar_reverse).not_locallyFinite Lines.acutes Lines.acutes_apart Lines.acutes_npar
+
+theorem homogeneous :
+    Endorelation.Homogeneous (Odbas.Undirected.rel Odbas.Line.NotParallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
+  Moves.undirected fun _ _ _ _ h => by rw [Line.NotParallel, Line.Parallel, h, Line.NotParallel, Line.Parallel]
+
+theorem downward_directed :
+    Endorelation.DownwardDirected (Odbas.Undirected.rel Odbas.Line.NotParallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
+  Lines.downwardDirected (Lines.undirected (κ := -1) Lines.npar_comm Lines.npar_reverse) LineJoins.npar_far
+
+theorem upward_directed :
+    Endorelation.UpwardDirected (Odbas.Undirected.rel Odbas.Line.NotParallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
+  LineJoins.upwardDirected (Lines.undirected (κ := -1) Lines.npar_comm Lines.npar_reverse) LineJoins.npar_far
 
 end endorelation.plane_hyperbolic.not_limiting_parallel

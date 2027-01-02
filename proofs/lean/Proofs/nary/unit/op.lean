@@ -35,4 +35,18 @@ theorem idempotent : Nary.Idempotent (fun _ => () : List Unit → Unit) :=
 theorem anticommutative : Nary.Anticommutative (fun _ => () : List Unit → Unit) :=
   ⟨(), Lists.neutral folds, fun _ _ => rfl⟩
 
+theorem conservative : Nary.Conservative (fun _ => () : List Unit → Unit) :=
+  fun l h => match l with
+  | [] => absurd rfl h
+  | _ :: _ => .head _
+
+theorem conical : Nary.Conical (fun _ => () : List Unit → Unit) :=
+  Lists.conical folds fun _ _ _ => ⟨rfl, rfl⟩
+
+theorem malcev : Nary.Malcev (fun _ => () : List Unit → Unit) :=
+  fun _ _ => ⟨rfl, rfl⟩
+
+theorem near_unanimity : Nary.NearUnanimity (fun _ => () : List Unit → Unit) :=
+  fun _ _ _ _ _ => rfl
+
 end nary.unit.op

@@ -57,4 +57,16 @@ theorem anticommutative :
     ¬ Nary.Anticommutative (fun l => l.foldr (fun a b => ⟨a.1 * b.1, abs_le.mp ((abs_mul a.1 b.1).trans_le (mul_le_one₀ (abs_le.mpr a.2) (abs_nonneg _) (abs_le.mpr b.2)))⟩) ⟨1, by norm_num⟩ : List {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1}) :=
   Lists.not_anticommutative folds (a := ⟨0, by norm_num⟩) (b := ⟨0, by norm_num⟩) (fun h => by have := congrArg Subtype.val h; norm_num at this)
 
+theorem near_unanimity :
+    ¬ Nary.NearUnanimity (fun l => l.foldr (fun a b => ⟨a.1 * b.1, abs_le.mp ((abs_mul a.1 b.1).trans_le (mul_le_one₀ (abs_le.mpr a.2) (abs_nonneg _) (abs_le.mpr b.2)))⟩) ⟨1, by norm_num⟩ : List {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1}) :=
+  Lists.not_nearUnanimity folds (a := ⟨1, by norm_num⟩) (b := ⟨0, by norm_num⟩) (fun h => by have := congrArg Subtype.val h; norm_num at this)
+
+theorem malcev :
+    ¬ Nary.Malcev (fun l => l.foldr (fun a b => ⟨a.1 * b.1, abs_le.mp ((abs_mul a.1 b.1).trans_le (mul_le_one₀ (abs_le.mpr a.2) (abs_nonneg _) (abs_le.mpr b.2)))⟩) ⟨1, by norm_num⟩ : List {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1}) :=
+  Lists.not_malcev folds (a := ⟨0, by norm_num⟩) (b := ⟨1, by norm_num⟩) (fun h => by have := congrArg Subtype.val h; norm_num at this)
+
+theorem conical :
+    ¬ Nary.Conical (fun l => l.foldr (fun a b => ⟨a.1 * b.1, abs_le.mp ((abs_mul a.1 b.1).trans_le (mul_le_one₀ (abs_le.mpr a.2) (abs_nonneg _) (abs_le.mpr b.2)))⟩) ⟨1, by norm_num⟩ : List {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1}) :=
+  Lists.not_conical folds (a := ⟨-1, by norm_num⟩) (b := ⟨-1, by norm_num⟩) (Subtype.ext (by norm_num)) (fun h => by have := congrArg Subtype.val h; norm_num at this)
+
 end nary.interval_11.prod

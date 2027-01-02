@@ -1,5 +1,13 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.Bounds
+import Odbas.ComplexOrbits
 import Odbas.ExactRoots
 import Odbas.Gamma
+import Odbas.RationalSlopes
+import Odbas.Steepness
+import Odbas.SumsProducts
 
 /-! (ℚ, Γ) -/
 
@@ -145,5 +153,55 @@ theorem continuous :
     PartialUnary.Continuous (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
   ExactRoots.continuous_of_real (g := Real.Gamma) (fun _ _ h => h.2) fun a x h =>
   (Gamma.regular.at' (a : ℝ) (by rw [h.2]; exact_mod_cast h.1)).continuousAt
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
+  Orbits.gamma well_defined (Nat.cast : ℕ → ℚ) Nat.cast_injective fun n h =>
+    ⟨by exact_mod_cast (Nat.factorial_pos _).ne', by exact_mod_cast Orbits.gamma_up h⟩
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
+  SumsProducts.partial_exponential (a := 2) (b := 2) (x := 1) (y := 1) ⟨by norm_num, by simp [Gamma.two]⟩ ⟨by norm_num, by simp [Gamma.two]⟩ fun h => by
+    have h := h.2; push_cast at h; rw [show (2 + 2 : ℝ) = 4 by norm_num, Gamma.four] at h; norm_num at h
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined v1 one_ne_zero
+
+theorem extensive : ¬ PartialUnary.Extensive (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
+  fun h => absurd (h 2 1 ⟨one_ne_zero, by push_cast; exact Gamma.two⟩) (by norm_num)
+
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
+  fun h => by
+  have one : Real.Gamma ((1 : ℚ) : ℝ) = ((1 : ℚ) : ℝ) := by push_cast; exact Real.Gamma_one
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h 1 1 1 1 ⟨one_ne_zero, one⟩ ⟨one_ne_zero, one⟩
+  have two : Real.Gamma ((1 + 1 : ℚ) : ℝ) = 1 := by push_cast; rw [one_add_one_eq_two]; exact Gamma.two
+  rw [two] at k
+  have k : (1 : ℚ) = v := by exact_mod_cast k
+  linarith
+
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
+  Bounds.not_bounded_part fun n => by
+    have e : Real.Gamma (((⌈n⌉₊ + 2 : ℕ) : ℚ) : ℝ) = (((⌈n⌉₊ + 1).factorial : ℕ) : ℚ) := by
+      have := Real.Gamma_nat_eq_factorial (⌈n⌉₊ + 1); push_cast at this ⊢; rw [← this]; congr 1; ring
+    refine ⟨((⌈n⌉₊ + 2 : ℕ) : ℚ), ((⌈n⌉₊ + 1).factorial : ℕ), ?_, ?_⟩
+    · exact ⟨Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _), e⟩
+    · have : ((⌈n⌉₊ + 1 : ℕ) : ℚ) ≤ ((⌈n⌉₊ + 1).factorial : ℕ) := by exact_mod_cast Nat.self_le_factorial _
+      push_cast at this ⊢; linarith [Nat.le_ceil n]
+
+theorem concave : ¬ PartialUnary.Concave (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
+  fun h => by
+  obtain ⟨v, k, l⟩ := h 1 3 (1 / 2) 1 2 ⟨one_ne_zero, by push_cast; exact Real.Gamma_one⟩ ⟨two_ne_zero, by push_cast; exact Gamma.three⟩ ⟨by norm_num, by norm_num⟩
+  obtain ⟨_, k⟩ := k
+  rw [show ((1 / 2 * 1 + (1 - 1 / 2) * 3 : ℚ) : ℝ) = 2 by norm_num, Gamma.two] at k
+  have k : (1 : ℚ) = v := by exact_mod_cast k
+  linarith
+
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 1) ⟨one_ne_zero, by push_cast; exact Real.Gamma_one⟩ (b := 2) (y := 1) ⟨one_ne_zero, by push_cast; exact Gamma.two⟩ (by norm_num [Rat.dist_eq])
+
+theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
+  RationalSlopes.gamma
 
 end unary.rat.gamma

@@ -1,6 +1,12 @@
 import Mathlib.Algebra.Field.ZMod
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Division
 import Odbas.ExceptZero
+import Odbas.LeftRegular
+import Odbas.Radicable
+import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (𝔽ₚ, ÷) -/
 
@@ -239,5 +245,65 @@ theorem right_divisible_except :
     ∀ (p : ℕ) [Fact p.Prime], Partial.Except.RightDivisible (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) 0 :=
   fun _ _ => by
   rw [ExceptZero.div_eq_over]; exact ExceptZero.over_rightDivisible ExceptZero.ofField
+
+theorem left_involutory :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.LeftInvolutory (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun p _ => Repeats.not_closed (closed p)
+
+theorem left_involutory_where_defined :
+    ∀ (p : ℕ) [Fact p.Prime], Partial.WhereDefined.LeftInvolutory (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun p _ a b x v ⟨b0, e⟩ ⟨x0, i⟩ => by
+    subst e; rw [← i, div_div_cancel₀]
+    rintro rfl; exact x0 (zero_div b)
+
+theorem torsion_free :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.TorsionFree (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun p _ => Repeats.not_unital (well_defined p) (unital p)
+
+theorem diassociative :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Diassociative (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => flexible fun p _ => by
+    have := h p
+    exact Classical.not_not.mp fun u => Repeats.not_flexible u this
+
+theorem functionally_complete :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.FunctionallyComplete (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun p _ => Repeats.not_complete_of (z := 0) (b := 1) (fun _ h => absurd rfl h.1) one_ne_zero
+
+theorem semisymmetric :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.Semisymmetric (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun p _ => Partial.not_semisymmetric_of (closed p)
+
+theorem inverse_property :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.InverseProperty (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun p _ => Partial.not_inverseProperty_of (closed p)
+
+theorem nilpotent :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.Nilpotent (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun p _ => Partial.not_nilpotent_of (closed p)
+
+theorem solvable :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.Solvable (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun p _ => Partial.not_solvable_of (closed p)
+
+theorem simple :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.Simple (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun p _ => Partial.not_simple_of (closed p)
+
+theorem left_regular :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun p _ => LeftRegular.not_of_unital (well_defined p) (right_unital p) (idempotent p)
+
+theorem radicable :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun p _ => Radicable.Parts.not_square (a := 0) fun x ⟨b, e⟩ => b (by simpa using e)
+
+private instance : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
+
+theorem rigid :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Rigid (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => Symmetries.not_rigid_part (·⁻¹) inv_inv (fun a b v ⟨n, e⟩ => ⟨inv_ne_zero n, by rw [← e, inv_div_inv, inv_div]⟩) (a := (2 : ZMod 5)) (fun e => by
+    have e := congrArg (· * (2 : ZMod 5)) e
+    exact absurd ((inv_mul_cancel₀ (by decide : (2 : ZMod 5) ≠ 0)).symm.trans e) (by decide)) (h 5)
 
 end binary.fp.div

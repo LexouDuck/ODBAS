@@ -1,6 +1,10 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Powers
+import Odbas.Radicable
+import Odbas.Repeats
 
 /-! (ℂ, √) -/
 
@@ -207,5 +211,51 @@ theorem periodic :
 theorem power_associative :
     ¬ Partial.PowerAssociative (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop) :=
   Powers.not_powerAssociative r ⟨2, two_ne_zero, rfl, rfl⟩ ⟨2, two_ne_zero, rfl, rfl⟩
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop) :=
+  Repeats.not_closed closed
+
+theorem torsion_free :
+    ¬ Partial.TorsionFree (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop) :=
+  Repeats.not_unital well_defined unital
+
+theorem diassociative :
+    ¬ Partial.Diassociative (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop) :=
+  Repeats.not_flexible flexible
+
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop) :=
+  Repeats.not_complete_of (z := 0) (b := 1) (fun v ⟨n, n0, e, _⟩ => absurd (by exact_mod_cast e.symm) n0) one_ne_zero
+
+theorem semisymmetric :
+    ¬ Partial.Semisymmetric (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop) :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property :
+    ¬ Partial.InverseProperty (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop) :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent :
+    ¬ Partial.Nilpotent (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop) :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable :
+    ¬ Partial.Solvable (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop) :=
+  Partial.not_solvable_of closed
+
+theorem simple :
+    ¬ Partial.Simple (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop) :=
+  Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop) :=
+  Radicable.Parts.not_root (a := 2) fun x ⟨n, n0, e, h⟩ => ⟨n, by
+    have k : ((n : ℂ) ^ (n : ℂ)⁻¹) ^ n = n := Complex.cpow_nat_inv_pow _ n0
+    rw [e] at h; rw [h] at k; exact_mod_cast k⟩
 
 end binary.complex.root

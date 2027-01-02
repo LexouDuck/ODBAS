@@ -275,6 +275,12 @@ name = "Logical negation"
 description = "Turns true into false, and false into true. For a probability or a degree of truth a, it is 1 − a."
 wikipedia = "Negation"
 
+[unary.conflation]
+symbol = "∼…"
+name = "Conflation"
+description = "Takes what was not denied for true, and what was not asserted for false. It turns “both” into “neither” and “neither” into “both”, and leaves true and false as they are."
+wikipedia = "Four-valued logic"
+
 [unary.cycle]
 symbol = "↻"
 name = "Cyclic negation"
@@ -354,7 +360,7 @@ wikipedia = "Chebyshev polynomials"
 [unary.cube]
 symbol = "…³"
 name = "Cube"
-description = "A number times itself, and once more: the volume of a cube whose side is that number."
+description = "A number times itself times itself: the volume of a cube whose side is that number."
 wikipedia = "Cube (algebra)"
 
 [unary.fourth-power]
@@ -366,7 +372,7 @@ wikipedia = "Fourth power"
 [unary.sqrt]
 symbol = "²√…"
 name = "Square root"
-description = "The non-negative number whose square is the given one. Negative numbers have no square root among the real numbers, but they do in ℂ."
+description = "The non-negative number whose square is the given one. Negative numbers have no square root in ℝ, but they do in ℂ."
 wikipedia = "Square root"
 
 [unary.cbrt]
@@ -826,7 +832,14 @@ wikipedia = "Many-valued logic"
 [binary.consensus]
 symbol = "⊗"
 name = "Consensus"
-description = "What a and b agree on: their value if it is the same, and unknown if not."
+description = "What a and b agree on: their value if it is the same, and unknown if not. Of two things that one was told, it only keeps what both say."
+wikipedia = "Four-valued logic"
+
+[binary.gullibility]
+symbol = "⊕"
+name = "Gullibility"
+aliases = ["Accept-all"]
+description = "All that one is told by a or by b, as if both could be trusted: when they contradict each other, the result is both true and false."
 wikipedia = "Four-valued logic"
 
 [binary.nimp]
@@ -987,13 +1000,13 @@ wikipedia = "Relational algebra"
 [binary.add]
 symbol = "+"
 name = "Addition"
-description = "What two quantities make when they are put together."
+description = "Elementary arithmetic operation which gives a sum of two numbers."
 wikipedia = "Addition"
 
 [binary.sub]
 symbol = "−"
 name = "Subtraction"
-description = "What must be added to b to get a: it undoes addition."
+description = "Elementary arithmetic operation which gives the difference of two numbers. It is the inverse of addition: what must be added to b to get a."
 wikipedia = "Subtraction"
 
 [binary.carry]
@@ -1012,13 +1025,13 @@ wikipedia = "Velocity-addition formula"
 [binary.mul]
 symbol = "×"
 name = "Multiplication"
-description = "On whole numbers, repeated addition: 3 × 4 = 4 + 4 + 4."
+description = "Elementary arithmetic operation which gives a product of two numbers. On whole numbers, it is repeated addition: 3 × 4 = 4 + 4 + 4."
 wikipedia = "Multiplication"
 
 [binary.div]
 symbol = "÷"
 name = "Division"
-description = "What must be multiplied by b to get a: it undoes multiplication. There is no division by 0."
+description = "Elementary arithmetic operation which gives the ratio of two numbers. It is the inverse of multiplication: what must be multiplied by b to get a. Division by 0 is undefined."
 wikipedia = "Division (mathematics)"
 
 [binary.right-div]
@@ -1036,14 +1049,14 @@ wikipedia = "Quasigroup"
 [binary.pow]
 symbol = "^"
 name = "Exponentiation"
-description = "On whole numbers, repeated multiplication: 2 ^ 3 = 2 × 2 × 2. Contrary to + and ×, the two numbers do not play the same role: 2 ^ 3 is not 3 ^ 2."
+description = "On whole numbers, repeated multiplication: 2 ^ 3 = 2 × 2 × 2. Contrary to + and ×, it is not commutative: 2 ^ 3 ≠ 3 ^ 2."
 wikipedia = "Exponentiation"
 
 [binary.tetration]
 symbol = "↑↑"
 name = "Tetration"
 aliases = ["Hyper-4", "Power tower"]
-description = "Repeated exponentiation, as ^ is repeated ×: 2 ↑↑ 4 = 2 ^ (2 ^ (2 ^ 2)) = 65536. One starts from the right, as from the left it would only be 2 ^ (2 × 2 × 2)."
+description = "On whole numbers, repeated exponentiation: 2 ↑↑ 4 = 2 ^ (2 ^ (2 ^ 2)) = 65536. One starts from the right, as from the left it would only be 2 ^ (2 × 2 × 2)."
 wikipedia = "Tetration"
 
 [binary.root]
@@ -1216,3 +1229,79 @@ symbol = "∏"
 name = "Product"
 description = "All of them multiplied together. For an empty list, it is 1."
 wikipedia = "Product (mathematics)"
+
+[nary.max]
+symbol = "max"
+name = "Maximum"
+description = "The greatest element of a list. There is none for an empty list."
+wikipedia = "Maximum and minimum"
+
+[nary.min]
+symbol = "min"
+name = "Minimum"
+description = "The least element of a list. There is none for an empty list."
+wikipedia = "Maximum and minimum"
+
+[nary.gcd]
+symbol = "gcd"
+name = "Greatest common divisor"
+description = "The greatest number that divides all the numbers of a list. Every number divides 0, so 0 changes nothing, and it is the result for an empty list."
+wikipedia = "Greatest common divisor"
+
+[nary.lcm]
+symbol = "lcm"
+name = "Least common multiple"
+description = "The least number that is a multiple of all the numbers of a list. It is 1 for an empty list."
+wikipedia = "Least common multiple"
+
+[nary.xor]
+symbol = "⊻"
+name = "Parity"
+description = "Exclusive OR of any number of truth values: true when an odd number of them are true. It does not say that exactly one of them is true: with three of them, it is also true when all three are."
+wikipedia = "Parity function"
+aliases = ["n-ary XOR", "Odd parity"]
+
+[nary.bit-xor]
+symbol = "⨁"
+name = "Bitwise parity"
+description = "Exclusive OR of any number of numbers, bit by bit: a bit of the result is 1 when an odd number of them have a 1 there. It is the sum of the piles in the game of Nim."
+wikipedia = "Nim"
+aliases = ["Nim-sum", "n-ary bitwise XOR"]
+
+[nary.concat]
+symbol = "concat"
+name = "Concatenation"
+description = "All the lists of a list, one after the other. For an empty list, it is the empty list."
+wikipedia = "Concatenation"
+aliases = ["Flatten", "Join"]
+
+[nary.mean]
+symbol = "mean"
+name = "Arithmetic mean"
+description = "The sum of the numbers, divided by how many there are. There is none for an empty list. It is not associative: the mean of the means of two parts is not the mean of the whole, unless the parts are as long as each other."
+wikipedia = "Arithmetic mean"
+aliases = ["Average"]
+
+[nary.mean-geometric]
+symbol = "mean_G"
+name = "Geometric mean"
+description = "The n-th root of the product of n numbers. Its logarithm is the arithmetic mean of their logarithms."
+wikipedia = "Geometric mean"
+
+[nary.mean-harmonic]
+symbol = "mean_H"
+name = "Harmonic mean"
+description = "How many numbers there are, divided by the sum of their inverses. Its inverse is the arithmetic mean of their inverses."
+wikipedia = "Harmonic mean"
+
+[nary.median]
+symbol = "median"
+name = "Median"
+description = "The number in the middle, once they are sorted. When there is an even number of them, two are in the middle, and the median is halfway between these two. One number that is very far from the others changes the mean, but not the median."
+wikipedia = "Median"
+
+[nary.alternating-sum]
+symbol = "∑±"
+name = "Alternating sum"
+description = "The first number minus the second, plus the third, minus the fourth, and so on. For an empty list, it is 0."
+wikipedia = "Alternating series"

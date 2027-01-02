@@ -1,6 +1,8 @@
 import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.Algebra.Order.Field.Basic
+import Odbas.Between
 import Odbas.Relations
+import Odbas.Sizes
 
 /-! (ℝ, ≠) -/
 
@@ -120,5 +122,8 @@ theorem subsets_have_least : ¬ Endorelation.SubsetsHaveLeast ((· ≠ ·) : ℝ
   Relations.Ne.not_subsets_have_least
 
 theorem set_like : Endorelation.SetLike ((· ≠ ·) : ℝ → ℝ → Prop) := Endorelation.setLike _
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≠ ·) : ℝ → ℝ → Prop) :=
+  Between.ne
 
 end endorelation.real.ne

@@ -28,6 +28,7 @@ The Lean proofs use [Mathlib](https://github.com/leanprover-community/mathlib4).
 - `data/operations.toml`: addition, divides…
 - `data/properties.toml`: associative, group… and their definitions
 - `data/algebras.toml`: what each (structure, operation) is called in Lean, Rocq, Agda
+- `data/groups.toml`: the order of the structures and operations, and the groups they are shown in
 - `data/see_also.toml`: groups of similar structures, operations and properties
 - `data/rules.toml`: implications between properties, each proved in Lean
 - `data/remarks.toml`: short remarks beside a proved fact, such as the element that it is about
@@ -56,7 +57,7 @@ A property that fails can still nearly hold, and a proof can say so. It comes in
 
 The definitions are in `proofs/lean/Odbas/NearMisses.lean`. On a small set, one exception is a large part of it, so there `_except` is refused. Properties that are made of others follow by themselves: (ℚ, ×) is a group, except for 0.
 
-When a property says that there is exactly one element of some sort, as “unital” does with `∃!(e ∈ S), …`, that element is shown beside it: 0 for (ℤ, +). Nobody has to write it down, as `make proofs` reads it in the proof. Where the proof hides it, `make db` asks for it, and `data/remarks.toml` can say what it is.
+When a property says that there is exactly one element of some sort, as “unital” does with `∃!(e ∈ S), …`, that element is shown beside it: 0 for (ℤ, +). Nobody has to write it down, as `make proofs` reads it in the proof. The same goes for a property with a plain `∃`, when no other element would do: the least element of an order that is antisymmetric, or the inverse of an element in a group. `only_when`, in `data/properties.toml`, says when that is so, and each of these claims has its proof in `proofs/lean/Proofs/rules/`. Where the proof hides the element, `make db` asks for it, and `data/remarks.toml` can say what it is.
 
 Some operations are not defined everywhere: 1 ÷ 0, or 2 − 3 in ℕ. They are not “closed”. Two sides of an equation count as equal when both are defined and are the same, or when neither is defined. So − is not commutative on ℕ: 3 − 2 is 1, but 2 − 3 is nothing. An element that is said to exist, such as a neutral one, has to be defined with all the others. The properties that hold in this sense are shown as ○. To avoid all this, use a set where the operation is total: division on ℝ* rather than ℝ.
 
@@ -77,15 +78,18 @@ The statement decides whether the property holds or fails; there is nothing else
 
 Theorems about structures from Mathlib write `Binary.Commutative` in full, since Mathlib has a `Commutative` of its own. For a structure with parameters, such as 𝔽ₚ, or an operation with parameters, such as σ_φ, a proof is about all their values: see `proofs/lean/Proofs/binary/fp/add.lean`. Most of these take one line, using the lemmas of `proofs/lean/Odbas/Generic.lean`.
 
-For a new algebra, first say which Lean expression it is in `data/algebras.toml`, then let the scaffolder write what it can prove by itself:
+For a new algebra, first say which expression it is in Lean, Rocq or Agda in `data/algebras.toml`, then let the scaffolder write what it can prove by itself:
 
 ```
 tools/scaffold.py --write binary/nat/max
+tools/scaffold.py --write --language agda binary/nat/mul
 ```
+
+Without `--language`, it writes a file for each language that the algebra has an expression in. Agda tries the proofs one at a time, which can take a minute or two.
 
 The site shows this expression, along with the definitions that it leads to: ours, or those of Lean and Mathlib. `make proofs` finds them.
 
-Rocq and Agda work the same way (`proofs/rocq/binary/nat/add.v`, `proofs/agda/binary/nat/add.agda`). Their property definitions, `Binary.v` and `Binary.agda`, only cover a few properties so far.
+Rocq and Agda work the same way (`proofs/rocq/binary/nat/add.v`, `proofs/agda/binary/nat/add.agda`). Their property definitions, `Binary.v` and `Binary.agda`, cover most of the properties of binary operations, and none of the other kinds so far. `Decide.v` and `Decide.agda` settle any statement about all booleans by trying them.
 
 Proofs on paper go in `/proofs/math/`, for example `/proofs/math/binary/bool/and.md`, one `## property: holds` (or `fails`) section each.
 

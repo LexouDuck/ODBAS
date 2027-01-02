@@ -1,8 +1,16 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Analysis
+import Odbas.ComplexAsymptotes
+import Odbas.ComplexOrbits
+import Odbas.ComplexSlopes
+import Odbas.FarAway
+import Odbas.FixedPoints
+import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.real.cosh
 
@@ -87,5 +95,37 @@ theorem periodic : Unary.Periodic Complex.cosh :=
 
 theorem analytic : Unary.Analytic Complex.cosh :=
   fun _ => (Complex.contDiff_cosh (n := ⊤)).contDiffAt.analyticAt
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Complex.cosh :=
+  fixed.elim fun z h => FixedPoints.conj (f := fun a b => Complex.cosh a = b) h (fun i => by
+    obtain ⟨r, rfl⟩ : ∃ r : ℝ, z = r := ⟨z.re, Complex.ext rfl (by simpa using i)⟩
+    have h : Real.cosh r = r := by exact_mod_cast h
+    exact (Hyperbolic.self_lt_cosh r).ne' h) (by
+    have := congrArg (starRingEnd ℂ) h; rwa [← Complex.cosh_conj] at this)
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Complex.cosh :=
+  Orbits.of_real (fun r => (Complex.ofReal_cosh r).symm) Orbits.real_cosh
+
+theorem exponential : ¬ Unary.Exponential Complex.cosh :=
+  fun h => by
+    have := h (1 : ℝ) (-1 : ℝ)
+    rw [← Complex.ofReal_add, ← Complex.ofReal_cosh, ← Complex.ofReal_cosh, ← Complex.ofReal_cosh, ← Complex.ofReal_mul, Complex.ofReal_inj,
+      add_neg_cancel, Real.cosh_zero, Real.cosh_neg] at this
+    nlinarith [Real.one_lt_cosh.mpr (one_ne_zero (α := ℝ))]
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Complex.cosh :=
+  ComplexSlopes.cosh
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Complex.cosh :=
+  FarAway.continuous Complex.continuous_cosh
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Complex.cosh :=
+  FarAway.total_h (FarAway.periodic_complex (p := 2 * Real.pi * Complex.I) Complex.two_pi_I_ne_zero (fun a x => by simp only [PartialUnary.graph, FarAway.cosh_turn])
+    (Complex.cosh_zero)
+    (FarAway.cosh_one) (by norm_num))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Complex.cosh :=
+  FarAway.total_o (FarAway.periodic_complex_slant (p := 2 * Real.pi * Complex.I) Complex.two_pi_I_ne_zero (fun a x => by simp only [PartialUnary.graph, FarAway.cosh_turn])
+    (Complex.cosh_zero))
 
 end unary.complex.cosh

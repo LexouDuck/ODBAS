@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Linarith
 import Odbas.NearMisses
 import Odbas.OpenInterval
 
@@ -40,5 +41,10 @@ theorem injective : Unary.Injective Odbas.OpenInterval.neg := fun a b n h => n <
   rw [← inv a, ← inv b, h]
 
 theorem surjective : Unary.Surjective Odbas.OpenInterval.neg := fun a => ⟨neg a, inv a⟩
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.OpenInterval.neg :=
+  ⟨OpenInterval.zero, Subtype.ext neg_zero, fun y h => by
+    have h : -y.1 = y.1 := congrArg Subtype.val h
+    exact Subtype.ext (by show y.1 = 0; linarith)⟩
 
 end unary.interval_11_open.neg

@@ -1,6 +1,15 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.ComplexAsymptotes
+import Odbas.ComplexOrbits
+import Odbas.ComplexSlopes
+import Odbas.FarAway
+import Odbas.FixedPoints
+import Odbas.SumsProducts
+import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.real.sinh
 
@@ -58,5 +67,29 @@ theorem periodic : Unary.Periodic Complex.sinh :=
 
 theorem analytic : Unary.Analytic Complex.sinh :=
   fun _ => (Complex.contDiff_sinh (n := ⊤)).contDiffAt.analyticAt
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Complex.sinh :=
+  FixedPoints.sinh_second.elim fun z ⟨n, h⟩ => Twice.two 0 z Complex.sinh_zero h n.symm
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Complex.sinh :=
+  Orbits.of_real (fun r => (Complex.ofReal_sinh r).symm) Orbits.real_sinh
+
+theorem exponential : ¬ Unary.Exponential Complex.sinh :=
+  SumsProducts.not_exponential Complex.sinh_zero 1 (by rw [← Complex.ofReal_one, ← Complex.ofReal_sinh]; exact_mod_cast (Real.sinh_pos_iff.mpr one_pos).ne')
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Complex.sinh :=
+  ComplexSlopes.sinh
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Complex.sinh :=
+  FarAway.continuous Complex.continuous_sinh
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Complex.sinh :=
+  FarAway.total_h (FarAway.periodic_complex (p := 2 * Real.pi * Complex.I) Complex.two_pi_I_ne_zero (fun a x => by simp only [PartialUnary.graph, FarAway.sinh_turn])
+    (Complex.sinh_zero)
+    (FarAway.sinh_one) Complex.I_ne_zero.symm)
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Complex.sinh :=
+  FarAway.total_o (FarAway.periodic_complex_slant (p := 2 * Real.pi * Complex.I) Complex.two_pi_I_ne_zero (fun a x => by simp only [PartialUnary.graph, FarAway.sinh_turn])
+    (Complex.sinh_zero))
 
 end unary.complex.sinh

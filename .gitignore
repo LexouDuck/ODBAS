@@ -8,7 +8,8 @@ __pycache__/
 *.vo
 *.vok
 *.vos
+.lia.cache
+.nia.cache
 *.glob
 .*.aux
-.lia.cache
 *.agdai

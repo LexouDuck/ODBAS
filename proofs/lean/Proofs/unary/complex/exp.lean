@@ -1,8 +1,16 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.ComplexAsymptotes
+import Odbas.ComplexOrbits
+import Odbas.ComplexSlopes
+import Odbas.FarAway
+import Odbas.FixedPoints
 import Odbas.Functions
 import Odbas.NearMisses
+import Odbas.Twice
 import Proofs.unary.complex.ln
 
 /-! (ℂ, exp) -/
@@ -81,5 +89,34 @@ theorem multiplicative : ¬ Odbas.Unary.Multiplicative Complex.exp := fun h => b
   have := h 1 0; rw [mul_zero, Complex.exp_zero, mul_one] at this; exact e_ne this.symm
 
 theorem analytic : Odbas.Unary.Analytic Complex.exp := fun _ => analyticAt_cexp
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Complex.exp :=
+  by
+  obtain ⟨z, i, h, _⟩ := FixedPoints.log (c := 1) (by norm_num) (by norm_num)
+  simp only [ComplexLogarithms.L, Complex.ofReal_one, div_one] at h
+  have e : Complex.exp z = z := by conv_lhs => rw [← h.2, Complex.exp_log h.1]
+  exact FixedPoints.conj (f := fun a b => Complex.exp a = b) e i (by
+    have := congrArg (starRingEnd ℂ) e; rwa [← Complex.exp_conj] at this)
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Complex.exp :=
+  Orbits.of_real (fun r => (Complex.ofReal_exp r).symm) Orbits.real_exp
+
+theorem exponential : Unary.Exponential Complex.exp :=
+  Complex.exp_add
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Complex.exp :=
+  ComplexSlopes.exp
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Complex.exp :=
+  FarAway.continuous Complex.continuous_exp
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Complex.exp :=
+  FarAway.total_h (FarAway.periodic_complex (p := 2 * Real.pi * Complex.I) Complex.two_pi_I_ne_zero (fun a x => by simp only [PartialUnary.graph, FarAway.exp_turn])
+    (Complex.exp_zero)
+    (Complex.exp_pi_mul_I) (by norm_num))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Complex.exp :=
+  FarAway.total_o (FarAway.periodic_complex_slant (p := 2 * Real.pi * Complex.I) Complex.two_pi_I_ne_zero (fun a x => by simp only [PartialUnary.graph, FarAway.exp_turn])
+    (Complex.exp_zero))
 
 end unary.complex.exp

@@ -11,5 +11,6 @@ import Odbas.Klein
 import Odbas.Diamond
 import Odbas.Pentagon
 import Odbas.Kleene
+import Odbas.Belnap
 import Odbas.Ternary
 import Odbas.NearMisses

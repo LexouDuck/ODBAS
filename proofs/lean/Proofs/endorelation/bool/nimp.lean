@@ -1,4 +1,5 @@
 import Odbas
+import Odbas.RelationMoves
 
 /-! (𝔹, ⤃) -/
 
@@ -15,7 +16,7 @@ theorem coreflexive : ¬ Coreflexive (Odbas.rel Odbas.Bool.nimp) := by decide
 theorem anti_coreflexive : AntiCoreflexive (Odbas.rel Odbas.Bool.nimp) := by decide
 theorem left_quasi_reflexive : ¬ LeftQuasiReflexive (Odbas.rel Odbas.Bool.nimp) := by decide
 theorem right_quasi_reflexive : ¬ RightQuasiReflexive (Odbas.rel Odbas.Bool.nimp) := by decide
-theorem symmetric : ¬ Symmetric (Odbas.rel Odbas.Bool.nimp) := by decide
+theorem symmetric : ¬ Endorelation.Symmetric (Odbas.rel Odbas.Bool.nimp) := by decide
 theorem asymmetric : Asymmetric (Odbas.rel Odbas.Bool.nimp) := by decide
 theorem anti_symmetric : AntiSymmetric (Odbas.rel Odbas.Bool.nimp) := by decide
 theorem anti_asymmetric : AntiAsymmetric (Odbas.rel Odbas.Bool.nimp) := by decide
@@ -48,5 +49,11 @@ theorem well_founded : Endorelation.WellFounded (Odbas.rel Odbas.Bool.nimp) := b
 theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Bool.nimp) := Endorelation.setLike _
 
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair, subsets-have-least
+
+theorem conversely_well_founded : Endorelation.ConverselyWellFounded (Odbas.rel Odbas.Bool.nimp) :=
+  RelationMoves.ends (by decide) (by decide)
+
+theorem circular : Endorelation.Circular (Odbas.rel Odbas.Bool.nimp) :=
+  by decide
 
 end endorelation.bool.nimp

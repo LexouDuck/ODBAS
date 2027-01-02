@@ -1,7 +1,17 @@
 import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Analysis
+import Odbas.ComplexOrbits
+import Odbas.FixedPoints
+import Odbas.RealAsymptotes
 import Odbas.Reals
+import Odbas.Slopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℝ, arccot) -/
 
@@ -92,5 +102,49 @@ theorem convex : ¬ Unary.Convex Odbas.Reals.arccot := fun h => by
   linarith [lt_pi (-3), Real.pi_pos]
 
 theorem analytic : Unary.Analytic Odbas.Reals.arccot := fun _ => smooth'.contDiffAt.analyticAt
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.Reals.arccot :=
+  FixedPoints.once (FixedPoints.arccot_strictAnti.strictAntiOn Set.univ) (fun _ h => ⟨trivial, h⟩) has_fixed_point
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Odbas.Reals.arccot :=
+  Orbits.real_arccot
+
+theorem exponential : ¬ Unary.Exponential Odbas.Reals.arccot :=
+  SumsProducts.not_exponential_zero fun h => by
+    have : Odbas.Reals.arccot 0 = Real.pi / 2 := by rw [Odbas.Reals.arccot, Real.arctan_zero, sub_zero]
+    rw [this] at h; nlinarith [Real.pi_gt_three]
+
+theorem extensive : ¬ Unary.Extensive Odbas.Reals.arccot :=
+  fun h => by
+  have := h 4
+  have b := Real.arctan_pos.mpr (show (0 : ℝ) < 4 by norm_num)
+  have : (4 : ℝ) ≤ Real.pi / 2 - Real.arctan 4 := this
+  linarith [Real.pi_lt_four]
+
+theorem bounded : Unary.Bounded Odbas.Reals.arccot :=
+  ⟨0, Real.pi, fun a => by
+  show 0 ≤ Real.pi / 2 - Real.arctan a ∧ Real.pi / 2 - Real.arctan a ≤ Real.pi
+  constructor <;> linarith [Real.neg_pi_div_two_lt_arctan a, Real.arctan_lt_pi_div_two a]⟩
+
+theorem isometry : ¬ Unary.Isometry Odbas.Reals.arccot :=
+  Steepness.not_isometry (-4) 4 (by
+    have a := Real.arctan_lt_pi_div_two 4; have b := Real.neg_pi_div_two_lt_arctan 4; have p := Real.pi_lt_four
+    intro h
+    have h : |Real.pi / 2 - Real.arctan (-4) - (Real.pi / 2 - Real.arctan 4)| = 8 := h.trans (by norm_num [Real.dist_eq])
+    have := abs_le.mpr (show -Real.pi ≤ Real.pi / 2 - Real.arctan (-4) - (Real.pi / 2 - Real.arctan 4) ∧ Real.pi / 2 - Real.arctan (-4) - (Real.pi / 2 - Real.arctan 4) ≤ Real.pi by rw [Real.arctan_neg]; constructor <;> linarith)
+    linarith)
+
+theorem lipschitz : Unary.Lipschitz Odbas.Reals.arccot :=
+  Slopes.arccot
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.Reals.arccot :=
+  FarAway.continuous (continuous_const.sub Real.continuous_arctan)
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Odbas.Reals.arccot :=
+  FarAway.total_o (FarAway.bounded_real (Real.pi) fun a x e => by
+  rw [← (show Real.pi / 2 - Real.arctan a = x from e)]; exact abs_le.mpr ⟨by linarith [Real.arctan_lt_pi_div_two a, Real.pi_pos], by linarith [Real.neg_pi_div_two_lt_arctan a, Real.pi_pos]⟩)
+
+theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic Odbas.Reals.arccot :=
+  FarAway.horizontal (tendsto_const_nhds.sub (Real.tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds))
 
 end unary.real.arccot

@@ -1,6 +1,10 @@
 import Mathlib.Algebra.Field.ZMod
+import Mathlib.GroupTheory.SpecificGroups.Cyclic
+import Mathlib.Tactic.NormNum
 import Odbas.Finite
 import Odbas.Generic
+import Odbas.Radicable
+import Odbas.Towers
 
 /-! (𝔽ₚ, +) -/
 
@@ -49,5 +53,15 @@ theorem left_autodistributive :
   Generic.add_not_leftAutodistributive one_ne_zero
 
 theorem periodic : Binary.Periodic ((· + ·) : ZMod p → ZMod p → ZMod p) := Finite.add_periodic
+
+theorem simple : ∀ (p : ℕ) [Fact p.Prime], Binary.Simple ((· + ·) : ZMod p → ZMod p → ZMod p) :=
+  fun p _ =>
+  have : IsSimpleGroup (Multiplicative (ZMod p)) := isSimpleGroup_of_prime_card (p := p) (by simp)
+  Towers.simple (G := Multiplicative (ZMod p))
+
+theorem radicable :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Binary.Radicable ((· + ·) : ZMod p → ZMod p → ZMod p) :=
+  fun p _ => Radicable.not_add (p - 1) (a := 1) fun x h => by
+    rw [Nat.sub_add_cancel (Fact.out (p := p.Prime)).one_le, nsmul_eq_mul, CharP.cast_eq_zero, zero_mul] at h; exact zero_ne_one h
 
 end binary.fp.add

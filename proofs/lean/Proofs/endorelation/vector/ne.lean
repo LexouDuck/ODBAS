@@ -1,4 +1,5 @@
 import Mathlib.Basic.Real.Basic
+import Odbas.Between
 import Odbas.Relations
 import Odbas.Sizes
 
@@ -174,5 +175,9 @@ theorem set_like :
 theorem many_to_many :
     ∀ (n : ℕ) [NeZero n], Endorelation.ManyToMany ((· ≠ ·) : (Fin n → ℝ) → (Fin n → ℝ) → Prop) :=
   fun n _ => Relations.Ne.many_to_many
+
+theorem locally_finite :
+    ∀ (n : ℕ) [NeZero n], ¬ Endorelation.LocallyFinite ((· ≠ ·) : (Fin n → ℝ) → (Fin n → ℝ) → Prop) :=
+  fun n _ => Between.ne
 
 end endorelation.vector.ne

@@ -1,4 +1,8 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Radicable
+import Odbas.Symmetries
 
 /-! (K₃, ⇒) -/
 
@@ -57,5 +61,26 @@ theorem power_associative : ¬ Binary.PowerAssociative Odbas.Kleene.imp :=
   fun h => absurd (h .F 0 1) (by decide)
 
 -- Not proved here, though the rules may settle it: periodic, power-associative
+
+theorem left_regular : ¬ Binary.LeftRegular Odbas.Kleene.imp :=
+  by decide
+
+theorem radicable : ¬ Binary.Radicable Odbas.Kleene.imp :=
+  fun h => absurd (h .F 1) (by decide)
+
+/-- What the three elements become. -/
+private def moved (x y z : Kleene) : Kleene → Kleene
+  | .T => x
+  | .U => y
+  | .F => z
+
+theorem rigid : Binary.Rigid Odbas.Kleene.imp :=
+  fun f _ b _ h => by
+  have key : ∀ x y z : Kleene, (∀ a b, moved x y z a = moved x y z b → a = b) →
+      (∀ a b, moved x y z (Odbas.Kleene.imp a b) = Odbas.Kleene.imp (moved x y z a) (moved x y z b)) → ∀ a, moved x y z a = a := by decide
+  have e : f = moved (f .T) (f .U) (f .F) := funext fun a => by cases a <;> rfl
+  have k := key (f .T) (f .U) (f .F)
+  rw [← e] at k
+  exact k (fun x y l => by rw [← b x, l, b]) h
 
 end binary.kleene.imp

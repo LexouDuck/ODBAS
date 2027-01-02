@@ -4,7 +4,15 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.ComplexDeriv
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Odbas.ComplexAsymptotes
+import Odbas.ComplexOrbits
+import Odbas.ComplexSlopes
 import Odbas.Domains
+import Odbas.FarAway
+import Odbas.FixedPoints
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℂ, tan) -/
 
@@ -124,5 +132,52 @@ theorem smooth :
 theorem analytic :
     PartialUnary.Analytic (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
   regular.analytic
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  FixedPoints.tan_second.elim fun x ⟨n, h, e⟩ => Twice.two 0 (x : ℂ) zero
+    ⟨by exact_mod_cast h, by rw [← Complex.ofReal_tan, e]⟩ (by exact_mod_cast n.symm)
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  Orbits.tan_orbit.elim fun x ⟨h, inj⟩ => Orbits.partial well_defined (fun n => (x n : ℂ))
+    (fun n => ⟨by exact_mod_cast (h n).1, by rw [← Complex.ofReal_tan, (h n).2]⟩) fun _ _ e => inj (Complex.ofReal_injective e)
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_exponential_zero well_defined zero one one_ne_zero
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_logarithmic_one (x := (Real.tan 1 : ℝ)) well_defined ⟨by rw [← Complex.ofReal_one, ← Complex.ofReal_cos]; exact_mod_cast Real.cos_one_pos.ne', by rw [Complex.ofReal_tan, Complex.ofReal_one]⟩
+    (by exact_mod_cast (Real.tan_pos_of_pos_of_lt_pi_div_two one_pos (by linarith [Real.pi_gt_three])).ne')
+
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  Steepness.not_isometry_part (a := Real.pi) (b := 0) (x := 0) (y := 0) ⟨by rw [Complex.cos_pi]; norm_num, by rw [Complex.tan, Complex.sin_pi, zero_div]⟩ ⟨by rw [Complex.cos_zero]; exact one_ne_zero, Complex.tan_zero⟩
+  (by rw [dist_self]; exact (dist_pos.mpr (by exact_mod_cast Real.pi_pos.ne')).ne)
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  ComplexSlopes.tan
+
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  FarAway.periodic_complex (p := Real.pi) FarAway.one_pi (fun a x => by simp only [Complex.cos_add_pi, Complex.tan_add_pi, ne_eq, neg_eq_zero])
+    (⟨by rw [Complex.cos_zero]; norm_num, Complex.tan_zero⟩)
+    (FarAway.quarter) (by norm_num)
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  FarAway.periodic_complex_slant (p := Real.pi) FarAway.one_pi (fun a x => by simp only [Complex.cos_add_pi, Complex.tan_add_pi, ne_eq, neg_eq_zero])
+    (⟨by rw [Complex.cos_zero]; norm_num, Complex.tan_zero⟩)
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  FarAway.pole (Real.pi / 2) FarAway.tan_near FarAway.tan_up
 
 end unary.complex.tan

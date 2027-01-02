@@ -1,7 +1,14 @@
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.LeftRegular
 import Odbas.NearMisses
+import Odbas.Radicable
 import Odbas.RealRemainders
+import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (ℝ, rem) -/
 
@@ -208,5 +215,61 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
   Remainders.not_rightDivisible Remainders.rem_small
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
+  Repeats.not_closed closed
+
+theorem torsion_free :
+    ¬ Partial.TorsionFree (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
+  Repeats.not_unital well_defined unital
+
+theorem diassociative :
+    ¬ Partial.Diassociative (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
+  Repeats.not_flexible flexible
+
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
+  Repeats.not_complete_of (z := 0) (b := 1) (fun v h => absurd ((abs_nonneg v).trans_lt h.2.1) (by simp)) one_ne_zero
+
+theorem semisymmetric :
+    ¬ Partial.Semisymmetric (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property :
+    ¬ Partial.InverseProperty (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent :
+    ¬ Partial.Nilpotent (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable :
+    ¬ Partial.Solvable (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_solvable_of closed
+
+theorem simple :
+    ¬ Partial.Simple (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
+  LeftRegular.not_of well_defined (a := 1) (b := 2) (v := 1) (by norm_num) (by norm_num)
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
+  Radicable.Parts.not_square (a := 1) fun x ⟨h, l, q, e⟩ => by
+    -- 1 = (1 − q) x, and x is more than 1
+    have k : ((1 - q : ℤ) : ℝ) * x = 1 := by push_cast; linarith
+    have l : 1 < |x| := by simpa using l
+    have m : |((1 - q : ℤ) : ℝ)| * |x| = 1 := by rw [← abs_mul, k, abs_one]
+    rcases eq_or_ne (1 - q) 0 with z | z
+    · rw [z] at k; norm_num at k
+    · have : (1 : ℝ) ≤ |((1 - q : ℤ) : ℝ)| := by exact_mod_cast Int.one_le_abs z
+      nlinarith
+
+theorem rigid :
+    ¬ Partial.Rigid (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℝ → ℝ → ℝ → Prop) :=
+  Symmetries.not_rigid_part (-·) neg_neg (fun a b v ⟨p, l, q, e⟩ => ⟨by rwa [neg_mul_neg], by rwa [abs_neg, abs_neg], q, by rw [e]; ring⟩) (a := 1) (by norm_num)
 
 end binary.real.rem

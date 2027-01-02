@@ -1,5 +1,7 @@
+import Odbas.Between
 import Odbas.Endorelation
 import Odbas.NearMisses
+import Odbas.RelationMoves
 import Proofs.endorelation.nat.not_dvd
 
 /-! (ℤ, ∤) -/
@@ -164,5 +166,18 @@ theorem set_like : Endorelation.SetLike (fun a b => ¬ a ∣ b : Int → Int →
 
 theorem complete : ¬ Endorelation.Complete (fun a b => ¬ a ∣ b : Int → Int → Prop) :=
   fun h => absurd (h 1 (-1)) (by decide)
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite (fun a b => ¬ a ∣ b : Int → Int → Prop) :=
+  Between.infinite 2 1 (fun n : ℕ => (2 * n + 3 : ℤ)) (fun m n h => by have h : (2 * m + 3 : ℤ) = 2 * n + 3 := h; omega) fun n =>
+    ⟨by omega, fun h => by have := Int.le_of_dvd one_pos h; omega⟩
+
+theorem rigid : ¬ Endorelation.Rigid (fun a b => ¬ a ∣ b : Int → Int → Prop) :=
+  (RelationMoves.dvd_opposite (A := Int) (a := 1) (by norm_num)).compl.not_rigid
+
+theorem confluent : ¬ Endorelation.Confluent (fun a b => ¬ a ∣ b : Int → Int → Prop) :=
+  RelationMoves.stuck (a := 0) (b := 1) (c := -1) (by decide) (by decide) (by decide) (fun x h => h (one_dvd x)) (fun x h => h (Int.neg_dvd.mpr (one_dvd x)))
+
+theorem circular : ¬ Endorelation.Circular (fun a b => ¬ a ∣ b : Int → Int → Prop) :=
+  fun h => absurd (h 2 3 2 (by decide) (by decide)) (by decide)
 
 end endorelation.int.not_dvd

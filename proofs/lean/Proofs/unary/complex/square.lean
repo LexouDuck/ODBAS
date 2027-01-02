@@ -3,8 +3,14 @@ import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.ComplexAsymptotes
+import Odbas.ComplexOrbits
 import Odbas.ComplexRoots
+import Odbas.ComplexSlopes
+import Odbas.FarAway
 import Odbas.NumberPowers
+import Odbas.SumsProducts
+import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.nat.square
 
@@ -60,5 +66,28 @@ theorem analytic : Unary.Analytic (fun a => a ^ 2 : ℂ → ℂ) := fun _ => ana
 
 theorem surjective : Unary.Surjective (fun a => a ^ 2 : ℂ → ℂ) :=
   fun a => ⟨_, ComplexRoots.root_pow (n := 2) (by decide) a⟩
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 2 : ℂ → ℂ) :=
+  Twice.two 0 1 (by norm_num) (by norm_num) (zero_ne_one)
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic (fun a => a ^ 2 : ℂ → ℂ) :=
+  Orbits.of_real (fun r => (Complex.ofReal_pow r 2).symm) (Orbits.powers (K := ℝ) (by norm_num))
+
+theorem exponential : ¬ Unary.Exponential (fun a => a ^ 2 : ℂ → ℂ) :=
+  SumsProducts.not_exponential (by norm_num) (1) (by norm_num)
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => a ^ 2 : ℂ → ℂ) :=
+  ComplexSlopes.square
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => a ^ 2 : ℂ → ℂ) :=
+  FarAway.continuous (continuous_pow 2)
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun a => a ^ 2 : ℂ → ℂ) :=
+  FarAway.total_h (FarAway.not_horizontal_complex (FarAway.flees_on FarAway.self (fun n => n) (fun n => n ^ 2) (FarAway.away fun n => (Complex.norm_natCast n).ge) (fun n => rfl) fun n => by
+    rw [norm_pow, Complex.norm_natCast]; exact_mod_cast FarAway.power_up n (k := 2) (by norm_num)))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun a => a ^ 2 : ℂ → ℂ) :=
+  FarAway.total_o (FarAway.not_oblique_complex (FarAway.fast_on FarAway.self FarAway.complex_far (fun n => n) (fun n => n ^ 2) (FarAway.away fun n => (Complex.norm_natCast n).ge) (fun n => rfl) fun n => by
+    rw [norm_pow, Complex.norm_natCast]; exact_mod_cast FarAway.power_big n (k := 2) (by norm_num)))
 
 end unary.complex.square

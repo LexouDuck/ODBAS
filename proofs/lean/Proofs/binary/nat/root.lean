@@ -1,6 +1,13 @@
+import Mathlib.Algebra.Order.Ring.Nat
 import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.LeftRegular
 import Odbas.NearMisses
+import Odbas.Radicable
+import Odbas.Repeats
 import Odbas.Roots
+import Odbas.Symmetries
 
 /-! (ℕ, √) -/
 
@@ -222,5 +229,76 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
   Roots.not_rightDivisible small
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  Repeats.not_closed closed
+
+theorem torsion_free :
+    ¬ Partial.TorsionFree (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  Repeats.not_unital well_defined unital
+
+theorem diassociative :
+    ¬ Partial.Diassociative (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  Repeats.not_flexible flexible
+
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  Repeats.not_complete_of (z := 0) (b := 1) (fun _ h => absurd rfl h.1) one_ne_zero
+
+theorem semisymmetric :
+    ¬ Partial.Semisymmetric (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property :
+    ¬ Partial.InverseProperty (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent : ¬ Partial.Nilpotent (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable : ¬ Partial.Solvable (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  Partial.not_solvable_of closed
+
+theorem simple : ¬ Partial.Simple (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable : ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  Radicable.Parts.not_root (a := 2) fun x ⟨_, h⟩ => ⟨x, h⟩
+
+private theorem times {f g : ℕ → ℕ} (b : ∀ a, g (f a) = a) (k : ∀ a, f (g a) = a) (h : ∀ a b, f (a ^ b) = f a ^ f b) (n : ℕ) : f n = n := by
+  -- a number x that becomes 2
+  have two : 1 < f (g 2) := by rw [k]; decide
+  have mul (m n : ℕ) : f (m * n) = f m * f n := by
+    have := h (g 2) (m * n)
+    rw [pow_mul, h, h, ← pow_mul] at this
+    exact (Nat.pow_right_injective two this).symm
+  have pow (m n : ℕ) : f (m ^ n) = f m ^ n := by
+    induction n with
+    | zero =>
+      have := mul 1 1; rw [Nat.mul_one] at this
+      have p : f 1 ≠ 0 := fun z => by
+        have := mul 1 (g 2); rw [Nat.one_mul, z, Nat.zero_mul, k] at this; exact absurd this (by decide)
+      rw [Nat.pow_zero, Nat.pow_zero]; exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero p) (by omega)
+    | succ n ih => rw [Nat.pow_succ, mul, ih, Nat.pow_succ]
+  have := h (g 2) n
+  rw [pow] at this
+  exact (Nat.pow_right_injective two this).symm
+
+theorem rigid : Partial.Rigid (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  fun f g b k h => by
+  have up {c n : ℕ} (n0 : n ≠ 0) : f n ≠ 0 ∧ f c ^ f n = f (c ^ n) := (h _ _ _).mp ⟨n0, rfl⟩
+  have zero : f 0 = 0 := by by_contra z; exact (up (c := 0) (n := g 0) fun e => z (by have := k 0; rwa [e] at this)).1 (k 0)
+  have one : f 1 = 1 := by
+    have := (up (c := g 2) (n := 1) one_ne_zero).2
+    rw [pow_one, k] at this; exact Nat.pow_right_injective (le_refl 2) (this.trans (pow_one 2).symm)
+  refine times b k fun a n => ?_
+  by_cases n0 : n = 0
+  · rw [n0, zero, pow_zero, pow_zero, one]
+  · exact (up n0).2.symm
 
 end binary.nat.root

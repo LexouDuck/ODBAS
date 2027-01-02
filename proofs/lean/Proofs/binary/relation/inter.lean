@@ -1,4 +1,11 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.LeftRegular
 import Odbas.PartialTableFacts
+import Odbas.Radicable
+import Odbas.Repeats
+import Odbas.Symmetries
+import Odbas.TableSymmetries
 
 /-! (R, ∩) -/
 
@@ -152,5 +159,42 @@ theorem left_divisible : ¬ Partial.LeftDivisible (Partial.results Table.inter) 
 
 theorem right_divisible : ¬ Partial.RightDivisible (Partial.results Table.inter) :=
   same_not_rightDivisible onRows_same
+
+theorem left_involutory : ¬ Partial.LeftInvolutory (Odbas.Partial.results Odbas.Table.inter) :=
+  Repeats.not_closed closed
+
+theorem torsion_free : ¬ Partial.TorsionFree (Odbas.Partial.results Odbas.Table.inter) :=
+  Repeats.not_unital well_defined unital
+
+theorem diassociative : Partial.Diassociative (Odbas.Partial.results Odbas.Table.inter) :=
+  Repeats.associative associative
+
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (Odbas.Partial.results Odbas.Table.inter) :=
+  Repeats.not_complete_of (z := blank ∅) (b := blank {0}) (fun v h => Option.some.inj (Eq.trans (Eq.symm h) (by decide))) (by decide)
+
+theorem semisymmetric : ¬ Partial.Semisymmetric (Odbas.Partial.results Odbas.Table.inter) :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property : ¬ Partial.InverseProperty (Odbas.Partial.results Odbas.Table.inter) :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent : ¬ Partial.Nilpotent (Odbas.Partial.results Odbas.Table.inter) :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable : ¬ Partial.Solvable (Odbas.Partial.results Odbas.Table.inter) :=
+  Partial.not_solvable_of closed
+
+theorem simple : ¬ Partial.Simple (Odbas.Partial.results Odbas.Table.inter) :=
+  Partial.not_simple_of closed
+
+theorem left_regular : Partial.LeftRegular (Odbas.Partial.results Odbas.Table.inter) :=
+  LeftRegular.of_semilattice well_defined associative commutative idempotent
+
+theorem radicable : Partial.Radicable (Odbas.Partial.results Odbas.Table.inter) :=
+  Radicable.Parts.of_idempotent idempotent
+
+theorem rigid : ¬ Partial.Rigid (Odbas.Partial.results Odbas.Table.inter) :=
+  TableSymmetries.part (TableSymmetries.turn_onRows (· ∧ ·) fun _ _ _ => Finset.mem_inter)
 
 end binary.relation.inter

@@ -1,6 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Odbas.NearMisses
 import Odbas.PartOrders
+import Odbas.RelationMoves
 
 /-! (ℝ⁺, >) -/
 
@@ -185,5 +186,8 @@ theorem downward_directed :
 
 theorem set_like : Endorelation.SetLike ((· > ·) : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → Prop) :=
   Endorelation.setLike _
+
+theorem rigid : ¬ Endorelation.Rigid ((· > ·) : {x : ℝ // 0 ≤ x} → {x : ℝ // 0 ≤ x} → Prop) :=
+  (RelationMoves.nonneg (K := ℝ)).conv.not_rigid
 
 end endorelation.real_nonneg.gt

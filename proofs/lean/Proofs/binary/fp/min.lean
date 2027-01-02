@@ -1,6 +1,9 @@
 import Mathlib.Algebra.Field.ZMod
-import Odbas.Residues
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Residues
+import Odbas.Symmetries
 
 /-! (𝔽ₚ, min) -/
 
@@ -59,5 +62,9 @@ theorem left_unar :
 theorem conservative :
     Binary.Conservative (Odbas.Residues.lift Nat.min : ZMod p → ZMod p → ZMod p) :=
   Residues.conservative fun a b => by change min a b = a ∨ min a b = b; omega
+
+theorem rigid :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Rigid (Odbas.Residues.lift Nat.min : ZMod p → ZMod p → ZMod p) :=
+  fun _ _ => Symmetries.residues_min
 
 end binary.fp.min

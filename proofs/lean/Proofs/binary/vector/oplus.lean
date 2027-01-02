@@ -1,6 +1,8 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Radicable
+import Odbas.Torsion
 
 /-! (ℝⁿ, ⊕) -/
 
@@ -55,5 +57,13 @@ theorem left_autodistributive :
 theorem periodic : ¬ Binary.Periodic ((· + ·) : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) :=
   Generic.add_not_periodic (G := Fin n → ℝ) (x := fun _ => 1) fun n h =>
   absurd (congrFun h 0) (by simpa using Nat.cast_add_one_ne_zero n)
+
+theorem torsion_free :
+    ∀ (n : ℕ) [NeZero n], Binary.TorsionFree ((· + ·) : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) :=
+  fun n _ => Torsion.module (G := Fin n → ℝ)
+
+theorem radicable :
+    ∀ (n : ℕ) [NeZero n], Binary.Radicable ((· + ·) : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) :=
+  fun n _ => Radicable.module
 
 end binary.vector.oplus

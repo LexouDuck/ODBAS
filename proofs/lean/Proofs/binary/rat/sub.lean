@@ -1,6 +1,8 @@
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Symmetries
 
 /-! (ℚ, −) -/
 
@@ -93,5 +95,11 @@ theorem moufang : ¬ Binary.Moufang ((· - ·) : ℚ → ℚ → ℚ) :=
 
 theorem central : ¬ Binary.Central ((· - ·) : ℚ → ℚ → ℚ) :=
   fun h => absurd (h 0 0 1) (by norm_num)
+
+theorem left_involutory : Binary.LeftInvolutory ((· - ·) : ℚ → ℚ → ℚ) :=
+  fun a b => sub_sub_cancel a b
+
+theorem rigid : ¬ Binary.Rigid ((· - ·) : ℚ → ℚ → ℚ) :=
+  Symmetries.not_rigid (-·) neg_neg (fun a b => by show -(a - b) = -a - -b; rw [neg_sub_neg, neg_sub]) (a := 1) (by norm_num)
 
 end binary.rat.sub

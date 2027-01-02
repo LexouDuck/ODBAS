@@ -1,4 +1,11 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.LeftRegular
 import Odbas.PartialTableFacts
+import Odbas.Radicable
+import Odbas.Repeats
+import Odbas.Symmetries
+import Odbas.TableSymmetries
 
 /-! (R, ∖) -/
 
@@ -158,5 +165,46 @@ theorem left_divisible : ¬ Partial.LeftDivisible (Partial.results Table.diff) :
 
 theorem right_divisible : ¬ Partial.RightDivisible (Partial.results Table.diff) :=
   same_not_rightDivisible onRows_same
+
+theorem left_involutory : ¬ Partial.LeftInvolutory (Odbas.Partial.results Odbas.Table.diff) :=
+  Repeats.not_closed closed
+
+theorem torsion_free : ¬ Partial.TorsionFree (Odbas.Partial.results Odbas.Table.diff) :=
+  Repeats.not_unital well_defined unital
+
+theorem diassociative : ¬ Partial.Diassociative (Odbas.Partial.results Odbas.Table.diff) :=
+  Repeats.not_flexible flexible
+
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (Odbas.Partial.results Odbas.Table.diff) :=
+  Repeats.not_complete_of (z := blank ∅) (b := blank {0}) (fun v h => Option.some.inj (Eq.trans (Eq.symm h) (by decide))) (by decide)
+
+theorem semisymmetric : ¬ Partial.Semisymmetric (Odbas.Partial.results Odbas.Table.diff) :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property : ¬ Partial.InverseProperty (Odbas.Partial.results Odbas.Table.diff) :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent : ¬ Partial.Nilpotent (Odbas.Partial.results Odbas.Table.diff) :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable : ¬ Partial.Solvable (Odbas.Partial.results Odbas.Table.diff) :=
+  Partial.not_solvable_of closed
+
+theorem simple : ¬ Partial.Simple (Odbas.Partial.results Odbas.Table.diff) :=
+  Partial.not_simple_of closed
+
+theorem left_regular : ¬ Partial.LeftRegular (Odbas.Partial.results Odbas.Table.diff) :=
+  fun h => by
+  have h := h (table [] [[]]) (table [] []) (table [] [[]])
+  revert h; decide
+
+theorem radicable : ¬ Partial.Radicable (Odbas.Partial.results Odbas.Table.diff) :=
+  Radicable.Parts.not_square (a := table [0] [[0]]) fun x h => by
+    simp only [Partial.results, Table.diff, Table.onRows, dif_pos, sdiff_self, Option.some.injEq, Table.ext_iff] at h
+    exact absurd h.2 (by decide)
+
+theorem rigid : ¬ Partial.Rigid (Odbas.Partial.results Odbas.Table.diff) :=
+  TableSymmetries.part (TableSymmetries.turn_onRows (fun a b => a ∧ ¬ b) fun _ _ _ => Finset.mem_sdiff)
 
 end binary.relation.diff

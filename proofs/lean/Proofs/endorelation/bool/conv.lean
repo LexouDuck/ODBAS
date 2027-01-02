@@ -57,4 +57,7 @@ theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Bool.conv) := Endorelat
 
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair
 
+theorem locally_finite : Endorelation.LocallyFinite (Odbas.rel Odbas.Bool.conv) :=
+  fun _ _ => ⟨[false, true], fun x _ _ => by cases x <;> decide⟩
+
 end endorelation.bool.conv

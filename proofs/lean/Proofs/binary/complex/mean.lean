@@ -1,6 +1,8 @@
 import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Averages
+import Odbas.Symmetries
 
 /-! (ℂ, mean) -/
 
@@ -139,5 +141,11 @@ theorem left_divisible : Binary.LeftDivisible (fun a b => (a + b) / 2 : ℂ → 
 
 theorem right_divisible : Binary.RightDivisible (fun a b => (a + b) / 2 : ℂ → ℂ → ℂ) :=
   halfway.rightDivisible fun x => ⟨x, rfl⟩
+
+theorem left_involutory : ¬ Binary.LeftInvolutory (fun a b => (a + b) / 2 : ℂ → ℂ → ℂ) :=
+  fun h => by have := h 0 1; norm_num at this
+
+theorem rigid : ¬ Binary.Rigid (fun a b => (a + b) / 2 : ℂ → ℂ → ℂ) :=
+  Symmetries.not_rigid (-·) neg_neg (fun a b => by ring) (a := 1) (by norm_num)
 
 end binary.complex.mean

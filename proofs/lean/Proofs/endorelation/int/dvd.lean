@@ -1,4 +1,7 @@
 import Odbas
+import Odbas.Between
+import Odbas.Complete
+import Odbas.RelationMoves
 import Proofs.endorelation.nat.dvd
 
 /-! (ℤ, ∣) -/
@@ -20,7 +23,7 @@ theorem anti_coreflexive : ¬ AntiCoreflexive ((· ∣ ·) : Int → Int → Pro
   fun h => absurd (h 0 0) (by decide)
 theorem symmetric : ¬ Endorelation.Symmetric ((· ∣ ·) : Int → Int → Prop) :=
   fun h => absurd (h 1 0) (by decide)
-theorem asymmetric : ¬ Asymmetric ((· ∣ ·) : Int → Int → Prop) :=
+theorem asymmetric : ¬ Endorelation.Asymmetric ((· ∣ ·) : Int → Int → Prop) :=
   fun h => absurd (h 0 0) (by decide)
 theorem anti_asymmetric : ¬ AntiAsymmetric ((· ∣ ·) : Int → Int → Prop) :=
   fun h => absurd (h 0 0) (by decide)
@@ -39,9 +42,9 @@ theorem incomparable : ¬ Incomparable ((· ∣ ·) : Int → Int → Prop) :=
 theorem trichotomous : ¬ Trichotomous ((· ∣ ·) : Int → Int → Prop) :=
   fun h => absurd (h 0 0) (by decide)
 
-theorem reflexive : Reflexive ((· ∣ ·) : Int → Int → Prop) := Int.dvd_refl
+theorem reflexive : Endorelation.Reflexive ((· ∣ ·) : Int → Int → Prop) := Int.dvd_refl
 
-theorem transitive : Transitive ((· ∣ ·) : Int → Int → Prop) := fun _ _ _ => Int.dvd_trans
+theorem transitive : Endorelation.Transitive ((· ∣ ·) : Int → Int → Prop) := fun _ _ _ => Int.dvd_trans
 
 theorem anti_symmetric : ¬ AntiSymmetric ((· ∣ ·) : Int → Int → Prop) :=
   fun h => absurd (h 1 (-1)) (by decide)
@@ -75,5 +78,20 @@ theorem has_increasing_pair : ¬ HasIncreasingPair ((· ∣ ·) : Int → Int �
 theorem set_like : Endorelation.SetLike ((· ∣ ·) : Int → Int → Prop) := Endorelation.setLike _
 
 -- Not proved here, though the rules may settle it: left-quasi-reflexive, right-quasi-reflexive, quasi-transitive, well-founded, left-total, right-total, dense, comparable, has-increasing-pair, subsets-have-least
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ∣ ·) : Int → Int → Prop) :=
+  Between.infinite 1 0 (Nat.cast : ℕ → ℤ) Nat.cast_injective fun n => ⟨one_dvd _, dvd_zero _⟩
+
+theorem dedekind_complete : Endorelation.DedekindComplete ((· ∣ ·) : Int → Int → Prop) :=
+  Complete.dvd
+
+theorem rigid : ¬ Endorelation.Rigid ((· ∣ ·) : Int → Int → Prop) :=
+  (RelationMoves.dvd_opposite (A := Int) (a := 1) (by norm_num)).not_rigid
+
+theorem has_joins : Endorelation.HasJoins ((· ∣ ·) : Int → Int → Prop) :=
+  RelationMoves.joins
+
+theorem has_meets : Endorelation.HasMeets ((· ∣ ·) : Int → Int → Prop) :=
+  RelationMoves.meets
 
 end endorelation.int.dvd

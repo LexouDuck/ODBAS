@@ -7,6 +7,12 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Odbas.Domains
+import Odbas.RealAsymptotes
+import Odbas.RealOrbits
+import Odbas.Slopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℝ, arcsec) -/
 
@@ -164,5 +170,79 @@ theorem smooth : ¬ PartialUnary.Smooth (fun a b => 1 ≤ |a| ∧ Real.arccos a�
 theorem analytic :
     ¬ PartialUnary.Analytic (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
   not_analytic (a := 1) (by norm_num) steep
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  Twice.none has_fixed_point
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  Orbits.arcsec_ends
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential one one fun h => by
+    rw [one_add_one_eq_two, mul_zero] at h; have := well_defined _ _ _ _ rfl h two; linarith [Real.pi_pos]
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic two two fun ⟨_, h⟩ => by
+    -- cos(2π/3) is below 0
+    have h := congrArg Real.cos h
+    rw [show Real.pi / 3 + Real.pi / 3 = Real.pi - Real.pi / 3 by ring, Real.cos_pi_sub, Real.cos_pi_div_three,
+      Real.cos_arccos (by norm_num) (by norm_num)] at h
+    norm_num at h
+
+theorem extensive :
+    ¬ PartialUnary.Extensive (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  have := h 1 0 ⟨by norm_num, by rw [inv_one, Real.arccos_one]⟩
+  norm_num at this
+
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- there is no result for 1 − 1
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h 1 (-1) _ _ ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩
+  norm_num at k
+
+theorem bounded : PartialUnary.Bounded (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  ⟨0, Real.pi, fun a x ⟨_, e⟩ => e ▸ ⟨Real.arccos_nonneg _, Real.arccos_le_pi _⟩⟩
+
+theorem concave : ¬ PartialUnary.Concave (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- there is no result for 0
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h 1 (-1) (1 / 2) _ _ ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩ ⟨by norm_num, by norm_num⟩
+  norm_num at k
+
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := -1) (b := 1) (x := Real.pi) (y := 0) ⟨by norm_num, by rw [inv_neg, inv_one, Real.arccos_neg_one]⟩ ⟨by norm_num, by rw [inv_one, Real.arccos_one]⟩ (by
+    intro h
+    have h : |Real.pi - 0| = 2 := h.trans (by norm_num [Real.dist_eq])
+    have := le_abs_self (Real.pi - 0)
+    linarith [Real.pi_gt_three])
+
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  Slopes.arcsec
+
+theorem uniformly_continuous :
+    PartialUnary.UniformlyContinuous (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  Slopes.arcsec_uniform
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  FarAway.bounded_real (Real.pi) fun a x e => by
+  rw [← e.2, abs_of_nonneg (Real.arccos_nonneg _)]; exact Real.arccos_le_pi _
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  FarAway.bounded_real_v (Real.pi) fun a x e => by
+  rw [← e.2, abs_of_nonneg (Real.arccos_nonneg _)]; exact Real.arccos_le_pi _
+
+theorem horizontally_asymptotic :
+    PartialUnary.HorizontallyAsymptotic (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  ⟨_, _, Set.mem_insert _ _, FarAway.tends_part ((Filter.eventually_ge_atTop 1).mono fun a h => h.trans (le_abs_self a))
+    ((Real.continuous_arccos.tendsto 0).comp tendsto_inv_atTop_zero)⟩
 
 end unary.real.arcsec

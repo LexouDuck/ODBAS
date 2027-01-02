@@ -1,4 +1,6 @@
 import Mathlib.Order.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas
 
 /-! ({∗}, id) -/
@@ -22,5 +24,8 @@ theorem decreasing : Unary.Decreasing (id : Unit → Unit) := fun _ _ _ => le_rf
 
 theorem strictly_decreasing : Unary.StrictlyDecreasing (id : Unit → Unit) :=
   fun _ _ h => absurd h (lt_irrefl _)
+
+theorem bounded : Unary.Bounded (id : Unit → Unit) :=
+  by decide
 
 end unary.unit.id

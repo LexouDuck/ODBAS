@@ -3,7 +3,10 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
+import Odbas.Orbits
+import Odbas.RealAsymptotes
 import Odbas.Thomae
+import Odbas.Twice
 
 /-! (ℝ, T) -/
 
@@ -90,5 +93,55 @@ theorem convex : ¬ Unary.Convex Odbas.thomae := fun h => by
   norm_num at this
 
 theorem continuous : ¬ Unary.Continuous Odbas.thomae := not_continuous
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.thomae :=
+  Twice.two 1 (1 / 2) (one) (half) (by norm_num)
+
+theorem eventually_periodic : Unary.EventuallyPeriodic Odbas.thomae :=
+  fun x => by
+    -- 1/q stays as it is, and the irrational numbers go to 0, and then to 1
+    by_cases h : ∃ q : ℚ, (q : ℝ) = x
+    · obtain ⟨q, rfl⟩ := h
+      refine ⟨1, 0, ?_⟩
+      show thomae (thomae q) = thomae q
+      have e : (1 : ℝ) / q.den = ((1 / (q.den : ℚ) : ℚ) : ℝ) := by push_cast; rfl
+      rw [rat, e, rat]
+      have : (1 / (q.den : ℚ)).den = q.den := by rw [one_div]; exact Rat.inv_natCast_den_of_pos q.pos
+      rw [this]; push_cast; rfl
+    · refine ⟨2, 0, ?_⟩
+      show thomae (thomae (thomae x)) = thomae (thomae x)
+      rw [irrational fun ⟨q, e⟩ => h ⟨q, e⟩, zero, one]
+
+theorem exponential : ¬ Unary.Exponential Odbas.thomae :=
+  fun h => by have := h (1 / 2) (1 / 2); rw [add_halves, one, half] at this; norm_num at this
+
+theorem extensive : ¬ Unary.Extensive Odbas.thomae :=
+  fun h => by have := h 2; rw [show (2 : ℝ) = ((2 : ℤ) : ℝ) by norm_num, Thomae.whole] at this; norm_num at this
+
+theorem superadditive : ¬ Unary.Superadditive Odbas.thomae :=
+  fun h => by
+  have := h 0 0
+  rw [add_zero, Thomae.zero] at this; norm_num at this
+
+theorem bounded : Unary.Bounded Odbas.thomae :=
+  ⟨0, 1, fun a => by
+  by_cases h : Irrational a
+  · rw [Thomae.irrational h]; norm_num
+  · obtain ⟨q, rfl⟩ := not_not.mp h
+    rw [Thomae.rat]
+    have : (1 : ℝ) ≤ q.den := by exact_mod_cast q.den_pos
+    exact ⟨by positivity, by rw [div_le_one (by linarith)]; exact this⟩⟩
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.thomae :=
+  FarAway.bounded 0 1 FarAway.thomae_range
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Odbas.thomae :=
+  FarAway.total_h (FarAway.periodic_real (p := 1) one_pos (fun a x => by simp only [PartialUnary.graph, Thomae.turn])
+    (Thomae.zero)
+    (Thomae.sqrt) (by norm_num))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Odbas.thomae :=
+  FarAway.total_o (FarAway.periodic_real_slant (p := 1) one_pos (fun a x => by simp only [PartialUnary.graph, Thomae.turn])
+    (Thomae.zero))
 
 end unary.real.thomae

@@ -1,5 +1,7 @@
 import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Basic.Real.Basic
+import Odbas.Moves
 import Odbas.Relations
 
 /-! (ℝ, <) -/
@@ -127,5 +129,8 @@ theorem downward_directed : Endorelation.DownwardDirected ((· < ·) : ℝ → �
   Relations.Line.downward_directed o
 
 theorem set_like : Endorelation.SetLike ((· < ·) : ℝ → ℝ → Prop) := Endorelation.setLike _
+
+theorem homogeneous : Endorelation.Homogeneous ((· < ·) : ℝ → ℝ → Prop) :=
+  (Moves.even_group (S := ℝ)).lt
 
 end endorelation.real.lt

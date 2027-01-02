@@ -1,8 +1,10 @@
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Distances
 import Odbas.NearMisses
+import Odbas.Symmetries
 
 /-! (ℕ, dist) -/
 
@@ -185,5 +187,8 @@ theorem right_divisible :
 theorem right_divisible_not_unique :
     Binary.NotUnique.RightDivisible (fun a b => ((a : Int) - b).natAbs : Nat → Nat → Nat) :=
   far.reaches' fun a b => ⟨a + b, Nat.cast_add a b⟩
+
+theorem rigid : Binary.Rigid (fun a b => ((a : Int) - b).natAbs : Nat → Nat → Nat) :=
+  Symmetries.nat_distance fun _ _ => rfl
 
 end binary.nat.distance

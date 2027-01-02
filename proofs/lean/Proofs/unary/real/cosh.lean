@@ -1,9 +1,13 @@
+import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
+import Odbas.ComplexOrbits
 import Odbas.Hyperbolic
+import Odbas.RealAsymptotes
+import Odbas.Slopes
 
 /-! (ℝ, cosh) -/
 
@@ -82,5 +86,44 @@ theorem convex : Unary.Convex Real.cosh := fun a b t ⟨h, g⟩ => by
 
 theorem analytic : Unary.Analytic Real.cosh :=
   fun _ => (Real.contDiff_cosh (n := ⊤)).contDiffAt.analyticAt
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Real.cosh :=
+  Orbits.real_cosh
+
+theorem exponential : ¬ Unary.Exponential Real.cosh :=
+  fun h => by
+    have := h 1 (-1); rw [add_neg_cancel, Real.cosh_zero, Real.cosh_neg] at this
+    nlinarith [Real.one_lt_cosh.mpr (one_ne_zero (α := ℝ))]
+
+theorem extensive : Unary.Extensive Real.cosh :=
+  fun a => by
+  have := Real.cosh_eq a; have := Real.add_one_le_exp a; have := Real.add_one_le_exp (-a)
+  rcases le_total a 1 with l | l
+  · exact l.trans (Real.one_le_cosh a)
+  · have := Real.quadratic_le_exp_of_nonneg (show 0 ≤ a by linarith)
+    rw [Real.cosh_eq]; nlinarith [Real.exp_pos (-a), sq_nonneg (a - 1)]
+
+theorem superadditive : ¬ Unary.Superadditive Real.cosh :=
+  fun h => by
+  have := h 0 0
+  rw [add_zero, Real.cosh_zero] at this; norm_num at this
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Real.cosh :=
+  Slopes.cosh
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.cosh :=
+  FarAway.continuous Real.continuous_cosh
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Real.cosh :=
+  FarAway.total_h (FarAway.not_horizontal_real
+    (FarAway.flees_up (fun n => 4 * n) (fun n => Real.cosh (4 * n)) FarAway.four (fun n => rfl) FarAway.cosh_up)
+    (FarAway.flees_down (fun n => -(4 * n)) (fun n => Real.cosh (4 * n)) (fun n => neg_le_neg (FarAway.four n)) (fun n => Real.cosh_neg _) fun n => by
+      rw [abs_of_nonneg (n.cast_nonneg.trans (FarAway.cosh_up n))]; exact FarAway.cosh_up n))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Real.cosh :=
+  FarAway.total_o (FarAway.not_oblique_real
+    (FarAway.fast_up (fun n => 4 * n) (fun n => Real.cosh (4 * n)) FarAway.four (fun n => rfl) FarAway.cosh_big)
+    (FarAway.fast_down (fun n => -(4 * n)) (fun n => Real.cosh (4 * n)) (fun n => neg_le_neg (FarAway.four n)) (fun n => Real.cosh_neg _) fun n => by
+      rw [abs_of_nonneg (n.cast_nonneg.trans (FarAway.cosh_up n))]; rw [abs_neg, abs_of_nonneg (by positivity : (0 : ℝ) ≤ 4 * n)]; exact FarAway.cosh_big n))
 
 end unary.real.cosh

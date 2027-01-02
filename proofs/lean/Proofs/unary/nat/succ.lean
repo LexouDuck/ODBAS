@@ -1,7 +1,12 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
+import Odbas.Bounds
+import Odbas.FarAway
+import Odbas.Steepness
 
 /-! (ℕ, S) -/
 
@@ -43,5 +48,26 @@ theorem potent : ¬ Unary.Potent Nat.succ := fun h => by
   rw [up] at hn; omega
 
 -- Not proved here, though the rules may settle it: surjective
+
+theorem exponential : ¬ Unary.Exponential Nat.succ :=
+  fun h => absurd (h 1 1) (by decide)
+
+theorem extensive : Unary.Extensive Nat.succ :=
+  fun a => Nat.le_succ a
+
+theorem bounded : ¬ Unary.Bounded Nat.succ :=
+  Bounds.of_extensive extensive
+
+theorem isometry : Unary.Isometry Nat.succ :=
+  Steepness.isometry fun a b => by simp [Nat.dist_eq]
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Nat.succ :=
+  FarAway.discrete_total
+
+theorem obliquely_asymptotic : Unary.ObliquelyAsymptotic Nat.succ :=
+  FarAway.line 1 1 one_ne_zero (Set.mem_singleton _) (.of_forall fun a => by simp)
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Nat.succ :=
+  FarAway.total_h (FarAway.not_horizontal_nat (FarAway.flees_on FarAway.nat (fun n => n) (fun n => n + 1) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by rw [Real.norm_natCast]; exact_mod_cast n.le_succ))
 
 end unary.nat.succ

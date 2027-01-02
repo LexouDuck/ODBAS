@@ -2,6 +2,10 @@ import Mathlib.Algebra.Quaternion
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Groups
+import Odbas.Radicable
+import Odbas.Torsion
+import Odbas.Towers
+import Odbas.UnitQuaternions
 
 /-! (ℍ*, ×) -/
 
@@ -162,5 +166,21 @@ theorem centerless :
     ¬ Binary.Centerless ((· * ·) : (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ) :=
   Binary.not_centerless (z := two) Groups.neutral two_central fun h => by
   have := congrArg (fun q : (Quaternion ℝ)ˣ => q.val.re) h; norm_num [two] at this
+
+theorem torsion_free :
+    ¬ Binary.TorsionFree ((· * ·) : (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ) :=
+  Torsion.minus (R := (Quaternion ℝ)ˣ) fun h => Torsion.minus_ne (R := Quaternion ℝ) (fun h => by
+    have h : (2 : ℝ) • (1 : Quaternion ℝ) = 0 := by rw [two_smul]; exact h
+    exact (smul_ne_zero two_ne_zero one_ne_zero) h) (congrArg Units.val h)
+
+theorem simple : ¬ Binary.Simple ((· * ·) : (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ) :=
+  Towers.not_simple_center (z := (-1 : (Quaternion ℝ)ˣ)) (fun a => by rw [mul_neg_one, neg_one_mul])
+  (fun h => by have := congrArg (fun q : (Quaternion ℝ)ˣ => q.1.re) h; norm_num at this) commutative
+
+theorem solvable : ¬ Binary.Solvable ((· * ·) : (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ) :=
+  UnitQuaternions.not_solvable
+
+theorem radicable : Binary.Radicable ((· * ·) : (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ) :=
+  Radicable.units_quaternion
 
 end binary.quaternion_nonzero.mul

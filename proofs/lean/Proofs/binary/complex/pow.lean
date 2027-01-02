@@ -1,5 +1,9 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.Powers
+import Odbas.Radicable
+import Odbas.Repeats
 import Proofs.binary.nat.pow
 
 /-! (ℂ, ^) -/
@@ -256,5 +260,51 @@ theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c : ℂ → ℂ → ℂ → Prop) :=
   fun h => by
   obtain ⟨x, h, _⟩ := h 1 0; exact zero_ne_one (one_left x 0 h)
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c : ℂ → ℂ → ℂ → Prop) :=
+  Repeats.not_closed closed
+
+theorem torsion_free :
+    ¬ Partial.TorsionFree (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c : ℂ → ℂ → ℂ → Prop) :=
+  Repeats.not_unital well_defined unital
+
+theorem diassociative :
+    ¬ Partial.Diassociative (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c : ℂ → ℂ → ℂ → Prop) :=
+  Repeats.not_flexible flexible
+
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c : ℂ → ℂ → ℂ → Prop) :=
+  Repeats.not_complete_of (z := 1) (b := 0) (fun v h => by have := h.2; simp at this; exact this.symm) zero_ne_one
+
+theorem semisymmetric :
+    ¬ Partial.Semisymmetric (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c : ℂ → ℂ → ℂ → Prop) :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property :
+    ¬ Partial.InverseProperty (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c : ℂ → ℂ → ℂ → Prop) :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent :
+    ¬ Partial.Nilpotent (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c : ℂ → ℂ → ℂ → Prop) :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable :
+    ¬ Partial.Solvable (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c : ℂ → ℂ → ℂ → Prop) :=
+  Partial.not_solvable_of closed
+
+theorem simple :
+    ¬ Partial.Simple (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c : ℂ → ℂ → ℂ → Prop) :=
+  Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c : ℂ → ℂ → ℂ → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c : ℂ → ℂ → ℂ → Prop) :=
+  Radicable.Parts.not_square (a := 0) fun x ⟨_, h⟩ => by
+    obtain ⟨z, n⟩ := (Complex.cpow_eq_zero_iff _ _).mp h
+    exact n z
 
 end binary.complex.pow

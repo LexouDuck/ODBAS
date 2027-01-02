@@ -182,6 +182,11 @@ protected def add : (@& Nat) → @& Nat → Nat
 		self.assertEqual(definitions.declaration(lines, 6, 6), (5, 6))
 		self.assertEqual(definitions.declaration(lines, 5, 5), (5, 5))
 
+	def test_what_a_proof_refers_to(self):
+		self.assertEqual(definitions.referred("theorem a : ¬ Constant Real.sinh := not_constant Real.sinh_strictMono"), {"not_constant", "Real.sinh_strictMono"})
+		self.assertEqual(definitions.referred("theorem a : P (n := b) :=\n  c.1 -- as d"), {"c.1"})
+		self.assertEqual(definitions.referred("theorem a : P := by" + 5 * "\n  simp"), set())
+
 
 class Repository(unittest.TestCase):
 	def test_builds_the_same_file_twice(self):
@@ -231,6 +236,8 @@ class Elements(unittest.TestCase):
 			("binary/trit/min", "Odbas.Trit.«2»", "2"),
 			("binary/set/symm-diff", "b \\ a ∪ a \\ b", "a ▵ b"),
 			("binary/bool/and", "true", "T"),
+			("binary/bits/xor", "Odbas.Bits.each xor b a", "a ⊻ b"),
+			("endorelation/open-sets/subset", "a ⊔ b", "a ∪ b"),
 		):
 			self.assertEqual(elements.ordinary(c, algebra, lean), said)
 
@@ -242,6 +249,20 @@ class Elements(unittest.TestCase):
 		self.assertIn((F, "b"), terms.facts())
 		self.assertEqual(terms.of((F, "a")), "(f.a)")
 		self.assertEqual(terms.of((F, "b")), "(rules.binary.a_imp_b _ (f.a))")
+
+	def test_when_it_is_the_only_one(self):
+		"""For a property with ∃, it takes another one that holds."""
+		c = small({f"binary/{p}": {"name": p} for p in ("closed", "b")} | {"binary/a": {"name": "a", "definition": "∃(x ∈ S), …", "only_when": ["b"]}}, [])
+		self.assertFalse(elements.has_element(c, {(F, "a"): True}, (F, "a")))
+		self.assertTrue(elements.has_element(c, {(F, "a"): True, (F, "b"): True}, (F, "a")))
+		self.assertFalse(elements.has_element(c, {(F, "a"): False, (F, "b"): True}, (F, "a")))
+		self.assertEqual(catalogue.only_name("has-least", "anti-symmetric"), "anti_symmetric_imp_only_has_least")
+		self.assertEqual(catalogue.only_name("absorbant", "always"), "only_absorbant")
+
+	def test_which_element(self):
+		"""Of ∃ e, … ∧ ∀ a, ∃ b, a + b = e, it is b."""
+		properties = catalogue.load().properties
+		self.assertEqual([elements.steps(properties[p]) for p in ("binary/unital", "binary/absorbant", "binary/inversible", "pair/non-zero-inversible")], [0, 0, 1, 2])
 
 	def test_two_elements(self):
 		definition = "(∃!(x ∈ S), x ○ a = b) ∧ (∃!(y ∈ S), a ○ y = b)"

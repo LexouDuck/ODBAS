@@ -2,7 +2,14 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
+import Odbas.Bounds
+import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.RealAsymptotes
+import Odbas.Slopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℝ, sinh) -/
 
@@ -71,5 +78,37 @@ theorem convex : ¬ Unary.Convex Real.sinh := fun h => by
 
 theorem analytic : Unary.Analytic Real.sinh :=
   fun _ => (Real.contDiff_sinh (n := ⊤)).contDiffAt.analyticAt
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.sinh :=
+  ⟨0, Real.sinh_zero, fun _ h => FixedPoints.sinh_eq h⟩
+
+theorem exponential : ¬ Unary.Exponential Real.sinh :=
+  SumsProducts.not_exponential Real.sinh_zero 1 (Real.sinh_pos_iff.mpr one_pos).ne'
+
+theorem bounded : ¬ Unary.Bounded Real.sinh :=
+  Bounds.of_surjective surjective
+
+theorem isometry : ¬ Unary.Isometry Real.sinh :=
+  Steepness.not_isometry 1 0 (by
+    have := Real.self_lt_sinh_iff.mpr one_pos
+    rw [Real.sinh_zero, Real.dist_eq, Real.dist_eq, sub_zero, abs_of_pos (by linarith)]; norm_num; exact this.ne')
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Real.sinh :=
+  Slopes.sinh
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.sinh :=
+  FarAway.continuous Real.continuous_sinh
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Real.sinh :=
+  FarAway.total_h (FarAway.not_horizontal_real
+    (FarAway.flees_up (fun n => 4 * n) (fun n => Real.sinh (4 * n)) FarAway.four (fun n => rfl) FarAway.sinh_up)
+    (FarAway.flees_down (fun n => -(4 * n)) (fun n => -Real.sinh (4 * n)) (fun n => neg_le_neg (FarAway.four n)) (fun n => Real.sinh_neg _) fun n => by
+      rw [abs_neg, abs_of_nonneg (n.cast_nonneg.trans (FarAway.sinh_up n))]; exact FarAway.sinh_up n))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Real.sinh :=
+  FarAway.total_o (FarAway.not_oblique_real
+    (FarAway.fast_up (fun n => 4 * n) (fun n => Real.sinh (4 * n)) FarAway.four (fun n => rfl) FarAway.sinh_big)
+    (FarAway.fast_down (fun n => -(4 * n)) (fun n => -Real.sinh (4 * n)) (fun n => neg_le_neg (FarAway.four n)) (fun n => Real.sinh_neg _) fun n => by
+      rw [abs_neg, abs_neg, abs_of_nonneg (n.cast_nonneg.trans (FarAway.sinh_up n))]; rw [abs_of_nonneg (by positivity : (0 : ℝ) ≤ 4 * n)]; exact FarAway.sinh_big n))
 
 end unary.real.sinh

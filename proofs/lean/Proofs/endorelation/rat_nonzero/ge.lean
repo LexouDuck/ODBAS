@@ -1,4 +1,10 @@
 import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.Between
+import Odbas.Complete
+import Odbas.Moves
 import Odbas.PartOrders
 
 /-! (ℚ*, ≥) -/
@@ -115,5 +121,14 @@ theorem trichotomous : ¬ Endorelation.Trichotomous ((· ≥ ·) : ℚˣ → ℚ
   Relations.Strict.Weak.not_trichotomous le t.toStrict
 
 theorem set_like : Endorelation.SetLike ((· ≥ ·) : ℚˣ → ℚˣ → Prop) := Endorelation.setLike _
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≥ ·) : ℚˣ → ℚˣ → Prop) :=
+  Between.conv (Between.not_units (K := ℚ))
+
+theorem homogeneous : Endorelation.Homogeneous ((· ≥ ·) : ℚˣ → ℚˣ → Prop) :=
+  Moves.even_rat_nonzero.ge
+
+theorem dedekind_complete : ¬ Endorelation.DedekindComplete ((· ≥ ·) : ℚˣ → ℚˣ → Prop) :=
+  Complete.not_rat_ge Units.val (fun r h => ⟨Units.mk0 r h.ne', rfl⟩) fun _ _ => Iff.rfl
 
 end endorelation.rat_nonzero.ge

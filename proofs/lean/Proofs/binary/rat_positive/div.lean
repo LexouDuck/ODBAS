@@ -2,7 +2,9 @@ import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Positive.Field
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Symmetries
 
 /-! (ℚ⁺*, ÷) -/
 
@@ -124,5 +126,14 @@ theorem power_associative :
 theorem moufang :
     ¬ Binary.Moufang ((· / ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x}) :=
   Generic.sub_not_moufang (G := Additive {x : ℚ // 0 < x}) four_ne
+
+theorem left_involutory :
+    Binary.LeftInvolutory ((· / ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x}) :=
+  fun a b => div_div_cancel a b
+
+theorem rigid : ¬ Binary.Rigid ((· / ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x}) :=
+  Symmetries.not_rigid (·⁻¹) inv_inv (fun a b => by show (a / b)⁻¹ = a⁻¹ / b⁻¹; rw [inv_div_inv, inv_div]) (a := ⟨2, two_pos⟩) fun h => by
+    have h := congrArg (fun x => x.val * 2) h
+    norm_num at h
 
 end binary.rat_positive.div

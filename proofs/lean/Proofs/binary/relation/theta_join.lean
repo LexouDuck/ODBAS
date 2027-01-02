@@ -1,4 +1,11 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.LeftRegular
 import Odbas.PartialTableFacts
+import Odbas.Radicable
+import Odbas.Repeats
+import Odbas.Symmetries
+import Odbas.TableSymmetries
 
 /-! (R, ⋈_θ) -/
 
@@ -207,5 +214,78 @@ theorem centerless :
     ¬ ∀ (θ : Row → Bool), Partial.Centerless (Partial.results (Odbas.Table.thetaJoin θ)) :=
   fun h => by
     obtain ⟨_, h, _⟩ := h fun _ => false; exact thetaJoin_false (h unit).1
+
+theorem left_involutory :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.LeftInvolutory (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => closed fun θ => by
+    have := h θ
+    exact fun a b => (this a b).imp fun _ k => k.1
+
+theorem torsion_free :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.TorsionFree (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => unital fun θ => by
+    have := h θ
+    exact Classical.not_not.mp fun u => Repeats.not_unital (well_defined θ) u this
+
+theorem diassociative :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.Diassociative (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => left_alternative fun θ => by
+    have := h θ
+    exact Classical.not_not.mp fun u => Repeats.not_left_alternative u this
+
+theorem functionally_complete :
+    ∀ (θ : Odbas.Row → Bool), ¬ Partial.FunctionallyComplete (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun θ => Repeats.not_complete_of (z := blank ∅) (b := blank {0}) (fun v h => by
+    have h : thetaJoin θ (blank ∅) (blank ∅) = some v := h
+    rw [thetaJoin_eq] at h
+    rw [← h.2]; ext <;> simp [select, join, blank]) (by decide)
+
+theorem semisymmetric :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.Semisymmetric (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => closed fun θ => by
+    obtain h := h θ
+    exact Classical.byContradiction fun n => Partial.not_semisymmetric_of n h
+
+theorem inverse_property :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.InverseProperty (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => closed fun θ => by
+    obtain h := h θ
+    exact Classical.byContradiction fun n => Partial.not_inverseProperty_of n h
+
+theorem nilpotent :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.Nilpotent (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => closed fun θ => by
+    obtain h := h θ
+    exact Classical.byContradiction fun n => Partial.not_nilpotent_of n h
+
+theorem solvable :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.Solvable (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => closed fun θ => by
+    obtain h := h θ
+    exact Classical.byContradiction fun n => Partial.not_solvable_of n h
+
+theorem simple :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.Simple (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => closed fun θ => by
+    obtain h := h θ
+    exact Classical.byContradiction fun n => Partial.not_simple_of n h
+
+theorem left_regular :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.LeftRegular (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => LeftRegular.not_of (well_defined _) (a := table [0] [[0]]) (b := table [] [[]]) (v := table [0] [[0]]) (by decide) (by decide) (h fun _ => true)
+
+theorem radicable :
+    ∀ (θ : Odbas.Row → Bool), ¬ Partial.Radicable (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun θ => Radicable.Parts.not_square (a := table [0] [[0]]) fun x h => by
+    simp only [Partial.results, Table.thetaJoin, Table.product] at h
+    split_ifs at h with d
+    · have c := congrArg Table.columns (Option.some.inj h)
+      rw [show (Table.select θ (Table.join x x)).columns = x.columns ∪ x.columns from rfl, disjoint_self.mp d] at c
+      exact absurd c (by decide)
+    · cases h
+
+theorem rigid :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.Rigid (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => TableSymmetries.part TableSymmetries.turn_theta (h fun _ => true)
 
 end binary.relation.theta_join

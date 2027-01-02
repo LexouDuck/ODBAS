@@ -1,5 +1,8 @@
 import Mathlib.Tactic.Tauto
+import Odbas.Between
+import Odbas.Moves
 import Odbas.NearMisses
+import Odbas.RelationMoves
 import Odbas.Subsets
 
 /-! (𝒫(X), ⊂) -/
@@ -201,5 +204,37 @@ theorem subsets_have_least :
     ¬ ∀ (X : Type), Endorelation.SubsetsHaveLeast ((· ⊂ ·) : Set X → Set X → Prop) :=
   fun h => by
     obtain ⟨m, _, g⟩ := h Bool (fun _ => True) ⟨∅, trivial⟩; exact ssubset_irrefl m (g m trivial)
+
+theorem locally_finite : ¬ ∀ (X : Type), Endorelation.LocallyFinite ((· ⊂ ·) : Set X → Set X → Prop) :=
+  fun h => Between.infinite (S := Set ℕ) ∅ Set.univ (fun n : ℕ => {n}) Set.singleton_injective (fun n =>
+    ⟨Set.empty_ssubset_singleton, (Set.ssubset_univ_iff.mpr (Set.ne_univ_iff_exists_notMem _ |>.mpr ⟨n + 1, by simp⟩))⟩) (h ℕ)
+
+theorem homogeneous : ¬ ∀ (X : Type), Endorelation.Homogeneous ((· ⊂ ·) : Set X → Set X → Prop) :=
+  fun h => Moves.not_of_last (S := Set Unit) (a := ∅) (b := Set.univ) (c := Set.univ)
+    ⟨Set.empty_subset _, fun h => h (Set.mem_univ ())⟩ (fun x h => h.2 (Set.subset_univ x)) (h Unit)
+
+theorem rigid : ¬ ∀ (X : Type), Endorelation.Rigid ((· ⊂ ·) : Set X → Set X → Prop) :=
+  fun h => (RelationMoves.parts.proper (W := (· ⊂ ·)) fun _ _ => Iff.rfl).not_rigid (h Bool)
+
+theorem confluent : ∀ (X : Type), Endorelation.Confluent ((· ⊂ ·) : Set X → Set X → Prop) :=
+  fun X => RelationMoves.toward (z := Set.univ) fun a => by
+    rcases eq_or_ne a Set.univ with e | n
+    · exact .inl e
+    · exact .inr (Set.ssubset_univ_iff.mpr n)
+
+theorem conversely_well_founded :
+    ¬ ∀ (X : Type), Endorelation.ConverselyWellFounded ((· ⊂ ·) : Set X → Set X → Prop) :=
+  fun h => by
+    obtain ⟨m, ⟨n, rfl⟩, l⟩ := h ℕ (fun s => ∃ n, s = Set.Iio n) ⟨_, 0, rfl⟩
+    exact l _ ⟨n + 1, rfl⟩ (Set.Iio_ssubset_Iio (Nat.lt_succ_self n))
+
+theorem circular : ¬ ∀ (X : Type), Endorelation.Circular ((· ⊂ ·) : Set X → Set X → Prop) :=
+  fun h => by
+    have a : (∅ : Set Bool) ⊂ {true} := Set.empty_ssubset_singleton
+    have b : ({true} : Set Bool) ⊂ Set.univ := Set.ssubset_univ_iff.mpr fun e => by have := Set.ext_iff.mp e false; simp at this
+    exact (h Bool ∅ {true} Set.univ a b).2 (Set.empty_subset _)
+
+theorem many_to_many : ¬ ∀ (X : Type), Endorelation.ManyToMany ((· ⊂ ·) : Set X → Set X → Prop) :=
+  fun h => (h Empty).1 fun a _ c _ _ => Subsingleton.elim a c
 
 end endorelation.powerset.ssubset

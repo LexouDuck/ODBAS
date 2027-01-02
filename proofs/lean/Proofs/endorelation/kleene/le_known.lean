@@ -1,4 +1,6 @@
 import Odbas
+import Odbas.Listed
+import Odbas.RelationMoves
 
 /-! (K₃, ⊑) -/
 
@@ -15,7 +17,7 @@ theorem coreflexive : ¬ Coreflexive (Odbas.rel Odbas.Kleene.leKnown) := by deci
 theorem anti_coreflexive : ¬ AntiCoreflexive (Odbas.rel Odbas.Kleene.leKnown) := by decide
 theorem left_quasi_reflexive : LeftQuasiReflexive (Odbas.rel Odbas.Kleene.leKnown) := by decide
 theorem right_quasi_reflexive : RightQuasiReflexive (Odbas.rel Odbas.Kleene.leKnown) := by decide
-theorem symmetric : ¬ Symmetric (Odbas.rel Odbas.Kleene.leKnown) := by decide
+theorem symmetric : ¬ Endorelation.Symmetric (Odbas.rel Odbas.Kleene.leKnown) := by decide
 theorem asymmetric : ¬ Asymmetric (Odbas.rel Odbas.Kleene.leKnown) := by decide
 theorem anti_symmetric : AntiSymmetric (Odbas.rel Odbas.Kleene.leKnown) := by decide
 theorem anti_asymmetric : ¬ AntiAsymmetric (Odbas.rel Odbas.Kleene.leKnown) := by decide
@@ -48,5 +50,29 @@ theorem has_increasing_pair : Endorelation.HasIncreasingPair (Odbas.rel Odbas.Kl
   Endorelation.hasIncreasingPair_of_all [.T, .U, .F] (by decide) (by decide)
 
 theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Kleene.leKnown) := Endorelation.setLike _
+
+theorem locally_finite : Endorelation.LocallyFinite (Odbas.rel Odbas.Kleene.leKnown) :=
+  fun _ _ => ⟨[.T, .U, .F], fun x _ _ => by cases x <;> decide⟩
+
+theorem dedekind_complete : Endorelation.DedekindComplete (Odbas.rel Odbas.Kleene.leKnown) :=
+  Listed.dedekind_complete [.T, .U, .F] (fun x => by cases x <;> decide) (by decide)
+
+theorem rigid : ¬ Endorelation.Rigid (Odbas.rel Odbas.Kleene.leKnown) :=
+  (RelationMoves.twice (fun | .T => .F | .U => .U | .F => .T) (by decide) (by decide) .T (by decide)).not_rigid
+
+theorem has_meets : Endorelation.HasMeets (Odbas.rel Odbas.Kleene.leKnown) :=
+  by decide
+
+theorem confluent : ¬ Endorelation.Confluent (Odbas.rel Odbas.Kleene.leKnown) :=
+  fun h => by
+    have stay : ∀ x y, x ≠ .U → Relation.TransGen (rel Kleene.leKnown) x y → y = x := fun x y n l => by
+      have one : ∀ x y, x ≠ .U → rel Kleene.leKnown x y → y = x := by decide
+      induction l with
+      | single k => exact one _ _ n k
+      | tail _ k ih => subst ih; exact one _ _ n k
+    obtain ⟨d, p, q⟩ := h .U .T .F (.inr (.single (by decide))) (.inr (.single (by decide)))
+    have a : d = .T := p.elim Eq.symm (stay _ _ (by decide))
+    have b : d = .F := q.elim Eq.symm (stay _ _ (by decide))
+    exact absurd (a.symm.trans b) (by decide)
 
 end endorelation.kleene.le_known

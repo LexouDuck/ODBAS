@@ -1,3 +1,7 @@
+import Odbas.Between
+import Odbas.Complete
+import Odbas.Moves
+import Odbas.RelationMoves
 import Odbas.Relations
 import Odbas.Slices
 
@@ -173,5 +177,21 @@ theorem downward_directed :
 theorem set_like :
     Endorelation.SetLike (fun a b => Odbas.RealStep.le b a : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (fun a b => Odbas.RealStep.le b a : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Between.conv (Between.not_step (id : Odbas.Sedenion → Odbas.Sedenion) fun r _ => ⟨r • 1, rfl⟩)
+
+theorem homogeneous :
+    Endorelation.Homogeneous (fun a b => Odbas.RealStep.le b a : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Moves.conv (Moves.weak RealStep.le_iff Moves.step)
+
+theorem dedekind_complete :
+    Endorelation.DedekindComplete (fun a b => Odbas.RealStep.le b a : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Complete.step_ge
+
+theorem confluent :
+    Endorelation.Confluent (fun a b => Odbas.RealStep.le b a : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  RelationMoves.confluent_ge one_ne_zero id fun _ _ h => h
 
 end endorelation.sedenion.ge

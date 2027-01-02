@@ -1,5 +1,9 @@
 import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.LinearAlgebra.Complex.Module
+import Odbas.Between
+import Odbas.Complete
+import Odbas.Moves
+import Odbas.RelationMoves
 import Odbas.Relations
 
 /-! (ℂ, ≤) -/
@@ -137,5 +141,17 @@ theorem downward_directed : ¬ Endorelation.DownwardDirected (Odbas.RealStep.le 
 
 theorem set_like : Endorelation.SetLike (Odbas.RealStep.le : ℂ → ℂ → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite (Odbas.RealStep.le : ℂ → ℂ → Prop) :=
+  Between.not_step (id : ℂ → ℂ) fun r _ => ⟨r • 1, rfl⟩
+
+theorem homogeneous : Endorelation.Homogeneous (Odbas.RealStep.le : ℂ → ℂ → Prop) :=
+  Moves.weak RealStep.le_iff Moves.step
+
+theorem dedekind_complete : Endorelation.DedekindComplete (Odbas.RealStep.le : ℂ → ℂ → Prop) :=
+  Complete.step_le
+
+theorem confluent : Endorelation.Confluent (Odbas.RealStep.le : ℂ → ℂ → Prop) :=
+  RelationMoves.confluent_le one_ne_zero id fun _ _ h => h
 
 end endorelation.complex.le

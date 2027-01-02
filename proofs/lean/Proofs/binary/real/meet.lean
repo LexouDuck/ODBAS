@@ -1,6 +1,9 @@
 import Mathlib.Basic.Real.Basic
-import Odbas.Lattices
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Lattices
+import Odbas.Symmetries
 
 /-! (ℝ, ∧) -/
 
@@ -46,5 +49,8 @@ theorem conservative : Binary.Conservative ((· ⊓ ·) : ℝ → ℝ → ℝ) :
 
 theorem central : ¬ Binary.Central ((· ⊓ ·) : ℝ → ℝ → ℝ) :=
   fun h => absurd (h 0 1 0) (by norm_num)
+
+theorem rigid : ¬ Binary.Rigid ((· ⊓ ·) : ℝ → ℝ → ℝ) :=
+  Symmetries.not_rigid_pair (· + 1) (· - 1) (fun a => add_sub_cancel_right a 1) (fun a => sub_add_cancel a 1) (fun a b => (min_add_add_right a b 1).symm) (a := 0) (by norm_num)
 
 end binary.real.meet

@@ -1,4 +1,5 @@
 import Mathlib.GroupTheory.SpecificGroups.Alternating
+import Odbas.Between
 import Odbas.Relations
 import Odbas.Sizes
 
@@ -181,5 +182,9 @@ theorem set_like :
 theorem many_to_many :
     ¬ ∀ (n : ℕ) [Fact (2 ≤ n)], Endorelation.ManyToMany ((· ≠ ·) : alternatingGroup (Fin n) → alternatingGroup (Fin n) → Prop) :=
   fun h => Relations.Ne.not_many_to_many_of_one (S := alternatingGroup (Fin 2)) (h 2)
+
+theorem locally_finite :
+    ∀ (n : ℕ) [Fact (2 ≤ n)], Endorelation.LocallyFinite ((· ≠ ·) : alternatingGroup (Fin n) → alternatingGroup (Fin n) → Prop) :=
+  fun n _ => Between.finite
 
 end endorelation.alternating.ne

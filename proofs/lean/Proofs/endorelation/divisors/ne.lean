@@ -1,4 +1,5 @@
 import Mathlib.Tactic.IntervalCases
+import Odbas.Between
 import Odbas.Divisors
 import Odbas.Relations
 import Odbas.Sizes
@@ -181,5 +182,9 @@ theorem set_like :
 theorem many_to_many :
     ¬ ∀ (n : ℕ) [NeZero n], Endorelation.ManyToMany ((· ≠ ·) : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
   fun h => Relations.Ne.not_many_to_many_of_one (S := Divisors 1) (h 1)
+
+theorem locally_finite :
+    ∀ (n : ℕ) [NeZero n], Endorelation.LocallyFinite ((· ≠ ·) : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun n _ => Between.finite
 
 end endorelation.divisors.ne

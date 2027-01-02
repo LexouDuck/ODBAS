@@ -75,4 +75,33 @@ theorem left_distributive_and_second_associative_and_second_idempotent_imp_modul
     LeftDistributive add mul → Binary.Associative mul → Binary.Idempotent mul → Modular add mul := by
   grind
 
+/-! ### When the element is the only one
+
+For the `only_when` of `data/properties.toml`: when two elements do what the property says of one, they are
+the same. -/
+
+theorem only_annihilating : ∀ y z, (∀ a, (add y a = a ∧ add a y = a) ∧ mul y a = y ∧ mul a y = y) →
+    (∀ a, (add z a = a ∧ add a z = a) ∧ mul z a = z ∧ mul a z = z) → y = z := fun y z h k =>
+  (k y).1.1.symm.trans (h z).1.2
+theorem second_associative_imp_only_non_zero_inversible (h : Binary.Associative mul) :
+    ∀ z y e f, (z ≠ e ∧ (∀ a, add z a = a ∧ add a z = a) ∧ ∀ a, mul e a = a ∧ mul a e = a) →
+    (y ≠ f ∧ (∀ a, add y a = a ∧ add a y = a) ∧ ∀ a, mul f a = a ∧ mul a f = a) →
+    ∀ a, a ≠ z → a ≠ y → ∀ b c, (mul a b = e ∧ mul b a = e) → (mul a c = f ∧ mul c a = f) → b = c :=
+  fun z y e f n m a _ _ b c p q => by
+    obtain rfl : e = f := (m.2.2 e).2.symm.trans (n.2.2 f).1
+    rw [← (n.2.2 b).2, ← q.1, ← h, p.2, (n.2.2 c).1]
+theorem distributive_lattice_imp_only_complemented (h : DistributiveLattice add mul) :
+    ∀ z y e f, (Binary.Neutral add z ∧ Binary.Neutral mul e) → (Binary.Neutral add y ∧ Binary.Neutral mul f) →
+    ∀ a b c, (add a b = e ∧ mul a b = z) → (add a c = f ∧ mul a c = y) → b = c :=
+  fun z y e f n m a b c p q => by
+    obtain rfl : e = f := (m.2 e).1.symm.trans (n.2 f).2
+    obtain rfl : z = y := (m.1 z).1.symm.trans (n.1 y).2
+    have comm : Binary.Commutative mul := h.1.2.1.2
+    have left : LeftDistributive add mul := h.2.1
+    have l : mul b c = b := by
+      have := left b a c; rw [q.1, (n.2 b).1, comm b a, p.2, (n.1 _).2] at this; exact this.symm
+    have r : mul c b = c := by
+      have := left c a b; rw [p.1, (n.2 c).1, comm c a, q.2, (n.1 _).2] at this; exact this.symm
+    rw [← l, comm, r]
+
 end rules.pair

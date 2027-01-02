@@ -1,6 +1,18 @@
+import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.Bounds
 import Odbas.ExactRoots
+import Odbas.FarAway
+import Odbas.Radicable
+import Odbas.RationalAsymptotes
+import Odbas.RationalSlopes
+import Odbas.RealOrbits
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℚ, ⁴√…) -/
 
@@ -99,5 +111,78 @@ theorem continuous : PartialUnary.Continuous (fun a b => 0 ≤ b ∧ b ^ 4 = a :
       rw [← h.2]; push_cast
       rw [show (x : ℝ) ^ 4 = (x ^ 2) ^ 2 by ring, Real.sqrt_sq (sq_nonneg _), Real.sqrt_sq x0])
     fun a _ _ => (Real.continuous_sqrt.comp Real.continuous_sqrt).continuousAt
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  Twice.two 0 1 (by norm_num) (by norm_num) (by norm_num)
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  Orbits.rat_roots well_defined (by norm_num) (fun a b h => ⟨h.2, fun e => by have := h.1; rw [e] at this; norm_num at this⟩)
+
+theorem exponential : ¬ PartialUnary.Exponential (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  SumsProducts.partial_exponential_zero well_defined (x := 1) (a := 1) (by norm_num) (by norm_num) (by norm_num)
+
+theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined (x := 1) (by norm_num) (by norm_num)
+
+theorem extensive : ¬ PartialUnary.Extensive (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  fun h => absurd (h 16 2 (by norm_num)) (by norm_num)
+
+theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  fun h => by
+  -- 1 + 1 has no root among the rational numbers
+  obtain ⟨v, ⟨p, k⟩, l⟩ := h 1 1 1 1 (by norm_num) (by norm_num)
+  exact Radicable.two_ne v (by nlinarith)
+
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  Bounds.not_bounded_part fun n => ⟨((⌈n⌉₊ + 1 : ℕ) : ℚ) ^ 4, (⌈n⌉₊ + 1 : ℕ), ⟨Nat.cast_nonneg _, rfl⟩, (Nat.le_ceil n).trans_lt (by push_cast; linarith)⟩
+
+theorem concave : ¬ PartialUnary.Concave (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  fun h => by
+  obtain ⟨v, k, l⟩ := h 1 0 (1 / 2) 1 0 (by norm_num) (by norm_num) ⟨by norm_num, by norm_num⟩
+  obtain ⟨_, k⟩ := k
+  norm_num at k
+  exact Radicable.two_ne (2 * v ^ 2) (by nlinarith)
+
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 1) (by norm_num) (b := 16) (y := 2) (by norm_num) (by norm_num [Rat.dist_eq])
+
+theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  RationalSlopes.root (k := 4) (by decide) fun _ h => ⟨h, rfl⟩
+
+theorem uniformly_continuous :
+    PartialUnary.UniformlyContinuous (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  RationalSlopes.root_uniform four_ne_zero
+
+theorem differentiable : ¬ PartialUnary.Differentiable (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  RationalSlopes.not_differentiable (k := 4) (by decide) fun _ h => ⟨h, rfl⟩
+
+theorem continuously_differentiable :
+    ¬ PartialUnary.ContinuouslyDifferentiable (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  fun ⟨g, e, h⟩ => differentiable ⟨g, e, h.differentiableOn one_ne_zero⟩
+
+theorem smooth : ¬ PartialUnary.Smooth (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  fun ⟨g, e, h⟩ => differentiable ⟨g, e, h.differentiableOn (by simp)⟩
+
+theorem analytic : ¬ PartialUnary.Analytic (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  fun ⟨g, e, h⟩ => differentiable ⟨g, e, h.differentiableOn⟩
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  FarAway.modest 0 1 fun a x e => FarAway.root_small (k := 4) (by norm_num) e.2
+
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  FarAway.not_horizontal_rat
+    (FarAway.flees_on FarAway.rat (fun n => n ^ 4) (fun n => n) (FarAway.up (fun n => by exact_mod_cast FarAway.power_up n (k := 4) (by norm_num))) (fun n => ⟨n.cast_nonneg, rfl⟩) fun n => by simp)
+    (FarAway.nothing (FarAway.negative fun a x e => e.2 ▸ by positivity))
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  FarAway.not_oblique_rat
+    (FarAway.slow_on FarAway.rat FarAway.rat_top (fun n => n ^ 4) (fun n => n) (FarAway.up (fun n => by exact_mod_cast FarAway.power_up n (k := 4) (by norm_num))) (fun n => ⟨n.cast_nonneg, rfl⟩) fun n => by
+      simp only [Rat.cast_pow, Rat.cast_natCast, norm_pow, Real.norm_natCast]; exact_mod_cast FarAway.power_big n (k := 4) (by norm_num))
+    (FarAway.nothing_slant (FarAway.negative fun a x e => e.2 ▸ by positivity))
 
 end unary.rat.fourth_root

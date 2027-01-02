@@ -1,7 +1,13 @@
 import Mathlib.Algebra.Quaternion
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Division
 import Odbas.ExceptZero
+import Odbas.LeftRegular
+import Odbas.Radicable
+import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (ℍ, /) -/
 
@@ -256,5 +262,65 @@ theorem right_divisible_except :
     Partial.Except.RightDivisible (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) 0 :=
   by
   rw [ExceptZero.div_eq_over]; exact ExceptZero.over_rightDivisible ExceptZero.ofField
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Repeats.not_closed closed
+
+theorem torsion_free :
+    ¬ Partial.TorsionFree (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Repeats.not_unital well_defined unital
+
+theorem diassociative :
+    ¬ Partial.Diassociative (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Repeats.not_flexible flexible
+
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Repeats.not_complete_of (z := 0) (b := 1) (fun _ h => absurd rfl h.1) one_ne_zero
+
+theorem semisymmetric :
+    ¬ Partial.Semisymmetric (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property :
+    ¬ Partial.InverseProperty (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent :
+    ¬ Partial.Nilpotent (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable :
+    ¬ Partial.Solvable (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_solvable_of closed
+
+theorem simple :
+    ¬ Partial.Simple (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Radicable.Parts.not_square (a := 0) fun x ⟨b, e⟩ => b (by simpa using e)
+
+private def turned (a : Quaternion ℝ) : Quaternion ℝ := ⟨a.re, -a.imI, -a.imJ, a.imK⟩
+private theorem back (a : Quaternion ℝ) : turned (turned a) = a := by ext <;> simp [turned]
+private theorem turned_mul (a b : Quaternion ℝ) : turned (a * b) = turned a * turned b := by ext <;> simp [turned] <;> ring
+private theorem turned_ne {a : Quaternion ℝ} (h : a ≠ 0) : turned a ≠ 0 := fun e => h (by rw [← back a, e]; ext <;> simp [turned])
+private theorem turned_inv {a : Quaternion ℝ} (h : a ≠ 0) : turned a⁻¹ = (turned a)⁻¹ := by
+  refine eq_inv_of_mul_eq_one_left ?_
+  rw [← turned_mul, inv_mul_cancel₀ h]; ext <;> simp [turned]
+private theorem moves : turned ⟨0, 1, 0, 0⟩ ≠ ⟨0, 1, 0, 0⟩ := fun h => by
+  have h : (-1 : ℝ) = 1 := congrArg (·.imI) h
+  norm_num at h
+
+theorem rigid :
+    ¬ Partial.Rigid (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Symmetries.not_rigid_part turned back (fun a b v ⟨n, e⟩ => ⟨turned_ne n, by
+    rw [← e, div_eq_mul_inv, div_eq_mul_inv, turned_mul, turned_inv n]⟩) moves
 
 end binary.quaternion.right_div

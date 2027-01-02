@@ -49,4 +49,15 @@ theorem anticommutative :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Nary.Anticommutative (List.prod : List (Padic p) → Padic p) :=
   fun h => Lists.not_anticommutative folds (a := (0 : Padic 2)) (b := 0) (by norm_num) (h 2)
 
+theorem near_unanimity :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Nary.NearUnanimity (List.prod : List (Padic p) → Padic p) :=
+  fun _ _ => Lists.not_nearUnanimity folds (a := 1) (b := 0) (by rw [mul_zero, mul_zero]; exact zero_ne_one)
+
+theorem malcev : ∀ (p : ℕ) [Fact p.Prime], ¬ Nary.Malcev (List.prod : List (Padic p) → Padic p) :=
+  fun _ _ => Lists.not_malcev folds (a := 0) (b := 1) (by rw [zero_mul]; exact zero_ne_one)
+
+theorem conical : ∀ (p : ℕ) [Fact p.Prime], ¬ Nary.Conical (List.prod : List (Padic p) → Padic p) :=
+  fun _ _ => Lists.not_conical folds (a := -1) (b := -1) (by rw [neg_mul_neg, one_mul])
+    (fun h => two_ne_zero (α := Padic _) (by rw [← one_add_one_eq_two]; exact eq_neg_iff_add_eq_zero.mp h.symm))
+
 end nary.padic_rat.prod

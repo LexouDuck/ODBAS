@@ -1,6 +1,11 @@
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Radicable
+import Odbas.Symmetries
+import Odbas.Torsion
 
 /-! (ℝⁿ, ⊙) -/
 
@@ -75,5 +80,21 @@ theorem regular : Binary.Regular ((· * ·) : (Fin n → ℝ) → (Fin n → ℝ
   ⟨fun i => (a i)⁻¹, funext fun i => by
     show a i * (a i)⁻¹ * a i = a i
     by_cases h : a i = 0 <;> simp [h]⟩
+
+theorem torsion_free :
+    ∀ (n : ℕ) [NeZero n], ¬ Binary.TorsionFree ((· * ·) : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) :=
+  fun n _ => Torsion.minus (R := Fin n → ℝ) fun h => by have h : (-1 : ℝ) = 1 := congrFun h 0; norm_num at h
+
+theorem radicable :
+    ∀ (n : ℕ) [NeZero n], ¬ Binary.Radicable ((· * ·) : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) :=
+  fun n _ => Radicable.not_square (a := fun _ => -1) fun x h => by
+    have h : x 0 * x 0 = -1 := congrFun h 0
+    nlinarith [mul_self_nonneg (x 0)]
+
+theorem rigid :
+    ∀ (n : ℕ) [NeZero n], ¬ Binary.Rigid ((· * ·) : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) :=
+  fun n _ => Symmetries.not_rigid (·⁻¹) inv_inv mul_inv (a := fun _ => 2) fun h => by
+    have h := congrFun h 0
+    norm_num at h
 
 end binary.vector.hadamard

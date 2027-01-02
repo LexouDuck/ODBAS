@@ -1,4 +1,8 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
+import Odbas.Towers
 
 /-! (𝔹, ⊻) -/
 
@@ -48,5 +52,14 @@ theorem central : ¬ Central Bool.xor := by decide
 theorem regular : Regular Bool.xor := by decide
 theorem uniquely_regular : UniquelyRegular Bool.xor := by decide
 theorem moufang : Moufang Bool.xor := by decide
+
+theorem simple : Binary.Simple Bool.xor :=
+  ⟨by decide, false, by decide, ⟨true, by decide⟩, fun N ⟨o, m, _, _⟩ => by
+    by_cases h : N true
+    · exact .inr fun a => by cases a; exacts [o, h]
+    · exact .inl fun a k => by cases a; exacts [rfl, (h k).elim]⟩
+
+theorem rigid : Binary.Rigid Bool.xor :=
+  by decide
 
 end binary.bool.xor

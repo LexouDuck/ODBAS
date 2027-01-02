@@ -1,8 +1,10 @@
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Distances
 import Odbas.NearMisses
+import Odbas.Symmetries
 
 /-! (ℚ⁺, dist) -/
 
@@ -206,5 +208,11 @@ theorem right_divisible :
 theorem right_divisible_not_unique :
     Binary.NotUnique.RightDivisible (fun a b => ⟨|a.1 - b.1|, abs_nonneg _⟩ : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x}) :=
   far.reaches' fun a b => ⟨⟨a.1 + b.1, add_nonneg a.2 b.2⟩, rfl⟩
+
+theorem rigid :
+    ¬ Binary.Rigid (fun a b => ⟨|a.1 - b.1|, abs_nonneg _⟩ : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x}) :=
+  Symmetries.not_rigid_pair (fun x => ⟨2 * x.1, mul_nonneg zero_le_two x.2⟩) (fun x => ⟨x.1 / 2, div_nonneg x.2 zero_le_two⟩)
+  (fun a => Subtype.ext (mul_div_cancel_left₀ a.1 two_ne_zero)) (fun a => Subtype.ext (mul_div_cancel₀ a.1 two_ne_zero))
+  (fun a b => Subtype.ext (by show 2 * |a.1 - b.1| = |2 * a.1 - 2 * b.1|; rw [← mul_sub, abs_mul, abs_two])) (a := ⟨1, zero_le_one⟩) fun h => by have h := congrArg Subtype.val h; norm_num at h
 
 end binary.rat_nonneg.distance

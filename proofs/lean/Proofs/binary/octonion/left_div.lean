@@ -1,5 +1,12 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.ExceptZero
 import Odbas.LeftDivision
+import Odbas.LeftRegular
+import Odbas.Radicable
+import Odbas.RealSymmetries
+import Odbas.Repeats
+import Odbas.Symmetries
 import Proofs.binary.octonion.right_div
 
 /-! (𝕆, \) -/
@@ -265,5 +272,61 @@ theorem right_divisible :
 theorem right_divisible_except :
     Partial.Except.RightDivisible (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) 0 :=
   ExceptZero.under_rightDivisible ExceptZero.ofOctonion
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Repeats.not_closed closed
+
+theorem torsion_free :
+    ¬ Partial.TorsionFree (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Repeats.not_unital well_defined unital
+
+theorem diassociative :
+    ¬ Partial.Diassociative (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Repeats.not_flexible flexible
+
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Repeats.not_complete_of (z := 0) (b := 1) (fun _ h => absurd rfl h.1) one_ne_zero
+
+theorem semisymmetric :
+    ¬ Partial.Semisymmetric (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property :
+    ¬ Partial.InverseProperty (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent :
+    ¬ Partial.Nilpotent (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable :
+    ¬ Partial.Solvable (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Partial.not_solvable_of closed
+
+theorem simple :
+    ¬ Partial.Simple (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Partial.not_simple_of closed
+
+private theorem inv_neg : (-1 : Octonion)⁻¹ = -1 := by
+  have h := Hypercomplex.mul_inv (a := (-1 : Octonion)) (neg_ne_zero.mpr one_ne_zero)
+  rw [neg_mul, _root_.one_mul] at h; exact neg_eq_iff_eq_neg.mp h
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
+  LeftRegular.not_of well_defined (a := -1) (b := 1) (v := -1) ⟨neg_ne_zero.mpr one_ne_zero, by rw [inv_neg, _root_.mul_one]⟩
+    (fun h => by
+      have h := h.2; rw [inv_neg, neg_mul_neg, _root_.mul_one] at h
+      have k : (1 + 1) • (1 : Octonion) = 0 := by rw [succ_nsmul, one_nsmul]; exact eq_neg_iff_add_eq_zero.mp h
+      exact Hypercomplex.nsmul_ne 1 k)
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Radicable.Parts.not_square (a := 0) fun x ⟨b, e⟩ => by rw [Hypercomplex.inv_mul b] at e; exact one_ne_zero e
+
+theorem rigid :
+    ¬ Partial.Rigid (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Symmetries.pairs_left
 
 end binary.octonion.left_div

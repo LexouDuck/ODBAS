@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
 
 /-! (∅, ∅) -/
 
@@ -49,5 +52,16 @@ theorem regular : Regular Odbas.Empty.op := by decide
 theorem uniquely_regular : UniquelyRegular Odbas.Empty.op := by decide
 theorem power_associative : PowerAssociative Odbas.Empty.op := by decide
 theorem moufang : Moufang Odbas.Empty.op := by decide
+
+theorem left_involutory : Binary.LeftInvolutory Odbas.Empty.op :=
+  nofun
+
+theorem functionally_complete : Binary.FunctionallyComplete Odbas.Empty.op :=
+  fun _ f => by
+    have : f = fun x => x 0 := funext fun x => nomatch x 0
+    rw [this]; exact .variable 0
+
+theorem rigid : Binary.Rigid Odbas.Empty.op :=
+  Symmetries.rigid_one
 
 end binary.empty.empty

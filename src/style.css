@@ -102,8 +102,11 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .filter { display: grid; grid-template-columns: 6rem 1fr; align-items: start; }
 .filter .label { padding-top: .125rem; font-size: .875rem; color: var(--soft); }
 .filter .label a { display: block; width: max-content; }
-.chips { display: flex; flex-wrap: wrap; gap: .25rem; }
-.chips > * { min-width: 2rem; padding: .0625rem .5rem; text-align: center; text-decoration: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 3px; }
+/* A line before each group. The ones at the start of a row are cut off at the left edge. */
+.chips { display: flex; flex-wrap: wrap; gap: .25rem 0; overflow: hidden; }
+.chips .group { display: flex; flex-wrap: wrap; gap: .25rem; margin-left: calc(-.5rem - 1px); padding: 0 1rem 0 .5rem; border-left: 1px solid var(--soft); }
+.chips .group > * { min-width: 2rem; padding: .0625rem .5rem; text-align: center; text-decoration: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 3px; }
+.chips a:focus-visible { outline-offset: -2px; }
 .chips a:hover { border-color: var(--ink); }
 .chips a[aria-current] { background: var(--ink); color: var(--page); border-color: var(--ink); }
 .chips .blank:not([aria-current]) { color: var(--soft); border-style: dashed; }
@@ -114,7 +117,12 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .matrix th, .matrix td { padding: 0; height: 1.625rem; background: var(--page); font-weight: 400; }
 .matrix td { min-width: 1.75rem; text-align: center; border-bottom: 1px solid var(--tint); }
 .matrix td a { display: grid; place-items: center; height: 100%; }
-.row-filter { display: inline-grid; place-items: center; width: 1.375rem; height: 1.375rem; margin: 0 .375rem 0 -1.75rem; padding: 0; vertical-align: middle; border-color: transparent; background: none; color: var(--soft); }
+.row-filter, .row-pin { display: inline-grid; place-items: center; width: 1.375rem; height: 1.375rem; margin: 0 .375rem 0 0; padding: 0; vertical-align: middle; border-color: transparent; background: none; color: var(--soft); }
+.row-pin { margin: 0 0 0 -3.125rem; }
+.row-pin svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+.row-pin:hover svg { opacity: 1; }
+.row-pin[aria-pressed="true"] { color: var(--link); }
+.row-pin[aria-pressed="true"] svg { fill: currentColor; opacity: 1; }
 .row-filter[aria-pressed="true"] { border-color: var(--ink); }
 .funnel { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linejoin: round; opacity: .55; }
 .row-filter:hover .funnel { opacity: 1; }
@@ -126,9 +134,15 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .matrix thead tr:last-child th { top: 2rem; min-width: 1.75rem; border-bottom: 1px solid var(--ink); }
 .matrix thead a { color: var(--ink); text-decoration: none; padding: 0 .3125rem; }
 .matrix thead a:hover, .matrix tbody th a:hover { text-decoration: underline; }
-.matrix thead .corner.corner { left: 0; z-index: 3; padding: 0 .375rem .25rem; text-align: left; vertical-align: bottom; font-size: .8125rem; color: var(--soft); border-bottom: 1px solid var(--ink); }
-.matrix thead .corner a { display: block; width: max-content; padding: 0; color: var(--link); text-decoration: underline; }
-.matrix tbody th { position: sticky; left: 0; z-index: 1; padding: 0 1rem 0 1.75rem; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--tint); }
+.matrix thead .corner.corner { left: 0; z-index: 3; padding: 0 .375rem .125rem; text-align: left; vertical-align: bottom; line-height: 1.25rem; font-size: .8125rem; color: var(--soft); border-bottom: 1px solid var(--ink); }
+.matrix thead .corner a { float: right; margin-right: .25rem; padding: 0; color: var(--link); text-decoration: underline; }
+.matrix tbody th { position: sticky; left: 0; z-index: 1; padding: 0 1rem 0 3.125rem; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--tint); }
+.matrix tbody .none { color: var(--soft); font-style: italic; }
+/* they stay under the head of the table, unless they would hide most of the rest */
+.matrix .pinned { position: sticky; top: 3.625rem; z-index: 2; }
+.matrix .pinned:has(> :nth-child(13)) { position: static; }
+.matrix .pinned tr:last-child > * { border-bottom-color: var(--ink); }
+.matrix .corner input { display: block; width: calc(100% - .25rem); height: 1.625rem; margin: .1875rem 0 .125rem; padding: 0 .375rem; font-size: .875rem; color: var(--ink); }
 .matrix tbody th a { color: var(--ink); text-decoration: none; }
 .matrix tbody tr:hover > * { background: var(--tint); }
 .matrix .first-named > * { border-top: 1px solid var(--ink); }
@@ -139,6 +153,11 @@ input[type=search], select, textarea, button { font: inherit; color: inherit; ba
 .definition { margin-bottom: .75rem; padding: .625rem 0; border-block: 1px solid var(--rule); font-size: 1.1875rem; overflow-wrap: anywhere; }
 .definition p { margin: 0; }
 .definition .context { font-size: 1rem; color: var(--soft); }
+h1.rule { font-size: 1.75rem; }
+.parts { border-collapse: collapse; font-size: 1rem; }
+.parts th, .parts td { padding: .1875rem 1.5rem .1875rem 0; text-align: left; vertical-align: baseline; font-weight: 400; }
+.parts .last > * { padding-top: .5rem; }
+.what { font-size: .875rem; color: var(--soft); }
 sub, sup { font-size: .7em; line-height: 0; }
 sub sub, sup sub { font-size: .8em; }
 /* what belongs to this algebra: tells the ⇒ of (𝔹, ⇒) from "implies" */
@@ -242,6 +261,9 @@ sub sub, sup sub { font-size: .8em; }
 .proof summary .mark { margin-right: .375rem; }
 .proof summary span { color: var(--soft); }
 .proof.incomplete summary span { color: var(--doubt); }
+.folded { border-bottom: 1px solid var(--rule); }
+.folded > summary { padding: .5rem 0; cursor: pointer; }
+.folded[open] { padding-bottom: .75rem; }
 .written { margin-top: .75rem; }
 .written pre { margin-bottom: .25rem; }
 .written .links { margin-bottom: .5rem; }
@@ -283,10 +305,14 @@ button:hover { border-color: var(--ink); }
 	.search, .search input { width: 100%; }
 	.certainty div { grid-template-columns: 1fr; }
 	.filter { grid-template-columns: minmax(0, 1fr); }
-	/* four lines that scroll sideways, or they would fill the screen */
-	.chips { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; }
+	/* four lines that scroll sideways, or they would fill the screen: each group is read from top to bottom */
+	.chips { flex-wrap: nowrap; overflow-x: auto; }
+	.chips .group { flex: none; display: grid; grid-template-rows: repeat(4, max-content); grid-auto-flow: column; grid-auto-columns: auto; margin-left: 0; padding: 0 .5rem; }
+	.chips .group:first-child { padding-left: 0; border-left: 0; }
 	.filter .label a { display: inline; margin-left: .75rem; }
 	.matrix .aliases { display: none; }
-	.matrix tbody th { max-width: 9.5rem; white-space: normal; line-height: 1.1; }
+	.matrix tbody th { max-width: 11rem; white-space: normal; line-height: 1.1; }
+	.matrix .corner .rows { display: none; }
+	.matrix tbody th, .matrix .corner { min-width: 9.5rem; }
 	.list th, .list td { padding-right: .75rem; }
 }

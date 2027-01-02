@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
 
 /-! (𝕋, ⇒_Ł) -/
 
@@ -56,5 +59,20 @@ theorem power_associative : ¬ Binary.PowerAssociative Odbas.Trit.imp :=
   fun h => absurd (h .«0» 0 1) (by decide)
 
 -- Not proved here, though the rules may settle it: periodic, power-associative
+
+/-- What the three elements become. -/
+private def moved (x y z : Trit) : Trit → Trit
+  | .«0» => x
+  | .«1» => y
+  | .«2» => z
+
+theorem rigid : Binary.Rigid Odbas.Trit.imp :=
+  fun f _ b _ h => by
+  have key : ∀ x y z : Trit, (∀ a b, moved x y z a = moved x y z b → a = b) →
+      (∀ a b, moved x y z (Odbas.Trit.imp a b) = Odbas.Trit.imp (moved x y z a) (moved x y z b)) → ∀ a, moved x y z a = a := by decide
+  have e : f = moved (f .«0») (f .«1») (f .«2») := funext fun a => by cases a <;> rfl
+  have k := key (f .«0») (f .«1») (f .«2»)
+  rw [← e] at k
+  exact k (fun x y l => by rw [← b x, l, b]) h
 
 end binary.trit.imp_luk

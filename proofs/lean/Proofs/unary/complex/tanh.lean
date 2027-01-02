@@ -1,8 +1,18 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Odbas.ComplexAsymptotes
+import Odbas.ComplexOrbits
+import Odbas.ComplexSlopes
 import Odbas.Domains
+import Odbas.FarAway
+import Odbas.FixedPoints
+import Odbas.Hyperbolic
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℂ, tanh) -/
 
@@ -126,5 +136,56 @@ theorem smooth :
 theorem analytic :
     PartialUnary.Analytic (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
   regular.analytic
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
+  FixedPoints.tan_second.elim fun x ⟨n, h, e⟩ => Twice.two 0 (x * Complex.I : ℂ) zero
+    -- tanh(i x) = i tan(x)
+    ⟨by rw [Complex.cosh_mul_I]; exact_mod_cast h, by rw [Complex.tanh_mul_I, ← Complex.ofReal_tan, e]⟩
+    (mul_ne_zero (by exact_mod_cast n) Complex.I_ne_zero).symm
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
+  Orbits.tan_orbit.elim fun x ⟨h, inj⟩ => Orbits.partial well_defined (fun n => (x n * Complex.I : ℂ))
+    -- tanh(i x) = i tan(x)
+    (fun n => ⟨by rw [Complex.cosh_mul_I]; exact_mod_cast (h n).1, by rw [Complex.tanh_mul_I, ← Complex.ofReal_tan, (h n).2]⟩)
+    fun _ _ e => inj (Complex.ofReal_injective (mul_right_cancel₀ Complex.I_ne_zero e))
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_exponential_zero well_defined zero one Complex.I_ne_zero
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_logarithmic_one (x := (Real.tanh 1 : ℝ)) well_defined ⟨by rw [← Complex.ofReal_one, ← Complex.ofReal_cosh]; exact_mod_cast (Real.cosh_pos 1).ne', by rw [Complex.ofReal_tanh, Complex.ofReal_one]⟩
+    (by exact_mod_cast Hyperbolic.tanh_pos.ne')
+
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
+  Steepness.not_isometry_part (a := Real.pi * Complex.I) (b := 0) (x := 0) (y := 0) ⟨by rw [Complex.cosh_mul_I, Complex.cos_pi]; norm_num, by rw [Complex.tanh, Complex.sinh_mul_I, Complex.sin_pi, zero_mul, zero_div]⟩ ⟨by rw [Complex.cosh_zero]; exact one_ne_zero, Complex.tanh_zero⟩
+  (by rw [dist_self]; exact (dist_pos.mpr (mul_ne_zero (by exact_mod_cast Real.pi_pos.ne') Complex.I_ne_zero)).ne)
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
+  ComplexSlopes.tanh
+
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
+  fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
+  FarAway.periodic_complex (p := 2 * Real.pi * Complex.I) Complex.two_pi_I_ne_zero (fun a x => by simp only [Complex.tanh_eq_sinh_div_cosh, FarAway.sinh_turn, FarAway.cosh_turn])
+    (⟨by rw [Complex.cosh_zero]; norm_num, Complex.tanh_zero⟩)
+    (FarAway.tanh_quarter) Complex.I_ne_zero.symm
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
+  FarAway.periodic_complex_slant (p := 2 * Real.pi * Complex.I) Complex.two_pi_I_ne_zero (fun a x => by simp only [Complex.tanh_eq_sinh_div_cosh, FarAway.sinh_turn, FarAway.cosh_turn])
+    (⟨by rw [Complex.cosh_zero]; norm_num, Complex.tanh_zero⟩)
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
+  FarAway.pole (Real.pi / 2 * Complex.I) FarAway.tanh_near FarAway.tanh_up
 
 end unary.complex.tanh

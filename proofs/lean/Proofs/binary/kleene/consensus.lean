@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
 
 /-! (K₃, ⊗) -/
 
@@ -49,5 +52,8 @@ theorem jordan_identity : JordanIdentity Odbas.Kleene.consensus := by decide
 theorem central : ¬ Central Odbas.Kleene.consensus := by decide
 theorem left_divisible : ¬ LeftDivisible Odbas.Kleene.consensus := by decide
 theorem right_divisible : ¬ RightDivisible Odbas.Kleene.consensus := by decide
+
+theorem rigid : ¬ Binary.Rigid Odbas.Kleene.consensus :=
+  Symmetries.not_rigid (fun x => match x with | .T => .F | .U => .U | .F => .T) (by decide) (by decide) (a := .T) (by decide)
 
 end binary.kleene.consensus

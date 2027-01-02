@@ -5,7 +5,15 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Odbas.Bounds
 import Odbas.Domains
+import Odbas.FixedPoints
+import Odbas.RealAsymptotes
+import Odbas.RealOrbits
+import Odbas.Slopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℝ, tan) -/
 
@@ -139,5 +147,69 @@ theorem smooth : PartialUnary.Smooth (fun a b => Real.cos a ≠ 0 ∧ Real.tan a
 theorem analytic :
     PartialUnary.Analytic (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
   regular.analytic
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  FixedPoints.tan_second.elim fun x ⟨n, h⟩ => Twice.two 0 x zero h n.symm
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  Orbits.tan_orbit.elim fun x ⟨h, inj⟩ => Orbits.partial well_defined x h inj
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential_zero well_defined zero one one_ne_zero
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined ⟨Real.cos_one_pos.ne', rfl⟩ (Real.tan_pos_of_pos_of_lt_pi_div_two one_pos (by linarith [Real.pi_gt_three])).ne'
+
+theorem extensive :
+    ¬ PartialUnary.Extensive (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  fun h => absurd (h Real.pi 0 ⟨by rw [Real.cos_pi]; norm_num, Real.tan_pi⟩) (not_le.mpr Real.pi_pos)
+
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- there is no result for a quarter of a turn
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h (Real.pi / 4) (Real.pi / 4) _ _ ⟨by rw [Real.cos_pi_div_four]; positivity, rfl⟩ ⟨by rw [Real.cos_pi_div_four]; positivity, rfl⟩
+  exact k (by rw [show Real.pi / 4 + Real.pi / 4 = Real.pi / 2 by ring, Real.cos_pi_div_two])
+
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  Bounds.of_surjective_part surjective
+
+theorem concave : ¬ PartialUnary.Concave (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- there is no result halfway
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h 0 Real.pi (1 / 2) _ _ ⟨by rw [Real.cos_zero]; exact one_ne_zero, rfl⟩ ⟨by rw [Real.cos_pi]; norm_num, rfl⟩ ⟨by norm_num, by norm_num⟩
+  exact k (by rw [show 1 / 2 * 0 + (1 - 1 / 2) * Real.pi = Real.pi / 2 by ring, Real.cos_pi_div_two])
+
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := Real.pi) (b := 0) (x := 0) (y := 0) ⟨by rw [Real.cos_pi]; norm_num, Real.tan_pi⟩ ⟨by rw [Real.cos_zero]; exact one_ne_zero, Real.tan_zero⟩
+  (by rw [dist_self]; exact (dist_pos.mpr Real.pi_pos.ne').ne)
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  Slopes.tan
+
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  FarAway.periodic_real (p := Real.pi) Real.pi_pos (fun a x => by simp only [Real.cos_add_pi, Real.tan_add_pi, ne_eq, neg_eq_zero])
+    (⟨by rw [Real.cos_zero]; norm_num, Real.tan_zero⟩)
+    (⟨by rw [Real.cos_pi_div_four]; positivity, Real.tan_pi_div_four⟩) (by norm_num)
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  FarAway.periodic_real_slant (p := Real.pi) Real.pi_pos (fun a x => by simp only [Real.cos_add_pi, Real.tan_add_pi, ne_eq, neg_eq_zero])
+    (⟨by rw [Real.cos_zero]; norm_num, Real.tan_zero⟩)
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  FarAway.left_of (Real.pi / 2) FarAway.far_top FarAway.cos_low Real.tendsto_tan_pi_div_two
 
 end unary.real.tan

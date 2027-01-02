@@ -37,6 +37,7 @@ class RuleRow:
 	id: int
 	kind: str
 	origin: str
+	slug: str
 	text: str
 	clauses: list[list[tuple[str, bool]]]  # each: at least one of these literals is true
 	properties: list[tuple[str, str]]      # (property key, role)
@@ -61,12 +62,12 @@ def all_rules(catalogue: Catalogue, proved: dict[str, dict]) -> list[RuleRow]:
 			clauses.append([(prop, value)] + [(part, truth is not value) for part, truth in parts])
 			text = f"{prop} = " + (sign.join(entry[field]).replace("!", "¬") or "always")
 			roles = [(full, "conclusion")] + [(key(kind, part), "premise") for part, _ in parts]
-			rows.append(RuleRow(len(rows) + 1, kind, "definition", text, clauses, roles))
+			rows.append(RuleRow(len(rows) + 1, kind, "definition", prop, text, clauses, roles))
 	for kind, rules in catalogue.rules.items():
 		for rule in rules:
 			clause = [(p, not v) for p, v in rule.premises] + [rule.conclusion]
 			roles = [(key(kind, p), "premise") for p, _ in rule.premises] + [(key(kind, rule.conclusion[0]), "conclusion")]
-			rows.append(RuleRow(len(rows) + 1, kind, "theorem", rule.text, [clause], roles, proved.get(f"rules.{snake(kind)}.{rule.id}")))
+			rows.append(RuleRow(len(rows) + 1, kind, "theorem", rule.id.replace("_", "-"), rule.text, [clause], roles, proved.get(f"rules.{snake(kind)}.{rule.id}")))
 	return rows
 
 
@@ -194,8 +195,8 @@ def read_checked() -> tuple[list[dict], dict[str, dict]]:
 	return proofs, rules
 
 
-def read_elements() -> dict[Fact, str]:
-	"""What the only element is, that a property is about: see tools/elements.py."""
+def read_elements() -> dict[Fact, str | None]:
+	"""What the only element is, that a property is about: see tools/elements.py. None, if it is not seen."""
 	path = BUILD / "proofs" / "lean.json"
 	found = json.loads(path.read_text(encoding="utf-8")).get("elements", []) if path.exists() else []
 	return {(x["algebra"], x["property"]): x["element"] for x in found}
@@ -360,10 +361,11 @@ def build(target: Path) -> None:
 	grades = Grades(catalogue, deduction, rules, near)
 	assertions: dict[Fact, tuple] = {}
 	found = read_elements()
+	wanted = [fact for fact, element in found.items() if not element]
 	for fact in deduction.truth:
 		status, detail = grades.of(fact)
 		if status in ("holds", "where-defined"):
-			if fact in found and catalogue.remarks.get(fact) == found[fact]:
+			if found.get(fact) and catalogue.remarks.get(fact) == found[fact]:
 				raise DataError(f"data/remarks.toml: {' '.join(fact)}: the proof already says “{found[fact]}”")
 			found[fact] = catalogue.remarks.get(fact) or found.get(fact)
 		evidence = "proved" if fact in near or fact in facts and fact not in grades.why else "derived"
@@ -375,8 +377,8 @@ def build(target: Path) -> None:
 		if status in ("holds", "where-defined") and not detail and "all_of" in entry and "∃!" in entry.get("definition", ""):
 			parts = [found.get((algebra, slug)) for slug in entry["all_of"]]
 			assertions[algebra, prop] = status, evidence, both_elements(entry["definition"], parts, deduction.truth.get((algebra, "commutative")) is True)
-		if status in ("holds", "where-defined") and not assertions[algebra, prop][2] and "∃!" in entry.get("definition", "") and algebra.split("/")[1] != "empty":
-			print(f"{algebra}: what is the only element, for {prop}? It is not seen in the proof: data/remarks.toml can say it")
+	for algebra, prop in sorted(fact for fact in wanted if not assertions[fact][2] and fact[0].split("/")[1] != "empty"):
+		print(f"{algebra}: what is the only element, for {prop}? It is not seen in the proof: data/remarks.toml can say it")
 	# Before `make proofs`, nothing is proved at all, and that is no mistake in the remarks.
 	if (BUILD / "proofs" / "lean.json").exists():
 		for algebra, prop in sorted(catalogue.remarks.keys() - assertions.keys()):
@@ -408,13 +410,13 @@ def build(target: Path) -> None:
 		structure_id[slug] = number
 		insert("structure", {"id": number, "slug": slug, "kind": entry.get("kind", "set"),
 			"elements": " ".join(entry.get("elements", [])),
-			**common(entry, "symbol", "name", "description", "cardinality", "cardinality_class", "wikipedia", "mathworld")})
+			**common(entry, "grouping", "symbol", "name", "description", "cardinality", "cardinality_class", "wikipedia", "mathworld")})
 		aliases("structure_id", number, entry)
 	for number, (key, entry) in enumerate(catalogue.operations.items(), 1):
 		operation_id[key] = number
 		kind, slug = key.split("/")
 		insert("operation", {"id": number, "kind": kind, "slug": slug,
-			**common(entry, "symbol", "name", "description", "wikipedia", "mathworld")})
+			**common(entry, "grouping", "symbol", "name", "description", "wikipedia", "mathworld")})
 		aliases("operation_id", number, entry)
 	for number, (key, entry) in enumerate(catalogue.properties.items(), 1):
 		property_id[key] = number
@@ -456,9 +458,12 @@ def build(target: Path) -> None:
 				"definition_id": definition_id[same], "used": int(definition["used"])})
 	for key, language, source, path, partial, near_miss in formal_definitions(catalogue):
 		db.execute("INSERT INTO property_definition VALUES (?, ?, ?, ?, ?, ?)", (property_id[key], language, source, path, int(partial), near_miss))
+	explained = [f for f in assertions if assertions[f][1] == "derived"]
+	why = deduction.why | grades.why
+	uses = Counter(why[fact][0].id for fact in explained)
 	for rule in rules:
 		proof = rule.proof or {}
-		insert("rule", {"id": rule.id, "kind": rule.kind, "origin": rule.origin, "text": rule.text, **common(proof, "path", "line", "source")})
+		insert("rule", {"id": rule.id, "kind": rule.kind, "slug": rule.slug, "origin": rule.origin, "text": rule.text, "uses": uses[rule.id], **common(proof, "path", "line", "source")})
 		for key, role in dict.fromkeys(rule.properties):
 			insert("rule_property", {"property_id": property_id[key], "rule_id": rule.id, "role": role})
 
@@ -467,8 +472,6 @@ def build(target: Path) -> None:
 		status, evidence, detail = assertions[fact]
 		a, p = ids(fact)
 		insert("assertion", {"algebra_id": a, "property_id": p, "status": status, "evidence": evidence, "detail": detail})
-	explained = [f for f in assertions if assertions[f][1] == "derived"]
-	why = deduction.why | grades.why
 	for fact in sorted(explained, key=ids):
 		rule, premises = why[fact]
 		a, p = ids(fact)
@@ -497,6 +500,14 @@ def build(target: Path) -> None:
 			"created": created, "updated": updated,
 			**common(proof, "language", "state", "verdict", "statement", "path", "line", "end_line")})
 		insert("proof_source", {"proof_id": number, "source": proof["source"]})
+	theorems: dict[tuple, int] = {}
+	for number, proof in enumerate(proofs, 1):
+		for position, theorem in enumerate(proof.get("theorems", []), 1):
+			place = (theorem["path"], theorem["name"])
+			if place not in theorems:
+				theorems[place] = len(theorems) + 1
+				insert("theorem", {"id": theorems[place], "language": proof["language"], **common(theorem, "name", "source", "library", "path", "line", "end_line")})
+			insert("proof_theorem", {"proof_id": number, "position": position, "theorem_id": theorems[place]})
 	for proof in proofs:
 		for used in proof.get("uses", []):
 			if used in numbers and proof["name"] in numbers:
@@ -529,7 +540,7 @@ def build(target: Path) -> None:
 
 
 # How the facts are proved: most of the database, and only for the page of a fact.
-PROOFS = ("proof_use", "proof_source", "proof", "derivation_premise", "derivation")
+PROOFS = ("proof_theorem", "theorem", "proof_use", "proof_source", "proof", "derivation_premise", "derivation")
 
 
 def build_facts(source: Path, target: Path) -> None:

@@ -2,7 +2,9 @@ import Mathlib.Basic.NNReal.Defs
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Averages
+import Odbas.Symmetries
 
 /-! (ℝ⁺, mean) -/
 
@@ -170,5 +172,9 @@ theorem right_divisible :
     ¬ Binary.RightDivisible (fun a b => (a + b) / 2 : NNReal → NNReal → NNReal) :=
   halfway.not_rightDivisible (a := 1) (b := 0) fun x h => by
   have := NNReal.coe_nonneg x; rw [NNReal.coe_zero, NNReal.coe_one] at h; linarith
+
+theorem rigid : ¬ Binary.Rigid (fun a b => (a + b) / 2 : NNReal → NNReal → NNReal) :=
+  Symmetries.not_rigid_pair (2 * ·) (· / 2) (fun a => mul_div_cancel_left₀ a two_ne_zero) (fun a => mul_div_cancel₀ a two_ne_zero)
+  (fun a b => by ring) (a := 1) (by norm_num)
 
 end binary.real_nonneg.mean

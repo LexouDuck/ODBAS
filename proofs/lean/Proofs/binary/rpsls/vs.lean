@@ -1,4 +1,8 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.PairLaws
+import Odbas.Symmetries
 
 /-! (RPSLS, vs) -/
 
@@ -50,5 +54,15 @@ theorem uniquely_regular : UniquelyRegular Odbas.Hand5.vs := by decide
 theorem moufang : ¬ Moufang Odbas.Hand5.vs := by decide
 
 -- Not proved here, though the rules may settle it: periodic
+
+theorem diassociative : Binary.Diassociative Odbas.Hand5.vs :=
+  PairLaws.commutative (by decide) (by decide) (by decide)
+
+theorem left_regular : Binary.LeftRegular Odbas.Hand5.vs :=
+  by decide
+
+theorem rigid : ¬ Binary.Rigid Odbas.Hand5.vs :=
+  Symmetries.not_rigid_pair (fun x => match x with | .rock => .paper | .paper => .scissors | .scissors => .Spock | .Spock => .lizard | .lizard => .rock)
+    (fun x => match x with | .rock => .lizard | .paper => .rock | .scissors => .paper | .Spock => .scissors | .lizard => .Spock) (by decide) (by decide) (by decide) (a := .rock) (by decide)
 
 end binary.rpsls.vs

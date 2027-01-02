@@ -1,5 +1,11 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.LeftRegular
 import Odbas.NearMisses
+import Odbas.PairLaws
+import Odbas.Symmetries
 import Odbas.TableFacts
+import Odbas.TableSymmetries
 
 /-! (R, ⟕) -/
 
@@ -182,5 +188,17 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Binary.RightDivisible (Odbas.Table.leftJoin : Odbas.Table → Odbas.Table → Odbas.Table) :=
   not_rightDivisible_of_left (fun _ _ => Finset.subset_union_left)
+
+theorem diassociative :
+    Binary.Diassociative (Odbas.Table.leftJoin : Odbas.Table → Odbas.Table → Odbas.Table) :=
+  PairLaws.first_two leftJoin_self leftJoin_same leftJoin_leftJoin leftJoin_back leftJoin_twice fun a b =>
+    leftJoin_absorb (Finset.union_comm b.columns a.columns).subset
+
+theorem left_regular :
+    Binary.LeftRegular (Odbas.Table.leftJoin : Odbas.Table → Odbas.Table → Odbas.Table) :=
+  leftJoin_back
+
+theorem rigid : ¬ Binary.Rigid (Odbas.Table.leftJoin : Odbas.Table → Odbas.Table → Odbas.Table) :=
+  TableSymmetries.total TableSymmetries.turn_leftJoin
 
 end binary.relation.outer_join_left

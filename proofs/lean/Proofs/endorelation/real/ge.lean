@@ -1,5 +1,9 @@
 import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Basic.Real.Basic
+import Odbas.Between
+import Odbas.Complete
+import Odbas.Moves
 import Odbas.Relations
 
 /-! (ℝ, ≥) -/
@@ -111,5 +115,14 @@ theorem comparable : Endorelation.Comparable ((· ≥ ·) : ℝ → ℝ → Prop
   Relations.Total.Weak.comparable le o.toTotal
 
 theorem set_like : Endorelation.SetLike ((· ≥ ·) : ℝ → ℝ → Prop) := Endorelation.setLike _
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≥ ·) : ℝ → ℝ → Prop) :=
+  Between.not_ge (zero_lt_one : (0 : ℝ) < 1)
+
+theorem homogeneous : Endorelation.Homogeneous ((· ≥ ·) : ℝ → ℝ → Prop) :=
+  (Moves.even_group (S := ℝ)).ge
+
+theorem dedekind_complete : Endorelation.DedekindComplete ((· ≥ ·) : ℝ → ℝ → Prop) :=
+  Complete.ge
 
 end endorelation.real.ge

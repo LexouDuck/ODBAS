@@ -3,7 +3,13 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Int
 import Odbas.Analysis
+import Odbas.Bounds
+import Odbas.ComplexOrbits
+import Odbas.FarAway
+import Odbas.Jumps
 import Odbas.NumberPowers
+import Odbas.SumsProducts
+import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.nat.square
 
@@ -75,5 +81,45 @@ theorem continuous : Unary.Continuous (fun a => a ^ 2 : ℤ → ℤ) := continuo
 theorem surjective : ¬ Unary.Surjective (fun a => a ^ 2 : ℤ → ℤ) := fun h => by
   obtain ⟨x, h⟩ := h 2
   exact NumberPowers.not_two_int (n := 2) (by decide) x h
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 2 : ℤ → ℤ) :=
+  Twice.two 0 1 (by norm_num) (by norm_num) (zero_ne_one)
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic (fun a => a ^ 2 : ℤ → ℤ) :=
+  Orbits.powers (K := ℤ) (by norm_num)
+
+theorem exponential : ¬ Unary.Exponential (fun a => a ^ 2 : ℤ → ℤ) :=
+  SumsProducts.not_exponential (by norm_num) (1) (by norm_num)
+
+theorem extensive : Unary.Extensive (fun a => a ^ 2 : ℤ → ℤ) :=
+  fun a => by show a ≤ a ^ 2; nlinarith [Int.emod_emod_of_dvd a (dvd_refl 2), sq_nonneg a, sq_nonneg (a - 1)]
+
+theorem superadditive : ¬ Unary.Superadditive (fun a => a ^ 2 : ℤ → ℤ) :=
+  fun h => absurd (h 1 (-1)) (by decide)
+
+theorem bounded : ¬ Unary.Bounded (fun a => a ^ 2 : ℤ → ℤ) :=
+  Bounds.of_extensive extensive
+
+theorem lipschitz : ¬ Unary.Lipschitz (fun a => a ^ 2 : ℤ → ℤ) :=
+  Steepness.faster (fun n => n + 1) (fun _ => 0) fun n => by
+    have n0 := (Nat.cast_nonneg n : (0 : ℝ) ≤ n)
+    have l := pow_le_pow_right₀ (show (1 : ℝ) ≤ n + 1 by linarith) (show 2 ≤ 2 by decide)
+    have e : |(n : ℝ) + 1| = n + 1 := abs_of_pos (by positivity)
+    rw [Int.dist_eq, Int.dist_eq]; push_cast
+    norm_num
+    rw [e]; nlinarith
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => a ^ 2 : ℤ → ℤ) :=
+  FarAway.discrete_total
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun a => a ^ 2 : ℤ → ℤ) :=
+  FarAway.total_h (FarAway.not_horizontal_int
+    (FarAway.flees_on FarAway.int (fun n => n) (fun n => n ^ 2) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_up n (k := 2) (by norm_num))
+    (FarAway.flees_on FarAway.int (fun n => -n) (fun n => (-n) ^ 2) (FarAway.down fun n => le_rfl) (fun n => rfl) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_up n (k := 2) (by norm_num)))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun a => a ^ 2 : ℤ → ℤ) :=
+  FarAway.total_o (FarAway.not_oblique_int
+    (FarAway.fast_on FarAway.int FarAway.int_top (fun n => n) (fun n => n ^ 2) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_big n (k := 2) (by norm_num))
+    (FarAway.fast_on FarAway.int FarAway.int_bot (fun n => -n) (fun n => (-n) ^ 2) (FarAway.down fun n => le_rfl) (fun n => rfl) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_big n (k := 2) (by norm_num)))
 
 end unary.int.square

@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
 
 /-! (𝕋, ⇒_G) -/
 
@@ -54,5 +57,20 @@ theorem uniquely_regular_not_unique : Binary.NotUnique.UniquelyRegular Odbas.Tri
 
 theorem power_associative : ¬ Binary.PowerAssociative Odbas.Trit.godel :=
   fun h => absurd (h .«0» 0 1) (by decide)
+
+/-- What the three elements become. -/
+private def moved (x y z : Trit) : Trit → Trit
+  | .«0» => x
+  | .«1» => y
+  | .«2» => z
+
+theorem rigid : Binary.Rigid Odbas.Trit.godel :=
+  fun f _ b _ h => by
+  have key : ∀ x y z : Trit, (∀ a b, moved x y z a = moved x y z b → a = b) →
+      (∀ a b, moved x y z (Odbas.Trit.godel a b) = Odbas.Trit.godel (moved x y z a) (moved x y z b)) → ∀ a, moved x y z a = a := by decide
+  have e : f = moved (f .«0») (f .«1») (f .«2») := funext fun a => by cases a <;> rfl
+  have k := key (f .«0») (f .«1») (f .«2»)
+  rw [← e] at k
+  exact k (fun x y l => by rw [← b x, l, b]) h
 
 end binary.trit.imp_godel

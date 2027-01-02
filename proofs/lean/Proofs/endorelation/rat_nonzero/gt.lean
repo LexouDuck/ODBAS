@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Order.Ring.Rat
+import Odbas.Moves
 import Odbas.PartOrders
 
 /-! (ℚ*, >) -/
@@ -131,5 +132,8 @@ theorem downward_directed : Endorelation.DownwardDirected ((· > ·) : ℚˣ →
   t.downward_directed down
 
 theorem set_like : Endorelation.SetLike ((· > ·) : ℚˣ → ℚˣ → Prop) := Endorelation.setLike _
+
+theorem homogeneous : Endorelation.Homogeneous ((· > ·) : ℚˣ → ℚˣ → Prop) :=
+  Moves.even_rat_nonzero.gt
 
 end endorelation.rat_nonzero.gt

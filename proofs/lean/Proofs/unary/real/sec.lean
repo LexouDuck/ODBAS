@@ -7,7 +7,15 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.IntermediateValue
+import Odbas.Bounds
 import Odbas.Domains
+import Odbas.FixedPoints
+import Odbas.RealAsymptotes
+import Odbas.RealOrbits
+import Odbas.Slopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℝ, sec) -/
 
@@ -151,5 +159,87 @@ theorem smooth :
 theorem analytic :
     PartialUnary.Analytic (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
   regular.analytic
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  by
+  obtain ⟨x, n, h⟩ := FixedPoints.sec_second
+  have p := Real.pi_gt_three
+  -- and the other one is above 0, between 3π/2 and 2π
+  have c : ContinuousOn (fun x => x * Real.cos x) (Set.Icc (3 * Real.pi / 2) (2 * Real.pi)) := by fun_prop
+  have z : Real.cos (3 * Real.pi / 2) = 0 := by
+    rw [show 3 * Real.pi / 2 = Real.pi / 2 + Real.pi by ring, Real.cos_add_pi]; simp
+  obtain ⟨y, l, e⟩ := intermediate_value_Icc (by linarith) c
+    (show (1 : ℝ) ∈ Set.Icc _ _ from ⟨by simp [z], by simp; linarith⟩)
+  exact Twice.two x y h ⟨right_ne_zero_of_mul_eq_one e, (eq_inv_of_mul_eq_one_left e).symm⟩ (by linarith [l.1])
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  Orbits.sec_orbit.elim fun x ⟨h, inj⟩ => Orbits.partial well_defined x h inj
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential third third fun h => by
+    have h := h.2
+    rw [show Real.pi / 3 + Real.pi / 3 = Real.pi - Real.pi / 3 by ring, Real.cos_pi_sub, Real.cos_pi_div_three] at h; norm_num at h
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined one (inv_ne_zero Real.cos_one_pos.ne')
+
+theorem extensive :
+    ¬ PartialUnary.Extensive (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => absurd (h Real.pi (-1) ⟨by rw [Real.cos_pi]; norm_num, by rw [Real.cos_pi]; norm_num⟩) (not_le.mpr (by linarith [Real.pi_pos]))
+
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  have o : Real.cos 0 ≠ 0 ∧ (Real.cos 0)⁻¹ = 1 := by rw [Real.cos_zero]; norm_num
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h 0 0 1 1 o o
+  rw [add_zero, o.2] at k; linarith
+
+theorem bounded :
+    ¬ PartialUnary.Bounded (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  Bounds.not_bounded_part fun n => by
+    have p : (0 : ℝ) < |n| + 1 := by positivity
+    have q : (|n| + 1)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by linarith [abs_nonneg n])
+    have e : Real.cos (Real.arccos (|n| + 1)⁻¹) = (|n| + 1)⁻¹ := Real.cos_arccos (by have := inv_pos.mpr p; linarith) q
+    exact ⟨Real.arccos (|n| + 1)⁻¹, |n| + 1, ⟨by rw [e]; exact inv_ne_zero p.ne', by rw [e, inv_inv]⟩, by linarith [le_abs_self n]⟩
+
+theorem concave :
+    ¬ PartialUnary.Concave (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- there is no result halfway
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h 0 Real.pi (1 / 2) _ _ ⟨by rw [Real.cos_zero]; exact one_ne_zero, rfl⟩ ⟨by rw [Real.cos_pi]; norm_num, rfl⟩ ⟨by norm_num, by norm_num⟩
+  exact k (by rw [show 1 / 2 * 0 + (1 - 1 / 2) * Real.pi = Real.pi / 2 by ring, Real.cos_pi_div_two])
+
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := 2 * Real.pi) (b := 0) (x := 1) (y := 1) ⟨by rw [Real.cos_two_pi]; exact one_ne_zero, by rw [Real.cos_two_pi, inv_one]⟩
+  ⟨by rw [Real.cos_zero]; exact one_ne_zero, by rw [Real.cos_zero, inv_one]⟩
+  (by rw [dist_self]; exact (dist_pos.mpr fun h => by linarith [Real.pi_pos]).ne)
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  Slopes.sec
+
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  FarAway.periodic_real (p := 2 * Real.pi) Real.two_pi_pos (fun a x => by simp only [Real.cos_add_two_pi])
+    (show Real.cos 0 ≠ 0 ∧ _ = (1 : ℝ) by rw [Real.cos_zero]; norm_num)
+    (show Real.cos Real.pi ≠ 0 ∧ _ = (-1 : ℝ) by rw [Real.cos_pi]; norm_num) (by norm_num)
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  FarAway.periodic_real_slant (p := 2 * Real.pi) Real.two_pi_pos (fun a x => by simp only [Real.cos_add_two_pi])
+    (show Real.cos 0 ≠ 0 ∧ _ = (1 : ℝ) by rw [Real.cos_zero]; norm_num)
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  FarAway.left_of (Real.pi / 2) FarAway.far_top FarAway.cos_low Slopes.sec_up
 
 end unary.real.sec

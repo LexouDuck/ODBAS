@@ -1,5 +1,11 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.FarAway
 import Odbas.Functions
 import Odbas.Pieces
+import Odbas.RationalSlopes
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℚ, |…|) -/
 
@@ -67,5 +73,28 @@ theorem continuously_differentiable_except :
 theorem smooth_except : Unary.Except.Smooth (fun x : ℚ => |x|) 0 := Odbas.Pieces.abs_smooth
 
 theorem analytic_except : Unary.Except.Analytic (fun x : ℚ => |x|) 0 := Odbas.Pieces.abs_analytic
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun x : ℚ => |x|) :=
+  Twice.two 0 1 (by simp) (by simp) (zero_ne_one)
+
+theorem exponential : ¬ Unary.Exponential (fun x : ℚ => |x|) :=
+  SumsProducts.not_exponential (by norm_num) (1) (by norm_num)
+
+theorem extensive : Unary.Extensive (fun x : ℚ => |x|) :=
+  le_abs_self
+
+theorem lipschitz : Unary.Lipschitz (fun x : ℚ => |x|) :=
+  RationalSlopes.abs
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun x : ℚ => |x|) :=
+  FarAway.continuous (by fun_prop)
+
+theorem obliquely_asymptotic : Unary.ObliquelyAsymptotic (fun x : ℚ => |x|) :=
+  FarAway.line 1 0 one_ne_zero (Set.mem_insert _ _) ((Filter.eventually_ge_atTop 0).mono fun a h => by simp [abs_of_nonneg h])
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun x : ℚ => |x|) :=
+  FarAway.total_h (FarAway.not_horizontal_rat
+    (FarAway.flees_on FarAway.rat (fun n => n) (fun n => n) (FarAway.up fun n => le_rfl) (fun n => abs_of_nonneg n.cast_nonneg) fun n => by simp)
+    (FarAway.flees_on FarAway.rat (fun n => -n) (fun n => n) (FarAway.down fun n => le_rfl) (fun n => (abs_neg _).trans (abs_of_nonneg n.cast_nonneg)) fun n => by simp))
 
 end unary.rat.abs

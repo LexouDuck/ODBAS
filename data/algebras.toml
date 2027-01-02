@@ -785,11 +785,51 @@ cayley_table = [
 
 # Vectors, matrices and tensors. ⊙ multiplies the entries one by one.
 
+["binary/vector-2/oplus"]
+lean = "((· + ·) : (Fin 2 → ℝ) → (Fin 2 → ℝ) → (Fin 2 → ℝ))"
+
+["binary/vector-3/oplus"]
+lean = "((· + ·) : (Fin 3 → ℝ) → (Fin 3 → ℝ) → (Fin 3 → ℝ))"
+
+["binary/vector-4/oplus"]
+lean = "((· + ·) : (Fin 4 → ℝ) → (Fin 4 → ℝ) → (Fin 4 → ℝ))"
+
+["binary/vector-5/oplus"]
+lean = "((· + ·) : (Fin 5 → ℝ) → (Fin 5 → ℝ) → (Fin 5 → ℝ))"
+
 ["binary/vector/oplus"]
 lean = "((· + ·) : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))"
 
+["binary/vector-2/hadamard"]
+lean = "((· * ·) : (Fin 2 → ℝ) → (Fin 2 → ℝ) → (Fin 2 → ℝ))"
+
+["binary/vector-3/hadamard"]
+lean = "((· * ·) : (Fin 3 → ℝ) → (Fin 3 → ℝ) → (Fin 3 → ℝ))"
+
+["binary/vector-4/hadamard"]
+lean = "((· * ·) : (Fin 4 → ℝ) → (Fin 4 → ℝ) → (Fin 4 → ℝ))"
+
+["binary/vector-5/hadamard"]
+lean = "((· * ·) : (Fin 5 → ℝ) → (Fin 5 → ℝ) → (Fin 5 → ℝ))"
+
 ["binary/vector/hadamard"]
 lean = "((· * ·) : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))"
+
+["pair/vector-2/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : (Fin 2 → ℝ) → (Fin 2 → ℝ) → (Fin 2 → ℝ)) (· * ·)"
+
+["pair/vector-3/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : (Fin 3 → ℝ) → (Fin 3 → ℝ) → (Fin 3 → ℝ)) (· * ·)"
+
+["pair/vector-4/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : (Fin 4 → ℝ) → (Fin 4 → ℝ) → (Fin 4 → ℝ)) (· * ·)"
+
+["pair/vector-5/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : (Fin 5 → ℝ) → (Fin 5 → ℝ) → (Fin 5 → ℝ)) (· * ·)"
 
 ["pair/vector/oplus-hadamard"]
 operations = ["oplus", "hadamard"]
@@ -825,18 +865,52 @@ lean = "(Odbas.Matrices.hadamard : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m)
 operations = ["oplus", "hadamard"]
 lean = "((· + ·) : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ) (Odbas.Matrices.hadamard : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ)"
 
+["binary/matrix-2/oplus"]
+lean = "((· + ·) : Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ)"
+
+["binary/matrix-3/oplus"]
+lean = "((· + ·) : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ)"
+
 ["binary/square-matrix/oplus"]
 lean = "((· + ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ)"
 
+["binary/matrix-2/otimes"]
+lean = "((· * ·) : Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ)"
+
+["binary/matrix-3/otimes"]
+lean = "((· * ·) : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ)"
+
 ["binary/square-matrix/otimes"]
 lean = "((· * ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ)"
+
+["pair/matrix-2/oplus-otimes"]
+operations = ["oplus", "otimes"]
+lean = "((· + ·) : Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ) (· * ·)"
+
+["pair/matrix-3/oplus-otimes"]
+operations = ["oplus", "otimes"]
+lean = "((· + ·) : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ) (· * ·)"
 
 ["pair/square-matrix/oplus-otimes"]
 operations = ["oplus", "otimes"]
 lean = "((· + ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) (· * ·)"
 
+["binary/matrix-2/hadamard"]
+lean = "(Odbas.Matrices.hadamard : Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ)"
+
+["binary/matrix-3/hadamard"]
+lean = "(Odbas.Matrices.hadamard : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ)"
+
 ["binary/square-matrix/hadamard"]
 lean = "(Odbas.Matrices.hadamard : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ)"
+
+["pair/matrix-2/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ) (Odbas.Matrices.hadamard : Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ)"
+
+["pair/matrix-3/oplus-hadamard"]
+operations = ["oplus", "hadamard"]
+lean = "((· + ·) : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ) (Odbas.Matrices.hadamard : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ)"
 
 ["pair/square-matrix/oplus-hadamard"]
 operations = ["oplus", "hadamard"]
@@ -1466,11 +1540,29 @@ lean = "(id : List (Fin n) → List (Fin n))"
 ["unary/string-inf/id"]
 lean = "(id : List A → List A)"
 
+["unary/vector-2/id"]
+lean = "(id : (Fin 2 → ℝ) → (Fin 2 → ℝ))"
+
+["unary/vector-3/id"]
+lean = "(id : (Fin 3 → ℝ) → (Fin 3 → ℝ))"
+
+["unary/vector-4/id"]
+lean = "(id : (Fin 4 → ℝ) → (Fin 4 → ℝ))"
+
+["unary/vector-5/id"]
+lean = "(id : (Fin 5 → ℝ) → (Fin 5 → ℝ))"
+
 ["unary/vector/id"]
 lean = "(id : (Fin n → ℝ) → (Fin n → ℝ))"
 
 ["unary/matrix/id"]
 lean = "(id : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ)"
+
+["unary/matrix-2/id"]
+lean = "(id : Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ)"
+
+["unary/matrix-3/id"]
+lean = "(id : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ)"
 
 ["unary/square-matrix/id"]
 lean = "(id : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ)"
@@ -2931,8 +3023,32 @@ lean = "((· = ·) : List A → List A → Prop)"
 ["endorelation/string-inf/ne"]
 lean = "((· ≠ ·) : List A → List A → Prop)"
 
+["endorelation/vector-2/eq"]
+lean = "((· = ·) : (Fin 2 → ℝ) → (Fin 2 → ℝ) → Prop)"
+
+["endorelation/vector-3/eq"]
+lean = "((· = ·) : (Fin 3 → ℝ) → (Fin 3 → ℝ) → Prop)"
+
+["endorelation/vector-4/eq"]
+lean = "((· = ·) : (Fin 4 → ℝ) → (Fin 4 → ℝ) → Prop)"
+
+["endorelation/vector-5/eq"]
+lean = "((· = ·) : (Fin 5 → ℝ) → (Fin 5 → ℝ) → Prop)"
+
 ["endorelation/vector/eq"]
 lean = "((· = ·) : (Fin n → ℝ) → (Fin n → ℝ) → Prop)"
+
+["endorelation/vector-2/ne"]
+lean = "((· ≠ ·) : (Fin 2 → ℝ) → (Fin 2 → ℝ) → Prop)"
+
+["endorelation/vector-3/ne"]
+lean = "((· ≠ ·) : (Fin 3 → ℝ) → (Fin 3 → ℝ) → Prop)"
+
+["endorelation/vector-4/ne"]
+lean = "((· ≠ ·) : (Fin 4 → ℝ) → (Fin 4 → ℝ) → Prop)"
+
+["endorelation/vector-5/ne"]
+lean = "((· ≠ ·) : (Fin 5 → ℝ) → (Fin 5 → ℝ) → Prop)"
 
 ["endorelation/vector/ne"]
 lean = "((· ≠ ·) : (Fin n → ℝ) → (Fin n → ℝ) → Prop)"
@@ -2943,8 +3059,20 @@ lean = "((· = ·) : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ �
 ["endorelation/matrix/ne"]
 lean = "((· ≠ ·) : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ → Prop)"
 
+["endorelation/matrix-2/eq"]
+lean = "((· = ·) : Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ → Prop)"
+
+["endorelation/matrix-3/eq"]
+lean = "((· = ·) : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ → Prop)"
+
 ["endorelation/square-matrix/eq"]
 lean = "((· = ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Prop)"
+
+["endorelation/matrix-2/ne"]
+lean = "((· ≠ ·) : Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ → Prop)"
+
+["endorelation/matrix-3/ne"]
+lean = "((· ≠ ·) : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ → Prop)"
 
 ["endorelation/square-matrix/ne"]
 lean = "((· ≠ ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Prop)"
@@ -3719,6 +3847,280 @@ lean = "(List.sum : List (Padic p) → Padic p)"
 ["nary/padic-rat/prod"]
 lean = "(List.prod : List (Padic p) → Padic p)"
 
+["nary/trit/max"]
+lean = "(Odbas.Reduce.of Odbas.Trit.max)"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/trit/min"]
+lean = "(Odbas.Reduce.of Odbas.Trit.min)"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/nat/max"]
+lean = "(Odbas.Reduce.of Nat.max)"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/nat/min"]
+lean = "(Odbas.Reduce.of Nat.min)"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/int/max"]
+lean = "(Odbas.Reduce.of (max : Int → Int → Int))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/int/min"]
+lean = "(Odbas.Reduce.of (min : Int → Int → Int))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/rat/max"]
+lean = "(Odbas.Reduce.of (max : ℚ → ℚ → ℚ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/rat/min"]
+lean = "(Odbas.Reduce.of (min : ℚ → ℚ → ℚ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real/max"]
+lean = "(Odbas.Reduce.of (max : ℝ → ℝ → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real/min"]
+lean = "(Odbas.Reduce.of (min : ℝ → ℝ → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/interval-01/max"]
+lean = "(Odbas.Reduce.of (max : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1}))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/interval-01/min"]
+lean = "(Odbas.Reduce.of (min : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1}))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/bool/xor"]
+lean = "(List.foldr Bool.xor false)"
+
+["nary/kleene/and"]
+lean = "(List.foldr Odbas.Kleene.and .T)"
+
+["nary/kleene/or"]
+lean = "(List.foldr Odbas.Kleene.or .F)"
+
+["nary/kleene/xor"]
+lean = "(List.foldr Odbas.Kleene.xor .F)"
+
+["nary/nat/gcd"]
+lean = "(List.foldr Nat.gcd 0)"
+
+["nary/nat/lcm"]
+lean = "(List.foldr Nat.lcm 1)"
+
+["nary/nat/bit-xor"]
+lean = "(List.foldr Nat.xor 0)"
+
+["nary/divisors/gcd"]
+lean = "(List.foldr Odbas.Divisors.gcd ⊤ : List (Odbas.Divisors n) → Odbas.Divisors n)"
+
+["nary/divisors/lcm"]
+lean = "(List.foldr Odbas.Divisors.lcm ⊥ : List (Odbas.Divisors n) → Odbas.Divisors n)"
+
+["nary/int/gcd"]
+lean = "(Odbas.IntLists.of (List.foldr Nat.gcd 0))"
+
+["nary/int/lcm"]
+lean = "(Odbas.IntLists.of (List.foldr Nat.lcm 1))"
+
+["nary/zmod/gcd"]
+lean = "(List.foldr (Odbas.Residues.lift Nat.gcd) 0 : List (ZMod n) → ZMod n)"
+
+["nary/fp/gcd"]
+lean = "(List.foldr (Odbas.Residues.lift Nat.gcd) 0 : List (ZMod p) → ZMod p)"
+
+["nary/string-1/concat"]
+lean = "(List.flatten : List (List (Fin 1)) → List (Fin 1))"
+
+["nary/string-2/concat"]
+lean = "(List.flatten : List (List (Fin 2)) → List (Fin 2))"
+
+["nary/string-3/concat"]
+lean = "(List.flatten : List (List (Fin 3)) → List (Fin 3))"
+
+["nary/string-n/concat"]
+lean = "(List.flatten : List (List (Fin n)) → List (Fin n))"
+
+["nary/string-inf/concat"]
+lean = "(List.flatten : List (List A) → List A)"
+
+["nary/nat/mean"]
+lean = "(Odbas.Mean.of ((↑) : ℕ → ℚ))"
+partial = true
+note = "Only defined when the mean is also such a number."
+
+["nary/int/mean"]
+lean = "(Odbas.Mean.of ((↑) : ℤ → ℚ))"
+partial = true
+note = "Only defined when the mean is also such a number."
+
+["nary/rat/mean"]
+lean = "(Odbas.Mean.of (id : ℚ → ℚ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real/mean"]
+lean = "(Odbas.Mean.of (id : ℝ → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/complex/mean"]
+lean = "(Odbas.Mean.of (id : ℂ → ℂ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/rat-nonneg/mean"]
+lean = "(Odbas.Mean.of ((↑) : ℚ≥0 → ℚ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real-nonneg/mean"]
+lean = "(Odbas.Mean.of ((↑) : NNReal → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/rat-positive/mean"]
+lean = "(Odbas.Mean.of (Subtype.val : {x : ℚ // 0 < x} → ℚ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real-positive/mean"]
+lean = "(Odbas.Mean.of (Subtype.val : {x : ℝ // 0 < x} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/interval-01/mean"]
+lean = "(Odbas.Mean.of (Subtype.val : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/interval-11/mean"]
+lean = "(Odbas.Mean.of (Subtype.val : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/interval-11-open/mean"]
+lean = "(Odbas.Mean.of (Subtype.val : {x : ℝ // -1 < x ∧ x < 1} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real-positive/mean-geometric"]
+lean = "(Odbas.Mean.of (fun x => Real.log x.1 : {x : ℝ // 0 < x} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/rat-positive/mean-harmonic"]
+lean = "(Odbas.Mean.of (fun x => x.1⁻¹ : {x : ℚ // 0 < x} → ℚ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real-positive/mean-harmonic"]
+lean = "(Odbas.Mean.of (fun x => x.1⁻¹ : {x : ℝ // 0 < x} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/nat/median"]
+lean = "(Odbas.Median.of ((↑) : ℕ → ℚ))"
+partial = true
+note = "Only defined when the median is also such a number."
+
+["nary/int/median"]
+lean = "(Odbas.Median.of ((↑) : ℤ → ℚ))"
+partial = true
+note = "Only defined when the median is also such a number."
+
+["nary/rat/median"]
+lean = "(Odbas.Median.of (id : ℚ → ℚ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real/median"]
+lean = "(Odbas.Median.of (id : ℝ → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/rat-nonneg/median"]
+lean = "(Odbas.Median.of ((↑) : ℚ≥0 → ℚ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real-nonneg/median"]
+lean = "(Odbas.Median.of ((↑) : NNReal → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/rat-positive/median"]
+lean = "(Odbas.Median.of (Subtype.val : {x : ℚ // 0 < x} → ℚ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real-positive/median"]
+lean = "(Odbas.Median.of (Subtype.val : {x : ℝ // 0 < x} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/interval-01/median"]
+lean = "(Odbas.Median.of (Subtype.val : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/interval-11/median"]
+lean = "(Odbas.Median.of (Subtype.val : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/interval-11-open/median"]
+lean = "(Odbas.Median.of (Subtype.val : {x : ℝ // -1 < x ∧ x < 1} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/fp/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List (ZMod p) → ZMod p)"
+
+["nary/zmod/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List (ZMod n) → ZMod n)"
+
+["nary/int/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List ℤ → ℤ)"
+
+["nary/rat/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List ℚ → ℚ)"
+
+["nary/real/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List ℝ → ℝ)"
+
+["nary/complex/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List ℂ → ℂ)"
+
+["nary/octonion/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List Odbas.Octonion → Odbas.Octonion)"
+
+["nary/sedenion/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List Odbas.Sedenion → Odbas.Sedenion)"
+
+["nary/padic-int/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List (PadicInt p) → PadicInt p)"
+
+["nary/padic-rat/alternating-sum"]
+lean = "(Odbas.Alternating.sum : List (Padic p) → Padic p)"
+
 ["nary/empty/empty"]
 lean = "(fun _ _ => False : List Empty → Empty → Prop)"
 partial = true
@@ -3774,3 +4176,280 @@ note = "Defined when the sum is between −1 and 1."
 ["binary/padic-rat/pow"]
 
 ["binary/padic-rat/root"]
+
+["unary/belnap/id"]
+lean = "(id : Odbas.Belnap → Odbas.Belnap)"
+
+["unary/belnap/not"]
+lean = "Odbas.Belnap.not"
+cayley_table = ["F B N T"]
+
+["unary/belnap/conflation"]
+lean = "Odbas.Belnap.conflation"
+cayley_table = ["T N B F"]
+
+["binary/belnap/and"]
+lean = "Odbas.Belnap.and"
+cayley_table = [
+	"T B N F",
+	"B B F F",
+	"N F N F",
+	"F F F F",
+]
+
+["binary/belnap/or"]
+lean = "Odbas.Belnap.or"
+cayley_table = [
+	"T T T T",
+	"T B T B",
+	"T T N N",
+	"T B N F",
+]
+
+["binary/belnap/nand"]
+lean = "Odbas.Belnap.nand"
+cayley_table = [
+	"F B N T",
+	"B B T T",
+	"N T N T",
+	"T T T T",
+]
+
+["binary/belnap/nor"]
+lean = "Odbas.Belnap.nor"
+cayley_table = [
+	"F F F F",
+	"F B F B",
+	"F F N N",
+	"F B N T",
+]
+
+["binary/belnap/xor"]
+lean = "Odbas.Belnap.xor"
+cayley_table = [
+	"F B N T",
+	"B B F B",
+	"N F N N",
+	"T B N F",
+]
+
+["binary/belnap/iff"]
+lean = "Odbas.Belnap.iff"
+cayley_table = [
+	"T B N F",
+	"B B T B",
+	"N T N N",
+	"F B N T",
+]
+
+["binary/belnap/imp"]
+lean = "Odbas.Belnap.imp"
+cayley_table = [
+	"T B N F",
+	"T B T B",
+	"T T N N",
+	"T T T T",
+]
+note = "This is ¬a ∨ b. Even p ⇒ p is not always true: it is B when p is B, and N when p is N."
+
+["binary/belnap/consensus"]
+lean = "Odbas.Belnap.consensus"
+cayley_table = [
+	"T T N N",
+	"T B N F",
+	"N N N N",
+	"N F N F",
+]
+note = "With ⊕, it makes another lattice, for the order ⊑."
+
+["binary/belnap/gullibility"]
+lean = "Odbas.Belnap.gullibility"
+cayley_table = [
+	"T B T B",
+	"B B B B",
+	"T B N F",
+	"B B F F",
+]
+note = "With ⊗, it makes another lattice, for the order ⊑."
+
+["endorelation/belnap/eq"]
+lean = "((· = ·) : Odbas.Belnap → Odbas.Belnap → Prop)"
+cayley_table = [
+	"T F F F",
+	"F T F F",
+	"F F T F",
+	"F F F T",
+]
+
+["endorelation/belnap/ne"]
+lean = "((· ≠ ·) : Odbas.Belnap → Odbas.Belnap → Prop)"
+cayley_table = [
+	"F T T T",
+	"T F T T",
+	"T T F T",
+	"T T T F",
+]
+
+["endorelation/belnap/le"]
+lean = "(Odbas.rel Odbas.Belnap.le)"
+cayley_table = [
+	"T F F F",
+	"T T F F",
+	"T F T F",
+	"T T T T",
+]
+note = "T is above all the others and F below them, while B and N are not compared."
+
+["endorelation/belnap/le-known"]
+lean = "(Odbas.rel Odbas.Belnap.leKnown)"
+cayley_table = [
+	"T T F F",
+	"F T F F",
+	"T T T T",
+	"F T F T",
+]
+note = "B is above all the others and N below them, while T and F are not compared."
+
+["pair/belnap/or-and"]
+operations = ["or", "and"]
+lean = "Odbas.Belnap.or Odbas.Belnap.and"
+
+["pair/belnap/gullibility-consensus"]
+operations = ["gullibility", "consensus"]
+lean = "Odbas.Belnap.gullibility Odbas.Belnap.consensus"
+
+["nary/belnap/and"]
+lean = "(List.foldr Odbas.Belnap.and .T)"
+
+["nary/belnap/or"]
+lean = "(List.foldr Odbas.Belnap.or .F)"
+
+["unary/bits/id"]
+lean = "(id : Odbas.Bits n → Odbas.Bits n)"
+
+["unary/bits/not"]
+lean = "(Odbas.Bits.not : Odbas.Bits n → Odbas.Bits n)"
+
+["binary/bits/and"]
+lean = "(Odbas.Bits.each Bool.and : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n)"
+
+["binary/bits/or"]
+lean = "(Odbas.Bits.each Bool.or : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n)"
+
+["binary/bits/nand"]
+lean = "(Odbas.Bits.each Odbas.Bool.nand : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n)"
+
+["binary/bits/nor"]
+lean = "(Odbas.Bits.each Odbas.Bool.nor : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n)"
+
+["binary/bits/xor"]
+lean = "(Odbas.Bits.each Bool.xor : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n)"
+
+["binary/bits/iff"]
+lean = "(Odbas.Bits.each Odbas.Bool.iff : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n)"
+
+["binary/bits/imp"]
+lean = "(Odbas.Bits.each Odbas.Bool.imp : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n)"
+
+["binary/bits/nimp"]
+lean = "(Odbas.Bits.each Odbas.Bool.nimp : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n)"
+
+["endorelation/bits/eq"]
+lean = "((· = ·) : Odbas.Bits n → Odbas.Bits n → Prop)"
+
+["endorelation/bits/ne"]
+lean = "((· ≠ ·) : Odbas.Bits n → Odbas.Bits n → Prop)"
+
+["endorelation/bits/le"]
+lean = "(Odbas.Bits.le : Odbas.Bits n → Odbas.Bits n → Prop)"
+note = "Each bit of a is at most the one of b at the same place. This is not the order of the numbers that are written with these bits: 01 and 10 are not compared."
+
+["pair/bits/or-and"]
+operations = ["or", "and"]
+lean = "(Odbas.Bits.each Bool.or : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n) (Odbas.Bits.each Bool.and)"
+
+["pair/bits/xor-and"]
+operations = ["xor", "and"]
+lean = "(Odbas.Bits.each Bool.xor : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n) (Odbas.Bits.each Bool.and)"
+note = "The Boolean ring with 2ⁿ elements."
+
+["nary/bits/and"]
+lean = "(List.foldr (Odbas.Bits.each Bool.and) (fun _ => true) : List (Odbas.Bits n) → Odbas.Bits n)"
+
+["nary/bits/or"]
+lean = "(List.foldr (Odbas.Bits.each Bool.or) (fun _ => false) : List (Odbas.Bits n) → Odbas.Bits n)"
+
+["nary/bits/xor"]
+lean = "(List.foldr (Odbas.Bits.each Bool.xor) (fun _ => false) : List (Odbas.Bits n) → Odbas.Bits n)"
+
+["unary/finite-cofinite/id"]
+lean = "(id : Odbas.FiniteCofinite → Odbas.FiniteCofinite)"
+
+["unary/finite-cofinite/compl"]
+lean = "((·ᶜ) : Odbas.FiniteCofinite → Odbas.FiniteCofinite)"
+note = "The complement of a finite set has all but finitely many numbers, and the other way round."
+
+["binary/finite-cofinite/union"]
+lean = "((· ⊔ ·) : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Odbas.FiniteCofinite)"
+
+["binary/finite-cofinite/inter"]
+lean = "((· ⊓ ·) : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Odbas.FiniteCofinite)"
+
+["binary/finite-cofinite/diff"]
+lean = "((· \\ ·) : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Odbas.FiniteCofinite)"
+
+["binary/finite-cofinite/symm-diff"]
+lean = "(symmDiff : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Odbas.FiniteCofinite)"
+
+["endorelation/finite-cofinite/eq"]
+lean = "((· = ·) : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Prop)"
+
+["endorelation/finite-cofinite/ne"]
+lean = "((· ≠ ·) : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Prop)"
+
+["endorelation/finite-cofinite/subset"]
+lean = "((· ≤ ·) : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Prop)"
+
+["endorelation/finite-cofinite/ssubset"]
+lean = "((· < ·) : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Prop)"
+
+["pair/finite-cofinite/union-inter"]
+operations = ["union", "inter"]
+lean = "((· ⊔ ·) : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Odbas.FiniteCofinite) (· ⊓ ·)"
+
+["pair/finite-cofinite/symm-diff-inter"]
+operations = ["symm-diff", "inter"]
+lean = "(symmDiff : Odbas.FiniteCofinite → Odbas.FiniteCofinite → Odbas.FiniteCofinite) (· ⊓ ·)"
+
+["unary/open-sets/id"]
+lean = "(id : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ)"
+
+["unary/open-sets/not"]
+lean = "((·ᶜ) : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ)"
+note = "The largest open set that has no element of a. For all numbers but 0 this is ∅, and so is it for all numbers: two open sets can have the same negation."
+
+["binary/open-sets/union"]
+lean = "((· ⊔ ·) : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ)"
+
+["binary/open-sets/inter"]
+lean = "((· ⊓ ·) : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ)"
+
+["binary/open-sets/imp"]
+lean = "((· ⇨ ·) : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ)"
+note = "The largest open set whose intersection with a is inside b."
+
+["endorelation/open-sets/eq"]
+lean = "((· = ·) : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ → Prop)"
+
+["endorelation/open-sets/ne"]
+lean = "((· ≠ ·) : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ → Prop)"
+
+["endorelation/open-sets/subset"]
+lean = "((· ≤ ·) : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ → Prop)"
+
+["endorelation/open-sets/ssubset"]
+lean = "((· < ·) : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ → Prop)"
+
+["pair/open-sets/union-inter"]
+operations = ["union", "inter"]
+lean = "((· ⊔ ·) : TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ → TopologicalSpace.Opens ℝ) (· ⊓ ·)"

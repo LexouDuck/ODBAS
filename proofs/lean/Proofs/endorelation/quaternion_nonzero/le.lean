@@ -1,3 +1,7 @@
+import Odbas.Between
+import Odbas.Complete
+import Odbas.Moves
+import Odbas.RelationMoves
 import Odbas.Relations
 import Odbas.Slices
 
@@ -175,5 +179,30 @@ theorem downward_directed :
 theorem set_like :
     Endorelation.SetLike (fun a b => Odbas.RealStep.le a.1 b.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (fun a b => Odbas.RealStep.le a.1 b.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop) :=
+  Between.not_step (Subtype.val : {x : Quaternion ℝ // x ≠ 0} → Quaternion ℝ) fun r h => ⟨⟨r • 1, Between.real_ne_zero h⟩, rfl⟩
+
+/-- ≤ has a gap at 0 on the line of the real numbers, and none on the line of i. -/
+private theorem uneven : ¬ Endorelation.Homogeneous (fun a b : {x : Quaternion ℝ // x ≠ 0} => RealStep.le a.1 b.1) :=
+  Moves.not_step (Subtype.val : {x : Quaternion ℝ // x ≠ 0} → Quaternion ℝ) Subtype.val_injective (fun x => x.2) (fun y h => ⟨⟨y, h⟩, rfl⟩)
+    (i := (⟨0, 1, 0, 0⟩ : Quaternion ℝ)) one_ne_zero fun r h => by have := congrArg (·.imI) h; simp at this
+
+theorem homogeneous :
+    ¬ Endorelation.Homogeneous (fun a b => Odbas.RealStep.le a.1 b.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop) :=
+  uneven
+
+theorem dedekind_complete :
+    ¬ Endorelation.DedekindComplete (fun a b => Odbas.RealStep.le a.1 b.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop) :=
+  Complete.not_step_le (Subtype.val : {x : Quaternion ℝ // x ≠ 0} → Quaternion ℝ) (fun x => x.2) (fun y h => ⟨⟨y, h⟩, rfl⟩)
+
+theorem rigid :
+    ¬ Endorelation.Rigid (fun a b => Odbas.RealStep.le a.1 b.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop) :=
+  ((RelationMoves.step one_ne_zero).weak (W := fun a b => RealStep.le a.1 b.1) fun _ _ => (RealStep.le_iff _ _).trans (or_congr_right Subtype.ext_iff.symm)).not_rigid
+
+theorem confluent :
+    Endorelation.Confluent (fun a b => Odbas.RealStep.le a.1 b.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop) :=
+  RelationMoves.confluent_le one_ne_zero Subtype.val Subtype.val_injective
 
 end endorelation.quaternion_nonzero.le

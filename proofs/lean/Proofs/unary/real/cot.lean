@@ -7,7 +7,14 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.IntermediateValue
+import Odbas.Bounds
 import Odbas.Domains
+import Odbas.RealAsymptotes
+import Odbas.RealOrbits
+import Odbas.Slopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℝ, cot) -/
 
@@ -155,5 +162,77 @@ theorem smooth :
 theorem analytic :
     PartialUnary.Analytic (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
   regular.analytic
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  fixed.elim fun x ⟨h, e⟩ => Twice.two x (-x) ⟨h, e⟩
+    ⟨by rw [Real.sin_neg]; exact neg_ne_zero.mpr h, by rw [Real.sin_neg, Real.cos_neg, div_neg, e]⟩ fun k =>
+      h (by rw [show x = 0 by linarith, Real.sin_zero])
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  Orbits.cot_orbit.elim fun x ⟨h, inj⟩ => Orbits.partial well_defined x h inj
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential one one fun h => by
+    have h := h.2; rw [show Real.pi / 4 + Real.pi / 4 = Real.pi / 2 by ring] at h; simp at h
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined ⟨(Real.sin_pos_of_pos_of_lt_pi one_pos (by linarith [Real.pi_gt_three])).ne', rfl⟩
+    (div_pos Real.cos_one_pos (Real.sin_pos_of_pos_of_lt_pi one_pos (by linarith [Real.pi_gt_three]))).ne'
+
+theorem extensive :
+    ¬ PartialUnary.Extensive (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  fun h => absurd (h (Real.pi / 2) 0 ⟨by rw [Real.sin_pi_div_two]; norm_num, by rw [Real.cos_pi_div_two, zero_div]⟩) (not_le.mpr (by linarith [Real.pi_pos]))
+
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- there is no result for half a turn
+  have s : Real.sin (Real.pi / 2) ≠ 0 := by rw [Real.sin_pi_div_two]; exact one_ne_zero
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h (Real.pi / 2) (Real.pi / 2) _ _ ⟨s, rfl⟩ ⟨s, rfl⟩
+  exact k (by rw [add_halves, Real.sin_pi])
+
+theorem bounded :
+    ¬ PartialUnary.Bounded (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  Bounds.of_surjective_part surjective
+
+theorem concave :
+    ¬ PartialUnary.Concave (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- there is no result halfway
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h (Real.pi / 2) (-(Real.pi / 2)) (1 / 2) _ _ ⟨by rw [Real.sin_pi_div_two]; exact one_ne_zero, rfl⟩ ⟨by rw [Real.sin_neg, Real.sin_pi_div_two]; norm_num, rfl⟩ ⟨by norm_num, by norm_num⟩
+  exact k (by rw [show 1 / 2 * (Real.pi / 2) + (1 - 1 / 2) * -(Real.pi / 2) = 0 by ring, Real.sin_zero])
+
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := Real.pi / 2) (b := -(Real.pi / 2)) (x := 0) (y := 0) ⟨by rw [Real.sin_pi_div_two]; exact one_ne_zero, by rw [Real.cos_pi_div_two, zero_div]⟩
+  ⟨by rw [Real.sin_neg, Real.sin_pi_div_two]; norm_num, by rw [Real.cos_neg, Real.cos_pi_div_two, zero_div]⟩
+  (by rw [dist_self]; exact (dist_pos.mpr (by linarith [Real.pi_pos] : Real.pi / 2 > -(Real.pi / 2)).ne').ne)
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  Slopes.cot
+
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  FarAway.periodic_real (p := Real.pi) Real.pi_pos (fun a x => by simp only [Real.cos_add_pi, Real.sin_add_pi, ne_eq, neg_eq_zero, neg_div_neg_eq])
+    (show Real.sin (Real.pi / 2) ≠ 0 ∧ _ = (0 : ℝ) by rw [Real.sin_pi_div_two, Real.cos_pi_div_two]; norm_num)
+    (show Real.sin (Real.pi / 4) ≠ 0 ∧ _ = (1 : ℝ) by rw [Real.sin_pi_div_four, Real.cos_pi_div_four]; exact ⟨by positivity, div_self (by positivity)⟩) (by norm_num)
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  FarAway.periodic_real_slant (p := Real.pi) Real.pi_pos (fun a x => by simp only [Real.cos_add_pi, Real.sin_add_pi, ne_eq, neg_eq_zero, neg_div_neg_eq])
+    (show Real.sin (Real.pi / 2) ≠ 0 ∧ _ = (0 : ℝ) by rw [Real.sin_pi_div_two, Real.cos_pi_div_two]; norm_num)
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  FarAway.right_of 0 FarAway.far_top FarAway.sin_high FarAway.cot_up
 
 end unary.real.cot

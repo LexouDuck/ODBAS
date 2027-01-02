@@ -1,4 +1,7 @@
+import Odbas.HypercomplexOrbits
 import Odbas.HypercomplexRoots
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (𝕆, ⁴√…) -/
 
@@ -75,5 +78,21 @@ theorem surjective :
 theorem potent :
     ¬ PartialUnary.Potent (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 4 a = b : Odbas.Octonion → Odbas.Octonion → Prop) :=
   Roots.not_potent p (by decide)
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 4 a = b : Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Twice.two 0 1 (by simpa using Roots.real p le_rfl) (Roots.one p) zero_ne_one
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 4 a = b : Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Orbits.hyper_roots p (by norm_num)
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 4 a = b : Odbas.Octonion → Odbas.Octonion → Prop) :=
+  SumsProducts.partial_exponential_zero well_defined (by simpa using Roots.real p le_rfl) (Roots.one p) one_ne_zero
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 4 a = b : Odbas.Octonion → Odbas.Octonion → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined (Roots.one p) one_ne_zero
 
 end unary.octonion.fourth_root

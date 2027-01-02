@@ -1,5 +1,11 @@
 import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.Between
+import Odbas.Complete
 import Odbas.PartOrders
+import Odbas.RelationMoves
 
 /-! (ℚ⁺, ≤) -/
 
@@ -146,5 +152,16 @@ theorem trichotomous :
 
 theorem set_like : Endorelation.SetLike ((· ≤ ·) : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite ((· ≤ ·) : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → Prop) :=
+  Between.not_part (K := ℚ) (p := fun x => 0 ≤ x) (a := 1/4) (b := 1/2) (by norm_num) fun x _ _ => by linarith
+
+theorem dedekind_complete :
+    ¬ Endorelation.DedekindComplete ((· ≤ ·) : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → Prop) :=
+  Complete.not_rat Subtype.val (fun r h => ⟨⟨r, h.le⟩, rfl⟩) fun _ _ => Iff.rfl
+
+theorem rigid : ¬ Endorelation.Rigid ((· ≤ ·) : {x : ℚ // 0 ≤ x} → {x : ℚ // 0 ≤ x} → Prop) :=
+  ((RelationMoves.nonneg (K := ℚ)).weak (W := (· ≤ ·)) fun _ _ => le_iff_lt_or_eq).not_rigid
 
 end endorelation.rat_nonneg.le

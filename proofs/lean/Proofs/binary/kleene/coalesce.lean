@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
 
 /-! (K₃, ??) -/
 
@@ -51,5 +54,11 @@ theorem left_divisible : ¬ LeftDivisible Odbas.Kleene.coalesce := by decide
 theorem right_divisible : ¬ RightDivisible Odbas.Kleene.coalesce := by decide
 
 theorem uniquely_regular_not_unique : Binary.NotUnique.UniquelyRegular Odbas.Kleene.coalesce := by decide
+
+theorem left_regular : Binary.LeftRegular Odbas.Kleene.coalesce :=
+  by decide
+
+theorem rigid : ¬ Binary.Rigid Odbas.Kleene.coalesce :=
+  Symmetries.not_rigid (fun x => match x with | .T => .F | .U => .U | .F => .T) (by decide) (by decide) (a := .T) (by decide)
 
 end binary.kleene.coalesce

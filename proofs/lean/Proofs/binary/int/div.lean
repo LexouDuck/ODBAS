@@ -1,7 +1,12 @@
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.Ring
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Partial
+import Odbas.Radicable
+import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (ℤ, ÷) -/
 
@@ -235,5 +240,57 @@ theorem left_divisible_except :
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
   fun h => by obtain ⟨y, ⟨_, _, e⟩, _⟩ := h 0 1; simp at e
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
+  Repeats.not_closed closed
+
+theorem left_involutory_where_defined :
+    Partial.WhereDefined.LeftInvolutory (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
+  fun a b x v ⟨b0, ⟨c, h⟩, e⟩ ⟨x0, _, i⟩ => by
+    subst h; rw [Int.mul_ediv_cancel_left _ b0] at e; subst e
+    rw [Int.mul_ediv_cancel _ x0] at i; exact i.symm
+
+theorem torsion_free :
+    ¬ Partial.TorsionFree (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
+  Repeats.not_unital well_defined unital
+
+theorem diassociative :
+    ¬ Partial.Diassociative (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
+  Repeats.not_flexible flexible
+
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
+  Repeats.not_complete_of (z := 0) (b := 1) (fun _ h => absurd rfl h.1) one_ne_zero
+
+theorem semisymmetric :
+    ¬ Partial.Semisymmetric (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property :
+    ¬ Partial.InverseProperty (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent :
+    ¬ Partial.Nilpotent (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable :
+    ¬ Partial.Solvable (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
+  Partial.not_solvable_of closed
+
+theorem simple : ¬ Partial.Simple (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
+  Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
+  Radicable.Parts.not_square (a := 0) fun x ⟨b, _, e⟩ => by rw [Int.ediv_self b] at e; exact one_ne_zero e
+
+theorem rigid : ¬ Partial.Rigid (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
+  Symmetries.int_div
 
 end binary.int.div

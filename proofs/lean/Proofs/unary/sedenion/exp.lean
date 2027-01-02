@@ -1,4 +1,7 @@
 import Odbas.HypercomplexExp
+import Odbas.HypercomplexFixed
+import Odbas.HypercomplexOrbits
+import Odbas.HypercomplexSums
 import Odbas.NearMisses
 
 /-! (𝕊, exp) -/
@@ -63,5 +66,17 @@ theorem surjective :
 theorem surjective_except :
     Unary.Except.Surjective (Odbas.Hypercomplex.exp : Odbas.Sedenion → Odbas.Sedenion) 0 :=
   Exp.surjective_except unit
+
+theorem has_unique_fixed_point :
+    ¬ Unary.HasUniqueFixedPoint (Odbas.Hypercomplex.exp : Odbas.Sedenion → Odbas.Sedenion) :=
+  Exp.not_hasUniqueFixedPoint unit
+
+theorem eventually_periodic :
+    ¬ Unary.EventuallyPeriodic (Odbas.Hypercomplex.exp : Odbas.Sedenion → Odbas.Sedenion) :=
+  Orbits.hyper_exp unit
+
+theorem exponential : ¬ Unary.Exponential (Odbas.Hypercomplex.exp : Odbas.Sedenion → Odbas.Sedenion) :=
+  Exp.not_exponential (i := (⟨⟨⟨0, 1, 0, 0⟩, 0⟩, 0⟩ : Odbas.Sedenion)) (j := (⟨⟨⟨0, 0, 1, 0⟩, 0⟩, 0⟩ : Odbas.Sedenion))
+    (by ext <;> simp) (by ext <;> simp) (by ext <;> simp)
 
 end unary.sedenion.exp

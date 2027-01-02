@@ -2,8 +2,13 @@ import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Partial
+import Odbas.Radicable
+import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (ℤ/nℤ, ÷) -/
 
@@ -246,5 +251,74 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ ∀ (n : ℕ) [NeZero n], Partial.RightDivisible (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
   fun h => absurd (h 5) (by decide)
+
+theorem left_involutory :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.LeftInvolutory (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => closed fun n _ => by
+    have := h n
+    exact fun a b => (this a b).imp fun _ k => k.1
+
+theorem left_involutory_where_defined :
+    ∀ (n : ℕ) [NeZero n], Partial.WhereDefined.LeftInvolutory (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun n _ a b x v ⟨h, _⟩ ⟨_, k⟩ => (k b (by rw [mul_comm]; exact h)).symm
+
+theorem torsion_free :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.TorsionFree (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => unital fun n _ => by
+    have := h n
+    exact Classical.not_not.mp fun u => Repeats.not_unital (well_defined n) u this
+
+theorem diassociative :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.Diassociative (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => flexible fun n _ => by
+    have := h n
+    exact Classical.not_not.mp fun u => Repeats.not_flexible u this
+
+theorem functionally_complete :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.FunctionallyComplete (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => Repeats.not_complete_of (S := ZMod 2) (z := 0) (b := 1) (fun v k => (k.2 0 (by simp)).symm) (by decide) (h 2)
+
+theorem semisymmetric :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.Semisymmetric (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => closed fun n _ => by
+    obtain h := h n
+    exact Classical.byContradiction fun n => Partial.not_semisymmetric_of n h
+
+theorem inverse_property :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.InverseProperty (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => closed fun n _ => by
+    obtain h := h n
+    exact Classical.byContradiction fun n => Partial.not_inverseProperty_of n h
+
+theorem nilpotent :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.Nilpotent (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => closed fun n _ => by
+    obtain h := h n
+    exact Classical.byContradiction fun n => Partial.not_nilpotent_of n h
+
+theorem solvable :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.Solvable (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => closed fun n _ => by
+    obtain h := h n
+    exact Classical.byContradiction fun n => Partial.not_solvable_of n h
+
+theorem simple :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.Simple (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => closed fun n _ => by
+    obtain h := h n
+    exact Classical.byContradiction fun n => Partial.not_simple_of n h
+
+theorem left_regular :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.LeftRegular (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => by
+  exact LeftRegular.not_of (well_defined 5) (a := 2) (b := 1) (v := 2) (by decide) (by decide) (h 5)
+
+theorem radicable :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.Radicable (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => Radicable.Parts.not_square (a := (0 : ZMod 2)) (by decide) (h 2)
+
+theorem rigid :
+    ¬ ∀ (n : ℕ) [NeZero n], Partial.Rigid (fun a b c => c * b = a ∧ ∀ d, d * b = a → d = c : ZMod n → ZMod n → ZMod n → Prop) :=
+  fun h => Symmetries.not_rigid_part (· ^ 3) (by decide) (by decide) (a := (2 : ZMod 5)) (by decide) (h 5)
 
 end binary.zmod.div

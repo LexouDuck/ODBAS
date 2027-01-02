@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.ZMod.Basic
+import Odbas.Between
 import Odbas.PartOrders
 
 /-! (𝔽ₚ, ≥) -/
@@ -154,5 +155,9 @@ theorem many_to_many :
 theorem set_like :
     ∀ (p : ℕ) [Fact p.Prime], Endorelation.SetLike (fun a b => a.val ≥ b.val : ZMod p → ZMod p → Prop) :=
   fun p _ => Endorelation.setLike _
+
+theorem locally_finite :
+    ∀ (p : ℕ) [Fact p.Prime], Endorelation.LocallyFinite (fun a b => a.val ≥ b.val : ZMod p → ZMod p → Prop) :=
+  fun p _ => Between.finite
 
 end endorelation.fp.ge

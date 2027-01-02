@@ -8,6 +8,13 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Domains
+import Odbas.FixedPoints
+import Odbas.RealAsymptotes
+import Odbas.RealOrbits
+import Odbas.Slopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℝ, arccos) -/
 
@@ -156,5 +163,77 @@ theorem smooth :
 theorem analytic :
     ¬ PartialUnary.Analytic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
   not_analytic (a := 1) (by norm_num) steep
+
+theorem has_unique_fixed_point :
+    PartialUnary.HasUniqueFixedPoint (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  FixedPoints.once Real.strictAntiOn_arccos (fun _ h => ⟨h.1, h.2⟩) fixed
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  Orbits.arccos_ends
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential one one fun h => by have h := h.1; norm_num at h
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic zero zero fun h => by
+    rw [mul_zero] at h; have := well_defined _ _ _ _ rfl h zero; linarith [Real.pi_pos]
+
+theorem extensive :
+    ¬ PartialUnary.Extensive (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  have := h 1 _ ⟨by norm_num, Real.arccos_one⟩
+  norm_num at this
+
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- 1 + 1 is too much
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h 1 1 _ _ ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩
+  norm_num at k
+
+theorem bounded :
+    PartialUnary.Bounded (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  ⟨0, Real.pi, fun a x ⟨_, e⟩ => e ▸ ⟨Real.arccos_nonneg a, Real.arccos_le_pi a⟩⟩
+
+theorem concave :
+    ¬ PartialUnary.Concave (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h (-1) 0 (1 / 2) Real.pi (Real.pi / 2) ⟨by norm_num, Real.arccos_neg_one⟩ ⟨by norm_num, Real.arccos_zero⟩ ⟨by norm_num, by norm_num⟩
+  have e : Real.arcsin (1 / 2) = Real.pi / 6 := by
+    rw [← Real.sin_pi_div_six, Real.arcsin_sin] <;> linarith [Real.pi_pos]
+  rw [show (1 / 2 * -1 + (1 - 1 / 2) * 0 : ℝ) = -(1 / 2) by norm_num, Real.arccos, Real.arcsin_neg, e] at k
+  linarith [Real.pi_pos]
+
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := -1) (b := 1) (x := Real.pi) (y := 0) ⟨by norm_num, Real.arccos_neg_one⟩ ⟨by norm_num, Real.arccos_one⟩ (by
+    intro h
+    have h : |Real.pi - 0| = 2 := h.trans (by norm_num [Real.dist_eq])
+    have := le_abs_self (Real.pi - 0)
+    linarith [Real.pi_gt_three])
+
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  Slopes.arccos
+
+theorem uniformly_continuous :
+    PartialUnary.UniformlyContinuous (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  Slopes.arccos_uniform
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  FarAway.bounded_real_v (Real.pi) fun a x e => by
+  rw [← e.2, abs_of_nonneg (Real.arccos_nonneg _)]; exact Real.arccos_le_pi _
+
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  FarAway.none_h (-1) 1 fun a x e => e.1
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  FarAway.none_o (-1) 1 fun a x e => e.1
 
 end unary.real.arccos

@@ -1,7 +1,12 @@
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.ComplexAsymptotes
+import Odbas.ComplexOrbits
 import Odbas.ComplexRoots
+import Odbas.FarAway
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℂ, ⁴√…) -/
 
@@ -108,5 +113,24 @@ theorem multiplicative : ¬ Unary.Multiplicative (fun a => a ^ (1 / 4 : ℂ) : �
 
 theorem continuous : ¬ Unary.Continuous (fun a => a ^ (1 / 4 : ℂ) : ℂ → ℂ) :=
   fourth_root_jumps (f := f) root one
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ (1 / 4 : ℂ) : ℂ → ℂ) :=
+  Twice.two 0 1 (zero) (one) (zero_ne_one)
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic (fun a => a ^ (1 / 4 : ℂ) : ℂ → ℂ) :=
+  by have := Orbits.complex_roots (n := 4) (by norm_num); push_cast at this; exact this
+
+theorem exponential : ¬ Unary.Exponential (fun a => a ^ (1 / 4 : ℂ) : ℂ → ℂ) :=
+  SumsProducts.not_exponential zero 1 (one.trans_ne one_ne_zero)
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => a ^ (1 / 4 : ℂ) : ℂ → ℂ) :=
+  FarAway.locally_bounded_total (FarAway.croot_bounded (k := 4) (by norm_num))
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun a => a ^ (1 / 4 : ℂ) : ℂ → ℂ) :=
+  FarAway.total_h (FarAway.not_horizontal_complex (FarAway.flees_on FarAway.self (fun n => n ^ 4) (fun n => n) (FarAway.away fun n => by rw [norm_pow, Complex.norm_natCast]; exact_mod_cast FarAway.power_up n (k := 4) (by norm_num)) (fun n => FarAway.croot n (k := 4) (by norm_num)) fun n => by rw [Complex.norm_natCast]))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun a => a ^ (1 / 4 : ℂ) : ℂ → ℂ) :=
+  FarAway.total_o (FarAway.not_oblique_complex (FarAway.slow_on FarAway.self FarAway.complex_far (fun n => n ^ 4) (fun n => n) (FarAway.away fun n => by rw [norm_pow, Complex.norm_natCast]; exact_mod_cast FarAway.power_up n (k := 4) (by norm_num)) (fun n => FarAway.croot n (k := 4) (by norm_num)) fun n => by
+    rw [norm_pow, Complex.norm_natCast]; exact_mod_cast FarAway.power_big n (k := 4) (by norm_num)))
 
 end unary.complex.fourth_root

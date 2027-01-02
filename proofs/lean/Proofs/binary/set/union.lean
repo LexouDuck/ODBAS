@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.SetOperations
+import Odbas.Symmetries
 
 /-! (Set, ∪) -/
 
@@ -163,5 +166,8 @@ theorem left_divisible : ¬ Binary.LeftDivisible ((· ∪ ·) : ZFSet.{0} → ZF
 theorem right_divisible : ¬ Binary.RightDivisible ((· ∪ ·) : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
   fun h => by
   obtain ⟨x, h, _⟩ := h {∅} ∅; exact not_empty_left h
+
+theorem rigid : ¬ Binary.Rigid ((· ∪ ·) : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  Symmetries.sets (· ∨ ·) fun _ _ _ => ZFSet.mem_union
 
 end binary.set.union

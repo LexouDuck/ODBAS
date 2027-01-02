@@ -1,5 +1,12 @@
+import Mathlib.Algebra.CharZero.Defs
+import Mathlib.Algebra.Module.NatInt
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.ComplexAsymptotes
+import Odbas.FarAway
 import Odbas.Functions
 import Odbas.NearMisses
+import Odbas.Steepness
 
 /-! (ℂ, −…) -/
 
@@ -35,5 +42,20 @@ theorem analytic : Odbas.Unary.Analytic ((- ·) : ℂ → ℂ) := fun _ => analy
 
 theorem anti_identity_except : Unary.Except.AntiIdentity ((- ·) : ℂ → ℂ) 0 :=
   fun _ h e => h (neg_eq_self.mp e)
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint ((- ·) : ℂ → ℂ) :=
+  ⟨0, neg_zero, fun _ h => self_eq_neg.mp (Eq.symm h)⟩
+
+theorem isometry : Unary.Isometry ((- ·) : ℂ → ℂ) :=
+  Steepness.isometry fun a b => dist_neg_neg a b
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic ((- ·) : ℂ → ℂ) :=
+  FarAway.continuous continuous_neg
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic ((- ·) : ℂ → ℂ) :=
+  FarAway.total_h (FarAway.not_horizontal_complex (FarAway.flees_on FarAway.self (fun n => n) (fun n => -n) (FarAway.away fun n => (Complex.norm_natCast n).ge) (fun n => rfl) fun n => by simp))
+
+theorem obliquely_asymptotic : Unary.ObliquelyAsymptotic ((- ·) : ℂ → ℂ) :=
+  FarAway.line (-1) 0 (by norm_num) rfl (.of_forall fun a => by simp)
 
 end unary.complex.neg

@@ -1,3 +1,8 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.ComplexAsymptotes
+import Odbas.ComplexSlopes
+import Odbas.FarAway
 import Odbas.Functions
 
 /-! (ℂ, im) -/
@@ -55,5 +60,25 @@ theorem differentiable : ¬ Odbas.Unary.Differentiable (fun z : ℂ => (z.im : �
   Odbas.Functions.two_slopes (by simp) one_ne_zero Complex.I_ne_zero
     (c := 0) (d := -Complex.I) (fun r _ => by simp)
     (fun r _ => by simp; linear_combination (r : ℂ) * Complex.I_mul_I) (by simp)
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint (fun z : ℂ => (z.im : ℂ)) :=
+  ⟨0, by simp, fun z h => by
+    have h : (z.im : ℂ) = z := h
+    have i : z.im = 0 := by have := congrArg Complex.im h; simpa using this.symm
+    rw [← h, i, Complex.ofReal_zero]⟩
+
+theorem lipschitz : Unary.Lipschitz (fun z : ℂ => (z.im : ℂ)) :=
+  ComplexSlopes.im
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun z : ℂ => (z.im : ℂ)) :=
+  FarAway.continuous (Complex.continuous_ofReal.comp Complex.continuous_im)
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun z : ℂ => (z.im : ℂ)) :=
+  FarAway.total_h (FarAway.not_horizontal_complex (FarAway.flees_on FarAway.self (fun n => n * Complex.I) (fun n => n) (FarAway.away fun n => by simp) (fun n => by simp [PartialUnary.graph]) fun n => by simp))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun z : ℂ => (z.im : ℂ)) :=
+  FarAway.total_o (FarAway.not_oblique_complex (FarAway.slopes_on FarAway.self FarAway.complex_far 0 (-Complex.I) (by simp) 0 (fun n => n) (fun n => 0) (fun n => n * Complex.I) (fun n => n)
+    (FarAway.away fun n => by simp) (FarAway.away fun n => by simp) (fun n => by simp [PartialUnary.graph]) (fun n => by simp [PartialUnary.graph])
+    (fun n => by simp) fun n => by simp; linear_combination (n : ℂ) * Complex.I_mul_I))
 
 end unary.complex.im

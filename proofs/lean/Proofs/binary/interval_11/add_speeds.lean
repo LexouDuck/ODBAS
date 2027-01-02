@@ -1,5 +1,13 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.LeftRegular
 import Odbas.NearMisses
+import Odbas.Radicable
+import Odbas.Repeats
 import Odbas.Speeds
+import Odbas.Symmetries
+import Odbas.Torsion
 
 /-! ([-1;1], ⊕_E) -/
 
@@ -115,5 +123,42 @@ theorem central : ¬ Partial.Central Odbas.Speeds.add := Speeds.not_central
 theorem left_divisible : ¬ Partial.LeftDivisible Odbas.Speeds.add := Speeds.not_leftDivisible
 
 theorem right_divisible : ¬ Partial.RightDivisible Odbas.Speeds.add := Speeds.not_rightDivisible
+
+theorem left_involutory : ¬ Partial.LeftInvolutory Odbas.Speeds.add :=
+  Repeats.not_closed closed
+
+theorem torsion_free : Partial.TorsionFree Odbas.Speeds.add :=
+  Torsion.interval_speeds
+
+theorem diassociative : Partial.Diassociative Odbas.Speeds.add :=
+  Repeats.associative associative
+
+theorem functionally_complete : ¬ Partial.FunctionallyComplete Odbas.Speeds.add :=
+  Repeats.not_complete_of (z := ⟨0, by norm_num⟩) (b := ⟨1 / 2, by norm_num⟩) (fun v h => Subtype.ext (by
+    have h : ((0 : ℝ) + 0) / (1 + 0 * 0) = v.1 := h.2; rw [← h]; norm_num)) fun h => by have h := congrArg Subtype.val h; norm_num at h
+
+theorem semisymmetric : ¬ Partial.Semisymmetric Odbas.Speeds.add :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property : ¬ Partial.InverseProperty Odbas.Speeds.add :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent : ¬ Partial.Nilpotent Odbas.Speeds.add :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable : ¬ Partial.Solvable Odbas.Speeds.add :=
+  Partial.not_solvable_of closed
+
+theorem simple : ¬ Partial.Simple Odbas.Speeds.add :=
+  Partial.not_simple_of closed
+
+theorem left_regular : ¬ Partial.LeftRegular Odbas.Speeds.add :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable : Partial.Radicable Odbas.Speeds.add :=
+  Radicable.Parts.speeds
+
+theorem rigid : ¬ Partial.Rigid Odbas.Speeds.add :=
+  Symmetries.not_rigid_part (fun x => ⟨-x.1, by linarith [x.2.2], by linarith [x.2.1]⟩) (fun a => Subtype.ext (neg_neg a.1)) (fun a b v ⟨n, e⟩ => ⟨by show 1 + -a.1 * -b.1 ≠ 0; rwa [neg_mul_neg], by show (-a.1 + -b.1) / (1 + -a.1 * -b.1) = -v.1; rw [neg_mul_neg, ← neg_add, neg_div, e]⟩) (a := ⟨1 / 2, by norm_num⟩) fun h => by have h := congrArg Subtype.val h; norm_num at h
 
 end binary.interval_11.add_speeds

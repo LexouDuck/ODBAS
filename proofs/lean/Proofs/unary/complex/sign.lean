@@ -1,4 +1,8 @@
+import Odbas.ComplexAsymptotes
+import Odbas.FarAway
 import Odbas.Functions
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℂ, sgn) -/
 
@@ -57,5 +61,22 @@ theorem continuous : ¬ Odbas.Unary.Continuous (fun z : ℂ => z / (‖z‖ : �
 theorem continuous_except : Unary.Except.Continuous (fun z : ℂ => z / (‖z‖ : ℂ)) 0 := fun a h =>
   continuousAt_id.div (Complex.continuous_ofReal.comp continuous_norm).continuousAt
     (Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr h))
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun z : ℂ => z / (‖z‖ : ℂ)) :=
+  Twice.two 0 1 (by simp) (by simp) (zero_ne_one)
+
+theorem exponential : ¬ Unary.Exponential (fun z : ℂ => z / (‖z‖ : ℂ)) :=
+  SumsProducts.not_exponential (by simp) (1) (by simp)
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun z : ℂ => z / (‖z‖ : ℂ)) :=
+  FarAway.bounded 0 1 FarAway.sign_range
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun z : ℂ => z / (‖z‖ : ℂ)) :=
+  FarAway.total_h (FarAway.not_horizontal_complex (FarAway.two_on (u := fun n => n + 1) (v := fun n => -(n + 1)) (x := 1) (y := -1) (by norm_num)
+    (FarAway.away fun n => by rw [FarAway.size]; linarith) (FarAway.away fun n => by rw [norm_neg, FarAway.size]; linarith) FarAway.sign_right FarAway.sign_left))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun z : ℂ => z / (‖z‖ : ℂ)) :=
+  FarAway.total_o (FarAway.not_oblique_complex (FarAway.bounded_slant FarAway.self FarAway.complex_far 1 fun a x e => by
+    rw [← (show a / (‖a‖ : ℂ) = x from e), ← dist_zero_right]; exact FarAway.sign_range a))
 
 end unary.complex.sign

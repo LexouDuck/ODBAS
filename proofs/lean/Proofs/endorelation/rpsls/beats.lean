@@ -52,4 +52,28 @@ theorem upward_directed : ¬ UpwardDirected (Odbas.rel Odbas.Hand5.beats) := by 
 
 theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Hand5.beats) := Endorelation.setLike _
 
+theorem locally_finite : Endorelation.LocallyFinite (Odbas.rel Odbas.Hand5.beats) :=
+  fun _ _ => ⟨[.rock, .paper, .scissors, .Spock, .lizard], fun x _ _ => by cases x <;> decide⟩
+
+theorem acyclic : ¬ Endorelation.Acyclic (Odbas.rel Odbas.Hand5.beats) :=
+  fun h => h .rock (.tail (.tail (.single (b := .scissors) rfl) (c := .paper) rfl) rfl)
+
+/-- The five hands go round, one place forward or back. -/
+private def next : Hand5 → Hand5
+  | .rock => .paper | .paper => .scissors | .scissors => .Spock | .Spock => .lizard | .lizard => .rock
+private def before : Hand5 → Hand5
+  | .paper => .rock | .scissors => .paper | .Spock => .scissors | .lizard => .Spock | .rock => .lizard
+
+theorem homogeneous : Endorelation.Homogeneous (Odbas.rel Odbas.Hand5.beats) :=
+  fun a b => by
+  cases a <;> cases b <;> first
+    | exact ⟨id, id, by decide, rfl⟩
+    | exact ⟨next, before, by decide, rfl⟩
+    | exact ⟨before, next, by decide, rfl⟩
+    | exact ⟨fun x => next (next x), fun x => before (before x), by decide, rfl⟩
+    | exact ⟨fun x => before (before x), fun x => next (next x), by decide, rfl⟩
+
+theorem circular : ¬ Endorelation.Circular (Odbas.rel Odbas.Hand5.beats) :=
+  by decide
+
 end endorelation.rpsls.beats

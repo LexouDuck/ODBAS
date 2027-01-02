@@ -1,5 +1,7 @@
 import Mathlib.Tactic.Tauto
+import Odbas.Between
 import Odbas.Relations
+import Odbas.Sizes
 import Odbas.Subsets
 
 /-! (𝒫(X), ≠) -/
@@ -157,5 +159,8 @@ theorem set_like : ∀ (X : Type), Endorelation.SetLike ((· ≠ ·) : Set X →
 
 theorem many_to_many : ¬ ∀ (X : Type), Endorelation.ManyToMany ((· ≠ ·) : Set X → Set X → Prop) :=
   fun h => Relations.Ne.not_many_to_many_of_one (S := Set Empty) (h Empty)
+
+theorem locally_finite : ¬ ∀ (X : Type), Endorelation.LocallyFinite ((· ≠ ·) : Set X → Set X → Prop) :=
+  fun h => Between.ne (S := Set ℕ) (h ℕ)
 
 end endorelation.powerset.ne

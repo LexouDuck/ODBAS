@@ -34,4 +34,16 @@ theorem inversible : ¬ Nary.Inversible (List.and : List Bool → Bool) :=
 theorem anticommutative : ¬ Nary.Anticommutative (List.and : List Bool → Bool) :=
   Lists.not_anticommutative folds (a := false) (b := false) (by decide)
 
+theorem near_unanimity : ¬ Nary.NearUnanimity (List.and : List Bool → Bool) :=
+  Lists.not_nearUnanimity folds (a := true) (b := false) (by decide)
+
+theorem malcev : ¬ Nary.Malcev (List.and : List Bool → Bool) :=
+  Lists.not_malcev folds (a := false) (b := true) (by decide)
+
+theorem conical : Nary.Conical (List.and : List Bool → Bool) :=
+  Lists.conical folds (by decide)
+
+theorem conservative : Nary.Conservative (List.and : List Bool → Bool) :=
+  Lists.conservative folds (by decide)
+
 end nary.bool.and

@@ -1,4 +1,5 @@
 import Mathlib.GroupTheory.FreeGroup.Basic
+import Odbas.Between
 import Odbas.Relations
 import Odbas.Sizes
 
@@ -158,5 +159,9 @@ theorem subsets_have_least :
 
 theorem set_like : Endorelation.SetLike ((· ≠ ·) : FreeGroup Bool → FreeGroup Bool → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite ((· ≠ ·) : FreeGroup Bool → FreeGroup Bool → Prop) :=
+  Between.ne
 
 end endorelation.free_group.ne

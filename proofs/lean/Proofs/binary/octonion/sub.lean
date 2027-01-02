@@ -1,4 +1,8 @@
+import Mathlib.Algebra.Group.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Octonions
+import Odbas.Symmetries
 
 /-! (𝕆, −) -/
 
@@ -110,5 +114,14 @@ theorem moufang : ¬ Binary.Moufang ((· - ·) : Octonion → Octonion → Octon
 
 theorem central : ¬ Binary.Central ((· - ·) : Octonion → Octonion → Octonion) :=
   fun h => absurd (h 0 0 1) (by norm_num)
+
+theorem left_involutory :
+    Binary.LeftInvolutory ((· - ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
+  fun a b => sub_sub_cancel a b
+
+theorem rigid : ¬ Binary.Rigid ((· - ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
+  Symmetries.not_rigid (-·) neg_neg (fun a b => by show -(a - b) = -a - -b; rw [neg_sub_neg, neg_sub]) (a := (1 : Octonion)) fun h => by
+    have k : (1 + 1) • (1 : Octonion) = 0 := by rw [succ_nsmul, one_nsmul]; exact eq_neg_iff_add_eq_zero.mp h.symm
+    exact Hypercomplex.nsmul_ne 1 k
 
 end binary.octonion.sub

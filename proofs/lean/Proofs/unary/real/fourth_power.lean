@@ -4,7 +4,12 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.ComplexOrbits
+import Odbas.FarAway
 import Odbas.NumberPowers
+import Odbas.Slopes
+import Odbas.SumsProducts
+import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.nat.fourth_power
 
@@ -81,5 +86,36 @@ theorem surjective : ¬ Unary.Surjective (fun a => a ^ 4 : ℝ → ℝ) := fun h
   obtain ⟨x, h⟩ := h (-1)
   have h : x ^ 4 = -1 := h
   linarith [(by decide : Even 4).pow_nonneg x]
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 4 : ℝ → ℝ) :=
+  Twice.two 0 1 (by norm_num) (by norm_num) (zero_ne_one)
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic (fun a => a ^ 4 : ℝ → ℝ) :=
+  Orbits.powers (K := ℝ) (by norm_num)
+
+theorem exponential : ¬ Unary.Exponential (fun a => a ^ 4 : ℝ → ℝ) :=
+  SumsProducts.not_exponential (by norm_num) (1) (by norm_num)
+
+theorem extensive : ¬ Unary.Extensive (fun a => a ^ 4 : ℝ → ℝ) :=
+  fun h => absurd (h (1 / 2)) (by norm_num)
+
+theorem superadditive : ¬ Unary.Superadditive (fun a => a ^ 4 : ℝ → ℝ) :=
+  fun h => absurd (h 1 (-1)) (by norm_num)
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => a ^ 4 : ℝ → ℝ) :=
+  Slopes.fourth_power
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => a ^ 4 : ℝ → ℝ) :=
+  FarAway.continuous (by fun_prop)
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun a => a ^ 4 : ℝ → ℝ) :=
+  FarAway.total_h (FarAway.not_horizontal_real
+    (FarAway.flees_on FarAway.self (fun n => n) (fun n => n ^ 4) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by simp only [norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_up n (k := 4) (by norm_num))
+    (FarAway.flees_on FarAway.self (fun n => -n) (fun n => (-n) ^ 4) (FarAway.down fun n => le_rfl) (fun n => rfl) fun n => by simp only [norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_up n (k := 4) (by norm_num)))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun a => a ^ 4 : ℝ → ℝ) :=
+  FarAway.total_o (FarAway.not_oblique_real
+    (FarAway.fast_on FarAway.self FarAway.real_top (fun n => n) (fun n => n ^ 4) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by simp only [norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_big n (k := 4) (by norm_num))
+    (FarAway.fast_on FarAway.self FarAway.real_bot (fun n => -n) (fun n => (-n) ^ 4) (FarAway.down fun n => le_rfl) (fun n => rfl) fun n => by simp only [norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_big n (k := 4) (by norm_num)))
 
 end unary.real.fourth_power

@@ -51,4 +51,7 @@ theorem has_increasing_pair : Endorelation.HasIncreasingPair (Odbas.rel Odbas.Bo
 theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Bool.constTrue) :=
   Endorelation.setLike _
 
+theorem locally_finite : Endorelation.LocallyFinite (Odbas.rel Odbas.Bool.constTrue) :=
+  fun _ _ => ⟨[false, true], fun x _ _ => by cases x <;> decide⟩
+
 end endorelation.bool.const_true

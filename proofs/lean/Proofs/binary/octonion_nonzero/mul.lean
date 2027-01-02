@@ -1,4 +1,12 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.Artin
+import Odbas.InverseLaw
 import Odbas.Octonions
+import Odbas.Radicable
+import Odbas.RealSymmetries
+import Odbas.Symmetries
+import Odbas.Torsion
 
 /-! (𝕆*, ×) -/
 
@@ -230,5 +238,30 @@ theorem centerless :
   Binary.not_centerless (z := two) neutral
   (fun a => Subtype.ext ((Hypercomplex.scale_left 2 1 a.1).trans (by
     rw [one_mul]; exact ((Hypercomplex.scale_right 2 a.1 1).trans (by rw [mul_one])).symm))) two_one
+
+theorem torsion_free :
+    ¬ Binary.TorsionFree (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0}) :=
+  Repeats.torsion (e := ⟨1, one_ne_zero⟩) ⟨-1, neg_ne_zero.mpr one_ne_zero⟩ 1 (fun a => ⟨Subtype.ext (mul_one a.1), Subtype.ext (one_mul a.1)⟩)
+    (Subtype.ext (by show (-1 : Odbas.Octonion) * -1 = 1; rw [neg_mul_neg, one_mul])) fun h => Torsion.minus_ne (R := Odbas.Octonion) (fun h => by
+      have h : (2 : ℝ) • (1 : Odbas.Octonion) = 0 := by rw [two_smul]; exact h
+      exact (smul_ne_zero two_ne_zero one_ne_zero) h) (congrArg Subtype.val h)
+
+theorem diassociative :
+    Binary.Diassociative (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0}) :=
+  Hypercomplex.artin_part Octonion.leftAlternative Octonion.rightAlternative Octonion.moufang
+    Subtype.val Subtype.val_injective fun _ _ => rfl
+
+theorem inverse_property :
+    Binary.InverseProperty (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0}) :=
+  ⟨one, neutral, fun a => ⟨inv a, ⟨Subtype.ext (Hypercomplex.mul_inv a.2), Subtype.ext (Hypercomplex.inv_mul a.2)⟩,
+    fun b => ⟨Subtype.ext (Octonion.inv_left a.2 b.1), Subtype.ext (Octonion.inv_right a.2 b.1)⟩⟩⟩
+
+theorem radicable :
+    Binary.Radicable (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0}) :=
+  Radicable.nonzero_octonion
+
+theorem rigid :
+    ¬ Binary.Rigid (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0}) :=
+  Symmetries.octonion_nonzero
 
 end binary.octonion_nonzero.mul

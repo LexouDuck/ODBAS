@@ -1,7 +1,12 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
+import Odbas.Bounds
+import Odbas.FarAway
+import Odbas.Steepness
 
 /-! (ℤ, −…) -/
 
@@ -34,5 +39,25 @@ theorem multiplicative : ¬ Unary.Multiplicative Int.neg := fun h => absurd (h 1
 theorem continuous : Unary.Continuous Int.neg := continuous_of_discreteTopology
 
 -- Not proved here, though the rules may settle it: surjective
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Int.neg :=
+  ⟨0, neg_zero, fun y h => by have h : -y = y := h; omega⟩
+
+theorem bounded : ¬ Unary.Bounded Int.neg :=
+  Bounds.of_surjective fun b => ⟨-b, Int.neg_neg b⟩
+
+theorem isometry : Unary.Isometry Int.neg :=
+  Steepness.isometry fun a b => dist_neg_neg a b
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Int.neg :=
+  FarAway.discrete_total
+
+theorem obliquely_asymptotic : Unary.ObliquelyAsymptotic Int.neg :=
+  FarAway.line (-1) 0 (by decide) (Set.mem_insert _ _) (.of_forall fun a => by show -a = -1 * a + 0; omega)
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Int.neg :=
+  FarAway.total_h (FarAway.not_horizontal_int
+    (FarAway.flees_on FarAway.int (fun n => n) (fun n => -n) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast le_rfl)
+    (FarAway.flees_on FarAway.int (fun n => -n) (fun n => n) (FarAway.down fun n => le_rfl) (fun n => neg_neg _) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast le_rfl))
 
 end unary.int.neg

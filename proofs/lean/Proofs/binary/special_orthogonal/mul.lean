@@ -4,6 +4,8 @@ import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Odbas.Groups
+import Odbas.Torsion
+import Odbas.Towers
 
 /-! (SO(n), ×) -/
 
@@ -221,5 +223,33 @@ theorem centerless :
     ¬ ∀ (n : ℕ) [NeZero n], Binary.Centerless ((· * ·) : Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ) :=
   fun h => Binary.not_centerless (z := turn Real.pi) Groups.neutral turn_comm
     (turn_ne (by rw [Real.cos_pi]; norm_num)) (h 2)
+
+theorem torsion_free :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.TorsionFree ((· * ·) : Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ) :=
+  fun h => Torsion.special_orthogonal (h 2)
+
+theorem simple :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.Simple ((· * ·) : Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ) :=
+  fun h => by
+  -- with n = 1, there is only the identity
+  have : Subsingleton (Matrix.specialOrthogonalGroup (Fin 1) ℝ) := ⟨fun a b => by
+    have all (x : Matrix.specialOrthogonalGroup (Fin 1) ℝ) : x.1 0 0 = 1 := by
+      have := (Matrix.mem_specialOrthogonalGroup_iff.mp x.2).2; rwa [Matrix.det_fin_one] at this
+    ext i j; rw [Subsingleton.elim i 0, Subsingleton.elim j 0, all, all]⟩
+  exact Towers.not_simple_one (h 1)
+
+theorem solvable :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.Solvable ((· * ·) : Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ → Matrix.specialOrthogonalGroup (Fin n) ℝ) :=
+  fun h =>
+  -- the matrices of the even permutations of 5 elements
+  Towers.not_solvable_bigger (((Matrix.permMatrixHom (n := Fin 5) (R := ℝ)).comp (alternatingGroup (Fin 5)).subtype).codRestrict
+      (Matrix.specialOrthogonalGroup (Fin 5) ℝ) fun s => by
+        rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
+        constructor
+        · show (s.1⁻¹).permMatrix ℝ * star ((s.1⁻¹).permMatrix ℝ) = 1
+          rw [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_permMatrix, ← Matrix.permMatrix_mul]; simp
+        · show ((s.1⁻¹).permMatrix ℝ).det = 1
+          rw [Matrix.det_permutation, Equiv.Perm.sign_inv, Equiv.Perm.mem_alternatingGroup.mp s.2]; simp)
+    (fun _ _ e => Subtype.ext (Towers.permMatrix_injective (congrArg Subtype.val e))) Towers.not_solvable_alternating (h 5)
 
 end binary.special_orthogonal.mul

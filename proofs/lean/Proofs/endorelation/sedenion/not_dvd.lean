@@ -1,5 +1,8 @@
 import Mathlib.Tactic.Tauto
+import Odbas.Between
 import Odbas.NearMisses
+import Odbas.RelationMoves
+import Odbas.Sizes
 import Odbas.ZeroDivisors
 
 /-! (𝕊, ∤) -/
@@ -192,5 +195,30 @@ theorem subsets_have_least :
 theorem set_like :
     Endorelation.SetLike (fun a b => ¬ ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (fun a b => ¬ ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Between.infinite y y (fun n : ℕ => ((n + 1 : ℕ) : ℝ) • z) (fun m n h => by
+      have := (smul_left_injective ℝ z_ne h); simpa using this) fun n =>
+    ⟨fun ⟨c, h⟩ => y_not_z ⟨((n + 1 : ℕ) : ℝ)⁻¹ • c, by
+      rw [Hypercomplex.scale_right, ← h, smul_smul, inv_mul_cancel₀ (by positivity), one_smul]⟩,
+    fun ⟨c, h⟩ => z_not_y ⟨((n + 1 : ℕ) : ℝ) • c, by rw [Hypercomplex.scale_right, ← Hypercomplex.scale_left, h]⟩⟩
+
+theorem rigid :
+    ¬ Endorelation.Rigid (fun a b => ¬ ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  (RelationMoves.times_neg (A := Sedenion) (a := 1) fun h => one_ne_zero (α := Sedenion) (by
+    have e : (2 : ℝ) • (1 : Sedenion) = 0 := by rw [two_smul]; nth_rw 1 [← h]; exact neg_add_cancel _
+    exact (smul_eq_zero.mp e).resolve_left two_ne_zero)).compl.not_rigid
+
+theorem confluent :
+    ¬ Endorelation.Confluent (fun a b => ¬ ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  RelationMoves.stuck (a := 0) (b := 1) (c := -1) (fun ⟨c, h⟩ => one_ne_zero (h.trans (zero_mul c)))
+    (fun ⟨c, h⟩ => neg_ne_zero.mpr one_ne_zero (h.trans (zero_mul c))) (fun h => one_ne_zero (α := Sedenion) (by
+    have e : (2 : ℝ) • (1 : Sedenion) = 0 := by rw [two_smul]; nth_rw 1 [h]; exact neg_add_cancel _
+    exact (smul_eq_zero.mp e).resolve_left two_ne_zero)) (fun x h => h ⟨x, (one_mul x).symm⟩) (fun x h => h ⟨-x, by simp⟩)
+
+theorem circular :
+    ¬ Endorelation.Circular (fun a b => ¬ ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  fun h => h y z y y_not_z z_not_y (divides_refl y)
 
 end endorelation.sedenion.not_dvd

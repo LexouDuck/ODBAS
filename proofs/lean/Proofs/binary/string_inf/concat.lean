@@ -1,5 +1,11 @@
 import Mathlib.Data.Fintype.EquivFin
+import Mathlib.Logic.Equiv.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.Radicable
+import Odbas.Repeats
 import Odbas.Strings
+import Odbas.Symmetries
 
 /-! (Σ_∞*, &) -/
 
@@ -130,5 +136,20 @@ theorem right_divisible :
 
 theorem centerless : Binary.Centerless ((· ++ ·) : List A → List A → List A) :=
   Strings.centerless fun a => exists_ne a
+
+theorem torsion_free :
+    ∀ (A : Type) [Infinite A], Binary.TorsionFree ((· ++ ·) : List A → List A → List A) :=
+  fun _ _ => Repeats.conical (e := []) (fun a => ⟨List.append_nil a, rfl⟩) fun _ _ h => (List.append_eq_nil_iff.mp h).2
+
+theorem radicable :
+    ∀ (A : Type) [Infinite A], ¬ Binary.Radicable ((· ++ ·) : List A → List A → List A) :=
+  fun A _ => Radicable.not_square (a := [(Infinite.natEmbedding A 0)]) fun x h => by
+    have h := congrArg List.length h
+    have h : (x ++ x).length = 1 := h
+    rw [List.length_append] at h; omega
+
+theorem rigid : ¬ ∀ (A : Type) [Infinite A], Binary.Rigid ((· ++ ·) : List A → List A → List A) :=
+  fun h => Symmetries.not_rigid (op := ((· ++ ·) : List ℕ → List ℕ → List ℕ)) (List.map (Equiv.swap 0 1)) (fun a => by
+    rw [List.map_map, show (Equiv.swap 0 1 ∘ Equiv.swap 0 1 : ℕ → ℕ) = id from funext (Equiv.symm_apply_apply (Equiv.swap 0 1)), List.map_id]) (fun _ _ => List.map_append) (a := [0]) (by decide) (h ℕ)
 
 end binary.string_inf.concat

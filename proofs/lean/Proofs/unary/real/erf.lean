@@ -1,5 +1,15 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Odbas.Analysis
+import Odbas.ErrorFunction
+import Odbas.FixedPoints
+import Odbas.RealAsymptotes
 import Odbas.Reals
+import Odbas.Slopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℝ, erf) -/
 
@@ -92,5 +102,40 @@ theorem convex : ¬ Unary.Convex Odbas.Reals.erf := fun h => no_double fun x _ =
   rw [show 1 / 2 * 0 + (1 - 1 / 2) * (2 * x) = x by ring, erf_zero] at this; linarith
 
 theorem smooth : Unary.Smooth Odbas.Reals.erf := erf_smooth
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.Reals.erf :=
+  FixedPoints.erf_second.elim fun x ⟨n, h⟩ => Twice.two 0 x erf_zero h n.symm
+
+theorem exponential : ¬ Unary.Exponential Odbas.Reals.erf :=
+  SumsProducts.not_exponential erf_zero 1 (erf_zero ▸ erf_strictMono one_pos).ne'
+
+theorem bounded : Unary.Bounded Odbas.Reals.erf :=
+  ⟨-3, 3, fun a => ⟨by have := Reals.erf_lt (-a); rw [Reals.erf_neg] at this; linarith, (Reals.erf_lt a).le⟩⟩
+
+theorem isometry : ¬ Unary.Isometry Odbas.Reals.erf :=
+  Steepness.not_isometry (-10) 10 (by
+    have a := Reals.erf_lt 10; have b := Reals.erf_lt (-10)
+    rw [Reals.erf_neg] at b ⊢
+    rw [Real.dist_eq, Real.dist_eq]; norm_num
+    intro h
+    have := abs_le.mpr (show -6 ≤ -Reals.erf 10 - Reals.erf 10 ∧ -Reals.erf 10 - Reals.erf 10 ≤ 6 by constructor <;> linarith)
+    linarith)
+
+theorem lipschitz : Unary.Lipschitz Odbas.Reals.erf :=
+  Slopes.erf
+
+theorem analytic : Unary.Analytic Odbas.Reals.erf :=
+  fun x => ErrorFunction.analyticAt x
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.Reals.erf :=
+  FarAway.continuous (continuous_iff_continuousAt.mpr fun x => (Reals.erf_hasDerivAt x).continuousAt)
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Odbas.Reals.erf :=
+  FarAway.total_o (FarAway.bounded_real (3) fun a x e => by
+  rw [← (show Reals.erf a = x from e)]; have := Reals.erf_lt (-a); rw [Reals.erf_neg] at this
+  exact abs_le.mpr ⟨by linarith, (Reals.erf_lt a).le⟩)
+
+theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic Odbas.Reals.erf :=
+  FarAway.levels_off Reals.erf_strictMono.monotone 3 fun a => (Reals.erf_lt a).le
 
 end unary.real.erf

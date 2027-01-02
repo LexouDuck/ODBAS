@@ -36,4 +36,10 @@ theorem idempotent : ¬ Nary.Idempotent (List.sum : List ℝ → ℝ) :=
 theorem anticommutative : ¬ Nary.Anticommutative (List.sum : List ℝ → ℝ) :=
   Lists.not_anticommutative folds (a := (1 : ℝ)) (b := 1) (by norm_num)
 
+theorem near_unanimity : ¬ Nary.NearUnanimity (List.sum : List ℝ → ℝ) :=
+  Lists.not_nearUnanimity folds (a := (1 : ℝ)) (b := 0) (by norm_num)
+
+theorem malcev : ¬ Nary.Malcev (List.sum : List ℝ → ℝ) :=
+  Lists.not_malcev folds (a := (1 : ℝ)) (b := 0) (by norm_num)
+
 end nary.real.sum

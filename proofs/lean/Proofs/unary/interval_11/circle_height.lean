@@ -50,4 +50,7 @@ theorem injective : ¬ Unary.Injective Odbas.SymmetricInterval.complement :=
 theorem surjective : ¬ Unary.Surjective Odbas.SymmetricInterval.complement := fun h => by
   obtain ⟨x, h⟩ := h minus; exact never x h
 
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.SymmetricInterval.complement :=
+  ⟨SymmetricInterval.diagonal, SymmetricInterval.complement_diagonal, fun _ h => SymmetricInterval.only_diagonal h⟩
+
 end unary.interval_11.circle_height

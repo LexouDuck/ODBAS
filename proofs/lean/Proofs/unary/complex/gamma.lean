@@ -1,5 +1,15 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.ComplexAsymptotes
+import Odbas.ComplexOrbits
+import Odbas.ComplexSlopes
 import Odbas.Domains
+import Odbas.FarAway
+import Odbas.FixedPoints
 import Odbas.Gamma
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℂ, Γ) -/
 
@@ -149,5 +159,56 @@ theorem smooth :
 theorem analytic :
     PartialUnary.Analytic (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
   Gamma.complex_regular.analytic
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
+  FixedPoints.gamma_second.elim fun x ⟨n, h, e⟩ => Twice.two 1 (x : ℂ) v1
+    ⟨by rw [Complex.Gamma_ofReal]; exact_mod_cast h, by rw [Complex.Gamma_ofReal, e]⟩ (by exact_mod_cast n.symm)
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
+  Orbits.gamma well_defined (Nat.cast : ℕ → ℂ) Nat.cast_injective fun n h => by
+    have e : Complex.Gamma n = ((n - 1).factorial : ℕ) := by
+      have := Complex.Gamma_ofReal n; rw [Orbits.gamma_up h] at this; exact_mod_cast this
+    exact ⟨by rw [e]; exact_mod_cast (Nat.factorial_pos _).ne', e⟩
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_exponential v2 v2 fun h => by
+    have h := h.2; rw [show (2 + 2 : ℂ) = 4 by norm_num, val4] at h; norm_num at h
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined v1 one_ne_zero
+
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 1) ⟨by rw [Complex.Gamma_one]; exact one_ne_zero, Complex.Gamma_one⟩ (b := 2) (y := 1) (by
+    have g : Complex.Gamma 2 = 1 := by rw [show (2 : ℂ) = ((1 : ℕ) : ℂ) + 1 by norm_num, Complex.Gamma_nat_eq_factorial]; norm_num
+    exact ⟨by rw [g]; exact one_ne_zero, g⟩) (by rw [dist_self]; norm_num [Complex.dist_eq])
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
+  ComplexSlopes.gamma
+
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
+  fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
+  FarAway.pole 0 FarAway.cgamma_near FarAway.cgamma_up
+
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
+  FarAway.not_horizontal_complex (FarAway.flees_on FarAway.self (fun n => n + 3) (fun n => (n + 2).factorial) (FarAway.away fun n => by rw [FarAway.size3]; linarith) (fun n => by
+    rw [show (n : ℂ) + 3 = (n + 2 : ℕ) + 1 by push_cast; ring, Complex.Gamma_nat_eq_factorial]; exact ⟨by exact_mod_cast (Nat.factorial_pos _).ne', rfl⟩) fun n => by
+    rw [Complex.norm_natCast]; exact_mod_cast (Nat.le_add_right n 2).trans (Nat.self_le_factorial _))
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
+  FarAway.not_oblique_complex (FarAway.fast_on FarAway.self FarAway.complex_far (fun n => n + 3) (fun n => (n + 2).factorial) (FarAway.away fun n => by rw [FarAway.size3]; linarith) (fun n => by
+    rw [show (n : ℂ) + 3 = (n + 2 : ℕ) + 1 by push_cast; ring, Complex.Gamma_nat_eq_factorial]; exact ⟨by exact_mod_cast (Nat.factorial_pos _).ne', rfl⟩) fun n => by
+    rw [Complex.norm_natCast, FarAway.size3]; exact_mod_cast FarAway.gamma_big n)
 
 end unary.complex.gamma

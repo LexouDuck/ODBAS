@@ -1,8 +1,11 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.ZMod.Basic
+import Odbas.Between
+import Odbas.Moves
 import Odbas.NearMisses
 import Odbas.PartOrders
+import Odbas.RelationMoves
 
 /-! (𝔽ₚ, <) -/
 
@@ -210,5 +213,21 @@ theorem many_to_many :
 theorem set_like :
     ∀ (p : ℕ) [Fact p.Prime], Endorelation.SetLike (fun a b => a.val < b.val : ZMod p → ZMod p → Prop) :=
   fun p _ => Endorelation.setLike _
+
+theorem locally_finite :
+    ∀ (p : ℕ) [Fact p.Prime], Endorelation.LocallyFinite (fun a b => a.val < b.val : ZMod p → ZMod p → Prop) :=
+  fun p _ => Between.finite
+
+theorem homogeneous :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Endorelation.Homogeneous (fun a b => a.val < b.val : ZMod p → ZMod p → Prop) :=
+  fun h => Moves.not_of_last (S := ZMod 2) (a := 0) (b := 1) (c := 1) (by decide) (by decide) (h 2)
+
+theorem conversely_well_founded :
+    ∀ (p : ℕ) [Fact p.Prime], Endorelation.ConverselyWellFounded (fun a b => a.val < b.val : ZMod p → ZMod p → Prop) :=
+  fun p _ => RelationMoves.ends (fun _ _ _ => lt_trans) fun _ => lt_irrefl _
+
+theorem circular :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Endorelation.Circular (fun a b => a.val < b.val : ZMod p → ZMod p → Prop) :=
+  fun h => absurd (@h 3 ⟨Nat.prime_three⟩ 0 1 2 (by decide) (by decide)) (by decide)
 
 end endorelation.fp.lt

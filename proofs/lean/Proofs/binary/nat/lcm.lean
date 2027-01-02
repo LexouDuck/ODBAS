@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
 
 /-! (ℕ, lcm) -/
 
@@ -48,5 +51,8 @@ theorem central : ¬ Central Nat.lcm := fun h => absurd (h 0 1 0) (by decide)
 theorem moufang : Moufang Nat.lcm := by intros; grind
 
 -- Not proved here, though the rules may settle it: left-unital, right-unital, inversible, right-inversible, left-absorbant, right-absorbant, right-divisible
+
+theorem rigid : ¬ Binary.Rigid Nat.lcm :=
+  Symmetries.nat_lcm
 
 end binary.nat.lcm

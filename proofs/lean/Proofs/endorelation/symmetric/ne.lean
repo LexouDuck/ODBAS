@@ -1,8 +1,10 @@
 import Mathlib.Algebra.Group.End
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Logic.Equiv.Fin.Rotate
+import Odbas.Between
 import Odbas.Groups
 import Odbas.Relations
+import Odbas.Sizes
 
 /-! (Sₙ, ≠) -/
 
@@ -180,5 +182,9 @@ theorem set_like :
 theorem many_to_many :
     ¬ ∀ (n : ℕ), Endorelation.ManyToMany ((· ≠ ·) : Equiv.Perm (Fin n) → Equiv.Perm (Fin n) → Prop) :=
   fun h => Relations.Ne.not_many_to_many_of_one (S := Equiv.Perm (Fin 0)) (h 0)
+
+theorem locally_finite :
+    ∀ (n : ℕ), Endorelation.LocallyFinite ((· ≠ ·) : Equiv.Perm (Fin n) → Equiv.Perm (Fin n) → Prop) :=
+  fun n => Between.finite
 
 end endorelation.symmetric.ne

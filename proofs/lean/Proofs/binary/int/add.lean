@@ -1,6 +1,8 @@
 import Mathlib.Tactic.NormNum
 import Odbas
 import Odbas.Generic
+import Odbas.Radicable
+import Odbas.Torsion
 
 /-! (ℤ, +) -/
 
@@ -49,5 +51,11 @@ theorem periodic : ¬ Binary.Periodic Int.add := Generic.add_not_periodic (x := 
 theorem central : ¬ Binary.Central Int.add := fun h => absurd (h 0 0 1) (by norm_num)
 
 -- Not proved here, though the rules may settle it: left-unital, right-unital, left-inversible, right-inversible, absorbant, right-absorbant, left-divisible, right-divisible
+
+theorem torsion_free : Binary.TorsionFree Int.add :=
+  Torsion.number (G := ℤ)
+
+theorem radicable : ¬ Binary.Radicable Int.add :=
+  Radicable.not_square (a := 1) fun x h => by have h : x + x = 1 := h; omega
 
 end binary.int.add

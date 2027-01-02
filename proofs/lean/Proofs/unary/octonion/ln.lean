@@ -1,4 +1,7 @@
 import Odbas.HypercomplexExp
+import Odbas.HypercomplexFixed
+import Odbas.HypercomplexOrbits
+import Odbas.HypercomplexSums
 
 /-! (𝕆, ln) -/
 
@@ -75,5 +78,23 @@ theorem multiplicative :
 theorem surjective :
     ¬ PartialUnary.Surjective (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Odbas.Octonion → Odbas.Octonion → Prop) :=
   Log.not_surjective unit
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Log.not_hasUniqueFixedPoint unit
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Orbits.hyper_log unit
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Odbas.Octonion → Odbas.Octonion → Prop) :=
+  SumsProducts.partial_exponential (Log.one unit) (Log.one unit) fun h => by
+    rw [mul_zero] at h
+    exact Log.one_ne unit (add_eq_left.mp (Log.injective unit _ _ _ h (Log.one unit)))
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Log.not_logarithmic unit
 
 end unary.octonion.ln

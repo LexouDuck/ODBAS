@@ -1,6 +1,11 @@
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Partial
+import Odbas.Radicable
+import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (ℕ, −) -/
 
@@ -193,5 +198,53 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
   fun h => by obtain ⟨_, ⟨_, _⟩, _⟩ := h 0 1; omega
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  Repeats.not_closed closed
+
+theorem left_involutory_where_defined :
+    Partial.WhereDefined.LeftInvolutory (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  fun a b x v ⟨h, e⟩ ⟨k, i⟩ => by omega
+
+theorem torsion_free :
+    ¬ Partial.TorsionFree (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  Repeats.not_unital well_defined unital
+
+theorem diassociative :
+    ¬ Partial.Diassociative (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  Repeats.not_flexible flexible
+
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  Repeats.not_complete_of (z := 0) (b := 1) (fun _ h => by omega) (by decide)
+
+theorem semisymmetric :
+    ¬ Partial.Semisymmetric (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property :
+    ¬ Partial.InverseProperty (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent : ¬ Partial.Nilpotent (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable : ¬ Partial.Solvable (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_solvable_of closed
+
+theorem simple : ¬ Partial.Simple (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable : ¬ Partial.Radicable (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  Radicable.Parts.not_square (a := 1) fun x ⟨_, e⟩ => by omega
+
+theorem rigid : Partial.Rigid (fun a b c => b ≤ a ∧ a - b = c : Nat → Nat → Nat → Prop) :=
+  fun f g _ k h a => Symmetries.counted k (fun a b => by
+    have := ((h (a + b) b a).mp ⟨Nat.le_add_left b a, Nat.add_sub_cancel a b⟩); omega) a
 
 end binary.nat.sub

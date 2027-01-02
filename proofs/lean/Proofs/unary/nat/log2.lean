@@ -1,5 +1,14 @@
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.Bounds
 import Odbas.ExactRoots
 import Odbas.Exponentials
+import Odbas.FarAway
+import Odbas.Jumps
+import Odbas.RealOrbits
+import Odbas.Steepness
+import Odbas.Twice
 
 /-! (ℕ, log₂) -/
 
@@ -72,5 +81,54 @@ theorem closed : ¬ PartialUnary.Closed (fun a b => 2 ^ b = a : ℕ → ℕ → 
 
 theorem continuous : PartialUnary.Continuous (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
   ExactRoots.continuous_of_discrete (Exponential.Log.wellDefined e)
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Twice.none has_fixed_point
+
+theorem eventually_periodic : PartialUnary.EventuallyPeriodic (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Orbits.log_ends_part (Nat.cast : ℕ → ℝ) well_defined Orbits.log_two_range.1 Orbits.log_two_range.2
+    fun x y h => by
+      have e : (x : ℝ) = 2 ^ y := by exact_mod_cast h.symm
+      rw [e]; exact ⟨by positivity, Real.log_pow _ _⟩
+
+theorem exponential : ¬ PartialUnary.Exponential (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  fun h => absurd (h 1 1 0 0 (by norm_num) (by norm_num)) (by norm_num)
+
+theorem logarithmic : PartialUnary.Logarithmic (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  fun a b x y h k => by rw [← h, ← k]; exact pow_add _ x y
+
+theorem extensive : ¬ PartialUnary.Extensive (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  fun h => absurd (h 1 0 (by decide)) (by decide)
+
+theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  fun h => by
+  -- 1 + 2 is not a power of 2
+  obtain ⟨v, k, _⟩ := h 1 2 0 1 (by decide) (by decide)
+  have k : 2 ^ v = 3 := k
+  have := Nat.lt_two_pow_self (n := v)
+  have : v < 3 := by omega
+  interval_cases v <;> omega
+
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Bounds.of_surjective_part surjective
+
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 0) (by decide) (b := 4) (y := 2) (by decide) (by norm_num [Nat.dist_eq])
+
+theorem lipschitz : PartialUnary.Lipschitz (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  Jumps.contracting fun a b x y h k l => by subst h k; exact Jumps.exp_step (by decide) l
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  FarAway.discrete
+
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  FarAway.not_horizontal_nat (FarAway.flees_on FarAway.nat (fun n => 2 ^ (2 * n)) (fun n => 2 * n) (FarAway.up fun n => (Nat.le_mul_of_pos_left n two_pos).trans (Nat.lt_pow_self (by norm_num)).le) (fun n => rfl) fun n => by rw [Real.norm_natCast]; exact_mod_cast (Nat.le_mul_of_pos_left n two_pos))
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  FarAway.not_oblique_nat (FarAway.slow_on FarAway.nat FarAway.nat_top (fun n => 2 ^ (2 * n)) (fun n => 2 * n) (FarAway.up fun n => (Nat.le_mul_of_pos_left n two_pos).trans (Nat.lt_pow_self (by norm_num)).le) (fun n => rfl) fun n => by rw [Real.norm_natCast, Real.norm_natCast]; exact_mod_cast FarAway.exp2_big n)
 
 end unary.nat.log2

@@ -1,4 +1,5 @@
 import Mathlib.Tactic.NormNum.Prime
+import Odbas.Between
 import Odbas.Groups
 import Odbas.Prufer
 import Odbas.Relations
@@ -176,5 +177,9 @@ theorem set_like :
 theorem many_to_many :
     ∀ (p : ℕ) [Fact p.Prime], Endorelation.ManyToMany ((· ≠ ·) : Odbas.Prufer p → Odbas.Prufer p → Prop) :=
   fun p _ => Relations.Ne.many_to_many
+
+theorem locally_finite :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Endorelation.LocallyFinite ((· ≠ ·) : Odbas.Prufer p → Odbas.Prufer p → Prop) :=
+  fun p _ => Between.ne
 
 end endorelation.prufer.ne

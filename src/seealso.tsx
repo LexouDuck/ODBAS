@@ -31,11 +31,10 @@ const useAlike = (type: "structure" | "algebra", slug: string) => useQuery<Alike
 
 const FEW = 12, FEW_DIFFERENCES = 8;
 
-/** Those that are not already listed above. */
-function Alikes({ list, besides = [], link }: { list: Alike[]; besides?: string[]; link: (slug: string) => string }) {
+/** All of them, even those that are also in the lists above: here, the percentage is what there is to see. */
+function Alikes({ list, link }: { list: Alike[]; link: (slug: string) => string }) {
 	const [all, setAll] = useState(false);
-	const others = list.filter((x) => !besides.includes(x.slug));
-	if (!others.length) return null;
+	if (!list.length) return null;
 	// "2.left-unital" is about the second operation
 	const say = (difference: string) => difference.replace(/^([123])\.(.*)/, "$2 ($1)").replaceAll("-", " ");
 	const explain = ({ alike, compared, differences }: Alike) => {
@@ -47,12 +46,11 @@ function Alikes({ list, besides = [], link }: { list: Alike[]; besides?: string[
 		<>
 			<h3>Behaviourally similar</h3>
 			<ul className="algebras">
-				{others.slice(0, all ? undefined : FEW).map((x) => (
+				{list.slice(0, all ? undefined : FEW).map((x) => (
 					<li key={x.slug} title={explain(x)}><a href={link(x.slug)}><Sym>{x.symbol}</Sym>{x.name && x.name !== x.symbol && ` ${x.name}`}</a> <span className="score">{Math.floor(x.score)}%</span></li>
 				))}
-				{!all && others.length > FEW && <li><button type="button" className="more" onClick={() => setAll(true)}>{others.length - FEW} more</button></li>}
+				{!all && list.length > FEW && <li><button type="button" className="more" onClick={() => setAll(true)}>{list.length - FEW} more</button></li>}
 			</ul>
-			<p className="hint">Found by comparing properties. The rarer an answer is, the more it counts.</p>
 		</>
 	);
 }
@@ -89,7 +87,7 @@ export function SeeAlso({ type, id, slug, kind: here }: { type: "structure" | "o
 					</li>
 				))}
 			</ul>}
-			<Alikes key={slug} list={alike} besides={similar.map((s) => s.slug)} link={(other) => href(`structure/${other}`)} />
+			<Alikes key={slug} list={alike} link={(other) => href(`structure/${other}`)} />
 		</Section>
 	);
 }
@@ -158,7 +156,7 @@ export function SeeAlsoAlgebra({ slug, structure, property }: { slug: string; st
 			)}
 			{algebras("On similar structures", elsewhere)}
 			{algebras(<>Similar operations on <Sym>{structure}</Sym></>, others)}
-			<Alikes key={slug} list={alike} besides={[...elsewhere, ...others].map((n) => n.slug)} link={algebraHref} />
+			<Alikes key={slug} list={alike} link={algebraHref} />
 		</Section>
 	);
 }

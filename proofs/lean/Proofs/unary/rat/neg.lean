@@ -7,6 +7,8 @@ import Mathlib.Tactic.Ring
 import Mathlib.Topology.Instances.Rat
 import Odbas
 import Odbas.Analysis
+import Odbas.FarAway
+import Odbas.Steepness
 
 /-! (ℚ, −…) -/
 
@@ -45,5 +47,25 @@ theorem convex : Unary.Convex ((- ·) : ℚ → ℚ) := fun a b t _ => by
   show -(t * a + (1 - t) * b) ≤ t * -a + (1 - t) * -b; linarith
 
 theorem analytic : Unary.Analytic ((- ·) : ℚ → ℚ) := fun _ => analyticAt_id.neg
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint ((- ·) : ℚ → ℚ) :=
+  ⟨0, neg_zero, fun y (h : -y = y) => by linarith⟩
+
+theorem concave : Unary.Concave ((- ·) : ℚ → ℚ) :=
+  fun a b t _ => le_of_eq (by ring)
+
+theorem isometry : Unary.Isometry ((- ·) : ℚ → ℚ) :=
+  Steepness.isometry fun a b => dist_neg_neg a b
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic ((- ·) : ℚ → ℚ) :=
+  FarAway.continuous (by fun_prop)
+
+theorem obliquely_asymptotic : Unary.ObliquelyAsymptotic ((- ·) : ℚ → ℚ) :=
+  FarAway.line (-1) 0 (by norm_num) (Set.mem_insert _ _) (.of_forall fun a => by simp)
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic ((- ·) : ℚ → ℚ) :=
+  FarAway.total_h (FarAway.not_horizontal_rat
+    (FarAway.flees_on FarAway.rat (fun n => n) (fun n => -n) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by simp)
+    (FarAway.flees_on FarAway.rat (fun n => -n) (fun n => n) (FarAway.down fun n => le_rfl) (fun n => neg_neg _) fun n => by simp))
 
 end unary.rat.neg

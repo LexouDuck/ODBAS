@@ -1,9 +1,20 @@
+import Mathlib.Analysis.Convex.Mul
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Odbas.Bounds
 import Odbas.Domains
 import Odbas.Hyperbolic
 import Odbas.NearMisses
+import Odbas.RealAsymptotes
+import Odbas.RealOrbits
+import Odbas.Slopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
+import Proofs.unary.real.cosh
 
 /-! (ℝ, arcosh) -/
 
@@ -152,5 +163,94 @@ theorem analytic : ¬ PartialUnary.Analytic (fun a b => 1 ≤ a ∧ Real.arcosh 
 theorem analytic_except :
     PartialUnary.Except.Analytic (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) 1 :=
   regular.analytic
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  Twice.none has_fixed_point
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  Orbits.arcosh_ends
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential one one fun h => by rw [mul_zero] at h; have := injective' _ _ _ h one; norm_num at this
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic (reach zero_le_one) (reach zero_le_one) fun h => by
+    -- cosh(2) = 2 cosh(1)² − 1
+    have e := injective' _ _ _ h (reach (by norm_num))
+    rw [one_add_one_eq_two, show (2 : ℝ) = 2 * 1 by norm_num, Real.cosh_two_mul, Real.sinh_sq] at e
+    nlinarith [Real.one_lt_cosh.mpr (one_ne_zero (α := ℝ))]
+
+theorem extensive : ¬ PartialUnary.Extensive (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  have := h 1 0 ⟨le_rfl, Real.arcosh_zero⟩
+  norm_num at this
+
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- cosh(2x) = 2cosh²(x) − 1 is more than 2cosh(x), when cosh(x) is 2
+  have c : Real.cosh (Real.arcosh 2) = 2 := Real.cosh_arcosh (by norm_num)
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h 2 2 _ _ ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩
+  rw [← k, ← two_mul] at l
+  have n := Real.arcosh_nonneg (show (1 : ℝ) ≤ 2 by norm_num)
+  have := Real.cosh_le_cosh.mpr (show |2 * Real.arcosh 2| ≤ |Real.arcosh (2 + 2)| by
+    rw [abs_of_nonneg (by linarith), abs_of_nonneg (Real.arcosh_nonneg (by norm_num))]; exact l)
+  rw [Real.cosh_two_mul, Real.sinh_sq, c, Real.cosh_arcosh (by norm_num)] at this
+  norm_num at this
+
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  Bounds.not_bounded_part fun n => ⟨Real.cosh (|n| + 1), |n| + 1, ⟨Real.one_le_cosh _, Real.arcosh_cosh (by positivity)⟩, by linarith [le_abs_self n]⟩
+
+theorem concave : PartialUnary.Concave (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  fun a b t x y ⟨ha, hx⟩ ⟨hb, hy⟩ ⟨t0, t1⟩ => by
+  have s0 : 0 ≤ 1 - t := sub_nonneg.mpr t1
+  have c : 1 ≤ t * a + (1 - t) * b := by nlinarith
+  refine ⟨_, ⟨c, rfl⟩, ?_⟩
+  have x0 := Real.arcosh_nonneg ha; rw [hx] at x0
+  have y0 := Real.arcosh_nonneg hb; rw [hy] at y0
+  have h := Real.cosh_arcosh ha; rw [hx] at h
+  have k := Real.cosh_arcosh hb; rw [hy] at k
+  have v := unary.real.cosh.convex x y t ⟨t0, t1⟩
+  rw [h, k, ← Real.cosh_arcosh c, Real.cosh_le_cosh, abs_of_nonneg (by positivity), abs_of_nonneg (Real.arcosh_nonneg c)] at v
+  exact v
+
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := Real.cosh 2) (x := 2) ⟨Real.one_le_cosh 2, Real.arcosh_cosh (by norm_num)⟩ (b := 1) (y := 0) ⟨le_rfl, Real.arcosh_zero⟩ (by
+    have := Real.self_lt_sinh_iff.mpr one_pos
+    have e : Real.cosh 2 = 2 * Real.sinh 1 ^ 2 + 1 := by
+      rw [show (2 : ℝ) = 2 * 1 by norm_num, Real.cosh_two_mul, Real.cosh_sq]; ring
+    have l : 3 < Real.cosh 2 := by rw [e]; nlinarith
+    rw [Real.dist_eq, Real.dist_eq, abs_of_pos (show 0 < Real.cosh 2 - 1 by linarith)]; norm_num; intro; linarith)
+
+theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  Slopes.arcosh
+
+theorem uniformly_continuous :
+    PartialUnary.UniformlyContinuous (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  Slopes.arcosh_uniform
+
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  FarAway.not_horizontal_real
+    (FarAway.flees_up (fun n => Real.cosh (4 * n)) (fun n => 4 * n) FarAway.cosh_up (fun n => ⟨Real.one_le_cosh _, Real.arcosh_cosh (by positivity)⟩) FarAway.four)
+    (FarAway.below 1 fun a x e => e.1)
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  FarAway.not_oblique_real
+    (FarAway.slow_up (fun n => Real.cosh (4 * n)) (fun n => 4 * n) FarAway.cosh_up (fun n => ⟨Real.one_le_cosh _, Real.arcosh_cosh (by positivity)⟩) fun n => by
+      rw [abs_of_nonneg (by positivity)]; exact FarAway.cosh_big n)
+    (FarAway.below_slant 1 fun a x e => e.1)
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  FarAway.modest 0 0 fun a x e => by
+  have x0 := Real.arcosh_nonneg e.1
+  have := Real.self_le_sinh_iff.mpr x0; have := (Real.sinh_lt_cosh (Real.arcosh a)).le; rw [Real.cosh_arcosh e.1] at this
+  rw [← e.2, Real.dist_eq, Real.dist_eq, sub_zero, sub_zero, abs_of_nonneg x0, abs_of_nonneg (by linarith [e.1])]; linarith
 
 end unary.real.arcosh

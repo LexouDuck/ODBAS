@@ -1,4 +1,8 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
+import Odbas.Towers
 
 /-! (V₄, ·) -/
 
@@ -51,5 +55,11 @@ theorem left_divisible : LeftDivisible Odbas.Klein.op := by decide
 theorem right_divisible : RightDivisible Odbas.Klein.op := by decide
 
 -- Not proved here, though the rules may settle it: periodic, power-associative
+
+theorem simple : ¬ Binary.Simple Odbas.Klein.op :=
+  Towers.not_simple_of (e := .e) (a := .a) (b := .b) (N := fun x => x = .e ∨ x = .a) (by decide) (by decide) (.inr rfl) (by decide) (by decide)
+
+theorem rigid : ¬ Binary.Rigid Odbas.Klein.op :=
+  Symmetries.not_rigid (fun x => match x with | .e => .e | .a => .a | .b => .c | .c => .b) (by decide) (by decide) (a := .b) (by decide)
 
 end binary.klein.op

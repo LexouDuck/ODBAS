@@ -1,5 +1,10 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Averages
+import Odbas.LeftRegular
 import Odbas.NearMisses
+import Odbas.RealSymmetries
+import Odbas.Symmetries
 import Odbas.UnitInterval
 
 /-! ([0;1], mean_H) -/
@@ -140,5 +145,13 @@ theorem left_divisible : ¬ Binary.LeftDivisible Odbas.UnitInterval.harmonicMean
 
 theorem right_divisible : ¬ Binary.RightDivisible Odbas.UnitInterval.harmonicMean :=
   harmonic.zeroed.not_rightDivisible
+
+theorem left_regular : ¬ Binary.LeftRegular Odbas.UnitInterval.harmonicMean :=
+  fun h => by
+  have h := congrArg Subtype.val (h ⟨1, by norm_num⟩ ⟨1 / 3, by norm_num⟩)
+  norm_num [UnitInterval.harmonicMean] at h
+
+theorem rigid : ¬ Binary.Rigid Odbas.UnitInterval.harmonicMean :=
+  Symmetries.unit_harmonic
 
 end binary.interval_01.mean_harmonic

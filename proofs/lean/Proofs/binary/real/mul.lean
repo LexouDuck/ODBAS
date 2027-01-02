@@ -3,6 +3,9 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.ExceptZero
 import Odbas.Generic
+import Odbas.Radicable
+import Odbas.Symmetries
+import Odbas.Torsion
 
 /-! (ℝ, ×) -/
 
@@ -93,5 +96,14 @@ theorem inversible_except : Binary.Except.Inversible ((· * ·) : ℝ → ℝ �
 
 theorem weakly_inversible_except : Binary.Except.WeaklyInversible ((· * ·) : ℝ → ℝ → ℝ) 0 :=
   ExceptZero.mul_weaklyInversible (fun _ => mul_inv_cancel₀) (fun _ => inv_mul_cancel₀)
+
+theorem torsion_free : ¬ Binary.TorsionFree ((· * ·) : ℝ → ℝ → ℝ) :=
+  Torsion.minus (R := ℝ) (by norm_num)
+
+theorem radicable : ¬ Binary.Radicable ((· * ·) : ℝ → ℝ → ℝ) :=
+  Radicable.not_minus
+
+theorem rigid : ¬ Binary.Rigid ((· * ·) : ℝ → ℝ → ℝ) :=
+  Symmetries.not_rigid (·⁻¹) inv_inv mul_inv (a := 2) (by norm_num)
 
 end binary.real.mul

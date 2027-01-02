@@ -1,6 +1,13 @@
+import Mathlib.Algebra.Order.Ring.Nat
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.Bounds
 import Odbas.Climbing
 import Odbas.Exponentials
+import Odbas.FarAway
+import Odbas.Jumps
+import Odbas.Steepness
 
 /-! (ℕ, 2^{…}) -/
 
@@ -62,5 +69,32 @@ theorem has_fixed_point : ¬ Unary.HasFixedPoint (fun a => 2 ^ a : ℕ → ℕ) 
   fun ⟨x, h⟩ => e.antiIdentity x h
 
 theorem continuous : Unary.Continuous (fun a => 2 ^ a : ℕ → ℕ) := continuous_of_discreteTopology
+
+theorem exponential : Unary.Exponential (fun a => 2 ^ a : ℕ → ℕ) :=
+  fun a b => pow_add 2 a b
+
+theorem extensive : Unary.Extensive (fun a => 2 ^ a : ℕ → ℕ) :=
+  fun a => (Nat.lt_two_pow_self).le
+
+theorem superadditive : ¬ Unary.Superadditive (fun a => 2 ^ a : ℕ → ℕ) :=
+  fun h => absurd (h 0 0) (by decide)
+
+theorem bounded : ¬ Unary.Bounded (fun a => 2 ^ a : ℕ → ℕ) :=
+  Bounds.of_extensive extensive
+
+theorem isometry : ¬ Unary.Isometry (fun a => 2 ^ a : ℕ → ℕ) :=
+  Steepness.not_isometry 0 2 (by norm_num [Nat.dist_eq])
+
+theorem lipschitz : ¬ Unary.Lipschitz (fun a => 2 ^ a : ℕ → ℕ) :=
+  Jumps.exp2
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => 2 ^ a : ℕ → ℕ) :=
+  FarAway.discrete_total
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun a => 2 ^ a : ℕ → ℕ) :=
+  FarAway.total_h (FarAway.not_horizontal_nat (FarAway.flees_on FarAway.nat (fun n => 2 * n) (fun n => 2 ^ (2 * n)) (FarAway.up fun n => (Nat.le_mul_of_pos_left n two_pos)) (fun n => rfl) fun n => by rw [Real.norm_natCast]; exact_mod_cast (Nat.le_mul_of_pos_left n two_pos).trans Nat.lt_two_pow_self.le))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun a => 2 ^ a : ℕ → ℕ) :=
+  FarAway.total_o (FarAway.not_oblique_nat (FarAway.fast_on FarAway.nat FarAway.nat_top (fun n => 2 * n) (fun n => 2 ^ (2 * n)) (FarAway.up fun n => (Nat.le_mul_of_pos_left n two_pos)) (fun n => rfl) fun n => by rw [Real.norm_natCast, Real.norm_natCast]; exact_mod_cast FarAway.exp2_big n))
 
 end unary.nat.exp2

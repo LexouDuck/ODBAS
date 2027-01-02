@@ -1,4 +1,6 @@
+import Odbas.Between
 import Odbas.LineFacts
+import Odbas.Moves
 
 /-! (ℒ⁺(ℝ²), ∦) -/
 
@@ -87,5 +89,13 @@ theorem has_greatest :
 theorem set_like :
     Endorelation.SetLike (Odbas.Line.NotParallel : Odbas.Line 0 → Odbas.Line 0 → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (Odbas.Line.NotParallel : Odbas.Line 0 → Odbas.Line 0 → Prop) :=
+  (Lines.directed Lines.npar_comm).not_locallyFinite Lines.acutes Lines.acutes_apart Lines.acutes_npar
+
+theorem homogeneous :
+    Endorelation.Homogeneous (Odbas.Line.NotParallel : Odbas.Line 0 → Odbas.Line 0 → Prop) :=
+  Moves.lines fun _ _ _ _ h => by rw [Line.NotParallel, Line.Parallel, h, Line.NotParallel, Line.Parallel]
 
 end endorelation.plane_oriented.not_parallel

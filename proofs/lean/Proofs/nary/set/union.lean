@@ -43,4 +43,21 @@ theorem absorbant : ¬ Nary.Absorbant (fun l => l.foldr (· ∪ ·) ∅ : List Z
   Lists.not_absorbant folds (fun z => ⟨{z}, fun h => ZFSet.mem_irrefl z (by
   have := (ZFSet.ext_iff.mp h z).mp (by simp); exact this)⟩)
 
+theorem near_unanimity :
+    ¬ Nary.NearUnanimity (fun l => l.foldr (· ∪ ·) ∅ : List ZFSet.{0} → ZFSet.{0}) :=
+  Lists.not_nearUnanimity folds (a := ∅) (b := {∅}) (fun h => by have := ZFSet.ext_iff.mp h ∅; simp at this)
+
+theorem malcev : ¬ Nary.Malcev (fun l => l.foldr (· ∪ ·) ∅ : List ZFSet.{0} → ZFSet.{0}) :=
+  Lists.not_malcev folds (a := {∅}) (b := ∅) (fun h => by have := ZFSet.ext_iff.mp h ∅; simp at this)
+
+theorem conical : Nary.Conical (fun l => l.foldr (· ∪ ·) ∅ : List ZFSet.{0} → ZFSet.{0}) :=
+  Lists.conical folds fun a b h => by
+  simp only [ZFSet.ext_iff, ZFSet.mem_union, ZFSet.notMem_empty, iff_false, not_or] at h ⊢
+  exact ⟨fun x => (h x).1, fun x => (h x).2⟩
+
+theorem conservative : ¬ Nary.Conservative (fun l => l.foldr (· ∪ ·) ∅ : List ZFSet.{0} → ZFSet.{0}) :=
+  Lists.not_conservative folds (a := {∅}) (b := {{∅}})
+    (fun h => by have := ZFSet.ext_iff.mp h {∅}; simp [Sets.singleton_ne_empty] at this)
+    (fun h => by have := ZFSet.ext_iff.mp h ∅; simp [(Sets.singleton_ne_empty _).symm] at this)
+
 end nary.set.union

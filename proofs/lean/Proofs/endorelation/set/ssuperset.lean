@@ -1,6 +1,9 @@
 import Mathlib.SetTheory.ZFC.Basic
+import Odbas.Between
 import Odbas.NearMisses
+import Odbas.RelationMoves
 import Odbas.Sets
+import Odbas.Sizes
 
 /-! (Set, ⊃) -/
 
@@ -152,5 +155,35 @@ theorem semitransitive : ¬ Endorelation.Semitransitive ((· ⊃ ·) : ZFSet.{0}
 theorem upward_directed_except :
     Endorelation.Except.UpwardDirected ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) ∅ :=
   fun a b h k => ⟨∅, Sets.empty_ssubset h, Sets.empty_ssubset k⟩
+
+/-- Endlessly many elements, all in one set. -/
+private noncomputable def many : ℕ ↪ ZFSet.{0} := Infinite.natEmbedding ZFSet.{0}
+private noncomputable def all : ZFSet.{0} := ZFSet.range many
+private theorem mem (n : ℕ) : many n ∈ all := ZFSet.mem_range.mpr ⟨n, rfl⟩
+private theorem single (n : ℕ) : {many n} ⊆ all := fun _ h => ZFSet.mem_singleton.mp h ▸ mem n
+private theorem injective : Function.Injective fun n => ({many n} : ZFSet) := fun _ _ h =>
+  many.injective (ZFSet.singleton_injective h)
+private theorem empty_ssubset (n : ℕ) : ∅ ⊂ ({many n} : ZFSet) :=
+  ⟨ZFSet.empty_subset _, fun h => ZFSet.notMem_empty _ (h (ZFSet.mem_singleton.mpr rfl))⟩
+private theorem ssubset_all (n : ℕ) : {many n} ⊂ all :=
+  ⟨single n, fun h => absurd (many.injective (ZFSet.mem_singleton.mp (h (mem (n + 1))))) (by omega)⟩
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  Between.infinite all ∅ _ injective fun n => ⟨ssubset_all n, empty_ssubset n⟩
+
+theorem rigid : ¬ Endorelation.Rigid ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  (RelationMoves.sets.proper (W := (· ⊂ ·)) fun _ _ => Iff.rfl).conv.not_rigid
+
+theorem confluent : Endorelation.Confluent ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  RelationMoves.toward (z := ∅) fun a => by
+    rcases eq_or_ne a ∅ with e | n
+    · exact .inl e
+    · exact .inr ⟨ZFSet.empty_subset a, fun h => n (by ext x; exact ⟨fun k => h k, fun k => absurd k (ZFSet.notMem_empty x)⟩)⟩
+
+theorem conversely_well_founded :
+    ¬ Endorelation.ConverselyWellFounded ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun h => by
+  obtain ⟨m, ⟨n, rfl⟩, l⟩ := h (fun s => ∃ n, s = shrinking n) ⟨_, 0, rfl⟩
+  exact l _ ⟨n + 1, rfl⟩ (shrinking_ssubset (Nat.lt_succ_self n))
 
 end endorelation.set.ssuperset

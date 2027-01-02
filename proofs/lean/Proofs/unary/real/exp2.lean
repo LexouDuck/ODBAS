@@ -1,10 +1,16 @@
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
 import Odbas.Climbing
 import Odbas.Exponentials
+import Odbas.RealAsymptotes
 import Odbas.RealExponentials
+import Odbas.Slopes
+import Odbas.Steepness
 
 /-! (ℝ, 2^{…}) -/
 
@@ -76,5 +82,49 @@ theorem convex : Unary.Convex (fun a => 2 ^ a : ℝ → ℝ) := fun a b t ⟨h, 
 theorem analytic : Unary.Analytic (fun a => 2 ^ a : ℝ → ℝ) := fun a => by
   have : (fun a => 2 ^ a : ℝ → ℝ) = fun a => Real.exp (Real.log 2 * a) := funext fun a => Real.rpow_def_of_pos two_pos a
   rw [this]; exact (Real.contDiff_exp.comp (contDiff_const.mul contDiff_id)).contDiffAt.analyticAt
+
+theorem exponential : Unary.Exponential (fun a => 2 ^ a : ℝ → ℝ) :=
+  fun a b => Real.rpow_add two_pos a b
+
+theorem extensive : Unary.Extensive (fun a => 2 ^ a : ℝ → ℝ) :=
+  by
+  have two (x : ℝ) : x ≤ 2 ^ x := by
+    rcases lt_or_ge x 0 with n | p
+    · exact n.le.trans (Real.rpow_pos_of_pos two_pos x).le
+    · have a : ((⌊x⌋₊ + 1 : ℕ) : ℝ) ≤ 2 ^ ⌊x⌋₊ := by exact_mod_cast Nat.lt_two_pow_self (n := ⌊x⌋₊)
+      have b : (2 : ℝ) ^ (⌊x⌋₊ : ℝ) ≤ 2 ^ x := Real.rpow_le_rpow_of_exponent_le one_le_two (Nat.floor_le p)
+      rw [Real.rpow_natCast] at b
+      have c := Nat.lt_floor_add_one x
+      push_cast at a; linarith
+  exact two
+
+theorem superadditive : ¬ Unary.Superadditive (fun a => 2 ^ a : ℝ → ℝ) :=
+  fun h => by
+  have := h 0 0
+  norm_num at this
+
+theorem concave : ¬ Unary.Concave (fun a => 2 ^ a : ℝ → ℝ) :=
+  fun h => by
+  have h := h 0 2 (1 / 2) ⟨by norm_num, by norm_num⟩
+  norm_num at h
+
+theorem isometry : ¬ Unary.Isometry (fun a => 2 ^ a : ℝ → ℝ) :=
+  Steepness.not_isometry 0 2 (by norm_num [Real.dist_eq])
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => 2 ^ a : ℝ → ℝ) :=
+  Slopes.exp2
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => 2 ^ a : ℝ → ℝ) :=
+  FarAway.continuous (Real.continuous_const_rpow (by norm_num))
+
+theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic (fun a => 2 ^ a : ℝ → ℝ) :=
+  FarAway.horizontal_left (tendsto_rpow_atBot_of_base_gt_one 2 (by norm_num))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun a => 2 ^ a : ℝ → ℝ) :=
+  FarAway.total_o (FarAway.not_oblique_real
+    (FarAway.fast_up (fun n => 2 * n) (fun n => 2 ^ (2 * n : ℝ)) FarAway.twice (fun n => rfl) fun n => by exact_mod_cast FarAway.rpow_big (b := 2) le_rfl n)
+    (FarAway.slow_down (fun n => -n) (fun n => 2 ^ (-n : ℝ)) (fun n => le_rfl) (fun n => rfl) fun n => by
+      rw [abs_neg, Nat.abs_cast, abs_of_pos (by positivity)]
+      exact mul_le_of_le_one_right n.cast_nonneg (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num) (by linarith [n.cast_nonneg (α := ℝ)]))))
 
 end unary.real.exp2

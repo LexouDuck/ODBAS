@@ -1,8 +1,16 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Analysis
+import Odbas.ComplexOrbits
+import Odbas.FixedPoints
+import Odbas.RealAsymptotes
+import Odbas.Slopes
+import Odbas.Twice
 
 /-! (ℝ, cos) -/
 
@@ -81,5 +89,40 @@ theorem convex : ¬ Odbas.Unary.Convex Real.cos := fun h => by
   rw [show 1 / 2 * -Real.pi + (1 - 1 / 2) * Real.pi = 0 by ring] at this; norm_num at this
 
 theorem analytic : Odbas.Unary.Analytic Real.cos := fun _ => Real.analyticAt_cos
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.cos :=
+  FixedPoints.cos_unique
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Real.cos :=
+  Orbits.real_cos
+
+theorem exponential : ¬ Unary.Exponential Real.cos :=
+  fun h => by have := h (Real.pi / 2) (Real.pi / 2); rw [add_halves] at this; norm_num at this
+
+theorem extensive : ¬ Unary.Extensive Real.cos :=
+  fun h => absurd (h 2) (by linarith [Real.cos_le_one 2])
+
+theorem superadditive : ¬ Unary.Superadditive Real.cos :=
+  fun h => by
+  have := h 0 0
+  rw [add_zero, Real.cos_zero] at this; norm_num at this
+
+theorem bounded : Unary.Bounded Real.cos :=
+  ⟨-1, 1, fun a => ⟨Real.neg_one_le_cos a, Real.cos_le_one a⟩⟩
+
+theorem lipschitz : Unary.Lipschitz Real.cos :=
+  Slopes.cos
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.cos :=
+  FarAway.continuous Real.continuous_cos
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Real.cos :=
+  FarAway.total_h (FarAway.periodic_real (p := 2 * Real.pi) Real.two_pi_pos (fun a x => by simp only [PartialUnary.graph, Real.cos_add_two_pi])
+    (Real.cos_zero)
+    (Real.cos_pi_div_two) (by norm_num))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Real.cos :=
+  FarAway.total_o (FarAway.periodic_real_slant (p := 2 * Real.pi) Real.two_pi_pos (fun a x => by simp only [PartialUnary.graph, Real.cos_add_two_pi])
+    (Real.cos_zero))
 
 end unary.real.cos

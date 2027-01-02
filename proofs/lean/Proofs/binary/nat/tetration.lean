@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas.NearMisses
+import Odbas.Radicable
 import Odbas.Tetration
 
 /-! (ℕ, ↑↑) -/
@@ -122,5 +124,8 @@ theorem left_divisible : ¬ Binary.LeftDivisible (Odbas.Tetration.tower : ℕ �
 
 theorem right_divisible : ¬ Binary.RightDivisible (Odbas.Tetration.tower : ℕ → ℕ → ℕ) :=
   fun h => by obtain ⟨x, h, _⟩ := h 1 0; rw [Tetration.one_left] at h; exact one_ne_zero h
+
+theorem radicable : ¬ Binary.Radicable (Odbas.Tetration.tower : ℕ → ℕ → ℕ) :=
+  Radicable.not_square fun x => Radicable.tower_self x
 
 end binary.nat.tetration

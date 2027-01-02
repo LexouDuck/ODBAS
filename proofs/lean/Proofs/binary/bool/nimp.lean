@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
 
 /-! (𝔹, ⤃) -/
 
@@ -51,5 +54,8 @@ theorem moufang : ¬ Moufang Odbas.Bool.nimp := by decide
 
 theorem power_associative : ¬ Binary.PowerAssociative Odbas.Bool.nimp :=
   fun h => absurd (h true 0 1) (by decide)
+
+theorem rigid : Binary.Rigid Odbas.Bool.nimp :=
+  by decide
 
 end binary.bool.nimp

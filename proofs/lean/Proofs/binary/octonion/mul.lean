@@ -1,6 +1,13 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.Artin
 import Odbas.ExceptZero
 import Odbas.Generic
 import Odbas.Octonions
+import Odbas.Radicable
+import Odbas.RealSymmetries
+import Odbas.Symmetries
+import Odbas.Torsion
 
 /-! (𝕆, ×) -/
 
@@ -171,5 +178,21 @@ theorem inversible_except :
 theorem weakly_inversible_except :
     Binary.Except.WeaklyInversible ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) 0 :=
   ExceptZero.mul_weaklyInversible (fun _ => Hypercomplex.mul_inv) (fun _ => Hypercomplex.inv_mul)
+
+theorem torsion_free :
+    ¬ Binary.TorsionFree ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
+  Torsion.minus (R := Odbas.Octonion) (Torsion.minus_ne fun h => by
+    have h : (2 : ℝ) • (1 : Odbas.Octonion) = 0 := by rw [two_smul]; exact h
+    exact (smul_ne_zero two_ne_zero one_ne_zero) h)
+
+theorem diassociative :
+    Binary.Diassociative ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
+  Hypercomplex.artin Octonion.leftAlternative Octonion.rightAlternative Octonion.moufang
+
+theorem radicable : Binary.Radicable ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
+  Radicable.hypercomplex (i := (⟨⟨0, 1, 0, 0⟩, 0⟩ : Octonion)) (by ext <;> simp)
+
+theorem rigid : ¬ Binary.Rigid ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
+  Symmetries.pairs_mul
 
 end binary.octonion.mul

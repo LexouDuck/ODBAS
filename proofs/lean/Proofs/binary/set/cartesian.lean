@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.NearMisses
+import Odbas.Radicable
 import Odbas.SetOperations
 
 /-! (Set, ×) -/
@@ -139,5 +142,22 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Binary.RightDivisible (ZFSet.prod : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
   prod_free.not_rightDivisible
+
+theorem left_regular : ¬ Binary.LeftRegular (ZFSet.prod : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  fun h => by
+  have h := (ZFSet.ext_iff.mp (h {∅} {∅}) (ZFSet.pair (ZFSet.pair ∅ ∅) ∅)).mp (by simp)
+  simp only [ZFSet.pair_mem_prod, ZFSet.mem_singleton, and_true] at h
+  have k : ({∅} : ZFSet.{0}) ∈ ZFSet.pair ∅ ∅ := by simp [ZFSet.pair]
+  rw [h] at k; exact ZFSet.notMem_empty _ k
+
+private theorem pair_ne {a b : ZFSet.{0}} : ZFSet.pair a b ≠ ∅ := fun h => by
+  have : ({a} : ZFSet.{0}) ∈ ZFSet.pair a b := by simp [ZFSet.pair]
+  rw [h] at this; exact ZFSet.notMem_empty _ this
+
+theorem radicable : ¬ Binary.Radicable (ZFSet.prod : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  Radicable.not_square (a := {∅}) fun x h => by
+    have k := (ZFSet.ext_iff.mp h ∅).mpr (ZFSet.mem_singleton.mpr rfl)
+    obtain ⟨a, _, b, _, e⟩ := ZFSet.mem_prod.mp k
+    exact pair_ne e.symm
 
 end binary.set.cartesian

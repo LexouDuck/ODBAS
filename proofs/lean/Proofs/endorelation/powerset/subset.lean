@@ -1,4 +1,7 @@
 import Mathlib.Tactic.Tauto
+import Odbas.Between
+import Odbas.Complete
+import Odbas.RelationMoves
 import Odbas.Subsets
 
 /-! (𝒫(X), ⊆) -/
@@ -165,5 +168,25 @@ theorem subsets_have_least :
     obtain ⟨m, k | k, l⟩ := h Bool (fun s => s = of true false ∨ s = of false true) ⟨_, .inl rfl⟩
     · have := l _ (.inr rfl); simp [k, of_subset] at this
     · have := l _ (.inl rfl); simp [k, of_subset] at this
+
+theorem locally_finite : ¬ ∀ (X : Type), Endorelation.LocallyFinite ((· ⊆ ·) : Set X → Set X → Prop) :=
+  fun h => Between.infinite (S := Set ℕ) ∅ Set.univ (fun n : ℕ => {n}) Set.singleton_injective (fun n =>
+    ⟨Set.empty_subset _, Set.subset_univ _⟩) (h ℕ)
+
+theorem dedekind_complete :
+    ∀ (X : Type), Endorelation.DedekindComplete ((· ⊆ ·) : Set X → Set X → Prop) :=
+  fun _ => Complete.le
+
+theorem rigid : ¬ ∀ (X : Type), Endorelation.Rigid ((· ⊆ ·) : Set X → Set X → Prop) :=
+  fun h => RelationMoves.parts.not_rigid (h Bool)
+
+theorem has_joins : ∀ (X : Type), Endorelation.HasJoins ((· ⊆ ·) : Set X → Set X → Prop) :=
+  fun X a b => ⟨a ⊔ b, le_sup_left, le_sup_right, fun _ => sup_le⟩
+
+theorem has_meets : ∀ (X : Type), Endorelation.HasMeets ((· ⊆ ·) : Set X → Set X → Prop) :=
+  fun X a b => ⟨a ⊓ b, inf_le_left, inf_le_right, fun _ => le_inf⟩
+
+theorem many_to_many : ¬ ∀ (X : Type), Endorelation.ManyToMany ((· ⊆ ·) : Set X → Set X → Prop) :=
+  fun h => (h Empty).1 fun a _ c _ _ => Subsingleton.elim a c
 
 end endorelation.powerset.subset

@@ -1,8 +1,11 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Partial
+import Odbas.Radicable
+import Odbas.Repeats
 
 /-! (𝔽ₚ, √) -/
 
@@ -227,5 +230,68 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.RightDivisible (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop) :=
   fun h => absurd (h 5) (by decide)
+
+theorem left_involutory :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.LeftInvolutory (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => closed fun p _ => by
+    have := h p
+    exact fun a b => (this a b).imp fun _ k => k.1
+
+theorem torsion_free :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.TorsionFree (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => unital fun p _ => by
+    have := h p
+    exact Classical.not_not.mp fun u => Repeats.not_unital (well_defined p) u this
+
+theorem diassociative :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Diassociative (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => flexible fun p _ => by
+    have := h p
+    exact Classical.not_not.mp fun u => Repeats.not_flexible u this
+
+theorem functionally_complete :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.FunctionallyComplete (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun p _ => Repeats.not_complete_of (z := 0) (b := 1) (fun _ h => absurd rfl h.1) one_ne_zero
+
+theorem semisymmetric :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Semisymmetric (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => closed fun p _ => by
+    obtain h := h p
+    exact Classical.byContradiction fun n => Partial.not_semisymmetric_of n h
+
+theorem inverse_property :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.InverseProperty (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => closed fun p _ => by
+    obtain h := h p
+    exact Classical.byContradiction fun n => Partial.not_inverseProperty_of n h
+
+theorem nilpotent :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Nilpotent (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => closed fun p _ => by
+    obtain h := h p
+    exact Classical.byContradiction fun n => Partial.not_nilpotent_of n h
+
+theorem solvable :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Solvable (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => closed fun p _ => by
+    obtain h := h p
+    exact Classical.byContradiction fun n => Partial.not_solvable_of n h
+
+theorem simple :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Simple (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => closed fun p _ => by
+    obtain h := h p
+    exact Classical.byContradiction fun n => Partial.not_simple_of n h
+
+theorem left_regular :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.LeftRegular (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => by
+  exact LeftRegular.not_of (well_defined 5) (a := 2) (b := 1) (v := 2) (by decide) (by decide) (h 5)
+
+private instance : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+
+theorem radicable :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Radicable (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => Radicable.Parts.not_square (a := (2 : ZMod 3)) (by decide) (h 3)
 
 end binary.fp.root

@@ -1,5 +1,8 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Tauto
 import Odbas.Subsets
+import Odbas.Symmetries
 
 /-! (𝒫(X), ∖) -/
 
@@ -160,5 +163,8 @@ theorem left_divisible : ¬ ∀ (X : Type), Binary.LeftDivisible ((· \ ·) : Se
 theorem right_divisible :
     ¬ ∀ (X : Type), Binary.RightDivisible ((· \ ·) : Set X → Set X → Set X) :=
   fun h => absurd (h Bool) (by subsets)
+
+theorem rigid : ¬ ∀ (X : Type), Binary.Rigid ((· \ ·) : Set X → Set X → Set X) :=
+  fun h => Symmetries.parts (fun a b => a ∧ ¬ b) (fun _ _ _ => Iff.rfl) (h Bool)
 
 end binary.powerset.diff

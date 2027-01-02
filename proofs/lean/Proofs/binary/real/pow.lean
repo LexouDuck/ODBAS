@@ -1,4 +1,8 @@
+import Mathlib.Tactic.NormNum
+import Odbas.LeftRegular
 import Odbas.Powers
+import Odbas.Radicable
+import Odbas.Repeats
 import Proofs.binary.nat.pow
 
 /-! (ℝ, ^) -/
@@ -240,5 +244,55 @@ theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
   fun h => by
   obtain ⟨x, h, _⟩ := h 1 0; exact zero_ne_one (one_left x 0 h)
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Repeats.not_closed closed
+
+theorem torsion_free :
+    ¬ Partial.TorsionFree (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Repeats.not_unital well_defined unital
+
+theorem diassociative :
+    ¬ Partial.Diassociative (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Repeats.not_flexible flexible
+
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Repeats.not_complete_of (z := 1) (b := 0) (fun v h => by have := h.2; simp at this; exact this.symm) zero_ne_one
+
+theorem semisymmetric :
+    ¬ Partial.Semisymmetric (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property :
+    ¬ Partial.InverseProperty (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent :
+    ¬ Partial.Nilpotent (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable :
+    ¬ Partial.Solvable (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_solvable_of closed
+
+theorem simple :
+    ¬ Partial.Simple (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Partial.not_simple_of closed
+
+theorem left_regular :
+    ¬ Partial.LeftRegular (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
+
+private theorem self_ne {x : ℝ} (d : Odbas.Powers.Defined x x) : x ^ x ≠ 0 := fun h => by
+  rcases d with p | ⟨z, _⟩ | ⟨z, n, e⟩
+  · exact (Real.rpow_pos_of_pos p x).ne' h
+  · rw [z, Real.rpow_zero] at h; exact one_ne_zero h
+  · rw [show x ^ x = x ^ (n : ℝ) by rw [← e], Real.rpow_intCast] at h; exact zpow_ne_zero n z h
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Radicable.Parts.not_square (a := 0) fun _ ⟨d, h⟩ => self_ne d h
 
 end binary.real.pow

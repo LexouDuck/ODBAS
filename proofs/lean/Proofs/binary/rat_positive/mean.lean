@@ -3,7 +3,9 @@ import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Averages
+import Odbas.Symmetries
 
 /-! (ℚ⁺*, mean) -/
 
@@ -197,5 +199,11 @@ theorem right_divisible :
     ¬ Binary.RightDivisible (fun a b => ⟨(a.1 + b.1) / 2, div_pos (add_pos a.2 b.2) zero_lt_two⟩ : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x}) :=
   halfway.not_rightDivisible (a := two) (b := one) fun x h => by
   have := x.2; simp only [one, two] at h; linarith
+
+theorem rigid :
+    ¬ Binary.Rigid (fun a b => ⟨(a.1 + b.1) / 2, div_pos (add_pos a.2 b.2) zero_lt_two⟩ : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x}) :=
+  Symmetries.not_rigid_pair (fun x => ⟨2 * x.1, mul_pos two_pos x.2⟩) (fun x => ⟨x.1 / 2, half_pos x.2⟩)
+  (fun a => Subtype.ext (mul_div_cancel_left₀ a.1 two_ne_zero)) (fun a => Subtype.ext (mul_div_cancel₀ a.1 two_ne_zero))
+  (fun a b => Subtype.ext (by show 2 * ((a.1 + b.1) / 2) = (2 * a.1 + 2 * b.1) / 2; ring)) (a := ⟨1, one_pos⟩) fun h => by have h := congrArg Subtype.val h; norm_num at h
 
 end binary.rat_positive.mean

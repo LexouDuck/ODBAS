@@ -1,8 +1,13 @@
 import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Data.NNRat.Defs
 import Mathlib.Data.Nat.Cast.Field
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.ExceptZero
 import Odbas.Part
+import Odbas.Radicable
+import Odbas.Symmetries
+import Odbas.Torsion
 import Proofs.binary.nat.mul
 
 /-! (ℚ⁺, ×) -/
@@ -100,5 +105,15 @@ theorem right_inversible_except : Binary.Except.RightInversible ((· * ·) : ℚ
 
 theorem weakly_inversible_except : Binary.Except.WeaklyInversible ((· * ·) : ℚ≥0 → ℚ≥0 → ℚ≥0) 0 :=
   ExceptZero.mul_weaklyInversible (fun _ => mul_inv_cancel₀) (fun _ => inv_mul_cancel₀)
+
+theorem torsion_free : Binary.TorsionFree ((· * ·) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
+  Torsion.mul (G := ℚ≥0) fun n _ h => (pow_eq_one_iff.mp h).resolve_right n.succ_ne_zero
+
+theorem radicable : ¬ Binary.Radicable ((· * ·) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
+  Radicable.not_square (a := 2) fun x h => Radicable.two_ne x (by exact_mod_cast congrArg NNRat.cast h)
+
+theorem rigid : ¬ Binary.Rigid ((· * ·) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
+  Symmetries.not_rigid (·⁻¹) inv_inv mul_inv (a := 2) fun h => by
+    have h := congrArg (· * 2) h; norm_num at h
 
 end binary.rat_nonneg.mul

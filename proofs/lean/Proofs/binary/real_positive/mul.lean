@@ -1,7 +1,10 @@
 import Mathlib.Algebra.Order.Positive.Field
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Radicable
+import Odbas.Torsion
 
 /-! (ℝ⁺*, ×) -/
 
@@ -74,5 +77,17 @@ theorem periodic :
   have e : (2 : ℝ) ^ (n + 1) = 1 := congrArg (fun x : {x : ℝ // 0 < x} => (x : ℝ)) h
   have : (2 : ℕ) ^ (n + 1) = 1 := by exact_mod_cast e
   exact absurd this (Nat.one_lt_two_pow n.succ_ne_zero).ne'
+
+theorem torsion_free :
+    Binary.TorsionFree ((· * ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
+  Torsion.mul fun n a h => Subtype.ext ((pow_eq_one_iff_of_nonneg a.2.le n.succ_ne_zero).mp (congrArg Subtype.val h))
+
+theorem radicable :
+    Binary.Radicable ((· * ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
+  Radicable.of_path (fun a n k => ⟨(a.1 ^ ((n + 1 : ℕ) : ℝ)⁻¹) ^ (k + 1), pow_pos (Real.rpow_pos_of_pos a.2 _) _⟩)
+    (fun a n => Subtype.ext (Real.rpow_inv_natCast_pow a.2.le n.succ_ne_zero))
+    (fun a n k _ => Subtype.ext (by
+      show (a.1 ^ ((n + 1 : ℕ) : ℝ)⁻¹) ^ (k + 1) * (a.1 ^ ((n + 1 : ℕ) : ℝ)⁻¹) ^ (0 + 1) = (a.1 ^ ((n + 1 : ℕ) : ℝ)⁻¹) ^ (k + 1 + 1)
+      ring))
 
 end binary.real_positive.mul

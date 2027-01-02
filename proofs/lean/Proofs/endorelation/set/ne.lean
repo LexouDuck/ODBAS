@@ -1,4 +1,5 @@
 import Mathlib.SetTheory.ZFC.Basic
+import Odbas.Between
 import Odbas.Relations
 import Odbas.Sets
 import Odbas.Sizes
@@ -136,5 +137,8 @@ theorem subsets_have_least :
 theorem set_like : ¬ Endorelation.SetLike ((· ≠ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
   Sets.too_many (a := ∅) (fun x => {x}) ZFSet.singleton_injective fun x h =>
     ZFSet.notMem_empty x (h ▸ ZFSet.mem_singleton.mpr rfl)
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≠ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  Between.ne
 
 end endorelation.set.ne

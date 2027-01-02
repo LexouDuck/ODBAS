@@ -106,6 +106,15 @@ def rule_name(text: str) -> str:
 	return "_and_".join(map(name, premises.split("&"))) + "_imp_" + name(conclusion)
 
 
+# In `only_when`, of a property that is about a single element whatever the operation is.
+ALWAYS = "always"
+
+
+def only_name(prop: str, condition: str) -> str:
+	"""The name of the theorem that two elements are the same, when `condition` holds."""
+	return rule_name(f"{condition} => x")[:-1] + f"only_{snake(prop)}" if condition != ALWAYS else f"only_{snake(prop)}"
+
+
 def variables(entry: dict) -> str:
 	"""The variables that a definition leaves free, "a, b, c": it is about all their values."""
 	definition = entry.get("definition", "")
@@ -143,6 +152,10 @@ def load() -> Catalogue:
 		if not SLUG.fullmatch(key.split("/")[-1]):
 			raise DataError(f"{key!r}: a slug is made of a-z, 0-9 and single hyphens")
 
+	groups = read_toml("groups.toml")
+	structures = in_groups(structures, groups["structures"], "structures")
+	operations = in_groups(operations, [[f"{kind}/{slug}" for slug in group] for kind, found in groups["operations"].items() for group in found], "operations")
+
 	algebras: dict[str, dict] = {}
 	catalogue = Catalogue(structures, operations, properties, algebras, {})
 	for key, entry in read_toml("algebras.toml").items():
@@ -163,11 +176,26 @@ def load() -> Catalogue:
 			for literal in prop.get(name, []):
 				check_literal(catalogue, key.split("/")[0], parse_literal(literal)[0], f"properties.toml: {key}")
 		known = {rule.text for rule in catalogue.rules[key.split("/")[0]]}
+		for text in prop.get("only_when", []):
+			if text != ALWAYS:
+				check_literal(catalogue, key.split("/")[0], text, f"properties.toml: {key}")
 		for needed in prop.get("requires", []):
 			# otherwise it could be said to hold where what it requires fails
 			if f"{key.split('/')[1]} => {needed}" not in known:
 				raise DataError(f"properties.toml: {key} requires {needed}, so rules.toml needs that rule, with its proof")
 	return catalogue
+
+
+def in_groups(entries: dict[str, dict], groups: list[list[str]], what: str) -> dict[str, dict]:
+	"""The entries in the order of data/groups.toml, each with the number of its group."""
+	number = {key: i for i, group in enumerate(groups, 1) for key in group}
+	if len(number) < sum(map(len, groups)):
+		raise DataError(f"data/groups.toml: some of the {what} are there twice")
+	if unknown := [*(number.keys() - entries.keys())]:
+		raise DataError(f"data/groups.toml: nothing among the {what} is called {', '.join(sorted(unknown))}")
+	if missing := [key for key in entries if key not in number]:
+		raise DataError(f"data/groups.toml: put {', '.join(missing)} in one of the groups of {what}")
+	return {key: entries[key] | {"grouping": i} for key, i in number.items()}
 
 
 def makes_sense(catalogue: Catalogue, algebra: str, prop: str) -> bool:

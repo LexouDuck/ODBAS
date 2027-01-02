@@ -1,4 +1,6 @@
 import Odbas
+import Odbas.Listed
+import Odbas.RelationMoves
 
 /-! (M₃, ≤) -/
 
@@ -15,7 +17,7 @@ theorem coreflexive : ¬ Coreflexive (Odbas.rel Odbas.Diamond.le) := by decide
 theorem anti_coreflexive : ¬ AntiCoreflexive (Odbas.rel Odbas.Diamond.le) := by decide
 theorem left_quasi_reflexive : LeftQuasiReflexive (Odbas.rel Odbas.Diamond.le) := by decide
 theorem right_quasi_reflexive : RightQuasiReflexive (Odbas.rel Odbas.Diamond.le) := by decide
-theorem symmetric : ¬ Symmetric (Odbas.rel Odbas.Diamond.le) := by decide
+theorem symmetric : ¬ Endorelation.Symmetric (Odbas.rel Odbas.Diamond.le) := by decide
 theorem asymmetric : ¬ Asymmetric (Odbas.rel Odbas.Diamond.le) := by decide
 theorem anti_symmetric : AntiSymmetric (Odbas.rel Odbas.Diamond.le) := by decide
 theorem anti_asymmetric : ¬ AntiAsymmetric (Odbas.rel Odbas.Diamond.le) := by decide
@@ -49,5 +51,23 @@ theorem has_increasing_pair : Endorelation.HasIncreasingPair (Odbas.rel Odbas.Di
   [.«0», .a, .b, .c, .«1»] (by decide) (by decide)
 
 -- Not proved here, though the rules may settle it: well-founded, compatible, set-like, subsets-have-least
+
+theorem locally_finite : Endorelation.LocallyFinite (Odbas.rel Odbas.Diamond.le) :=
+  fun _ _ => ⟨[.«0», .a, .b, .c, .«1»], fun x _ _ => by cases x <;> decide⟩
+
+theorem dedekind_complete : Endorelation.DedekindComplete (Odbas.rel Odbas.Diamond.le) :=
+  Listed.dedekind_complete [.«0», .a, .b, .c, .«1»] (fun x => by cases x <;> decide) (by decide)
+
+theorem rigid : ¬ Endorelation.Rigid (Odbas.rel Odbas.Diamond.le) :=
+  (RelationMoves.twice (fun | .a => .b | .b => .a | x => x) (fun a => by cases a <;> rfl) (fun a b => by cases a <;> cases b <;> decide) .a (by decide)).not_rigid
+
+theorem has_joins : Endorelation.HasJoins (Odbas.rel Odbas.Diamond.le) :=
+  by decide
+
+theorem has_meets : Endorelation.HasMeets (Odbas.rel Odbas.Diamond.le) :=
+  by decide
+
+theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Diamond.le) :=
+  Endorelation.setLike _
 
 end endorelation.m3.le

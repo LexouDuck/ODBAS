@@ -1,6 +1,10 @@
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Radicable
+import Odbas.Symmetries
+import Odbas.Torsion
 
 /-! (ℤ/nℤ, ×) -/
 
@@ -75,5 +79,15 @@ theorem right_autodistributive :
 
 theorem regular : ¬ ∀ (n : ℕ) [NeZero n], Binary.Regular ((· * ·) : ZMod n → ZMod n → ZMod n) :=
   fun h => absurd (h 4) (by decide)
+
+theorem torsion_free :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.TorsionFree ((· * ·) : ZMod n → ZMod n → ZMod n) :=
+  fun h => Torsion.minus (R := ZMod 3) (by decide) (h 3)
+
+theorem radicable : ¬ ∀ (n : ℕ) [NeZero n], Binary.Radicable ((· * ·) : ZMod n → ZMod n → ZMod n) :=
+  fun h => Radicable.not_square (a := (2 : ZMod 3)) (by decide) (h 3)
+
+theorem rigid : ¬ ∀ (n : ℕ) [NeZero n], Binary.Rigid ((· * ·) : ZMod n → ZMod n → ZMod n) :=
+  fun h => Symmetries.not_rigid (· ^ 3) (by decide) (by decide) (a := (2 : ZMod 5)) (by decide) (h 5)
 
 end binary.zmod.mul

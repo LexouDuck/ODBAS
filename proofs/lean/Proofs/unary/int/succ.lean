@@ -1,7 +1,12 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
+import Odbas.Bounds
+import Odbas.FarAway
+import Odbas.Steepness
 
 /-! (ℤ, S) -/
 
@@ -43,5 +48,29 @@ theorem potent : ¬ Unary.Potent ((· + 1) : Int → Int) := fun h => by
   rw [up] at hn
   have hn : ((n + 2 : Nat) : Int) = 0 + 1 := hn
   omega
+
+theorem exponential : ¬ Unary.Exponential ((· + 1) : Int → Int) :=
+  fun h => absurd (h 1 1) (by decide)
+
+theorem extensive : Unary.Extensive ((· + 1) : Int → Int) :=
+  fun a => by show a ≤ a + 1; omega
+
+theorem bounded : ¬ Unary.Bounded ((· + 1) : Int → Int) :=
+  Bounds.of_surjective surjective
+
+theorem isometry : Unary.Isometry ((· + 1) : Int → Int) :=
+  Steepness.isometry fun a b => by simp [Int.dist_eq]
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic ((· + 1) : Int → Int) :=
+  FarAway.discrete_total
+
+theorem obliquely_asymptotic : Unary.ObliquelyAsymptotic ((· + 1) : Int → Int) :=
+  FarAway.line 1 1 (by decide) (Set.mem_insert _ _) (.of_forall fun a => by simp)
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic ((· + 1) : Int → Int) :=
+  FarAway.total_h (FarAway.not_horizontal_int
+    (FarAway.flees_on FarAway.int (fun n => n) (fun n => n + 1) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by
+      rw [Int.cast_add, Int.cast_natCast, Int.cast_one, Real.norm_of_nonneg (by positivity)]; linarith)
+    (FarAway.flees_on FarAway.int (fun n => -n - 1) (fun n => -n) (FarAway.down fun n => by omega) (fun n => sub_add_cancel _ _) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast le_rfl))
 
 end unary.int.succ

@@ -1,5 +1,8 @@
 import Mathlib.GroupTheory.SpecificGroups.Dihedral
+import Mathlib.Tactic.NormNum
 import Odbas.Groups
+import Odbas.Radicable
+import Odbas.Towers
 
 /-! (D₂ₙ, ·) -/
 
@@ -162,5 +165,24 @@ theorem right_divisible :
 theorem centerless :
     ¬ ∀ (n : ℕ) [NeZero n], Binary.Centerless ((· * ·) : DihedralGroup n → DihedralGroup n → DihedralGroup n) :=
   fun h => absurd (h 1) (by decide)
+
+theorem solvable :
+    ∀ (n : ℕ) [NeZero n], Binary.Solvable ((· * ·) : DihedralGroup n → DihedralGroup n → DihedralGroup n) :=
+  fun n _ => Towers.solvable_twice (P := fun x => ∃ i : ZMod n, x = .r i) ⟨0, rfl⟩
+  (by rintro _ _ ⟨i, rfl⟩ ⟨j, rfl⟩; exact ⟨i + j, rfl⟩) (by rintro (a | a) (b | b) <;> exact ⟨_, rfl⟩)
+  (by rintro _ _ ⟨i, rfl⟩ ⟨j, rfl⟩; exact congrArg DihedralGroup.r (add_comm i j))
+
+theorem simple :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.Simple ((· * ·) : DihedralGroup n → DihedralGroup n → DihedralGroup n) :=
+  fun h => Towers.not_simple_of (e := (1 : DihedralGroup 3)) (a := .r 1) (b := .sr 0) (N := fun x => x = .r 0 ∨ x = .r 1 ∨ x = .r 2)
+  (by decide) ⟨by decide, by decide, by decide, by decide⟩ (by decide) (by decide) (by decide) (h 3)
+
+theorem nilpotent :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.Nilpotent ((· * ·) : DihedralGroup n → DihedralGroup n → DihedralGroup n) :=
+  fun h => Towers.not_nilpotent_of (K := fun x => x = (1 : DihedralGroup 3)) rfl (by decide) (x := .r 1) (by decide) (h 3)
+
+theorem radicable :
+    ∀ (n : ℕ) [NeZero n], ¬ Binary.Radicable ((· * ·) : DihedralGroup n → DihedralGroup n → DihedralGroup n) :=
+  fun n _ => Radicable.not_square (a := .sr 0) fun x h => by cases x <;> cases h
 
 end binary.dihedral.op

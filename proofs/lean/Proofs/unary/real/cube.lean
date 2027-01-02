@@ -4,8 +4,14 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.Bounds
+import Odbas.FarAway
 import Odbas.NumberPowers
 import Odbas.Reals
+import Odbas.Slopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.nat.cube
 
@@ -79,5 +85,33 @@ theorem convex : ¬ Unary.Convex (fun a => a ^ 3 : ℝ → ℝ) :=
 
 theorem surjective : Unary.Surjective (fun a => a ^ 3 : ℝ → ℝ) :=
   fun a => ⟨Reals.cbrt a, Reals.cube_cbrt a⟩
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 3 : ℝ → ℝ) :=
+  Twice.two 0 1 (by norm_num) (by norm_num) (zero_ne_one)
+
+theorem exponential : ¬ Unary.Exponential (fun a => a ^ 3 : ℝ → ℝ) :=
+  SumsProducts.not_exponential (by norm_num) (1) (by norm_num)
+
+theorem bounded : ¬ Unary.Bounded (fun a => a ^ 3 : ℝ → ℝ) :=
+  Bounds.of_surjective surjective
+
+theorem isometry : ¬ Unary.Isometry (fun a => a ^ 3 : ℝ → ℝ) :=
+  Steepness.not_isometry 0 2 (by norm_num [Real.dist_eq])
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => a ^ 3 : ℝ → ℝ) :=
+  Slopes.cube
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => a ^ 3 : ℝ → ℝ) :=
+  FarAway.continuous (by fun_prop)
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun a => a ^ 3 : ℝ → ℝ) :=
+  FarAway.total_h (FarAway.not_horizontal_real
+    (FarAway.flees_on FarAway.self (fun n => n) (fun n => n ^ 3) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by simp only [norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_up n (k := 3) (by norm_num))
+    (FarAway.flees_on FarAway.self (fun n => -n) (fun n => (-n) ^ 3) (FarAway.down fun n => le_rfl) (fun n => rfl) fun n => by simp only [norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_up n (k := 3) (by norm_num)))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun a => a ^ 3 : ℝ → ℝ) :=
+  FarAway.total_o (FarAway.not_oblique_real
+    (FarAway.fast_on FarAway.self FarAway.real_top (fun n => n) (fun n => n ^ 3) (FarAway.up fun n => le_rfl) (fun n => rfl) fun n => by simp only [norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_big n (k := 3) (by norm_num))
+    (FarAway.fast_on FarAway.self FarAway.real_bot (fun n => -n) (fun n => (-n) ^ 3) (FarAway.down fun n => le_rfl) (fun n => rfl) fun n => by simp only [norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.power_big n (k := 3) (by norm_num)))
 
 end unary.real.cube

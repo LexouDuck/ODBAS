@@ -1,6 +1,8 @@
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.ZMod.Basic
+import Odbas.Between
 import Odbas.Relations
+import Odbas.Sizes
 
 /-! (Cₙ, ≠) -/
 
@@ -175,5 +177,9 @@ theorem set_like : ∀ (n : ℕ) [NeZero n], Endorelation.SetLike ((· ≠ ·) :
 theorem many_to_many :
     ¬ ∀ (n : ℕ) [NeZero n], Endorelation.ManyToMany ((· ≠ ·) : ZMod n → ZMod n → Prop) :=
   fun h => Relations.Ne.not_many_to_many_of_one (S := ZMod 1) (h 1)
+
+theorem locally_finite :
+    ∀ (n : ℕ) [NeZero n], Endorelation.LocallyFinite ((· ≠ ·) : ZMod n → ZMod n → Prop) :=
+  fun n _ => Between.finite
 
 end endorelation.cyclic.ne

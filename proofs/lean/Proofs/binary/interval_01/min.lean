@@ -1,3 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.RealSymmetries
+import Odbas.Symmetries
 import Odbas.UnitInterval
 
 /-! ([0;1], min) -/
@@ -128,5 +132,9 @@ theorem right_divisible :
 theorem conservative :
     Binary.Conservative (min : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1}) :=
   min_choice
+
+theorem rigid :
+    ¬ Binary.Rigid (min : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1}) :=
+  Symmetries.unit_min
 
 end binary.interval_01.min

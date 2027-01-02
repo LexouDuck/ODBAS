@@ -1,6 +1,8 @@
 import Mathlib.NumberTheory.Padics.PadicNumbers
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Radicable
+import Odbas.Torsion
 
 /-! (ℚₚ, +), partly from the first drafts of these proofs -/
 
@@ -54,5 +56,13 @@ theorem left_autodistributive :
 theorem periodic : ¬ Binary.Periodic ((· + ·) : Padic p → Padic p → Padic p) :=
   Generic.add_not_periodic (x := 1) fun n => by
     rw [nsmul_eq_mul, mul_one]; exact Nat.cast_ne_zero.mpr n.succ_ne_zero
+
+theorem torsion_free :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.TorsionFree ((· + ·) : Padic p → Padic p → Padic p) :=
+  fun p _ => Torsion.number (G := Padic p)
+
+theorem radicable :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Radicable ((· + ·) : Padic p → Padic p → Padic p) :=
+  fun p _ => Radicable.number
 
 end binary.padic_rat.add

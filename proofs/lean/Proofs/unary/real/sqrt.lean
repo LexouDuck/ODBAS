@@ -1,10 +1,20 @@
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Convex.Mul
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Odbas.Bounds
 import Odbas.Domains
 import Odbas.NearMisses
+import Odbas.RealAsymptotes
+import Odbas.RealOrbits
+import Odbas.Slopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℝ, ²√…) -/
 
@@ -145,5 +155,71 @@ theorem analytic : ¬ PartialUnary.Analytic (fun a b => 0 ≤ a ∧ √a = b : �
 
 theorem analytic_except :
     PartialUnary.Except.Analytic (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) 0 := regular.analytic
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  Twice.two 0 1 (zero) (one) (zero_ne_one)
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  by
+  obtain ⟨x, h, inj⟩ := Orbits.root_down (n := 2) (by norm_num)
+  refine Orbits.partial well_defined x (fun k => ?_) inj
+  have p : 0 ≤ x (k + 1) := by linarith [(h (k + 1)).1]
+  exact ⟨by linarith [(h k).1], by rw [(h k).2]; exact Real.sqrt_sq p⟩
+
+theorem exponential : ¬ PartialUnary.Exponential (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential_zero well_defined zero one one_ne_zero
+
+theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined one one_ne_zero
+
+theorem extensive : ¬ PartialUnary.Extensive (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  fun h => absurd (h 4 2 ⟨by norm_num, by rw [show (4 : ℝ) = 2 ^ 2 by norm_num]; exact Real.sqrt_sq two_pos.le⟩) (by norm_num)
+
+theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h 1 1 1 1 ⟨zero_le_one, Real.sqrt_one⟩ ⟨zero_le_one, Real.sqrt_one⟩
+  have := Real.sq_sqrt (show (0 : ℝ) ≤ 1 + 1 by norm_num)
+  rw [k] at this; nlinarith
+
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  Bounds.not_bounded_part fun n => ⟨(|n| + 1) ^ 2, |n| + 1, ⟨by positivity, Real.sqrt_sq (by positivity)⟩, by linarith [le_abs_self n]⟩
+
+theorem concave : PartialUnary.Concave (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  fun a b t x y ⟨ha, hx⟩ ⟨hb, hy⟩ ⟨t0, t1⟩ => by
+  have s0 : 0 ≤ 1 - t := sub_nonneg.mpr t1
+  refine ⟨_, ⟨by positivity, rfl⟩, Real.le_sqrt_of_sq_le ?_⟩
+  have h := Real.sq_sqrt ha; have k := Real.sq_sqrt hb
+  rw [hx] at h; rw [hy] at k
+  rw [← h, ← k]
+  nlinarith [mul_nonneg (mul_nonneg t0 s0) (sq_nonneg (x - y))]
+
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 1) ⟨zero_le_one, Real.sqrt_one⟩ (b := 4) (y := 2) ⟨by norm_num, by rw [show (4 : ℝ) = 2 ^ 2 by norm_num]; exact Real.sqrt_sq two_pos.le⟩ (by norm_num [Real.dist_eq])
+
+theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  Slopes.root le_rfl fun x h => ⟨by positivity, Real.sqrt_sq h⟩
+
+theorem uniformly_continuous :
+    PartialUnary.UniformlyContinuous (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  Slopes.root_uniform two_ne_zero fun _ _ => Slopes.sqrt_power
+
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  FarAway.not_horizontal_real
+    (FarAway.flees_up (fun n => n ^ 2) (fun n => n) (fun n => by exact_mod_cast FarAway.power_up n (k := 2) (by norm_num)) (fun n => ⟨by positivity, Real.sqrt_sq n.cast_nonneg⟩) (fun n => le_rfl))
+    (FarAway.below 0 fun a x e => e.1)
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  FarAway.not_oblique_real
+    (FarAway.slow_up (fun n => n ^ 2) (fun n => n) (fun n => by exact_mod_cast FarAway.power_up n (k := 2) (by norm_num)) (fun n => ⟨by positivity, Real.sqrt_sq n.cast_nonneg⟩) fun n => by
+      rw [abs_of_nonneg (by positivity)]; exact_mod_cast FarAway.power_big n (k := 2) (by norm_num))
+    (FarAway.below_slant 0 fun a x e => e.1)
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  FarAway.continuous_part fun _ => Real.continuous_sqrt.continuousAt
 
 end unary.real.sqrt

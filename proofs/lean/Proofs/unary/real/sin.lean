@@ -1,7 +1,16 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Odbas.Analysis
+import Odbas.ComplexOrbits
+import Odbas.FixedPoints
+import Odbas.RealAsymptotes
+import Odbas.Slopes
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℝ, sin) -/
 
@@ -70,5 +79,32 @@ theorem convex : ¬ Odbas.Unary.Convex Real.sin := fun h => by
   rw [show 1 / 2 * 0 + (1 - 1 / 2) * Real.pi = Real.pi / 2 by ring] at this; norm_num at this
 
 theorem analytic : Odbas.Unary.Analytic Real.sin := fun _ => Real.analyticAt_sin
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.sin :=
+  ⟨0, Real.sin_zero, fun _ h => FixedPoints.sin_eq h⟩
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Real.sin :=
+  Orbits.real_sin
+
+theorem exponential : ¬ Unary.Exponential Real.sin :=
+  SumsProducts.not_exponential Real.sin_zero (Real.pi / 2) (by simp)
+
+theorem bounded : Unary.Bounded Real.sin :=
+  ⟨-1, 1, fun a => ⟨Real.neg_one_le_sin a, Real.sin_le_one a⟩⟩
+
+theorem lipschitz : Unary.Lipschitz Real.sin :=
+  Slopes.sin
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.sin :=
+  FarAway.continuous Real.continuous_sin
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Real.sin :=
+  FarAway.total_h (FarAway.periodic_real (p := 2 * Real.pi) Real.two_pi_pos (fun a x => by simp only [PartialUnary.graph, Real.sin_add_two_pi])
+    (Real.sin_zero)
+    (Real.sin_pi_div_two) (by norm_num))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Real.sin :=
+  FarAway.total_o (FarAway.periodic_real_slant (p := 2 * Real.pi) Real.two_pi_pos (fun a x => by simp only [PartialUnary.graph, Real.sin_add_two_pi])
+    (Real.sin_zero))
 
 end unary.real.sin

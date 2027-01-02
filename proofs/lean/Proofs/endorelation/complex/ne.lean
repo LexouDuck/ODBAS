@@ -1,6 +1,8 @@
 import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.LinearAlgebra.Complex.Module
+import Odbas.Between
 import Odbas.Relations
+import Odbas.Sizes
 
 /-! (ℂ, ≠) -/
 
@@ -120,5 +122,8 @@ theorem subsets_have_least : ¬ Endorelation.SubsetsHaveLeast ((· ≠ ·) : ℂ
   Relations.Ne.not_subsets_have_least
 
 theorem set_like : Endorelation.SetLike ((· ≠ ·) : ℂ → ℂ → Prop) := Endorelation.setLike _
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≠ ·) : ℂ → ℂ → Prop) :=
+  Between.ne
 
 end endorelation.complex.ne

@@ -36,4 +36,13 @@ theorem anticommutative : ¬ Nary.Anticommutative (List.sum : List ℕ → ℕ) 
 theorem inversible : ¬ Nary.Inversible (List.sum : List ℕ → ℕ) :=
   Lists.not_inversible folds (a := (1 : ℕ)) (fun b h => by omega)
 
+theorem near_unanimity : ¬ Nary.NearUnanimity (List.sum : List ℕ → ℕ) :=
+  Lists.not_nearUnanimity folds (a := (1 : ℕ)) (b := 0) (by norm_num)
+
+theorem malcev : ¬ Nary.Malcev (List.sum : List ℕ → ℕ) :=
+  Lists.not_malcev folds (a := (1 : ℕ)) (b := 0) (by norm_num)
+
+theorem conical : Nary.Conical (List.sum : List ℕ → ℕ) :=
+  Lists.conical folds fun _ _ h => by omega
+
 end nary.nat.sum

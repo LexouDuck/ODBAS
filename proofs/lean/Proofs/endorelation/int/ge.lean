@@ -1,4 +1,11 @@
+import Mathlib.Algebra.Order.Group.Int
+import Mathlib.Data.Int.ConditionallyCompleteOrder
+import Mathlib.Data.Int.Interval
+import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import Odbas
+import Odbas.Between
+import Odbas.Complete
+import Odbas.Moves
 
 /-! (ℤ, ≥) -/
 
@@ -11,7 +18,7 @@ theorem empty : ¬ Empty ((· ≥ ·) : Int → Int → Prop) := fun h => absurd
 theorem identity : ¬ Identity ((· ≥ ·) : Int → Int → Prop) := fun h => absurd (h 1 0) (by decide)
 theorem anti_identity : ¬ AntiIdentity ((· ≥ ·) : Int → Int → Prop) :=
   fun h => absurd (h 0 0) (by decide)
-theorem reflexive : Reflexive ((· ≥ ·) : Int → Int → Prop) := by intros; grind
+theorem reflexive : Endorelation.Reflexive ((· ≥ ·) : Int → Int → Prop) := by intros; grind
 theorem anti_reflexive : ¬ AntiReflexive ((· ≥ ·) : Int → Int → Prop) := by grind
 theorem coreflexive : ¬ Coreflexive ((· ≥ ·) : Int → Int → Prop) :=
   fun h => absurd (h 1 0) (by decide)
@@ -20,14 +27,14 @@ theorem anti_coreflexive : ¬ AntiCoreflexive ((· ≥ ·) : Int → Int → Pro
 theorem left_quasi_reflexive : LeftQuasiReflexive ((· ≥ ·) : Int → Int → Prop) := by intros; grind
 theorem right_quasi_reflexive : RightQuasiReflexive ((· ≥ ·) : Int → Int → Prop) :=
   by intros; grind
-theorem symmetric : ¬ Symmetric ((· ≥ ·) : Int → Int → Prop) :=
+theorem symmetric : ¬ Endorelation.Symmetric ((· ≥ ·) : Int → Int → Prop) :=
   fun h => absurd (h 1 0) (by decide)
-theorem asymmetric : ¬ Asymmetric ((· ≥ ·) : Int → Int → Prop) :=
+theorem asymmetric : ¬ Endorelation.Asymmetric ((· ≥ ·) : Int → Int → Prop) :=
   fun h => absurd (h 0 0) (by decide)
 theorem anti_symmetric : AntiSymmetric ((· ≥ ·) : Int → Int → Prop) := by intros; grind
 theorem anti_asymmetric : ¬ AntiAsymmetric ((· ≥ ·) : Int → Int → Prop) :=
   fun h => absurd (h 0 0) (by decide)
-theorem transitive : Transitive ((· ≥ ·) : Int → Int → Prop) := by intros; grind
+theorem transitive : Endorelation.Transitive ((· ≥ ·) : Int → Int → Prop) := by intros; grind
 theorem anti_transitive : ¬ AntiTransitive ((· ≥ ·) : Int → Int → Prop) :=
   fun h => absurd (h 0 0 0) (by decide)
 theorem cotransitive : Cotransitive ((· ≥ ·) : Int → Int → Prop) := by intros; grind
@@ -76,5 +83,14 @@ theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair ((· ≥ ·) : I
 theorem set_like : Endorelation.SetLike ((· ≥ ·) : Int → Int → Prop) := Endorelation.setLike _
 
 -- Not proved here, though the rules may settle it: well-founded, left-total, right-total, dense, has-increasing-pair
+
+theorem locally_finite : Endorelation.LocallyFinite ((· ≥ ·) : Int → Int → Prop) :=
+  Between.ge
+
+theorem homogeneous : Endorelation.Homogeneous ((· ≥ ·) : Int → Int → Prop) :=
+  (Moves.even_group (S := ℤ)).ge
+
+theorem dedekind_complete : Endorelation.DedekindComplete ((· ≥ ·) : Int → Int → Prop) :=
+  Complete.ge
 
 end endorelation.int.ge

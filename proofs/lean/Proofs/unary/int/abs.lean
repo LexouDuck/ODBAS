@@ -1,7 +1,13 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
+import Odbas.Bounds
+import Odbas.FarAway
+import Odbas.Jumps
+import Odbas.Twice
 
 /-! (ℤ, |…|) -/
 
@@ -49,5 +55,34 @@ theorem increasing : ¬ Unary.Increasing (fun n : Int => (n.natAbs : Int)) :=
   fun h => absurd (h (-1) 0) (by decide)
 
 -- Not proved here, though the rules may settle it: has-fixed-point, identity, involutive, injective, surjective, increasing, strictly-increasing
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun n : Int => (n.natAbs : Int)) :=
+  Twice.two 0 1 (by simp) (by simp) (zero_ne_one)
+
+theorem exponential : ¬ Unary.Exponential (fun n : Int => (n.natAbs : Int)) :=
+  fun h => absurd (h 0 1) (by decide)
+
+theorem extensive : Unary.Extensive (fun n : Int => (n.natAbs : Int)) :=
+  fun a => Int.le_natAbs
+
+theorem bounded : ¬ Unary.Bounded (fun n : Int => (n.natAbs : Int)) :=
+  Bounds.of_extensive extensive
+
+theorem lipschitz : Unary.Lipschitz (fun n : Int => (n.natAbs : Int)) :=
+  Steepness.lipschitz 1 zero_le_one fun a b => by
+    rw [Int.dist_eq, Int.dist_eq, one_mul]
+    have := abs_abs_sub_abs_le (a : ℝ) b
+    simpa using this
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun n : Int => (n.natAbs : Int)) :=
+  FarAway.discrete_total
+
+theorem obliquely_asymptotic : Unary.ObliquelyAsymptotic (fun n : Int => (n.natAbs : Int)) :=
+  FarAway.line 1 0 one_ne_zero (Set.mem_insert _ _) ((Filter.eventually_ge_atTop 0).mono fun a h => by omega)
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun n : Int => (n.natAbs : Int)) :=
+  FarAway.total_h (FarAway.not_horizontal_int
+    (FarAway.flees_on FarAway.int (fun n => n) (fun n => n) (FarAway.up fun n => le_rfl) (fun n => by show ((_ : ℤ).natAbs : ℤ) = n; omega) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast le_rfl)
+    (FarAway.flees_on FarAway.int (fun n => -n) (fun n => n) (FarAway.down fun n => le_rfl) (fun n => by show ((_ : ℤ).natAbs : ℤ) = n; omega) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast le_rfl))
 
 end unary.int.abs

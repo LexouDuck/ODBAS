@@ -1,6 +1,9 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
+import Odbas.Between
+import Odbas.Complete
 import Odbas.Generic
+import Odbas.Moves
 import Odbas.Orders
 
 /-! (ℝ, ≤) -/
@@ -31,5 +34,14 @@ theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair ((· ≤ ·) : �
   Orders.le_not_hasIncreasingPair
 
 theorem set_like : Endorelation.SetLike ((· ≤ ·) : ℝ → ℝ → Prop) := Endorelation.setLike _
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≤ ·) : ℝ → ℝ → Prop) :=
+  Between.not_le (zero_lt_one : (0 : ℝ) < 1)
+
+theorem homogeneous : Endorelation.Homogeneous ((· ≤ ·) : ℝ → ℝ → Prop) :=
+  (Moves.even_group (S := ℝ)).le
+
+theorem dedekind_complete : Endorelation.DedekindComplete ((· ≤ ·) : ℝ → ℝ → Prop) :=
+  Complete.le
 
 end endorelation.real.le

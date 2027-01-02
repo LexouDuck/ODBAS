@@ -1,3 +1,4 @@
+import Mathlib.Data.Fintype.Pi
 import Odbas
 
 /-! (𝔹, ∧) -/
@@ -15,7 +16,7 @@ theorem coreflexive : Coreflexive (Odbas.rel Bool.and) := by decide
 theorem anti_coreflexive : ¬ AntiCoreflexive (Odbas.rel Bool.and) := by decide
 theorem left_quasi_reflexive : LeftQuasiReflexive (Odbas.rel Bool.and) := by decide
 theorem right_quasi_reflexive : RightQuasiReflexive (Odbas.rel Bool.and) := by decide
-theorem symmetric : Symmetric (Odbas.rel Bool.and) := by decide
+theorem symmetric : Endorelation.Symmetric (Odbas.rel Bool.and) := by decide
 theorem asymmetric : ¬ Asymmetric (Odbas.rel Bool.and) := by decide
 theorem anti_symmetric : AntiSymmetric (Odbas.rel Bool.and) := by decide
 theorem anti_asymmetric : ¬ AntiAsymmetric (Odbas.rel Bool.and) := by decide
@@ -52,5 +53,8 @@ theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair (Odbas.rel Bool.
 theorem set_like : Endorelation.SetLike (Odbas.rel Bool.and) := Endorelation.setLike _
 
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair, subsets-have-least
+
+theorem rigid : Endorelation.Rigid (Odbas.rel Bool.and) :=
+  by decide
 
 end endorelation.bool.and

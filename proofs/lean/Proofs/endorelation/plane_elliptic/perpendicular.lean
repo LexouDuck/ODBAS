@@ -1,4 +1,6 @@
+import Odbas.Between
 import Odbas.LineFacts
+import Odbas.Moves
 
 /-! (ℒ(ℝP²), ∟) -/
 
@@ -89,5 +91,13 @@ theorem has_greatest :
 theorem set_like :
     Endorelation.SetLike (Odbas.Undirected.rel Odbas.Line.Perpendicular : Odbas.Undirected 1 → Odbas.Undirected 1 → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (Odbas.Undirected.rel Odbas.Line.Perpendicular : Odbas.Undirected 1 → Odbas.Undirected 1 → Prop) :=
+  (Lines.undirected Lines.perp_comm Lines.perp_reverse).not_locallyFinite Lines.through Lines.through_apart Lines.through_perp
+
+theorem homogeneous :
+    Endorelation.Homogeneous (Odbas.Undirected.rel Odbas.Line.Perpendicular : Odbas.Undirected 1 → Odbas.Undirected 1 → Prop) :=
+  Moves.undirected fun _ _ _ _ h => by rw [Line.Perpendicular, h, Line.Perpendicular]
 
 end endorelation.plane_elliptic.perpendicular

@@ -1,4 +1,9 @@
+import Mathlib.Analysis.Quaternion
+import Odbas.HypercomplexOrbits
 import Odbas.HypercomplexRoots
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℍ, ²√…) -/
 
@@ -75,5 +80,26 @@ theorem surjective :
 theorem potent :
     ¬ PartialUnary.Potent (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 2 a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
   Roots.not_potent p (by decide)
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 2 a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Twice.two 0 1 (by simpa using Roots.real p le_rfl) (Roots.one p) zero_ne_one
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 2 a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Orbits.hyper_roots p (by norm_num)
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 2 a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  SumsProducts.partial_exponential_zero well_defined (by simpa using Roots.real p le_rfl) (Roots.one p) one_ne_zero
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 2 a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined (Roots.one p) one_ne_zero
+
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 2 a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Steepness.not_isometry_part (Roots.real p zero_le_one) (Roots.real p zero_le_two) (by
+    rw [dist_eq_norm, dist_eq_norm, ← sub_smul, ← sub_smul, norm_smul, norm_smul, norm_one]; norm_num)
 
 end unary.quaternion.sqrt

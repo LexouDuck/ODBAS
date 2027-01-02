@@ -3,6 +3,8 @@ import Mathlib.Algebra.Order.Positive.Field
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Radicable
+import Odbas.Torsion
 
 /-! (ℚ⁺*, ×) -/
 
@@ -75,5 +77,13 @@ theorem periodic :
   have e : (2 : ℚ) ^ (n + 1) = 1 := congrArg (fun x : {x : ℚ // 0 < x} => (x : ℚ)) h
   have : (2 : ℕ) ^ (n + 1) = 1 := by exact_mod_cast e
   exact absurd this (Nat.one_lt_two_pow n.succ_ne_zero).ne'
+
+theorem torsion_free :
+    Binary.TorsionFree ((· * ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x}) :=
+  Torsion.mul fun n a h => Subtype.ext ((pow_eq_one_iff_of_nonneg a.2.le n.succ_ne_zero).mp (congrArg Subtype.val h))
+
+theorem radicable :
+    ¬ Binary.Radicable ((· * ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → {x : ℚ // 0 < x}) :=
+  Radicable.not_square (a := ⟨2, by norm_num⟩) fun x h => Radicable.two_ne x.1 (congrArg Subtype.val h)
 
 end binary.rat_positive.mul

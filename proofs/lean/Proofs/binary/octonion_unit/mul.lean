@@ -1,3 +1,12 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.Artin
+import Odbas.InverseLaw
+import Odbas.Radicable
+import Odbas.RealSymmetries
+import Odbas.Symmetries
+import Odbas.Torsion
+import Odbas.Towers
 import Odbas.UnitOctonions
 
 /-! (𝕊⁷, ×) -/
@@ -210,5 +219,28 @@ theorem centerless :
     ¬ Binary.Centerless ((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOctonion) :=
   Binary.not_centerless (z := opposite) neutral (fun a => ext (by
     show -1 * a.1 = a.1 * -1; rw [neg_one_mul, mul_neg_one])) opposite_ne
+
+theorem torsion_free :
+    ¬ Binary.TorsionFree ((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOctonion) :=
+  Repeats.torsion (e := 1) opposite 1 neutral
+    (ext (by show (-1 : Odbas.Octonion) * -1 = 1; rw [neg_mul_neg, one_mul])) opposite_ne
+
+theorem diassociative :
+    Binary.Diassociative ((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOctonion) :=
+  Hypercomplex.artin_part Octonion.leftAlternative Octonion.rightAlternative Octonion.moufang
+    (·.1) (fun _ _ => ext) fun _ _ => rfl
+
+theorem inverse_property :
+    Binary.InverseProperty ((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOctonion) :=
+  ⟨1, neutral, fun a => ⟨inv a, ⟨ext (Hypercomplex.mul_inv a.ne_zero), ext (Hypercomplex.inv_mul a.ne_zero)⟩,
+    fun b => ⟨ext (Octonion.inv_left a.ne_zero b.1), ext (Octonion.inv_right a.ne_zero b.1)⟩⟩⟩
+
+theorem radicable :
+    Binary.Radicable ((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOctonion) :=
+  Radicable.unit_octonion
+
+theorem rigid :
+    ¬ Binary.Rigid ((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOctonion) :=
+  Symmetries.octonion_unit
 
 end binary.octonion_unit.mul

@@ -1,4 +1,8 @@
+import Odbas.Between
+import Odbas.Complete
 import Odbas.Partitions
+import Odbas.RelationMoves
+import Odbas.Sizes
 
 /-! (Part(X), ≤) -/
 
@@ -72,5 +76,27 @@ theorem semitransitive :
 theorem transitivity_of_incomparability :
     ¬ ∀ (X : Type), Endorelation.TransitivityOfIncomparability ((· ≤ ·) : Setoid X → Setoid X → Prop) :=
   fun h => Bounded.Order.not_transitivityOfIncomparability pr rp pq rq qr (h _)
+
+theorem locally_finite :
+    ¬ ∀ (X : Type), Endorelation.LocallyFinite ((· ≤ ·) : Setoid X → Setoid X → Prop) :=
+  fun h => Between.infinite (S := Setoid ℕ) ⊥ ⊤ Partitions.with_zero (fun _ _ h => Partitions.with_zero_le h.le)
+    (fun _ => ⟨bot_le, le_top⟩) (h ℕ)
+
+theorem dedekind_complete :
+    ∀ (X : Type), Endorelation.DedekindComplete ((· ≤ ·) : Setoid X → Setoid X → Prop) :=
+  fun _ => Complete.le
+
+theorem rigid : ¬ ∀ (X : Type), Endorelation.Rigid ((· ≤ ·) : Setoid X → Setoid X → Prop) :=
+  fun h => RelationMoves.partitions.not_rigid (h (Fin 3))
+
+theorem has_joins : ∀ (X : Type), Endorelation.HasJoins ((· ≤ ·) : Setoid X → Setoid X → Prop) :=
+  fun X a b => ⟨a ⊔ b, le_sup_left, le_sup_right, fun _ => sup_le⟩
+
+theorem has_meets : ∀ (X : Type), Endorelation.HasMeets ((· ≤ ·) : Setoid X → Setoid X → Prop) :=
+  fun X a b => ⟨a ⊓ b, inf_le_left, inf_le_right, fun _ => le_inf⟩
+
+theorem many_to_many :
+    ¬ ∀ (X : Type), Endorelation.ManyToMany ((· ≤ ·) : Setoid X → Setoid X → Prop) :=
+  fun h => (h Empty).1 fun _ _ _ _ _ => Setoid.ext fun x => x.elim
 
 end endorelation.partition.le

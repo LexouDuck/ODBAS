@@ -1,6 +1,9 @@
 import Mathlib.SetTheory.ZFC.Basic
+import Odbas.Between
 import Odbas.NearMisses
+import Odbas.RelationMoves
 import Odbas.Sets
+import Odbas.Sizes
 
 /-! (Set, ⊉) -/
 
@@ -146,5 +149,29 @@ theorem set_like : ¬ Endorelation.SetLike (fun a b : ZFSet.{0} => ¬ a ⊇ b) :
 theorem semitransitive : ¬ Endorelation.Semitransitive (fun a b : ZFSet.{0} => ¬ a ⊇ b) :=
   fun h => by
   simpa using h (of true false false) (of false true false) (of true false false) (of true false false)
+
+/-- The sets {{∅}}, {{{∅}}}…: one for each set. None has ∅ in it. -/
+private def one (x : ZFSet.{0}) : ZFSet.{0} := {{x}}
+private theorem one_injective : Function.Injective one := fun x y h =>
+  ZFSet.singleton_injective (ZFSet.singleton_injective h)
+private theorem one_ne (x : ZFSet.{0}) : ({x} : ZFSet) ≠ ∅ := fun h => ZFSet.notMem_empty x (h ▸ ZFSet.mem_singleton.mpr rfl)
+private theorem not_empty_mem (x : ZFSet.{0}) : ∅ ∉ one x := fun h => one_ne x (ZFSet.mem_singleton.mp h).symm
+private theorem not_sub (x : ZFSet.{0}) : ¬ {∅} ⊆ one x := fun h => not_empty_mem x (h (ZFSet.mem_singleton.mpr rfl))
+private theorem not_sub_empty (x : ZFSet.{0}) : ¬ one x ⊆ ∅ := fun h => ZFSet.notMem_empty _ (h (ZFSet.mem_singleton.mpr rfl))
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite (fun a b : ZFSet.{0} => ¬ a ⊇ b) :=
+  Between.infinite ∅ {∅} one one_injective fun x => ⟨not_sub_empty x, not_sub x⟩
+
+theorem rigid : ¬ Endorelation.Rigid (fun a b : ZFSet.{0} => ¬ a ⊇ b) :=
+  (RelationMoves.sets.conv.compl).not_rigid
+
+theorem circular : ¬ Endorelation.Circular (fun a b : ZFSet.{0} => ¬ a ⊇ b) :=
+  fun h => by
+    have x : ({∅} : ZFSet.{0}) ≠ ∅ := Sets.singleton_ne_empty ∅
+    have p : ¬ ({∅} : ZFSet.{0}) ⊆ {{∅}} := fun k => x (ZFSet.mem_singleton.mp (k (ZFSet.mem_singleton.mpr rfl))).symm
+    have q : ¬ ({{∅}} : ZFSet.{0}) ⊆ {∅} := fun k => x (ZFSet.mem_singleton.mp (k (ZFSet.mem_singleton.mpr rfl)))
+    first
+      | exact h {∅} {{∅}} {∅} p q (fun _ k => k)
+      | exact h {∅} {{∅}} {∅} q p (fun _ k => k)
 
 end endorelation.set.not_superset

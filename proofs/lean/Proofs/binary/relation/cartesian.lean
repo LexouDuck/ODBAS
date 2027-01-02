@@ -1,4 +1,11 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.LeftRegular
 import Odbas.PartialTableFacts
+import Odbas.Radicable
+import Odbas.Repeats
+import Odbas.Symmetries
+import Odbas.TableSymmetries
 
 /-! (R, ×) -/
 
@@ -156,5 +163,60 @@ theorem centerless : ¬ Partial.Centerless (Partial.results Table.product) :=
   have all (z : Table) : ∀ a v, product z a = some v ↔ product a z = some v :=
     product_commutative z
   exact absurd ((h unit (all _)).trans (h (blank ∅) (all _)).symm) (by decide)
+
+theorem left_involutory : ¬ Partial.LeftInvolutory (Odbas.Partial.results Odbas.Table.product) :=
+  Repeats.not_closed closed
+
+theorem torsion_free : Partial.TorsionFree (Odbas.Partial.results Odbas.Table.product) :=
+  Repeats.partial_conical (e := unit) (fun a => ⟨product_unit a, unit_product a⟩) fun a b h => by
+    have h : product a b = some unit := h
+    unfold product at h; split at h
+    · have h := Option.some.inj h
+      have c : a.columns ∪ b.columns = ∅ := congrArg columns h
+      have bc : b.columns = ∅ := (Finset.union_eq_empty.mp c).2
+      have row (r) (m : r ∈ b.rows) : r = ∅ := Finset.image_eq_empty.mp ((b.valid r m).2.trans bc)
+      have one : (∅ : Row) ∈ (join a b).rows := by rw [h]; decide
+      obtain ⟨p, m, _⟩ := Finset.mem_image.mp one
+      have m := (Finset.mem_product.mp (Finset.mem_filter.mp m).1).2
+      refine Table.ext bc (Finset.ext fun r => ⟨fun k => by rw [row r k]; decide, fun k => ?_⟩)
+      obtain rfl : r = ∅ := Finset.mem_singleton.mp (Finset.mem_filter.mp k).1
+      rwa [row _ m] at m
+    · exact nomatch h
+
+theorem diassociative : Partial.Diassociative (Odbas.Partial.results Odbas.Table.product) :=
+  Repeats.associative associative
+
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (Odbas.Partial.results Odbas.Table.product) :=
+  Repeats.not_complete_of (z := blank ∅) (b := blank {0}) (fun v h => Option.some.inj (Eq.trans (Eq.symm h) (by decide))) (by decide)
+
+theorem semisymmetric : ¬ Partial.Semisymmetric (Odbas.Partial.results Odbas.Table.product) :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property : ¬ Partial.InverseProperty (Odbas.Partial.results Odbas.Table.product) :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent : ¬ Partial.Nilpotent (Odbas.Partial.results Odbas.Table.product) :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable : ¬ Partial.Solvable (Odbas.Partial.results Odbas.Table.product) :=
+  Partial.not_solvable_of closed
+
+theorem simple : ¬ Partial.Simple (Odbas.Partial.results Odbas.Table.product) :=
+  Partial.not_simple_of closed
+
+theorem left_regular : ¬ Partial.LeftRegular (Odbas.Partial.results Odbas.Table.product) :=
+  LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable : ¬ Partial.Radicable (Odbas.Partial.results Odbas.Table.product) :=
+  Radicable.Parts.not_square (a := table [0] [[0]]) fun x h => by
+    simp only [Partial.results, Table.product] at h
+    split_ifs at h with d
+    have c := congrArg Table.columns (Option.some.inj h)
+    rw [show (Table.join x x).columns = x.columns ∪ x.columns from rfl, disjoint_self.mp d] at c
+    exact absurd c (by decide)
+
+theorem rigid : ¬ Partial.Rigid (Odbas.Partial.results Odbas.Table.product) :=
+  TableSymmetries.part TableSymmetries.turn_product
 
 end binary.relation.cartesian

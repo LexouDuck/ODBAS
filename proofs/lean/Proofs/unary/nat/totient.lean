@@ -1,6 +1,14 @@
+import Mathlib.Data.Nat.Prime.Infinite
 import Mathlib.Data.Nat.Totient
 import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.Bounds
+import Odbas.FarAway
+import Odbas.Jumps
+import Odbas.Orbits
+import Odbas.Twice
 
 /-! (ℕ, φ) -/
 
@@ -68,5 +76,47 @@ theorem potent : ¬ Unary.Potent Nat.totient := fun h => by
       interval_cases x <;> decide
   obtain ⟨n, h⟩ := h 5
   exact absurd (h ▸ this n) (by decide)
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Nat.totient :=
+  Twice.two 0 1 (by simp) (by simp) (zero_ne_one)
+
+theorem eventually_periodic : Unary.EventuallyPeriodic Nat.totient :=
+  Orbits.total_falls Nat.totient_le
+
+theorem exponential : ¬ Unary.Exponential Nat.totient :=
+  fun h => absurd (h 0 1) (by simp)
+
+theorem extensive : ¬ Unary.Extensive Nat.totient :=
+  fun h => absurd (h 2) (by decide)
+
+theorem superadditive : ¬ Unary.Superadditive Nat.totient :=
+  fun h => absurd (h 1 1) (by decide)
+
+theorem bounded : ¬ Unary.Bounded Nat.totient :=
+  Bounds.not_bounded fun n => by
+    obtain ⟨p, l, h⟩ := Nat.exists_infinite_primes (n + 2)
+    exact ⟨p, by rw [Nat.totient_prime h]; omega⟩
+
+theorem lipschitz : ¬ Unary.Lipschitz Nat.totient :=
+  Jumps.totient
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Nat.totient :=
+  FarAway.discrete_total
+
+private theorem primes (n : ℕ) : ∃ p, 2 * n + 2 ≤ p ∧ p.Prime := Nat.exists_infinite_primes _
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Nat.totient :=
+  FarAway.total_h (FarAway.not_horizontal_nat (FarAway.flees_on FarAway.nat (fun n => (primes n).choose) (fun n => (primes n).choose - 1)
+    (FarAway.up fun n => by have := (primes n).choose_spec.1; push_cast; omega) (fun n => Nat.totient_prime (primes n).choose_spec.2)
+    fun n => by rw [Real.norm_natCast]; have := (primes n).choose_spec.1; exact_mod_cast (by omega : n ≤ _ - 1)))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Nat.totient :=
+  FarAway.total_o <| FarAway.not_oblique_nat <|
+  FarAway.slopes_on FarAway.nat FarAway.nat_top 1 (1 / 2) (by norm_num) 1 (fun n => (primes n).choose) (fun n => (primes n).choose - 1)
+    (fun n => 2 ^ (n + 1)) (fun n => 2 ^ n)
+    (FarAway.up fun n => by have := (primes n).choose_spec.1; push_cast; omega)
+    (FarAway.up fun n => by exact_mod_cast n.le_succ.trans Nat.lt_two_pow_self.le)
+    (fun n => Nat.totient_prime (primes n).choose_spec.2) (fun n => by show Nat.totient _ = _; rw [Nat.totient_prime_pow_succ Nat.prime_two]; simp)
+    (fun n => by rw [Nat.cast_sub (primes n).choose_spec.2.one_le]; simp) fun n => by push_cast; rw [pow_succ]; ring_nf; simp
 
 end unary.nat.totient

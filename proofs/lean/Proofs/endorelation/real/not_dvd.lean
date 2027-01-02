@@ -2,6 +2,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Divisibility
 import Odbas.NearMisses
+import Odbas.RelationMoves
 
 /-! (ℝ, ∤) -/
 
@@ -171,5 +172,25 @@ theorem downward_directed_except :
 
 theorem set_like : Endorelation.SetLike (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
   Endorelation.setLike _
+
+theorem rigid : ¬ Endorelation.Rigid (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  (RelationMoves.dvd_opposite (A := ℝ) (a := 1) (by norm_num)).compl.not_rigid
+
+theorem confluent : ¬ Endorelation.Confluent (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  RelationMoves.stuck (a := 0) (b := 1) (c := -1) (fun h => one_ne_zero (zero_dvd_iff.mp h)) (fun h => neg_ne_zero.mpr one_ne_zero (zero_dvd_iff.mp h))
+    (by norm_num) (fun x h => h (one_dvd x)) (fun x h => h (neg_dvd.mpr (one_dvd x)))
+
+theorem conversely_well_founded :
+    Endorelation.ConverselyWellFounded (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  RelationMoves.one_step (fun a b c h k => by
+    have a0 : a = 0 := by by_contra n; exact h (isUnit_iff_ne_zero.mpr n).dvd
+    have b0 : b = 0 := by by_contra n; exact k (isUnit_iff_ne_zero.mpr n).dvd
+    exact h (by rw [a0, b0]))
+
+theorem circular : Endorelation.Circular (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  fun a b c h k => by
+    have a0 : a = 0 := by by_contra n; exact h (isUnit_iff_ne_zero.mpr n).dvd
+    have b0 : b = 0 := by by_contra n; exact k (isUnit_iff_ne_zero.mpr n).dvd
+    exact absurd (by rw [a0, b0]) h
 
 end endorelation.real.not_dvd

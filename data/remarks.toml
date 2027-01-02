@@ -2,7 +2,7 @@
 # being unital, or the elements for which it holds or fails. They are free text: nothing checks
 # them, but one about a property that has no proof is an error.
 #
-# The only element that satisfies an ∃! needs no remark: tools/elements.py finds it in the proof.
+# The only element that satisfies an ∃!, or an ∃ in some cases, needs no remark: tools/elements.py finds it in the proof.
 # Write one where it can't (`make db` lists them), or to say it in a better way.
 
 ["endorelation/unit/eq"]
@@ -18,28 +18,48 @@ left-total = "a"
 right-total = "a"
 
 ["endorelation/bool/imp"]
+has-joins = "a ∨ b"
+has-meets = "a ∧ b"
 right-total = "F"
 
 ["endorelation/bool/conv"]
+has-joins = "a ∧ b"
+has-meets = "a ∨ b"
 left-total = "F"
 
 ["endorelation/bool/right"]
+has-joins = "T"
 left-total = "T"
 
 ["endorelation/bool/not-right"]
+has-joins = "F"
 left-total = "F"
 
 ["endorelation/bool/left"]
+has-meets = "T"
 right-total = "T"
 
 ["endorelation/bool/not-left"]
+has-meets = "F"
 right-total = "F"
+
+["endorelation/kleene/le-known"]
+has-meets = "a if a = b, and otherwise U"
+
+["endorelation/m3/le"]
+has-joins = "a ∨ b"
+has-meets = "a ∧ b"
+
+["endorelation/n5/le"]
+has-joins = "a ∨ b"
+has-meets = "a ∧ b"
 
 ["unary/unit/pos"]
 potent = "any n"
 
 ["unary/bool/not"]
 potent = "n odd"
+surjective = "¬a"
 
 ["unary/relation/select"]
 has-fixed-point = "no row"
@@ -209,10 +229,17 @@ periodic = "2π"
 
 ["unary/real/cos"]
 has-fixed-point = "0.739…"
+has-unique-fixed-point = "0.739…"
 periodic = "2π"
 
 ["unary/real/tan"]
 periodic = "π"
+
+["unary/real/arccos"]
+has-unique-fixed-point = "0.739…"
+
+["unary/real/arccot"]
+has-unique-fixed-point = "0.860…"
 
 ["unary/complex/sin"]
 periodic = "2π"
@@ -229,6 +256,7 @@ periodic = "2πi"
 
 ["unary/real/sinh"]
 has-fixed-point = "0"
+surjective = "arsinh(a)"
 
 ["unary/real/tanh"]
 has-fixed-point = "0"
@@ -236,9 +264,11 @@ surjective = "∉ ]−1, 1["
 
 ["unary/real/arsinh"]
 has-fixed-point = "0"
+surjective = "sinh(a)"
 
 ["unary/real/artanh"]
 has-fixed-point = "0"
+surjective = "tanh(a)"
 
 ["unary/real/dirichlet"]
 has-fixed-point = "1"
@@ -283,27 +313,15 @@ periodic = "πi"
 surjective = "+1, −1"
 
 ["binary/bool/const-true"]
-absorbant = "T"
-left-absorbant = "T"
-right-absorbant = "T"
 unipotent = "T"
 
 ["binary/bool/const-false"]
-absorbant = "F"
-left-absorbant = "F"
-right-absorbant = "F"
 unipotent = "F"
 
 ["binary/bool/and"]
-absorbant = "F"
-left-absorbant = "F"
-right-absorbant = "F"
 uniquely-regular = "a"
 
 ["binary/bool/or"]
-absorbant = "T"
-left-absorbant = "T"
-right-absorbant = "T"
 uniquely-regular = "a"
 
 ["binary/bool/xor"]
@@ -314,6 +332,8 @@ unipotent = "F"
 uniquely-regular = "a"
 left-divisible = "a ⊻ b"
 right-divisible = "a ⊻ b"
+weakly-inversible = "a"
+regular = "a"
 
 ["binary/bool/iff"]
 inversible = "a"
@@ -323,6 +343,8 @@ unipotent = "T"
 uniquely-regular = "a"
 left-divisible = "a ⇔ b"
 right-divisible = "a ⇔ b"
+weakly-inversible = "a"
+regular = "a"
 
 ["binary/bool/imp"]
 weakly-inversible = "a"
@@ -366,13 +388,9 @@ closed = "only without a shared column"
 weakly-inversible = "a"
 unipotent = "0"
 
-["binary/nat/mul"]
-absorbant = "0"
-left-absorbant = "0"
-right-absorbant = "0"
-
 ["binary/nat/div"]
 closed = "some results are only in ℚ"
+left-absorbant = "0"
 
 ["binary/nat/pow"]
 left-absorbant = "1"
@@ -383,22 +401,12 @@ left-absorbant = "1"
 ["binary/nat/root"]
 closed = "some results are only in ℝ"
 
-["binary/int/add"]
-inversible = "-a"
-left-inversible = "-a"
-right-inversible = "-a"
-
 ["binary/int/sub"]
-weakly-inversible = "a"
 unipotent = "0"
-
-["binary/int/mul"]
-absorbant = "0"
-left-absorbant = "0"
-right-absorbant = "0"
 
 ["binary/int/div"]
 closed = "some results are only in ℚ"
+left-absorbant = "0"
 
 ["binary/int/pow"]
 closed = "some results are only in ℚ"
@@ -406,13 +414,7 @@ closed = "some results are only in ℚ"
 ["binary/int/root"]
 closed = "some results are only in ℂ"
 
-["binary/rat/add"]
-inversible = "-a"
-left-inversible = "-a"
-right-inversible = "-a"
-
 ["binary/rat/sub"]
-weakly-inversible = "a"
 unipotent = "0"
 
 ["binary/rat/mul"]
@@ -421,13 +423,7 @@ uniquely-regular = "a⁻¹, or 0 for 0"
 ["binary/rat/root"]
 closed = "some results are only in ℂ"
 
-["binary/real/add"]
-inversible = "-a"
-left-inversible = "-a"
-right-inversible = "-a"
-
 ["binary/real/sub"]
-weakly-inversible = "a"
 unipotent = "0"
 
 ["binary/real/mul"]
@@ -465,90 +461,46 @@ left-unital = "1ₙ"
 right-unital = "1ₙ"
 
 ["binary/kleene/and-weak"]
-absorbant = "U"
-left-absorbant = "U"
-right-absorbant = "U"
 uniquely-regular = "a"
 
 ["binary/kleene/or-weak"]
-absorbant = "U"
-left-absorbant = "U"
-right-absorbant = "U"
 uniquely-regular = "a"
 
 ["binary/kleene/consensus"]
-absorbant = "U"
-left-absorbant = "U"
-right-absorbant = "U"
 uniquely-regular = "a"
 
 ["binary/trit/add"]
 uniquely-regular = "−a"
 left-divisible = "b − a"
 right-divisible = "b − a"
+inversible = "−a"
+left-inversible = "−a"
+right-inversible = "−a"
+weakly-inversible = "−a"
+regular = "−a"
 
 ["binary/trit/sub"]
 uniquely-regular = "−a"
 left-divisible = "b + a"
 right-divisible = "a − b"
+weakly-inversible = "a"
+regular = "−a"
 
 ["binary/trit/mul"]
-absorbant = "0"
-left-absorbant = "0"
-right-absorbant = "0"
 uniquely-regular = "a"
-
-["binary/trit/carry"]
-absorbant = "0"
-left-absorbant = "0"
-right-absorbant = "0"
-
-["binary/trit/and-luk"]
-absorbant = "0"
-left-absorbant = "0"
-right-absorbant = "0"
-
-["binary/trit/or-luk"]
-absorbant = "2"
-left-absorbant = "2"
-right-absorbant = "2"
 
 ["binary/trit/imp-godel"]
 right-absorbant = "2"
+weakly-inversible = "a"
 
 ["unary/interval-01/not"]
 has-fixed-point = "1/2"
 potent = "n odd"
 
-["binary/interval-01/or-prob"]
-absorbant = "1"
-left-absorbant = "1"
-right-absorbant = "1"
-
 ["binary/interval-01/xor-prob"]
 absorbant = "1/2"
 left-absorbant = "1/2"
 right-absorbant = "1/2"
-
-["binary/interval-01/min"]
-absorbant = "0"
-left-absorbant = "0"
-right-absorbant = "0"
-
-["binary/interval-01/max"]
-absorbant = "1"
-left-absorbant = "1"
-right-absorbant = "1"
-
-["binary/interval-01/and-luk"]
-absorbant = "0"
-left-absorbant = "0"
-right-absorbant = "0"
-
-["binary/interval-01/or-luk"]
-absorbant = "1"
-left-absorbant = "1"
-right-absorbant = "1"
 
 ["binary/interval-01/imp-luk"]
 right-absorbant = "1"
@@ -567,21 +519,6 @@ right-absorbant = "1"
 unipotent = "1"
 weakly-inversible = "a"
 regular = "a"
-
-["binary/rat-nonneg/mean-harmonic"]
-absorbant = "0"
-left-absorbant = "0"
-right-absorbant = "0"
-
-["binary/real-nonneg/mean-harmonic"]
-absorbant = "0"
-left-absorbant = "0"
-right-absorbant = "0"
-
-["binary/interval-01/mean-harmonic"]
-absorbant = "0"
-left-absorbant = "0"
-right-absorbant = "0"
 
 ["binary/rat/mean-harmonic"]
 absorbant = "0"
@@ -675,16 +612,6 @@ has-fixed-point = "1, -1/2"
 potent = "1/3"
 injective = "a, -a"
 
-["binary/real-nonneg/mean-geometric"]
-absorbant = "0"
-left-absorbant = "0"
-right-absorbant = "0"
-
-["binary/interval-01/mean-geometric"]
-absorbant = "0"
-left-absorbant = "0"
-right-absorbant = "0"
-
 ["unary/interval-11-open/neg"]
 has-fixed-point = "0"
 potent = "n odd"
@@ -697,11 +624,6 @@ potent = "n ≥ 2"
 surjective = "< 0"
 
 ["binary/interval-11-open/add-speeds"]
-inversible = "-a"
-left-inversible = "-a"
-right-inversible = "-a"
-weakly-inversible = "-a"
-regular = "-a"
 left-divisible = "(b − a) ÷ (1 − a × b)"
 right-divisible = "(b − a) ÷ (1 − a × b)"
 
@@ -712,76 +634,31 @@ right-inversible = "-a"
 weakly-inversible = "-a"
 regular = "-a"
 
-["binary/interval-11-open/mul"]
-absorbant = "0"
-left-absorbant = "0"
-right-absorbant = "0"
-
-["endorelation/nat/le"]
-has-least = "0"
-
-["endorelation/nat/ge"]
-has-greatest = "0"
-
-["endorelation/nat-nonzero/le"]
-has-least = "1"
-
-["endorelation/nat-nonzero/ge"]
-has-greatest = "1"
-
-["endorelation/rat-nonneg/le"]
-has-least = "0"
-
-["endorelation/rat-nonneg/ge"]
-has-greatest = "0"
-
-["endorelation/real-nonneg/le"]
-has-least = "0"
-
-["endorelation/real-nonneg/ge"]
-has-greatest = "0"
-
-["endorelation/interval-01/le"]
-has-least = "0"
-has-greatest = "1"
-
-["endorelation/interval-01/ge"]
-has-least = "1"
-has-greatest = "0"
-
-["endorelation/interval-11/le"]
-has-least = "−1"
-has-greatest = "1"
-
-["endorelation/interval-11/ge"]
-has-least = "1"
-has-greatest = "−1"
-
 ["endorelation/fp/le"]
-has-least = "0"
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
 has-greatest = "p − 1"
 
 ["endorelation/fp/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
 has-least = "p − 1"
-has-greatest = "0"
 
 ["endorelation/zmod/le"]
-has-least = "0"
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
 has-greatest = "n − 1"
 
 ["endorelation/zmod/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
 has-least = "n − 1"
-has-greatest = "0"
 
 ["endorelation/fp/dvd"]
 has-least = "1"
 has-greatest = "0"
 
 ["endorelation/zmod/dvd"]
-has-least = "1"
-has-greatest = "0"
-
-["endorelation/nat/dvd"]
 has-least = "1"
 has-greatest = "0"
 
@@ -813,16 +690,6 @@ has-greatest = "0"
 has-least = "1"
 has-greatest = "0"
 
-["binary/int/gcd"]
-absorbant = "1"
-left-absorbant = "1"
-right-absorbant = "1"
-
-["binary/int/lcm"]
-absorbant = "0"
-left-absorbant = "0"
-right-absorbant = "0"
-
 ["binary/kleene/and"]
 uniquely-regular = "a"
 
@@ -839,6 +706,11 @@ uniquely-regular = "a"
 uniquely-regular = "a"
 left-divisible = "a · b"
 right-divisible = "a · b"
+weakly-inversible = "a"
+regular = "a"
+inversible = "a"
+left-inversible = "a"
+right-inversible = "a"
 
 ["binary/m3/meet"]
 uniquely-regular = "a"
@@ -866,11 +738,16 @@ uniquely-regular = "a"
 
 ["binary/trit/iff-luk"]
 uniquely-regular = "a"
+inversible = "a"
+left-inversible = "a"
+right-inversible = "a"
+weakly-inversible = "a"
 
 ["binary/trit/third"]
 uniquely-regular = "a"
 left-divisible = "a ⋆ b"
 right-divisible = "a ⋆ b"
+regular = "a"
 
 ["binary/bool/left"]
 left-divisible = "b"
@@ -907,12 +784,15 @@ uniquely-regular = "a⁻¹, or 0 for 0"
 
 ["binary/quaternion/left-div"]
 left-unital = "1"
+right-absorbant = "0"
 
 ["binary/octonion/left-div"]
 left-unital = "1"
+right-absorbant = "0"
 
 ["binary/sedenion/left-div"]
 left-unital = "1"
+right-absorbant = "0"
 
 ["binary/fp/lcm"]
 unital = "1"
@@ -927,6 +807,42 @@ right-unital = "1"
 ["binary/real-positive/mean-geometric"]
 left-divisible = "b² ÷ a"
 right-divisible = "b² ÷ a"
+
+["binary/vector-2/hadamard"]
+unital = "1 in each place"
+left-unital = "1 in each place"
+right-unital = "1 in each place"
+uniquely-regular = "1 ÷ a in each place, or 0 where a has 0"
+
+["binary/vector-3/hadamard"]
+unital = "1 in each place"
+left-unital = "1 in each place"
+right-unital = "1 in each place"
+uniquely-regular = "1 ÷ a in each place, or 0 where a has 0"
+
+["binary/vector-4/hadamard"]
+unital = "1 in each place"
+left-unital = "1 in each place"
+right-unital = "1 in each place"
+uniquely-regular = "1 ÷ a in each place, or 0 where a has 0"
+
+["binary/vector-5/hadamard"]
+unital = "1 in each place"
+left-unital = "1 in each place"
+right-unital = "1 in each place"
+uniquely-regular = "1 ÷ a in each place, or 0 where a has 0"
+
+["binary/matrix-2/hadamard"]
+unital = "1 in each place"
+left-unital = "1 in each place"
+right-unital = "1 in each place"
+uniquely-regular = "1 ÷ a in each place, or 0 where a has 0"
+
+["binary/matrix-3/hadamard"]
+unital = "1 in each place"
+left-unital = "1 in each place"
+right-unital = "1 in each place"
+uniquely-regular = "1 ÷ a in each place, or 0 where a has 0"
 
 ["binary/vector/hadamard"]
 unital = "1 in each place"
@@ -957,3 +873,498 @@ unital = "1 in each place"
 left-unital = "1 in each place"
 right-unital = "1 in each place"
 uniquely-regular = "1 ÷ a in each place, or 0 where a has 0"
+
+["binary/powerset/symm-diff"]
+weakly-inversible = "a"
+regular = "a"
+
+["binary/powerset/diff"]
+weakly-inversible = "a"
+left-absorbant = "∅"
+
+["binary/set/diff"]
+weakly-inversible = "a"
+left-absorbant = "∅"
+
+["binary/trit/imp-luk"]
+weakly-inversible = "a"
+right-absorbant = "2"
+
+["binary/interval-11/add"]
+inversible = "−a"
+left-inversible = "−a"
+right-inversible = "−a"
+weakly-inversible = "−a"
+
+["binary/fp/gcd"]
+absorbant = "1"
+left-absorbant = "1"
+right-absorbant = "1"
+
+["binary/zmod/gcd"]
+absorbant = "1"
+left-absorbant = "1"
+right-absorbant = "1"
+
+["binary/interval-01/add"]
+absorbant = "1"
+left-absorbant = "1"
+right-absorbant = "1"
+
+["binary/complex/div"]
+left-absorbant = "0"
+
+["binary/rat/div"]
+left-absorbant = "0"
+
+["binary/real/div"]
+left-absorbant = "0"
+
+["binary/padic-rat/div"]
+left-absorbant = "0"
+
+["binary/octonion/right-div"]
+left-absorbant = "0"
+
+["binary/quaternion/right-div"]
+left-absorbant = "0"
+
+["binary/sedenion/right-div"]
+left-absorbant = "0"
+
+["binary/int/mod"]
+left-absorbant = "0"
+
+["binary/nat/mod"]
+left-absorbant = "0"
+
+["binary/rat/mod"]
+left-absorbant = "0"
+
+["binary/real/mod"]
+left-absorbant = "0"
+
+["binary/fp/mod"]
+left-absorbant = "0"
+
+["binary/int/rem"]
+left-absorbant = "0"
+
+["binary/rat/rem"]
+left-absorbant = "0"
+
+["binary/real/rem"]
+left-absorbant = "0"
+
+["binary/kleene/imp"]
+right-absorbant = "T"
+
+["nary/interval-01/sum"]
+absorbant = "1"
+
+["nary/set/inter"]
+absorbant = "∅"
+
+["nary/interval-11/sum"]
+inversible = "−a"
+
+["endorelation/bool/eq"]
+left-total = "a"
+right-total = "a"
+
+["endorelation/int/eq"]
+left-total = "a"
+right-total = "a"
+
+["endorelation/nat/eq"]
+left-total = "a"
+right-total = "a"
+
+["endorelation/kleene/eq"]
+left-total = "a"
+right-total = "a"
+
+["endorelation/klein/eq"]
+left-total = "a"
+right-total = "a"
+
+["endorelation/m3/eq"]
+left-total = "a"
+right-total = "a"
+
+["endorelation/n5/eq"]
+left-total = "a"
+right-total = "a"
+
+["endorelation/rps/eq"]
+left-total = "a"
+right-total = "a"
+
+["endorelation/rpsls/eq"]
+left-total = "a"
+right-total = "a"
+
+["endorelation/trit/eq"]
+left-total = "a"
+right-total = "a"
+
+["endorelation/bool/ne"]
+left-total = "¬a"
+right-total = "¬a"
+
+["endorelation/rps/beats"]
+left-total = "what a beats"
+right-total = "what beats a"
+
+["pair/bool/or-and"]
+non-zero-inversible = "a"
+complemented = "¬a"
+
+["pair/bool/xor-and"]
+non-zero-inversible = "a"
+complemented = "¬a"
+
+["pair/trit/add-mul"]
+non-zero-inversible = "a"
+
+["pair/octonion/add-mul"]
+non-zero-inversible = "a⁻¹"
+
+["pair/powerset/symm-diff-inter"]
+complemented = "aᶜ"
+
+["pair/trit/or-luk-and-luk"]
+complemented = "2 − a"
+
+["pair/int/add-mul"]
+annihilating = "0"
+
+["pair/nat/add-mul"]
+annihilating = "0"
+
+["unary/kleene/id"]
+surjective = "a"
+
+["unary/klein/id"]
+surjective = "a"
+
+["unary/m3/id"]
+surjective = "a"
+
+["unary/n5/id"]
+surjective = "a"
+
+["unary/trit/id"]
+surjective = "a"
+
+["unary/rat/pos"]
+surjective = "a"
+
+["unary/real/pos"]
+surjective = "a"
+
+["unary/kleene/not"]
+surjective = "¬a"
+
+["unary/trit/not"]
+surjective = "2 − a"
+
+["unary/trit/cycle"]
+surjective = "a − 1, or 2 for 0"
+
+["unary/real/cube"]
+surjective = "³√a"
+
+["unary/real/cbrt"]
+surjective = "a³"
+
+["unary/int/cbrt"]
+surjective = "a³"
+
+["unary/nat/cbrt"]
+surjective = "a³"
+
+["unary/rat/cbrt"]
+surjective = "a³"
+
+["unary/nat/sqrt"]
+surjective = "a²"
+
+["unary/nat/fourth-root"]
+surjective = "a⁴"
+
+["unary/nat/log10"]
+surjective = "10ᵃ"
+
+["unary/real/log10"]
+surjective = "10ᵃ"
+
+["unary/nat/log2"]
+surjective = "2ᵃ"
+
+["unary/real/log2"]
+surjective = "2ᵃ"
+
+["unary/real/ln"]
+surjective = "eᵃ"
+
+["unary/complex/conj"]
+surjective = "ā"
+
+["endorelation/int-nonzero/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/int-nonzero/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/int/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/int/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/interval-01/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/interval-01/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/interval-11-open/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/interval-11-open/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/interval-11/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/interval-11/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/kleene/le"]
+has-joins = "a ∨ b"
+has-meets = "a ∧ b"
+
+["endorelation/nat-nonzero/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/nat-nonzero/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/nat/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/nat/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/rat-nonneg/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/rat-nonneg/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/rat-nonzero/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/rat-nonzero/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/rat-positive/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/rat-positive/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/rat/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/rat/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/real-nonneg/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/real-nonneg/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/real-nonzero/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/real-nonzero/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/real-positive/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/real-positive/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/real/ge"]
+has-joins = "min(a, b)"
+has-meets = "max(a, b)"
+
+["endorelation/real/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["endorelation/trit/le"]
+has-joins = "max(a, b)"
+has-meets = "min(a, b)"
+
+["nary/complex/sum"]
+divisible = "b − a₀ − … − aₙ"
+
+["nary/fp/sum"]
+divisible = "b − a₀ − … − aₙ"
+
+["nary/int/sum"]
+divisible = "b − a₀ − … − aₙ"
+
+["nary/octonion/sum"]
+divisible = "b − a₀ − … − aₙ"
+
+["nary/padic-int/sum"]
+divisible = "b − a₀ − … − aₙ"
+
+["nary/padic-rat/sum"]
+divisible = "b − a₀ − … − aₙ"
+
+["nary/rat/sum"]
+divisible = "b − a₀ − … − aₙ"
+
+["nary/real/sum"]
+divisible = "b − a₀ − … − aₙ"
+
+["nary/sedenion/sum"]
+divisible = "b − a₀ − … − aₙ"
+
+["nary/zmod/sum"]
+divisible = "b − a₀ − … − aₙ"
+
+["nary/bool/xor"]
+inversible = "a"
+divisible = "a₀ ⊻ … ⊻ aₙ ⊻ b"
+
+["nary/bits/xor"]
+divisible = "a₀ ⊻ … ⊻ aₙ ⊻ b"
+
+["nary/zmod/gcd"]
+absorbant = "1"
+
+["nary/fp/gcd"]
+absorbant = "1"
+
+["nary/nat/bit-xor"]
+divisible = "a₀ ⊕ … ⊕ aₙ ⊕ b"
+
+["nary/int/mean"]
+divisible = "(n + 2)b − a₀ − … − aₙ"
+
+["nary/rat/mean"]
+divisible = "(n + 2)b − a₀ − … − aₙ"
+
+["nary/real/mean"]
+divisible = "(n + 2)b − a₀ − … − aₙ"
+
+["nary/complex/mean"]
+divisible = "(n + 2)b − a₀ − … − aₙ"
+
+["nary/real-positive/mean-geometric"]
+divisible = "bⁿ⁺² / (a₀ × … × aₙ)"
+
+["nary/fp/alternating-sum"]
+divisible = "±(b − the others, with their signs)"
+
+["nary/zmod/alternating-sum"]
+divisible = "±(b − the others, with their signs)"
+
+["nary/int/alternating-sum"]
+divisible = "±(b − the others, with their signs)"
+
+["nary/rat/alternating-sum"]
+divisible = "±(b − the others, with their signs)"
+
+["nary/real/alternating-sum"]
+divisible = "±(b − the others, with their signs)"
+
+["nary/complex/alternating-sum"]
+divisible = "±(b − the others, with their signs)"
+
+["nary/octonion/alternating-sum"]
+divisible = "±(b − the others, with their signs)"
+
+["nary/sedenion/alternating-sum"]
+divisible = "±(b − the others, with their signs)"
+
+["nary/padic-int/alternating-sum"]
+divisible = "±(b − the others, with their signs)"
+
+["nary/padic-rat/alternating-sum"]
+divisible = "±(b − the others, with their signs)"
+
+["binary/belnap/and"]
+uniquely-regular = "a"
+
+["binary/belnap/or"]
+uniquely-regular = "a"
+
+["binary/belnap/consensus"]
+uniquely-regular = "a"
+
+["binary/belnap/gullibility"]
+uniquely-regular = "a"
+
+["endorelation/belnap/eq"]
+left-total = "a"
+right-total = "a"
+
+["endorelation/belnap/le"]
+has-joins = "a ∨ b"
+has-meets = "a ∧ b"
+
+["endorelation/belnap/le-known"]
+has-joins = "a ⊕ b"
+has-meets = "a ⊗ b"
+
+["pair/belnap/or-and"]
+complemented = "∼¬a"
+
+["pair/belnap/gullibility-consensus"]
+complemented = "∼¬a"
+
+["unary/belnap/id"]
+surjective = "a"
+
+["unary/belnap/not"]
+surjective = "¬a"
+
+["unary/belnap/conflation"]
+surjective = "∼a"

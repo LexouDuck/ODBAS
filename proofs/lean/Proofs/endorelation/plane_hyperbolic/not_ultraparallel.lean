@@ -1,4 +1,7 @@
+import Odbas.Between
 import Odbas.LineFacts
+import Odbas.LineJoins
+import Odbas.Moves
 
 /-! (ℒ(H²), ∦) -/
 
@@ -79,5 +82,29 @@ theorem has_greatest :
 theorem set_like :
     Endorelation.SetLike (Odbas.Undirected.rel Odbas.Line.NotUltraparallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (Odbas.Undirected.rel Odbas.Line.NotUltraparallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
+  (Lines.undirected Lines.nultra_comm Lines.nultra_reverse).not_locallyFinite Lines.acutes Lines.acutes_apart Lines.acutes_nultra
+
+theorem homogeneous :
+    Endorelation.Homogeneous (Odbas.Undirected.rel Odbas.Line.NotUltraparallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
+  Moves.undirected fun _ _ _ _ h => by rw [Line.NotUltraparallel, Line.Ultraparallel, h, Line.NotUltraparallel, Line.Ultraparallel]
+
+theorem downward_directed :
+    Endorelation.DownwardDirected (Odbas.Undirected.rel Odbas.Line.NotUltraparallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
+  Lines.downwardDirected (Lines.undirected (κ := -1) Lines.nultra_comm Lines.nultra_reverse) (fun a b => (LineJoins.nultra_join a b).imp fun _ h => ⟨Lines.nultra_comm _ _ h.1, Lines.nultra_comm _ _ h.2.1⟩)
+
+theorem upward_directed :
+    Endorelation.UpwardDirected (Odbas.Undirected.rel Odbas.Line.NotUltraparallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
+  LineJoins.upwardDirected (Lines.undirected (κ := -1) Lines.nultra_comm Lines.nultra_reverse) (fun a b => (LineJoins.nultra_join a b).imp fun _ h => ⟨Lines.nultra_comm _ _ h.1, Lines.nultra_comm _ _ h.2.1⟩)
+
+theorem has_joins :
+    Endorelation.HasJoins (Odbas.Undirected.rel Odbas.Line.NotUltraparallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
+  LineJoins.joins (Lines.undirected (κ := -1) Lines.nultra_comm Lines.nultra_reverse) LineJoins.nultra_join
+
+theorem has_meets :
+    Endorelation.HasMeets (Odbas.Undirected.rel Odbas.Line.NotUltraparallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
+  (LineJoins.meets_iff (Lines.undirected (κ := -1) Lines.nultra_comm Lines.nultra_reverse)).mpr (LineJoins.joins (Lines.undirected (κ := -1) Lines.nultra_comm Lines.nultra_reverse) LineJoins.nultra_join)
 
 end endorelation.plane_hyperbolic.not_ultraparallel

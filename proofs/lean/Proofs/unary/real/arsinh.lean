@@ -2,7 +2,14 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
+import Odbas.Bounds
+import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.RealAsymptotes
+import Odbas.Slopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℝ, arsinh) -/
 
@@ -79,5 +86,38 @@ theorem convex : ¬ Unary.Convex Real.arsinh := fun h => by
 
 theorem analytic : Unary.Analytic Real.arsinh :=
   fun _ => (Real.contDiff_arsinh (n := ⊤)).contDiffAt.analyticAt
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.arsinh :=
+  ⟨0, Real.arsinh_zero, fun y h => FixedPoints.sinh_eq (by conv_lhs => rw [← show Real.arsinh y = y from h, Real.sinh_arsinh])⟩
+
+theorem exponential : ¬ Unary.Exponential Real.arsinh :=
+  SumsProducts.not_exponential Real.arsinh_zero 1 (Real.arsinh_pos_iff.mpr one_pos).ne'
+
+theorem bounded : ¬ Unary.Bounded Real.arsinh :=
+  Bounds.of_surjective surjective
+
+theorem isometry : ¬ Unary.Isometry Real.arsinh :=
+  Steepness.not_isometry (Real.sinh 1) 0 (by
+    have := Real.self_lt_sinh_iff.mpr one_pos
+    rw [Real.arsinh_sinh, Real.arsinh_zero, Real.dist_eq, Real.dist_eq, sub_zero, sub_zero, abs_of_pos (show 0 < Real.sinh 1 by linarith)]; norm_num; exact this.ne)
+
+theorem lipschitz : Unary.Lipschitz Real.arsinh :=
+  Slopes.arsinh
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.arsinh :=
+  FarAway.continuous Real.continuous_arsinh
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Real.arsinh :=
+  FarAway.total_h (FarAway.not_horizontal_real
+    (FarAway.flees_up (fun n => Real.sinh (4 * n)) (fun n => 4 * n) FarAway.sinh_up (fun n => Real.arsinh_sinh _) FarAway.four)
+    (FarAway.flees_down (fun n => -Real.sinh (4 * n)) (fun n => -(4 * n)) (fun n => neg_le_neg (FarAway.sinh_up n)) (fun n => by rw [PartialUnary.graph, Real.arsinh_neg, Real.arsinh_sinh]) fun n => by
+      rw [abs_neg, abs_of_nonneg (by positivity : (0 : ℝ) ≤ 4 * n)]; exact FarAway.four n))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Real.arsinh :=
+  FarAway.total_o (FarAway.not_oblique_real
+    (FarAway.slow_up (fun n => Real.sinh (4 * n)) (fun n => 4 * n) FarAway.sinh_up (fun n => Real.arsinh_sinh _) fun n => by
+      rw [abs_of_nonneg (by positivity : (0 : ℝ) ≤ 4 * n)]; exact FarAway.sinh_big n)
+    (FarAway.slow_down (fun n => -Real.sinh (4 * n)) (fun n => -(4 * n)) (fun n => neg_le_neg (FarAway.sinh_up n)) (fun n => by rw [PartialUnary.graph, Real.arsinh_neg, Real.arsinh_sinh]) fun n => by
+      rw [abs_neg, abs_neg, abs_of_nonneg (by positivity : (0 : ℝ) ≤ 4 * n)]; exact (FarAway.sinh_big n).trans (le_abs_self _)))
 
 end unary.real.arsinh

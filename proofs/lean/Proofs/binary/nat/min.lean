@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Symmetries
 
 /-! (ℕ, min) -/
 
@@ -47,5 +50,8 @@ theorem central : ¬ Central Nat.min := fun h => absurd (h 0 1 0) (by decide)
 theorem moufang : Moufang Nat.min := by intros; grind
 
 -- Not proved here, though the rules may settle it: unital, right-unital, inversible, right-inversible, left-absorbant, right-absorbant, right-divisible
+
+theorem rigid : Binary.Rigid Nat.min :=
+  Symmetries.rigid_min
 
 end binary.nat.min

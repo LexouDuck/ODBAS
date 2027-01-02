@@ -1,4 +1,6 @@
+import Odbas.Between
 import Odbas.Relations
+import Odbas.Sizes
 
 /-! (Σ₂*, ≠) -/
 
@@ -146,5 +148,8 @@ theorem subsets_have_least :
 
 theorem set_like : Endorelation.SetLike ((· ≠ ·) : List (Fin 2) → List (Fin 2) → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≠ ·) : List (Fin 2) → List (Fin 2) → Prop) :=
+  Between.ne
 
 end endorelation.string_2.ne

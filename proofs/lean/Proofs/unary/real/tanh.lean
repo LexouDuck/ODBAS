@@ -1,8 +1,15 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
+import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.RealAsymptotes
+import Odbas.Slopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℝ, tanh) -/
 
@@ -68,5 +75,36 @@ theorem convex : ¬ Unary.Convex Real.tanh := fun h => by
 
 theorem analytic : Unary.Analytic Real.tanh :=
   fun _ => (tanh_contDiff (n := ⊤)).contDiffAt.analyticAt
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.tanh :=
+  ⟨0, Real.tanh_zero, fun _ h => FixedPoints.tanh_eq h⟩
+
+theorem exponential : ¬ Unary.Exponential Real.tanh :=
+  SumsProducts.not_exponential Real.tanh_zero 1 Hyperbolic.tanh_pos.ne'
+
+theorem bounded : Unary.Bounded Real.tanh :=
+  ⟨-1, 1, fun a => ⟨(Real.neg_one_lt_tanh a).le, (Real.tanh_lt_one a).le⟩⟩
+
+theorem isometry : ¬ Unary.Isometry Real.tanh :=
+  Steepness.not_isometry 2 0 (by
+    have a := Real.tanh_lt_one 2
+    have b := Real.neg_one_lt_tanh 2
+    rw [Real.tanh_zero, Real.dist_eq, Real.dist_eq, sub_zero]
+    have := abs_lt.mpr ⟨b, a⟩
+    norm_num; intro; linarith)
+
+theorem lipschitz : Unary.Lipschitz Real.tanh :=
+  Slopes.tanh
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.tanh :=
+  FarAway.bounded 0 1 fun a => by
+  rw [Real.dist_eq, sub_zero]; exact (Real.abs_tanh_lt_one a).le
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Real.tanh :=
+  FarAway.total_o (FarAway.bounded_real (1) fun a x e => by
+  rw [← (show Real.tanh a = x from e)]; exact (Real.abs_tanh_lt_one a).le)
+
+theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic Real.tanh :=
+  FarAway.levels_off tanh_strictMono.monotone 1 fun a => (Real.tanh_lt_one a).le
 
 end unary.real.tanh

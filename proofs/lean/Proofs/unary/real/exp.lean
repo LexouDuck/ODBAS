@@ -1,7 +1,12 @@
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.RealAsymptotes
+import Odbas.Slopes
+import Odbas.Steepness
 
 /-! (ℝ, exp) -/
 
@@ -55,5 +60,44 @@ theorem analytic : Odbas.Unary.Analytic Real.exp := fun _ => analyticAt_rexp
 
 theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing Real.exp :=
   fun h => by have := Real.exp_lt_exp.mp (h 0 1 one_pos); linarith
+
+theorem exponential : Unary.Exponential Real.exp :=
+  Real.exp_add
+
+theorem extensive : Unary.Extensive Real.exp :=
+  fun a => by linarith [Real.add_one_le_exp a]
+
+theorem superadditive : ¬ Unary.Superadditive Real.exp :=
+  fun h => by
+  have := h 0 0
+  rw [add_zero, Real.exp_zero] at this; norm_num at this
+
+theorem concave : ¬ Unary.Concave Real.exp :=
+  fun h => by
+  have h := h 0 2 (1 / 2) ⟨by norm_num, by norm_num⟩
+  rw [show (1 / 2 * 0 + (1 - 1 / 2) * 2 : ℝ) = 1 by norm_num, show (2 : ℝ) = 1 + 1 by norm_num, Real.exp_add, Real.exp_zero] at h
+  have := Real.add_one_le_exp 1
+  nlinarith
+
+theorem isometry : ¬ Unary.Isometry Real.exp :=
+  Steepness.not_isometry 2 0 (by
+    have := Real.add_one_lt_exp (show (2 : ℝ) ≠ 0 by norm_num)
+    rw [Real.exp_zero, Real.dist_eq, Real.dist_eq, abs_of_pos (by linarith)]; norm_num; intro; linarith)
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Real.exp :=
+  Slopes.exp
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.exp :=
+  FarAway.continuous Real.continuous_exp
+
+theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic Real.exp :=
+  FarAway.horizontal_left Real.tendsto_exp_atBot
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Real.exp :=
+  FarAway.total_o (FarAway.not_oblique_real
+    (FarAway.fast_up (fun n => 2 * n) (fun n => Real.exp (2 * n)) FarAway.twice (fun n => rfl) FarAway.exp_big)
+    (FarAway.slow_down (fun n => -n) (fun n => Real.exp (-n)) (fun n => le_rfl) (fun n => rfl) fun n => by
+      rw [abs_neg, Nat.abs_cast, Real.abs_exp]
+      exact mul_le_of_le_one_right n.cast_nonneg (Real.exp_le_one_iff.mpr (by linarith [n.cast_nonneg (α := ℝ)]))))
 
 end unary.real.exp

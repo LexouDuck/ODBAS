@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.Radicable
+import Odbas.Towers
 
 /-! (𝕋, +) -/
 
@@ -52,5 +55,14 @@ theorem right_divisible : RightDivisible Odbas.Trit.add := by decide
 
 theorem periodic : Binary.Periodic Odbas.Trit.add :=
   ⟨.«0», by decide, fun a => ⟨2, by cases a <;> rfl⟩⟩
+
+theorem simple : Binary.Simple Odbas.Trit.add :=
+  ⟨by decide, .«0», by decide, ⟨.«1», by decide⟩, fun N ⟨o, m, _, _⟩ => by
+    by_cases h : N .«1»
+    · exact .inr fun a => by cases a; exacts [o, h, m _ _ h h]
+    · exact .inl fun a k => by cases a; exacts [rfl, (h k).elim, (h (m _ _ k k)).elim]⟩
+
+theorem radicable : ¬ Binary.Radicable Odbas.Trit.add :=
+  fun h => absurd (h .«1» 2) (by decide)
 
 end binary.trit.add

@@ -1,4 +1,8 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Distances
+import Odbas.RealSymmetries
+import Odbas.Symmetries
 import Odbas.UnitInterval
 
 /-! ([0;1], dist) -/
@@ -132,5 +136,8 @@ theorem left_divisible : ¬ Binary.LeftDivisible Odbas.UnitInterval.distance :=
 
 theorem right_divisible : ¬ Binary.RightDivisible Odbas.UnitInterval.distance :=
   far.not_rightDivisible half_positive half_double
+
+theorem rigid : Binary.Rigid Odbas.UnitInterval.distance :=
+  Symmetries.unit_distance
 
 end binary.interval_01.distance

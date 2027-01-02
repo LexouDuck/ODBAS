@@ -1,5 +1,11 @@
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.Between
+import Odbas.Complete
+import Odbas.Moves
 import Odbas.PartOrders
+import Odbas.RelationMoves
 
 /-! (ℝ*, ≤) -/
 
@@ -114,5 +120,17 @@ theorem trichotomous : ¬ Endorelation.Trichotomous ((· ≤ ·) : ℝˣ → ℝ
   Relations.Strict.Weak.not_trichotomous le t.toStrict
 
 theorem set_like : Endorelation.SetLike ((· ≤ ·) : ℝˣ → ℝˣ → Prop) := Endorelation.setLike _
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≤ ·) : ℝˣ → ℝˣ → Prop) :=
+  Between.not_units (K := ℝ)
+
+theorem homogeneous : ¬ Endorelation.Homogeneous ((· ≤ ·) : ℝˣ → ℝˣ → Prop) :=
+  Moves.real_nonzero
+
+theorem dedekind_complete : ¬ Endorelation.DedekindComplete ((· ≤ ·) : ℝˣ → ℝˣ → Prop) :=
+  Complete.not_real_nonzero_le
+
+theorem rigid : ¬ Endorelation.Rigid ((· ≤ ·) : ℝˣ → ℝˣ → Prop) :=
+  (RelationMoves.units.weak (W := (· ≤ ·)) fun _ _ => le_iff_lt_or_eq).not_rigid
 
 end endorelation.real_nonzero.le

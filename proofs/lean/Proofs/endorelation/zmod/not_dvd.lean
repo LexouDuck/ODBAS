@@ -2,8 +2,11 @@ import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Tauto
+import Odbas.Between
 import Odbas.Endorelation
+import Odbas.Moves
 import Odbas.NearMisses
+import Odbas.RelationMoves
 
 /-! (ℤ/nℤ, ∤) -/
 
@@ -199,5 +202,25 @@ theorem set_like :
 theorem many_to_many :
     ¬ ∀ (n : ℕ) [NeZero n], Endorelation.ManyToMany (fun a b => ¬ a ∣ b : ZMod n → ZMod n → Prop) :=
   fun h => (h 1).1 (by unfold Endorelation.LeftUnique; decide)
+
+theorem locally_finite :
+    ∀ (n : ℕ) [NeZero n], Endorelation.LocallyFinite (fun a b => ¬ a ∣ b : ZMod n → ZMod n → Prop) :=
+  fun n _ => Between.finite
+
+theorem homogeneous :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Homogeneous (fun a b => ¬ a ∣ b : ZMod n → ZMod n → Prop) :=
+  fun h => Moves.not_of_last (S := ZMod 2) (a := 0) (b := 1) (c := 1) (by simp) (by simp) (h 2)
+
+theorem rigid :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Rigid (fun a b => ¬ a ∣ b : ZMod n → ZMod n → Prop) :=
+  fun h => (RelationMoves.dvd_opposite (A := ZMod 3) (a := 1) (by decide)).compl.not_rigid (h 3)
+
+theorem confluent :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Confluent (fun a b => ¬ a ∣ b : ZMod n → ZMod n → Prop) :=
+  fun h => RelationMoves.stuck (a := (0 : ZMod 3)) (b := 1) (c := 2) (by decide) (by decide) (by decide) (by decide) (by decide) (h 3)
+
+theorem circular :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Circular (fun a b => ¬ a ∣ b : ZMod n → ZMod n → Prop) :=
+  fun h => h 6 2 3 2 (by decide) (by decide) (by decide)
 
 end endorelation.zmod.not_dvd

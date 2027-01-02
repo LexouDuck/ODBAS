@@ -1,4 +1,9 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Radicable
+import Odbas.Symmetries
+import Odbas.Terms
 
 /-! (𝔹, ⌿|) -/
 
@@ -54,5 +59,30 @@ theorem uniquely_regular_not_unique : Binary.NotUnique.UniquelyRegular Odbas.Boo
 
 theorem power_associative : ¬ Binary.PowerAssociative Odbas.Bool.notLeft :=
   fun h => absurd (h true 0 1) (by decide)
+
+theorem functionally_complete : ¬ Binary.FunctionallyComplete Odbas.Bool.notLeft :=
+  Terms.not_complete_unary (fun f => f false ≠ f true) (by decide)
+    (fun f g hf hg => by
+      show Odbas.Bool.notLeft (f false) (g false) ≠ Odbas.Bool.notLeft (f true) (g true)
+      generalize f false = a at *; generalize f true = b at *; generalize g false = c at *; generalize g true = d at *
+      revert a b c d; decide) (f := fun _ => true) (by decide)
+
+theorem left_regular : ¬ Binary.LeftRegular Odbas.Bool.notLeft :=
+  by decide
+
+theorem radicable : Binary.Radicable Odbas.Bool.notLeft :=
+  fun a n => by
+  have all : ∀ n x, Binary.power Odbas.Bool.notLeft x n = if n % 2 = 0 then x else !x := fun n x => by
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      show (!Binary.power Odbas.Bool.notLeft x n) = _
+      rw [ih]; rcases Nat.mod_two_eq_zero_or_one n with h | h <;> simp [h, Nat.add_mod]
+  rcases Nat.mod_two_eq_zero_or_one n with h | h
+  · exact ⟨a, by rw [all, if_pos h]⟩
+  · exact ⟨!a, by rw [all, h]; simp⟩
+
+theorem rigid : ¬ Binary.Rigid Odbas.Bool.notLeft :=
+  by decide
 
 end binary.bool.not_left

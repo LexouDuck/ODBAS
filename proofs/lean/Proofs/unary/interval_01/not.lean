@@ -1,3 +1,5 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.NearMisses
 import Odbas.UnitInterval
 
@@ -42,5 +44,10 @@ theorem injective : Unary.Injective Odbas.UnitInterval.not := fun a b n h => n <
   rw [← inv a, ← inv b, h]
 
 theorem surjective : Unary.Surjective Odbas.UnitInterval.not := fun a => ⟨not a, inv a⟩
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.UnitInterval.not :=
+  ⟨⟨1 / 2, by norm_num⟩, Subtype.ext (by show (1 : ℝ) - 1 / 2 = 1 / 2; norm_num), fun y h => by
+    have h : 1 - y.1 = y.1 := congrArg Subtype.val h
+    exact Subtype.ext (by show y.1 = 1 / 2; linarith)⟩
 
 end unary.interval_01.not

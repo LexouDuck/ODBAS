@@ -1,7 +1,9 @@
 import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Ring.Rat
+import Odbas.Between
 import Odbas.Relations
+import Odbas.Sizes
 
 /-! (ℚ, ≠) -/
 
@@ -121,5 +123,8 @@ theorem subsets_have_least : ¬ Endorelation.SubsetsHaveLeast ((· ≠ ·) : ℚ
   Relations.Ne.not_subsets_have_least
 
 theorem set_like : Endorelation.SetLike ((· ≠ ·) : ℚ → ℚ → Prop) := Endorelation.setLike _
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≠ ·) : ℚ → ℚ → Prop) :=
+  Between.ne
 
 end endorelation.rat.ne

@@ -1,7 +1,10 @@
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Ring.Rat
-import Odbas.Lattices
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Lattices
+import Odbas.Symmetries
 
 /-! (ℚ, ∨) -/
 
@@ -47,5 +50,8 @@ theorem conservative : Binary.Conservative ((· ⊔ ·) : ℚ → ℚ → ℚ) :
 
 theorem central : ¬ Binary.Central ((· ⊔ ·) : ℚ → ℚ → ℚ) :=
   fun h => absurd (h 0 0 1) (by norm_num)
+
+theorem rigid : ¬ Binary.Rigid ((· ⊔ ·) : ℚ → ℚ → ℚ) :=
+  Symmetries.not_rigid_pair (· + 1) (· - 1) (fun a => add_sub_cancel_right a 1) (fun a => sub_add_cancel a 1) (fun a b => (max_add_add_right a b 1).symm) (a := 0) (by norm_num)
 
 end binary.rat.join

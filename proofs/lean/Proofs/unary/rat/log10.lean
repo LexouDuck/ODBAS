@@ -1,5 +1,14 @@
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.Bounds
+import Odbas.FarAway
+import Odbas.RationalAsymptotes
+import Odbas.RationalSlopes
 import Odbas.RealExponentials
+import Odbas.RealOrbits
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℚ, log₁₀) -/
 
@@ -110,5 +119,74 @@ theorem analytic : PartialUnary.Analytic (fun a b => (10 : ℝ) ^ (b : ℝ) = a 
 
 theorem continuous : PartialUnary.Continuous (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
   Exponential.rat_log_continuous (q := 10) (by norm_num) (by norm_num)
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Twice.none has_fixed_point
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Orbits.log_ends_part (Rat.cast : ℚ → ℝ) well_defined Orbits.log_ten_range.1 Orbits.log_ten_range.2
+    fun x y h => by
+      rw [← h]; exact ⟨by positivity, Real.log_rpow (by norm_num) _⟩
+
+theorem exponential : ¬ PartialUnary.Exponential (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  SumsProducts.partial_exponential (a := 1) (b := 1) (x := 0) (y := 0) (by norm_num) (by norm_num) (by norm_num)
+
+theorem logarithmic : PartialUnary.Logarithmic (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  fun a b x y h k => by
+    show (10 : ℝ) ^ ((x + y : ℚ) : ℝ) = ((a * b : ℚ) : ℝ)
+    rw [Rat.cast_add, Real.rpow_add (by norm_num), Rat.cast_mul]; exact congrArg₂ (· * ·) h k
+
+theorem extensive : ¬ PartialUnary.Extensive (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  fun h => absurd (h 1 0 (by norm_num)) (by norm_num)
+
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  fun h => by
+  obtain ⟨v, k, l⟩ := h 100 100 2 2 (by norm_num) (by norm_num)
+  have a : (10 : ℝ) ^ ((2 + 2 : ℚ) : ℝ) ≤ 10 ^ (v : ℝ) := Real.rpow_le_rpow_of_exponent_le (by norm_num) (by exact_mod_cast l)
+  rw [k] at a; norm_num at a
+
+theorem bounded : ¬ PartialUnary.Bounded (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Bounds.not_bounded_part fun n => ⟨10 ^ (⌈n⌉₊ + 1), (⌈n⌉₊ + 1 : ℕ), by push_cast; exact_mod_cast Real.rpow_natCast 10 (⌈n⌉₊ + 1), (Nat.le_ceil n).trans_lt (by push_cast; linarith)⟩
+
+theorem concave : ¬ PartialUnary.Concave (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  fun h => by
+  obtain ⟨v, k, l⟩ := h 10 1 (1 / 2) 1 0 (by norm_num) (by norm_num) ⟨by norm_num, by norm_num⟩
+  -- v would be a whole number, but it is between two of them
+  obtain ⟨m, rfl⟩ := Exponential.whole (by norm_num) (by norm_num) two k
+  have a : ((m : ℚ) : ℝ) < 1 := by
+    by_contra n
+    have := Real.rpow_le_rpow_of_exponent_le (show (1 : ℝ) ≤ 10 by norm_num) (not_lt.mp n)
+    rw [k] at this; norm_num at this
+  have a : (m : ℝ) < 1 := by exact_mod_cast a
+  have a : m < 1 := by exact_mod_cast a
+  have b : (1 / 2 : ℚ) ≤ m := l.trans' (by norm_num)
+  have b : ((0 : ℚ)) < ((m : ℤ) : ℚ) := lt_of_lt_of_le (by norm_num) b
+  have b : (0 : ℤ) < m := by exact_mod_cast b
+  omega
+
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 0) (by norm_num) (b := 10) (y := 1) (by norm_num) (by norm_num [Rat.dist_eq])
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  RationalSlopes.log (q := 10) (by norm_num) (by norm_num)
+
+theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  FarAway.log_falls (q := 10) (by norm_num) (by norm_num)
+
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  FarAway.log_climbs (q := 10) (by norm_num) (by norm_num)
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  FarAway.log_slant (q := 10) (by norm_num) (by norm_num)
 
 end unary.rat.log10

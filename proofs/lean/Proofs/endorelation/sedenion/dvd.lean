@@ -1,4 +1,7 @@
 import Mathlib.Tactic.Tauto
+import Odbas.Between
+import Odbas.RelationMoves
+import Odbas.Sizes
 import Odbas.ZeroDivisors
 
 /-! (𝕊, ∣) -/
@@ -174,5 +177,28 @@ theorem subsets_have_least :
 theorem set_like :
     Endorelation.SetLike (fun a b => ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   Endorelation.setLike _
+
+private instance : Infinite Odbas.Sedenion := .of_injective (fun r : ℝ => r • 1) fun _ _ h => Hypercomplex.real_injective h
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite (fun a b => ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Between.infinite 1 0 (id : Odbas.Sedenion → Odbas.Sedenion) (fun _ _ h => h) fun n =>
+    ⟨⟨n, (one_mul n).symm⟩, ⟨0, (mul_zero n).symm⟩⟩
+
+theorem dedekind_complete :
+    Endorelation.DedekindComplete (fun a b => ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  fun Z _ ⟨u, hu⟩ => by
+    by_cases h : Z 0
+    · -- 0 only divides 0
+      have z (v) (hv : ∀ z, Z z → Divides z v) : v = 0 := zero_divides.mp (hv 0 h)
+      exact ⟨0, z u hu ▸ hu, fun v hv => z v hv ▸ divides_refl 0⟩
+    · -- each other number divides 1, which divides all
+      exact ⟨1, fun z hz => divides_one fun e => h (e ▸ hz), fun v _ => one_divides v⟩
+
+theorem rigid :
+    ¬ Endorelation.Rigid (fun a b => ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  (RelationMoves.times_neg (A := Sedenion) (a := 1) fun h => one_ne_zero (α := Sedenion) (by
+    have e : (2 : ℝ) • (1 : Sedenion) = 0 := by rw [two_smul]; nth_rw 1 [← h]; exact neg_add_cancel _
+    exact (smul_eq_zero.mp e).resolve_left two_ne_zero)).not_rigid
 
 end endorelation.sedenion.dvd

@@ -1,4 +1,9 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.NearMisses
+import Odbas.Radicable
+import Odbas.RealSymmetries
+import Odbas.Symmetries
 import Odbas.UnitInterval
 
 /-! ([0;1], ⊻_P) -/
@@ -144,5 +149,19 @@ theorem left_divisible : ¬ Binary.LeftDivisible Odbas.UnitInterval.probXor :=
 
 theorem right_divisible : ¬ Binary.RightDivisible Odbas.UnitInterval.probXor :=
   Absorbing.not_rightDivisible probXor_monoid half_ne_zero
+
+theorem torsion_free : ¬ Binary.TorsionFree Odbas.UnitInterval.probXor :=
+  fun ⟨e, n, h⟩ => by
+    -- 1 and 1 give 0
+    have n := congrArg Subtype.val (n ⟨0, by norm_num⟩).1
+    change (0 : ℝ) + e.1 - 2 * 0 * e.1 = 0 at n
+    have h := congrArg Subtype.val (h ⟨1, by norm_num⟩ 1 (Subtype.ext (by show (1 : ℝ) + 1 - 2 * 1 * 1 = e.1; linarith)))
+    change (1 : ℝ) = e.1 at h; linarith
+
+theorem radicable : ¬ Binary.Radicable Odbas.UnitInterval.probXor :=
+  Radicable.not_probXor
+
+theorem rigid : ¬ Binary.Rigid Odbas.UnitInterval.probXor :=
+  Symmetries.unit_probXor
 
 end binary.interval_01.xor_prob

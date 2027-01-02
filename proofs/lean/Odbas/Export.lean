@@ -25,19 +25,36 @@ partial def dependencies (env : Environment) (name : Name) : Array Name := Id.ru
       else if u != name then found := found.insert u
   return found.toArray
 
+/-- The theorems that a proof refers to by itself, other than those about logic in general. Which ones
+are in its text, and which ones come from `simp` and the like, is for the build script to see. -/
+def theorems (env : Environment) (name : Name) : Array Name := Id.run do
+  let some value := (env.find? name).bind (·.value? (allowOpaque := true)) | return #[]
+  let logic := [`Init.Prelude, `Init.Core, `Init.Classical, `Init.PropLemmas, `Init.SimpLemmas, `Init.Grind, `Init.Omega,
+    `Mathlib.Tactic, `Mathlib.Logic.Basic]
+  let mut found := #[]
+  for c in value.getUsedConstants do
+    let some i := env.getModuleIdxFor? c | continue
+    let module := env.header.moduleNames[i.toNat]!
+    if logic.any (·.isPrefixOf module) || ((privateToUserName? c).getD c).isInternal then continue
+    if env.find? c matches some (.thmInfo _) then found := found.push c
+  return if found.size ≤ 30 then found else #[]
+
+/-- Where `n` is. -/
+def place (n : Name) : MetaM (List (String × Json)) := do
+  let env ← getEnv
+  let range ← findDeclarationRanges? n
+  return [("name", toJson ((privateToUserName? n).getD n).toString),
+    ("module", toJson (((env.getModuleIdxFor? n).map fun i => env.header.moduleNames[i.toNat]!.toString).getD "")),
+    ("line", toJson ((range.map (·.range.pos.line)).getD 0)), ("end_line", toJson ((range.map (·.range.endPos.line)).getD 0))]
+
 def report (name : Name) (verdict : String) (extra : List (String × Json) := []) :
     TermElabM Unit := do
   let env ← getEnv
   let axioms ← collectAxioms name
-  let range ← findDeclarationRanges? name
-  let module := (env.getModuleIdxFor? name).map fun i => env.header.moduleNames[i.toNat]!
-  let j := Json.mkObj <| [
-    ("name", toJson name.toString), ("verdict", toJson verdict),
-    ("module", toJson ((module.map toString).getD "")),
+  let j := Json.mkObj <| (← place name) ++ [("verdict", toJson verdict),
     ("axioms", toJson (axioms.map toString)),
     ("uses", toJson ((dependencies env name).map toString)),
-    ("line", toJson ((range.map (·.range.pos.line)).getD 0)),
-    ("end_line", toJson ((range.map (·.range.endPos.line)).getD 0))] ++ extra
+    ("theorems", toJson (← (theorems env name).mapM fun n => return Json.mkObj (← place n)))] ++ extra
   IO.println s!"ODBAS {j.compress}"
 
 /-- What a near miss leaves aside: 0, for a proof of `Except.Cancellative (· * ·) 0`, n = 2, for
@@ -125,27 +142,70 @@ def tidy (e : Expr) : MetaM Expr := do
   let e ← Meta.transform e (post := step)
   return if e.isAppOfArity ``Subtype.mk 4 then e.appFn!.appArg! else e
 
-/-- The only element that a proof is about, when what it proves starts with `∃`, after the `∀`s. -/
-partial def element (proof : Expr) : MetaM (Option String) := do
-  let rec go (type : Expr) (xs : Array Expr) (fuel : Nat) : MetaM (Option String) := do
+/-- The element that a proof is about, when what it proves starts with `∃`, after the `∀`s. In
+`∃ e, … ∧ ∀ a, ∃ b, a + b = e`, one wants to know `b`: then `skip` is 1. -/
+partial def element (proof : Expr) (skip : Nat) : MetaM (Option String) := do
+  let rec go (type proof : Expr) (skip fuel : Nat) : MetaM (Option String) := do
+    if fuel == 0 then return none
     let type ← whnfR type
-    if type.isForall && fuel > 0 then
-      return ← forallTelescope type fun ys body => go body (xs ++ ys) (fuel - 1)
-    unless type.isAppOf ``Exists do return none
-    let last ← lastStep (mkAppN proof xs) 2000
+    if type.isForall then
+      return ← forallTelescope type fun xs body => go body (mkAppN proof xs) skip (fuel - 1)
+    if type.isAppOfArity ``And 2 then
+      return ← go type.appArg! (← mkAppM ``And.right #[proof]) skip (fuel - 1)
+    unless type.isAppOfArity ``Exists 2 do return none
+    let last ← lastStep proof 2000
     unless last.isAppOfArity ``Exists.intro 4 do return none
-    return some ((← ppExpr (← tidy last.appFn!.appArg!)).pretty 1000)
-  go (← inferType proof) #[] 5
+    let found := last.appFn!.appArg!
+    if skip > 0 then return ← go (type.appArg!.beta #[found]) last.appArg! (skip - 1) (fuel - 1)
+    return some ((← ppExpr (← tidy found)).pretty 1000)
+  go (← inferType proof) proof skip 20
+
+/-- Of `∃ x, P x`, that two such elements are the same: `∀ x y, P x → P y → x = y`. -/
+partial def twice (p q : Expr) (skip : Nat) : MetaM Expr := do
+  let p ← whnfR p
+  let q ← whnfR q
+  if p.isForall && q.isForall then
+    return ← withLocalDecl p.bindingName! p.bindingInfo! p.bindingDomain! fun x => do
+      if ← isDefEq p.bindingDomain! q.bindingDomain! then
+        mkForallFVars #[x] (← twice (p.bindingBody!.instantiate1 x) (q.bindingBody!.instantiate1 x) skip)
+      else withLocalDecl q.bindingName! q.bindingInfo! q.bindingDomain! fun y => do
+        mkForallFVars #[x, y] (← twice (p.bindingBody!.instantiate1 x) (q.bindingBody!.instantiate1 y) skip)
+  let some (S, P) := p.app2? ``Exists | throwError "{p} does not start with ∃"
+  let some (_, Q) := q.app2? ``Exists | throwError "{q} does not start with ∃"
+  withLocalDeclD `x S fun x => withLocalDeclD `y S fun y => do
+    let p := P.beta #[x]
+    let q := Q.beta #[y]
+    if skip == 0 then return ← mkForallFVars #[x, y] (← mkArrow p (← mkArrow q (← mkEq x y)))
+    -- all but the last of `A ∧ B ∧ …`, and the last
+    let rec split (e : Expr) : List Expr × Expr :=
+      match e.and? with
+      | some (a, b) => let (init, last) := split b; (a :: init, last)
+      | none => ([], e)
+    let (known, p) := split p
+    let (known', q) := split q
+    let rest ← twice p q (skip - 1)
+    if known.isEmpty then return ← mkForallFVars #[x, y] rest
+    mkForallFVars #[x, y] (← mkArrow (mkAndN known) (← mkArrow (mkAndN known') rest))
+
+/-- `#odbas_only name : P` tells whether the theorem `name` proves that the element of `P` is the only one. -/
+syntax "#odbas_only " ident num " : " term : command
+elab_rules : command
+  | `(#odbas_only $n:ident $skip:num : $p) => liftTermElabM do
+    let type ← elabType p
+    synthesizeSyntheticMVarsNoPostponing
+    let type ← instantiateMVars type
+    let same ← isDefEq (← inferType (← mkConstWithFreshMVarLevels n.getId)) (← twice type type skip.getNat)
+    report n.getId (if same then "only" else "mismatch")
 
 /-- `#odbas_element "algebra" "property" : P := proof` -/
-syntax "#odbas_element " str str " : " term " := " term : command
+syntax "#odbas_element " str str num " : " term " := " term : command
 elab_rules : command
-  | `(#odbas_element $a:str $p:str : $type := $proof) => liftTermElabM do
+  | `(#odbas_element $a:str $p:str $skip:num : $type := $proof) => liftTermElabM do
     let found ← try
         let type ← elabType type
         let proof ← elabTermEnsuringType proof type
         synthesizeSyntheticMVarsNoPostponing
-        element (← instantiateMVars proof)
+        element (← instantiateMVars proof) skip.getNat
       catch _ => pure none
     let j := Json.mkObj [("algebra", toJson a.getString), ("property", toJson p.getString), ("element", toJson found)]
     IO.println s!"ODBAS {j.compress}"
@@ -345,11 +405,8 @@ elab "#odbas_define " key:str " : " e:term : command => liftTermElabM do
   let mut further : Array Name := #[]
   for n in (← (direct.map (·.name) ++ types).flatMapM (uses ·)) do
     unless direct.any (·.name == n) || further.contains n do further := further.push n
-  let say (n : Name) (fields : Array String) (used : Bool) : MetaM Json := do
-    let range ← findDeclarationRanges? n
-    return Json.mkObj [("name", toJson ((privateToUserName? n).getD n).toString), ("used", toJson used), ("fields", toJson fields),
-      ("module", toJson (((env.getModuleIdxFor? n).map fun i => env.header.moduleNames[i.toNat]!.toString).getD "")),
-      ("line", toJson ((range.map (·.range.pos.line)).getD 0)), ("end_line", toJson ((range.map (·.range.endPos.line)).getD 0))]
+  let say (n : Name) (fields : Array String) (used : Bool) : MetaM Json :=
+    return Json.mkObj ((← place n) ++ [("used", toJson used), ("fields", toJson fields)])
   let found := (← direct.mapM fun d => say d.name d.fields false) ++ (← further.mapM (say · #[] true))
   IO.println s!"ODBAS {(Json.mkObj [("algebra", toJson key.getString), ("definitions", toJson found)]).compress}"
 

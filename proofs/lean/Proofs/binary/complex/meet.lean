@@ -1,6 +1,9 @@
 import Mathlib.Basic.Complex.Basic
-import Odbas.Lattices
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Lattices
+import Odbas.Symmetries
 
 /-! (ℂ, ∧), on ℂ seen as ℝ²: a + bi is (a, b) -/
 
@@ -44,5 +47,8 @@ theorem left_unar : ¬ Binary.LeftUnar ((· ⊓ ·) : ℝ × ℝ → ℝ × ℝ 
 
 theorem conservative : ¬ Binary.Conservative ((· ⊓ ·) : ℝ × ℝ → ℝ × ℝ → ℝ × ℝ) :=
   fun h => by simpa [Prod.ext_iff] using h (0, 1) (1, 0)
+
+theorem rigid : ¬ Binary.Rigid ((· ⊓ ·) : ℝ × ℝ → ℝ × ℝ → ℝ × ℝ) :=
+  Symmetries.not_rigid Prod.swap (fun _ => rfl) (fun _ _ => rfl) (a := (0, 1)) (by simp)
 
 end binary.complex.meet

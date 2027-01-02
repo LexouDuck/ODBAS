@@ -1,8 +1,18 @@
 import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
 import Mathlib.Topology.Instances.Int
+import Odbas.Bounds
+import Odbas.ComplexOrbits
 import Odbas.Domains
+import Odbas.FarAway
+import Odbas.Jumps
 import Odbas.NearMisses
+import Odbas.Steepness
+import Odbas.SumsProducts
 
 /-! (ℤ, Γ) -/
 
@@ -144,5 +154,85 @@ theorem multiplicative :
 theorem continuous :
     PartialUnary.Continuous (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
   Domains.continuous continuous_of_discreteTopology.continuousOn
+
+theorem has_unique_fixed_point :
+    PartialUnary.HasUniqueFixedPoint (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  ⟨1, by decide, fun y ⟨h, e⟩ => by
+    -- (y − 1)! ≥ y from 4 on
+    obtain ⟨n, rfl⟩ : ∃ n : ℕ, y = n + 1 := ⟨(y - 1).toNat, by omega⟩
+    have e : n.factorial = n + 1 := by rw [add_sub_cancel_right, Int.toNat_natCast] at e; exact_mod_cast e
+    match n with
+    | 0 => rfl
+    | 1 => simp at e
+    | 2 => simp at e
+    | n + 3 =>
+      have a := Nat.factorial_pos (n + 1)
+      have : (n + 3).factorial = (n + 3) * ((n + 2) * (n + 1).factorial) := rfl
+      have : (n + 3) * ((n + 2) * 1) ≤ (n + 3) * ((n + 2) * (n + 1).factorial) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ a)
+      nlinarith⟩
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  Orbits.gamma well_defined (Nat.cast : ℕ → ℤ) Nat.cast_injective fun n h =>
+    ⟨by omega, by rw [show ((n : ℤ) - 1).toNat = n - 1 by omega]⟩
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  SumsProducts.partial_exponential (a := 2) (b := 2) (x := 1) (y := 1) (by decide) (by decide) (by decide)
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined (x := 1) (by decide) (by decide)
+
+theorem extensive :
+    ¬ PartialUnary.Extensive (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  fun h => absurd (h 3 2 (by decide)) (by decide)
+
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  fun h => by
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h 1 1 1 1 (by decide) (by decide)
+  have k : (1 : Int) = v := k
+  omega
+
+theorem bounded :
+    ¬ PartialUnary.Bounded (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  Bounds.not_bounded_part fun n => ⟨n.natAbs + 2, ((n.natAbs + 1).factorial : ℤ), ⟨by omega, by congr 2; omega⟩, by
+    have := Nat.self_le_factorial (n.natAbs + 1)
+    omega⟩
+
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 1) (by decide) (b := 2) (y := 1) (by decide) (by norm_num [Int.dist_eq])
+
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  Steepness.faster_part (fun n => (n + 3 : ℕ) + 1) (fun n => (n + 2 : ℕ) + 1) (fun n => (n + 3).factorial) (fun n => (n + 2).factorial)
+    (fun n => ⟨by omega, by rw [add_sub_cancel_right, Int.toNat_natCast]⟩) (fun n => ⟨by omega, by rw [add_sub_cancel_right, Int.toNat_natCast]⟩) fun n => by
+    have : (n + 2 : ℝ) ≤ (n + 2).factorial := by exact_mod_cast Nat.self_le_factorial (n + 2)
+    have n0 := (Nat.cast_nonneg n : (0 : ℝ) ≤ n)
+    rw [Int.dist_eq, Int.dist_eq, Nat.factorial_succ (n + 2)]; push_cast
+    rw [show (n : ℝ) + 3 + 1 - (n + 2 + 1) = 1 by ring, abs_one, mul_one]
+    refine lt_of_lt_of_le ?_ (le_abs_self _); nlinarith
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  FarAway.discrete
+
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  FarAway.not_horizontal_int
+    (FarAway.flees_on FarAway.int (fun n => (n + 3 : ℕ)) (fun n => ((n + 2).factorial : ℕ)) (FarAway.up fun n => by push_cast; linarith) (fun n => ⟨by positivity, by rw [show ((n + 3 : ℕ) : ℤ) - 1 = (n + 2 : ℕ) by push_cast; ring, Int.toNat_natCast]⟩) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast (Nat.le_add_right n 2).trans (Nat.self_le_factorial _))
+    (FarAway.nothing ((Filter.eventually_lt_atBot 0).mono fun a h x e => by
+      have := e.1
+      omega))
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  FarAway.not_oblique_int
+    (FarAway.fast_on FarAway.int FarAway.int_top (fun n => (n + 3 : ℕ)) (fun n => ((n + 2).factorial : ℕ)) (FarAway.up fun n => by push_cast; linarith) (fun n => ⟨by positivity, by rw [show ((n + 3 : ℕ) : ℤ) - 1 = (n + 2 : ℕ) by push_cast; ring, Int.toNat_natCast]⟩) fun n => by simp only [Int.cast_neg, Int.cast_pow, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat, norm_neg, norm_pow, norm_mul, Real.norm_natCast, Real.norm_ofNat]; exact_mod_cast FarAway.gamma_big n)
+    (FarAway.nothing_slant ((Filter.eventually_lt_atBot 0).mono fun a h x e => by
+      have := e.1
+      omega))
 
 end unary.int.gamma

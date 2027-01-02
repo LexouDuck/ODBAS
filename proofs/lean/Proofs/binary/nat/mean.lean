@@ -1,4 +1,10 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.LeftRegular
 import Odbas.PartialAverages
+import Odbas.Radicable
+import Odbas.Repeats
+import Odbas.Symmetries
 
 /-! (ℕ, mean) -/
 
@@ -172,5 +178,46 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Partial.RightDivisible (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
   halfway.not_rightDivisible (fun a => Int.natCast_nonneg a)
+
+theorem left_involutory :
+    ¬ Partial.LeftInvolutory (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Repeats.not_closed closed
+
+theorem torsion_free : ¬ Partial.TorsionFree (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Repeats.not_unital well_defined unital
+
+theorem diassociative :
+    ¬ Partial.Diassociative (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Repeats.not_left_alternative left_alternative
+
+theorem functionally_complete :
+    ¬ Partial.FunctionallyComplete (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Repeats.not_complete_of (z := 0) (b := 1) (fun _ h => by omega) (by decide)
+
+theorem semisymmetric :
+    ¬ Partial.Semisymmetric (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Partial.not_semisymmetric_of closed
+
+theorem inverse_property :
+    ¬ Partial.InverseProperty (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Partial.not_inverseProperty_of closed
+
+theorem nilpotent : ¬ Partial.Nilpotent (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Partial.not_nilpotent_of closed
+
+theorem solvable : ¬ Partial.Solvable (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Partial.not_solvable_of closed
+
+theorem simple : ¬ Partial.Simple (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Partial.not_simple_of closed
+
+theorem left_regular : ¬ Partial.LeftRegular (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  LeftRegular.not_of well_defined (a := 0) (b := 2) (v := 1) (by norm_num) (by norm_num)
+
+theorem radicable : Partial.Radicable (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Radicable.Parts.of_idempotent idempotent
+
+theorem rigid : Partial.Rigid (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Symmetries.nat_mean
 
 end binary.nat.mean

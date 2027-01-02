@@ -1,5 +1,9 @@
+import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.NumberTheory.PrimeCounting
 import Odbas
+import Odbas.Between
+import Odbas.Complete
+import Odbas.RelationMoves
 
 /-! (ℕ, ∣) -/
 
@@ -20,7 +24,7 @@ theorem anti_coreflexive : ¬ AntiCoreflexive ((· ∣ ·) : Nat → Nat → Pro
   fun h => absurd (h 0 0) (by decide)
 theorem symmetric : ¬ Endorelation.Symmetric ((· ∣ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 1 0) (by decide)
-theorem asymmetric : ¬ Asymmetric ((· ∣ ·) : Nat → Nat → Prop) :=
+theorem asymmetric : ¬ Endorelation.Asymmetric ((· ∣ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 0) (by decide)
 theorem anti_asymmetric : ¬ AntiAsymmetric ((· ∣ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 0) (by decide)
@@ -39,9 +43,9 @@ theorem incomparable : ¬ Incomparable ((· ∣ ·) : Nat → Nat → Prop) :=
 theorem trichotomous : ¬ Trichotomous ((· ∣ ·) : Nat → Nat → Prop) :=
   fun h => absurd (h 0 0) (by decide)
 
-theorem reflexive : Reflexive ((· ∣ ·) : Nat → Nat → Prop) := Nat.dvd_refl
+theorem reflexive : Endorelation.Reflexive ((· ∣ ·) : Nat → Nat → Prop) := Nat.dvd_refl
 
-theorem transitive : Transitive ((· ∣ ·) : Nat → Nat → Prop) := fun _ _ _ => Nat.dvd_trans
+theorem transitive : Endorelation.Transitive ((· ∣ ·) : Nat → Nat → Prop) := fun _ _ _ => Nat.dvd_trans
 
 theorem anti_symmetric : AntiSymmetric ((· ∣ ·) : Nat → Nat → Prop) := fun _ _ => Nat.dvd_antisymm
 
@@ -75,5 +79,23 @@ theorem has_increasing_pair : ¬ HasIncreasingPair ((· ∣ ·) : Nat → Nat �
 theorem set_like : Endorelation.SetLike ((· ∣ ·) : Nat → Nat → Prop) := Endorelation.setLike _
 
 -- Not proved here, though the rules may settle it: left-quasi-reflexive, right-quasi-reflexive, quasi-transitive, well-founded, left-total, right-total, dense, comparable, has-increasing-pair, subsets-have-least
+
+theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ∣ ·) : Nat → Nat → Prop) :=
+  Between.infinite 1 0 id (fun _ _ h => h) fun n => ⟨one_dvd n, dvd_zero n⟩
+
+theorem dedekind_complete : Endorelation.DedekindComplete ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun Z ⟨x, hx⟩ ⟨u, hu⟩ => by
+    obtain ⟨m, a, b⟩ := Complete.dvd (A := ℤ) (fun z => Z z.natAbs) ⟨x, hx⟩ ⟨u, fun z hz => Int.natAbs_dvd_natAbs.mp (hu _ hz)⟩
+    exact ⟨m.natAbs, fun z hz => Int.natCast_dvd.mp (a z hz), fun v hv => Int.natAbs_dvd_natAbs.mpr
+      (b v fun z hz => Int.natAbs_dvd_natAbs.mp (hv _ hz))⟩
+
+theorem rigid : ¬ Endorelation.Rigid ((· ∣ ·) : Nat → Nat → Prop) :=
+  RelationMoves.nat_dvd.not_rigid
+
+theorem has_joins : Endorelation.HasJoins ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun a b => ⟨Nat.lcm a b, Nat.dvd_lcm_left _ _, Nat.dvd_lcm_right _ _, fun _ => Nat.lcm_dvd⟩
+
+theorem has_meets : Endorelation.HasMeets ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun a b => ⟨Nat.gcd a b, Nat.gcd_dvd_left _ _, Nat.gcd_dvd_right _ _, fun _ => Nat.dvd_gcd⟩
 
 end endorelation.nat.dvd

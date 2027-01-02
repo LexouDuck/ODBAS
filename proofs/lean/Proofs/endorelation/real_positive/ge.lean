@@ -1,4 +1,9 @@
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.Between
+import Odbas.Complete
+import Odbas.Moves
 import Odbas.PartOrders
 
 /-! (ℝ⁺*, ≥) -/
@@ -148,5 +153,17 @@ theorem trichotomous :
 
 theorem set_like : Endorelation.SetLike ((· ≥ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop) :=
   Endorelation.setLike _
+
+theorem locally_finite :
+    ¬ Endorelation.LocallyFinite ((· ≥ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop) :=
+  Between.conv (Between.not_part (K := ℝ) (p := fun x => 0 < x) (a := 1/4) (b := 1/2) (by norm_num) fun x _ _ => by linarith)
+
+theorem homogeneous :
+    Endorelation.Homogeneous ((· ≥ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop) :=
+  (Moves.even_positive (K := ℝ)).ge
+
+theorem dedekind_complete :
+    Endorelation.DedekindComplete ((· ≥ ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → Prop) :=
+  Complete.real_ge fun _ _ _ ha _ h _ => ha.trans_le h
 
 end endorelation.real_positive.ge

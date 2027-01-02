@@ -50,6 +50,27 @@ lean_parameters = "(X : Type)"
 lean_imports = ["Mathlib.Data.Set.SymmDiff"]
 wikipedia = "Power set"
 
+[finite-cofinite]
+symbol = "FC(ℕ)"
+name = "Finite and cofinite sets of numbers"
+aliases = ["Finite–cofinite algebra"]
+kind = "set"
+description = "The sets of natural numbers that are finite, such as {2, 5}, and those that have all numbers but finitely many, such as all but 7. Unions, intersections and complements of these are of one of the two sorts again, so that they make a Boolean algebra. But it is not all the subsets of some set: the sets {0}, {2}, {4}… have no least upper bound here, since the even numbers and the odd ones are both infinite."
+cardinality = "ℵ₀"
+cardinality_class = "countable"
+lean_imports = ["Odbas.FiniteCofinite"]
+wikipedia = "Cofiniteness"
+
+[open-sets]
+symbol = "𝒪(ℝ)"
+name = "Open sets of real numbers"
+kind = "set"
+description = "The sets of real numbers that have, around each of their elements, a whole interval: ]0;1[ is one, [0;1] is not, and all numbers but 0 are one. Any union of these is one too. They are what open propositions are like, those that one can be sure of once they are true: a ⇒ b is the largest open set whose elements are in b if they are in a, and ¬a the largest one without an element of a. Here ¬¬a can be larger than a, and a ∪ ¬a is not always everything, so that the laws are those of intuitionistic logic, not those of 𝔹."
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+lean_imports = ["Mathlib.Topology.Sets.Opens", "Mathlib.Topology.Instances.Real.Lemmas"]
+wikipedia = "Heyting algebra"
+
 [partition]
 symbol = "Part(X)"
 name = "Partitions of a set"
@@ -72,35 +93,62 @@ cardinality = "2"
 cardinality_class = "finite"
 wikipedia = "Boolean domain"
 
-[kleene]
-symbol = "K₃"
-name = "Truth values of Kleene"
-aliases = ["Three-valued logic", "Ternary logic"]
+[bits]
+symbol = "𝔹ⁿ"
+name = "Rows of n bits"
+aliases = ["Bit vectors", "Boolean hypercube"]
 kind = "set"
-description = "True (T), false (F) and unknown (U), which is what NULL is in SQL. A result is known when it is the same whatever the unknown value turns out to be: F ∧ U is F, but T ∧ U is U. No formula is always true, not even p ∨ ¬p."
-cardinality = "3"
+description = "All rows of n bits, such as 0110 when n is 4, with 1 for true and 0 for false. The logical operations work on each place apart, as processors do with whole numbers of a fixed size. They are the corners of a cube in n dimensions, and also the subsets of a set with n elements. For n = 1, this is 𝔹, and everything that can be said of 𝔹 by comparing results only still holds for more bits."
+cardinality = "2ⁿ"
 cardinality_class = "finite"
-elements = ["T", "U", "F"]
-lean_elements = "Odbas.Kleene."
-wikipedia = "Three-valued logic"
+parameters = ["n ≥ 1"]
+lean_parameters = "(n : ℕ) [NeZero n]"
+lean_imports = ["Odbas.Bits"]
+wikipedia = "Bit array"
 
 [trit]
 symbol = "𝕋"
 name = "Ternary digits"
 aliases = ["Trits"]
 kind = "set"
-description = "The digits of base 3: 0, 1 and 2. They also serve as truth values: 0 for false, 1 for undecided, 2 for true. Some computers were built to count with them, such as the Setun in 1958."
+description = "The digits of base 3: 0, 1 and 2. They also serve as truth values: 0 for false, 1 for undecided, 2 for true."
 cardinality = "3"
 cardinality_class = "finite"
 elements = ["0", "1", "2"]
 lean_elements = "Odbas.Trit."
 wikipedia = "Ternary numeral system"
 
+[kleene]
+symbol = "K₃"
+name = "Truth values of Kleene"
+aliases = ["Three-valued logic", "Ternary logic"]
+kind = "set"
+description = "True (T), false (F) and unknown (U). A result is known when it is the same whatever the unknown value turns out to be: F ∧ U is F, but T ∧ U is U. No formula is always true, not even p ∨ ¬p."
+cardinality = "3"
+cardinality_class = "finite"
+elements = ["T", "U", "F"]
+lean_elements = "Odbas.Kleene."
+wikipedia = "Three-valued logic"
+
+[belnap]
+symbol = "B₄"
+name = "Truth values of Belnap"
+aliases = ["Four-valued logic", "FOUR"]
+kind = "set"
+description = "What one has been told of something: that it is true (T), that it is false (F), both (B) when two sources disagree, or neither (N) when nobody said anything. Nuel Belnap made it for computers that have to answer from contradictory data: one contradiction does not make everything true. There are two orders on it, from false to true and from nothing known to too much, each of which makes a lattice."
+cardinality = "4"
+cardinality_class = "finite"
+elements = ["T", "B", "N", "F"]
+lean_elements = "Odbas.Belnap."
+wikipedia = "Four-valued logic"
+
 [relation]
 symbol = "R"
 name = "Database relations"
-description = "Tables of data in the sense of relational algebra, the theory behind SQL: sets of rows which have the same columns."
+description = "Tables of data in the sense of relational algebra, the theory behind SQL: sets of rows which have the same columns. There are finitely many rows in each, and the names of the columns and the values come from a countable set, so there are countably many tables."
 kind = "set"
+cardinality = "ℵ₀"
+cardinality_class = "countable"
 lean_imports = ["Odbas.Tables"]
 wikipedia = "Relational algebra"
 
@@ -637,10 +685,73 @@ lean_parameters = "(n : ℕ) [NeZero n]"
 symbol = "Σ_∞*"
 name = "Strings over an infinite alphabet"
 kind = "set"
-description = "The words, each of finite length, that can be written with infinitely many letters. ε is the empty word."
+description = "The words, each of finite length, that can be written with infinitely many letters. ε is the empty word. There are as many words as letters: infinitely many, and only countably many if there are ℵ₀ letters."
+cardinality = "|Σ|"
 wikipedia = "Free monoid"
 parameters = ["infinite Σ"]
 lean_parameters = "(A : Type) [Infinite A]"
+
+[vector-2]
+symbol = "ℝ²"
+name = "Real plane"
+kind = "set"
+description = "Pairs of real numbers: the points, or the arrows, of a plane. The complex numbers are also these pairs, with a multiplication of their own."
+lean_imports = ["Mathlib.Basic.Real.Basic"]
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Cartesian coordinate system"
+
+[vector-3]
+symbol = "ℝ³"
+name = "Real three-dimensional space"
+kind = "set"
+description = "Triples of real numbers: the points, or the arrows, of the space around us."
+lean_imports = ["Mathlib.Basic.Real.Basic"]
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Three-dimensional space"
+
+[vector-4]
+symbol = "ℝ⁴"
+name = "Real four-dimensional space"
+kind = "set"
+description = "Lists of four real numbers. The quaternions are also these lists, with a multiplication of their own. In physics, three of them say where and one says when."
+lean_imports = ["Mathlib.Basic.Real.Basic"]
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Four-dimensional space"
+
+[vector-5]
+symbol = "ℝ⁵"
+name = "Real five-dimensional space"
+kind = "set"
+description = "Lists of five real numbers."
+lean_imports = ["Mathlib.Basic.Real.Basic"]
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Five-dimensional space"
+
+[matrix-2]
+symbol = "ℝ^{2×2}"
+name = "Real 2 × 2 matrices"
+notations = ["M₂(ℝ)"]
+kind = "set"
+description = "Tables of real numbers with two rows and two columns. They describe the linear functions from the plane to itself: rotations, reflections, stretches, projections…"
+lean_imports = ["Mathlib.Basic.Real.Basic", "Mathlib.Data.Matrix.Mul", "Odbas.Matrices"]
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "2 × 2 real matrices"
+
+[matrix-3]
+symbol = "ℝ^{3×3}"
+name = "Real 3 × 3 matrices"
+notations = ["M₃(ℝ)"]
+kind = "set"
+description = "Tables of real numbers with three rows and three columns. They describe the linear functions from the space ℝ³ to itself."
+lean_imports = ["Mathlib.Basic.Real.Basic", "Mathlib.Data.Matrix.Mul", "Odbas.Matrices"]
+cardinality = "2^{ℵ₀}"
+cardinality_class = "continuum"
+wikipedia = "Square matrix"
 
 [vector]
 symbol = "ℝⁿ"

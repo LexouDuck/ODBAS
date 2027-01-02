@@ -1,7 +1,10 @@
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
 import Odbas.Dirichlet
+import Odbas.RealAsymptotes
 
 /-! (ℝ, 𝟏_ℚ) -/
 
@@ -90,5 +93,40 @@ theorem convex : ¬ Unary.Convex Odbas.dirichlet := fun h => by
   norm_num at this
 
 theorem continuous : ¬ Unary.Continuous Odbas.dirichlet := dirichlet_not_continuous
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.dirichlet :=
+  ⟨1, dirichlet_one, fun y h => by
+    by_cases r : ∃ q : ℚ, (q : ℝ) = y
+    · obtain ⟨q, rfl⟩ := r; exact h.symm.trans (dirichlet_rat q)
+    · have h : 0 = y := (dirichlet_irrational fun ⟨q, e⟩ => r ⟨q, e⟩).symm.trans h
+      exact absurd ⟨0, by rw [Rat.cast_zero, h]⟩ r⟩
+
+theorem exponential : ¬ Unary.Exponential Odbas.dirichlet :=
+  fun h => by
+    have := h √2 (-√2)
+    rw [add_neg_cancel, dirichlet_zero, dirichlet_sqrt, zero_mul] at this; norm_num at this
+
+theorem extensive : ¬ Unary.Extensive Odbas.dirichlet :=
+  fun h => by have := h 2; rw [dirichlet_two] at this; norm_num at this
+
+theorem superadditive : ¬ Unary.Superadditive Odbas.dirichlet :=
+  fun h => by
+  have := h 0 0
+  rw [add_zero, dirichlet_zero] at this; norm_num at this
+
+theorem bounded : Unary.Bounded Odbas.dirichlet :=
+  ⟨0, 1, fun a => by unfold dirichlet; split_ifs <;> norm_num⟩
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.dirichlet :=
+  FarAway.bounded 0 1 fun a => by unfold dirichlet; split_ifs <;> simp
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Odbas.dirichlet :=
+  FarAway.total_h (FarAway.periodic_real (p := 1) one_pos (fun a x => by simp only [PartialUnary.graph, FarAway.dirichlet_turn])
+    (dirichlet_zero)
+    (dirichlet_sqrt) (by norm_num))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Odbas.dirichlet :=
+  FarAway.total_o (FarAway.periodic_real_slant (p := 1) one_pos (fun a x => by simp only [PartialUnary.graph, FarAway.dirichlet_turn])
+    (dirichlet_zero))
 
 end unary.real.dirichlet

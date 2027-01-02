@@ -1,6 +1,14 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.Bounds
 import Odbas.NearMisses
+import Odbas.RealAsymptotes
 import Odbas.Reals
+import Odbas.Slopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℝ, ³√…) -/
 
@@ -99,5 +107,39 @@ theorem smooth_except : Unary.Except.Smooth Odbas.Reals.cbrt 0 := fun a h => cbr
 
 theorem analytic_except : Unary.Except.Analytic Odbas.Reals.cbrt 0 :=
   fun a h => (cbrt_contDiffAt h).analyticAt
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.Reals.cbrt :=
+  Twice.two 0 1 (zero) (one) (zero_ne_one)
+
+theorem exponential : ¬ Unary.Exponential Odbas.Reals.cbrt :=
+  SumsProducts.not_exponential zero 1 (one.trans_ne one_ne_zero)
+
+theorem bounded : ¬ Unary.Bounded Odbas.Reals.cbrt :=
+  Bounds.of_surjective surjective
+
+theorem isometry : ¬ Unary.Isometry Odbas.Reals.cbrt :=
+  Steepness.not_isometry 1 8 (by rw [Reals.cbrt_eq (show (1 : ℝ) ^ 3 = 1 by norm_num), Reals.cbrt_eq (show (2 : ℝ) ^ 3 = 8 by norm_num)]; norm_num [Real.dist_eq])
+
+theorem lipschitz : ¬ Unary.Lipschitz Odbas.Reals.cbrt :=
+  Slopes.cbrt
+
+theorem uniformly_continuous : Unary.UniformlyContinuous Odbas.Reals.cbrt :=
+  Slopes.cbrt_uniform
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.Reals.cbrt :=
+  FarAway.continuous Reals.cbrt_continuous
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic Odbas.Reals.cbrt :=
+  FarAway.total_h (FarAway.not_horizontal_real
+    (FarAway.flees_up (fun n => n ^ 3) (fun n => n) (fun n => by exact_mod_cast FarAway.power_up n (k := 3) (by norm_num)) (fun n => Reals.cbrt_eq rfl) fun n => le_rfl)
+    (FarAway.flees_down (fun n => -n ^ 3) (fun n => -n) (fun n => neg_le_neg (by exact_mod_cast FarAway.power_up n (k := 3) (by norm_num))) (fun n => Reals.cbrt_eq (by ring)) fun n => by
+      rw [abs_neg, Nat.abs_cast]))
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Odbas.Reals.cbrt :=
+  FarAway.total_o (FarAway.not_oblique_real
+    (FarAway.slow_up (fun n => n ^ 3) (fun n => n) (fun n => by exact_mod_cast FarAway.power_up n (k := 3) (by norm_num)) (fun n => Reals.cbrt_eq rfl) fun n => by
+      rw [Nat.abs_cast]; exact_mod_cast FarAway.power_big n (k := 3) (by norm_num))
+    (FarAway.slow_down (fun n => -n ^ 3) (fun n => -n) (fun n => neg_le_neg (by exact_mod_cast FarAway.power_up n (k := 3) (by norm_num))) (fun n => Reals.cbrt_eq (by ring)) fun n => by
+      rw [abs_neg, abs_neg, abs_pow, Nat.abs_cast]; exact_mod_cast FarAway.power_big n (k := 3) (by norm_num)))
 
 end unary.real.cbrt

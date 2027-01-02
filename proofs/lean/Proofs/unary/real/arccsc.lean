@@ -8,6 +8,12 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Domains
+import Odbas.RealAsymptotes
+import Odbas.RealOrbits
+import Odbas.Slopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℝ, arccsc) -/
 
@@ -167,5 +173,76 @@ theorem smooth : ¬ PartialUnary.Smooth (fun a b => 1 ≤ |a| ∧ Real.arcsin a�
 theorem analytic :
     ¬ PartialUnary.Analytic (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
   not_analytic (a := 1) (by norm_num) steep
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
+  fixed.elim fun x ⟨h, e⟩ => Twice.two x (-x) ⟨h, e⟩
+    ⟨by rwa [abs_neg], by rw [inv_neg, Real.arcsin_neg, e]⟩ fun k => by
+      rw [show x = 0 by linarith, abs_zero] at h; norm_num at h
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
+  Orbits.arccsc_ends
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential one one fun h => by
+    rw [one_add_one_eq_two] at h; have := well_defined _ _ _ _ rfl h two; nlinarith [Real.pi_gt_three]
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined one (by positivity)
+
+theorem extensive :
+    ¬ PartialUnary.Extensive (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  have := h (-1) (-(Real.pi / 2)) ⟨by norm_num, by rw [inv_neg, inv_one, Real.arcsin_neg_one]⟩
+  linarith [Real.pi_gt_three]
+
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- there is no result for 1 − 1
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h 1 (-1) _ _ ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩
+  norm_num at k
+
+theorem bounded : PartialUnary.Bounded (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
+  ⟨-(Real.pi / 2), Real.pi / 2, fun a x ⟨_, e⟩ => e ▸ ⟨Real.neg_pi_div_two_le_arcsin _, Real.arcsin_le_pi_div_two _⟩⟩
+
+theorem concave : ¬ PartialUnary.Concave (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- there is no result for 0
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h 1 (-1) (1 / 2) _ _ ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩ ⟨by norm_num, by norm_num⟩
+  norm_num at k
+
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (b := -1) (x := Real.pi / 2) (y := -(Real.pi / 2)) ⟨by norm_num, by rw [inv_one, Real.arcsin_one]⟩ ⟨by norm_num, by rw [inv_neg, inv_one, Real.arcsin_neg_one]⟩ (by
+    intro h
+    have h : |Real.pi / 2 - -(Real.pi / 2)| = 2 := h.trans (by norm_num [Real.dist_eq])
+    have := le_abs_self (Real.pi / 2 - -(Real.pi / 2))
+    linarith [Real.pi_gt_three])
+
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
+  Slopes.arccsc
+
+theorem uniformly_continuous :
+    PartialUnary.UniformlyContinuous (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
+  Slopes.arccsc_uniform
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
+  FarAway.bounded_real (Real.pi / 2) fun a x e => by
+  rw [← e.2]; exact abs_le.mpr ⟨Real.neg_pi_div_two_le_arcsin _, Real.arcsin_le_pi_div_two _⟩
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
+  FarAway.bounded_real_v (Real.pi / 2) fun a x e => by
+  rw [← e.2]; exact abs_le.mpr ⟨Real.neg_pi_div_two_le_arcsin _, Real.arcsin_le_pi_div_two _⟩
+
+theorem horizontally_asymptotic :
+    PartialUnary.HorizontallyAsymptotic (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
+  ⟨_, _, Set.mem_insert _ _, FarAway.tends_part ((Filter.eventually_ge_atTop 1).mono fun a h => h.trans (le_abs_self a))
+    ((Real.continuous_arcsin.tendsto 0).comp tendsto_inv_atTop_zero)⟩
 
 end unary.real.arccsc

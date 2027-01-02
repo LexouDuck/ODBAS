@@ -6,6 +6,13 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Odbas.Domains
+import Odbas.FixedPoints
+import Odbas.RealAsymptotes
+import Odbas.RealOrbits
+import Odbas.Slopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℝ, arcsin) -/
 
@@ -144,5 +151,76 @@ theorem smooth :
 theorem analytic :
     ¬ PartialUnary.Analytic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
   not_analytic (a := 1) (by norm_num) steep
+
+theorem has_unique_fixed_point :
+    PartialUnary.HasUniqueFixedPoint (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  ⟨0, by simp, fun y ⟨⟨a, b⟩, h⟩ => FixedPoints.sin_eq (by conv_lhs => rw [← h, Real.sin_arcsin a b])⟩
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  Orbits.arcsin_ends
+
+theorem exponential :
+    ¬ PartialUnary.Exponential (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_exponential (a := 1) (b := 1) ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩ fun h => by have h := h.1; norm_num at h
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined ⟨by norm_num, Real.arcsin_one⟩ (by positivity)
+
+theorem extensive :
+    ¬ PartialUnary.Extensive (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  have := h (-1) _ ⟨by norm_num, Real.arcsin_neg_one⟩
+  linarith [Real.pi_gt_three]
+
+theorem superadditive :
+    ¬ PartialUnary.Superadditive (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  -- 1 + 1 is too much
+  obtain ⟨v, ⟨k, _⟩, _⟩ := h 1 1 _ _ ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩
+  norm_num at k
+
+theorem bounded :
+    PartialUnary.Bounded (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  ⟨-(Real.pi / 2), Real.pi / 2, fun a x ⟨_, e⟩ => e ▸ ⟨Real.neg_pi_div_two_le_arcsin a, Real.arcsin_le_pi_div_two a⟩⟩
+
+theorem concave :
+    ¬ PartialUnary.Concave (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  obtain ⟨v, ⟨_, k⟩, l⟩ := h 0 1 (1 / 2) 0 (Real.pi / 2) ⟨by norm_num, Real.arcsin_zero⟩ ⟨by norm_num, Real.arcsin_one⟩ ⟨by norm_num, by norm_num⟩
+  have e : Real.arcsin (1 / 2) = Real.pi / 6 := by
+    rw [← Real.sin_pi_div_six, Real.arcsin_sin] <;> linarith [Real.pi_pos]
+  rw [show (1 / 2 * 0 + (1 - 1 / 2) * 1 : ℝ) = 1 / 2 by norm_num, e] at k
+  linarith [Real.pi_pos]
+
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (b := -1) (x := Real.pi / 2) (y := -(Real.pi / 2)) ⟨by norm_num, Real.arcsin_one⟩ ⟨by norm_num, Real.arcsin_neg_one⟩ (by
+    intro h
+    have h : |Real.pi / 2 - -(Real.pi / 2)| = 2 := h.trans (by norm_num [Real.dist_eq])
+    have := le_abs_self (Real.pi / 2 - -(Real.pi / 2))
+    linarith [Real.pi_gt_three])
+
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  Slopes.arcsin
+
+theorem uniformly_continuous :
+    PartialUnary.UniformlyContinuous (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  Slopes.arcsin_uniform
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  FarAway.bounded_real_v (Real.pi / 2) fun a x e => by
+  rw [← e.2]; exact abs_le.mpr ⟨Real.neg_pi_div_two_le_arcsin _, Real.arcsin_le_pi_div_two _⟩
+
+theorem horizontally_asymptotic :
+    ¬ PartialUnary.HorizontallyAsymptotic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  FarAway.none_h (-1) 1 fun a x e => e.1
+
+theorem obliquely_asymptotic :
+    ¬ PartialUnary.ObliquelyAsymptotic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  FarAway.none_o (-1) 1 fun a x e => e.1
 
 end unary.real.arcsin

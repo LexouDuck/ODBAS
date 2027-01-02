@@ -1,3 +1,9 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.Radicable
+import Odbas.RealSymmetries
+import Odbas.Repeats
+import Odbas.Symmetries
 import Odbas.UnitInterval
 
 /-! ([0;1], ⊕_Ł) -/
@@ -135,5 +141,24 @@ theorem left_divisible : ¬ Binary.LeftDivisible Odbas.UnitInterval.strongOr :=
 
 theorem right_divisible : ¬ Binary.RightDivisible Odbas.UnitInterval.strongOr :=
   Absorbing.not_rightDivisible strongOr_monoid ne.symm
+
+theorem torsion_free : Binary.TorsionFree Odbas.UnitInterval.strongOr :=
+  by
+  have unit := unital
+  obtain ⟨e, n, _⟩ := unit
+  obtain rfl : e = ⟨0, by norm_num⟩ := Subtype.ext (by
+    have h := congrArg Subtype.val (n ⟨0, by norm_num⟩).1
+    change min ((0 : ℝ) + e.1) 1 = 0 at h
+    rw [zero_add, min_eq_left e.2.2] at h; exact h)
+  exact Repeats.conical n fun a b h => Subtype.ext (by
+    have h : min (a.1 + b.1) 1 = 0 := congrArg Subtype.val h
+    show b.1 = 0
+    rcases min_cases (a.1 + b.1) 1 with k | k <;> linarith [k.1, a.2.1, b.2.1])
+
+theorem radicable : Binary.Radicable Odbas.UnitInterval.strongOr :=
+  Radicable.strongOr
+
+theorem rigid : Binary.Rigid Odbas.UnitInterval.strongOr :=
+  Symmetries.unit_or
 
 end binary.interval_01.or_luk

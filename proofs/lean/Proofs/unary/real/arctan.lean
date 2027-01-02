@@ -1,7 +1,16 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Odbas.Analysis
+import Odbas.FixedPoints
+import Odbas.RealAsymptotes
+import Odbas.Slopes
+import Odbas.Steepness
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℝ, arctan) -/
 
@@ -66,5 +75,35 @@ theorem analytic : Odbas.Unary.Analytic Real.arctan :=
 
 theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing Real.arctan := fun h => by
   have := h 0 1 one_pos; norm_num at this; linarith [Real.pi_pos]
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.arctan :=
+  ⟨0, Real.arctan_zero, fun _ h => FixedPoints.arctan_eq h⟩
+
+theorem exponential : ¬ Unary.Exponential Real.arctan :=
+  SumsProducts.not_exponential Real.arctan_zero 1 (by rw [Real.arctan_one]; positivity)
+
+theorem bounded : Unary.Bounded Real.arctan :=
+  ⟨-(Real.pi / 2), Real.pi / 2, fun a => ⟨(Real.neg_pi_div_two_lt_arctan a).le, (Real.arctan_lt_pi_div_two a).le⟩⟩
+
+theorem isometry : ¬ Unary.Isometry Real.arctan :=
+  Steepness.not_isometry (-4) 4 (by
+    have a := Real.arctan_lt_pi_div_two 4; have b := Real.neg_pi_div_two_lt_arctan 4; have p := Real.pi_lt_four
+    intro h
+    have h : |Real.arctan (-4) - Real.arctan 4| = 8 := h.trans (by norm_num [Real.dist_eq])
+    have := abs_le.mpr (show -Real.pi ≤ Real.arctan (-4) - Real.arctan 4 ∧ Real.arctan (-4) - Real.arctan 4 ≤ Real.pi by rw [Real.arctan_neg]; constructor <;> linarith)
+    linarith)
+
+theorem lipschitz : Unary.Lipschitz Real.arctan :=
+  Slopes.arctan
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.arctan :=
+  FarAway.continuous Real.continuous_arctan
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic Real.arctan :=
+  FarAway.total_o (FarAway.bounded_real (Real.pi) fun a x e => by
+  rw [← (show Real.arctan a = x from e)]; exact abs_le.mpr ⟨by linarith [Real.neg_pi_div_two_lt_arctan a, Real.pi_pos], by linarith [Real.arctan_lt_pi_div_two a, Real.pi_pos]⟩)
+
+theorem horizontally_asymptotic : Unary.HorizontallyAsymptotic Real.arctan :=
+  FarAway.horizontal (Real.tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds)
 
 end unary.real.arctan

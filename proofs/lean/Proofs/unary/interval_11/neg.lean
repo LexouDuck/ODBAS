@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Linarith
 import Odbas.NearMisses
 import Odbas.SymmetricInterval
 
@@ -40,5 +41,10 @@ theorem injective : Unary.Injective Odbas.SymmetricInterval.neg := fun a b n h =
   rw [← inv a, ← inv b, h]
 
 theorem surjective : Unary.Surjective Odbas.SymmetricInterval.neg := fun a => ⟨neg a, inv a⟩
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.SymmetricInterval.neg :=
+  ⟨SymmetricInterval.zero, Subtype.ext neg_zero, fun y h => by
+    have h : -y.1 = y.1 := congrArg Subtype.val h
+    exact Subtype.ext (by show y.1 = 0; linarith)⟩
 
 end unary.interval_11.neg

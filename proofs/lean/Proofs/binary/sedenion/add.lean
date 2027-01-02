@@ -1,4 +1,7 @@
+import Mathlib.Tactic.NormNum
 import Odbas.Octonions
+import Odbas.Radicable
+import Odbas.Torsion
 
 /-! (𝕊, +) -/
 
@@ -63,5 +66,12 @@ theorem central : ¬ Binary.Central ((· + ·) : Sedenion → Sedenion → Seden
 
 theorem moufang : Binary.Moufang ((· + ·) : Sedenion → Sedenion → Sedenion) :=
   fun a b c => by show a + (b + (a + c)) = a + b + a + c; abel
+
+theorem torsion_free :
+    Binary.TorsionFree ((· + ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
+  Torsion.module (G := Odbas.Sedenion)
+
+theorem radicable : Binary.Radicable ((· + ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
+  Radicable.module
 
 end binary.sedenion.add

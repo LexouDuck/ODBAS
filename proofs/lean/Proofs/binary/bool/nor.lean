@@ -1,4 +1,9 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.Radicable
+import Odbas.Symmetries
+import Odbas.Terms
 
 /-! (𝔹, ⊽) -/
 
@@ -51,5 +56,17 @@ theorem moufang : ¬ Moufang Odbas.Bool.nor := by decide
 
 theorem power_associative : ¬ Binary.PowerAssociative Odbas.Bool.nor :=
   fun h => absurd (h true 1 1) (by decide)
+
+theorem functionally_complete : Binary.FunctionallyComplete Odbas.Bool.nor :=
+  Terms.nor
+
+theorem left_regular : ¬ Binary.LeftRegular Odbas.Bool.nor :=
+  by decide
+
+theorem radicable : ¬ Binary.Radicable Odbas.Bool.nor :=
+  fun h => absurd (h true 2) (by decide)
+
+theorem rigid : Binary.Rigid Odbas.Bool.nor :=
+  by decide
 
 end binary.bool.nor

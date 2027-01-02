@@ -1,6 +1,10 @@
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Basic.Complex.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Distances
+import Odbas.Symmetries
+import Odbas.Terms
 
 /-! (ℂ, dist) -/
 
@@ -139,5 +143,12 @@ theorem left_divisible : ¬ Binary.LeftDivisible (fun a b => (‖a - b‖ : ℂ)
 
 theorem right_divisible : ¬ Binary.RightDivisible (fun a b => (‖a - b‖ : ℂ) : ℂ → ℂ → ℂ) :=
   far.not_rightDivisible
+
+theorem functionally_complete : ¬ Binary.FunctionallyComplete (fun a b => (‖a - b‖ : ℂ) : ℂ → ℂ → ℂ) :=
+  Terms.not_complete_of (z := 0) (b := 1) (by simp) one_ne_zero
+
+theorem rigid : ¬ Binary.Rigid (fun a b => (‖a - b‖ : ℂ) : ℂ → ℂ → ℂ) :=
+  Symmetries.not_rigid_pair (2 * ·) (· / 2) (fun a => mul_div_cancel_left₀ a two_ne_zero) (fun a => mul_div_cancel₀ a two_ne_zero)
+  (fun a b => by show 2 * (‖a - b‖ : ℂ) = (‖2 * a - 2 * b‖ : ℂ); rw [← mul_sub, norm_mul]; norm_num) (a := 1) (by norm_num)
 
 end binary.complex.distance

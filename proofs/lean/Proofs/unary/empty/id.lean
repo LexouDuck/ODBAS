@@ -1,4 +1,6 @@
 import Mathlib.Order.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas
 
 /-! (∅, id) -/
@@ -23,5 +25,8 @@ theorem unipotent : Unary.Unipotent (id : Empty → Empty) := nofun
 theorem decreasing : Unary.Decreasing (id : Empty → Empty) := nofun
 
 theorem strictly_decreasing : Unary.StrictlyDecreasing (id : Empty → Empty) := nofun
+
+theorem bounded : ¬ Unary.Bounded (id : Empty → Empty) :=
+  fun ⟨m, _⟩ => m.elim
 
 end unary.empty.id

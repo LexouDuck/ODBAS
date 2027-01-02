@@ -7,8 +7,10 @@ import Mathlib.Data.Rat.Cast.Lemmas
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Averages
 import Odbas.NearMisses
+import Odbas.Symmetries
 
 /-! (ℚ⁺, mean_H) -/
 
@@ -188,5 +190,14 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Binary.RightDivisible (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
   harmonic.zeroed.not_rightDivisible
+
+theorem left_regular : ¬ Binary.LeftRegular (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
+  fun h => by
+  have h := h 1 2
+  norm_num at h
+
+theorem rigid : ¬ Binary.Rigid (fun a b => 2 * a * b / (a + b) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
+  Symmetries.not_rigid_pair (2 * ·) (· / 2) (fun a => mul_div_cancel_left₀ a two_ne_zero) (fun a => mul_div_cancel₀ a two_ne_zero)
+  (fun a b => by field_simp) (a := 1) (by norm_num)
 
 end binary.rat_nonneg.mean_harmonic

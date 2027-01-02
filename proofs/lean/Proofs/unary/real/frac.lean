@@ -1,5 +1,10 @@
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.FarAway
 import Odbas.Functions
+import Odbas.SumsProducts
+import Odbas.Twice
 
 /-! (ℝ, frac) -/
 
@@ -55,5 +60,35 @@ theorem convex : ¬ Odbas.Unary.Convex (fun x : ℝ => Int.fract x) :=
 theorem continuous : ¬ Odbas.Unary.Continuous (fun x : ℝ => Int.fract x) :=
   Odbas.Functions.jump_below (fun x => x) (a := 1) one_pos
     (fun x h g => Int.fract_eq_self.mpr ⟨h.le, g⟩) continuous_id (by norm_num)
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun x : ℝ => Int.fract x) :=
+  Twice.two 0 (1 / 2) (by simp) (Int.fract_eq_self.mpr (by norm_num)) (by norm_num)
+
+theorem exponential : ¬ Unary.Exponential (fun x : ℝ => Int.fract x) :=
+  SumsProducts.not_exponential (by simp) (1 / 2) (by rw [Int.fract_eq_self.mpr (by norm_num)]; norm_num)
+
+theorem extensive : ¬ Unary.Extensive (fun x : ℝ => Int.fract x) :=
+  fun h => by have := h (3 / 2); norm_num at this
+
+theorem bounded : Unary.Bounded (fun x : ℝ => Int.fract x) :=
+  ⟨0, 1, fun a => ⟨Int.fract_nonneg a, (Int.fract_lt_one a).le⟩⟩
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun x : ℝ => Int.fract x) :=
+  FarAway.bounded 0 1 fun a => by
+  rw [dist_zero_right]; rw [Real.norm_eq_abs]; exact abs_le.mpr ⟨by linarith [Int.fract_nonneg a], (Int.fract_lt_one a).le⟩
+
+theorem obliquely_asymptotic : ¬ Unary.ObliquelyAsymptotic (fun x : ℝ => Int.fract x) :=
+  FarAway.total_o (FarAway.not_oblique_real
+    (FarAway.steps_on (by norm_num : (1 : ℝ) ≠ 0) (Filter.tendsto_atTop_add_const_right _ _ Filter.tendsto_id) (fun n => n) (fun n => 0)
+      (FarAway.up fun n => by linarith) (fun n => Int.fract_natCast n) fun n => Int.fract_eq_iff.mpr ⟨by norm_num, by norm_num, n + 1, by push_cast; ring⟩)
+    (FarAway.steps_on (by norm_num : (1 : ℝ) ≠ 0) (Filter.tendsto_atBot_add_const_right _ _ Filter.tendsto_id) (fun n => -n) (fun n => 0)
+      (FarAway.down fun n => by linarith) (fun n => Int.fract_eq_iff.mpr ⟨by norm_num, by norm_num, -n, by push_cast; ring⟩) fun n => Int.fract_eq_iff.mpr ⟨by norm_num, by norm_num, -n + 1, by push_cast; ring⟩))
+
+theorem horizontally_asymptotic : ¬ Unary.HorizontallyAsymptotic (fun x : ℝ => Int.fract x) :=
+  FarAway.total_h (FarAway.not_horizontal_real
+    (FarAway.two_on (x := 0) (y := 1 / 2) (by norm_num) (FarAway.up (u := fun n => (n : ℝ)) fun n => le_rfl) (FarAway.up (u := fun n => (n + 1 / 2 : ℝ)) fun n => by linarith)
+      (fun n => Int.fract_natCast n) fun n => Int.fract_eq_iff.mpr ⟨by norm_num, by norm_num, n, by push_cast; ring⟩)
+    (FarAway.two_on (x := 0) (y := 1 / 2) (by norm_num) (FarAway.down (u := fun n => (-n : ℝ)) fun n => le_rfl) (FarAway.down (u := fun n => (-n - 1 / 2 : ℝ)) fun n => by linarith)
+      (fun n => Int.fract_eq_iff.mpr ⟨by norm_num, by norm_num, -n, by push_cast; ring⟩) fun n => Int.fract_eq_iff.mpr ⟨by norm_num, by norm_num, -n - 1, by push_cast; ring⟩))
 
 end unary.real.frac

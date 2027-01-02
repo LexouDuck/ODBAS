@@ -1,3 +1,5 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
@@ -25,5 +27,11 @@ theorem strictly_decreasing : StrictlyDecreasing Bool.not := by decide
 theorem constant : ¬ Constant Bool.not := by decide
 
 theorem continuous : Unary.Continuous Bool.not := continuous_of_discreteTopology
+
+theorem extensive : ¬ Unary.Extensive Bool.not :=
+  by decide
+
+theorem bounded : Unary.Bounded Bool.not :=
+  by decide
 
 end unary.bool.not

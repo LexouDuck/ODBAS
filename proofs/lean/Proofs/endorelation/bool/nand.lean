@@ -1,4 +1,6 @@
+import Mathlib.Data.Fintype.Pi
 import Odbas
+import Odbas.Listed
 
 /-! (𝔹, ⊼) -/
 
@@ -15,7 +17,7 @@ theorem coreflexive : ¬ Coreflexive (Odbas.rel Odbas.Bool.nand) := by decide
 theorem anti_coreflexive : ¬ AntiCoreflexive (Odbas.rel Odbas.Bool.nand) := by decide
 theorem left_quasi_reflexive : ¬ LeftQuasiReflexive (Odbas.rel Odbas.Bool.nand) := by decide
 theorem right_quasi_reflexive : ¬ RightQuasiReflexive (Odbas.rel Odbas.Bool.nand) := by decide
-theorem symmetric : Symmetric (Odbas.rel Odbas.Bool.nand) := by decide
+theorem symmetric : Endorelation.Symmetric (Odbas.rel Odbas.Bool.nand) := by decide
 theorem asymmetric : ¬ Asymmetric (Odbas.rel Odbas.Bool.nand) := by decide
 theorem anti_symmetric : ¬ AntiSymmetric (Odbas.rel Odbas.Bool.nand) := by decide
 theorem anti_asymmetric : ¬ AntiAsymmetric (Odbas.rel Odbas.Bool.nand) := by decide
@@ -52,5 +54,20 @@ theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair (Odbas.rel Odbas
 theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Bool.nand) := Endorelation.setLike _
 
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair, subsets-have-least
+
+theorem locally_finite : Endorelation.LocallyFinite (Odbas.rel Odbas.Bool.nand) :=
+  fun _ _ => ⟨[false, true], fun x _ _ => by cases x <;> decide⟩
+
+theorem dedekind_complete : Endorelation.DedekindComplete (Odbas.rel Odbas.Bool.nand) :=
+  Listed.dedekind_complete [false, true] (fun x => by cases x <;> decide) (by decide)
+
+theorem rigid : Endorelation.Rigid (Odbas.rel Odbas.Bool.nand) :=
+  by decide
+
+theorem has_joins : Endorelation.HasJoins (Odbas.rel Odbas.Bool.nand) :=
+  by decide
+
+theorem has_meets : Endorelation.HasMeets (Odbas.rel Odbas.Bool.nand) :=
+  by decide
 
 end endorelation.bool.nand

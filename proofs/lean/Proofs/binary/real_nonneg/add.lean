@@ -1,7 +1,12 @@
 import Mathlib.Basic.NNReal.Basic
 import Mathlib.Data.Nat.Cast.Field
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.Part
+import Odbas.Radicable
+import Odbas.Repeats
+import Odbas.Symmetries
 import Proofs.binary.nat.add
 
 /-! (ℝ⁺, +) -/
@@ -77,5 +82,15 @@ theorem conservative : ¬ Binary.Conservative ((· + ·) : NNReal → NNReal →
 
 theorem central : ¬ Binary.Central ((· + ·) : NNReal → NNReal → NNReal) :=
   Part.central part binary.nat.add.central
+
+theorem torsion_free : Binary.TorsionFree ((· + ·) : NNReal → NNReal → NNReal) :=
+  Repeats.conical (e := 0) (fun a => ⟨add_zero a, zero_add a⟩) fun _ _ h => (add_eq_zero.mp h).2
+
+theorem radicable : Binary.Radicable ((· + ·) : NNReal → NNReal → NNReal) :=
+  Radicable.semifield
+
+theorem rigid : ¬ Binary.Rigid ((· + ·) : NNReal → NNReal → NNReal) :=
+  Symmetries.not_rigid_pair (2 * ·) (· / 2) (fun a => mul_div_cancel_left₀ a two_ne_zero) (fun a => mul_div_cancel₀ a two_ne_zero)
+  (fun a b => by ring) (a := 1) (by norm_num)
 
 end binary.real_nonneg.add

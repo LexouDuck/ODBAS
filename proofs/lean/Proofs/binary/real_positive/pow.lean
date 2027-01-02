@@ -1,5 +1,7 @@
+import Mathlib.Tactic.NormNum
 import Odbas.NearMisses
 import Odbas.Powers
+import Odbas.Radicable
 
 /-! (ℝ⁺*, ^) -/
 
@@ -194,5 +196,9 @@ theorem right_divisible :
     ¬ Binary.RightDivisible (fun a b => ⟨a.1 ^ b.1, Real.rpow_pos_of_pos a.2 b.1⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
   fun h => by
   obtain ⟨x, h, _⟩ := h one two; exact ne ((one_left x).symm.trans h)
+
+theorem radicable :
+    ¬ Binary.Radicable (fun a b => ⟨a.1 ^ b.1, Real.rpow_pos_of_pos a.2 b.1⟩ : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
+  Radicable.not_square (a := ⟨1 / 4, by norm_num⟩) fun x h => Radicable.power_self x.2 (congrArg Subtype.val h)
 
 end binary.real_positive.pow
