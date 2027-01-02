@@ -38,4 +38,10 @@ theorem barycentrically_associative :
 theorem totally_symmetric : Nary.TotallySymmetric (fun _ => false : List Bool → Bool) :=
   fun _ _ _ _ _ => rfl
 
+theorem near_unanimity : ¬ Nary.NearUnanimity (fun _ => false : List Bool → Bool) :=
+  fun h => absurd (h true true 2 0 (Nat.le_refl 2)) (by decide)
+
+theorem malcev : ¬ Nary.Malcev (fun _ => false : List Bool → Bool) :=
+  fun h => absurd (h true true).1 (by decide)
+
 end nary.bool.const_false

@@ -44,4 +44,10 @@ theorem anticommutative :
     ¬ Nary.Anticommutative (List.sum : List Odbas.Sedenion → Odbas.Sedenion) :=
   Lists.not_anticommutative folds (a := (1 : Odbas.Sedenion)) (b := 1) four
 
+theorem near_unanimity : ¬ Nary.NearUnanimity (List.sum : List Odbas.Sedenion → Odbas.Sedenion) :=
+  Lists.not_nearUnanimity folds (a := (1 : Sedenion)) (b := 0) (by rw [add_zero]; exact fun h => one_ne_zero (add_eq_left.mp h))
+
+theorem malcev : ¬ Nary.Malcev (List.sum : List Odbas.Sedenion → Odbas.Sedenion) :=
+  Lists.not_malcev folds (a := (1 : Sedenion)) (b := 0) (fun h => Hypercomplex.nsmul_ne 1 (by rw [← h, succ_nsmul, one_nsmul, add_zero]))
+
 end nary.sedenion.sum

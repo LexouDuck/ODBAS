@@ -49,4 +49,11 @@ theorem anticommutative :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Nary.Anticommutative (List.sum : List (Padic p) → Padic p) :=
   fun h => Lists.not_anticommutative folds (a := (1 : Padic 2)) (b := 1) (by norm_num) (h 2)
 
+theorem near_unanimity :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Nary.NearUnanimity (List.sum : List (Padic p) → Padic p) :=
+  fun _ _ => Lists.not_nearUnanimity folds (a := 1) (b := 0) (by rw [add_zero]; exact fun h => one_ne_zero (add_eq_left.mp h))
+
+theorem malcev : ∀ (p : ℕ) [Fact p.Prime], ¬ Nary.Malcev (List.sum : List (Padic p) → Padic p) :=
+  fun _ _ => Lists.not_malcev folds (a := 1) (b := 0) (by rw [add_zero, one_add_one_eq_two]; exact two_ne_zero)
+
 end nary.padic_rat.sum

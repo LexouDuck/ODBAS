@@ -103,4 +103,37 @@ theorem divisible :
     have k : 1 + x.1 = -1 := by simpa using k
     linarith [x.2.1]
 
+theorem cyclic :
+    PartialNary.Cyclic (fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop) :=
+  fun a l v => PartSum.commutative _ _ v (List.perm_append_singleton a l).symm
+
+theorem replication_invariant :
+    ¬ PartialNary.ReplicationInvariant (fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop) :=
+  fun h => by
+  have h := (h [one] 1 (List.cons_ne_nil _ _) one).mpr (by simp)
+  norm_num [one] at h
+
+theorem conservative :
+    ¬ PartialNary.Conservative (fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop) :=
+  fun h => closed fun l n => (h l n).imp fun _ => And.left
+
+theorem near_unanimity :
+    ¬ PartialNary.NearUnanimity (fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop) :=
+  fun h => by
+  have h := h one ⟨0, zero⟩ 2 0 (Nat.le_refl 2)
+  norm_num [one] at h
+
+theorem malcev :
+    ¬ PartialNary.Malcev (fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop) :=
+  fun h => by
+  have h := (h one ⟨0, zero⟩).1
+  norm_num [one] at h
+
+theorem conical :
+    ¬ PartialNary.Conical (fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop) :=
+  fun ⟨e, n, h⟩ => by
+  cases PartSum.only zero n
+  have h := h [one, ⟨-1, le_rfl, by norm_num⟩] (List.cons_ne_nil _ _) (by simp [one]) one (.head _)
+  exact one_ne_zero (congrArg Subtype.val h)
+
 end nary.interval_11.sum

@@ -44,4 +44,11 @@ theorem anticommutative :
     ¬ ∀ (n : ℕ) [NeZero n], Nary.Anticommutative (List.sum : List (ZMod n) → ZMod n) :=
   fun h => Lists.not_anticommutative folds (a := (1 : ZMod 3)) (b := 1) (by decide) (h 3)
 
+theorem near_unanimity :
+    ¬ ∀ (n : ℕ) [NeZero n], Nary.NearUnanimity (List.sum : List (ZMod n) → ZMod n) :=
+  fun h => Lists.not_nearUnanimity folds (a := (1 : ZMod 3)) (b := 0) (by decide) (h 3)
+
+theorem malcev : ¬ ∀ (n : ℕ) [NeZero n], Nary.Malcev (List.sum : List (ZMod n) → ZMod n) :=
+  fun h => Lists.not_malcev folds (a := (1 : ZMod 3)) (b := 0) (by decide) (h 3)
+
 end nary.zmod.sum

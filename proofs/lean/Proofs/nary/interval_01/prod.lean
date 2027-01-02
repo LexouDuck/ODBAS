@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Lists
 
@@ -56,5 +57,19 @@ theorem idempotent :
 theorem anticommutative :
     ¬ Nary.Anticommutative (fun l => l.foldr (fun a b => ⟨a.1 * b.1, ⟨mul_nonneg a.2.1 b.2.1, mul_le_one₀ a.2.2 b.2.1 b.2.2⟩⟩) ⟨1, by norm_num⟩ : List {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1}) :=
   Lists.not_anticommutative folds (a := ⟨0, by norm_num⟩) (b := ⟨0, by norm_num⟩) (fun h => by have := congrArg Subtype.val h; norm_num at this)
+
+theorem near_unanimity :
+    ¬ Nary.NearUnanimity (fun l => l.foldr (fun a b => ⟨a.1 * b.1, ⟨mul_nonneg a.2.1 b.2.1, mul_le_one₀ a.2.2 b.2.1 b.2.2⟩⟩) ⟨1, by norm_num⟩ : List {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1}) :=
+  Lists.not_nearUnanimity folds (a := ⟨1, by norm_num⟩) (b := ⟨0, by norm_num⟩) (fun h => by have := congrArg Subtype.val h; norm_num at this)
+
+theorem malcev :
+    ¬ Nary.Malcev (fun l => l.foldr (fun a b => ⟨a.1 * b.1, ⟨mul_nonneg a.2.1 b.2.1, mul_le_one₀ a.2.2 b.2.1 b.2.2⟩⟩) ⟨1, by norm_num⟩ : List {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1}) :=
+  Lists.not_malcev folds (a := ⟨0, by norm_num⟩) (b := ⟨1, by norm_num⟩) (fun h => by have := congrArg Subtype.val h; norm_num at this)
+
+theorem conical :
+    Nary.Conical (fun l => l.foldr (fun a b => ⟨a.1 * b.1, ⟨mul_nonneg a.2.1 b.2.1, mul_le_one₀ a.2.2 b.2.1 b.2.2⟩⟩) ⟨1, by norm_num⟩ : List {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1}) :=
+  Lists.conical folds fun a b h => by
+  have h : a.1 * b.1 = 1 := congrArg Subtype.val h
+  constructor <;> apply Subtype.ext <;> show _ = (1 : ℝ) <;> nlinarith [a.2.1, a.2.2, b.2.1, b.2.2]
 
 end nary.interval_01.prod

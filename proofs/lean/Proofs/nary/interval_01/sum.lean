@@ -122,4 +122,44 @@ theorem divisible :
     have k : 1 + x.1 = 0 := by simpa using k
     linarith [x.2.1]
 
+theorem cyclic :
+    PartialNary.Cyclic (fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop) :=
+  fun a l v => PartSum.commutative _ _ v (List.perm_append_singleton a l).symm
+
+theorem replication_invariant :
+    ¬ PartialNary.ReplicationInvariant (fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop) :=
+  fun h => by
+  have h := (h [one] 1 (List.cons_ne_nil _ _) one).mpr (by simp)
+  norm_num [one] at h
+
+theorem conservative :
+    ¬ PartialNary.Conservative (fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop) :=
+  fun h => closed fun l n => (h l n).imp fun _ => And.left
+
+theorem near_unanimity :
+    ¬ PartialNary.NearUnanimity (fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop) :=
+  fun h => by
+  have h := h one ⟨0, zero⟩ 2 0 (Nat.le_refl 2)
+  norm_num [one] at h
+
+theorem malcev :
+    ¬ PartialNary.Malcev (fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop) :=
+  fun h => by
+  have h := (h one ⟨0, zero⟩).1
+  norm_num [one] at h
+
+theorem conical :
+    PartialNary.Conical (fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop) :=
+  ⟨⟨0, zero⟩, PartSum.neutral zero, fun l => by
+  induction l with
+  | nil => exact fun h => absurd rfl h
+  | cons a l ih =>
+    intro _ k b hb
+    have k : a.1 + (l.map (·.1)).sum = 0 := by simpa using k
+    have p : ∀ l : List {x : ℝ // 0 ≤ x ∧ x ≤ 1}, 0 ≤ (l.map (·.1)).sum := fun l =>
+      List.sum_nonneg fun x h => by obtain ⟨y, _, rfl⟩ := List.mem_map.mp h; exact y.2.1
+    rcases List.mem_cons.mp hb with rfl | hb
+    · exact Subtype.ext (by show b.1 = 0; linarith [b.2.1, p l])
+    · exact ih (List.ne_nil_of_mem hb) (show (l.map (·.1)).sum = 0 by linarith [a.2.1, p l]) b hb⟩
+
 end nary.interval_01.sum

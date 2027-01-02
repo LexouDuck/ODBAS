@@ -75,4 +75,24 @@ theorem medial : ¬ Nary.Medial Odbas.Sets.disjoint :=
     obtain ⟨b, i, j⟩ := Sets.Disjoint.mem.mp j
     exact nomatch i
 
+theorem cyclic : ¬ Nary.Cyclic Odbas.Sets.disjoint :=
+  fun h => by
+  have k : ZFSet.pair (Odbas.Sets.element 0) ∅ ∈ Odbas.Sets.disjoint [{∅}, ∅] := Sets.Disjoint.mem.mpr ⟨{∅}, rfl, ZFSet.mem_singleton.mpr rfl⟩
+  rw [h {∅} [∅]] at k
+  obtain ⟨a, i, j⟩ := Sets.Disjoint.mem.mp k
+  cases i; exact ZFSet.notMem_empty _ j
+
+theorem replication_invariant : ¬ Nary.ReplicationInvariant Odbas.Sets.disjoint :=
+  fun h => by
+  have k : ZFSet.pair (Odbas.Sets.element 1) ∅ ∈ Odbas.Sets.disjoint (List.replicate 2 [{∅}]).flatten := Sets.Disjoint.mem.mpr ⟨{∅}, rfl, ZFSet.mem_singleton.mpr rfl⟩
+  rw [h [{∅}] 1 (List.cons_ne_nil _ _)] at k
+  obtain ⟨a, i, j⟩ := Sets.Disjoint.mem.mp k
+  cases i
+
+theorem malcev : ¬ Nary.Malcev Odbas.Sets.disjoint :=
+  fun h => Sets.Disjoint.ne_one _ (h ∅ {∅}).1
+
+theorem near_unanimity : ¬ Nary.NearUnanimity Odbas.Sets.disjoint :=
+  fun h => Sets.Disjoint.ne_one _ (h {∅} ∅ 2 0 (Nat.le_refl 2))
+
 end nary.set.disjoint_union

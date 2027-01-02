@@ -43,4 +43,15 @@ theorem absorbant : ¬ PartialNary.Absorbant (fun _ _ => False : List Empty → 
 theorem divisible : PartialNary.Divisible (fun _ _ => False : List Empty → Empty → Prop) :=
   fun _ _ b => nomatch b
 
+theorem conservative : PartialNary.Conservative (fun _ _ => False : List Empty → Empty → Prop) :=
+  fun l h => match l with
+  | [] => absurd rfl h
+  | a :: _ => a.elim
+
+theorem malcev : PartialNary.Malcev (fun _ _ => False : List Empty → Empty → Prop) :=
+  fun a => a.elim
+
+theorem near_unanimity : PartialNary.NearUnanimity (fun _ _ => False : List Empty → Empty → Prop) :=
+  fun a => a.elim
+
 end nary.empty.empty

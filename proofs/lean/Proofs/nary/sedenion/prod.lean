@@ -47,4 +47,20 @@ theorem medial : ¬ Nary.Medial (List.prod : List Odbas.Sedenion → Odbas.Seden
     have h := congrArg (·.1.1.imK) h
     norm_num at h
 
+theorem near_unanimity : ¬ Nary.NearUnanimity (List.prod : List Odbas.Sedenion → Odbas.Sedenion) :=
+  fun h => one_ne_zero (α := Odbas.Sedenion) (by simpa [List.replicate] using (h 1 0 2 0 (Nat.le_refl 2)).symm)
+
+theorem malcev : ¬ Nary.Malcev (List.prod : List Odbas.Sedenion → Odbas.Sedenion) :=
+  fun h => one_ne_zero (α := Odbas.Sedenion) (by simpa using (h 0 1).1.symm)
+
+theorem cyclic : ¬ Nary.Cyclic (List.prod : List Odbas.Sedenion → Odbas.Sedenion) :=
+  fun h => Sedenion.not_commutative fun a b => by simpa using h a [b]
+
+theorem conical : ¬ Nary.Conical (List.prod : List Odbas.Sedenion → Odbas.Sedenion) :=
+  fun ⟨e, n, h⟩ => by
+  obtain rfl : e = 1 := by simpa using (n.1 1).2
+  have h := h [-1, -1] (List.cons_ne_nil _ _) (by simp) (-1) (.head _)
+  have k : (1 + 1) • (1 : Sedenion) = 0 := by rw [succ_nsmul, one_nsmul]; exact eq_neg_iff_add_eq_zero.mp h.symm
+  exact Hypercomplex.nsmul_ne 1 k
+
 end nary.sedenion.prod

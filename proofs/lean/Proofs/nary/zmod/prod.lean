@@ -48,4 +48,14 @@ theorem anticommutative :
     ¬ ∀ (n : ℕ) [NeZero n], Nary.Anticommutative (List.prod : List (ZMod n) → ZMod n) :=
   fun h => Lists.not_anticommutative folds (a := (0 : ZMod 3)) (b := 0) (by decide) (h 3)
 
+theorem near_unanimity :
+    ¬ ∀ (n : ℕ) [NeZero n], Nary.NearUnanimity (List.prod : List (ZMod n) → ZMod n) :=
+  fun h => Lists.not_nearUnanimity folds (a := (1 : ZMod 3)) (b := 0) (by decide) (h 3)
+
+theorem malcev : ¬ ∀ (n : ℕ) [NeZero n], Nary.Malcev (List.prod : List (ZMod n) → ZMod n) :=
+  fun h => Lists.not_malcev folds (a := (0 : ZMod 3)) (b := 1) (by decide) (h 3)
+
+theorem conical : ¬ ∀ (n : ℕ) [NeZero n], Nary.Conical (List.prod : List (ZMod n) → ZMod n) :=
+  fun h => Lists.not_conical folds (a := (2 : ZMod 3)) (b := 2) (by decide) (by decide) (h 3)
+
 end nary.zmod.prod
