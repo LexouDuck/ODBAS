@@ -605,4 +605,84 @@ theorem right_unique_imp_only_left_total {S : Type u} {x : S → S → Prop} (h 
 theorem left_unique_imp_only_right_total {S : Type u} {x : S → S → Prop} (h : LeftUnique x) :
     ∀ a b c, x b a → x c a → b = c := fun a b c p q => h b a c p q
 
+theorem right_unique_imp_confluent : RightUnique R → Confluent R := fun u a b c h k => by
+  have go : ∀ {a b}, Relation.TransGen R a b → ∀ c, Leads R a c → Leads R b c ∨ Leads R c b := fun {a b} h => by
+    induction h using Relation.TransGen.head_induction_on with
+    | single r =>
+        intro c k
+        rcases k with rfl | k
+        · exact .inr (.inr (.single r))
+        · obtain ⟨d, s, t⟩ := Relation.TransGen.head'_iff.mp k
+          cases u _ _ _ r s
+          exact .inl ((Relation.reflTransGen_iff_eq_or_transGen.mp t).imp Eq.symm id)
+    | head r _ ih =>
+        intro c k
+        rcases k with rfl | k
+        · exact .inr (.inr (.head r ‹_›))
+        · obtain ⟨d, s, t⟩ := Relation.TransGen.head'_iff.mp k
+          cases u _ _ _ r s
+          exact ih c ((Relation.reflTransGen_iff_eq_or_transGen.mp t).imp Eq.symm id)
+  rcases h with rfl | h
+  · exact ⟨c, k, .inl rfl⟩
+  · rcases go h c k with l | l
+    · exact ⟨c, l, .inl rfl⟩
+    · exact ⟨b, .inl rfl, l⟩
+theorem complete_imp_confluent : Complete R → Confluent R := fun t a b c _ _ => by
+  by_cases e : b = c
+  · exact ⟨b, .inl rfl, .inl e.symm⟩
+  · rcases t b c e with h | h
+    · exact ⟨c, .inr (.single h), .inl rfl⟩
+    · exact ⟨b, .inl rfl, .inr (.single h)⟩
+theorem asymmetric_and_circular_and_dense_imp_empty : Asymmetric R → Circular R → Endorelation.Dense R → Endorelation.Empty R :=
+  fun s c d a b h => (d a b h).elim fun _ k => s _ _ h (c _ _ _ k.1 k.2)
+theorem asymmetric_and_transitive_and_circular_and_left_total_imp_empty :
+    Asymmetric R → Transitive R → Circular R → LeftTotal R → Endorelation.Empty R := fun s t c l a b h =>
+  (l b).elim fun x k => s _ _ (t _ _ _ h k) (c _ _ _ h k)
+theorem asymmetric_and_transitive_and_circular_and_right_total_imp_empty :
+    Asymmetric R → Transitive R → Circular R → RightTotal R → Endorelation.Empty R := fun s t c l a b h =>
+  (l a).elim fun x k => s _ _ (t _ _ _ k h) (c _ _ _ k h)
+theorem well_founded_and_dense_imp_empty : Endorelation.WellFounded R → Endorelation.Dense R → Endorelation.Empty R := fun w d a b h => by
+  obtain ⟨m, k, n⟩ := w (fun x => R a x) ⟨b, h⟩
+  obtain ⟨x, p, q⟩ := d a m k
+  exact n x p q
+theorem conversely_well_founded_and_dense_imp_empty : ConverselyWellFounded R → Endorelation.Dense R → Endorelation.Empty R := fun w d a b h => by
+  obtain ⟨m, k, n⟩ := w (fun x => R x b) ⟨a, h⟩
+  obtain ⟨x, p, q⟩ := d m b k
+  exact n x q p
+theorem well_founded_and_right_total_imp_empty : Endorelation.WellFounded R → RightTotal R → Endorelation.Empty R := fun w t a _ _ => by
+  obtain ⟨m, _, n⟩ := w (fun _ => True) ⟨a, trivial⟩
+  obtain ⟨x, h⟩ := t m
+  exact n x trivial h
+theorem conversely_well_founded_and_left_total_imp_empty : ConverselyWellFounded R → LeftTotal R → Endorelation.Empty R := fun w t a _ _ => by
+  obtain ⟨m, _, n⟩ := w (fun _ => True) ⟨a, trivial⟩
+  obtain ⟨x, h⟩ := t m
+  exact n x trivial h
+/-- The first element that moves could only go further, and what comes to its place would come from further. -/
+theorem well_founded_and_complete_imp_rigid : Endorelation.WellFounded R → Complete R → Rigid R := fun w t f g ⟨p, q, r⟩ a => by
+  classical
+  by_contra h
+  obtain ⟨m, k, n⟩ := w (fun x => f x ≠ x) ⟨a, h⟩
+  have still (x : S) (l : R x m) : f x = x := Classical.not_not.mp fun e => n x e l
+  rcases t (f m) m k with l | l
+  · exact k (by rw [← p (f m), still _ l, p])
+  · have b : g m ≠ m := fun e => k (by conv_lhs => rw [← e, q])
+    rcases t (g m) m b with l' | l'
+    · exact b (by rw [← q m, p, still _ l'] )
+    · have l'' := (r _ _).mp l'
+      rw [q] at l''
+      obtain ⟨u, v, i⟩ := w (fun x => x = m ∨ x = f m) ⟨m, .inl rfl⟩
+      rcases v with rfl | rfl
+      · exact i _ (.inr rfl) l''
+      · exact i _ (.inl rfl) l
+theorem conversely_well_founded_and_complete_imp_rigid : ConverselyWellFounded R → Complete R → Rigid R := fun w t f g ⟨p, q, r⟩ =>
+  well_founded_and_complete_imp_rigid (fun a b => R b a) w (fun a b n => (t a b n).symm) f g ⟨p, q, fun _ _ => r _ _⟩
+
+/-- When an element is only related to itself, any two of them can be swapped. -/
+theorem identity_and_rigid_imp_complete : Identity R → Rigid R → Complete R := fun i r a b n => by
+  classical
+  refine absurd (r (Equiv.swap a b) (Equiv.swap a b) ⟨Equiv.swap_swap a b |> fun h x => congrFun (congrArg DFunLike.coe h) x,
+    Equiv.swap_swap a b |> fun h x => congrFun (congrArg DFunLike.coe h) x, fun x y => ?_⟩ a) ?_
+  · rw [i x y, i _ _, (Equiv.swap a b).injective.eq_iff]
+  · rw [Equiv.swap_apply_left]; exact n.symm
+
 end rules.endorelation

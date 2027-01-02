@@ -136,6 +136,18 @@ endorelation = [
   "homogeneous & !anti-reflexive => reflexive",
   "homogeneous & rigid => coreflexive",
   "well-order => rigid",
+  "right-unique => confluent",
+  "complete => confluent",
+  "asymmetric & circular & dense => empty",
+  "asymmetric & transitive & circular & left-total => empty",
+  "asymmetric & transitive & circular & right-total => empty",
+  "well-founded & dense => empty",
+  "conversely-well-founded & dense => empty",
+  "well-founded & right-total => empty",
+  "conversely-well-founded & left-total => empty",
+  "well-founded & complete => rigid",
+  "conversely-well-founded & complete => rigid",
+  "identity & rigid => complete",
 ]
 
 unary = [
