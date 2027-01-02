@@ -373,4 +373,8 @@ theorem torsion_free :
     Partial.TorsionFree (fun a b c => a.1 + b.1 = c.1 : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop) :=
   Torsion.interval (by norm_num)
 
+theorem diassociative :
+    ¬ Partial.Diassociative (fun a b c => a.1 + b.1 = c.1 : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop) :=
+  Repeats.not_left_alternative left_alternative
+
 end binary.interval_11.add

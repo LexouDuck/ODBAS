@@ -177,4 +177,7 @@ theorem torsion_free : Partial.TorsionFree (Odbas.Partial.results Odbas.Table.pr
       rwa [row _ m] at m
     · exact nomatch h
 
+theorem diassociative : Partial.Diassociative (Odbas.Partial.results Odbas.Table.product) :=
+  Repeats.associative associative
+
 end binary.relation.cartesian

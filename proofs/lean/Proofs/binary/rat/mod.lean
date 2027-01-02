@@ -219,4 +219,8 @@ theorem torsion_free :
     ¬ Partial.TorsionFree (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
   Repeats.not_unital well_defined unital
 
+theorem diassociative :
+    ¬ Partial.Diassociative (fun a b c => 0 ≤ c ∧ c < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Repeats.not_flexible flexible
+
 end binary.rat.mod

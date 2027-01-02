@@ -1,4 +1,5 @@
 import Odbas
+import Odbas.PairLaws
 
 /-! (RPSLS, vs) -/
 
@@ -50,5 +51,8 @@ theorem uniquely_regular : UniquelyRegular Odbas.Hand5.vs := by decide
 theorem moufang : ¬ Moufang Odbas.Hand5.vs := by decide
 
 -- Not proved here, though the rules may settle it: periodic
+
+theorem diassociative : Binary.Diassociative Odbas.Hand5.vs :=
+  PairLaws.commutative (by decide) (by decide) (by decide)
 
 end binary.rpsls.vs

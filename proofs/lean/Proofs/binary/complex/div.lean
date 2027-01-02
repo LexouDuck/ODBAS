@@ -219,4 +219,7 @@ theorem left_involutory_where_defined :
 theorem torsion_free : ¬ Partial.TorsionFree (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
   Repeats.not_unital well_defined unital
 
+theorem diassociative : ¬ Partial.Diassociative (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
+  Repeats.not_flexible flexible
+
 end binary.complex.div

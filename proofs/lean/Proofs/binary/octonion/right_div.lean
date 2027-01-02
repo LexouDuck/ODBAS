@@ -235,4 +235,8 @@ theorem torsion_free :
     ¬ Partial.TorsionFree (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
   Repeats.not_unital well_defined unital
 
+theorem diassociative :
+    ¬ Partial.Diassociative (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Repeats.not_flexible flexible
+
 end binary.octonion.right_div

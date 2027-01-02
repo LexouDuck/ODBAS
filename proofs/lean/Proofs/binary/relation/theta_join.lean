@@ -221,4 +221,10 @@ theorem torsion_free :
     have := h θ
     exact Classical.not_not.mp fun u => Repeats.not_unital (well_defined θ) u this
 
+theorem diassociative :
+    ¬ ∀ (θ : Odbas.Row → Bool), Partial.Diassociative (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun h => left_alternative fun θ => by
+    have := h θ
+    exact Classical.not_not.mp fun u => Repeats.not_left_alternative u this
+
 end binary.relation.theta_join

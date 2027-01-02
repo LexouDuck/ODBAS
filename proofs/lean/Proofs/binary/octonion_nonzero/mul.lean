@@ -1,3 +1,4 @@
+import Odbas.Artin
 import Odbas.Octonions
 import Odbas.Torsion
 
@@ -238,5 +239,10 @@ theorem torsion_free :
     (Subtype.ext (by show (-1 : Odbas.Octonion) * -1 = 1; rw [neg_mul_neg, one_mul])) fun h => Torsion.minus_ne (R := Odbas.Octonion) (fun h => by
       have h : (2 : ℝ) • (1 : Odbas.Octonion) = 0 := by rw [two_smul]; exact h
       exact (smul_ne_zero two_ne_zero one_ne_zero) h) (congrArg Subtype.val h)
+
+theorem diassociative :
+    Binary.Diassociative (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0}) :=
+  Hypercomplex.artin_part Octonion.leftAlternative Octonion.rightAlternative Octonion.moufang
+    Subtype.val Subtype.val_injective fun _ _ => rfl
 
 end binary.octonion_nonzero.mul

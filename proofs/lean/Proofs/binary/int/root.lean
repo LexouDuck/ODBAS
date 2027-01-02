@@ -273,4 +273,8 @@ theorem torsion_free :
     ¬ Partial.TorsionFree (fun a b c => 0 < b ∧ c ^ b.toNat = a ∧ (0 ≤ c ∨ b % 2 = 1) : Int → Int → Int → Prop) :=
   Repeats.not_unital well_defined unital
 
+theorem diassociative :
+    ¬ Partial.Diassociative (fun a b c => 0 < b ∧ c ^ b.toNat = a ∧ (0 ≤ c ∨ b % 2 = 1) : Int → Int → Int → Prop) :=
+  Repeats.not_flexible flexible
+
 end binary.int.root

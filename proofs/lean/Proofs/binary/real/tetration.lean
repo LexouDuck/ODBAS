@@ -217,4 +217,8 @@ theorem torsion_free :
     ¬ Partial.TorsionFree (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
   Repeats.not_unital well_defined unital
 
+theorem diassociative :
+    ¬ Partial.Diassociative (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c) : ℝ → ℝ → ℝ → Prop) :=
+  Repeats.not_flexible flexible
+
 end binary.real.tetration

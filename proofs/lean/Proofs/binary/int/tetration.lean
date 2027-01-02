@@ -243,4 +243,8 @@ theorem torsion_free :
     ¬ Partial.TorsionFree (Odbas.Tetration.Tetration (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c) : ℤ → ℤ → ℤ → Prop) :=
   Repeats.not_unital well_defined unital
 
+theorem diassociative :
+    ¬ Partial.Diassociative (Odbas.Tetration.Tetration (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c) : ℤ → ℤ → ℤ → Prop) :=
+  Repeats.not_flexible flexible
+
 end binary.int.tetration

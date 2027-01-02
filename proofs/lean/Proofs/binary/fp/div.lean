@@ -255,4 +255,10 @@ theorem torsion_free :
     ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.TorsionFree (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
   fun p _ => Repeats.not_unital (well_defined p) (unital p)
 
+theorem diassociative :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Diassociative (fun a b c => b ≠ 0 ∧ a / b = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => flexible fun p _ => by
+    have := h p
+    exact Classical.not_not.mp fun u => Repeats.not_flexible u this
+
 end binary.fp.div

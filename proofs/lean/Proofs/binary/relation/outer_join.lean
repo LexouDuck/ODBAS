@@ -1,3 +1,4 @@
+import Odbas.PairLaws
 import Odbas.TableFacts
 
 /-! (R, ⟗) -/
@@ -160,5 +161,9 @@ theorem left_divisible :
 theorem right_divisible :
     ¬ Binary.RightDivisible (Odbas.Table.fullJoin : Odbas.Table → Odbas.Table → Odbas.Table) :=
   not_rightDivisible_of_left (fun _ _ => Finset.subset_union_left)
+
+theorem diassociative :
+    Binary.Diassociative (Odbas.Table.fullJoin : Odbas.Table → Odbas.Table → Odbas.Table) :=
+  PairLaws.commutative fullJoin_self fullJoin_comm fullJoin_same
 
 end binary.relation.outer_join

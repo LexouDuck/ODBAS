@@ -1,3 +1,4 @@
+import Odbas.Artin
 import Odbas.Torsion
 import Odbas.UnitOctonions
 
@@ -216,5 +217,10 @@ theorem torsion_free :
     ¬ Binary.TorsionFree ((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOctonion) :=
   Repeats.torsion (e := 1) opposite 1 neutral
     (ext (by show (-1 : Odbas.Octonion) * -1 = 1; rw [neg_mul_neg, one_mul])) opposite_ne
+
+theorem diassociative :
+    Binary.Diassociative ((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOctonion) :=
+  Hypercomplex.artin_part Octonion.leftAlternative Octonion.rightAlternative Octonion.moufang
+    (·.1) (fun _ _ => ext) fun _ _ => rfl
 
 end binary.octonion_unit.mul

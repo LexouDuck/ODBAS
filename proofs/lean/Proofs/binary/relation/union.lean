@@ -160,4 +160,7 @@ theorem left_involutory : ¬ Partial.LeftInvolutory (Odbas.Partial.results Odbas
 theorem torsion_free : ¬ Partial.TorsionFree (Odbas.Partial.results Odbas.Table.union) :=
   Repeats.not_unital well_defined unital
 
+theorem diassociative : Partial.Diassociative (Odbas.Partial.results Odbas.Table.union) :=
+  Repeats.associative associative
+
 end binary.relation.union

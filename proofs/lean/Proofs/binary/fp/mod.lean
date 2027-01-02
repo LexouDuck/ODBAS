@@ -237,4 +237,10 @@ theorem torsion_free :
     have := h p
     exact Classical.not_not.mp fun u => Repeats.not_unital (well_defined p) u this
 
+theorem diassociative :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Diassociative (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => flexible fun p _ => by
+    have := h p
+    exact Classical.not_not.mp fun u => Repeats.not_flexible u this
+
 end binary.fp.mod

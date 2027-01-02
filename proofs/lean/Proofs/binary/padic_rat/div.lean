@@ -253,4 +253,8 @@ theorem torsion_free :
     ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.TorsionFree (fun a b c => b ≠ 0 ∧ a / b = c : Padic p → Padic p → Padic p → Prop) :=
   fun p _ => Repeats.not_unital (well_defined p) (unital p)
 
+theorem diassociative :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.Diassociative (fun a b c => b ≠ 0 ∧ a / b = c : Padic p → Padic p → Padic p → Prop) :=
+  fun p _ => Repeats.not_flexible (flexible p)
+
 end binary.padic_rat.div

@@ -1,4 +1,5 @@
 import Odbas.NearMisses
+import Odbas.PairLaws
 import Odbas.TableFacts
 
 /-! (R, ⋊) -/
@@ -179,5 +180,14 @@ theorem right_divisible :
     obtain ⟨x, hx, _⟩ := h (blank ∅) unit
     have := mem_unit.mpr rfl; rw [← hx] at this; beta_reduce at this
     obtain ⟨_, _, k, _⟩ := mem_semijoin.mp this; exact Finset.notMem_empty _ k
+
+theorem diassociative :
+    Binary.Diassociative (fun a b => Odbas.Table.semijoin b a : Odbas.Table → Odbas.Table → Odbas.Table) :=
+  PairLaws.flip (PairLaws.first_two semijoin_self semijoin_same semijoin_semijoin semijoin_back semijoin_twice fun a b =>
+    Table.ext rfl (Finset.ext fun r => by
+      rw [mem_semijoin, mem_semijoin]
+      refine ⟨And.left, fun h => ⟨h, ?_⟩⟩
+      obtain ⟨m, s, hs, k⟩ := h
+      exact ⟨s, mem_semijoin.mpr ⟨hs, r, m, agree_comm.mp k⟩, k⟩))
 
 end binary.relation.semijoin_right

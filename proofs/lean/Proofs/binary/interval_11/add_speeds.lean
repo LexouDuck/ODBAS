@@ -124,4 +124,7 @@ theorem left_involutory : ¬ Partial.LeftInvolutory Odbas.Speeds.add :=
 theorem torsion_free : Partial.TorsionFree Odbas.Speeds.add :=
   Torsion.interval_speeds
 
+theorem diassociative : Partial.Diassociative Odbas.Speeds.add :=
+  Repeats.associative associative
+
 end binary.interval_11.add_speeds

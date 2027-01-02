@@ -181,4 +181,8 @@ theorem left_involutory :
 theorem torsion_free : ¬ Partial.TorsionFree (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
   Repeats.not_unital well_defined unital
 
+theorem diassociative :
+    ¬ Partial.Diassociative (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Repeats.not_left_alternative left_alternative
+
 end binary.nat.mean
