@@ -1217,3 +1217,16 @@ divisible = "b − a₀ − … − aₙ"
 
 ["nary/zmod/sum"]
 divisible = "b − a₀ − … − aₙ"
+
+["nary/bool/xor"]
+inversible = "a"
+divisible = "a₀ ⊻ … ⊻ aₙ ⊻ b"
+
+["nary/zmod/gcd"]
+absorbant = "1"
+
+["nary/fp/gcd"]
+absorbant = "1"
+
+["nary/nat/bit-xor"]
+divisible = "a₀ ⊕ … ⊕ aₙ ⊕ b"

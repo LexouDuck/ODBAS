@@ -1228,3 +1228,29 @@ symbol = "min"
 name = "Minimum"
 description = "The least element of a list. There is none for an empty list."
 wikipedia = "Maximum and minimum"
+
+[nary.gcd]
+symbol = "gcd"
+name = "Greatest common divisor"
+description = "The greatest number that divides all the numbers of a list. Every number divides 0, so 0 changes nothing, and it is the result for an empty list."
+wikipedia = "Greatest common divisor"
+
+[nary.lcm]
+symbol = "lcm"
+name = "Least common multiple"
+description = "The least number that is a multiple of all the numbers of a list. It is 1 for an empty list."
+wikipedia = "Least common multiple"
+
+[nary.xor]
+symbol = "⊻"
+name = "Parity"
+description = "Exclusive OR of any number of truth values: true when an odd number of them are true. It does not say that exactly one of them is true: with three of them, it is also true when all three are."
+wikipedia = "Parity function"
+aliases = ["n-ary XOR", "Odd parity"]
+
+[nary.bit-xor]
+symbol = "⨁"
+name = "Bitwise parity"
+description = "Exclusive OR of any number of numbers, bit by bit: a bit of the result is 1 when an odd number of them have a 1 there. It is the sum of the piles in the game of Nim."
+wikipedia = "Nim"
+aliases = ["Nim-sum", "n-ary bitwise XOR"]

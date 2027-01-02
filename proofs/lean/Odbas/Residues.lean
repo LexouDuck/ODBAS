@@ -54,6 +54,12 @@ theorem gcd_absorbant : Absorbant (lift Nat.gcd : ZMod n → ZMod n → ZMod n) 
   · exact ⟨1, fun a => by simp [lift, one_val h]⟩
   · obtain rfl : n = 1 := le_antisymm h (NeZero.pos n)
     exact ⟨0, fun a => ⟨Subsingleton.elim _ _, Subsingleton.elim _ _⟩⟩
+/-- It is 0 only for two zeros. -/
+theorem gcd_zero (a b : ZMod n) (h : lift Nat.gcd a b = 0) : a = 0 ∧ b = 0 := by
+  have d := (ZMod.natCast_eq_zero_iff _ _).mp h
+  have g := Nat.eq_zero_of_dvd_of_lt d (gcd_lt _ _ (ZMod.val_lt a) (ZMod.val_lt b))
+  obtain ⟨x, y⟩ := Nat.gcd_eq_zero_iff.mp g
+  exact ⟨(ZMod.val_eq_zero a).mp x, (ZMod.val_eq_zero b).mp y⟩
 theorem lcm_unital : Unital (lift Nat.lcm : ZMod n → ZMod n → ZMod n) := by
   rcases Nat.lt_or_ge 1 n with h | h
   · refine ⟨1, fun a => by simp [lift, one_val h], fun y hy => ?_⟩

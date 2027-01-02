@@ -3779,6 +3779,45 @@ lean = "(Odbas.Reduce.of (min : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ //
 partial = true
 note = "Not defined for an empty list."
 
+["nary/bool/xor"]
+lean = "(List.foldr Bool.xor false)"
+
+["nary/kleene/and"]
+lean = "(List.foldr Odbas.Kleene.and .T)"
+
+["nary/kleene/or"]
+lean = "(List.foldr Odbas.Kleene.or .F)"
+
+["nary/kleene/xor"]
+lean = "(List.foldr Odbas.Kleene.xor .F)"
+
+["nary/nat/gcd"]
+lean = "(List.foldr Nat.gcd 0)"
+
+["nary/nat/lcm"]
+lean = "(List.foldr Nat.lcm 1)"
+
+["nary/nat/bit-xor"]
+lean = "(List.foldr Nat.xor 0)"
+
+["nary/divisors/gcd"]
+lean = "(List.foldr Odbas.Divisors.gcd ⊤ : List (Odbas.Divisors n) → Odbas.Divisors n)"
+
+["nary/divisors/lcm"]
+lean = "(List.foldr Odbas.Divisors.lcm ⊥ : List (Odbas.Divisors n) → Odbas.Divisors n)"
+
+["nary/int/gcd"]
+lean = "(Odbas.IntLists.of (List.foldr Nat.gcd 0))"
+
+["nary/int/lcm"]
+lean = "(Odbas.IntLists.of (List.foldr Nat.lcm 1))"
+
+["nary/zmod/gcd"]
+lean = "(List.foldr (Odbas.Residues.lift Nat.gcd) 0 : List (ZMod n) → ZMod n)"
+
+["nary/fp/gcd"]
+lean = "(List.foldr (Odbas.Residues.lift Nat.gcd) 0 : List (ZMod p) → ZMod p)"
+
 ["nary/empty/empty"]
 lean = "(fun _ _ => False : List Empty → Empty → Prop)"
 partial = true
