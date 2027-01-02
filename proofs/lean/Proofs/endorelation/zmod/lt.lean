@@ -3,6 +3,7 @@ import Odbas.Between
 import Odbas.Moves
 import Odbas.NearMisses
 import Odbas.PartOrders
+import Odbas.RelationMoves
 
 /-! (ℤ/nℤ, <) -/
 
@@ -213,5 +214,9 @@ theorem locally_finite :
 theorem homogeneous :
     ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Homogeneous (fun a b => a.val < b.val : ZMod n → ZMod n → Prop) :=
   fun h => Moves.not_of_last (S := ZMod 2) (a := 0) (b := 1) (c := 1) (by decide) (by decide) (h 2)
+
+theorem conversely_well_founded :
+    ∀ (n : ℕ) [NeZero n], Endorelation.ConverselyWellFounded (fun a b => a.val < b.val : ZMod n → ZMod n → Prop) :=
+  fun n _ => RelationMoves.ends (fun _ _ _ => lt_trans) fun _ => lt_irrefl _
 
 end endorelation.zmod.lt

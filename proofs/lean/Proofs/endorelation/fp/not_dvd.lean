@@ -239,6 +239,13 @@ theorem homogeneous :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Endorelation.Homogeneous (fun a b => ¬ a ∣ b : ZMod p → ZMod p → Prop) :=
   fun h => Moves.not_of_last (S := ZMod 2) (a := 0) (b := 1) (c := 1) (by simp) (by simp) (h 2)
 
+theorem conversely_well_founded :
+    ∀ (p : ℕ) [Fact p.Prime], Endorelation.ConverselyWellFounded (fun a b => ¬ a ∣ b : ZMod p → ZMod p → Prop) :=
+  fun p _ => RelationMoves.one_step (fun a b c h k => by
+    have a0 : a = 0 := by by_contra n; exact h (isUnit_iff_ne_zero.mpr n).dvd
+    have b0 : b = 0 := by by_contra n; exact k (isUnit_iff_ne_zero.mpr n).dvd
+    exact h (by rw [a0, b0]))
+
 theorem rigid :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Endorelation.Rigid (fun a b => ¬ a ∣ b : ZMod p → ZMod p → Prop) :=
   fun h => (RelationMoves.dvd_opposite (A := ZMod 3) (a := 1) (by decide)).compl.not_rigid (@h 3 ⟨Nat.prime_three⟩)

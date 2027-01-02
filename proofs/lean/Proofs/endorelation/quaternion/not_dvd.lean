@@ -231,4 +231,11 @@ theorem confluent :
   RelationMoves.stuck (a := 0) (b := 1) (c := -1) (fun h => one_ne_zero (zero_dvd_iff.mp h)) (fun h => neg_ne_zero.mpr one_ne_zero (zero_dvd_iff.mp h))
     (fun h => by have := congrArg QuaternionAlgebra.re h; norm_num at this) (fun x h => h (one_dvd x)) (fun x h => h (neg_dvd.mpr (one_dvd x)))
 
+theorem conversely_well_founded :
+    Endorelation.ConverselyWellFounded (fun a b => ¬ a ∣ b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  RelationMoves.one_step (fun a b c h k => by
+    have a0 : a = 0 := by by_contra n; exact h (isUnit_iff_ne_zero.mpr n).dvd
+    have b0 : b = 0 := by by_contra n; exact k (isUnit_iff_ne_zero.mpr n).dvd
+    exact h (by rw [a0, b0]))
+
 end endorelation.quaternion.not_dvd

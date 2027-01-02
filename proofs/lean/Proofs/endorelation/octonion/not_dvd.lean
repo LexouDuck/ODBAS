@@ -237,4 +237,8 @@ theorem confluent :
     have e : (2 : ℝ) • (1 : Octonion) = 0 := by rw [two_smul]; nth_rw 1 [h]; exact neg_add_cancel _
     exact (smul_eq_zero.mp e).resolve_left two_ne_zero)) (fun x h => h ⟨x, (one_mul x).symm⟩) (fun x h => h ⟨-x, by simp⟩)
 
+theorem conversely_well_founded :
+    Endorelation.ConverselyWellFounded (fun a b => ¬ ∃ c, b = a * c : Odbas.Octonion → Odbas.Octonion → Prop) :=
+  RelationMoves.one_step fun a b c h k => ((Octonion.divides.not.iff a b).mp h).2 ((Octonion.divides.not.iff b c).mp k).1
+
 end endorelation.octonion.not_dvd

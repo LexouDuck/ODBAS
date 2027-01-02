@@ -222,4 +222,10 @@ theorem confluent : ∀ (X : Type), Endorelation.Confluent ((· ⊂ ·) : Set X 
     · exact .inl e
     · exact .inr (Set.ssubset_univ_iff.mpr n)
 
+theorem conversely_well_founded :
+    ¬ ∀ (X : Type), Endorelation.ConverselyWellFounded ((· ⊂ ·) : Set X → Set X → Prop) :=
+  fun h => by
+    obtain ⟨m, ⟨n, rfl⟩, l⟩ := h ℕ (fun s => ∃ n, s = Set.Iio n) ⟨_, 0, rfl⟩
+    exact l _ ⟨n + 1, rfl⟩ (Set.Iio_ssubset_Iio (Nat.lt_succ_self n))
+
 end endorelation.powerset.ssubset

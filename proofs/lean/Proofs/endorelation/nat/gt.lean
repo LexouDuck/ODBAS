@@ -91,4 +91,9 @@ theorem set_like : Endorelation.SetLike ((· > ·) : Nat → Nat → Prop) := En
 theorem locally_finite : Endorelation.LocallyFinite ((· > ·) : Nat → Nat → Prop) :=
   Between.gt
 
+theorem conversely_well_founded : Endorelation.ConverselyWellFounded ((· > ·) : Nat → Nat → Prop) :=
+  fun Z ⟨x, h⟩ => by
+    obtain ⟨m, k, l⟩ := (wellFounded_lt (α := ℕ)).has_min {a | Z a} ⟨x, h⟩
+    exact ⟨m, k, fun n => l n⟩
+
 end endorelation.nat.gt
