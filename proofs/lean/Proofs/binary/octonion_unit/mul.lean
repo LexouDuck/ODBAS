@@ -1,5 +1,7 @@
 import Odbas.Artin
+import Odbas.InverseLaw
 import Odbas.Torsion
+import Odbas.Towers
 import Odbas.UnitOctonions
 
 /-! (𝕊⁷, ×) -/
@@ -222,5 +224,10 @@ theorem diassociative :
     Binary.Diassociative ((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOctonion) :=
   Hypercomplex.artin_part Octonion.leftAlternative Octonion.rightAlternative Octonion.moufang
     (·.1) (fun _ _ => ext) fun _ _ => rfl
+
+theorem inverse_property :
+    Binary.InverseProperty ((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOctonion) :=
+  ⟨1, neutral, fun a => ⟨inv a, ⟨ext (Hypercomplex.mul_inv a.ne_zero), ext (Hypercomplex.inv_mul a.ne_zero)⟩,
+    fun b => ⟨ext (Octonion.inv_left a.ne_zero b.1), ext (Octonion.inv_right a.ne_zero b.1)⟩⟩⟩
 
 end binary.octonion_unit.mul

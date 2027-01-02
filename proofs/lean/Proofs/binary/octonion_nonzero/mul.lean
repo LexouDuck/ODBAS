@@ -1,4 +1,5 @@
 import Odbas.Artin
+import Odbas.InverseLaw
 import Odbas.Octonions
 import Odbas.Torsion
 
@@ -244,5 +245,10 @@ theorem diassociative :
     Binary.Diassociative (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0}) :=
   Hypercomplex.artin_part Octonion.leftAlternative Octonion.rightAlternative Octonion.moufang
     Subtype.val Subtype.val_injective fun _ _ => rfl
+
+theorem inverse_property :
+    Binary.InverseProperty (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0} → {a : Odbas.Octonion // a ≠ 0}) :=
+  ⟨one, neutral, fun a => ⟨inv a, ⟨Subtype.ext (Hypercomplex.mul_inv a.2), Subtype.ext (Hypercomplex.inv_mul a.2)⟩,
+    fun b => ⟨Subtype.ext (Octonion.inv_left a.2 b.1), Subtype.ext (Octonion.inv_right a.2 b.1)⟩⟩⟩
 
 end binary.octonion_nonzero.mul
