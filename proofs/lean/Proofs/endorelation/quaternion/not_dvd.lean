@@ -3,6 +3,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Divisibility
 import Odbas.NearMisses
+import Odbas.RelationMoves
 
 /-! (ℍ, ∤) -/
 
@@ -221,5 +222,8 @@ theorem downward_directed_except :
 theorem set_like :
     Endorelation.SetLike (fun a b => ¬ a ∣ b : Quaternion ℝ → Quaternion ℝ → Prop) :=
   Endorelation.setLike _
+
+theorem rigid : ¬ Endorelation.Rigid (fun a b => ¬ a ∣ b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (RelationMoves.dvd_opposite (A := Quaternion ℝ) (a := 1) fun h => by have := congrArg QuaternionAlgebra.re h; norm_num at this).compl.not_rigid
 
 end endorelation.quaternion.not_dvd

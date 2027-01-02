@@ -1,6 +1,7 @@
 import Odbas
 import Odbas.Between
 import Odbas.Complete
+import Odbas.RelationMoves
 import Proofs.endorelation.nat.dvd
 
 /-! (ℤ, ∣) -/
@@ -83,5 +84,8 @@ theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ∣ ·) : Int → In
 
 theorem dedekind_complete : Endorelation.DedekindComplete ((· ∣ ·) : Int → Int → Prop) :=
   Complete.dvd
+
+theorem rigid : ¬ Endorelation.Rigid ((· ∣ ·) : Int → Int → Prop) :=
+  (RelationMoves.dvd_opposite (A := Int) (a := 1) (by norm_num)).not_rigid
 
 end endorelation.int.dvd

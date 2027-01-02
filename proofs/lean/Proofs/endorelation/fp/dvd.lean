@@ -3,6 +3,7 @@ import Mathlib.Data.Nat.Prime.Basic
 import Odbas.Between
 import Odbas.Divisibility
 import Odbas.NearMisses
+import Odbas.RelationMoves
 
 /-! (𝔽ₚ, ∣) -/
 
@@ -199,5 +200,8 @@ theorem set_like :
 theorem locally_finite :
     ∀ (p : ℕ) [Fact p.Prime], Endorelation.LocallyFinite ((· ∣ ·) : ZMod p → ZMod p → Prop) :=
   fun p _ => Between.finite
+
+theorem rigid : ¬ ∀ (p : ℕ) [Fact p.Prime], Endorelation.Rigid ((· ∣ ·) : ZMod p → ZMod p → Prop) :=
+  fun h => (RelationMoves.dvd_opposite (A := ZMod 3) (a := 1) (by decide)).not_rigid (@h 3 ⟨Nat.prime_three⟩)
 
 end endorelation.fp.dvd

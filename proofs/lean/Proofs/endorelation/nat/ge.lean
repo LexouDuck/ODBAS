@@ -2,6 +2,7 @@ import Mathlib.Order.Interval.Finset.Nat
 import Odbas
 import Odbas.Between
 import Odbas.Complete
+import Odbas.RelationMoves
 
 /-! (ℕ, ≥) -/
 
@@ -80,5 +81,8 @@ theorem locally_finite : Endorelation.LocallyFinite ((· ≥ ·) : Nat → Nat �
 
 theorem dedekind_complete : Endorelation.DedekindComplete ((· ≥ ·) : Nat → Nat → Prop) :=
   Complete.ge_of_least
+
+theorem rigid : Endorelation.Rigid ((· ≥ ·) : Nat → Nat → Prop) :=
+  fun f g ⟨p, q, r⟩ => Symmetries.well p q fun a b h => (r b a).mp h
 
 end endorelation.nat.ge

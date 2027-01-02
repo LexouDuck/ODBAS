@@ -1,5 +1,6 @@
 import Odbas
 import Odbas.Listed
+import Odbas.RelationMoves
 
 /-! (N₅, ≤) -/
 
@@ -16,7 +17,7 @@ theorem coreflexive : ¬ Coreflexive (Odbas.rel Odbas.Pentagon.le) := by decide
 theorem anti_coreflexive : ¬ AntiCoreflexive (Odbas.rel Odbas.Pentagon.le) := by decide
 theorem left_quasi_reflexive : LeftQuasiReflexive (Odbas.rel Odbas.Pentagon.le) := by decide
 theorem right_quasi_reflexive : RightQuasiReflexive (Odbas.rel Odbas.Pentagon.le) := by decide
-theorem symmetric : ¬ Symmetric (Odbas.rel Odbas.Pentagon.le) := by decide
+theorem symmetric : ¬ Endorelation.Symmetric (Odbas.rel Odbas.Pentagon.le) := by decide
 theorem asymmetric : ¬ Asymmetric (Odbas.rel Odbas.Pentagon.le) := by decide
 theorem anti_symmetric : AntiSymmetric (Odbas.rel Odbas.Pentagon.le) := by decide
 theorem anti_asymmetric : ¬ AntiAsymmetric (Odbas.rel Odbas.Pentagon.le) := by decide
@@ -56,5 +57,20 @@ theorem locally_finite : Endorelation.LocallyFinite (Odbas.rel Odbas.Pentagon.le
 
 theorem dedekind_complete : Endorelation.DedekindComplete (Odbas.rel Odbas.Pentagon.le) :=
   Listed.dedekind_complete [.«0», .a, .b, .c, .«1»] (fun x => by cases x <;> decide) (by decide)
+
+theorem rigid : Endorelation.Rigid (Odbas.rel Odbas.Pentagon.le) :=
+  fun f g ⟨_, _, r⟩ => by
+  have middle (a b c : Pentagon) (_ : rel Pentagon.le a b) (_ : ¬ rel Pentagon.le b a) (_ : ¬ rel Pentagon.le a c) (_ : ¬ rel Pentagon.le c a)
+      (_ : ¬ rel Pentagon.le b c) (_ : ¬ rel Pentagon.le c b) : a = .a ∧ b = .b ∧ c = .c := by
+    cases a <;> cases b <;> cases c <;> first | exact ⟨rfl, rfl, rfl⟩ | (exact absurd ‹rel Pentagon.le _ _› (by decide)) | contradiction | (exfalso; revert ‹rel Pentagon.le _ _›; decide) | (exfalso; simp_all [rel, Pentagon.le])
+  have m := middle (f .a) (f .b) (f .c) ((r .a .b).mp (by decide)) (fun h => absurd ((r .b .a).mpr h) (by decide))
+    (fun h => absurd ((r .a .c).mpr h) (by decide)) (fun h => absurd ((r .c .a).mpr h) (by decide))
+    (fun h => absurd ((r .b .c).mpr h) (by decide)) (fun h => absurd ((r .c .b).mpr h) (by decide))
+  have low (x : Pentagon) : rel Pentagon.le x .a → rel Pentagon.le x .c → x = .«0» := by cases x <;> decide
+  have high (x : Pentagon) : rel Pentagon.le .b x → rel Pentagon.le .c x → x = .«1» := by cases x <;> decide
+  have l := low (f .«0») (m.1 ▸ (r .«0» .a).mp (by decide)) (m.2.2 ▸ (r .«0» .c).mp (by decide))
+  have h := high (f .«1») (m.2.1 ▸ (r .b .«1»).mp (by decide)) (m.2.2 ▸ (r .c .«1»).mp (by decide))
+  intro x; cases x
+  exacts [l, m.1, m.2.1, m.2.2, h]
 
 end endorelation.n5.le

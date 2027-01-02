@@ -1,5 +1,6 @@
 import Mathlib.Tactic.Tauto
 import Odbas.Between
+import Odbas.RelationMoves
 import Odbas.Sizes
 import Odbas.ZeroDivisors
 
@@ -193,5 +194,11 @@ theorem dedekind_complete :
       exact ⟨0, z u hu ▸ hu, fun v hv => z v hv ▸ divides_refl 0⟩
     · -- each other number divides 1, which divides all
       exact ⟨1, fun z hz => divides_one fun e => h (e ▸ hz), fun v _ => one_divides v⟩
+
+theorem rigid :
+    ¬ Endorelation.Rigid (fun a b => ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  (RelationMoves.times_neg (A := Sedenion) (a := 1) fun h => one_ne_zero (α := Sedenion) (by
+    have e : (2 : ℝ) • (1 : Sedenion) = 0 := by rw [two_smul]; nth_rw 1 [← h]; exact neg_add_cancel _
+    exact (smul_eq_zero.mp e).resolve_left two_ne_zero)).not_rigid
 
 end endorelation.sedenion.dvd

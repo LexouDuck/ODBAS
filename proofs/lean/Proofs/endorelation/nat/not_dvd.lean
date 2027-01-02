@@ -1,6 +1,7 @@
 import Odbas.Between
 import Odbas.Endorelation
 import Odbas.NearMisses
+import Odbas.RelationMoves
 
 /-! (ℕ, ∤) -/
 
@@ -185,5 +186,8 @@ theorem complete : Endorelation.Complete (fun a b => ¬ a ∣ b : Nat → Nat �
 theorem locally_finite : ¬ Endorelation.LocallyFinite (fun a b => ¬ a ∣ b : Nat → Nat → Prop) :=
   Between.infinite 2 1 (fun n : ℕ => (2 * n + 3 : ℕ)) (fun m n h => by have h : (2 * m + 3 : ℕ) = 2 * n + 3 := h; omega) fun n =>
     ⟨by omega, fun h => by have := Nat.le_of_dvd one_pos h; omega⟩
+
+theorem rigid : ¬ Endorelation.Rigid (fun a b => ¬ a ∣ b : Nat → Nat → Prop) :=
+  (RelationMoves.nat_dvd.compl).not_rigid
 
 end endorelation.nat.not_dvd

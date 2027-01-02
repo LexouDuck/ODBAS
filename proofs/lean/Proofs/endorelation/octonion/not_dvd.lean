@@ -1,6 +1,7 @@
 import Odbas.Divisibility
 import Odbas.NearMisses
 import Odbas.Octonions
+import Odbas.RelationMoves
 
 /-! (𝕆, ∤) -/
 
@@ -222,5 +223,11 @@ theorem downward_directed_except :
 theorem set_like :
     Endorelation.SetLike (fun a b => ¬ ∃ c, b = a * c : Odbas.Octonion → Odbas.Octonion → Prop) :=
   Endorelation.setLike _
+
+theorem rigid :
+    ¬ Endorelation.Rigid (fun a b => ¬ ∃ c, b = a * c : Odbas.Octonion → Odbas.Octonion → Prop) :=
+  (RelationMoves.times_neg (A := Octonion) (a := 1) fun h => one_ne_zero (α := Octonion) (by
+    have e : (2 : ℝ) • (1 : Octonion) = 0 := by rw [two_smul]; nth_rw 1 [← h]; exact neg_add_cancel _
+    exact (smul_eq_zero.mp e).resolve_left two_ne_zero)).compl.not_rigid
 
 end endorelation.octonion.not_dvd

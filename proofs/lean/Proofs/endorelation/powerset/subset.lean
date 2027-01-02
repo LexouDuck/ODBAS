@@ -1,6 +1,7 @@
 import Mathlib.Tactic.Tauto
 import Odbas.Between
 import Odbas.Complete
+import Odbas.RelationMoves
 import Odbas.Subsets
 
 /-! (𝒫(X), ⊆) -/
@@ -175,5 +176,8 @@ theorem locally_finite : ¬ ∀ (X : Type), Endorelation.LocallyFinite ((· ⊆ 
 theorem dedekind_complete :
     ∀ (X : Type), Endorelation.DedekindComplete ((· ⊆ ·) : Set X → Set X → Prop) :=
   fun _ => Complete.le
+
+theorem rigid : ¬ ∀ (X : Type), Endorelation.Rigid ((· ⊆ ·) : Set X → Set X → Prop) :=
+  fun h => RelationMoves.parts.not_rigid (h Bool)
 
 end endorelation.powerset.subset

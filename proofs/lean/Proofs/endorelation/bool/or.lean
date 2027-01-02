@@ -1,3 +1,4 @@
+import Mathlib.Data.Fintype.Pi
 import Odbas
 import Odbas.Listed
 
@@ -16,7 +17,7 @@ theorem coreflexive : ¬ Coreflexive (Odbas.rel Bool.or) := by decide
 theorem anti_coreflexive : ¬ AntiCoreflexive (Odbas.rel Bool.or) := by decide
 theorem left_quasi_reflexive : ¬ LeftQuasiReflexive (Odbas.rel Bool.or) := by decide
 theorem right_quasi_reflexive : ¬ RightQuasiReflexive (Odbas.rel Bool.or) := by decide
-theorem symmetric : Symmetric (Odbas.rel Bool.or) := by decide
+theorem symmetric : Endorelation.Symmetric (Odbas.rel Bool.or) := by decide
 theorem asymmetric : ¬ Asymmetric (Odbas.rel Bool.or) := by decide
 theorem anti_symmetric : ¬ AntiSymmetric (Odbas.rel Bool.or) := by decide
 theorem anti_asymmetric : ¬ AntiAsymmetric (Odbas.rel Bool.or) := by decide
@@ -58,5 +59,8 @@ theorem locally_finite : Endorelation.LocallyFinite (Odbas.rel Bool.or) :=
 
 theorem dedekind_complete : Endorelation.DedekindComplete (Odbas.rel Bool.or) :=
   Listed.dedekind_complete [false, true] (fun x => by cases x <;> decide) (by decide)
+
+theorem rigid : Endorelation.Rigid (Odbas.rel Bool.or) :=
+  by decide
 
 end endorelation.bool.or

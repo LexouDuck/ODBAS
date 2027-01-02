@@ -1,6 +1,7 @@
 import Mathlib.Tactic.Tauto
 import Odbas.Between
 import Odbas.NearMisses
+import Odbas.RelationMoves
 import Odbas.Sizes
 import Odbas.ZeroDivisors
 
@@ -202,5 +203,11 @@ theorem locally_finite :
     ⟨fun ⟨c, h⟩ => y_not_z ⟨((n + 1 : ℕ) : ℝ)⁻¹ • c, by
       rw [Hypercomplex.scale_right, ← h, smul_smul, inv_mul_cancel₀ (by positivity), one_smul]⟩,
     fun ⟨c, h⟩ => z_not_y ⟨((n + 1 : ℕ) : ℝ) • c, by rw [Hypercomplex.scale_right, ← Hypercomplex.scale_left, h]⟩⟩
+
+theorem rigid :
+    ¬ Endorelation.Rigid (fun a b => ¬ ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  (RelationMoves.times_neg (A := Sedenion) (a := 1) fun h => one_ne_zero (α := Sedenion) (by
+    have e : (2 : ℝ) • (1 : Sedenion) = 0 := by rw [two_smul]; nth_rw 1 [← h]; exact neg_add_cancel _
+    exact (smul_eq_zero.mp e).resolve_left two_ne_zero)).compl.not_rigid
 
 end endorelation.sedenion.not_dvd

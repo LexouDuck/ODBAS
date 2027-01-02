@@ -1,6 +1,7 @@
 import Mathlib.Algebra.GroupWithZero.Units.Equiv
 import Mathlib.LinearAlgebra.Complex.Module
 import Odbas.Moves
+import Odbas.RelationMoves
 import Odbas.Relations
 
 /-! (ℂ*, <) -/
@@ -181,5 +182,8 @@ private theorem uneven : ¬ Endorelation.Homogeneous (fun a b : ℂˣ => RealSte
 theorem homogeneous :
     ¬ Endorelation.Homogeneous (fun a b => Odbas.RealStep.lt a.1 b.1 : ℂˣ → ℂˣ → Prop) :=
   fun h => uneven (Moves.weak (fun a b => (RealStep.le_iff a.1 b.1).trans (or_congr_right Units.val_injective.eq_iff)) h)
+
+theorem rigid : ¬ Endorelation.Rigid (fun a b => Odbas.RealStep.lt a.1 b.1 : ℂˣ → ℂˣ → Prop) :=
+  RelationMoves.step_units.not_rigid
 
 end endorelation.complex_nonzero.lt

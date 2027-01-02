@@ -2,6 +2,7 @@ import Mathlib.Tactic.Tauto
 import Odbas.Between
 import Odbas.Moves
 import Odbas.NearMisses
+import Odbas.RelationMoves
 import Odbas.Subsets
 
 /-! (𝒫(X), ⊂) -/
@@ -211,5 +212,8 @@ theorem locally_finite : ¬ ∀ (X : Type), Endorelation.LocallyFinite ((· ⊂ 
 theorem homogeneous : ¬ ∀ (X : Type), Endorelation.Homogeneous ((· ⊂ ·) : Set X → Set X → Prop) :=
   fun h => Moves.not_of_last (S := Set Unit) (a := ∅) (b := Set.univ) (c := Set.univ)
     ⟨Set.empty_subset _, fun h => h (Set.mem_univ ())⟩ (fun x h => h.2 (Set.subset_univ x)) (h Unit)
+
+theorem rigid : ¬ ∀ (X : Type), Endorelation.Rigid ((· ⊂ ·) : Set X → Set X → Prop) :=
+  fun h => (RelationMoves.parts.proper (W := (· ⊂ ·)) fun _ _ => Iff.rfl).not_rigid (h Bool)
 
 end endorelation.powerset.ssubset

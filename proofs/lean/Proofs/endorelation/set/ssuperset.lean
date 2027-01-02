@@ -1,6 +1,7 @@
 import Mathlib.SetTheory.ZFC.Basic
 import Odbas.Between
 import Odbas.NearMisses
+import Odbas.RelationMoves
 import Odbas.Sets
 import Odbas.Sizes
 
@@ -169,5 +170,8 @@ private theorem ssubset_all (n : ℕ) : {many n} ⊂ all :=
 
 theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
   Between.infinite all ∅ _ injective fun n => ⟨ssubset_all n, empty_ssubset n⟩
+
+theorem rigid : ¬ Endorelation.Rigid ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  (RelationMoves.sets.proper (W := (· ⊂ ·)) fun _ _ => Iff.rfl).conv.not_rigid
 
 end endorelation.set.ssuperset

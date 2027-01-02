@@ -1,5 +1,6 @@
 import Odbas
 import Odbas.Listed
+import Odbas.RelationMoves
 
 /-! (K₃, ⊑) -/
 
@@ -16,7 +17,7 @@ theorem coreflexive : ¬ Coreflexive (Odbas.rel Odbas.Kleene.leKnown) := by deci
 theorem anti_coreflexive : ¬ AntiCoreflexive (Odbas.rel Odbas.Kleene.leKnown) := by decide
 theorem left_quasi_reflexive : LeftQuasiReflexive (Odbas.rel Odbas.Kleene.leKnown) := by decide
 theorem right_quasi_reflexive : RightQuasiReflexive (Odbas.rel Odbas.Kleene.leKnown) := by decide
-theorem symmetric : ¬ Symmetric (Odbas.rel Odbas.Kleene.leKnown) := by decide
+theorem symmetric : ¬ Endorelation.Symmetric (Odbas.rel Odbas.Kleene.leKnown) := by decide
 theorem asymmetric : ¬ Asymmetric (Odbas.rel Odbas.Kleene.leKnown) := by decide
 theorem anti_symmetric : AntiSymmetric (Odbas.rel Odbas.Kleene.leKnown) := by decide
 theorem anti_asymmetric : ¬ AntiAsymmetric (Odbas.rel Odbas.Kleene.leKnown) := by decide
@@ -55,5 +56,8 @@ theorem locally_finite : Endorelation.LocallyFinite (Odbas.rel Odbas.Kleene.leKn
 
 theorem dedekind_complete : Endorelation.DedekindComplete (Odbas.rel Odbas.Kleene.leKnown) :=
   Listed.dedekind_complete [.T, .U, .F] (fun x => by cases x <;> decide) (by decide)
+
+theorem rigid : ¬ Endorelation.Rigid (Odbas.rel Odbas.Kleene.leKnown) :=
+  (RelationMoves.twice (fun | .T => .F | .U => .U | .F => .T) (by decide) (by decide) .T (by decide)).not_rigid
 
 end endorelation.kleene.le_known

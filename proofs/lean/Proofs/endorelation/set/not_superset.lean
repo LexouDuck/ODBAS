@@ -1,6 +1,7 @@
 import Mathlib.SetTheory.ZFC.Basic
 import Odbas.Between
 import Odbas.NearMisses
+import Odbas.RelationMoves
 import Odbas.Sets
 import Odbas.Sizes
 
@@ -160,5 +161,8 @@ private theorem not_sub_empty (x : ZFSet.{0}) : ¬ one x ⊆ ∅ := fun h => ZFS
 
 theorem locally_finite : ¬ Endorelation.LocallyFinite (fun a b : ZFSet.{0} => ¬ a ⊇ b) :=
   Between.infinite ∅ {∅} one one_injective fun x => ⟨not_sub_empty x, not_sub x⟩
+
+theorem rigid : ¬ Endorelation.Rigid (fun a b : ZFSet.{0} => ¬ a ⊇ b) :=
+  (RelationMoves.sets.conv.compl).not_rigid
 
 end endorelation.set.not_superset

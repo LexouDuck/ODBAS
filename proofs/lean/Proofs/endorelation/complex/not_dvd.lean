@@ -2,6 +2,7 @@ import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Divisibility
 import Odbas.NearMisses
+import Odbas.RelationMoves
 
 /-! (ℂ, ∤) -/
 
@@ -171,5 +172,8 @@ theorem downward_directed_except :
 
 theorem set_like : Endorelation.SetLike (fun a b => ¬ a ∣ b : ℂ → ℂ → Prop) :=
   Endorelation.setLike _
+
+theorem rigid : ¬ Endorelation.Rigid (fun a b => ¬ a ∣ b : ℂ → ℂ → Prop) :=
+  (RelationMoves.dvd_opposite (A := ℂ) (a := 1) (by norm_num)).compl.not_rigid
 
 end endorelation.complex.not_dvd

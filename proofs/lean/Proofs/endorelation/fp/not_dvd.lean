@@ -3,6 +3,7 @@ import Mathlib.Data.Nat.Prime.Basic
 import Odbas.Divisibility
 import Odbas.Moves
 import Odbas.NearMisses
+import Odbas.RelationMoves
 
 /-! (𝔽ₚ, ∤) -/
 
@@ -237,5 +238,9 @@ theorem set_like :
 theorem homogeneous :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Endorelation.Homogeneous (fun a b => ¬ a ∣ b : ZMod p → ZMod p → Prop) :=
   fun h => Moves.not_of_last (S := ZMod 2) (a := 0) (b := 1) (c := 1) (by simp) (by simp) (h 2)
+
+theorem rigid :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Endorelation.Rigid (fun a b => ¬ a ∣ b : ZMod p → ZMod p → Prop) :=
+  fun h => (RelationMoves.dvd_opposite (A := ZMod 3) (a := 1) (by decide)).compl.not_rigid (@h 3 ⟨Nat.prime_three⟩)
 
 end endorelation.fp.not_dvd

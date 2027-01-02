@@ -2,6 +2,7 @@ import Mathlib.Tactic.IntervalCases
 import Odbas.Between
 import Odbas.Complete
 import Odbas.Divisors
+import Odbas.RelationMoves
 import Odbas.Sizes
 
 /-! (Div(n), ∣) -/
@@ -102,5 +103,15 @@ theorem dedekind_complete :
     ∀ (n : ℕ) [NeZero n], Endorelation.DedekindComplete (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
   fun n _ => Complete.of_sup Divisors.lcm (fun a => Nat.dvd_refl a.1) (fun _ _ _ => Nat.dvd_trans)
     (fun a b => Nat.dvd_lcm_left a.1 b.1) (fun a b => Nat.dvd_lcm_right a.1 b.1) fun _ _ _ => Nat.lcm_dvd
+
+theorem rigid :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Rigid (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun h => (RelationMoves.twice (R := (Divisors.Dvd : Divisors 6 → Divisors 6 → Prop))
+    (fun a => ⟨Symmetries.swap a.1, by
+      have h : Symmetries.swap a.1 ∣ Symmetries.swap (2 * 3) := Symmetries.swap_dvd.mpr a.2
+      rwa [Symmetries.swap_mul, Symmetries.swap_two, Symmetries.swap_prime Nat.prime_three, if_neg (by decide), if_pos rfl] at h⟩) (fun a => Subtype.ext (Symmetries.swap_swap a.1))
+    (fun _ _ => Symmetries.swap_dvd.mpr) ⟨2, by decide⟩ fun e => by
+      have e := congrArg Subtype.val e
+      exact absurd (Symmetries.swap_two.symm.trans e) (by decide)).not_rigid (h 6)
 
 end endorelation.divisors.dvd

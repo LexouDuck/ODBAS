@@ -5,6 +5,7 @@ import Odbas.Between
 import Odbas.Complete
 import Odbas.Moves
 import Odbas.PartOrders
+import Odbas.RelationMoves
 
 /-! (ℝ*, ≤) -/
 
@@ -128,5 +129,8 @@ theorem homogeneous : ¬ Endorelation.Homogeneous ((· ≤ ·) : ℝˣ → ℝˣ
 
 theorem dedekind_complete : ¬ Endorelation.DedekindComplete ((· ≤ ·) : ℝˣ → ℝˣ → Prop) :=
   Complete.not_real_nonzero_le
+
+theorem rigid : ¬ Endorelation.Rigid ((· ≤ ·) : ℝˣ → ℝˣ → Prop) :=
+  (RelationMoves.units.weak (W := (· ≤ ·)) fun _ _ => le_iff_lt_or_eq).not_rigid
 
 end endorelation.real_nonzero.le

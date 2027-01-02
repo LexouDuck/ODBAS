@@ -6,6 +6,7 @@ import Odbas.Between
 import Odbas.Endorelation
 import Odbas.Moves
 import Odbas.NearMisses
+import Odbas.RelationMoves
 
 /-! (ℤ/nℤ, ∤) -/
 
@@ -209,5 +210,9 @@ theorem locally_finite :
 theorem homogeneous :
     ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Homogeneous (fun a b => ¬ a ∣ b : ZMod n → ZMod n → Prop) :=
   fun h => Moves.not_of_last (S := ZMod 2) (a := 0) (b := 1) (c := 1) (by simp) (by simp) (h 2)
+
+theorem rigid :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Rigid (fun a b => ¬ a ∣ b : ZMod n → ZMod n → Prop) :=
+  fun h => (RelationMoves.dvd_opposite (A := ZMod 3) (a := 1) (by decide)).compl.not_rigid (h 3)
 
 end endorelation.zmod.not_dvd

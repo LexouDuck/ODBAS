@@ -4,6 +4,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Between
 import Odbas.Complete
 import Odbas.PartOrders
+import Odbas.RelationMoves
 
 /-! ([0;1], ≤) -/
 
@@ -162,5 +163,9 @@ theorem locally_finite :
 theorem dedekind_complete :
     Endorelation.DedekindComplete ((· ≤ ·) : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop) :=
   Complete.real_le fun _ _ _ ha hb h k => ⟨ha.1.trans h, k.trans hb.2⟩
+
+theorem rigid :
+    ¬ Endorelation.Rigid ((· ≤ ·) : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop) :=
+  (RelationMoves.unit.weak (W := (· ≤ ·)) fun _ _ => le_iff_lt_or_eq).not_rigid
 
 end endorelation.interval_01.le

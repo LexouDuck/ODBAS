@@ -3,6 +3,7 @@ import Mathlib.LinearAlgebra.Complex.Module
 import Odbas.Between
 import Odbas.Complete
 import Odbas.Moves
+import Odbas.RelationMoves
 import Odbas.Relations
 
 /-! (ℂ*, ≤) -/
@@ -193,5 +194,8 @@ theorem homogeneous :
 theorem dedekind_complete :
     ¬ Endorelation.DedekindComplete (fun a b => Odbas.RealStep.le a.1 b.1 : ℂˣ → ℂˣ → Prop) :=
   Complete.not_step_le (Units.val : ℂˣ → ℂ) (fun x => x.ne_zero) (fun y h => ⟨Units.mk0 y h, rfl⟩)
+
+theorem rigid : ¬ Endorelation.Rigid (fun a b => Odbas.RealStep.le a.1 b.1 : ℂˣ → ℂˣ → Prop) :=
+  (RelationMoves.step_units.weak (W := fun a b => RealStep.le a.1 b.1) fun _ _ => (RealStep.le_iff _ _).trans (or_congr_right Units.ext_iff.symm)).not_rigid
 
 end endorelation.complex_nonzero.le

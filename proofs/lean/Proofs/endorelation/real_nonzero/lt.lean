@@ -1,6 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Odbas.Moves
 import Odbas.PartOrders
+import Odbas.RelationMoves
 
 /-! (ℝ*, <) -/
 
@@ -134,5 +135,8 @@ theorem set_like : Endorelation.SetLike ((· < ·) : ℝˣ → ℝˣ → Prop) :
 
 theorem homogeneous : ¬ Endorelation.Homogeneous ((· < ·) : ℝˣ → ℝˣ → Prop) :=
   fun h => Moves.real_nonzero (Moves.weak (fun _ _ => le_iff_lt_or_eq) h)
+
+theorem rigid : ¬ Endorelation.Rigid ((· < ·) : ℝˣ → ℝˣ → Prop) :=
+  RelationMoves.units.not_rigid
 
 end endorelation.real_nonzero.lt

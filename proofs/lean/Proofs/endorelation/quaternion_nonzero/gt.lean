@@ -1,4 +1,5 @@
 import Odbas.Moves
+import Odbas.RelationMoves
 import Odbas.Relations
 import Odbas.Slices
 
@@ -183,5 +184,9 @@ private theorem uneven : ¬ Endorelation.Homogeneous (fun a b : {x : Quaternion 
 theorem homogeneous :
     ¬ Endorelation.Homogeneous (fun a b => Odbas.RealStep.lt b.1 a.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop) :=
   fun h => uneven (Moves.weak (fun a b => (RealStep.le_iff a.1 b.1).trans (or_congr_right Subtype.val_injective.eq_iff)) (Moves.conv h))
+
+theorem rigid :
+    ¬ Endorelation.Rigid (fun a b => Odbas.RealStep.lt b.1 a.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop) :=
+  (RelationMoves.step one_ne_zero).conv.not_rigid
 
 end endorelation.quaternion_nonzero.gt

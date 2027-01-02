@@ -1,6 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Odbas.NearMisses
 import Odbas.PartOrders
+import Odbas.RelationMoves
 
 /-! ([0;1], >) -/
 
@@ -203,5 +204,9 @@ theorem downward_directed_except :
 theorem set_like :
     Endorelation.SetLike ((· > ·) : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop) :=
   Endorelation.setLike _
+
+theorem rigid :
+    ¬ Endorelation.Rigid ((· > ·) : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop) :=
+  RelationMoves.unit.conv.not_rigid
 
 end endorelation.interval_01.gt

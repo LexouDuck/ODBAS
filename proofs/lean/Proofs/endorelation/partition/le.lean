@@ -1,6 +1,7 @@
 import Odbas.Between
 import Odbas.Complete
 import Odbas.Partitions
+import Odbas.RelationMoves
 import Odbas.Sizes
 
 /-! (Part(X), ≤) -/
@@ -84,5 +85,8 @@ theorem locally_finite :
 theorem dedekind_complete :
     ∀ (X : Type), Endorelation.DedekindComplete ((· ≤ ·) : Setoid X → Setoid X → Prop) :=
   fun _ => Complete.le
+
+theorem rigid : ¬ ∀ (X : Type), Endorelation.Rigid ((· ≤ ·) : Setoid X → Setoid X → Prop) :=
+  fun h => RelationMoves.partitions.not_rigid (h (Fin 3))
 
 end endorelation.partition.le

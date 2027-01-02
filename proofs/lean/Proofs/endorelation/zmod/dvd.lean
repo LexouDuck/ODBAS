@@ -5,6 +5,7 @@ import Mathlib.Tactic.Tauto
 import Odbas.Between
 import Odbas.Complete
 import Odbas.Endorelation
+import Odbas.RelationMoves
 
 /-! (ℤ/nℤ, ∣) -/
 
@@ -197,5 +198,8 @@ theorem dedekind_complete :
   fun n _ =>
     have : IsPrincipalIdealRing (ZMod n) := .of_surjective (Int.castRingHom (ZMod n)) ZMod.intCast_surjective
     Complete.dvd
+
+theorem rigid : ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Rigid ((· ∣ ·) : ZMod n → ZMod n → Prop) :=
+  fun h => (RelationMoves.dvd_opposite (A := ZMod 3) (a := 1) (by decide)).not_rigid (h 3)
 
 end endorelation.zmod.dvd

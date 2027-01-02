@@ -1,5 +1,6 @@
 import Mathlib.SetTheory.ZFC.Basic
 import Odbas.Between
+import Odbas.RelationMoves
 import Odbas.Sets
 import Odbas.Sizes
 
@@ -146,5 +147,8 @@ theorem dedekind_complete : Endorelation.DedekindComplete ((· ⊇ ·) : ZFSet.{
     -- what is in all of them
     ⟨ZFSet.sep (fun x => ∀ z, Z z → x ∈ z) a, fun z hz _ h => (ZFSet.mem_sep.mp h).2 z hz,
       fun _ hv _ h => ZFSet.mem_sep.mpr ⟨hv a ha h, fun z hz => hv z hz h⟩⟩
+
+theorem rigid : ¬ Endorelation.Rigid ((· ⊇ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  (RelationMoves.sets.conv).not_rigid
 
 end endorelation.set.superset

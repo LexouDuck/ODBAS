@@ -4,6 +4,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Between
 import Odbas.Divisibility
 import Odbas.NearMisses
+import Odbas.RelationMoves
 import Odbas.Sizes
 
 /-! (ℍ, ∣) -/
@@ -175,5 +176,8 @@ private instance : Infinite (Quaternion ℝ) := .of_injective (fun r : ℝ => r 
 
 theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ∣ ·) : Quaternion ℝ → Quaternion ℝ → Prop) :=
   Between.infinite 1 0 (id : Quaternion ℝ → Quaternion ℝ) (fun _ _ h => h) fun n => ⟨one_dvd n, dvd_zero n⟩
+
+theorem rigid : ¬ Endorelation.Rigid ((· ∣ ·) : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  (RelationMoves.dvd_opposite (A := Quaternion ℝ) (a := 1) fun h => by have := congrArg QuaternionAlgebra.re h; norm_num at this).not_rigid
 
 end endorelation.quaternion.dvd

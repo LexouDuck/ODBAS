@@ -1,6 +1,7 @@
 import Odbas.Between
 import Odbas.Complete
 import Odbas.Moves
+import Odbas.RelationMoves
 import Odbas.Relations
 import Odbas.Slices
 
@@ -195,5 +196,9 @@ theorem homogeneous :
 theorem dedekind_complete :
     ¬ Endorelation.DedekindComplete (fun a b => Odbas.RealStep.le a.1 b.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop) :=
   Complete.not_step_le (Subtype.val : {x : Quaternion ℝ // x ≠ 0} → Quaternion ℝ) (fun x => x.2) (fun y h => ⟨⟨y, h⟩, rfl⟩)
+
+theorem rigid :
+    ¬ Endorelation.Rigid (fun a b => Odbas.RealStep.le a.1 b.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop) :=
+  ((RelationMoves.step one_ne_zero).weak (W := fun a b => RealStep.le a.1 b.1) fun _ _ => (RealStep.le_iff _ _).trans (or_congr_right Subtype.ext_iff.symm)).not_rigid
 
 end endorelation.quaternion_nonzero.le

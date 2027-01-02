@@ -3,6 +3,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Between
 import Odbas.Divisibility
 import Odbas.NearMisses
+import Odbas.RelationMoves
 import Odbas.Sizes
 
 /-! (ℝ, ∣) -/
@@ -127,5 +128,8 @@ theorem set_like : Endorelation.SetLike ((· ∣ ·) : ℝ → ℝ → Prop) := 
 
 theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ∣ ·) : ℝ → ℝ → Prop) :=
   Between.infinite 1 0 (id : ℝ → ℝ) (fun _ _ h => h) fun n => ⟨one_dvd n, dvd_zero n⟩
+
+theorem rigid : ¬ Endorelation.Rigid ((· ∣ ·) : ℝ → ℝ → Prop) :=
+  (RelationMoves.dvd_opposite (A := ℝ) (a := 1) (by norm_num)).not_rigid
 
 end endorelation.real.dvd

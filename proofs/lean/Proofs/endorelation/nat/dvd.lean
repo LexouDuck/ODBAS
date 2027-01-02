@@ -3,6 +3,7 @@ import Mathlib.NumberTheory.PrimeCounting
 import Odbas
 import Odbas.Between
 import Odbas.Complete
+import Odbas.RelationMoves
 
 /-! (ℕ, ∣) -/
 
@@ -87,5 +88,8 @@ theorem dedekind_complete : Endorelation.DedekindComplete ((· ∣ ·) : Nat →
     obtain ⟨m, a, b⟩ := Complete.dvd (A := ℤ) (fun z => Z z.natAbs) ⟨x, hx⟩ ⟨u, fun z hz => Int.natAbs_dvd_natAbs.mp (hu _ hz)⟩
     exact ⟨m.natAbs, fun z hz => Int.natCast_dvd.mp (a z hz), fun v hv => Int.natAbs_dvd_natAbs.mpr
       (b v fun z hz => Int.natAbs_dvd_natAbs.mp (hv _ hz))⟩
+
+theorem rigid : ¬ Endorelation.Rigid ((· ∣ ·) : Nat → Nat → Prop) :=
+  RelationMoves.nat_dvd.not_rigid
 
 end endorelation.nat.dvd
