@@ -2,6 +2,7 @@ import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
+import Odbas.Twice
 
 /-! (ℤ, |…|) -/
 
@@ -49,5 +50,8 @@ theorem increasing : ¬ Unary.Increasing (fun n : Int => (n.natAbs : Int)) :=
   fun h => absurd (h (-1) 0) (by decide)
 
 -- Not proved here, though the rules may settle it: has-fixed-point, identity, involutive, injective, surjective, increasing, strictly-increasing
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun n : Int => (n.natAbs : Int)) :=
+  Twice.two 0 1 (by simp) (by simp) (zero_ne_one)
 
 end unary.int.abs

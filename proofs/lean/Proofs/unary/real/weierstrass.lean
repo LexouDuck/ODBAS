@@ -1,5 +1,6 @@
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.Twice
 import Odbas.Weierstrass
 
 /-! (ℝ, W) -/
@@ -83,5 +84,12 @@ theorem convex : ¬ Unary.Convex Odbas.weierstrass := fun h => by
 theorem continuous : Unary.Continuous Odbas.weierstrass := Weierstrass.continuous
 
 theorem differentiable : ¬ Unary.Differentiable Odbas.weierstrass := fun h => nowhere 0 (h 0)
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.weierstrass :=
+  by
+  obtain ⟨x, h, e⟩ := intermediate_value_Icc' zero_le_one (f := fun x => weierstrass x - x)
+    (continuous.sub continuous_id).continuousOn
+    (show (0 : ℝ) ∈ Set.Icc _ _ from ⟨by simp only [one]; norm_num, by simp only [zero]; norm_num⟩)
+  exact Twice.two x 2 (sub_eq_zero.mp e) two (by linarith [h.2])
 
 end unary.real.weierstrass

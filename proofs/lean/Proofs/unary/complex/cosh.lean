@@ -3,6 +3,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Analysis
+import Odbas.FixedPoints
+import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.real.cosh
 
@@ -87,5 +89,12 @@ theorem periodic : Unary.Periodic Complex.cosh :=
 
 theorem analytic : Unary.Analytic Complex.cosh :=
   fun _ => (Complex.contDiff_cosh (n := ⊤)).contDiffAt.analyticAt
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Complex.cosh :=
+  fixed.elim fun z h => FixedPoints.conj (f := fun a b => Complex.cosh a = b) h (fun i => by
+    obtain ⟨r, rfl⟩ : ∃ r : ℝ, z = r := ⟨z.re, Complex.ext rfl (by simpa using i)⟩
+    have h : Real.cosh r = r := by exact_mod_cast h
+    exact (Hyperbolic.self_lt_cosh r).ne' h) (by
+    have := congrArg (starRingEnd ℂ) h; rwa [← Complex.cosh_conj] at this)
 
 end unary.complex.cosh

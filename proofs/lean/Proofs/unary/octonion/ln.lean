@@ -1,4 +1,5 @@
 import Odbas.HypercomplexExp
+import Odbas.HypercomplexFixed
 
 /-! (𝕆, ln) -/
 
@@ -75,5 +76,9 @@ theorem multiplicative :
 theorem surjective :
     ¬ PartialUnary.Surjective (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Odbas.Octonion → Odbas.Octonion → Prop) :=
   Log.not_surjective unit
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Log.not_hasUniqueFixedPoint unit
 
 end unary.octonion.ln

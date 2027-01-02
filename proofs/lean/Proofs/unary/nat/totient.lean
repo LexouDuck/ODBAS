@@ -1,6 +1,7 @@
 import Mathlib.Data.Nat.Totient
 import Mathlib.Tactic.IntervalCases
 import Odbas.Analysis
+import Odbas.Twice
 
 /-! (ℕ, φ) -/
 
@@ -68,5 +69,8 @@ theorem potent : ¬ Unary.Potent Nat.totient := fun h => by
       interval_cases x <;> decide
   obtain ⟨n, h⟩ := h 5
   exact absurd (h ▸ this n) (by decide)
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Nat.totient :=
+  Twice.two 0 1 (by simp) (by simp) (zero_ne_one)
 
 end unary.nat.totient

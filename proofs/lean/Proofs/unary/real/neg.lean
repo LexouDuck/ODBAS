@@ -44,4 +44,7 @@ theorem convex : Unary.Convex ((- ·) : ℝ → ℝ) := fun a b t _ => by
 
 theorem analytic : Unary.Analytic ((- ·) : ℝ → ℝ) := fun _ => analyticAt_id.neg
 
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint ((- ·) : ℝ → ℝ) :=
+  ⟨0, neg_zero, fun y (h : -y = y) => by linarith⟩
+
 end unary.real.neg

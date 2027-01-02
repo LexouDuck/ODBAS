@@ -7,6 +7,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Odbas.Domains
+import Odbas.Twice
 
 /-! (ℝ, arcsec) -/
 
@@ -164,5 +165,9 @@ theorem smooth : ¬ PartialUnary.Smooth (fun a b => 1 ≤ |a| ∧ Real.arccos a�
 theorem analytic :
     ¬ PartialUnary.Analytic (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
   not_analytic (a := 1) (by norm_num) steep
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  Twice.none has_fixed_point
 
 end unary.real.arcsec

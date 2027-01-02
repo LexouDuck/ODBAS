@@ -8,6 +8,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Domains
+import Odbas.Twice
 
 /-! (ℝ, arccsc) -/
 
@@ -167,5 +168,11 @@ theorem smooth : ¬ PartialUnary.Smooth (fun a b => 1 ≤ |a| ∧ Real.arcsin a�
 theorem analytic :
     ¬ PartialUnary.Analytic (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
   not_analytic (a := 1) (by norm_num) steep
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
+  fixed.elim fun x ⟨h, e⟩ => Twice.two x (-x) ⟨h, e⟩
+    ⟨by rwa [abs_neg], by rw [inv_neg, Real.arcsin_neg, e]⟩ fun k => by
+      rw [show x = 0 by linarith, abs_zero] at h; norm_num at h
 
 end unary.real.arccsc

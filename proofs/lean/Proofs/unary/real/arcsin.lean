@@ -6,6 +6,8 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Odbas.Domains
+import Odbas.FixedPoints
+import Odbas.Twice
 
 /-! (ℝ, arcsin) -/
 
@@ -144,5 +146,9 @@ theorem smooth :
 theorem analytic :
     ¬ PartialUnary.Analytic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
   not_analytic (a := 1) (by norm_num) steep
+
+theorem has_unique_fixed_point :
+    PartialUnary.HasUniqueFixedPoint (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  ⟨0, by simp, fun y ⟨⟨a, b⟩, h⟩ => FixedPoints.sin_eq (by conv_lhs => rw [← h, Real.sin_arcsin a b])⟩
 
 end unary.real.arcsin

@@ -2,7 +2,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
+import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.Twice
 
 /-! (ℝ, tanh) -/
 
@@ -68,5 +70,8 @@ theorem convex : ¬ Unary.Convex Real.tanh := fun h => by
 
 theorem analytic : Unary.Analytic Real.tanh :=
   fun _ => (tanh_contDiff (n := ⊤)).contDiffAt.analyticAt
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.tanh :=
+  ⟨0, Real.tanh_zero, fun _ h => FixedPoints.tanh_eq h⟩
 
 end unary.real.tanh

@@ -1,5 +1,6 @@
 import Odbas.NearMisses
 import Odbas.SymmetricInterval
+import Odbas.Twice
 
 /-! ([-1;1], 2…²−1) -/
 
@@ -44,5 +45,8 @@ theorem injective : ¬ Unary.Injective Odbas.SymmetricInterval.double :=
   fun h => h minus one ne.symm (from_minus.trans from_one.symm)
 
 theorem surjective : Unary.Surjective Odbas.SymmetricInterval.double := double_surjective
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.SymmetricInterval.double :=
+  Twice.two SymmetricInterval.one ⟨-1 / 2, by norm_num⟩ (Subtype.ext (by show (2 : ℝ) * 1 ^ 2 - 1 = 1; norm_num)) (Subtype.ext (by show (2 : ℝ) * (-1 / 2) ^ 2 - 1 = -1 / 2; norm_num)) (fun h => by have h : (1 : ℝ) = -1 / 2 := congrArg Subtype.val h; norm_num at h)
 
 end unary.interval_11.double_angle

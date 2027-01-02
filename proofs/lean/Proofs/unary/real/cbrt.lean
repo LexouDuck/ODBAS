@@ -1,6 +1,7 @@
 import Odbas.Analysis
 import Odbas.NearMisses
 import Odbas.Reals
+import Odbas.Twice
 
 /-! (ℝ, ³√…) -/
 
@@ -99,5 +100,8 @@ theorem smooth_except : Unary.Except.Smooth Odbas.Reals.cbrt 0 := fun a h => cbr
 
 theorem analytic_except : Unary.Except.Analytic Odbas.Reals.cbrt 0 :=
   fun a h => (cbrt_contDiffAt h).analyticAt
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.Reals.cbrt :=
+  Twice.two 0 1 (zero) (one) (zero_ne_one)
 
 end unary.real.cbrt

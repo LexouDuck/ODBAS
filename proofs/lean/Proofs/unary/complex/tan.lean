@@ -5,6 +5,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Domains
+import Odbas.FixedPoints
+import Odbas.Twice
 
 /-! (ℂ, tan) -/
 
@@ -124,5 +126,10 @@ theorem smooth :
 theorem analytic :
     PartialUnary.Analytic (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
   regular.analytic
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  FixedPoints.tan_second.elim fun x ⟨n, h, e⟩ => Twice.two 0 (x : ℂ) zero
+    ⟨by exact_mod_cast h, by rw [← Complex.ofReal_tan, e]⟩ (by exact_mod_cast n.symm)
 
 end unary.complex.tan

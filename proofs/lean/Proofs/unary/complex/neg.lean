@@ -1,3 +1,5 @@
+import Mathlib.Algebra.CharZero.Defs
+import Mathlib.Algebra.Module.NatInt
 import Odbas.Functions
 import Odbas.NearMisses
 
@@ -35,5 +37,8 @@ theorem analytic : Odbas.Unary.Analytic ((- ·) : ℂ → ℂ) := fun _ => analy
 
 theorem anti_identity_except : Unary.Except.AntiIdentity ((- ·) : ℂ → ℂ) 0 :=
   fun _ h e => h (neg_eq_self.mp e)
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint ((- ·) : ℂ → ℂ) :=
+  ⟨0, neg_zero, fun _ h => self_eq_neg.mp (Eq.symm h)⟩
 
 end unary.complex.neg

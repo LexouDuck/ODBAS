@@ -1,6 +1,7 @@
 import Mathlib.Tactic.NormNum
 import Odbas.ExactRoots
 import Odbas.Exponentials
+import Odbas.Twice
 
 /-! (ℕ, log₁₀) -/
 
@@ -73,5 +74,9 @@ theorem closed : ¬ PartialUnary.Closed (fun a b => 10 ^ b = a : ℕ → ℕ →
 
 theorem continuous : PartialUnary.Continuous (fun a b => 10 ^ b = a : ℕ → ℕ → Prop) :=
   ExactRoots.continuous_of_discrete (Exponential.Log.wellDefined e)
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 10 ^ b = a : ℕ → ℕ → Prop) :=
+  Twice.none has_fixed_point
 
 end unary.nat.log10

@@ -3,6 +3,7 @@ import Mathlib.Tactic.Positivity
 import Odbas.Domains
 import Odbas.ExactRoots
 import Odbas.NearMisses
+import Odbas.Twice
 
 /-! (ℕ, τ) -/
 
@@ -114,5 +115,9 @@ theorem subadditive :
 theorem continuous :
     PartialUnary.Continuous (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
   ExactRoots.continuous_of_discrete wellDefined
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
+  Twice.two 1 2 (one) (two) (by decide)
 
 end unary.nat.divisor_count

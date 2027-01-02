@@ -1,8 +1,10 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Odbas.FixedPoints
 import Odbas.Functions
 import Odbas.NearMisses
+import Odbas.Twice
 import Proofs.unary.complex.ln
 
 /-! (ℂ, exp) -/
@@ -81,5 +83,13 @@ theorem multiplicative : ¬ Odbas.Unary.Multiplicative Complex.exp := fun h => b
   have := h 1 0; rw [mul_zero, Complex.exp_zero, mul_one] at this; exact e_ne this.symm
 
 theorem analytic : Odbas.Unary.Analytic Complex.exp := fun _ => analyticAt_cexp
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Complex.exp :=
+  by
+  obtain ⟨z, i, h, _⟩ := FixedPoints.log (c := 1) (by norm_num) (by norm_num)
+  simp only [ComplexLogarithms.L, Complex.ofReal_one, div_one] at h
+  have e : Complex.exp z = z := by conv_lhs => rw [← h.2, Complex.exp_log h.1]
+  exact FixedPoints.conj (f := fun a b => Complex.exp a = b) e i (by
+    have := congrArg (starRingEnd ℂ) e; rwa [← Complex.exp_conj] at this)
 
 end unary.complex.exp

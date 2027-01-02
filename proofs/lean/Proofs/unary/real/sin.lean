@@ -2,6 +2,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Odbas.Analysis
+import Odbas.FixedPoints
+import Odbas.Twice
 
 /-! (ℝ, sin) -/
 
@@ -70,5 +72,8 @@ theorem convex : ¬ Odbas.Unary.Convex Real.sin := fun h => by
   rw [show 1 / 2 * 0 + (1 - 1 / 2) * Real.pi = Real.pi / 2 by ring] at this; norm_num at this
 
 theorem analytic : Odbas.Unary.Analytic Real.sin := fun _ => Real.analyticAt_sin
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.sin :=
+  ⟨0, Real.sin_zero, fun _ h => FixedPoints.sin_eq h⟩
 
 end unary.real.sin

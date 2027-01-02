@@ -4,6 +4,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Domains
 import Odbas.NearMisses
+import Odbas.Twice
 
 /-! (ℂ, …⁻¹) -/
 
@@ -99,5 +100,9 @@ theorem smooth : PartialUnary.Smooth (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℂ �
 
 theorem analytic : PartialUnary.Analytic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℂ → ℂ → Prop) :=
   regular.analytic
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℂ → ℂ → Prop) :=
+  Twice.two 1 (-1) (one) (minus) (by norm_num)
 
 end unary.complex.inv

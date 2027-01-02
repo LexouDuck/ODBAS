@@ -1,5 +1,6 @@
 import Mathlib.Tactic.NormNum
 import Odbas.ExactRoots
+import Odbas.Twice
 
 /-! (ℕ, ⁴√…) -/
 
@@ -81,5 +82,9 @@ theorem continuous : PartialUnary.Continuous (fun a b => b ^ 4 = a : ℕ → ℕ
 theorem periodic : ¬ PartialUnary.Periodic (fun a b => b ^ 4 = a : ℕ → ℕ → Prop) :=
   fun ⟨p, n, h⟩ => n <| by
   have : 1 ^ 4 = 1 + p := (h 1 1).mp rfl; omega
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => b ^ 4 = a : ℕ → ℕ → Prop) :=
+  Twice.two 0 1 (by norm_num) (by norm_num) (by norm_num)
 
 end unary.nat.fourth_root

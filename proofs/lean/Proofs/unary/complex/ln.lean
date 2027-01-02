@@ -3,7 +3,9 @@ import Mathlib.Tactic.NormNum
 import Odbas.ComplexLogarithms
 import Odbas.ComplexRoots
 import Odbas.Domains
+import Odbas.FixedPoints
 import Odbas.NearMisses
+import Odbas.Twice
 
 /-! (ℂ, ln) -/
 
@@ -117,5 +119,12 @@ theorem smooth :
 theorem analytic :
     ¬ PartialUnary.Analytic (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) :=
   fun ⟨g, e, c⟩ => continuous ⟨g, e, c.continuousOn⟩
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) :=
+  by
+  obtain ⟨z, i, h, k⟩ := FixedPoints.log (c := 1) (by norm_num) (by norm_num)
+  simp only [ComplexLogarithms.L, Complex.ofReal_one, div_one] at h k
+  exact FixedPoints.conj (f := fun a b => a ≠ 0 ∧ Complex.log a = b) h i k
 
 end unary.complex.ln

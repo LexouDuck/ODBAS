@@ -2,6 +2,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Analysis
 import Odbas.NumberPowers
 import Odbas.Slices
+import Odbas.Twice
 import Proofs.unary.complex.square
 
 /-! (ℍ, …²) -/
@@ -61,5 +62,9 @@ theorem multiplicative : ¬ Unary.Multiplicative (fun a => a ^ 2 : Quaternion �
   fun h => by
   have := congrArg (·.re) (h ⟨0, 1, 0, 0⟩ ⟨0, 0, 1, 0⟩)
   norm_num [pow_succ] at this
+
+theorem has_unique_fixed_point :
+    ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 2 : Quaternion ℝ → Quaternion ℝ) :=
+  Twice.two 0 1 (by norm_num) (by norm_num) (zero_ne_one)
 
 end unary.quaternion.square

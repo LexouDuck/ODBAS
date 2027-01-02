@@ -5,6 +5,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Odbas.Domains
 import Odbas.NearMisses
+import Odbas.Twice
 
 /-! (ℝ, ²√…) -/
 
@@ -145,5 +146,9 @@ theorem analytic : ¬ PartialUnary.Analytic (fun a b => 0 ≤ a ∧ √a = b : �
 
 theorem analytic_except :
     PartialUnary.Except.Analytic (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) 0 := regular.analytic
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  Twice.two 0 1 (zero) (one) (zero_ne_one)
 
 end unary.real.sqrt

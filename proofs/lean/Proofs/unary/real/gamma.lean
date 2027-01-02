@@ -1,5 +1,7 @@
 import Odbas.Domains
+import Odbas.FixedPoints
 import Odbas.Gamma
+import Odbas.Twice
 
 /-! (ℝ, Γ) -/
 
@@ -166,5 +168,9 @@ theorem smooth :
 theorem analytic :
     PartialUnary.Analytic (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
   Gamma.regular.analytic
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  FixedPoints.gamma_second.elim fun x ⟨n, h⟩ => Twice.two 1 x v1 h n.symm
 
 end unary.real.gamma

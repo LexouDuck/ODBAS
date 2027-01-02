@@ -1,6 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import Mathlib.Tactic.LinearCombination
 import Odbas.Analysis
+import Odbas.FixedPoints
+import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.real.sinh
 
@@ -58,5 +60,8 @@ theorem periodic : Unary.Periodic Complex.sinh :=
 
 theorem analytic : Unary.Analytic Complex.sinh :=
   fun _ => (Complex.contDiff_sinh (n := ⊤)).contDiffAt.analyticAt
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Complex.sinh :=
+  FixedPoints.sinh_second.elim fun z ⟨n, h⟩ => Twice.two 0 z Complex.sinh_zero h n.symm
 
 end unary.complex.sinh

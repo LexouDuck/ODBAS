@@ -1,4 +1,5 @@
 import Odbas.HypercomplexExp
+import Odbas.HypercomplexFixed
 import Odbas.NearMisses
 
 /-! (ℍ, exp) -/
@@ -60,5 +61,9 @@ theorem surjective : ¬ Unary.Surjective (Odbas.Hypercomplex.exp : Quaternion �
 theorem surjective_except :
     Unary.Except.Surjective (Odbas.Hypercomplex.exp : Quaternion ℝ → Quaternion ℝ) 0 :=
   Exp.surjective_except unit
+
+theorem has_unique_fixed_point :
+    ¬ Unary.HasUniqueFixedPoint (Odbas.Hypercomplex.exp : Quaternion ℝ → Quaternion ℝ) :=
+  Exp.not_hasUniqueFixedPoint unit
 
 end unary.quaternion.exp

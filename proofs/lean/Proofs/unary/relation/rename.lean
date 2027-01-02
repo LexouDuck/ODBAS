@@ -1,4 +1,5 @@
 import Odbas.PartialTableFacts
+import Odbas.Twice
 
 /-! (R, ρ) -/
 
@@ -62,5 +63,9 @@ theorem surjective :
   fun h => by
     obtain ⟨_, h⟩ := h 0 1 (blank ∅)
     exact absurd (rename_defined h).2.1.symm (Finset.insert_nonempty _ _).ne_empty
+
+theorem has_unique_fixed_point :
+    ∀ (x y : ℕ), ¬ PartialUnary.HasUniqueFixedPoint (Odbas.PartialUnary.results (Odbas.Table.rename x y)) :=
+  fun x y ⟨a, h, _⟩ => rename_changes x y a h
 
 end unary.relation.rename

@@ -1,4 +1,5 @@
 import Odbas.Functions
+import Odbas.Twice
 
 /-! (ℂ, sgn) -/
 
@@ -57,5 +58,8 @@ theorem continuous : ¬ Odbas.Unary.Continuous (fun z : ℂ => z / (‖z‖ : �
 theorem continuous_except : Unary.Except.Continuous (fun z : ℂ => z / (‖z‖ : ℂ)) 0 := fun a h =>
   continuousAt_id.div (Complex.continuous_ofReal.comp continuous_norm).continuousAt
     (Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr h))
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun z : ℂ => z / (‖z‖ : ℂ)) :=
+  Twice.two 0 1 (by simp) (by simp) (zero_ne_one)
 
 end unary.complex.sign

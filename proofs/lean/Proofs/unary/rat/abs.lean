@@ -1,5 +1,6 @@
 import Odbas.Functions
 import Odbas.Pieces
+import Odbas.Twice
 
 /-! (ℚ, |…|) -/
 
@@ -67,5 +68,8 @@ theorem continuously_differentiable_except :
 theorem smooth_except : Unary.Except.Smooth (fun x : ℚ => |x|) 0 := Odbas.Pieces.abs_smooth
 
 theorem analytic_except : Unary.Except.Analytic (fun x : ℚ => |x|) 0 := Odbas.Pieces.abs_analytic
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun x : ℚ => |x|) :=
+  Twice.two 0 1 (by simp) (by simp) (zero_ne_one)
 
 end unary.rat.abs

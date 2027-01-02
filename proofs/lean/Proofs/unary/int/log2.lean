@@ -1,5 +1,6 @@
 import Odbas.ExactRoots
 import Odbas.Exponentials
+import Odbas.Twice
 
 /-! (ℤ, log₂) -/
 
@@ -90,5 +91,9 @@ theorem closed : ¬ PartialUnary.Closed (fun a b => 0 ≤ b ∧ 2 ^ b.natAbs = a
 theorem continuous :
     PartialUnary.Continuous (fun a b => 0 ≤ b ∧ 2 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
   ExactRoots.continuous_of_discrete (Exponential.Log.wellDefined e)
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 0 ≤ b ∧ 2 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
+  Twice.none has_fixed_point
 
 end unary.int.log2

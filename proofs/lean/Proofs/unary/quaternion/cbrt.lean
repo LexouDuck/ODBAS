@@ -1,4 +1,5 @@
 import Odbas.HypercomplexRoots
+import Odbas.Twice
 
 /-! (ℍ, ³√…) -/
 
@@ -75,5 +76,9 @@ theorem surjective :
 theorem potent :
     ¬ PartialUnary.Potent (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
   Roots.not_potent p (by decide)
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Twice.two 0 1 (by simpa using Roots.real p le_rfl) (Roots.one p) zero_ne_one
 
 end unary.quaternion.cbrt

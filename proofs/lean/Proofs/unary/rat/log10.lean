@@ -1,5 +1,6 @@
 import Mathlib.Tactic.NormNum
 import Odbas.RealExponentials
+import Odbas.Twice
 
 /-! (ℚ, log₁₀) -/
 
@@ -110,5 +111,9 @@ theorem analytic : PartialUnary.Analytic (fun a b => (10 : ℝ) ^ (b : ℝ) = a 
 
 theorem continuous : PartialUnary.Continuous (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
   Exponential.rat_log_continuous (q := 10) (by norm_num) (by norm_num)
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Twice.none has_fixed_point
 
 end unary.rat.log10

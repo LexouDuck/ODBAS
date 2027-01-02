@@ -1,5 +1,7 @@
 import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Push
 import Mathlib.Topology.Instances.Int
 import Odbas.Domains
 import Odbas.NearMisses
@@ -144,5 +146,21 @@ theorem multiplicative :
 theorem continuous :
     PartialUnary.Continuous (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
   Domains.continuous continuous_of_discreteTopology.continuousOn
+
+theorem has_unique_fixed_point :
+    PartialUnary.HasUniqueFixedPoint (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  ⟨1, by decide, fun y ⟨h, e⟩ => by
+    -- (y − 1)! ≥ y from 4 on
+    obtain ⟨n, rfl⟩ : ∃ n : ℕ, y = n + 1 := ⟨(y - 1).toNat, by omega⟩
+    have e : n.factorial = n + 1 := by rw [add_sub_cancel_right, Int.toNat_natCast] at e; exact_mod_cast e
+    match n with
+    | 0 => rfl
+    | 1 => simp at e
+    | 2 => simp at e
+    | n + 3 =>
+      have a := Nat.factorial_pos (n + 1)
+      have : (n + 3).factorial = (n + 3) * ((n + 2) * (n + 1).factorial) := rfl
+      have : (n + 3) * ((n + 2) * 1) ≤ (n + 3) * ((n + 2) * (n + 1).factorial) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ a)
+      nlinarith⟩
 
 end unary.int.gamma

@@ -2,7 +2,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
+import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.Twice
 
 /-! (ℝ, sinh) -/
 
@@ -71,5 +73,8 @@ theorem convex : ¬ Unary.Convex Real.sinh := fun h => by
 
 theorem analytic : Unary.Analytic Real.sinh :=
   fun _ => (Real.contDiff_sinh (n := ⊤)).contDiffAt.analyticAt
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.sinh :=
+  ⟨0, Real.sinh_zero, fun _ h => FixedPoints.sinh_eq h⟩
 
 end unary.real.sinh

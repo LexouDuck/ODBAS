@@ -1,5 +1,7 @@
 import Odbas.ComplexLogarithms
+import Odbas.FixedPoints
 import Odbas.NearMisses
+import Odbas.Twice
 
 /-! (ℂ, log₂) -/
 
@@ -97,5 +99,13 @@ theorem smooth :
 theorem analytic :
     ¬ PartialUnary.Analytic (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
   ComplexLogarithms.not_analytic ComplexLogarithms.two
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  by
+  obtain ⟨c, e, c1, c2⟩ := ComplexLogarithms.two.real
+  obtain ⟨z, i, h, k⟩ := FixedPoints.log c1 c2
+  rw [← e] at h k
+  exact FixedPoints.conj h i k
 
 end unary.complex.log2

@@ -1,4 +1,5 @@
 import Odbas.Functions
+import Odbas.Twice
 
 /-! (ℂ, re) -/
 
@@ -40,5 +41,8 @@ theorem continuous : Odbas.Unary.Continuous (fun z : ℂ => (z.re : ℂ)) :=
 theorem differentiable : ¬ Odbas.Unary.Differentiable (fun z : ℂ => (z.re : ℂ)) :=
   Odbas.Functions.two_slopes (by simp) one_ne_zero Complex.I_ne_zero
     (c := 1) (d := 0) (fun r _ => by simp) (fun r _ => by simp) (by norm_num)
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun z : ℂ => (z.re : ℂ)) :=
+  Twice.two 0 1 (by simp) (by simp) (zero_ne_one)
 
 end unary.complex.re

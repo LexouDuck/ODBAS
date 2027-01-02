@@ -214,10 +214,17 @@ periodic = "2π"
 
 ["unary/real/cos"]
 has-fixed-point = "0.739…"
+has-unique-fixed-point = "0.739…"
 periodic = "2π"
 
 ["unary/real/tan"]
 periodic = "π"
+
+["unary/real/arccos"]
+has-unique-fixed-point = "0.739…"
+
+["unary/real/arccot"]
+has-unique-fixed-point = "0.860…"
 
 ["unary/complex/sin"]
 periodic = "2π"

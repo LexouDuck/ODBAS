@@ -8,6 +8,8 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Domains
+import Odbas.FixedPoints
+import Odbas.Twice
 
 /-! (ℝ, sec) -/
 
@@ -151,5 +153,18 @@ theorem smooth :
 theorem analytic :
     PartialUnary.Analytic (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
   regular.analytic
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  by
+  obtain ⟨x, n, h⟩ := FixedPoints.sec_second
+  have p := Real.pi_gt_three
+  -- and the other one is above 0, between 3π/2 and 2π
+  have c : ContinuousOn (fun x => x * Real.cos x) (Set.Icc (3 * Real.pi / 2) (2 * Real.pi)) := by fun_prop
+  have z : Real.cos (3 * Real.pi / 2) = 0 := by
+    rw [show 3 * Real.pi / 2 = Real.pi / 2 + Real.pi by ring, Real.cos_add_pi]; simp
+  obtain ⟨y, l, e⟩ := intermediate_value_Icc (by linarith) c
+    (show (1 : ℝ) ∈ Set.Icc _ _ from ⟨by simp [z], by simp; linarith⟩)
+  exact Twice.two x y h ⟨right_ne_zero_of_mul_eq_one e, (eq_inv_of_mul_eq_one_left e).symm⟩ (by linarith [l.1])
 
 end unary.real.sec

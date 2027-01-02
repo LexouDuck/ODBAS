@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Algebra.Ring.Periodic
 import Odbas.Analysis
 import Odbas.Cantor
+import Odbas.Twice
 
 /-! (ℝ, c) -/
 
@@ -96,5 +97,8 @@ theorem convex : ¬ Unary.Convex Odbas.cantor := fun h => by
 theorem continuous : Unary.Continuous Odbas.cantor := Cantor.continuous
 
 theorem differentiable : ¬ Unary.Differentiable Odbas.cantor := fun h => steep (h 0)
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.cantor :=
+  Twice.two 0 1 (zero) (one) (zero_ne_one)
 
 end unary.real.cantor

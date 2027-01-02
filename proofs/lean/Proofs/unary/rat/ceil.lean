@@ -1,4 +1,5 @@
 import Odbas.Functions
+import Odbas.Twice
 
 /-! (ℚ, ⌈…⌉) -/
 
@@ -50,5 +51,8 @@ theorem continuous : ¬ Odbas.Unary.Continuous (fun x : ℚ => (⌈x⌉ : ℚ)) 
   Odbas.Functions.jump_above (fun _ => 1) one_pos
     (fun x h g => by have : ⌈x⌉ = 1 := Int.ceil_eq_iff.mpr (by constructor <;> push_cast <;> linarith)
                      simp [this]) continuous_const (by norm_num)
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun x : ℚ => (⌈x⌉ : ℚ)) :=
+  Twice.two 0 1 (by simp) (by simp) (zero_ne_one)
 
 end unary.rat.ceil

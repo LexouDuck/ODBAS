@@ -2,7 +2,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
+import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.Twice
 
 /-! (ℝ, arsinh) -/
 
@@ -79,5 +81,8 @@ theorem convex : ¬ Unary.Convex Real.arsinh := fun h => by
 
 theorem analytic : Unary.Analytic Real.arsinh :=
   fun _ => (Real.contDiff_arsinh (n := ⊤)).contDiffAt.analyticAt
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.arsinh :=
+  ⟨0, Real.arsinh_zero, fun y h => FixedPoints.sinh_eq (by conv_lhs => rw [← show Real.arsinh y = y from h, Real.sinh_arsinh])⟩
 
 end unary.real.arsinh

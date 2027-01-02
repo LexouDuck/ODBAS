@@ -2,6 +2,7 @@ import Mathlib.Data.Nat.Fib.Basic
 import Mathlib.Tactic.IntervalCases
 import Odbas.Analysis
 import Odbas.NearMisses
+import Odbas.Twice
 
 /-! (ℕ, F) -/
 
@@ -82,5 +83,8 @@ theorem potent : ¬ Unary.Potent Nat.fib := fun h => by
       interval_cases x <;> decide
   obtain ⟨n, h⟩ := h 4
   exact absurd (h ▸ this n) (by decide)
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Nat.fib :=
+  Twice.two 0 1 (by decide) (by decide) (zero_ne_one)
 
 end unary.nat.fibonacci

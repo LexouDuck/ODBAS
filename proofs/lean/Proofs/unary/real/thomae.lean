@@ -4,6 +4,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
 import Odbas.Thomae
+import Odbas.Twice
 
 /-! (ℝ, T) -/
 
@@ -90,5 +91,8 @@ theorem convex : ¬ Unary.Convex Odbas.thomae := fun h => by
   norm_num at this
 
 theorem continuous : ¬ Unary.Continuous Odbas.thomae := not_continuous
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.thomae :=
+  Twice.two 1 (1 / 2) (one) (half) (by norm_num)
 
 end unary.real.thomae

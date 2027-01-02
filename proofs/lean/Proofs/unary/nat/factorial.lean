@@ -2,6 +2,7 @@ import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
+import Odbas.Twice
 
 /-! (ℕ, …!) -/
 
@@ -69,5 +70,8 @@ theorem potent : ¬ Unary.Potent Odbas.Nat.factorial := fun h => by
   have := up n
   have e : Odbas.Nat.factorial (Unary.power Odbas.Nat.factorial 3 (n + 1)) = Odbas.Nat.factorial 3 := hn
   omega
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.Nat.factorial :=
+  Twice.two 1 2 (by decide) (by decide) (by decide)
 
 end unary.nat.factorial

@@ -14,6 +14,7 @@
 # near another and it has them all, like any function there. If instead the fractions where it is rational
 # came as near as one wants to one of them, then its derivative there would have to be rational too.
 ["unary/rat/gamma"]
+has-unique-fixed-point = "Whether Γ is rational for fractions that are not whole"
 increasing = "Whether Γ(1/5) is rational"
 monotonic = "Whether Γ(1/5) is rational"
 differentiable = "Whether Γ is rational for fractions that are not whole"

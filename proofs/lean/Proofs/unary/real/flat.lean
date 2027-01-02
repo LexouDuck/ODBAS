@@ -90,4 +90,11 @@ theorem analytic : ¬ Unary.Analytic Odbas.flat := fun h => not_analyticAt (h 0)
 
 theorem analytic_except : Unary.Except.Analytic Odbas.flat 0 := fun _ => analyticAt
 
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.flat :=
+  ⟨0, zero, fun y h => by
+    rcases lt_trichotomy y 0 with l | l | l
+    · have : flat y = y := h; linarith [nonneg y]
+    · exact l
+    · exact absurd h (lt_self l).ne⟩
+
 end unary.real.flat

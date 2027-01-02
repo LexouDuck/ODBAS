@@ -8,6 +8,8 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Domains
+import Odbas.FixedPoints
+import Odbas.Twice
 
 /-! (ℝ, arccos) -/
 
@@ -156,5 +158,9 @@ theorem smooth :
 theorem analytic :
     ¬ PartialUnary.Analytic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
   not_analytic (a := 1) (by norm_num) steep
+
+theorem has_unique_fixed_point :
+    PartialUnary.HasUniqueFixedPoint (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  FixedPoints.once Real.strictAntiOn_arccos (fun _ h => ⟨h.1, h.2⟩) fixed
 
 end unary.real.arccos

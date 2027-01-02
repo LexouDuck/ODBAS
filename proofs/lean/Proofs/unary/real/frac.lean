@@ -1,5 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Odbas.Functions
+import Odbas.Twice
 
 /-! (ℝ, frac) -/
 
@@ -55,5 +56,8 @@ theorem convex : ¬ Odbas.Unary.Convex (fun x : ℝ => Int.fract x) :=
 theorem continuous : ¬ Odbas.Unary.Continuous (fun x : ℝ => Int.fract x) :=
   Odbas.Functions.jump_below (fun x => x) (a := 1) one_pos
     (fun x h g => Int.fract_eq_self.mpr ⟨h.le, g⟩) continuous_id (by norm_num)
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun x : ℝ => Int.fract x) :=
+  Twice.two 0 (1 / 2) (by simp) (Int.fract_eq_self.mpr (by norm_num)) (by norm_num)
 
 end unary.real.frac

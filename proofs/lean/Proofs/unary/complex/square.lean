@@ -5,6 +5,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Analysis
 import Odbas.ComplexRoots
 import Odbas.NumberPowers
+import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.nat.square
 
@@ -60,5 +61,8 @@ theorem analytic : Unary.Analytic (fun a => a ^ 2 : ℂ → ℂ) := fun _ => ana
 
 theorem surjective : Unary.Surjective (fun a => a ^ 2 : ℂ → ℂ) :=
   fun a => ⟨_, ComplexRoots.root_pow (n := 2) (by decide) a⟩
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 2 : ℂ → ℂ) :=
+  Twice.two 0 1 (by norm_num) (by norm_num) (zero_ne_one)
 
 end unary.complex.square

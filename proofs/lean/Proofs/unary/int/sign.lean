@@ -2,6 +2,7 @@ import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
+import Odbas.Twice
 
 /-! (ℤ, sgn) -/
 
@@ -39,5 +40,8 @@ theorem subadditive : ¬ Odbas.Unary.Subadditive Int.sign :=
   fun h => absurd (h 2 (-1)) (by decide)
 
 theorem continuous : Unary.Continuous Int.sign := continuous_of_discreteTopology
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Int.sign :=
+  Twice.two 0 1 (by norm_num) (by norm_num) (by norm_num)
 
 end unary.int.sign

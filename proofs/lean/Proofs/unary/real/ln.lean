@@ -4,6 +4,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Domains
+import Odbas.Twice
 
 /-! (ℝ, ln) -/
 
@@ -130,5 +131,9 @@ theorem smooth : PartialUnary.Smooth (fun a b => 0 < a ∧ Real.log a = b : ℝ 
 
 theorem analytic : PartialUnary.Analytic (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
   regular.analytic
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  Twice.none has_fixed_point
 
 end unary.real.ln

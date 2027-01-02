@@ -8,6 +8,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Domains
+import Odbas.Twice
 
 /-! (ℝ, cot) -/
 
@@ -155,5 +156,11 @@ theorem smooth :
 theorem analytic :
     PartialUnary.Analytic (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
   regular.analytic
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  fixed.elim fun x ⟨h, e⟩ => Twice.two x (-x) ⟨h, e⟩
+    ⟨by rw [Real.sin_neg]; exact neg_ne_zero.mpr h, by rw [Real.sin_neg, Real.cos_neg, div_neg, e]⟩ fun k =>
+      h (by rw [show x = 0 by linarith, Real.sin_zero])
 
 end unary.real.cot

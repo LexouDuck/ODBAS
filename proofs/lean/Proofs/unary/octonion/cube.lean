@@ -1,5 +1,6 @@
 import Odbas.Analysis
 import Odbas.Slices
+import Odbas.Twice
 import Proofs.unary.complex.cube
 import Proofs.unary.quaternion.cube
 
@@ -67,5 +68,9 @@ theorem multiplicative :
     ¬ Unary.Multiplicative (Odbas.Hypercomplex.third : Odbas.Octonion → Odbas.Octonion) :=
   not_multiplicative_up
     (fun a => by simp only [third, up_mul, pow_succ, pow_zero, one_mul]) unary.quaternion.cube.multiplicative
+
+theorem has_unique_fixed_point :
+    ¬ Unary.HasUniqueFixedPoint (Odbas.Hypercomplex.third : Odbas.Octonion → Odbas.Octonion) :=
+  Twice.two 0 1 (by simp [second, third, fourth]) (by simp [second, third, fourth]) (zero_ne_one)
 
 end unary.octonion.cube

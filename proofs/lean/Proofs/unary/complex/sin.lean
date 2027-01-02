@@ -1,5 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import Odbas.Analysis
+import Odbas.FixedPoints
+import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.real.sin
 
@@ -51,5 +53,8 @@ theorem periodic : Unary.Periodic Complex.sin :=
 
 theorem analytic : Unary.Analytic Complex.sin :=
   fun _ => (Complex.contDiff_sin (n := ⊤)).contDiffAt.analyticAt
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Complex.sin :=
+  FixedPoints.sin_second.elim fun z ⟨n, h⟩ => Twice.two 0 z Complex.sin_zero h n.symm
 
 end unary.complex.sin

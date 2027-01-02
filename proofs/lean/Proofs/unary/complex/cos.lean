@@ -1,5 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import Odbas.Analysis
+import Odbas.FixedPoints
+import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.real.cos
 
@@ -52,5 +54,9 @@ theorem periodic : Unary.Periodic Complex.cos :=
 
 theorem analytic : Unary.Analytic Complex.cos :=
   fun _ => (Complex.contDiff_cos (n := ⊤)).contDiffAt.analyticAt
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Complex.cos :=
+  FixedPoints.cos_second.elim fun z ⟨i, h⟩ => FixedPoints.conj (f := fun a b => Complex.cos a = b) h i (by
+    have := congrArg (starRingEnd ℂ) h; rwa [← Complex.cos_conj] at this)
 
 end unary.complex.cos

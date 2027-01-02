@@ -1,5 +1,7 @@
 import Odbas.Analysis
+import Odbas.FixedPoints
 import Odbas.Reals
+import Odbas.Twice
 
 /-! (ℝ, erf) -/
 
@@ -92,5 +94,8 @@ theorem convex : ¬ Unary.Convex Odbas.Reals.erf := fun h => no_double fun x _ =
   rw [show 1 / 2 * 0 + (1 - 1 / 2) * (2 * x) = x by ring, erf_zero] at this; linarith
 
 theorem smooth : Unary.Smooth Odbas.Reals.erf := erf_smooth
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.Reals.erf :=
+  FixedPoints.erf_second.elim fun x ⟨n, h⟩ => Twice.two 0 x erf_zero h n.symm
 
 end unary.real.erf

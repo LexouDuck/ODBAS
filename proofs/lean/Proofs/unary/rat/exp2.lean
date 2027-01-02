@@ -1,5 +1,6 @@
 import Mathlib.Tactic.NormNum
 import Odbas.RealExponentials
+import Odbas.Twice
 
 /-! (ℚ, 2^{…}) -/
 
@@ -102,5 +103,9 @@ theorem analytic : PartialUnary.Analytic (fun a b => (2 : ℝ) ^ (a : ℝ) = b :
 
 theorem continuous : PartialUnary.Continuous (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
   Exponential.rat_continuous (q := 2) le_rfl (by norm_num)
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  Twice.none has_fixed_point
 
 end unary.rat.exp2

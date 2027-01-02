@@ -35,4 +35,7 @@ theorem continuous : Unary.Continuous Int.neg := continuous_of_discreteTopology
 
 -- Not proved here, though the rules may settle it: surjective
 
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Int.neg :=
+  ⟨0, neg_zero, fun y h => by have h : -y = y := h; omega⟩
+
 end unary.int.neg

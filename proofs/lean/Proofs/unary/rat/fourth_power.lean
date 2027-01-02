@@ -6,6 +6,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Rat
 import Odbas.Analysis
 import Odbas.NumberPowers
+import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.nat.fourth_power
 
@@ -81,5 +82,8 @@ theorem convex : Unary.Convex (fun a => a ^ 4 : ℚ → ℚ) := fun a b t ⟨h, 
 theorem surjective : ¬ Unary.Surjective (fun a => a ^ 4 : ℚ → ℚ) := fun h => by
   obtain ⟨x, h⟩ := h 2
   exact NumberPowers.not_two_rat (n := 4) (by decide) x h
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 4 : ℚ → ℚ) :=
+  Twice.two 0 1 (by norm_num) (by norm_num) (zero_ne_one)
 
 end unary.rat.fourth_power

@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.NormNum
 import Odbas.ExactRoots
+import Odbas.Twice
 
 /-! (ℚ, ⁴√…) -/
 
@@ -99,5 +100,9 @@ theorem continuous : PartialUnary.Continuous (fun a b => 0 ≤ b ∧ b ^ 4 = a :
       rw [← h.2]; push_cast
       rw [show (x : ℝ) ^ 4 = (x ^ 2) ^ 2 by ring, Real.sqrt_sq (sq_nonneg _), Real.sqrt_sq x0])
     fun a _ _ => (Real.continuous_sqrt.comp Real.continuous_sqrt).continuousAt
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  Twice.two 0 1 (by norm_num) (by norm_num) (by norm_num)
 
 end unary.rat.fourth_root

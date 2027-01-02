@@ -2,6 +2,7 @@ import Mathlib.NumberTheory.PrimeCounting
 import Odbas.Domains
 import Odbas.ExactRoots
 import Odbas.NearMisses
+import Odbas.Twice
 
 /-! (ℕ, p_{…}) -/
 
@@ -120,5 +121,9 @@ theorem subadditive :
 theorem continuous :
     PartialUnary.Continuous (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
   ExactRoots.continuous_of_discrete wellDefined
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  Twice.none has_fixed_point
 
 end unary.nat.nth_prime

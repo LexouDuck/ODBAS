@@ -19,4 +19,7 @@ theorem surjective : Surjective Odbas.Kleene.not := by decide
 
 -- Not proved here, though the rules may settle it: potent, increasing, strictly-increasing, decreasing, strictly-decreasing, even, odd, periodic, additive, multiplicative, subadditive, convex, continuous, differentiable, continuously-differentiable, smooth, analytic
 
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.Kleene.not :=
+  by decide
+
 end unary.kleene.not

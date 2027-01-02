@@ -2,6 +2,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Odbas.Analysis
+import Odbas.FixedPoints
+import Odbas.Twice
 
 /-! (ℝ, arctan) -/
 
@@ -66,5 +68,8 @@ theorem analytic : Odbas.Unary.Analytic Real.arctan :=
 
 theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing Real.arctan := fun h => by
   have := h 0 1 one_pos; norm_num at this; linarith [Real.pi_pos]
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.arctan :=
+  ⟨0, Real.arctan_zero, fun _ h => FixedPoints.arctan_eq h⟩
 
 end unary.real.arctan

@@ -1,5 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Odbas.Functions
+import Odbas.Twice
 
 /-! (ℝ, ⌊…⌋) -/
 
@@ -50,5 +51,8 @@ theorem convex : ¬ Odbas.Unary.Convex (fun x : ℝ => (⌊x⌋ : ℝ)) :=
 theorem continuous : ¬ Odbas.Unary.Continuous (fun x : ℝ => (⌊x⌋ : ℝ)) :=
   Odbas.Functions.jump_below (fun _ => 0) (a := 1) one_pos
     (fun x h g => by simp [Int.floor_eq_zero_iff.mpr ⟨h.le, g⟩]) continuous_const (by norm_num)
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun x : ℝ => (⌊x⌋ : ℝ)) :=
+  Twice.two 0 1 (by simp) (by simp) (zero_ne_one)
 
 end unary.real.floor

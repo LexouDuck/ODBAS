@@ -1,5 +1,6 @@
 import Odbas.NearMisses
 import Odbas.SymmetricInterval
+import Odbas.Twice
 
 /-! ([-1;1], |…|) -/
 
@@ -44,5 +45,8 @@ theorem injective : ¬ Unary.Injective Odbas.SymmetricInterval.abs :=
 
 theorem surjective : ¬ Unary.Surjective Odbas.SymmetricInterval.abs := fun h => by
   obtain ⟨x, h⟩ := h minus; exact never x h
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.SymmetricInterval.abs :=
+  Twice.two SymmetricInterval.zero SymmetricInterval.one (Subtype.ext abs_zero) (Subtype.ext abs_one) (fun h => zero_ne_one (congrArg Subtype.val h))
 
 end unary.interval_11.abs

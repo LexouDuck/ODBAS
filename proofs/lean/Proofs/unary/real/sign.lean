@@ -1,6 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Odbas.Functions
 import Odbas.Pieces
+import Odbas.Twice
 
 /-! (ℝ, sgn) -/
 
@@ -88,5 +89,9 @@ theorem smooth_except :
 theorem analytic_except :
     Unary.Except.Analytic (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) 0 :=
   Odbas.Pieces.sign_analytic
+
+theorem has_unique_fixed_point :
+    ¬ Unary.HasUniqueFixedPoint (fun x : ℝ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  Twice.two 0 1 (by norm_num) (by norm_num) (by norm_num)
 
 end unary.real.sign

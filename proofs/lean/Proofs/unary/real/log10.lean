@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic.NormNum
 import Odbas.Domains
 import Odbas.RealExponentials
+import Odbas.Twice
 
 /-! (ℝ, log₁₀) -/
 
@@ -116,5 +117,9 @@ theorem smooth : PartialUnary.Smooth (fun a b => 0 < a ∧ Real.logb 10 a = b : 
 
 theorem analytic : PartialUnary.Analytic (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
   regular.analytic
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Twice.none has_fixed_point
 
 end unary.real.log10

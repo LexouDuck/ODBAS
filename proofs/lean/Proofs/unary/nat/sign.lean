@@ -2,6 +2,7 @@ import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
+import Odbas.Twice
 
 /-! (ℕ, sgn) -/
 
@@ -55,5 +56,8 @@ theorem subadditive : Odbas.Unary.Subadditive (fun n : Nat => if 0 < n then 1 el
 
 theorem continuous : Unary.Continuous (fun n : Nat => if 0 < n then 1 else 0) :=
   continuous_of_discreteTopology
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun n : Nat => if 0 < n then 1 else 0) :=
+  Twice.two 0 1 (by decide) (by decide) (by decide)
 
 end unary.nat.sign

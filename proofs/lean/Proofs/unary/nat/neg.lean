@@ -75,4 +75,8 @@ theorem periodic : ¬ PartialUnary.Periodic (fun a b => a + b = 0 : ℕ → ℕ 
   fun ⟨p, n, h⟩ => n <| by
   have : 0 + p + 0 = 0 := (h 0 0).mp rfl; omega
 
+theorem has_unique_fixed_point :
+    PartialUnary.HasUniqueFixedPoint (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  ⟨0, rfl, fun y h => by omega⟩
+
 end unary.nat.neg

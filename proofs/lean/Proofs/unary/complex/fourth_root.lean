@@ -2,6 +2,7 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
 import Odbas.ComplexRoots
+import Odbas.Twice
 
 /-! (ℂ, ⁴√…) -/
 
@@ -108,5 +109,8 @@ theorem multiplicative : ¬ Unary.Multiplicative (fun a => a ^ (1 / 4 : ℂ) : �
 
 theorem continuous : ¬ Unary.Continuous (fun a => a ^ (1 / 4 : ℂ) : ℂ → ℂ) :=
   fourth_root_jumps (f := f) root one
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ (1 / 4 : ℂ) : ℂ → ℂ) :=
+  Twice.two 0 1 (zero) (one) (zero_ne_one)
 
 end unary.complex.fourth_root

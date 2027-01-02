@@ -5,6 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
 import Odbas.NumberPowers
+import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.nat.fourth_power
 
@@ -81,5 +82,8 @@ theorem surjective : ¬ Unary.Surjective (fun a => a ^ 4 : ℝ → ℝ) := fun h
   obtain ⟨x, h⟩ := h (-1)
   have h : x ^ 4 = -1 := h
   linarith [(by decide : Even 4).pow_nonneg x]
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 4 : ℝ → ℝ) :=
+  Twice.two 0 1 (by norm_num) (by norm_num) (zero_ne_one)
 
 end unary.real.fourth_power

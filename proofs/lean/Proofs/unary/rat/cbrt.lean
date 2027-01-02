@@ -1,6 +1,7 @@
 import Mathlib.Tactic.NormNum
 import Odbas.ExactRoots
 import Odbas.Reals
+import Odbas.Twice
 
 /-! (ℚ, ³√…) -/
 
@@ -92,5 +93,9 @@ theorem continuous : PartialUnary.Continuous (fun a b => b ^ 3 = a : ℚ → ℚ
   continuous_of_real (g := Reals.cbrt)
     (fun a x h => Reals.cbrt_eq (by rw [← h]; push_cast; rfl))
     fun a _ _ => Reals.cbrt_continuous.continuousAt
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
+  Twice.two 0 1 (by norm_num) (by norm_num) (by norm_num)
 
 end unary.rat.cbrt

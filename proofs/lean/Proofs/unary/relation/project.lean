@@ -1,4 +1,5 @@
 import Odbas.PartialTableFacts
+import Odbas.Twice
 
 /-! (R, π) -/
 
@@ -58,5 +59,17 @@ theorem surjective :
     ¬ ∀ (X : Finset ℕ), PartialUnary.Surjective (PartialUnary.results (project X)) :=
   fun h => by
     obtain ⟨_, h⟩ := h ∅ (blank {0}); exact absurd (project_columns h) (by decide)
+
+/-- One row, with NULL everywhere. -/
+private def empty_row (X : Finset ℕ) : Table := ⟨X, {nulls X}, fun r h => by
+  obtain rfl := Finset.mem_singleton.mp h
+  exact ⟨fun p hp q hq e => by
+    obtain ⟨_, _, rfl⟩ := Finset.mem_image.mp hp; obtain ⟨_, _, rfl⟩ := Finset.mem_image.mp hq
+    exact congrArg (·, none) e, nulls_columns X⟩⟩
+
+theorem has_unique_fixed_point :
+    ∀ (X : Finset ℕ), ¬ PartialUnary.HasUniqueFixedPoint (Odbas.PartialUnary.results (Odbas.Table.project X)) :=
+  fun X => Twice.two (blank X) (empty_row X) (project_own (blank X)) (project_own (empty_row X)) fun h => by
+    exact Finset.singleton_ne_empty _ (congrArg rows h).symm
 
 end unary.relation.project

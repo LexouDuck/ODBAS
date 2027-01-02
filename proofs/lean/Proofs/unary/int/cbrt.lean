@@ -1,5 +1,6 @@
 import Mathlib.Tactic.NormNum
 import Odbas.ExactRoots
+import Odbas.Twice
 
 /-! (ℤ, ³√…) -/
 
@@ -86,5 +87,9 @@ theorem odd : PartialUnary.Odd (fun a b => b ^ 3 = a : ℤ → ℤ → Prop) :=
 
 theorem continuous : PartialUnary.Continuous (fun a b => b ^ 3 = a : ℤ → ℤ → Prop) :=
   continuous_of_discrete (ExactRoots.wellDefined roots)
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => b ^ 3 = a : ℤ → ℤ → Prop) :=
+  Twice.two 0 1 (by norm_num) (by norm_num) (by norm_num)
 
 end unary.int.cbrt

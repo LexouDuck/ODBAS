@@ -1,7 +1,9 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Odbas.Analysis
 import Odbas.ComplexLogarithms
+import Odbas.FixedPoints
 import Odbas.NearMisses
+import Odbas.Twice
 import Odbas.UnaryPart
 import Proofs.unary.real.exp2
 
@@ -77,5 +79,15 @@ theorem has_fixed_point : Unary.HasFixedPoint (fun a => 2 ^ a : ℂ → ℂ) := 
 theorem analytic : Unary.Analytic (fun a => 2 ^ a : ℂ → ℂ) := fun a => by
   have : (fun a => 2 ^ a : ℂ → ℂ) = fun a => Complex.exp (Complex.log 2 * a) := funext formula
   rw [this]; exact analyticAt_cexp.comp (analyticAt_const.mul analyticAt_id)
+
+theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => 2 ^ a : ℂ → ℂ) :=
+  by
+  obtain ⟨c, e, c1, c2⟩ := ComplexLogarithms.two.real
+  obtain ⟨z, i, h, k⟩ := FixedPoints.log c1 c2
+  rw [← e] at h k
+  have exp {z : ℂ} (h : ComplexLogarithms.L (Complex.log 2) z z) : (2 : ℂ) ^ z = z := by
+    have := (div_eq_iff ln_ne).mp h.2
+    rw [formula, mul_comm, ← this, Complex.exp_log h.1]
+  exact FixedPoints.conj (f := fun a b => (2 : ℂ) ^ a = b) (exp h) i (exp k)
 
 end unary.complex.exp2

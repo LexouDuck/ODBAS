@@ -91,4 +91,11 @@ theorem convex : ¬ Unary.Convex Odbas.dirichlet := fun h => by
 
 theorem continuous : ¬ Unary.Continuous Odbas.dirichlet := dirichlet_not_continuous
 
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.dirichlet :=
+  ⟨1, dirichlet_one, fun y h => by
+    by_cases r : ∃ q : ℚ, (q : ℝ) = y
+    · obtain ⟨q, rfl⟩ := r; exact h.symm.trans (dirichlet_rat q)
+    · have h : 0 = y := (dirichlet_irrational fun ⟨q, e⟩ => r ⟨q, e⟩).symm.trans h
+      exact absurd ⟨0, by rw [Rat.cast_zero, h]⟩ r⟩
+
 end unary.real.dirichlet

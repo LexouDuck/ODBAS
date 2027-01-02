@@ -1,5 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Odbas.Functions
+import Odbas.Twice
 
 /-! (ℝ, round) -/
 
@@ -56,5 +57,9 @@ theorem continuous : ¬ Unary.Continuous (fun x : ℝ => (Odbas.Functions.neares
       have : nearest x = 0 := by
         rw [nearest_nonneg h.le, Int.floor_eq_zero_iff]; constructor <;> linarith
       simp [this]) continuous_const (by norm_num [nearest])
+
+theorem has_unique_fixed_point :
+    ¬ Unary.HasUniqueFixedPoint (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) :=
+  Twice.two 0 1 (by norm_num [nearest]) (by norm_num [nearest]) (zero_ne_one)
 
 end unary.real.round

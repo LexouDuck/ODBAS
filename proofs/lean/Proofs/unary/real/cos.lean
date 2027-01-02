@@ -3,6 +3,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Analysis
+import Odbas.FixedPoints
+import Odbas.Twice
 
 /-! (ℝ, cos) -/
 
@@ -81,5 +83,8 @@ theorem convex : ¬ Odbas.Unary.Convex Real.cos := fun h => by
   rw [show 1 / 2 * -Real.pi + (1 - 1 / 2) * Real.pi = 0 by ring] at this; norm_num at this
 
 theorem analytic : Odbas.Unary.Analytic Real.cos := fun _ => Real.analyticAt_cos
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.cos :=
+  FixedPoints.cos_unique
 
 end unary.real.cos

@@ -5,6 +5,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Rat
 import Odbas.Domains
 import Odbas.NearMisses
+import Odbas.Twice
 
 /-! (ℚ, …⁻¹) -/
 
@@ -120,5 +121,9 @@ theorem smooth : PartialUnary.Smooth (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ �
 
 theorem analytic : PartialUnary.Analytic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
   regular.analytic
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  Twice.two 1 (-1) (one) (minus) (by norm_num)
 
 end unary.rat.inv

@@ -1,5 +1,6 @@
 import Odbas.Analysis
 import Odbas.Slices
+import Odbas.Twice
 import Proofs.unary.complex.fourth_power
 import Proofs.unary.octonion.fourth_power
 
@@ -71,5 +72,9 @@ theorem multiplicative :
     ¬ Unary.Multiplicative (Odbas.Hypercomplex.fourth : Odbas.Sedenion → Odbas.Sedenion) :=
   not_multiplicative_up
     fourth_up unary.octonion.fourth_power.multiplicative
+
+theorem has_unique_fixed_point :
+    ¬ Unary.HasUniqueFixedPoint (Odbas.Hypercomplex.fourth : Odbas.Sedenion → Odbas.Sedenion) :=
+  Twice.two 0 1 (by simp [second, third, fourth]) (by simp [second, third, fourth]) (zero_ne_one)
 
 end unary.sedenion.fourth_power

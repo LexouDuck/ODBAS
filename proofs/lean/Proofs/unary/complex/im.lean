@@ -56,4 +56,10 @@ theorem differentiable : ¬ Odbas.Unary.Differentiable (fun z : ℂ => (z.im : �
     (c := 0) (d := -Complex.I) (fun r _ => by simp)
     (fun r _ => by simp; linear_combination (r : ℂ) * Complex.I_mul_I) (by simp)
 
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint (fun z : ℂ => (z.im : ℂ)) :=
+  ⟨0, by simp, fun z h => by
+    have h : (z.im : ℂ) = z := h
+    have i : z.im = 0 := by have := congrArg Complex.im h; simpa using this.symm
+    rw [← h, i, Complex.ofReal_zero]⟩
+
 end unary.complex.im

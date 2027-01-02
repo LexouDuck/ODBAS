@@ -1,7 +1,9 @@
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Analysis
+import Odbas.FixedPoints
 import Odbas.Reals
+import Odbas.Twice
 
 /-! (ℝ, arccot) -/
 
@@ -92,5 +94,8 @@ theorem convex : ¬ Unary.Convex Odbas.Reals.arccot := fun h => by
   linarith [lt_pi (-3), Real.pi_pos]
 
 theorem analytic : Unary.Analytic Odbas.Reals.arccot := fun _ => smooth'.contDiffAt.analyticAt
+
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.Reals.arccot :=
+  FixedPoints.once (FixedPoints.arccot_strictAnti.strictAntiOn Set.univ) (fun _ h => ⟨trivial, h⟩) has_fixed_point
 
 end unary.real.arccot

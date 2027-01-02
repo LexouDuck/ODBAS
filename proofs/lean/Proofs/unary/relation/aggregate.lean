@@ -1,4 +1,5 @@
 import Odbas.PartialTableFacts
+import Odbas.Twice
 
 /-! (R, γ) -/
 
@@ -79,5 +80,9 @@ theorem surjective :
     ¬ ∀ (X : Finset ℕ) (y : ℕ) (g : Finset Row → Option ℕ), PartialUnary.Surjective (PartialUnary.results (aggregate X y g)) :=
   fun h => by
     obtain ⟨_, h⟩ := h ∅ 0 count (blank ∅); exact absurd (aggregate_columns h) (by decide)
+
+theorem has_unique_fixed_point :
+    ¬ ∀ (X : Finset ℕ) (y : ℕ) (g : Finset Odbas.Row → Option ℕ), PartialUnary.HasUniqueFixedPoint (Odbas.PartialUnary.results (Odbas.Table.aggregate X y g)) :=
+  fun h => Twice.two (blank {0}) (table [0] [[1]]) (by decide) (by decide) (by decide) (h ∅ 0 count)
 
 end unary.relation.aggregate

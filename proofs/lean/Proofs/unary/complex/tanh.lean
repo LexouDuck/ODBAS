@@ -3,6 +3,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Domains
+import Odbas.FixedPoints
+import Odbas.Twice
 
 /-! (ℂ, tanh) -/
 
@@ -126,5 +128,12 @@ theorem smooth :
 theorem analytic :
     PartialUnary.Analytic (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
   regular.analytic
+
+theorem has_unique_fixed_point :
+    ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
+  FixedPoints.tan_second.elim fun x ⟨n, h, e⟩ => Twice.two 0 (x * Complex.I : ℂ) zero
+    -- tanh(i x) = i tan(x)
+    ⟨by rw [Complex.cosh_mul_I]; exact_mod_cast h, by rw [Complex.tanh_mul_I, ← Complex.ofReal_tan, e]⟩
+    (mul_ne_zero (by exact_mod_cast n) Complex.I_ne_zero).symm
 
 end unary.complex.tanh

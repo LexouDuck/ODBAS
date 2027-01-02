@@ -2,7 +2,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Domains
+import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.Twice
 
 /-! (ℝ, artanh) -/
 
@@ -142,5 +144,9 @@ theorem smooth :
 theorem analytic :
     PartialUnary.Analytic (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
   regular.analytic
+
+theorem has_unique_fixed_point :
+    PartialUnary.HasUniqueFixedPoint (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  ⟨0, by simp, fun y ⟨h, e⟩ => FixedPoints.tanh_eq (by conv_lhs => rw [← e, Real.tanh_artanh h])⟩
 
 end unary.real.artanh

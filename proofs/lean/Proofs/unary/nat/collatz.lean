@@ -65,4 +65,7 @@ theorem potent : ¬ Unary.Potent Odbas.collatz := fun h => by
   obtain ⟨n, h⟩ := h 3
   have := this n; rw [h] at this; exact absurd this (by simp [Falling, Odbas.collatz])
 
+theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.collatz :=
+  ⟨0, rfl, fun y (h : Odbas.collatz y = y) => by unfold Odbas.collatz at h; split at h <;> omega⟩
+
 end unary.nat.collatz
