@@ -1,6 +1,10 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.Bounds
 import Odbas.Orbits
 import Odbas.RealExponentials
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -123,5 +127,17 @@ theorem exponential : PartialUnary.Exponential (fun a b => (2 : ℝ) ^ (a : ℝ)
 
 theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
   SumsProducts.partial_logarithmic_one well_defined (x := 2) (by norm_num) (by norm_num)
+
+theorem extensive : PartialUnary.Extensive (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  fun a x h => by
+  have two (x : ℝ) : x ≤ 2 ^ x := by
+    rcases lt_or_ge x 0 with n | p
+    · exact n.le.trans (Real.rpow_pos_of_pos two_pos x).le
+    · have a : ((⌊x⌋₊ + 1 : ℕ) : ℝ) ≤ 2 ^ ⌊x⌋₊ := by exact_mod_cast Nat.lt_two_pow_self (n := ⌊x⌋₊)
+      have b : (2 : ℝ) ^ (⌊x⌋₊ : ℝ) ≤ 2 ^ x := Real.rpow_le_rpow_of_exponent_le one_le_two (Nat.floor_le p)
+      rw [Real.rpow_natCast] at b
+      have c := Nat.lt_floor_add_one x
+      push_cast at a; linarith
+  have := two a; rw [h] at this; exact_mod_cast this
 
 end unary.rat.exp2

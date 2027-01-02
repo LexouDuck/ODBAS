@@ -1,3 +1,5 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
@@ -62,5 +64,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun n : Nat => if
 
 theorem exponential : ¬ Unary.Exponential (fun n : Nat => if 0 < n then 1 else 0) :=
   fun h => absurd (h 0 1) (by decide)
+
+theorem extensive : ¬ Unary.Extensive (fun n : Nat => if 0 < n then 1 else 0) :=
+  fun h => absurd (h 2) (by decide)
 
 end unary.nat.sign

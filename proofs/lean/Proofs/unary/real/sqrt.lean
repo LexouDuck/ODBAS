@@ -1,11 +1,16 @@
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Convex.Mul
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Odbas.Bounds
 import Odbas.Domains
 import Odbas.NearMisses
 import Odbas.RealOrbits
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -166,5 +171,8 @@ theorem exponential : ¬ PartialUnary.Exponential (fun a b => 0 ≤ a ∧ √a =
 
 theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
   SumsProducts.partial_logarithmic_one well_defined one one_ne_zero
+
+theorem extensive : ¬ PartialUnary.Extensive (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  fun h => absurd (h 4 2 ⟨by norm_num, by rw [show (4 : ℝ) = 2 ^ 2 by norm_num]; exact Real.sqrt_sq two_pos.le⟩) (by norm_num)
 
 end unary.real.sqrt

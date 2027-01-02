@@ -1,4 +1,7 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.Bounds
 import Odbas.Collatz
 import Odbas.NearMisses
 
@@ -70,5 +73,8 @@ theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.collatz :=
 
 theorem exponential : ¬ Unary.Exponential Odbas.collatz :=
   fun h => absurd (h 0 1) (by decide)
+
+theorem extensive : ¬ Unary.Extensive Odbas.collatz :=
+  fun h => absurd (h 2) (by decide)
 
 end unary.nat.collatz

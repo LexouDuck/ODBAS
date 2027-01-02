@@ -1,7 +1,11 @@
 import Mathlib.Algebra.Order.Ring.Nat
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.Bounds
 import Odbas.Climbing
 import Odbas.Exponentials
+import Odbas.Steepness
 
 /-! (ℕ, 2^{…}) -/
 
@@ -66,5 +70,8 @@ theorem continuous : Unary.Continuous (fun a => 2 ^ a : ℕ → ℕ) := continuo
 
 theorem exponential : Unary.Exponential (fun a => 2 ^ a : ℕ → ℕ) :=
   fun a b => pow_add 2 a b
+
+theorem extensive : Unary.Extensive (fun a => 2 ^ a : ℕ → ℕ) :=
+  fun a => (Nat.lt_two_pow_self).le
 
 end unary.nat.exp2

@@ -1,6 +1,9 @@
 import Mathlib.Data.Nat.Fib.Basic
 import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.Bounds
 import Odbas.NearMisses
 import Odbas.Orbits
 import Odbas.Twice
@@ -99,5 +102,8 @@ theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Nat.fib :=
 
 theorem exponential : ¬ Unary.Exponential Nat.fib :=
   fun h => absurd (h 0 1) (by decide)
+
+theorem extensive : ¬ Unary.Extensive Nat.fib :=
+  fun h => absurd (h 2) (by decide)
 
 end unary.nat.fibonacci

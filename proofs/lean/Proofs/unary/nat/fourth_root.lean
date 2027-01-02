@@ -1,6 +1,10 @@
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.Bounds
 import Odbas.ExactRoots
 import Odbas.RealOrbits
+import Odbas.Steepness
 import Odbas.Twice
 
 /-! (ℕ, ⁴√…) -/
@@ -96,5 +100,8 @@ theorem exponential : ¬ PartialUnary.Exponential (fun a b => b ^ 4 = a : ℕ �
 
 theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => b ^ 4 = a : ℕ → ℕ → Prop) :=
   fun h => absurd (h 1 1 1 1 (by norm_num) (by norm_num)) (by norm_num)
+
+theorem extensive : ¬ PartialUnary.Extensive (fun a b => b ^ 4 = a : ℕ → ℕ → Prop) :=
+  fun h => absurd (h 16 2 (by decide)) (by decide)
 
 end unary.nat.fourth_root

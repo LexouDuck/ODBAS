@@ -1,10 +1,14 @@
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
 import Odbas.Climbing
 import Odbas.Exponentials
 import Odbas.RealExponentials
+import Odbas.Steepness
 
 /-! (ℝ, 2^{…}) -/
 
@@ -79,5 +83,17 @@ theorem analytic : Unary.Analytic (fun a => 2 ^ a : ℝ → ℝ) := fun a => by
 
 theorem exponential : Unary.Exponential (fun a => 2 ^ a : ℝ → ℝ) :=
   fun a b => Real.rpow_add two_pos a b
+
+theorem extensive : Unary.Extensive (fun a => 2 ^ a : ℝ → ℝ) :=
+  by
+  have two (x : ℝ) : x ≤ 2 ^ x := by
+    rcases lt_or_ge x 0 with n | p
+    · exact n.le.trans (Real.rpow_pos_of_pos two_pos x).le
+    · have a : ((⌊x⌋₊ + 1 : ℕ) : ℝ) ≤ 2 ^ ⌊x⌋₊ := by exact_mod_cast Nat.lt_two_pow_self (n := ⌊x⌋₊)
+      have b : (2 : ℝ) ^ (⌊x⌋₊ : ℝ) ≤ 2 ^ x := Real.rpow_le_rpow_of_exponent_le one_le_two (Nat.floor_le p)
+      rw [Real.rpow_natCast] at b
+      have c := Nat.lt_floor_add_one x
+      push_cast at a; linarith
+  exact two
 
 end unary.real.exp2

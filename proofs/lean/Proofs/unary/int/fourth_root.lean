@@ -1,6 +1,10 @@
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.Bounds
 import Odbas.ExactRoots
 import Odbas.RealOrbits
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -107,5 +111,8 @@ theorem exponential : ¬ PartialUnary.Exponential (fun a b => 0 ≤ b ∧ b ^ 4 
 
 theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℤ → ℤ → Prop) :=
   SumsProducts.partial_logarithmic_one well_defined (x := 1) (by norm_num) (by norm_num)
+
+theorem extensive : ¬ PartialUnary.Extensive (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℤ → ℤ → Prop) :=
+  fun h => absurd (h 16 2 (by decide)) (by decide)
 
 end unary.int.fourth_root

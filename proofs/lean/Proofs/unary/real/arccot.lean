@@ -1,9 +1,13 @@
 import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Analysis
 import Odbas.ComplexOrbits
 import Odbas.FixedPoints
 import Odbas.Reals
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -107,5 +111,12 @@ theorem exponential : ¬ Unary.Exponential Odbas.Reals.arccot :=
   SumsProducts.not_exponential_zero fun h => by
     have : Odbas.Reals.arccot 0 = Real.pi / 2 := by rw [Odbas.Reals.arccot, Real.arctan_zero, sub_zero]
     rw [this] at h; nlinarith [Real.pi_gt_three]
+
+theorem extensive : ¬ Unary.Extensive Odbas.Reals.arccot :=
+  fun h => by
+  have := h 4
+  have b := Real.arctan_pos.mpr (show (0 : ℝ) < 4 by norm_num)
+  have : (4 : ℝ) ≤ Real.pi / 2 - Real.arctan 4 := this
+  linarith [Real.pi_lt_four]
 
 end unary.real.arccot

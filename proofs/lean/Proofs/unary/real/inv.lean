@@ -1,9 +1,12 @@
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.Bounds
 import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.NearMisses
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -135,5 +138,8 @@ theorem exponential : ¬ PartialUnary.Exponential (fun a b => a ≠ 0 ∧ a⁻¹
 
 theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℝ → ℝ → Prop) :=
   SumsProducts.partial_logarithmic_one well_defined one one_ne_zero
+
+theorem extensive : ¬ PartialUnary.Extensive (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => absurd (h 2 2⁻¹ ⟨two_ne_zero, rfl⟩) (by norm_num)
 
 end unary.real.inv

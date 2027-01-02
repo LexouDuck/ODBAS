@@ -1,6 +1,9 @@
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.Bounds
 import Odbas.RealExponentials
 import Odbas.RealOrbits
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -131,5 +134,8 @@ theorem logarithmic : PartialUnary.Logarithmic (fun a b => (10 : ℝ) ^ (b : ℝ
   fun a b x y h k => by
     show (10 : ℝ) ^ ((x + y : ℚ) : ℝ) = ((a * b : ℚ) : ℝ)
     rw [Rat.cast_add, Real.rpow_add (by norm_num), Rat.cast_mul]; exact congrArg₂ (· * ·) h k
+
+theorem extensive : ¬ PartialUnary.Extensive (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  fun h => absurd (h 1 0 (by norm_num)) (by norm_num)
 
 end unary.rat.log10

@@ -1,6 +1,10 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.Bounds
 import Odbas.ExactRoots
 import Odbas.Exponentials
 import Odbas.Orbits
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -108,5 +112,11 @@ theorem exponential : PartialUnary.Exponential (fun a b => 0 ≤ a ∧ 2 ^ a.nat
 theorem logarithmic :
     ¬ PartialUnary.Logarithmic (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
   SumsProducts.partial_logarithmic_one well_defined (x := 2) (by decide) (by decide)
+
+theorem extensive : PartialUnary.Extensive (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  fun a x ⟨p, e⟩ => by
+  have := Nat.lt_two_pow_self (n := a.natAbs)
+  have : (a.natAbs : Int) < 2 ^ a.natAbs := by exact_mod_cast this
+  rw [← e]; omega
 
 end unary.int.exp2

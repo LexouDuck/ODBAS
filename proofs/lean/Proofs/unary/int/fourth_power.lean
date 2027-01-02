@@ -3,6 +3,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Int
 import Odbas.Analysis
+import Odbas.Bounds
 import Odbas.ComplexOrbits
 import Odbas.NumberPowers
 import Odbas.SumsProducts
@@ -87,5 +88,8 @@ theorem eventually_periodic : ¬ Unary.EventuallyPeriodic (fun a => a ^ 4 : ℤ 
 
 theorem exponential : ¬ Unary.Exponential (fun a => a ^ 4 : ℤ → ℤ) :=
   SumsProducts.not_exponential (by norm_num) (1) (by norm_num)
+
+theorem extensive : Unary.Extensive (fun a => a ^ 4 : ℤ → ℤ) :=
+  fun a => (Int.le_self_sq a).trans ((Int.le_self_sq _).trans (by show (a ^ 2) ^ 2 ≤ a ^ 4; rw [← pow_mul]))
 
 end unary.int.fourth_power

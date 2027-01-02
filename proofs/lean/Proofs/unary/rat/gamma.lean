@@ -1,6 +1,11 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Odbas.Bounds
 import Odbas.ComplexOrbits
 import Odbas.ExactRoots
 import Odbas.Gamma
+import Odbas.Steepness
 import Odbas.SumsProducts
 
 /-! (ℚ, Γ) -/
@@ -161,5 +166,8 @@ theorem exponential :
 theorem logarithmic :
     ¬ PartialUnary.Logarithmic (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
   SumsProducts.partial_logarithmic_one well_defined v1 one_ne_zero
+
+theorem extensive : ¬ PartialUnary.Extensive (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
+  fun h => absurd (h 2 1 ⟨one_ne_zero, by push_cast; exact Gamma.two⟩) (by norm_num)
 
 end unary.rat.gamma

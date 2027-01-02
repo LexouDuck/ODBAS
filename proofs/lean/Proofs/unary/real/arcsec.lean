@@ -8,6 +8,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Odbas.Domains
 import Odbas.RealOrbits
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -189,5 +190,11 @@ theorem logarithmic :
     rw [show Real.pi / 3 + Real.pi / 3 = Real.pi - Real.pi / 3 by ring, Real.cos_pi_sub, Real.cos_pi_div_three,
       Real.cos_arccos (by norm_num) (by norm_num)] at h
     norm_num at h
+
+theorem extensive :
+    ¬ PartialUnary.Extensive (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  have := h 1 0 ⟨by norm_num, by rw [inv_one, Real.arccos_one]⟩
+  norm_num at this
 
 end unary.real.arcsec

@@ -8,6 +8,7 @@ import Mathlib.Tactic.Ring
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.RealOrbits
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -164,5 +165,11 @@ theorem exponential :
 theorem logarithmic :
     ¬ PartialUnary.Logarithmic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
   SumsProducts.partial_logarithmic_one well_defined ⟨by norm_num, Real.arcsin_one⟩ (by positivity)
+
+theorem extensive :
+    ¬ PartialUnary.Extensive (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  have := h (-1) _ ⟨by norm_num, Real.arcsin_neg_one⟩
+  linarith [Real.pi_gt_three]
 
 end unary.real.arcsin

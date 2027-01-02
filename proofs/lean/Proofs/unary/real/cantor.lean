@@ -1,5 +1,8 @@
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Algebra.Ring.Periodic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Odbas.Analysis
 import Odbas.Cantor
 import Odbas.RealOrbits
@@ -108,5 +111,8 @@ theorem eventually_periodic : Unary.EventuallyPeriodic Odbas.cantor :=
 
 theorem exponential : ¬ Unary.Exponential Odbas.cantor :=
   SumsProducts.not_exponential zero 1 (one.trans_ne one_ne_zero)
+
+theorem extensive : ¬ Unary.Extensive Odbas.cantor :=
+  fun h => by have := h 2; linarith [Cantor.le_one 2]
 
 end unary.real.cantor

@@ -1,8 +1,12 @@
 import Mathlib.Algebra.Order.Ring.Nat
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Mathlib.Topology.Instances.Nat
 import Odbas.Analysis
+import Odbas.Bounds
 import Odbas.NumberPowers
+import Odbas.Steepness
 import Odbas.Twice
 
 /-! (ℕ, …⁴) -/
@@ -70,5 +74,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 4 : 
 
 theorem exponential : ¬ Unary.Exponential (fun a => a ^ 4 : ℕ → ℕ) :=
   fun h => absurd (h 0 1) (by decide)
+
+theorem extensive : Unary.Extensive (fun a => a ^ 4 : ℕ → ℕ) :=
+  fun a => Nat.le_self_pow (n := 4) (by decide) a
 
 end unary.nat.fourth_power

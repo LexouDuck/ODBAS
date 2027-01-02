@@ -1,7 +1,10 @@
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.Steepness
 
 /-! (ℝ, exp) -/
 
@@ -58,5 +61,8 @@ theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing Real.exp :=
 
 theorem exponential : Unary.Exponential Real.exp :=
   Real.exp_add
+
+theorem extensive : Unary.Extensive Real.exp :=
+  fun a => by linarith [Real.add_one_le_exp a]
 
 end unary.real.exp

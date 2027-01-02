@@ -10,6 +10,7 @@ import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.RealOrbits
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -177,5 +178,11 @@ theorem logarithmic :
     ¬ PartialUnary.Logarithmic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
   SumsProducts.partial_logarithmic zero zero fun h => by
     rw [mul_zero] at h; have := well_defined _ _ _ _ rfl h zero; linarith [Real.pi_pos]
+
+theorem extensive :
+    ¬ PartialUnary.Extensive (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  have := h 1 _ ⟨by norm_num, Real.arccos_one⟩
+  norm_num at this
 
 end unary.real.arccos

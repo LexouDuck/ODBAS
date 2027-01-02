@@ -1,5 +1,6 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Odbas.Analysis
 import Odbas.Flat
 import Odbas.NearMisses
@@ -105,5 +106,8 @@ theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Odbas.flat :=
 
 theorem exponential : ¬ Unary.Exponential Odbas.flat :=
   SumsProducts.not_exponential zero 1 (pos one_ne_zero).ne'
+
+theorem extensive : ¬ Unary.Extensive Odbas.flat :=
+  fun h => by have := h 1; linarith [Flat.lt_one 1]
 
 end unary.real.flat

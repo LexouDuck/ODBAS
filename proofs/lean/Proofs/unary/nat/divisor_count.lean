@@ -1,9 +1,13 @@
 import Mathlib.NumberTheory.Divisors
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+import Odbas.Bounds
 import Odbas.Domains
 import Odbas.ExactRoots
 import Odbas.NearMisses
 import Odbas.Orbits
+import Odbas.Steepness
 import Odbas.Twice
 
 /-! (ℕ, τ) -/
@@ -134,5 +138,8 @@ theorem exponential :
 theorem logarithmic :
     ¬ PartialUnary.Logarithmic (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
   fun h => absurd (h 1 1 1 1 one one) (by decide)
+
+theorem extensive : ¬ PartialUnary.Extensive (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
+  fun h => absurd (h 3 2 (by decide)) (by decide)
 
 end unary.nat.divisor_count

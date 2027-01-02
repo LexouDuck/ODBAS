@@ -1,7 +1,10 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
+import Odbas.Bounds
 import Odbas.Orbits
 import Odbas.Twice
 
@@ -87,5 +90,17 @@ theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Odbas.Nat.factorial :=
 
 theorem exponential : ¬ Unary.Exponential Odbas.Nat.factorial :=
   fun h => absurd (h 2 2) (by decide)
+
+theorem extensive : Unary.Extensive Odbas.Nat.factorial :=
+  fun a => by
+  induction a with
+  | zero => exact Nat.zero_le _
+  | succ n ih =>
+    have p : ∀ n, 1 ≤ Odbas.Nat.factorial n := fun n => by
+      induction n with
+      | zero => exact Nat.le_refl 1
+      | succ n ih => exact Nat.mul_le_mul (Nat.succ_le_succ (Nat.zero_le n)) ih
+    show n + 1 ≤ (n + 1) * Odbas.Nat.factorial n
+    exact Nat.le_mul_of_pos_right _ (p n)
 
 end unary.nat.factorial

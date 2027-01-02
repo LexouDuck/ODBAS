@@ -1,4 +1,6 @@
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Odbas.Analysis
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -95,5 +97,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.weierstrass 
 
 theorem exponential : ¬ Unary.Exponential Odbas.weierstrass :=
   SumsProducts.not_exponential_zero (by rw [zero]; norm_num)
+
+theorem extensive : ¬ Unary.Extensive Odbas.weierstrass :=
+  fun h => by have := h 3; linarith [(abs_le.mp (Weierstrass.range 3)).2]
 
 end unary.real.weierstrass

@@ -1,12 +1,18 @@
+import Mathlib.Analysis.Convex.Mul
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Odbas.Bounds
 import Odbas.Domains
 import Odbas.Hyperbolic
 import Odbas.NearMisses
 import Odbas.RealOrbits
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
+import Proofs.unary.real.cosh
 
 /-! (ℝ, arcosh) -/
 
@@ -175,5 +181,10 @@ theorem logarithmic :
     have e := injective' _ _ _ h (reach (by norm_num))
     rw [one_add_one_eq_two, show (2 : ℝ) = 2 * 1 by norm_num, Real.cosh_two_mul, Real.sinh_sq] at e
     nlinarith [Real.one_lt_cosh.mpr (one_ne_zero (α := ℝ))]
+
+theorem extensive : ¬ PartialUnary.Extensive (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  have := h 1 0 ⟨le_rfl, Real.arcosh_zero⟩
+  norm_num at this
 
 end unary.real.arcosh

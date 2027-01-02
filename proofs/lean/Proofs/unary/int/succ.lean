@@ -1,7 +1,11 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
+import Odbas.Bounds
+import Odbas.Steepness
 
 /-! (ℤ, S) -/
 
@@ -46,5 +50,8 @@ theorem potent : ¬ Unary.Potent ((· + 1) : Int → Int) := fun h => by
 
 theorem exponential : ¬ Unary.Exponential ((· + 1) : Int → Int) :=
   fun h => absurd (h 1 1) (by decide)
+
+theorem extensive : Unary.Extensive ((· + 1) : Int → Int) :=
+  fun a => by show a ≤ a + 1; omega
 
 end unary.int.succ

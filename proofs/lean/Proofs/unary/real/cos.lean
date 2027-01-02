@@ -1,6 +1,9 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Analysis
 import Odbas.ComplexOrbits
@@ -93,5 +96,8 @@ theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Real.cos :=
 
 theorem exponential : ¬ Unary.Exponential Real.cos :=
   fun h => by have := h (Real.pi / 2) (Real.pi / 2); rw [add_halves] at this; norm_num at this
+
+theorem extensive : ¬ Unary.Extensive Real.cos :=
+  fun h => absurd (h 2) (by linarith [Real.cos_le_one 2])
 
 end unary.real.cos

@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -91,5 +92,13 @@ theorem exponential : ¬ Unary.Exponential Real.cosh :=
   fun h => by
     have := h 1 (-1); rw [add_neg_cancel, Real.cosh_zero, Real.cosh_neg] at this
     nlinarith [Real.one_lt_cosh.mpr (one_ne_zero (α := ℝ))]
+
+theorem extensive : Unary.Extensive Real.cosh :=
+  fun a => by
+  have := Real.cosh_eq a; have := Real.add_one_le_exp a; have := Real.add_one_le_exp (-a)
+  rcases le_total a 1 with l | l
+  · exact l.trans (Real.one_le_cosh a)
+  · have := Real.quadratic_le_exp_of_nonneg (show 0 ≤ a by linarith)
+    rw [Real.cosh_eq]; nlinarith [Real.exp_pos (-a), sq_nonneg (a - 1)]
 
 end unary.real.cosh

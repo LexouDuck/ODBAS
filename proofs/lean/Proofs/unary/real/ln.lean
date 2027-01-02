@@ -1,10 +1,13 @@
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Odbas.Bounds
 import Odbas.Domains
 import Odbas.RealOrbits
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -149,5 +152,8 @@ theorem exponential : ¬ PartialUnary.Exponential (fun a b => 0 < a ∧ Real.log
 
 theorem logarithmic : PartialUnary.Logarithmic (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
   fun a b x y ⟨p, h⟩ ⟨q, k⟩ => ⟨mul_pos p q, by rw [Real.log_mul p.ne' q.ne', h, k]⟩
+
+theorem extensive : ¬ PartialUnary.Extensive (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  fun h => absurd (h 1 0 ⟨one_pos, Real.log_one⟩) (by norm_num)
 
 end unary.real.ln

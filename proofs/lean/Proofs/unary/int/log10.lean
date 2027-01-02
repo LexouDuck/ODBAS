@@ -1,7 +1,11 @@
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.Bounds
 import Odbas.ExactRoots
 import Odbas.Exponentials
 import Odbas.RealOrbits
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -113,5 +117,8 @@ theorem exponential :
 
 theorem logarithmic : PartialUnary.Logarithmic (fun a b => 0 ≤ b ∧ 10 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
   fun a b x y ⟨p, h⟩ ⟨q, k⟩ => ⟨add_nonneg p q, by rw [← h, ← k, Int.natAbs_add_of_nonneg p q, pow_add]⟩
+
+theorem extensive : ¬ PartialUnary.Extensive (fun a b => 0 ≤ b ∧ 10 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
+  fun h => absurd (h 1 0 (by decide)) (by decide)
 
 end unary.int.log10

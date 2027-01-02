@@ -1,7 +1,11 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
+import Odbas.Bounds
+import Odbas.Steepness
 
 /-! (ℕ, S) -/
 
@@ -46,5 +50,8 @@ theorem potent : ¬ Unary.Potent Nat.succ := fun h => by
 
 theorem exponential : ¬ Unary.Exponential Nat.succ :=
   fun h => absurd (h 1 1) (by decide)
+
+theorem extensive : Unary.Extensive Nat.succ :=
+  fun a => Nat.le_succ a
 
 end unary.nat.succ

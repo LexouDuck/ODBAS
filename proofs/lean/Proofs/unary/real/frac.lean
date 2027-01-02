@@ -1,4 +1,6 @@
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.Functions
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -63,5 +65,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun x : ℝ => In
 
 theorem exponential : ¬ Unary.Exponential (fun x : ℝ => Int.fract x) :=
   SumsProducts.not_exponential (by simp) (1 / 2) (by rw [Int.fract_eq_self.mpr (by norm_num)]; norm_num)
+
+theorem extensive : ¬ Unary.Extensive (fun x : ℝ => Int.fract x) :=
+  fun h => by have := h (3 / 2); norm_num at this
 
 end unary.real.frac

@@ -94,4 +94,7 @@ theorem eventually_periodic : ¬ Unary.EventuallyPeriodic (fun a => a ^ 4 : ℝ 
 theorem exponential : ¬ Unary.Exponential (fun a => a ^ 4 : ℝ → ℝ) :=
   SumsProducts.not_exponential (by norm_num) (1) (by norm_num)
 
+theorem extensive : ¬ Unary.Extensive (fun a => a ^ 4 : ℝ → ℝ) :=
+  fun h => absurd (h (1 / 2)) (by norm_num)
+
 end unary.real.fourth_power

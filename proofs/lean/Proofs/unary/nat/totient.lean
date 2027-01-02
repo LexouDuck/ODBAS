@@ -1,6 +1,10 @@
+import Mathlib.Data.Nat.Prime.Infinite
 import Mathlib.Data.Nat.Totient
 import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.Bounds
 import Odbas.Orbits
 import Odbas.Twice
 
@@ -79,5 +83,8 @@ theorem eventually_periodic : Unary.EventuallyPeriodic Nat.totient :=
 
 theorem exponential : ¬ Unary.Exponential Nat.totient :=
   fun h => absurd (h 0 1) (by simp)
+
+theorem extensive : ¬ Unary.Extensive Nat.totient :=
+  fun h => absurd (h 2) (by decide)
 
 end unary.nat.totient

@@ -7,8 +7,10 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.IntermediateValue
+import Odbas.Bounds
 import Odbas.Domains
 import Odbas.RealOrbits
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -178,5 +180,9 @@ theorem logarithmic :
     ¬ PartialUnary.Logarithmic (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
   SumsProducts.partial_logarithmic_one well_defined ⟨(Real.sin_pos_of_pos_of_lt_pi one_pos (by linarith [Real.pi_gt_three])).ne', rfl⟩
     (div_pos Real.cos_one_pos (Real.sin_pos_of_pos_of_lt_pi one_pos (by linarith [Real.pi_gt_three]))).ne'
+
+theorem extensive :
+    ¬ PartialUnary.Extensive (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  fun h => absurd (h (Real.pi / 2) 0 ⟨by rw [Real.sin_pi_div_two]; norm_num, by rw [Real.cos_pi_div_two, zero_div]⟩) (not_le.mpr (by linarith [Real.pi_pos]))
 
 end unary.real.cot

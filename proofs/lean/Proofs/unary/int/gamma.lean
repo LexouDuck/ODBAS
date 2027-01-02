@@ -1,11 +1,14 @@
 import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Push
 import Mathlib.Topology.Instances.Int
+import Odbas.Bounds
 import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.NearMisses
+import Odbas.Steepness
 import Odbas.SumsProducts
 
 /-! (ℤ, Γ) -/
@@ -177,5 +180,9 @@ theorem exponential :
 theorem logarithmic :
     ¬ PartialUnary.Logarithmic (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
   SumsProducts.partial_logarithmic_one well_defined (x := 1) (by decide) (by decide)
+
+theorem extensive :
+    ¬ PartialUnary.Extensive (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  fun h => absurd (h 3 2 (by decide)) (by decide)
 
 end unary.int.gamma

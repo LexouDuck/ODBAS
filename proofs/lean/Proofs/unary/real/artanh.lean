@@ -1,10 +1,15 @@
+import Mathlib.Analysis.Convex.Mul
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Odbas.Bounds
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.Hyperbolic
 import Odbas.RealOrbits
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -163,5 +168,11 @@ theorem logarithmic :
     ¬ PartialUnary.Logarithmic (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
   SumsProducts.partial_logarithmic (reach 1) (reach 1) fun h => by
     have l := climbs h (reach 1) (by nlinarith [tanh_pos, (tanh_range 1).2]); norm_num at l
+
+theorem extensive :
+    ¬ PartialUnary.Extensive (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  fun h => by
+  have := h (Real.tanh (-1)) (-1) ⟨⟨Real.neg_one_lt_tanh _, Real.tanh_lt_one _⟩, Real.artanh_tanh _⟩
+  linarith [Real.neg_one_lt_tanh (-1)]
 
 end unary.real.artanh

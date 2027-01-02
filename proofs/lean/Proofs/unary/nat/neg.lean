@@ -1,3 +1,5 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Nat
 import Odbas.Analysis
 import Odbas.Orbits
@@ -88,5 +90,8 @@ theorem exponential : PartialUnary.Exponential (fun a b => a + b = 0 : ℕ → �
 
 theorem logarithmic : PartialUnary.Logarithmic (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
   fun _ _ _ _ h k => by simp at h k ⊢; simp [h, k]
+
+theorem extensive : PartialUnary.Extensive (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  fun a b h => by omega
 
 end unary.nat.neg

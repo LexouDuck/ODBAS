@@ -5,9 +5,11 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Odbas.Bounds
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.RealOrbits
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -159,5 +161,9 @@ theorem exponential :
 theorem logarithmic :
     ¬ PartialUnary.Logarithmic (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
   SumsProducts.partial_logarithmic_one well_defined ⟨Real.cos_one_pos.ne', rfl⟩ (Real.tan_pos_of_pos_of_lt_pi_div_two one_pos (by linarith [Real.pi_gt_three])).ne'
+
+theorem extensive :
+    ¬ PartialUnary.Extensive (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  fun h => absurd (h Real.pi 0 ⟨by rw [Real.cos_pi]; norm_num, Real.tan_pi⟩) (not_le.mpr Real.pi_pos)
 
 end unary.real.tan

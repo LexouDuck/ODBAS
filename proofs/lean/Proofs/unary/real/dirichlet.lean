@@ -1,4 +1,6 @@
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
 import Odbas.Dirichlet
@@ -102,5 +104,8 @@ theorem exponential : ¬ Unary.Exponential Odbas.dirichlet :=
   fun h => by
     have := h √2 (-√2)
     rw [add_neg_cancel, dirichlet_zero, dirichlet_sqrt, zero_mul] at this; norm_num at this
+
+theorem extensive : ¬ Unary.Extensive Odbas.dirichlet :=
+  fun h => by have := h 2; rw [dirichlet_two] at this; norm_num at this
 
 end unary.real.dirichlet

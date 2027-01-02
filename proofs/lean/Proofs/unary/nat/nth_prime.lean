@@ -1,8 +1,12 @@
 import Mathlib.NumberTheory.PrimeCounting
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.Bounds
 import Odbas.Domains
 import Odbas.ExactRoots
 import Odbas.NearMisses
 import Odbas.Orbits
+import Odbas.Steepness
 import Odbas.Twice
 
 /-! (ℕ, p_{…}) -/
@@ -147,5 +151,11 @@ theorem logarithmic :
     have p : Nat.nth Nat.Prime 0 = 2 := Nat.nth_prime_zero_eq_two
     have := (h 1 1 2 2 ⟨one_ne_zero, p⟩ ⟨one_ne_zero, p⟩).2.symm.trans p
     exact absurd this (by decide)
+
+theorem extensive :
+    PartialUnary.Extensive (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  fun a b ⟨a0, e⟩ => by
+  have := Nat.add_two_le_nth_prime (a - 1)
+  omega
 
 end unary.nat.nth_prime

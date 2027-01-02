@@ -1,4 +1,7 @@
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Odbas.Bounds
 import Odbas.Functions
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -59,5 +62,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun x : ℝ => (�
 
 theorem exponential : ¬ Unary.Exponential (fun x : ℝ => (⌈x⌉ : ℝ)) :=
   SumsProducts.not_exponential (by simp) (1) (by simp)
+
+theorem extensive : Unary.Extensive (fun x : ℝ => (⌈x⌉ : ℝ)) :=
+  Int.le_ceil
 
 end unary.real.ceil

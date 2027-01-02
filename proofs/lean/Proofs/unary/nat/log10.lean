@@ -1,7 +1,11 @@
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.Bounds
 import Odbas.ExactRoots
 import Odbas.Exponentials
 import Odbas.RealOrbits
+import Odbas.Steepness
 import Odbas.Twice
 
 /-! (ℕ, log₁₀) -/
@@ -91,5 +95,8 @@ theorem exponential : ¬ PartialUnary.Exponential (fun a b => 10 ^ b = a : ℕ �
 
 theorem logarithmic : PartialUnary.Logarithmic (fun a b => 10 ^ b = a : ℕ → ℕ → Prop) :=
   fun a b x y h k => by rw [← h, ← k]; exact pow_add _ x y
+
+theorem extensive : ¬ PartialUnary.Extensive (fun a b => 10 ^ b = a : ℕ → ℕ → Prop) :=
+  fun h => absurd (h 1 0 (by decide)) (by decide)
 
 end unary.nat.log10
