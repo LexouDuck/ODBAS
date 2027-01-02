@@ -3,6 +3,7 @@ import Mathlib.LinearAlgebra.Complex.Module
 import Odbas.Between
 import Odbas.Complete
 import Odbas.Moves
+import Odbas.RelationMoves
 import Odbas.Relations
 
 /-! (ℂ, ≤) -/
@@ -149,5 +150,8 @@ theorem homogeneous : Endorelation.Homogeneous (Odbas.RealStep.le : ℂ → ℂ 
 
 theorem dedekind_complete : Endorelation.DedekindComplete (Odbas.RealStep.le : ℂ → ℂ → Prop) :=
   Complete.step_le
+
+theorem confluent : Endorelation.Confluent (Odbas.RealStep.le : ℂ → ℂ → Prop) :=
+  RelationMoves.confluent_le one_ne_zero id fun _ _ h => h
 
 end endorelation.complex.le

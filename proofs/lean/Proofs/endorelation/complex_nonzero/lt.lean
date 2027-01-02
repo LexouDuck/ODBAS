@@ -186,4 +186,7 @@ theorem homogeneous :
 theorem rigid : ¬ Endorelation.Rigid (fun a b => Odbas.RealStep.lt a.1 b.1 : ℂˣ → ℂˣ → Prop) :=
   RelationMoves.step_units.not_rigid
 
+theorem confluent : Endorelation.Confluent (fun a b => Odbas.RealStep.lt a.1 b.1 : ℂˣ → ℂˣ → Prop) :=
+  RelationMoves.confluent_lt one_ne_zero Units.val Units.val_injective
+
 end endorelation.complex_nonzero.lt

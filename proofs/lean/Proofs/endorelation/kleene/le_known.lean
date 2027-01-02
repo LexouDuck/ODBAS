@@ -60,4 +60,16 @@ theorem dedekind_complete : Endorelation.DedekindComplete (Odbas.rel Odbas.Kleen
 theorem rigid : ¬ Endorelation.Rigid (Odbas.rel Odbas.Kleene.leKnown) :=
   (RelationMoves.twice (fun | .T => .F | .U => .U | .F => .T) (by decide) (by decide) .T (by decide)).not_rigid
 
+theorem confluent : ¬ Endorelation.Confluent (Odbas.rel Odbas.Kleene.leKnown) :=
+  fun h => by
+    have stay : ∀ x y, x ≠ .U → Relation.TransGen (rel Kleene.leKnown) x y → y = x := fun x y n l => by
+      have one : ∀ x y, x ≠ .U → rel Kleene.leKnown x y → y = x := by decide
+      induction l with
+      | single k => exact one _ _ n k
+      | tail _ k ih => subst ih; exact one _ _ n k
+    obtain ⟨d, p, q⟩ := h .U .T .F (.inr (.single (by decide))) (.inr (.single (by decide)))
+    have a : d = .T := p.elim Eq.symm (stay _ _ (by decide))
+    have b : d = .F := q.elim Eq.symm (stay _ _ (by decide))
+    exact absurd (a.symm.trans b) (by decide)
+
 end endorelation.kleene.le_known

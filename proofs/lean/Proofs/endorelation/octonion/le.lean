@@ -1,6 +1,7 @@
 import Odbas.Between
 import Odbas.Complete
 import Odbas.Moves
+import Odbas.RelationMoves
 import Odbas.Relations
 import Odbas.Slices
 
@@ -186,5 +187,9 @@ theorem homogeneous :
 theorem dedekind_complete :
     Endorelation.DedekindComplete (Odbas.RealStep.le : Odbas.Octonion → Odbas.Octonion → Prop) :=
   Complete.step_le
+
+theorem confluent :
+    Endorelation.Confluent (Odbas.RealStep.le : Odbas.Octonion → Odbas.Octonion → Prop) :=
+  RelationMoves.confluent_le one_ne_zero id fun _ _ h => h
 
 end endorelation.octonion.le

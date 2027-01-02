@@ -1,4 +1,5 @@
 import Odbas.Moves
+import Odbas.RelationMoves
 import Odbas.Relations
 import Odbas.Slices
 
@@ -173,5 +174,8 @@ theorem set_like : Endorelation.SetLike (Odbas.RealStep.lt : Quaternion ℝ → 
 theorem homogeneous :
     Endorelation.Homogeneous (Odbas.RealStep.lt : Quaternion ℝ → Quaternion ℝ → Prop) :=
   Moves.step
+
+theorem confluent : Endorelation.Confluent (Odbas.RealStep.lt : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  RelationMoves.confluent_lt one_ne_zero id fun _ _ h => h
 
 end endorelation.quaternion.lt

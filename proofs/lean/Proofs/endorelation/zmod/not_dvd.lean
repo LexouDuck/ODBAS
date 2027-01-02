@@ -215,4 +215,8 @@ theorem rigid :
     ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Rigid (fun a b => ¬ a ∣ b : ZMod n → ZMod n → Prop) :=
   fun h => (RelationMoves.dvd_opposite (A := ZMod 3) (a := 1) (by decide)).compl.not_rigid (h 3)
 
+theorem confluent :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Confluent (fun a b => ¬ a ∣ b : ZMod n → ZMod n → Prop) :=
+  fun h => RelationMoves.stuck (a := (0 : ZMod 3)) (b := 1) (c := 2) (by decide) (by decide) (by decide) (by decide) (by decide) (h 3)
+
 end endorelation.zmod.not_dvd

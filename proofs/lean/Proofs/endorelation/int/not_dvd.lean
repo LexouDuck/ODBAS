@@ -174,4 +174,7 @@ theorem locally_finite : ¬ Endorelation.LocallyFinite (fun a b => ¬ a ∣ b : 
 theorem rigid : ¬ Endorelation.Rigid (fun a b => ¬ a ∣ b : Int → Int → Prop) :=
   (RelationMoves.dvd_opposite (A := Int) (a := 1) (by norm_num)).compl.not_rigid
 
+theorem confluent : ¬ Endorelation.Confluent (fun a b => ¬ a ∣ b : Int → Int → Prop) :=
+  RelationMoves.stuck (a := 0) (b := 1) (c := -1) (by decide) (by decide) (by decide) (fun x h => h (one_dvd x)) (fun x h => h (Int.neg_dvd.mpr (one_dvd x)))
+
 end endorelation.int.not_dvd

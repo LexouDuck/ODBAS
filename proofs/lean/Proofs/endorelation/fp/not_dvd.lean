@@ -243,4 +243,9 @@ theorem rigid :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Endorelation.Rigid (fun a b => ¬ a ∣ b : ZMod p → ZMod p → Prop) :=
   fun h => (RelationMoves.dvd_opposite (A := ZMod 3) (a := 1) (by decide)).compl.not_rigid (@h 3 ⟨Nat.prime_three⟩)
 
+theorem confluent :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Endorelation.Confluent (fun a b => ¬ a ∣ b : ZMod p → ZMod p → Prop) :=
+  fun h => RelationMoves.stuck (a := (0 : ZMod 3)) (b := 1) (c := 2) (fun h => absurd (zero_dvd_iff.mp h) (by decide)) (fun h => absurd (zero_dvd_iff.mp h) (by decide))
+    (by decide) (fun x h => h (one_dvd x)) (fun x h => h ⟨2 * x, by rw [← mul_assoc]; exact (one_mul x).symm⟩) (@h 3 ⟨Nat.prime_three⟩)
+
 end endorelation.fp.not_dvd

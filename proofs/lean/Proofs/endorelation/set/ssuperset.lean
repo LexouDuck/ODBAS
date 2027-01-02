@@ -174,4 +174,10 @@ theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ⊃ ·) : ZFSet.{0} 
 theorem rigid : ¬ Endorelation.Rigid ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
   (RelationMoves.sets.proper (W := (· ⊂ ·)) fun _ _ => Iff.rfl).conv.not_rigid
 
+theorem confluent : Endorelation.Confluent ((· ⊃ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  RelationMoves.toward (z := ∅) fun a => by
+    rcases eq_or_ne a ∅ with e | n
+    · exact .inl e
+    · exact .inr ⟨ZFSet.empty_subset a, fun h => n (by ext x; exact ⟨fun k => h k, fun k => absurd k (ZFSet.notMem_empty x)⟩)⟩
+
 end endorelation.set.ssuperset

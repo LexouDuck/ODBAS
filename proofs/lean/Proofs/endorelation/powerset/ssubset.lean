@@ -216,4 +216,10 @@ theorem homogeneous : ¬ ∀ (X : Type), Endorelation.Homogeneous ((· ⊂ ·) :
 theorem rigid : ¬ ∀ (X : Type), Endorelation.Rigid ((· ⊂ ·) : Set X → Set X → Prop) :=
   fun h => (RelationMoves.parts.proper (W := (· ⊂ ·)) fun _ _ => Iff.rfl).not_rigid (h Bool)
 
+theorem confluent : ∀ (X : Type), Endorelation.Confluent ((· ⊂ ·) : Set X → Set X → Prop) :=
+  fun X => RelationMoves.toward (z := Set.univ) fun a => by
+    rcases eq_or_ne a Set.univ with e | n
+    · exact .inl e
+    · exact .inr (Set.ssubset_univ_iff.mpr n)
+
 end endorelation.powerset.ssubset

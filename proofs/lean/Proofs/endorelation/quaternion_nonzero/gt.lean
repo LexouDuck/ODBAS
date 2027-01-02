@@ -189,4 +189,8 @@ theorem rigid :
     ¬ Endorelation.Rigid (fun a b => Odbas.RealStep.lt b.1 a.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop) :=
   (RelationMoves.step one_ne_zero).conv.not_rigid
 
+theorem confluent :
+    Endorelation.Confluent (fun a b => Odbas.RealStep.lt b.1 a.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop) :=
+  RelationMoves.confluent_gt one_ne_zero Subtype.val Subtype.val_injective
+
 end endorelation.quaternion_nonzero.gt

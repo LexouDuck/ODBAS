@@ -210,4 +210,11 @@ theorem rigid :
     have e : (2 : ℝ) • (1 : Sedenion) = 0 := by rw [two_smul]; nth_rw 1 [← h]; exact neg_add_cancel _
     exact (smul_eq_zero.mp e).resolve_left two_ne_zero)).compl.not_rigid
 
+theorem confluent :
+    ¬ Endorelation.Confluent (fun a b => ¬ ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  RelationMoves.stuck (a := 0) (b := 1) (c := -1) (fun ⟨c, h⟩ => one_ne_zero (h.trans (zero_mul c)))
+    (fun ⟨c, h⟩ => neg_ne_zero.mpr one_ne_zero (h.trans (zero_mul c))) (fun h => one_ne_zero (α := Sedenion) (by
+    have e : (2 : ℝ) • (1 : Sedenion) = 0 := by rw [two_smul]; nth_rw 1 [h]; exact neg_add_cancel _
+    exact (smul_eq_zero.mp e).resolve_left two_ne_zero)) (fun x h => h ⟨x, (one_mul x).symm⟩) (fun x h => h ⟨-x, by simp⟩)
+
 end endorelation.sedenion.not_dvd

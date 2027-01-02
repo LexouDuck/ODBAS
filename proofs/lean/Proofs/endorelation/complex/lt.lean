@@ -1,6 +1,7 @@
 import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.LinearAlgebra.Complex.Module
 import Odbas.Moves
+import Odbas.RelationMoves
 import Odbas.Relations
 
 /-! (ℂ, <) -/
@@ -140,5 +141,8 @@ theorem set_like : Endorelation.SetLike (Odbas.RealStep.lt : ℂ → ℂ → Pro
 
 theorem homogeneous : Endorelation.Homogeneous (Odbas.RealStep.lt : ℂ → ℂ → Prop) :=
   Moves.step
+
+theorem confluent : Endorelation.Confluent (Odbas.RealStep.lt : ℂ → ℂ → Prop) :=
+  RelationMoves.confluent_lt one_ne_zero id fun _ _ h => h
 
 end endorelation.complex.lt

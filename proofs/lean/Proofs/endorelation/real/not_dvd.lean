@@ -176,4 +176,8 @@ theorem set_like : Endorelation.SetLike (fun a b => ¬ a ∣ b : ℝ → ℝ →
 theorem rigid : ¬ Endorelation.Rigid (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
   (RelationMoves.dvd_opposite (A := ℝ) (a := 1) (by norm_num)).compl.not_rigid
 
+theorem confluent : ¬ Endorelation.Confluent (fun a b => ¬ a ∣ b : ℝ → ℝ → Prop) :=
+  RelationMoves.stuck (a := 0) (b := 1) (c := -1) (fun h => one_ne_zero (zero_dvd_iff.mp h)) (fun h => neg_ne_zero.mpr one_ne_zero (zero_dvd_iff.mp h))
+    (by norm_num) (fun x h => h (one_dvd x)) (fun x h => h (neg_dvd.mpr (one_dvd x)))
+
 end endorelation.real.not_dvd

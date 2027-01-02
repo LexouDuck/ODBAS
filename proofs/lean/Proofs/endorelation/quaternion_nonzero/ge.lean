@@ -201,4 +201,8 @@ theorem rigid :
     ¬ Endorelation.Rigid (fun a b => Odbas.RealStep.le b.1 a.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop) :=
   ((RelationMoves.step one_ne_zero).weak (W := fun a b => RealStep.le a.1 b.1) fun _ _ => (RealStep.le_iff _ _).trans (or_congr_right Subtype.ext_iff.symm)).conv.not_rigid
 
+theorem confluent :
+    Endorelation.Confluent (fun a b => Odbas.RealStep.le b.1 a.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop) :=
+  RelationMoves.confluent_ge one_ne_zero Subtype.val Subtype.val_injective
+
 end endorelation.quaternion_nonzero.ge

@@ -198,4 +198,7 @@ theorem dedekind_complete :
 theorem rigid : ¬ Endorelation.Rigid (fun a b => Odbas.RealStep.le a.1 b.1 : ℂˣ → ℂˣ → Prop) :=
   (RelationMoves.step_units.weak (W := fun a b => RealStep.le a.1 b.1) fun _ _ => (RealStep.le_iff _ _).trans (or_congr_right Units.ext_iff.symm)).not_rigid
 
+theorem confluent : Endorelation.Confluent (fun a b => Odbas.RealStep.le a.1 b.1 : ℂˣ → ℂˣ → Prop) :=
+  RelationMoves.confluent_le one_ne_zero Units.val Units.val_injective
+
 end endorelation.complex_nonzero.le
