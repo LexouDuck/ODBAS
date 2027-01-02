@@ -17,6 +17,7 @@
 has-unique-fixed-point = "Whether Γ is rational for fractions that are not whole"
 increasing = "Whether Γ(1/5) is rational"
 monotonic = "Whether Γ(1/5) is rational"
+uniformly-continuous = "Whether Γ is rational for fractions that are not whole"
 differentiable = "Whether Γ is rational for fractions that are not whole"
 continuously-differentiable = "Whether Γ is rational for fractions that are not whole"
 smooth = "Whether Γ is rational for fractions that are not whole"
