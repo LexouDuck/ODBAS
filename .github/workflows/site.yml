@@ -42,6 +42,15 @@ jobs:
           key: lean-${{ hashFiles('proofs/lean/lean-toolchain', 'proofs/lean/lake-manifest.json') }}-${{ github.sha }}
           restore-keys: lean-${{ hashFiles('proofs/lean/lean-toolchain', 'proofs/lean/lake-manifest.json') }}-
 
+      # the ring solver of Agda takes two minutes to compile
+      - id: agda
+        run: echo "version=$(dpkg-query --show --showformat='${Version}' agda-stdlib)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: build/agda-stdlib
+          key: agda-${{ steps.agda.outputs.version }}-${{ hashFiles('proofs/agda/**/*.agda') }}
+          restore-keys: agda-${{ steps.agda.outputs.version }}-
+
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
