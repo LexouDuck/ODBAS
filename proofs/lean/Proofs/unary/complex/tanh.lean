@@ -167,4 +167,8 @@ theorem uniformly_continuous :
     ¬ PartialUnary.UniformlyContinuous (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
   ComplexSlopes.tanh
 
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
+  fun h => uniformly_continuous (Steepness.uniform_part h)
+
 end unary.complex.tanh

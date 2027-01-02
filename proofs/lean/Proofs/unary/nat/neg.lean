@@ -3,6 +3,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Nat
 import Odbas.Analysis
 import Odbas.Orbits
+import Odbas.Steepness
 
 /-! (ℕ, −…) -/
 
@@ -105,5 +106,9 @@ theorem isometry : PartialUnary.Isometry (fun a b => a + b = 0 : ℕ → ℕ →
   obtain ⟨rfl, rfl⟩ : a = 0 ∧ x = 0 := by omega
   obtain ⟨rfl, rfl⟩ : b = 0 ∧ y = 0 := by omega
   rfl
+
+theorem lipschitz : PartialUnary.Lipschitz (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  (isometry : PartialUnary.Isometry _) |> fun h => Steepness.lipschitz_of 1 zero_le_one fun a b x y p q => by
+    rw [one_mul, dist_edist, dist_edist, h a b x y p q]
 
 end unary.nat.neg

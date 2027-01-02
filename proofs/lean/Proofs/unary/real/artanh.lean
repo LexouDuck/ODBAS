@@ -212,4 +212,8 @@ theorem uniformly_continuous :
     ¬ PartialUnary.UniformlyContinuous (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
   Slopes.artanh
 
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  fun h => uniformly_continuous (Steepness.uniform_part h)
+
 end unary.real.artanh

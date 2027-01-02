@@ -233,4 +233,8 @@ theorem uniformly_continuous :
     ¬ PartialUnary.UniformlyContinuous (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
   Slopes.gamma
 
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  fun h => uniformly_continuous (Steepness.uniform_part h)
+
 end unary.real.gamma

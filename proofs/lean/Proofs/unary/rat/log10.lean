@@ -172,4 +172,7 @@ theorem uniformly_continuous :
     ¬ PartialUnary.UniformlyContinuous (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
   RationalSlopes.log (q := 10) (by norm_num) (by norm_num)
 
+theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  fun h => uniformly_continuous (Steepness.uniform_part h)
+
 end unary.rat.log10

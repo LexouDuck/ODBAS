@@ -192,4 +192,8 @@ theorem uniformly_continuous :
     ¬ PartialUnary.UniformlyContinuous (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
   Slopes.tan
 
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  fun h => uniformly_continuous (Steepness.uniform_part h)
+
 end unary.real.tan

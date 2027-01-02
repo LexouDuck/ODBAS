@@ -189,4 +189,8 @@ theorem uniformly_continuous :
     ¬ PartialUnary.UniformlyContinuous (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
   ComplexSlopes.gamma
 
+theorem lipschitz :
+    ¬ PartialUnary.Lipschitz (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
+  fun h => uniformly_continuous (Steepness.uniform_part h)
+
 end unary.complex.gamma

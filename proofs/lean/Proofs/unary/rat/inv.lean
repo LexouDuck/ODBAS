@@ -165,4 +165,7 @@ theorem uniformly_continuous :
     ¬ PartialUnary.UniformlyContinuous (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
   RationalSlopes.inv
 
+theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  fun h => uniformly_continuous (Steepness.uniform_part h)
+
 end unary.rat.inv

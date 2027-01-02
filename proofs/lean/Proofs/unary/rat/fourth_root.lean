@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -153,5 +155,15 @@ theorem uniformly_continuous :
 
 theorem differentiable : ¬ PartialUnary.Differentiable (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
   RationalSlopes.not_differentiable (k := 4) (by decide) fun _ h => ⟨h, rfl⟩
+
+theorem continuously_differentiable :
+    ¬ PartialUnary.ContinuouslyDifferentiable (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  fun ⟨g, e, h⟩ => differentiable ⟨g, e, h.differentiableOn one_ne_zero⟩
+
+theorem smooth : ¬ PartialUnary.Smooth (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  fun ⟨g, e, h⟩ => differentiable ⟨g, e, h.differentiableOn (by simp)⟩
+
+theorem analytic : ¬ PartialUnary.Analytic (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  fun ⟨g, e, h⟩ => differentiable ⟨g, e, h.differentiableOn⟩
 
 end unary.rat.fourth_root

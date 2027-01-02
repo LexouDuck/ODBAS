@@ -185,4 +185,7 @@ theorem uniformly_continuous :
     ¬ PartialUnary.UniformlyContinuous (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
   Slopes.ln
 
+theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  fun h => uniformly_continuous (Steepness.uniform_part h)
+
 end unary.real.ln

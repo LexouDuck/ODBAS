@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Bounds
@@ -147,5 +149,15 @@ theorem uniformly_continuous :
 
 theorem differentiable : ¬ PartialUnary.Differentiable (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
   RationalSlopes.not_differentiable (k := 3) (by decide) fun _ _ => rfl
+
+theorem continuously_differentiable :
+    ¬ PartialUnary.ContinuouslyDifferentiable (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
+  fun ⟨g, e, h⟩ => differentiable ⟨g, e, h.differentiableOn one_ne_zero⟩
+
+theorem smooth : ¬ PartialUnary.Smooth (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
+  fun ⟨g, e, h⟩ => differentiable ⟨g, e, h.differentiableOn (by simp)⟩
+
+theorem analytic : ¬ PartialUnary.Analytic (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
+  fun ⟨g, e, h⟩ => differentiable ⟨g, e, h.differentiableOn⟩
 
 end unary.rat.cbrt
