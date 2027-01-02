@@ -1,4 +1,5 @@
 import Odbas
+import Odbas.Listed
 
 /-! (𝔹, ⊢) -/
 
@@ -52,5 +53,8 @@ theorem has_increasing_pair : ¬ Endorelation.HasIncreasingPair (Odbas.rel Odbas
 theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Bool.right) := Endorelation.setLike _
 
 -- Not proved here, though the rules may settle it: well-founded, has-increasing-pair, subsets-have-least
+
+theorem dedekind_complete : Endorelation.DedekindComplete (Odbas.rel Odbas.Bool.right) :=
+  Listed.dedekind_complete [false, true] (fun x => by cases x <;> decide) (by decide)
 
 end endorelation.bool.right

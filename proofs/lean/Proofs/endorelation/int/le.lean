@@ -1,7 +1,10 @@
 import Mathlib.Algebra.Order.Group.Int
+import Mathlib.Data.Int.ConditionallyCompleteOrder
 import Mathlib.Data.Int.Interval
+import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import Odbas
 import Odbas.Between
+import Odbas.Complete
 import Odbas.Moves
 
 /-! (ℤ, ≤) -/
@@ -86,5 +89,8 @@ theorem locally_finite : Endorelation.LocallyFinite ((· ≤ ·) : Int → Int �
 
 theorem homogeneous : Endorelation.Homogeneous ((· ≤ ·) : Int → Int → Prop) :=
   (Moves.even_group (S := ℤ)).le
+
+theorem dedekind_complete : Endorelation.DedekindComplete ((· ≤ ·) : Int → Int → Prop) :=
+  Complete.le
 
 end endorelation.int.le

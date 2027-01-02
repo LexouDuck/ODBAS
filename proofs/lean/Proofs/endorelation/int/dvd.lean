@@ -1,5 +1,6 @@
 import Odbas
 import Odbas.Between
+import Odbas.Complete
 import Proofs.endorelation.nat.dvd
 
 /-! (ℤ, ∣) -/
@@ -79,5 +80,8 @@ theorem set_like : Endorelation.SetLike ((· ∣ ·) : Int → Int → Prop) := 
 
 theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ∣ ·) : Int → Int → Prop) :=
   Between.infinite 1 0 (Nat.cast : ℕ → ℤ) Nat.cast_injective fun n => ⟨one_dvd _, dvd_zero _⟩
+
+theorem dedekind_complete : Endorelation.DedekindComplete ((· ∣ ·) : Int → Int → Prop) :=
+  Complete.dvd
 
 end endorelation.int.dvd

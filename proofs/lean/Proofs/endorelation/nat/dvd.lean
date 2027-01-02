@@ -1,6 +1,8 @@
+import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.NumberTheory.PrimeCounting
 import Odbas
 import Odbas.Between
+import Odbas.Complete
 
 /-! (ℕ, ∣) -/
 
@@ -79,5 +81,11 @@ theorem set_like : Endorelation.SetLike ((· ∣ ·) : Nat → Nat → Prop) := 
 
 theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ∣ ·) : Nat → Nat → Prop) :=
   Between.infinite 1 0 id (fun _ _ h => h) fun n => ⟨one_dvd n, dvd_zero n⟩
+
+theorem dedekind_complete : Endorelation.DedekindComplete ((· ∣ ·) : Nat → Nat → Prop) :=
+  fun Z ⟨x, hx⟩ ⟨u, hu⟩ => by
+    obtain ⟨m, a, b⟩ := Complete.dvd (A := ℤ) (fun z => Z z.natAbs) ⟨x, hx⟩ ⟨u, fun z hz => Int.natAbs_dvd_natAbs.mp (hu _ hz)⟩
+    exact ⟨m.natAbs, fun z hz => Int.natCast_dvd.mp (a z hz), fun v hv => Int.natAbs_dvd_natAbs.mpr
+      (b v fun z hz => Int.natAbs_dvd_natAbs.mp (hv _ hz))⟩
 
 end endorelation.nat.dvd

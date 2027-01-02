@@ -3,6 +3,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Between
+import Odbas.Complete
 import Odbas.Moves
 import Odbas.PartOrders
 
@@ -125,5 +126,8 @@ theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≤ ·) : ℚˣ → 
 
 theorem homogeneous : Endorelation.Homogeneous ((· ≤ ·) : ℚˣ → ℚˣ → Prop) :=
   Moves.even_rat_nonzero.le
+
+theorem dedekind_complete : ¬ Endorelation.DedekindComplete ((· ≤ ·) : ℚˣ → ℚˣ → Prop) :=
+  Complete.not_rat Units.val (fun r h => ⟨Units.mk0 r h.ne', rfl⟩) fun _ _ => Iff.rfl
 
 end endorelation.rat_nonzero.le

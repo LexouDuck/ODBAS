@@ -141,4 +141,10 @@ private theorem ssubset_all (n : ℕ) : {many n} ⊂ all :=
 theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ⊇ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
   Between.infinite all ∅ _ injective fun n => ⟨single n, ZFSet.empty_subset _⟩
 
+theorem dedekind_complete : Endorelation.DedekindComplete ((· ⊇ ·) : ZFSet.{0} → ZFSet.{0} → Prop) :=
+  fun Z ⟨a, ha⟩ _ =>
+    -- what is in all of them
+    ⟨ZFSet.sep (fun x => ∀ z, Z z → x ∈ z) a, fun z hz _ h => (ZFSet.mem_sep.mp h).2 z hz,
+      fun _ hv _ h => ZFSet.mem_sep.mpr ⟨hv a ha h, fun z hz => hv z hz h⟩⟩
+
 end endorelation.set.superset

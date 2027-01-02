@@ -5,6 +5,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Between
+import Odbas.Complete
 import Odbas.Generic
 import Odbas.Moves
 import Odbas.Orders
@@ -60,5 +61,9 @@ theorem locally_finite :
 theorem homogeneous :
     Endorelation.Homogeneous ((· ≤ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop) :=
   (Moves.even_positive (K := ℚ)).le
+
+theorem dedekind_complete :
+    ¬ Endorelation.DedekindComplete ((· ≤ ·) : {x : ℚ // 0 < x} → {x : ℚ // 0 < x} → Prop) :=
+  Complete.not_rat Subtype.val (fun r h => ⟨⟨r, h⟩, rfl⟩) fun _ _ => Iff.rfl
 
 end endorelation.rat_positive.le

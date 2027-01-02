@@ -2,6 +2,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Between
+import Odbas.Complete
 import Odbas.PartOrders
 
 /-! ([-1;1], ≤) -/
@@ -157,5 +158,9 @@ theorem set_like :
 theorem locally_finite :
     ¬ Endorelation.LocallyFinite ((· ≤ ·) : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop) :=
   Between.not_part (K := ℝ) (p := fun x => -1 ≤ x ∧ x ≤ 1) (a := 1/4) (b := 1/2) (by norm_num) fun x _ _ => by constructor <;> linarith
+
+theorem dedekind_complete :
+    Endorelation.DedekindComplete ((· ≤ ·) : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop) :=
+  Complete.real_le fun _ _ _ ha hb h k => ⟨ha.1.trans h, k.trans hb.2⟩
 
 end endorelation.interval_11.le

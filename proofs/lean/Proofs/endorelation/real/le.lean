@@ -1,6 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Between
+import Odbas.Complete
 import Odbas.Generic
 import Odbas.Moves
 import Odbas.Orders
@@ -39,5 +40,8 @@ theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≤ ·) : ℝ → �
 
 theorem homogeneous : Endorelation.Homogeneous ((· ≤ ·) : ℝ → ℝ → Prop) :=
   (Moves.even_group (S := ℝ)).le
+
+theorem dedekind_complete : Endorelation.DedekindComplete ((· ≤ ·) : ℝ → ℝ → Prop) :=
+  Complete.le
 
 end endorelation.real.le

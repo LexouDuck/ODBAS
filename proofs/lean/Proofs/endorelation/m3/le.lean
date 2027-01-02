@@ -1,4 +1,5 @@
 import Odbas
+import Odbas.Listed
 
 /-! (M₃, ≤) -/
 
@@ -52,5 +53,8 @@ theorem has_increasing_pair : Endorelation.HasIncreasingPair (Odbas.rel Odbas.Di
 
 theorem locally_finite : Endorelation.LocallyFinite (Odbas.rel Odbas.Diamond.le) :=
   fun _ _ => ⟨[.«0», .a, .b, .c, .«1»], fun x _ _ => by cases x <;> decide⟩
+
+theorem dedekind_complete : Endorelation.DedekindComplete (Odbas.rel Odbas.Diamond.le) :=
+  Listed.dedekind_complete [.«0», .a, .b, .c, .«1»] (fun x => by cases x <;> decide) (by decide)
 
 end endorelation.m3.le

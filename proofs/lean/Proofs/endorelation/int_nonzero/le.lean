@@ -1,6 +1,8 @@
 import Mathlib.Algebra.Order.Group.Int
+import Mathlib.Data.Int.ConditionallyCompleteOrder
 import Mathlib.Data.Int.Interval
 import Odbas.Between
+import Odbas.Complete
 import Odbas.Moves
 import Odbas.PartOrders
 
@@ -157,5 +159,9 @@ theorem locally_finite :
 theorem homogeneous :
     Endorelation.Homogeneous ((· ≤ ·) : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0} → Prop) :=
   (Moves.Even.rename Moves.int_nonzero Moves.even_group).le
+
+theorem dedekind_complete :
+    Endorelation.DedekindComplete ((· ≤ ·) : {x : ℤ // x ≠ 0} → {x : ℤ // x ≠ 0} → Prop) :=
+  Complete.rename Moves.int_nonzero Moves.int_nonzero.surjective (fun _ _ => Moves.int_nonzero.le_iff_le.symm) Complete.le
 
 end endorelation.int_nonzero.le

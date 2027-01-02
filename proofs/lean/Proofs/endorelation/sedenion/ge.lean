@@ -1,4 +1,5 @@
 import Odbas.Between
+import Odbas.Complete
 import Odbas.Moves
 import Odbas.Relations
 import Odbas.Slices
@@ -183,5 +184,9 @@ theorem locally_finite :
 theorem homogeneous :
     Endorelation.Homogeneous (fun a b => Odbas.RealStep.le b a : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   Moves.conv (Moves.weak RealStep.le_iff Moves.step)
+
+theorem dedekind_complete :
+    Endorelation.DedekindComplete (fun a b => Odbas.RealStep.le b a : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Complete.step_ge
 
 end endorelation.sedenion.ge

@@ -1,5 +1,6 @@
 import Mathlib.Order.Interval.Finset.Nat
 import Odbas.Between
+import Odbas.Complete
 import Odbas.PartOrders
 
 /-! (ℕ*, ≥) -/
@@ -151,5 +152,9 @@ theorem set_like : Endorelation.SetLike ((· ≥ ·) : {x : ℕ // x ≠ 0} → 
 theorem locally_finite :
     Endorelation.LocallyFinite ((· ≥ ·) : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → Prop) :=
   Between.part (S := ℕ) Between.ge _
+
+theorem dedekind_complete :
+    Endorelation.DedekindComplete ((· ≥ ·) : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → Prop) :=
+  Complete.ge_of_least
 
 end endorelation.nat_nonzero.ge

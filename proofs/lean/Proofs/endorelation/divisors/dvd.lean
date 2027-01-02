@@ -1,5 +1,6 @@
 import Mathlib.Tactic.IntervalCases
 import Odbas.Between
+import Odbas.Complete
 import Odbas.Divisors
 import Odbas.Sizes
 
@@ -96,5 +97,10 @@ theorem transitivity_of_incomparability :
 theorem locally_finite :
     ∀ (n : ℕ) [NeZero n], Endorelation.LocallyFinite (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
   fun n _ => Between.finite
+
+theorem dedekind_complete :
+    ∀ (n : ℕ) [NeZero n], Endorelation.DedekindComplete (Odbas.Divisors.Dvd : Odbas.Divisors n → Odbas.Divisors n → Prop) :=
+  fun n _ => Complete.of_sup Divisors.lcm (fun a => Nat.dvd_refl a.1) (fun _ _ _ => Nat.dvd_trans)
+    (fun a b => Nat.dvd_lcm_left a.1 b.1) (fun a b => Nat.dvd_lcm_right a.1 b.1) fun _ _ _ => Nat.lcm_dvd
 
 end endorelation.divisors.dvd

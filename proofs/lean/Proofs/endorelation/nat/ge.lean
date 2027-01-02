@@ -1,6 +1,7 @@
 import Mathlib.Order.Interval.Finset.Nat
 import Odbas
 import Odbas.Between
+import Odbas.Complete
 
 /-! (ℕ, ≥) -/
 
@@ -76,5 +77,8 @@ theorem set_like : Endorelation.SetLike ((· ≥ ·) : Nat → Nat → Prop) := 
 
 theorem locally_finite : Endorelation.LocallyFinite ((· ≥ ·) : Nat → Nat → Prop) :=
   Between.ge
+
+theorem dedekind_complete : Endorelation.DedekindComplete ((· ≥ ·) : Nat → Nat → Prop) :=
+  Complete.ge_of_least
 
 end endorelation.nat.ge

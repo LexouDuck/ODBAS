@@ -1,4 +1,5 @@
 import Odbas.Between
+import Odbas.Complete
 import Odbas.LineFacts
 import Odbas.Moves
 
@@ -85,5 +86,9 @@ theorem locally_finite :
 theorem homogeneous :
     Endorelation.Homogeneous (Odbas.Undirected.rel Odbas.Line.Parallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
   Moves.undirected fun _ _ _ _ h => by rw [Line.Parallel, h, Line.Parallel]
+
+theorem dedekind_complete :
+    ¬ Endorelation.DedekindComplete (Odbas.Undirected.rel Odbas.Line.Parallel : Odbas.Undirected (-1) → Odbas.Undirected (-1) → Prop) :=
+  Complete.not_limiting_parallel (Lines.undirected Lines.par_comm Lines.par_reverse)
 
 end endorelation.plane_hyperbolic.limiting_parallel

@@ -2,6 +2,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Between
+import Odbas.Complete
 import Odbas.Moves
 import Odbas.PartOrders
 
@@ -125,5 +126,8 @@ theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≥ ·) : ℝˣ → 
 
 theorem homogeneous : ¬ Endorelation.Homogeneous ((· ≥ ·) : ℝˣ → ℝˣ → Prop) :=
   fun h => Moves.real_nonzero (Moves.conv h)
+
+theorem dedekind_complete : ¬ Endorelation.DedekindComplete ((· ≥ ·) : ℝˣ → ℝˣ → Prop) :=
+  Complete.not_real_nonzero_ge
 
 end endorelation.real_nonzero.ge

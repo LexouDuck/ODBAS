@@ -1,4 +1,5 @@
 import Odbas
+import Odbas.Listed
 
 /-! (𝔹, ∨) -/
 
@@ -54,5 +55,8 @@ theorem set_like : Endorelation.SetLike (Odbas.rel Bool.or) := Endorelation.setL
 
 theorem locally_finite : Endorelation.LocallyFinite (Odbas.rel Bool.or) :=
   fun _ _ => ⟨[false, true], fun x _ _ => by cases x <;> decide⟩
+
+theorem dedekind_complete : Endorelation.DedekindComplete (Odbas.rel Bool.or) :=
+  Listed.dedekind_complete [false, true] (fun x => by cases x <;> decide) (by decide)
 
 end endorelation.bool.or

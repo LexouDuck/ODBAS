@@ -2,6 +2,7 @@ import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Basic.Real.Basic
 import Odbas.Between
+import Odbas.Complete
 import Odbas.Moves
 import Odbas.Relations
 
@@ -120,5 +121,8 @@ theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≥ ·) : ℝ → �
 
 theorem homogeneous : Endorelation.Homogeneous ((· ≥ ·) : ℝ → ℝ → Prop) :=
   (Moves.even_group (S := ℝ)).ge
+
+theorem dedekind_complete : Endorelation.DedekindComplete ((· ≥ ·) : ℝ → ℝ → Prop) :=
+  Complete.ge
 
 end endorelation.real.ge

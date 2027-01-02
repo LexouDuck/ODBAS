@@ -143,4 +143,32 @@ private theorem not_sub_empty (x : ZFSet.{0}) : ¬ one x ⊆ ∅ := fun h => ZFS
 theorem locally_finite : ¬ Endorelation.LocallyFinite (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
   Between.infinite {∅} ∅ one one_injective fun x => ⟨fun h => not_sub x h.1, fun h => not_sub_empty x h.1⟩
 
+/-- There is always a set that is not in this one. -/
+private theorem outside (u : ZFSet.{0}) : ∃ x, x ∉ u := ⟨u, ZFSet.mem_irrefl u⟩
+private noncomputable def many : ℕ ↪ ZFSet.{0} := Infinite.natEmbedding ZFSet.{0}
+/-- Endlessly many sets, without the first n. -/
+private noncomputable def tail (n : ℕ) : ZFSet.{0} := ZFSet.range fun m => many (n + m)
+private theorem mem_tail {n : ℕ} {x : ZFSet.{0}} : x ∈ tail n ↔ ∃ m, n ≤ m ∧ x = many m := by
+  rw [tail, ZFSet.mem_range]
+  exact ⟨fun ⟨m, e⟩ => ⟨n + m, Nat.le_add_right _ _, e.symm⟩, fun ⟨m, h, e⟩ => ⟨m - n, by rw [e]; congr 1; omega⟩⟩
+
+theorem dedekind_complete : ¬ Endorelation.DedekindComplete (fun a b : ZFSet.{0} => ¬ a ⊂ b) :=
+  fun h => by
+  -- what comes after a set without its first elements: all sets that do not have nearly all of them
+  have sub {n u} (h : tail n ⊆ u) : tail (n + 1) ⊂ u := by
+    refine ⟨fun x hx => ?_, fun k => ?_⟩
+    · obtain ⟨m, hm, rfl⟩ := mem_tail.mp hx; exact h (mem_tail.mpr ⟨m, by omega, rfl⟩)
+    · obtain ⟨m, hm, e⟩ := mem_tail.mp (k (h (mem_tail.mpr ⟨n, le_rfl, rfl⟩)))
+      have := many.injective e; omega
+  obtain ⟨u, hu, k⟩ := h (fun z => ∃ n, z = tail n) ⟨_, 0, rfl⟩
+    ⟨∅, fun z ⟨n, e⟩ l => ZFSet.notMem_empty (many n) (l.1 (e ▸ mem_tail.mpr ⟨n, le_rfl, rfl⟩))⟩
+  obtain ⟨x, hx⟩ := outside (u ∪ tail 0)
+  rw [ZFSet.mem_union, not_or] at hx
+  refine k (insert x u) ?_ ⟨fun y hy => ZFSet.mem_insert_iff.mpr (.inr hy), fun l => hx.1 (l (ZFSet.mem_insert_iff.mpr (.inl rfl)))⟩
+  rintro z ⟨n, rfl⟩ l
+  refine hu _ ⟨n + 1, rfl⟩ (sub fun y hy => ?_)
+  rcases ZFSet.mem_insert_iff.mp (l.1 hy) with rfl | h
+  · obtain ⟨m, _, e⟩ := mem_tail.mp hy; exact absurd (mem_tail.mpr ⟨m, Nat.zero_le _, e⟩) hx.2
+  · exact h
+
 end endorelation.set.not_ssubset

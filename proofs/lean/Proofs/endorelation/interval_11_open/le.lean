@@ -2,6 +2,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Between
+import Odbas.Complete
 import Odbas.Moves
 import Odbas.PartOrders
 
@@ -162,5 +163,9 @@ theorem locally_finite :
 theorem homogeneous :
     Endorelation.Homogeneous ((· ≤ ·) : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop) :=
   (Moves.even_open (K := ℝ)).le
+
+theorem dedekind_complete :
+    Endorelation.DedekindComplete ((· ≤ ·) : {x : ℝ // -1 < x ∧ x < 1} → {x : ℝ // -1 < x ∧ x < 1} → Prop) :=
+  Complete.real_le fun _ _ _ ha hb h k => ⟨ha.1.trans_le h, k.trans_lt hb.2⟩
 
 end endorelation.interval_11_open.le

@@ -143,4 +143,24 @@ private theorem not_sub_empty (x : ZFSet.{0}) : ¬ one x ⊆ ∅ := fun h => ZFS
 theorem locally_finite : ¬ Endorelation.LocallyFinite (fun a b : ZFSet.{0} => ¬ a ⊃ b) :=
   Between.infinite ∅ {∅} one one_injective fun x => ⟨fun h => not_sub_empty x h.1, fun h => not_sub x h.1⟩
 
+/-- There is always a set that is not in this one. -/
+private theorem outside (u : ZFSet.{0}) : ∃ x, x ∉ u := ⟨u, ZFSet.mem_irrefl u⟩
+private noncomputable def many : ℕ ↪ ZFSet.{0} := Infinite.natEmbedding ZFSet.{0}
+
+theorem dedekind_complete : ¬ Endorelation.DedekindComplete (fun a b : ZFSet.{0} => ¬ a ⊃ b) :=
+  fun h => by
+  -- what is not strictly in any finite set: the infinite sets, and there is no smallest one
+  obtain ⟨u, hu, k⟩ := h (fun z => {x | x ∈ z}.Finite) ⟨∅, by simp⟩ ⟨ZFSet.range many, fun z hz l =>
+    Set.infinite_range_of_injective many.injective (hz.subset (Set.range_subset_iff.mpr fun n => l.1 (ZFSet.mem_range.mpr ⟨n, rfl⟩)))⟩
+  have inf : {x | x ∈ u}.Infinite := fun f => by
+    obtain ⟨x, hx⟩ := outside u
+    refine hu (insert x u) ?_ ⟨fun y hy => ZFSet.mem_insert_iff.mpr (.inr hy), fun l => hx (l (ZFSet.mem_insert_iff.mpr (.inl rfl)))⟩
+    simpa [Set.insert_def] using f.insert x
+  obtain ⟨x, hx⟩ := inf.nonempty
+  refine k (ZFSet.sep (· ≠ x) u) (fun z hz l => ?_) ⟨fun y hy => (ZFSet.mem_sep.mp hy).1, fun l => (ZFSet.mem_sep.mp (l hx)).2 rfl⟩
+  refine inf (((hz.subset fun y hy => l.1 hy : {y | y ∈ ZFSet.sep (· ≠ x) u}.Finite).insert x).subset fun y hy => ?_)
+  by_cases e : y = x
+  · exact .inl e
+  · exact .inr (ZFSet.mem_sep.mpr ⟨hy, e⟩)
+
 end endorelation.set.not_ssuperset

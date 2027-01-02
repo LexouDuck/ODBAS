@@ -1,4 +1,5 @@
 import Odbas.Between
+import Odbas.Complete
 import Odbas.Partitions
 import Odbas.Sizes
 
@@ -79,5 +80,9 @@ theorem locally_finite :
     ¬ ∀ (X : Type), Endorelation.LocallyFinite ((· ≤ ·) : Setoid X → Setoid X → Prop) :=
   fun h => Between.infinite (S := Setoid ℕ) ⊥ ⊤ Partitions.with_zero (fun _ _ h => Partitions.with_zero_le h.le)
     (fun _ => ⟨bot_le, le_top⟩) (h ℕ)
+
+theorem dedekind_complete :
+    ∀ (X : Type), Endorelation.DedekindComplete ((· ≤ ·) : Setoid X → Setoid X → Prop) :=
+  fun _ => Complete.le
 
 end endorelation.partition.le

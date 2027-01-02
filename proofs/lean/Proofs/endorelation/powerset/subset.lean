@@ -1,5 +1,6 @@
 import Mathlib.Tactic.Tauto
 import Odbas.Between
+import Odbas.Complete
 import Odbas.Subsets
 
 /-! (𝒫(X), ⊆) -/
@@ -170,5 +171,9 @@ theorem subsets_have_least :
 theorem locally_finite : ¬ ∀ (X : Type), Endorelation.LocallyFinite ((· ⊆ ·) : Set X → Set X → Prop) :=
   fun h => Between.infinite (S := Set ℕ) ∅ Set.univ (fun n : ℕ => {n}) Set.singleton_injective (fun n =>
     ⟨Set.empty_subset _, Set.subset_univ _⟩) (h ℕ)
+
+theorem dedekind_complete :
+    ∀ (X : Type), Endorelation.DedekindComplete ((· ⊆ ·) : Set X → Set X → Prop) :=
+  fun _ => Complete.le
 
 end endorelation.powerset.subset

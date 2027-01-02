@@ -1,4 +1,5 @@
 import Odbas.Between
+import Odbas.Complete
 import Odbas.Moves
 import Odbas.Relations
 import Odbas.Slices
@@ -179,5 +180,9 @@ theorem locally_finite :
 theorem homogeneous :
     Endorelation.Homogeneous (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
   Moves.weak RealStep.le_iff Moves.step
+
+theorem dedekind_complete :
+    Endorelation.DedekindComplete (Odbas.RealStep.le : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Complete.step_le
 
 end endorelation.quaternion.le

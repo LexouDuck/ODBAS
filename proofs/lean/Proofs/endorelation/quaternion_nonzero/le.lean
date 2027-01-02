@@ -1,4 +1,5 @@
 import Odbas.Between
+import Odbas.Complete
 import Odbas.Moves
 import Odbas.Relations
 import Odbas.Slices
@@ -190,5 +191,9 @@ private theorem uneven : ¬ Endorelation.Homogeneous (fun a b : {x : Quaternion 
 theorem homogeneous :
     ¬ Endorelation.Homogeneous (fun a b => Odbas.RealStep.le a.1 b.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop) :=
   uneven
+
+theorem dedekind_complete :
+    ¬ Endorelation.DedekindComplete (fun a b => Odbas.RealStep.le a.1 b.1 : {x : Quaternion ℝ // x ≠ 0} → {x : Quaternion ℝ // x ≠ 0} → Prop) :=
+  Complete.not_step_le (Subtype.val : {x : Quaternion ℝ // x ≠ 0} → Quaternion ℝ) (fun x => x.2) (fun y h => ⟨⟨y, h⟩, rfl⟩)
 
 end endorelation.quaternion_nonzero.le

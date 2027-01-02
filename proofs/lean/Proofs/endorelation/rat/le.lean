@@ -2,6 +2,7 @@ import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.NormNum
 import Odbas.Between
+import Odbas.Complete
 import Odbas.Generic
 import Odbas.Moves
 import Odbas.Orders
@@ -40,5 +41,8 @@ theorem locally_finite : ¬ Endorelation.LocallyFinite ((· ≤ ·) : ℚ → �
 
 theorem homogeneous : Endorelation.Homogeneous ((· ≤ ·) : ℚ → ℚ → Prop) :=
   (Moves.even_group (S := ℚ)).le
+
+theorem dedekind_complete : ¬ Endorelation.DedekindComplete ((· ≤ ·) : ℚ → ℚ → Prop) :=
+  Complete.not_rat id (fun r _ => ⟨r, rfl⟩) fun _ _ => Iff.rfl
 
 end endorelation.rat.le

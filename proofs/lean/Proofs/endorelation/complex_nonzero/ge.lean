@@ -1,6 +1,7 @@
 import Mathlib.Algebra.GroupWithZero.Units.Equiv
 import Mathlib.LinearAlgebra.Complex.Module
 import Odbas.Between
+import Odbas.Complete
 import Odbas.Moves
 import Odbas.Relations
 
@@ -188,5 +189,9 @@ private theorem uneven : ¬ Endorelation.Homogeneous (fun a b : ℂˣ => RealSte
 theorem homogeneous :
     ¬ Endorelation.Homogeneous (fun a b => Odbas.RealStep.le b.1 a.1 : ℂˣ → ℂˣ → Prop) :=
   fun h => uneven (Moves.conv h)
+
+theorem dedekind_complete :
+    ¬ Endorelation.DedekindComplete (fun a b => Odbas.RealStep.le b.1 a.1 : ℂˣ → ℂˣ → Prop) :=
+  Complete.not_step_ge (Units.val : ℂˣ → ℂ) (fun x => x.ne_zero) (fun y h => ⟨Units.mk0 y h, rfl⟩)
 
 end endorelation.complex_nonzero.ge

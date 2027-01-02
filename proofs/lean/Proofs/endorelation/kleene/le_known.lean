@@ -1,4 +1,5 @@
 import Odbas
+import Odbas.Listed
 
 /-! (K₃, ⊑) -/
 
@@ -51,5 +52,8 @@ theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Kleene.leKnown) := Endo
 
 theorem locally_finite : Endorelation.LocallyFinite (Odbas.rel Odbas.Kleene.leKnown) :=
   fun _ _ => ⟨[.T, .U, .F], fun x _ _ => by cases x <;> decide⟩
+
+theorem dedekind_complete : Endorelation.DedekindComplete (Odbas.rel Odbas.Kleene.leKnown) :=
+  Listed.dedekind_complete [.T, .U, .F] (fun x => by cases x <;> decide) (by decide)
 
 end endorelation.kleene.le_known

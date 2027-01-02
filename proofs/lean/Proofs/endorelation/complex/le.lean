@@ -1,6 +1,7 @@
 import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.LinearAlgebra.Complex.Module
 import Odbas.Between
+import Odbas.Complete
 import Odbas.Moves
 import Odbas.Relations
 
@@ -145,5 +146,8 @@ theorem locally_finite : ¬ Endorelation.LocallyFinite (Odbas.RealStep.le : ℂ 
 
 theorem homogeneous : Endorelation.Homogeneous (Odbas.RealStep.le : ℂ → ℂ → Prop) :=
   Moves.weak RealStep.le_iff Moves.step
+
+theorem dedekind_complete : Endorelation.DedekindComplete (Odbas.RealStep.le : ℂ → ℂ → Prop) :=
+  Complete.step_le
 
 end endorelation.complex.le

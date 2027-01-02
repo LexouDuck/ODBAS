@@ -184,4 +184,14 @@ theorem locally_finite :
   Between.infinite 1 0 (id : Odbas.Sedenion → Odbas.Sedenion) (fun _ _ h => h) fun n =>
     ⟨⟨n, (one_mul n).symm⟩, ⟨0, (mul_zero n).symm⟩⟩
 
+theorem dedekind_complete :
+    Endorelation.DedekindComplete (fun a b => ∃ c, b = a * c : Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  fun Z _ ⟨u, hu⟩ => by
+    by_cases h : Z 0
+    · -- 0 only divides 0
+      have z (v) (hv : ∀ z, Z z → Divides z v) : v = 0 := zero_divides.mp (hv 0 h)
+      exact ⟨0, z u hu ▸ hu, fun v hv => z v hv ▸ divides_refl 0⟩
+    · -- each other number divides 1, which divides all
+      exact ⟨1, fun z hz => divides_one fun e => h (e ▸ hz), fun v _ => one_divides v⟩
+
 end endorelation.sedenion.dvd

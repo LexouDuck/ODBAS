@@ -1,7 +1,9 @@
+import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Tauto
 import Odbas.Between
+import Odbas.Complete
 import Odbas.Endorelation
 
 /-! (ℤ/nℤ, ∣) -/
@@ -189,5 +191,11 @@ theorem many_to_many :
 theorem locally_finite :
     ∀ (n : ℕ) [NeZero n], Endorelation.LocallyFinite ((· ∣ ·) : ZMod n → ZMod n → Prop) :=
   fun n _ => Between.finite
+
+theorem dedekind_complete :
+    ∀ (n : ℕ) [NeZero n], Endorelation.DedekindComplete ((· ∣ ·) : ZMod n → ZMod n → Prop) :=
+  fun n _ =>
+    have : IsPrincipalIdealRing (ZMod n) := .of_surjective (Int.castRingHom (ZMod n)) ZMod.intCast_surjective
+    Complete.dvd
 
 end endorelation.zmod.dvd
