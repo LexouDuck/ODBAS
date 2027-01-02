@@ -151,4 +151,7 @@ theorem uniformly_continuous :
     PartialUnary.UniformlyContinuous (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
   RationalSlopes.root_uniform four_ne_zero
 
+theorem differentiable : ¬ PartialUnary.Differentiable (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  RationalSlopes.not_differentiable (k := 4) (by decide) fun _ h => ⟨h, rfl⟩
+
 end unary.rat.fourth_root

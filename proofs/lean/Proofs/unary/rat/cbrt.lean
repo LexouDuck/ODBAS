@@ -145,4 +145,7 @@ theorem uniformly_continuous :
     PartialUnary.UniformlyContinuous (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
   RationalSlopes.cbrt_uniform
 
+theorem differentiable : ¬ PartialUnary.Differentiable (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
+  RationalSlopes.not_differentiable (k := 3) (by decide) fun _ _ => rfl
+
 end unary.rat.cbrt

@@ -148,4 +148,7 @@ theorem uniformly_continuous :
     PartialUnary.UniformlyContinuous (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℚ → ℚ → Prop) :=
   RationalSlopes.root_uniform two_ne_zero
 
+theorem differentiable : ¬ PartialUnary.Differentiable (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℚ → ℚ → Prop) :=
+  RationalSlopes.not_differentiable (k := 2) (by decide) fun _ h => ⟨h, rfl⟩
+
 end unary.rat.sqrt
