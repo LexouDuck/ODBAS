@@ -1261,3 +1261,22 @@ name = "Concatenation"
 description = "All the lists of a list, one after the other. For an empty list, it is the empty list."
 wikipedia = "Concatenation"
 aliases = ["Flatten", "Join"]
+
+[nary.mean]
+symbol = "mean"
+name = "Arithmetic mean"
+description = "The sum of the numbers, divided by how many there are. There is none for an empty list. It is not associative: the mean of the means of two parts is not the mean of the whole, unless the parts are as long as each other."
+wikipedia = "Arithmetic mean"
+aliases = ["Average"]
+
+[nary.mean-geometric]
+symbol = "mean_G"
+name = "Geometric mean"
+description = "The n-th root of the product of n numbers. Its logarithm is the arithmetic mean of their logarithms."
+wikipedia = "Geometric mean"
+
+[nary.mean-harmonic]
+symbol = "mean_H"
+name = "Harmonic mean"
+description = "How many numbers there are, divided by the sum of their inverses. Its inverse is the arithmetic mean of their inverses."
+wikipedia = "Harmonic mean"

@@ -3833,6 +3833,81 @@ lean = "(List.flatten : List (List (Fin n)) → List (Fin n))"
 ["nary/string-inf/concat"]
 lean = "(List.flatten : List (List A) → List A)"
 
+["nary/nat/mean"]
+lean = "(Odbas.Mean.of ((↑) : ℕ → ℚ))"
+partial = true
+note = "Only defined when the mean is also such a number."
+
+["nary/int/mean"]
+lean = "(Odbas.Mean.of ((↑) : ℤ → ℚ))"
+partial = true
+note = "Only defined when the mean is also such a number."
+
+["nary/rat/mean"]
+lean = "(Odbas.Mean.of (id : ℚ → ℚ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real/mean"]
+lean = "(Odbas.Mean.of (id : ℝ → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/complex/mean"]
+lean = "(Odbas.Mean.of (id : ℂ → ℂ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/rat-nonneg/mean"]
+lean = "(Odbas.Mean.of ((↑) : ℚ≥0 → ℚ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real-nonneg/mean"]
+lean = "(Odbas.Mean.of ((↑) : NNReal → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/rat-positive/mean"]
+lean = "(Odbas.Mean.of (Subtype.val : {x : ℚ // 0 < x} → ℚ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real-positive/mean"]
+lean = "(Odbas.Mean.of (Subtype.val : {x : ℝ // 0 < x} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/interval-01/mean"]
+lean = "(Odbas.Mean.of (Subtype.val : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/interval-11/mean"]
+lean = "(Odbas.Mean.of (Subtype.val : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/interval-11-open/mean"]
+lean = "(Odbas.Mean.of (Subtype.val : {x : ℝ // -1 < x ∧ x < 1} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real-positive/mean-geometric"]
+lean = "(Odbas.Mean.of (fun x => Real.log x.1 : {x : ℝ // 0 < x} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/rat-positive/mean-harmonic"]
+lean = "(Odbas.Mean.of (fun x => x.1⁻¹ : {x : ℚ // 0 < x} → ℚ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real-positive/mean-harmonic"]
+lean = "(Odbas.Mean.of (fun x => x.1⁻¹ : {x : ℝ // 0 < x} → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
 ["nary/empty/empty"]
 lean = "(fun _ _ => False : List Empty → Empty → Prop)"
 partial = true

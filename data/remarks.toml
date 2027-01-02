@@ -1230,3 +1230,18 @@ absorbant = "1"
 
 ["nary/nat/bit-xor"]
 divisible = "a₀ ⊕ … ⊕ aₙ ⊕ b"
+
+["nary/int/mean"]
+divisible = "(n + 2)b − a₀ − … − aₙ"
+
+["nary/rat/mean"]
+divisible = "(n + 2)b − a₀ − … − aₙ"
+
+["nary/real/mean"]
+divisible = "(n + 2)b − a₀ − … − aₙ"
+
+["nary/complex/mean"]
+divisible = "(n + 2)b − a₀ − … − aₙ"
+
+["nary/real-positive/mean-geometric"]
+divisible = "bⁿ⁺² / (a₀ × … × aₙ)"
