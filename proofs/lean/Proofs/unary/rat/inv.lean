@@ -8,6 +8,7 @@ import Odbas.Bounds
 import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.NearMisses
+import Odbas.RationalSlopes
 import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -159,5 +160,9 @@ theorem concave : ¬ PartialUnary.Concave (fun a b => a ≠ 0 ∧ a⁻¹ = b : �
 
 theorem isometry : ¬ PartialUnary.Isometry (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
   Steepness.not_isometry_part (a := 1) (x := 1) ⟨one_ne_zero, inv_one⟩ (b := 2) (y := 2⁻¹) ⟨two_ne_zero, rfl⟩ (by norm_num [Rat.dist_eq])
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℚ → ℚ → Prop) :=
+  RationalSlopes.inv
 
 end unary.rat.inv

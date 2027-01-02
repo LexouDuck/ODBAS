@@ -7,6 +7,7 @@ import Mathlib.Topology.Instances.Rat
 import Odbas.Analysis
 import Odbas.ComplexOrbits
 import Odbas.NumberPowers
+import Odbas.RationalSlopes
 import Odbas.SumsProducts
 import Odbas.Twice
 import Odbas.UnaryPart
@@ -99,5 +100,8 @@ theorem extensive : ¬ Unary.Extensive (fun a => a ^ 2 : ℚ → ℚ) :=
 
 theorem superadditive : ¬ Unary.Superadditive (fun a => a ^ 2 : ℚ → ℚ) :=
   fun h => absurd (h 1 (-1)) (by norm_num)
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => a ^ 2 : ℚ → ℚ) :=
+  RationalSlopes.power (k := 2) (by decide)
 
 end unary.rat.square

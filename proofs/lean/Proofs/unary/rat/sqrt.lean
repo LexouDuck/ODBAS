@@ -144,4 +144,8 @@ theorem isometry : ¬ PartialUnary.Isometry (fun a b => 0 ≤ b ∧ b ^ 2 = a : 
 theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℚ → ℚ → Prop) :=
   RationalSlopes.root le_rfl fun _ h => ⟨h, rfl⟩
 
+theorem uniformly_continuous :
+    PartialUnary.UniformlyContinuous (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℚ → ℚ → Prop) :=
+  RationalSlopes.root_uniform two_ne_zero
+
 end unary.rat.sqrt

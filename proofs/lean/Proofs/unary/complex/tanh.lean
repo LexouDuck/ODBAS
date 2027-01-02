@@ -4,6 +4,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.ComplexOrbits
+import Odbas.ComplexSlopes
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.Hyperbolic
@@ -161,5 +162,9 @@ theorem isometry :
     ¬ PartialUnary.Isometry (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
   Steepness.not_isometry_part (a := Real.pi * Complex.I) (b := 0) (x := 0) (y := 0) ⟨by rw [Complex.cosh_mul_I, Complex.cos_pi]; norm_num, by rw [Complex.tanh, Complex.sinh_mul_I, Complex.sin_pi, zero_mul, zero_div]⟩ ⟨by rw [Complex.cosh_zero]; exact one_ne_zero, Complex.tanh_zero⟩
   (by rw [dist_self]; exact (dist_pos.mpr (mul_ne_zero (by exact_mod_cast Real.pi_pos.ne') Complex.I_ne_zero)).ne)
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
+  ComplexSlopes.tanh
 
 end unary.complex.tanh

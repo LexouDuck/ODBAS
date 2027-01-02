@@ -5,6 +5,7 @@ import Mathlib.Tactic.Ring
 import Odbas.ComplexLogarithms
 import Odbas.ComplexOrbits
 import Odbas.ComplexRoots
+import Odbas.ComplexSlopes
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.NearMisses
@@ -156,5 +157,9 @@ theorem isometry : ¬ PartialUnary.Isometry (fun a b => a ≠ 0 ∧ Complex.log 
     have e : dist ((Real.exp 2 : ℝ) : ℂ) 1 = Real.exp 2 - 1 := by
       rw [Complex.dist_eq, show ((Real.exp 2 : ℝ) : ℂ) - 1 = ((Real.exp 2 - 1 : ℝ) : ℂ) by push_cast; ring, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by linarith)]
     rw [e]; norm_num [Complex.dist_eq]; intro; linarith)
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) :=
+  ComplexSlopes.ln
 
 end unary.complex.ln

@@ -200,4 +200,8 @@ theorem isometry : ¬ PartialUnary.Isometry (fun a b => 0 ≤ a ∧ √a = b : �
 theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
   Slopes.root le_rfl fun x h => ⟨by positivity, Real.sqrt_sq h⟩
 
+theorem uniformly_continuous :
+    PartialUnary.UniformlyContinuous (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  Slopes.root_uniform two_ne_zero fun _ _ => Slopes.sqrt_power
+
 end unary.real.sqrt

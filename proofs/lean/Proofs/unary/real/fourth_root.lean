@@ -218,4 +218,8 @@ theorem isometry : ¬ PartialUnary.Isometry (fun a b => 0 ≤ a ∧ √(√a) = 
 theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
   Slopes.root (k := 4) (by decide) Slopes.power_fourth_root
 
+theorem uniformly_continuous :
+    PartialUnary.UniformlyContinuous (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  Slopes.root_uniform four_ne_zero fun _ _ => Slopes.fourth_root_power
+
 end unary.real.fourth_root

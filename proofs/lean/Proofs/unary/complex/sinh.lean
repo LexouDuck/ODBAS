@@ -1,7 +1,10 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
 import Odbas.Analysis
 import Odbas.ComplexOrbits
+import Odbas.ComplexSlopes
 import Odbas.FixedPoints
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -71,5 +74,8 @@ theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Complex.sinh :=
 
 theorem exponential : ¬ Unary.Exponential Complex.sinh :=
   SumsProducts.not_exponential Complex.sinh_zero 1 (by rw [← Complex.ofReal_one, ← Complex.ofReal_sinh]; exact_mod_cast (Real.sinh_pos_iff.mpr one_pos).ne')
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Complex.sinh :=
+  ComplexSlopes.sinh
 
 end unary.complex.sinh

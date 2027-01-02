@@ -1,7 +1,10 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.Analysis
 import Odbas.ComplexLogarithms
 import Odbas.ComplexOrbits
+import Odbas.ComplexSlopes
 import Odbas.FixedPoints
 import Odbas.NearMisses
 import Odbas.Twice
@@ -97,5 +100,8 @@ theorem eventually_periodic : ¬ Unary.EventuallyPeriodic (fun a => 2 ^ a : ℂ 
 
 theorem exponential : Unary.Exponential (fun a => 2 ^ a : ℂ → ℂ) :=
   fun a b => Complex.cpow_add a b two_ne_zero
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => 2 ^ a : ℂ → ℂ) :=
+  ComplexSlopes.exp2
 
 end unary.complex.exp2

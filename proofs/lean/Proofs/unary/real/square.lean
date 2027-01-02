@@ -6,6 +6,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Analysis
 import Odbas.ComplexOrbits
 import Odbas.NumberPowers
+import Odbas.Slopes
 import Odbas.SumsProducts
 import Odbas.Twice
 import Odbas.UnaryPart
@@ -99,5 +100,8 @@ theorem extensive : ¬ Unary.Extensive (fun a => a ^ 2 : ℝ → ℝ) :=
 
 theorem superadditive : ¬ Unary.Superadditive (fun a => a ^ 2 : ℝ → ℝ) :=
   fun h => absurd (h 1 (-1)) (by norm_num)
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => a ^ 2 : ℝ → ℝ) :=
+  Slopes.square
 
 end unary.real.square

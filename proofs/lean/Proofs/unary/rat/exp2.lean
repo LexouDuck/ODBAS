@@ -165,4 +165,9 @@ theorem isometry : ¬ PartialUnary.Isometry (fun a b => (2 : ℝ) ^ (a : ℝ) = 
 theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
   RationalSlopes.exp (q := 2) le_rfl (by norm_num)
 
+theorem uniformly_continuous :
+    PartialUnary.UniformlyContinuous (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  RationalSlopes.exp_uniform (q := 2) le_rfl (by norm_num) (by
+    have := padicValRat.self (p := 2) (by norm_num); exact_mod_cast this)
+
 end unary.rat.exp2

@@ -1,6 +1,7 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Bounds
+import Odbas.RationalSlopes
 import Odbas.RealExponentials
 import Odbas.RealOrbits
 import Odbas.Steepness
@@ -166,5 +167,9 @@ theorem concave : ¬ PartialUnary.Concave (fun a b => (10 : ℝ) ^ (b : ℝ) = a
 
 theorem isometry : ¬ PartialUnary.Isometry (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
   Steepness.not_isometry_part (a := 1) (x := 0) (by norm_num) (b := 10) (y := 1) (by norm_num) (by norm_num [Rat.dist_eq])
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  RationalSlopes.log (q := 10) (by norm_num) (by norm_num)
 
 end unary.rat.log10

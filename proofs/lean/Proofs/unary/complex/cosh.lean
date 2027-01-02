@@ -1,9 +1,12 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Analysis
 import Odbas.ComplexOrbits
+import Odbas.ComplexSlopes
 import Odbas.FixedPoints
 import Odbas.Twice
 import Odbas.UnaryPart
@@ -107,5 +110,8 @@ theorem exponential : ¬ Unary.Exponential Complex.cosh :=
     rw [← Complex.ofReal_add, ← Complex.ofReal_cosh, ← Complex.ofReal_cosh, ← Complex.ofReal_cosh, ← Complex.ofReal_mul, Complex.ofReal_inj,
       add_neg_cancel, Real.cosh_zero, Real.cosh_neg] at this
     nlinarith [Real.one_lt_cosh.mpr (one_ne_zero (α := ℝ))]
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Complex.cosh :=
+  ComplexSlopes.cosh
 
 end unary.complex.cosh

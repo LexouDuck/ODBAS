@@ -9,6 +9,7 @@ import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.Hyperbolic
 import Odbas.RealOrbits
+import Odbas.Slopes
 import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -206,5 +207,9 @@ theorem isometry :
   Steepness.not_isometry_part (a := Real.tanh 2) (x := 2) ⟨⟨Real.neg_one_lt_tanh _, Real.tanh_lt_one _⟩, Real.artanh_tanh _⟩ (b := 0) (y := 0) ⟨by norm_num, Real.artanh_zero⟩ (by
     have := abs_lt.mpr ⟨Real.neg_one_lt_tanh 2, Real.tanh_lt_one 2⟩
     rw [Real.dist_eq, Real.dist_eq, sub_zero, sub_zero]; norm_num; intro; linarith)
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  Slopes.artanh
 
 end unary.real.artanh

@@ -141,4 +141,8 @@ theorem isometry : ¬ PartialUnary.Isometry (fun a b => b ^ 3 = a : ℚ → ℚ 
 theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
   RationalSlopes.root (k := 3) (by decide) fun _ _ => rfl
 
+theorem uniformly_continuous :
+    PartialUnary.UniformlyContinuous (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
+  RationalSlopes.cbrt_uniform
+
 end unary.rat.cbrt

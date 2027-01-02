@@ -122,4 +122,7 @@ theorem bounded : Unary.Bounded Odbas.cantor :=
 theorem lipschitz : ¬ Unary.Lipschitz Odbas.cantor :=
   Slopes.cantor
 
+theorem uniformly_continuous : Unary.UniformlyContinuous Odbas.cantor :=
+  Slopes.cantor_uniform
+
 end unary.real.cantor

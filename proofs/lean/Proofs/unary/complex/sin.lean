@@ -1,6 +1,9 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.Analysis
 import Odbas.ComplexOrbits
+import Odbas.ComplexSlopes
 import Odbas.FixedPoints
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -64,5 +67,8 @@ theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Complex.sin :=
 
 theorem exponential : ¬ Unary.Exponential Complex.sin :=
   SumsProducts.not_exponential Complex.sin_zero (Real.pi / 2) (by simp)
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Complex.sin :=
+  ComplexSlopes.sin
 
 end unary.complex.sin

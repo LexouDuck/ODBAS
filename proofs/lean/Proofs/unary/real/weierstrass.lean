@@ -113,4 +113,7 @@ theorem bounded : Unary.Bounded Odbas.weierstrass :=
 theorem lipschitz : ¬ Unary.Lipschitz Odbas.weierstrass :=
   Slopes.weierstrass
 
+theorem uniformly_continuous : Unary.UniformlyContinuous Odbas.weierstrass :=
+  Slopes.weierstrass_uniform
+
 end unary.real.weierstrass

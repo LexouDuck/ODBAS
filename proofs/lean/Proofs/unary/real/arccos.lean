@@ -218,4 +218,8 @@ theorem lipschitz :
     ¬ PartialUnary.Lipschitz (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
   Slopes.arccos
 
+theorem uniformly_continuous :
+    PartialUnary.UniformlyContinuous (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  Slopes.arccos_uniform
+
 end unary.real.arccos

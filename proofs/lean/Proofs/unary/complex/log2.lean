@@ -2,6 +2,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.ComplexLogarithms
 import Odbas.ComplexOrbits
+import Odbas.ComplexSlopes
 import Odbas.FixedPoints
 import Odbas.NearMisses
 import Odbas.Steepness
@@ -137,5 +138,9 @@ theorem isometry :
     have : Complex.log 4 = 2 * Complex.log 2 := by
       rw [← Complex.ofReal_ofNat, ← Complex.ofReal_ofNat, ← Complex.ofReal_log (by norm_num), ← Complex.ofReal_log (by norm_num), show ((OfNat.ofNat 4 : ℝ)) = 2 ^ 2 by norm_num, Real.log_pow]; push_cast; rfl
     rw [this, mul_div_cancel_right₀ _ l]⟩ (by norm_num [Complex.dist_eq])
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  ComplexSlopes.log2
 
 end unary.complex.log2

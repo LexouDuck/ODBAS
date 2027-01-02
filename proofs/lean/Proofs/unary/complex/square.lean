@@ -5,6 +5,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Analysis
 import Odbas.ComplexOrbits
 import Odbas.ComplexRoots
+import Odbas.ComplexSlopes
 import Odbas.NumberPowers
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -72,5 +73,8 @@ theorem eventually_periodic : ¬ Unary.EventuallyPeriodic (fun a => a ^ 2 : ℂ 
 
 theorem exponential : ¬ Unary.Exponential (fun a => a ^ 2 : ℂ → ℂ) :=
   SumsProducts.not_exponential (by norm_num) (1) (by norm_num)
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => a ^ 2 : ℂ → ℂ) :=
+  ComplexSlopes.square
 
 end unary.complex.square

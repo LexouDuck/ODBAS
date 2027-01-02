@@ -8,6 +8,7 @@ import Odbas.Analysis
 import Odbas.Climbing
 import Odbas.Exponentials
 import Odbas.RealExponentials
+import Odbas.Slopes
 import Odbas.Steepness
 
 /-! (ℝ, 2^{…}) -/
@@ -108,5 +109,8 @@ theorem concave : ¬ Unary.Concave (fun a => 2 ^ a : ℝ → ℝ) :=
 
 theorem isometry : ¬ Unary.Isometry (fun a => 2 ^ a : ℝ → ℝ) :=
   Steepness.not_isometry 0 2 (by norm_num [Real.dist_eq])
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => 2 ^ a : ℝ → ℝ) :=
+  Slopes.exp2
 
 end unary.real.exp2

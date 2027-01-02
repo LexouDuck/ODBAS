@@ -9,6 +9,7 @@ import Odbas.Bounds
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.RealOrbits
+import Odbas.Slopes
 import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -186,5 +187,9 @@ theorem isometry :
     ¬ PartialUnary.Isometry (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
   Steepness.not_isometry_part (a := Real.pi) (b := 0) (x := 0) (y := 0) ⟨by rw [Real.cos_pi]; norm_num, Real.tan_pi⟩ ⟨by rw [Real.cos_zero]; exact one_ne_zero, Real.tan_zero⟩
   (by rw [dist_self]; exact (dist_pos.mpr Real.pi_pos.ne').ne)
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  Slopes.tan
 
 end unary.real.tan

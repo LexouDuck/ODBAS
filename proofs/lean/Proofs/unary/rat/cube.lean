@@ -7,6 +7,7 @@ import Mathlib.Topology.Instances.Rat
 import Odbas.Analysis
 import Odbas.Bounds
 import Odbas.NumberPowers
+import Odbas.RationalSlopes
 import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -99,5 +100,8 @@ theorem bounded : ¬ Unary.Bounded (fun a => a ^ 3 : ℚ → ℚ) :=
 
 theorem isometry : ¬ Unary.Isometry (fun a => a ^ 3 : ℚ → ℚ) :=
   Steepness.not_isometry 0 2 (by norm_num [Rat.dist_eq])
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => a ^ 3 : ℚ → ℚ) :=
+  RationalSlopes.power (k := 3) (by decide)
 
 end unary.rat.cube

@@ -7,6 +7,7 @@ import Odbas.Bounds
 import Odbas.Domains
 import Odbas.RealExponentials
 import Odbas.RealOrbits
+import Odbas.Slopes
 import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -173,5 +174,9 @@ theorem concave : PartialUnary.Concave (fun a b => 0 < a ∧ Real.logb 10 a = b 
 
 theorem isometry : ¬ PartialUnary.Isometry (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
   Steepness.not_isometry_part (a := 1) (x := 0) ⟨one_pos, Real.logb_one⟩ (b := 10) (y := 1) ⟨by norm_num, Real.logb_self_eq_one (by norm_num)⟩ (by norm_num [Real.dist_eq])
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Slopes.log (by norm_num)
 
 end unary.real.log10

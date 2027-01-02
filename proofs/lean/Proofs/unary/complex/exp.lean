@@ -1,7 +1,10 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.ComplexOrbits
+import Odbas.ComplexSlopes
 import Odbas.FixedPoints
 import Odbas.Functions
 import Odbas.NearMisses
@@ -98,5 +101,8 @@ theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Complex.exp :=
 
 theorem exponential : Unary.Exponential Complex.exp :=
   Complex.exp_add
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Complex.exp :=
+  ComplexSlopes.exp
 
 end unary.complex.exp

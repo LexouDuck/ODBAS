@@ -122,4 +122,7 @@ theorem isometry : ¬ Unary.Isometry Odbas.Reals.cbrt :=
 theorem lipschitz : ¬ Unary.Lipschitz Odbas.Reals.cbrt :=
   Slopes.cbrt
 
+theorem uniformly_continuous : Unary.UniformlyContinuous Odbas.Reals.cbrt :=
+  Slopes.cbrt_uniform
+
 end unary.real.cbrt

@@ -7,6 +7,7 @@ import Mathlib.Tactic.Ring
 import Odbas.Bounds
 import Odbas.Domains
 import Odbas.RealOrbits
+import Odbas.Slopes
 import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -179,5 +180,9 @@ theorem isometry : ¬ PartialUnary.Isometry (fun a b => 0 < a ∧ Real.log a = b
   Steepness.not_isometry_part (a := Real.exp 2) (x := 2) ⟨Real.exp_pos 2, Real.log_exp 2⟩ (b := 1) (y := 0) ⟨one_pos, Real.log_one⟩ (by
     have := Real.add_one_lt_exp (show (2 : ℝ) ≠ 0 by norm_num)
     rw [Real.dist_eq, Real.dist_eq, abs_of_pos (show 0 < Real.exp 2 - 1 by linarith)]; norm_num; intro; linarith)
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  Slopes.ln
 
 end unary.real.ln

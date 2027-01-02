@@ -228,4 +228,8 @@ theorem isometry : ¬ PartialUnary.Isometry (fun a b => 1 ≤ a ∧ Real.arcosh 
 theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
   Slopes.arcosh
 
+theorem uniformly_continuous :
+    PartialUnary.UniformlyContinuous (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  Slopes.arcosh_uniform
+
 end unary.real.arcosh

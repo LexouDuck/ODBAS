@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.Slopes
 import Odbas.Steepness
 
 /-! (ℝ, exp) -/
@@ -81,5 +82,8 @@ theorem isometry : ¬ Unary.Isometry Real.exp :=
   Steepness.not_isometry 2 0 (by
     have := Real.add_one_lt_exp (show (2 : ℝ) ≠ 0 by norm_num)
     rw [Real.exp_zero, Real.dist_eq, Real.dist_eq, abs_of_pos (by linarith)]; norm_num; intro; linarith)
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Real.exp :=
+  Slopes.exp
 
 end unary.real.exp

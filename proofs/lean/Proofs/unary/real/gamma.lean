@@ -6,6 +6,7 @@ import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.Gamma
+import Odbas.Slopes
 import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -227,5 +228,9 @@ theorem concave :
 theorem isometry :
     ¬ PartialUnary.Isometry (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
   Steepness.not_isometry_part ⟨by rw [Real.Gamma_one]; exact one_ne_zero, Real.Gamma_one⟩ ⟨by rw [Gamma.two]; exact one_ne_zero, Gamma.two⟩ (by norm_num [Real.dist_eq])
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  Slopes.gamma
 
 end unary.real.gamma

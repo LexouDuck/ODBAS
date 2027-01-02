@@ -2,6 +2,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.ComplexLogarithms
 import Odbas.ComplexOrbits
+import Odbas.ComplexSlopes
 import Odbas.FixedPoints
 import Odbas.NearMisses
 import Odbas.Steepness
@@ -133,5 +134,9 @@ theorem logarithmic :
 theorem isometry :
     ¬ PartialUnary.Isometry (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 10 = b : ℂ → ℂ → Prop) :=
   Steepness.not_isometry_part (a := 1) (x := 0) ⟨one_ne_zero, by rw [Complex.log_one, zero_div]⟩ (b := 10) (y := 1) ⟨by norm_num, div_self (by rw [← Complex.ofReal_ofNat, ← Complex.ofReal_log (by norm_num)]; exact_mod_cast (Real.log_pos (show (1 : ℝ) < 10 by norm_num)).ne')⟩ (by norm_num [Complex.dist_eq])
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 10 = b : ℂ → ℂ → Prop) :=
+  ComplexSlopes.log10
 
 end unary.complex.log10

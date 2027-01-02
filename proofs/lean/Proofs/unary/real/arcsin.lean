@@ -205,4 +205,8 @@ theorem lipschitz :
     ¬ PartialUnary.Lipschitz (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
   Slopes.arcsin
 
+theorem uniformly_continuous :
+    PartialUnary.UniformlyContinuous (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  Slopes.arcsin_uniform
+
 end unary.real.arcsin

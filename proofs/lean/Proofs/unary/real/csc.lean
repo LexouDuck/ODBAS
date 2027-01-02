@@ -10,6 +10,7 @@ import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Bounds
 import Odbas.Domains
 import Odbas.RealOrbits
+import Odbas.Slopes
 import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -215,5 +216,9 @@ theorem isometry :
   Steepness.not_isometry_part (a := Real.pi / 2 + 2 * Real.pi) (b := Real.pi / 2) (x := 1) (y := 1) ⟨by rw [Real.sin_add_two_pi, Real.sin_pi_div_two]; exact one_ne_zero, by rw [Real.sin_add_two_pi, Real.sin_pi_div_two, inv_one]⟩
   ⟨by rw [Real.sin_pi_div_two]; exact one_ne_zero, by rw [Real.sin_pi_div_two, inv_one]⟩
   (by rw [dist_self]; exact (dist_pos.mpr fun h => by linarith [Real.pi_pos]).ne)
+
+theorem uniformly_continuous :
+    ¬ PartialUnary.UniformlyContinuous (fun a b => Real.sin a ≠ 0 ∧ (Real.sin a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  Slopes.csc
 
 end unary.real.csc

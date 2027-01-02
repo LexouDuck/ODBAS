@@ -5,6 +5,7 @@ import Odbas.Analysis
 import Odbas.Bounds
 import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.Slopes
 import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -90,5 +91,8 @@ theorem isometry : ¬ Unary.Isometry Real.sinh :=
   Steepness.not_isometry 1 0 (by
     have := Real.self_lt_sinh_iff.mpr one_pos
     rw [Real.sinh_zero, Real.dist_eq, Real.dist_eq, sub_zero, abs_of_pos (by linarith)]; norm_num; exact this.ne')
+
+theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Real.sinh :=
+  Slopes.sinh
 
 end unary.real.sinh
