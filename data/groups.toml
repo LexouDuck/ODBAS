@@ -3,7 +3,7 @@
 
 structures = [
 	["empty", "unit", "set", "powerset", "partition", "relation"],
-	["bool", "trit", "kleene", "belnap"],
+	["bool", "bits", "trit", "kleene", "belnap"],
 	["nat", "int", "rat", "real", "complex", "quaternion", "octonion", "sedenion"],
 	["nat-nonzero", "int-nonzero", "rat-nonzero", "real-nonzero", "complex-nonzero", "quaternion-nonzero", "octonion-nonzero", "sedenion-nonzero"],
 	["rat-nonneg", "real-nonneg", "rat-positive", "real-positive", "octonion-unit"],

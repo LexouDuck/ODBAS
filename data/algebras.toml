@@ -4323,3 +4323,61 @@ lean = "(List.foldr Odbas.Belnap.and .T)"
 
 ["nary/belnap/or"]
 lean = "(List.foldr Odbas.Belnap.or .F)"
+
+["unary/bits/id"]
+lean = "(id : Odbas.Bits n → Odbas.Bits n)"
+
+["unary/bits/not"]
+lean = "(Odbas.Bits.not : Odbas.Bits n → Odbas.Bits n)"
+
+["binary/bits/and"]
+lean = "(Odbas.Bits.each Bool.and : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n)"
+
+["binary/bits/or"]
+lean = "(Odbas.Bits.each Bool.or : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n)"
+
+["binary/bits/nand"]
+lean = "(Odbas.Bits.each Odbas.Bool.nand : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n)"
+
+["binary/bits/nor"]
+lean = "(Odbas.Bits.each Odbas.Bool.nor : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n)"
+
+["binary/bits/xor"]
+lean = "(Odbas.Bits.each Bool.xor : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n)"
+
+["binary/bits/iff"]
+lean = "(Odbas.Bits.each Odbas.Bool.iff : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n)"
+
+["binary/bits/imp"]
+lean = "(Odbas.Bits.each Odbas.Bool.imp : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n)"
+
+["binary/bits/nimp"]
+lean = "(Odbas.Bits.each Odbas.Bool.nimp : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n)"
+
+["endorelation/bits/eq"]
+lean = "((· = ·) : Odbas.Bits n → Odbas.Bits n → Prop)"
+
+["endorelation/bits/ne"]
+lean = "((· ≠ ·) : Odbas.Bits n → Odbas.Bits n → Prop)"
+
+["endorelation/bits/le"]
+lean = "(Odbas.Bits.le : Odbas.Bits n → Odbas.Bits n → Prop)"
+note = "Each bit of a is at most the one of b at the same place. This is not the order of the numbers that are written with these bits: 01 and 10 are not compared."
+
+["pair/bits/or-and"]
+operations = ["or", "and"]
+lean = "(Odbas.Bits.each Bool.or : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n) (Odbas.Bits.each Bool.and)"
+
+["pair/bits/xor-and"]
+operations = ["xor", "and"]
+lean = "(Odbas.Bits.each Bool.xor : Odbas.Bits n → Odbas.Bits n → Odbas.Bits n) (Odbas.Bits.each Bool.and)"
+note = "The Boolean ring with 2ⁿ elements."
+
+["nary/bits/and"]
+lean = "(List.foldr (Odbas.Bits.each Bool.and) (fun _ => true) : List (Odbas.Bits n) → Odbas.Bits n)"
+
+["nary/bits/or"]
+lean = "(List.foldr (Odbas.Bits.each Bool.or) (fun _ => false) : List (Odbas.Bits n) → Odbas.Bits n)"
+
+["nary/bits/xor"]
+lean = "(List.foldr (Odbas.Bits.each Bool.xor) (fun _ => false) : List (Odbas.Bits n) → Odbas.Bits n)"

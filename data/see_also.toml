@@ -16,6 +16,8 @@ structures = [
 	["kleene", "relation"],
 	["set", "powerset"],
 	["bool", "powerset"],
+	["bits", "bool"],
+	["bits", "powerset"],
 	["m3", "n5"],
 	["m3", "bool"],
 	["divisors", "powerset"],

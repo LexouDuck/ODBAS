@@ -72,6 +72,19 @@ cardinality = "2"
 cardinality_class = "finite"
 wikipedia = "Boolean domain"
 
+[bits]
+symbol = "𝔹ⁿ"
+name = "Rows of n bits"
+aliases = ["Bit vectors", "Boolean hypercube"]
+kind = "set"
+description = "All rows of n bits, such as 0110 when n is 4, with 1 for true and 0 for false. The logical operations work on each place apart, as processors do with whole numbers of a fixed size. They are the corners of a cube in n dimensions, and also the subsets of a set with n elements. For n = 1, this is 𝔹, and everything that can be said of 𝔹 by comparing results only still holds for more bits."
+cardinality = "2ⁿ"
+cardinality_class = "finite"
+parameters = ["n ≥ 1"]
+lean_parameters = "(n : ℕ) [NeZero n]"
+lean_imports = ["Odbas.Bits"]
+wikipedia = "Bit array"
+
 [trit]
 symbol = "𝕋"
 name = "Ternary digits"
