@@ -1,6 +1,8 @@
 import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.NearMisses
+import Odbas.Radicable
 import Odbas.Repeats
 import Odbas.Roots
 
@@ -261,5 +263,8 @@ theorem simple : ¬ Partial.Simple (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat →
 theorem left_regular :
     ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
   LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable : ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ c ^ b = a : Nat → Nat → Nat → Prop) :=
+  Radicable.Parts.not_root (a := 2) fun x ⟨_, h⟩ => ⟨x, h⟩
 
 end binary.nat.root

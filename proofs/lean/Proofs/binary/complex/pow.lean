@@ -1,6 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.Powers
+import Odbas.Radicable
 import Odbas.Repeats
 import Proofs.binary.nat.pow
 
@@ -298,5 +300,11 @@ theorem simple :
 theorem left_regular :
     ¬ Partial.LeftRegular (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c : ℂ → ℂ → ℂ → Prop) :=
   LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => (a ≠ 0 ∨ b = 0 ∨ 0 < b.re) ∧ a ^ b = c : ℂ → ℂ → ℂ → Prop) :=
+  Radicable.Parts.not_square (a := 0) fun x ⟨_, h⟩ => by
+    obtain ⟨z, n⟩ := (Complex.cpow_eq_zero_iff _ _).mp h
+    exact n z
 
 end binary.complex.pow

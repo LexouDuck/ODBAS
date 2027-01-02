@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.Radicable
 import Odbas.Terms
 
 /-! (𝔹, ⌿|) -/
@@ -65,5 +67,17 @@ theorem functionally_complete : ¬ Binary.FunctionallyComplete Odbas.Bool.notLef
 
 theorem left_regular : ¬ Binary.LeftRegular Odbas.Bool.notLeft :=
   by decide
+
+theorem radicable : Binary.Radicable Odbas.Bool.notLeft :=
+  fun a n => by
+  have all : ∀ n x, Binary.power Odbas.Bool.notLeft x n = if n % 2 = 0 then x else !x := fun n x => by
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      show (!Binary.power Odbas.Bool.notLeft x n) = _
+      rw [ih]; rcases Nat.mod_two_eq_zero_or_one n with h | h <;> simp [h, Nat.add_mod]
+  rcases Nat.mod_two_eq_zero_or_one n with h | h
+  · exact ⟨a, by rw [all, if_pos h]⟩
+  · exact ⟨!a, by rw [all, h]; simp⟩
 
 end binary.bool.not_left

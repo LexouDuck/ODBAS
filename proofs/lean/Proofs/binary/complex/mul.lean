@@ -2,6 +2,7 @@ import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.ExceptZero
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℂ, ×) -/
@@ -96,5 +97,8 @@ theorem weakly_inversible_except : Binary.Except.WeaklyInversible ((· * ·) : �
 
 theorem torsion_free : ¬ Binary.TorsionFree ((· * ·) : ℂ → ℂ → ℂ) :=
   Torsion.minus (R := ℂ) (by norm_num)
+
+theorem radicable : Binary.Radicable ((· * ·) : ℂ → ℂ → ℂ) :=
+  Radicable.complex
 
 end binary.complex.mul

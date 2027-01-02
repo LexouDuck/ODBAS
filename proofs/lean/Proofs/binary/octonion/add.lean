@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas.Octonions
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (𝕆, +) -/
@@ -67,5 +69,8 @@ theorem moufang : Binary.Moufang ((· + ·) : Octonion → Octonion → Octonion
 theorem torsion_free :
     Binary.TorsionFree ((· + ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
   Torsion.module (G := Odbas.Octonion)
+
+theorem radicable : Binary.Radicable ((· + ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
+  Radicable.module
 
 end binary.octonion.add

@@ -1,5 +1,7 @@
+import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.PartialTableFacts
+import Odbas.Radicable
 import Odbas.Repeats
 
 /-! (R, ∩) -/
@@ -185,5 +187,8 @@ theorem simple : ¬ Partial.Simple (Odbas.Partial.results Odbas.Table.inter) :=
 
 theorem left_regular : Partial.LeftRegular (Odbas.Partial.results Odbas.Table.inter) :=
   LeftRegular.of_semilattice well_defined associative commutative idempotent
+
+theorem radicable : Partial.Radicable (Odbas.Partial.results Odbas.Table.inter) :=
+  Radicable.Parts.of_idempotent idempotent
 
 end binary.relation.inter

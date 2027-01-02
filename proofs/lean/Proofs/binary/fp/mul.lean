@@ -2,6 +2,7 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.NormNum
 import Odbas.ExceptZero
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (𝔽ₚ, ×) -/
@@ -107,5 +108,9 @@ theorem torsion_free :
     have n : (-1 : ZMod 3) ≠ 1 := by decide
     have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
     exact Torsion.minus n (h 3)
+
+theorem radicable :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Binary.Radicable ((· * ·) : ZMod p → ZMod p → ZMod p) :=
+  fun h => Radicable.not_square (a := (2 : ZMod 3)) (by decide) (h 3)
 
 end binary.fp.mul

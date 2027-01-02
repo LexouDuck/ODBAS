@@ -1,7 +1,9 @@
 import Mathlib.Basic.NNReal.Basic
 import Mathlib.Data.Nat.Cast.Field
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.Part
+import Odbas.Radicable
 import Odbas.Repeats
 import Proofs.binary.nat.add
 
@@ -81,5 +83,8 @@ theorem central : ¬ Binary.Central ((· + ·) : NNReal → NNReal → NNReal) :
 
 theorem torsion_free : Binary.TorsionFree ((· + ·) : NNReal → NNReal → NNReal) :=
   Repeats.conical (e := 0) (fun a => ⟨add_zero a, zero_add a⟩) fun _ _ h => (add_eq_zero.mp h).2
+
+theorem radicable : Binary.Radicable ((· + ·) : NNReal → NNReal → NNReal) :=
+  Radicable.semifield
 
 end binary.real_nonneg.add

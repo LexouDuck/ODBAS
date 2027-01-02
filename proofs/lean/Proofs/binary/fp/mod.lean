@@ -3,6 +3,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Partial
+import Odbas.Radicable
 import Odbas.Repeats
 
 /-! (𝔽ₚ, mod) -/
@@ -282,5 +283,9 @@ theorem left_regular :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.LeftRegular (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
   fun h => by
   exact LeftRegular.not_of (well_defined 5) (a := 1) (b := 2) (v := 1) (by decide) (by decide) (h 5)
+
+theorem radicable :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ ((a.val % b.val : ℕ) : ZMod p) = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun p _ => Radicable.Parts.not_square (a := 1) fun x ⟨_, e⟩ => by norm_num at e
 
 end binary.fp.mod

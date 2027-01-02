@@ -1,6 +1,7 @@
 import Mathlib.Tactic.NormNum
 import Odbas
 import Odbas.LeftRegular
+import Odbas.Radicable
 import Proofs.binary.nat.gcd
 
 /-! (ℤ, gcd) -/
@@ -138,5 +139,10 @@ theorem left_regular : Binary.LeftRegular (fun a b => (Int.gcd a b : Int) : Int 
   fun a b => by
   show ((Nat.gcd (Int.natAbs ((Nat.gcd a.natAbs b.natAbs : Nat) : Int)) a.natAbs : Nat) : Int) = ((Nat.gcd a.natAbs b.natAbs : Nat) : Int)
   rw [Int.natAbs_natCast, Nat.gcd_comm, ← Nat.gcd_assoc, Nat.gcd_self]
+
+theorem radicable : ¬ Binary.Radicable (fun a b => (Int.gcd a b : Int) : Int → Int → Int) :=
+  Radicable.not_square (a := -1) fun x h => by
+    have h : ((Int.gcd x x : Nat) : Int) = -1 := h
+    omega
 
 end binary.int.gcd

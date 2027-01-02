@@ -1,6 +1,8 @@
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Logic.Equiv.Fin.Rotate
+import Mathlib.Tactic.NormNum
 import Odbas.Groups
+import Odbas.Radicable
 import Odbas.Towers
 
 /-! (Sₙ, ·) -/
@@ -180,5 +182,9 @@ theorem simple :
     ¬ ∀ (n : ℕ), Binary.Simple ((· * ·) : Equiv.Perm (Fin n) → Equiv.Perm (Fin n) → Equiv.Perm (Fin n)) :=
   fun h => Towers.not_simple_hom Equiv.Perm.sign (a := Equiv.swap (0 : Fin 3) 1 * Equiv.swap 0 2) (b := Equiv.swap 0 1)
   (by decide) (by decide) (by decide) (h 3)
+
+theorem radicable :
+    ¬ ∀ (n : ℕ), Binary.Radicable ((· * ·) : Equiv.Perm (Fin n) → Equiv.Perm (Fin n) → Equiv.Perm (Fin n)) :=
+  fun h => Radicable.not_square (a := Equiv.swap (0 : Fin 2) 1) (by decide) (h 2)
 
 end binary.symmetric.op

@@ -2,6 +2,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℝ, +) -/
@@ -62,5 +63,8 @@ theorem moufang : Binary.Moufang ((· + ·) : ℝ → ℝ → ℝ) := by (repeat
 
 theorem torsion_free : Binary.TorsionFree ((· + ·) : ℝ → ℝ → ℝ) :=
   Torsion.number (G := ℝ)
+
+theorem radicable : Binary.Radicable ((· + ·) : ℝ → ℝ → ℝ) :=
+  Radicable.module
 
 end binary.real.add

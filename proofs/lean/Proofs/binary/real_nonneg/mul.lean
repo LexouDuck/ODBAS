@@ -1,7 +1,9 @@
 import Mathlib.Basic.NNReal.Basic
 import Mathlib.Data.Nat.Cast.Field
+import Mathlib.Tactic.NormNum
 import Odbas.ExceptZero
 import Odbas.Part
+import Odbas.Radicable
 import Odbas.Torsion
 import Proofs.binary.nat.mul
 
@@ -111,5 +113,10 @@ theorem weakly_inversible_except :
 
 theorem torsion_free : Binary.TorsionFree ((· * ·) : NNReal → NNReal → NNReal) :=
   Torsion.mul (G := NNReal) fun n _ h => (pow_eq_one_iff.mp h).resolve_right n.succ_ne_zero
+
+theorem radicable : Binary.Radicable ((· * ·) : NNReal → NNReal → NNReal) :=
+  Radicable.mul fun n a => by
+    obtain ⟨x, p, e⟩ := Radicable.real_root a.2 n
+    exact ⟨⟨x, p⟩, NNReal.eq (by push_cast; exact e)⟩
 
 end binary.real_nonneg.mul

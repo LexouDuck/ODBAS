@@ -2,9 +2,11 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Matrix.Mul
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
 import Odbas.Matrices
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℝ^{n×n}, ⊗) -/
@@ -119,5 +121,13 @@ theorem torsion_free :
     ∀ (n : ℕ) [NeZero n], ¬ Binary.TorsionFree ((· * ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) :=
   fun n _ => Torsion.minus (R := Matrix (Fin n) (Fin n) ℝ) fun h => by
     have h := congrFun (congrFun h 0) 0; rw [Matrix.neg_apply, Matrix.one_apply_eq] at h; norm_num at h
+
+theorem radicable :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.Radicable ((· * ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) :=
+  fun h => Radicable.not_square (a := (-1 : Matrix (Fin 1) (Fin 1) ℝ)) (fun x e => by
+    have e := congrFun (congrFun e 0) 0
+    have e : (x * x) 0 0 = -1 := e.trans (by simp)
+    rw [Matrix.mul_apply, Fin.sum_univ_one] at e
+    nlinarith [mul_self_nonneg (x 0 0)]) (h 1)
 
 end binary.square_matrix.otimes

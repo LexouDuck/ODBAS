@@ -1,6 +1,8 @@
+import Mathlib.Tactic.NormNum
 import Odbas.ExceptZero
 import Odbas.LeftRegular
 import Odbas.Octonions
+import Odbas.Radicable
 import Odbas.Repeats
 
 /-! (𝕊, /) -/
@@ -247,5 +249,9 @@ theorem simple :
 theorem left_regular :
     ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
   LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ a / b = c : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion → Prop) :=
+  Radicable.Parts.not_square (a := 0) fun x ⟨b, e⟩ => by rw [Hypercomplex.div_self b] at e; exact one_ne_zero e
 
 end binary.sedenion.right_div

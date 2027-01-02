@@ -1,8 +1,10 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Matrix.Mul
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
 import Odbas.Matrices
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℝ^{n×n}, ⊙) -/
@@ -94,5 +96,11 @@ theorem regular :
 theorem torsion_free :
     ∀ (n : ℕ) [NeZero n], ¬ Binary.TorsionFree (Odbas.Matrices.hadamard : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) :=
   fun n _ => Torsion.minus (R := Fin n → Fin n → ℝ) fun h => by have h : (-1 : ℝ) = 1 := congrFun (congrFun h 0) 0; norm_num at h
+
+theorem radicable :
+    ∀ (n : ℕ) [NeZero n], ¬ Binary.Radicable (Odbas.Matrices.hadamard : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) :=
+  fun n _ => Radicable.not_square (a := fun _ _ => -1) fun x h => by
+    have h : x 0 0 * x 0 0 = -1 := congrFun (congrFun h 0 ) 0
+    nlinarith [mul_self_nonneg (x 0 0)]
 
 end binary.square_matrix.hadamard

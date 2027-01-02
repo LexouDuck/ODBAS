@@ -1,5 +1,7 @@
+import Mathlib.Tactic.NormNum
 import Odbas.Artin
 import Odbas.InverseLaw
+import Odbas.Radicable
 import Odbas.Torsion
 import Odbas.Towers
 import Odbas.UnitOctonions
@@ -229,5 +231,9 @@ theorem inverse_property :
     Binary.InverseProperty ((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOctonion) :=
   ⟨1, neutral, fun a => ⟨inv a, ⟨ext (Hypercomplex.mul_inv a.ne_zero), ext (Hypercomplex.inv_mul a.ne_zero)⟩,
     fun b => ⟨ext (Octonion.inv_left a.ne_zero b.1), ext (Octonion.inv_right a.ne_zero b.1)⟩⟩⟩
+
+theorem radicable :
+    Binary.Radicable ((· * ·) : Odbas.UnitOctonion → Odbas.UnitOctonion → Odbas.UnitOctonion) :=
+  Radicable.unit_octonion
 
 end binary.octonion_unit.mul

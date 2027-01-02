@@ -1,6 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℝ^{m×n×o}, ⊕) -/
@@ -70,5 +71,9 @@ theorem periodic :
 theorem torsion_free :
     ∀ (m n o : ℕ) [NeZero m] [NeZero n] [NeZero o], Binary.TorsionFree ((· + ·) : (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ)) :=
   fun m n o _ _ _ => Torsion.module (G := Fin m → Fin n → Fin o → ℝ)
+
+theorem radicable :
+    ∀ (m n o : ℕ) [NeZero m] [NeZero n] [NeZero o], Binary.Radicable ((· + ·) : (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ) → (Fin m → Fin n → Fin o → ℝ)) :=
+  fun m n o _ _ _ => Radicable.module
 
 end binary.tensor_3.oplus

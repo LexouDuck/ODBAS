@@ -1,7 +1,9 @@
 import Mathlib.Basic.Complex.Basic
+import Mathlib.Tactic.NormNum
 import Odbas.Division
 import Odbas.ExceptZero
 import Odbas.LeftRegular
+import Odbas.Radicable
 import Odbas.Repeats
 
 /-! (ℂ, ÷) -/
@@ -245,5 +247,8 @@ theorem simple : ¬ Partial.Simple (fun a b c => b ≠ 0 ∧ a / b = c : ℂ →
 
 theorem left_regular : ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
   LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable : ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ a / b = c : ℂ → ℂ → ℂ → Prop) :=
+  Radicable.Parts.not_square (a := 0) fun x ⟨b, e⟩ => b (by simpa using e)
 
 end binary.complex.div

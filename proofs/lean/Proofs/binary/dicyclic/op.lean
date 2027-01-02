@@ -1,5 +1,7 @@
 import Mathlib.GroupTheory.SpecificGroups.Quaternion
+import Mathlib.Tactic.NormNum
 import Odbas.Groups
+import Odbas.Radicable
 import Odbas.Towers
 
 /-! (Q₄ₙ, ·) -/
@@ -184,5 +186,9 @@ private instance : Fact (2 ≤ 3) := ⟨by decide⟩
 theorem nilpotent :
     ¬ ∀ (n : ℕ) [Fact (2 ≤ n)], Binary.Nilpotent ((· * ·) : QuaternionGroup n → QuaternionGroup n → QuaternionGroup n) :=
   fun h => Towers.not_nilpotent_of (K := fun x => x = (1 : QuaternionGroup 3) ∨ x = .a 3) (.inl rfl) (by decide) (x := .a 1) (by decide) (h 3)
+
+theorem radicable :
+    ∀ (n : ℕ) [Fact (2 ≤ n)], ¬ Binary.Radicable ((· * ·) : QuaternionGroup n → QuaternionGroup n → QuaternionGroup n) :=
+  fun n _ => Radicable.not_square (a := .xa 0) fun x h => by cases x <;> cases h
 
 end binary.dicyclic.op

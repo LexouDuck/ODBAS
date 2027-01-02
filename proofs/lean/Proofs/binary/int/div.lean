@@ -3,6 +3,7 @@ import Mathlib.Tactic.NormNum.DivMod
 import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Partial
+import Odbas.Radicable
 import Odbas.Repeats
 
 /-! (ℤ, ÷) -/
@@ -282,5 +283,9 @@ theorem simple : ¬ Partial.Simple (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b =
 theorem left_regular :
     ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
   LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ b ∣ a ∧ a / b = c : Int → Int → Int → Prop) :=
+  Radicable.Parts.not_square (a := 0) fun x ⟨b, _, e⟩ => by rw [Int.ediv_self b] at e; exact one_ne_zero e
 
 end binary.int.div

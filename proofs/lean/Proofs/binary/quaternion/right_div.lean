@@ -1,8 +1,10 @@
 import Mathlib.Algebra.Quaternion
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.NormNum
 import Odbas.Division
 import Odbas.ExceptZero
 import Odbas.LeftRegular
+import Odbas.Radicable
 import Odbas.Repeats
 
 /-! (ℍ, /) -/
@@ -298,5 +300,9 @@ theorem simple :
 theorem left_regular :
     ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
   LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ a / b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Radicable.Parts.not_square (a := 0) fun x ⟨b, e⟩ => b (by simpa using e)
 
 end binary.quaternion.right_div

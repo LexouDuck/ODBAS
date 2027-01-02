@@ -1,6 +1,8 @@
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℝ*, ×) -/
@@ -61,5 +63,10 @@ theorem periodic : ¬ Binary.Periodic ((· * ·) : ℝˣ → ℝˣ → ℝˣ) :=
 
 theorem torsion_free : ¬ Binary.TorsionFree ((· * ·) : ℝˣ → ℝˣ → ℝˣ) :=
   Torsion.minus (R := ℝˣ) fun h => by have h := congrArg Units.val h; norm_num at h
+
+theorem radicable : ¬ Binary.Radicable ((· * ·) : ℝˣ → ℝˣ → ℝˣ) :=
+  Radicable.not_square (a := -1) fun x h => by
+    have h : x.1 * x.1 = -1 := congrArg Units.val h
+    nlinarith [mul_self_nonneg x.1]
 
 end binary.real_nonzero.mul

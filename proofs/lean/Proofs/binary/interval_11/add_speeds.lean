@@ -1,5 +1,7 @@
+import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.NearMisses
+import Odbas.Radicable
 import Odbas.Repeats
 import Odbas.Speeds
 import Odbas.Torsion
@@ -149,5 +151,8 @@ theorem simple : ¬ Partial.Simple Odbas.Speeds.add :=
 
 theorem left_regular : ¬ Partial.LeftRegular Odbas.Speeds.add :=
   LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable : Partial.Radicable Odbas.Speeds.add :=
+  Radicable.Parts.speeds
 
 end binary.interval_11.add_speeds

@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.Radicable
 
 /-! (𝕋, carry) -/
 
@@ -55,5 +57,8 @@ theorem power_associative : ¬ Binary.PowerAssociative Odbas.Trit.carry :=
 
 theorem left_regular : ¬ Binary.LeftRegular Odbas.Trit.carry :=
   by decide
+
+theorem radicable : ¬ Binary.Radicable Odbas.Trit.carry :=
+  fun h => absurd (h .«2» 1) (by decide)
 
 end binary.trit.carry

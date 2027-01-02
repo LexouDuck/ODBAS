@@ -1,5 +1,7 @@
 import Mathlib.GroupTheory.SpecificGroups.Dihedral
+import Mathlib.Tactic.NormNum
 import Odbas.Groups
+import Odbas.Radicable
 import Odbas.Towers
 
 /-! (D₂ₙ, ·) -/
@@ -178,5 +180,9 @@ theorem simple :
 theorem nilpotent :
     ¬ ∀ (n : ℕ) [NeZero n], Binary.Nilpotent ((· * ·) : DihedralGroup n → DihedralGroup n → DihedralGroup n) :=
   fun h => Towers.not_nilpotent_of (K := fun x => x = (1 : DihedralGroup 3)) rfl (by decide) (x := .r 1) (by decide) (h 3)
+
+theorem radicable :
+    ∀ (n : ℕ) [NeZero n], ¬ Binary.Radicable ((· * ·) : DihedralGroup n → DihedralGroup n → DihedralGroup n) :=
+  fun n _ => Radicable.not_square (a := .sr 0) fun x h => by cases x <;> cases h
 
 end binary.dihedral.op

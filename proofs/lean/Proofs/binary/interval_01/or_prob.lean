@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas.NearMisses
+import Odbas.Radicable
 import Odbas.Repeats
 import Odbas.UnitInterval
 
@@ -157,5 +159,8 @@ theorem torsion_free : Binary.TorsionFree Odbas.UnitInterval.probOr :=
     have h : a.1 + b.1 - a.1 * b.1 = 0 := congrArg Subtype.val h
     show b.1 = 0
     nlinarith [mul_nonneg a.2.1 (sub_nonneg.mpr b.2.2), b.2.1])
+
+theorem radicable : Binary.Radicable Odbas.UnitInterval.probOr :=
+  Radicable.probOr
 
 end binary.interval_01.or_prob

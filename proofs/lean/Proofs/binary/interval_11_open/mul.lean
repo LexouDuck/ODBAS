@@ -1,7 +1,9 @@
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.OpenInterval
+import Odbas.Radicable
 
 /-! (]-1;1[, ×) -/
 
@@ -98,5 +100,10 @@ theorem left_regular : ¬ Binary.LeftRegular Odbas.OpenInterval.mul :=
   fun h => by
   have h := congrArg Subtype.val (h ⟨1 / 2, by norm_num⟩ ⟨1 / 2, by norm_num⟩)
   norm_num [OpenInterval.mul] at h
+
+theorem radicable : ¬ Binary.Radicable Odbas.OpenInterval.mul :=
+  Radicable.not_square (a := ⟨-1 / 2, by norm_num⟩) fun x h => by
+    have h : x.1 * x.1 = -1 / 2 := congrArg Subtype.val h
+    nlinarith [mul_self_nonneg x.1]
 
 end binary.interval_11_open.mul

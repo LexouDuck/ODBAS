@@ -1,6 +1,7 @@
 import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.NearMisses
+import Odbas.Radicable
 import Odbas.TableFacts
 
 /-! (R, ⊲) -/
@@ -193,5 +194,11 @@ theorem right_divisible :
 theorem left_regular :
     ¬ Binary.LeftRegular (fun a b => Odbas.Table.antijoin b a : Odbas.Table → Odbas.Table → Odbas.Table) :=
   fun h => absurd (h (table [] [[]]) (table [] [])) (by decide)
+
+theorem radicable :
+    ¬ Binary.Radicable (fun a b => Odbas.Table.antijoin b a : Odbas.Table → Odbas.Table → Odbas.Table) :=
+  Radicable.not_square (a := table [0] [[0]]) fun x h => by
+    have h := congrArg Table.rows ((antijoin_self x).symm.trans h)
+    exact absurd (show (∅ : Finset Row) = (table [0] [[0]]).rows from h) (by decide)
 
 end binary.relation.antijoin_right

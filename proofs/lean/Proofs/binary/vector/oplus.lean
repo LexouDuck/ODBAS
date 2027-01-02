@@ -1,6 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℝⁿ, ⊕) -/
@@ -60,5 +61,9 @@ theorem periodic : ¬ Binary.Periodic ((· + ·) : (Fin n → ℝ) → (Fin n �
 theorem torsion_free :
     ∀ (n : ℕ) [NeZero n], Binary.TorsionFree ((· + ·) : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) :=
   fun n _ => Torsion.module (G := Fin n → ℝ)
+
+theorem radicable :
+    ∀ (n : ℕ) [NeZero n], Binary.Radicable ((· + ·) : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) :=
+  fun n _ => Radicable.module
 
 end binary.vector.oplus

@@ -2,6 +2,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.ExceptZero
 import Odbas.LeftDivision
 import Odbas.LeftRegular
+import Odbas.Radicable
 import Odbas.Repeats
 import Proofs.binary.quaternion.right_div
 
@@ -308,5 +309,9 @@ theorem simple :
 theorem left_regular :
     ¬ Partial.LeftRegular (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
   LeftRegular.not_of well_defined (a := 2) (b := 4) (v := 2) (by norm_num) (by norm_num)
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Radicable.Parts.not_square (a := 0) fun x ⟨b, e⟩ => b (by simpa using e)
 
 end binary.quaternion.left_div

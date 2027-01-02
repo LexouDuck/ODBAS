@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.Radicable
 
 /-! (K₃, ⇒) -/
 
@@ -60,5 +62,8 @@ theorem power_associative : ¬ Binary.PowerAssociative Odbas.Kleene.imp :=
 
 theorem left_regular : ¬ Binary.LeftRegular Odbas.Kleene.imp :=
   by decide
+
+theorem radicable : ¬ Binary.Radicable Odbas.Kleene.imp :=
+  fun h => absurd (h .F 1) (by decide)
 
 end binary.kleene.imp

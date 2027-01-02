@@ -1,7 +1,9 @@
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.GroupWithZero.Units.Basic
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℚ*, ×) -/
@@ -62,5 +64,10 @@ theorem periodic : ¬ Binary.Periodic ((· * ·) : ℚˣ → ℚˣ → ℚˣ) :=
 
 theorem torsion_free : ¬ Binary.TorsionFree ((· * ·) : ℚˣ → ℚˣ → ℚˣ) :=
   Torsion.minus (R := ℚˣ) fun h => by have h := congrArg Units.val h; norm_num at h
+
+theorem radicable : ¬ Binary.Radicable ((· * ·) : ℚˣ → ℚˣ → ℚˣ) :=
+  Radicable.not_square (a := -1) fun x h => by
+    have h : x.1 * x.1 = -1 := congrArg Units.val h
+    nlinarith [mul_self_nonneg x.1]
 
 end binary.rat_nonzero.mul

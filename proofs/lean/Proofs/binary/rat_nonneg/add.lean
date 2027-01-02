@@ -2,7 +2,9 @@ import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Data.NNRat.Defs
 import Mathlib.Data.Nat.Cast.Field
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.Part
+import Odbas.Radicable
 import Odbas.Repeats
 import Proofs.binary.nat.add
 
@@ -80,5 +82,8 @@ theorem central : ¬ Binary.Central ((· + ·) : ℚ≥0 → ℚ≥0 → ℚ≥0
 
 theorem torsion_free : Binary.TorsionFree ((· + ·) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
   Repeats.conical (e := 0) (fun a => ⟨add_zero a, zero_add a⟩) fun _ _ h => (add_eq_zero.mp h).2
+
+theorem radicable : Binary.Radicable ((· + ·) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
+  Radicable.semifield
 
 end binary.rat_nonneg.add

@@ -1,5 +1,7 @@
+import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.Radicable
 
 /-! (ℕ, ^) -/
 
@@ -70,5 +72,13 @@ theorem left_divisible : ¬ Binary.LeftDivisible Nat.pow :=
 theorem right_divisible : ¬ Binary.RightDivisible Nat.pow :=
   fun h => by obtain ⟨x, hx, _⟩ := h 1 0; exact absurd hx (by simp)
 
+theorem radicable : ¬ Binary.Radicable Nat.pow :=
+  Radicable.not_square (a := 2) fun x h => by
+    have h : x ^ x = 2 := h
+    rcases Nat.lt_or_ge x 2 with l | l
+    · interval_cases x <;> simp at h
+    · have := Nat.pow_le_pow_left l x
+      have := Nat.pow_le_pow_right (n := 2) (by decide) l
+      omega
 
 end binary.nat.pow

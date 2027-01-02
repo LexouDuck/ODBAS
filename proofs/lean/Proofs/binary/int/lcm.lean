@@ -1,6 +1,7 @@
 import Mathlib.Tactic.NormNum
 import Odbas
 import Odbas.LeftRegular
+import Odbas.Radicable
 import Proofs.binary.nat.lcm
 
 /-! (ℤ, lcm) -/
@@ -138,5 +139,8 @@ theorem left_regular : Binary.LeftRegular (fun a b => (Int.lcm a b : Int) : Int 
   fun a b => by
   show ((Nat.lcm (Int.natAbs ((Nat.lcm a.natAbs b.natAbs : Nat) : Int)) a.natAbs : Nat) : Int) = ((Nat.lcm a.natAbs b.natAbs : Nat) : Int)
   rw [Int.natAbs_natCast, Nat.lcm_comm, ← Nat.lcm_assoc, Nat.lcm_self]
+
+theorem radicable : ¬ Binary.Radicable (fun a b => (Int.lcm a b : Int) : Int → Int → Int) :=
+  Radicable.not_square (a := -1) fun x h => by have h : ((Int.lcm x x : Nat) : Int) = -1 := h; omega
 
 end binary.int.lcm

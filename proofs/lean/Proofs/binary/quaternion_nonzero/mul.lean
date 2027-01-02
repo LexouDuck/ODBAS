@@ -2,6 +2,7 @@ import Mathlib.Algebra.Quaternion
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Groups
+import Odbas.Radicable
 import Odbas.Torsion
 import Odbas.Towers
 import Odbas.UnitQuaternions
@@ -178,5 +179,8 @@ theorem simple : ¬ Binary.Simple ((· * ·) : (Quaternion ℝ)ˣ → (Quaternio
 
 theorem solvable : ¬ Binary.Solvable ((· * ·) : (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ) :=
   UnitQuaternions.not_solvable
+
+theorem radicable : Binary.Radicable ((· * ·) : (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ → (Quaternion ℝ)ˣ) :=
+  Radicable.units_quaternion
 
 end binary.quaternion_nonzero.mul

@@ -1,6 +1,7 @@
 import Mathlib.Tactic.NormNum
 import Odbas
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℤ, +) -/
@@ -53,5 +54,8 @@ theorem central : ¬ Binary.Central Int.add := fun h => absurd (h 0 0 1) (by nor
 
 theorem torsion_free : Binary.TorsionFree Int.add :=
   Torsion.number (G := ℤ)
+
+theorem radicable : ¬ Binary.Radicable Int.add :=
+  Radicable.not_square (a := 1) fun x h => by have h : x + x = 1 := h; omega
 
 end binary.int.add

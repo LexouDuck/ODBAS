@@ -2,6 +2,7 @@ import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib.Tactic.NormNum
 import Odbas.ExceptZero
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℤₚ, ×) -/
@@ -91,5 +92,9 @@ theorem regular : ¬ Binary.Regular ((· * ·) : PadicInt p → PadicInt p → P
 theorem torsion_free :
     ∀ (p : ℕ) [Fact p.Prime], ¬ Binary.TorsionFree ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
   fun p _ => Torsion.minus (R := PadicInt p) (Torsion.minus_ne (by rw [one_add_one_eq_two]; exact two_ne_zero))
+
+theorem radicable :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Binary.Radicable ((· * ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  fun p _ => Radicable.not_square (a := (p : ℤ_[p])) fun x h => Radicable.padic p x (by exact_mod_cast congrArg (fun y : ℤ_[p] => (y : ℚ_[p])) h)
 
 end binary.padic_int.mul

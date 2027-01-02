@@ -1,6 +1,7 @@
 import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.PartialAverages
+import Odbas.Radicable
 import Odbas.Repeats
 
 /-! (ℕ, mean) -/
@@ -210,5 +211,8 @@ theorem simple : ¬ Partial.Simple (fun a b c => a + b = 2 * c : Nat → Nat →
 
 theorem left_regular : ¬ Partial.LeftRegular (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
   LeftRegular.not_of well_defined (a := 0) (b := 2) (v := 1) (by norm_num) (by norm_num)
+
+theorem radicable : Partial.Radicable (fun a b c => a + b = 2 * c : Nat → Nat → Nat → Prop) :=
+  Radicable.Parts.of_idempotent idempotent
 
 end binary.nat.mean

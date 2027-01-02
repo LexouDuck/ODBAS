@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.Radicable
 
 /-! (K₃, ⇔) -/
 
@@ -60,5 +62,8 @@ theorem torsion_free : ¬ Binary.TorsionFree Odbas.Kleene.iff :=
     | exact absurd (n .F).1 (by decide)
     | exact absurd (h .F 1) (by decide)
     | exact absurd (h .T 1) (by decide)
+
+theorem radicable : ¬ Binary.Radicable Odbas.Kleene.iff :=
+  fun h => absurd (h .F 1) (by decide)
 
 end binary.kleene.iff

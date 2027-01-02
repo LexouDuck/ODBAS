@@ -1,8 +1,10 @@
 import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Data.NNRat.Defs
 import Mathlib.Data.Nat.Cast.Field
+import Mathlib.Tactic.NormNum
 import Odbas.ExceptZero
 import Odbas.Part
+import Odbas.Radicable
 import Odbas.Torsion
 import Proofs.binary.nat.mul
 
@@ -104,5 +106,8 @@ theorem weakly_inversible_except : Binary.Except.WeaklyInversible ((· * ·) : �
 
 theorem torsion_free : Binary.TorsionFree ((· * ·) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
   Torsion.mul (G := ℚ≥0) fun n _ h => (pow_eq_one_iff.mp h).resolve_right n.succ_ne_zero
+
+theorem radicable : ¬ Binary.Radicable ((· * ·) : ℚ≥0 → ℚ≥0 → ℚ≥0) :=
+  Radicable.not_square (a := 2) fun x h => Radicable.two_ne x (by exact_mod_cast congrArg NNRat.cast h)
 
 end binary.rat_nonneg.mul

@@ -1,8 +1,10 @@
 import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Algebra.Ring.Parity
 import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.NearMisses
+import Odbas.Radicable
 import Odbas.Repeats
 import Odbas.Roots
 
@@ -305,5 +307,11 @@ theorem simple :
 theorem left_regular :
     ¬ Partial.LeftRegular (fun a b c => 0 < b ∧ c ^ b.toNat = a ∧ (0 ≤ c ∨ b % 2 = 1) : Int → Int → Int → Prop) :=
   LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => 0 < b ∧ c ^ b.toNat = a ∧ (0 ≤ c ∨ b % 2 = 1) : Int → Int → Int → Prop) :=
+  Radicable.Parts.not_root (a := 2) fun x ⟨p, h, _⟩ => by
+    have : ((2 ^ x.toNat : ℕ) : ℤ) = (x.toNat : ℤ) := by push_cast; rw [h]; omega
+    exact ⟨x.toNat, by exact_mod_cast this⟩
 
 end binary.int.root

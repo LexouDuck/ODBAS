@@ -1,6 +1,7 @@
 import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Powers
+import Odbas.Radicable
 import Odbas.Repeats
 import Odbas.Tetration
 import Proofs.binary.nat.tetration
@@ -255,5 +256,9 @@ theorem simple :
 theorem left_regular :
     ¬ Partial.LeftRegular (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ (a : ℝ) ^ (b : ℝ) = c) : ℚ → ℚ → ℚ → Prop) :=
   LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable :
+    ¬ Partial.Radicable (Odbas.Tetration.Tetration (fun a b c => Odbas.Powers.Defined a b ∧ (a : ℝ) ^ (b : ℝ) = c) : ℚ → ℚ → ℚ → Prop) :=
+  Radicable.Parts.not_tetration p
 
 end binary.rat.tetration

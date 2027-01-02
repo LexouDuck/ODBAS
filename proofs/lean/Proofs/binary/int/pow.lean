@@ -3,6 +3,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.LeftRegular
 import Odbas.Partial
+import Odbas.Radicable
 import Odbas.Repeats
 
 /-! (ℤ, ^) -/
@@ -263,5 +264,11 @@ theorem simple :
 theorem left_regular :
     ¬ Partial.LeftRegular (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c : Int → Int → Int → Prop) :=
   LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => (0 ≤ b ∨ a = 1 ∨ a = -1) ∧ a ^ b.natAbs = c : Int → Int → Int → Prop) :=
+  Radicable.Parts.not_square (a := 0) fun x ⟨_, h⟩ => by
+    obtain rfl := eq_zero_of_pow_eq_zero h
+    norm_num at h
 
 end binary.int.pow

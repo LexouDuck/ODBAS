@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.Radicable
 import Odbas.Terms
 
 /-! (K₃, ⊽) -/
@@ -61,5 +63,8 @@ theorem functionally_complete : ¬ Binary.FunctionallyComplete Odbas.Kleene.nor 
 
 theorem left_regular : ¬ Binary.LeftRegular Odbas.Kleene.nor :=
   by decide
+
+theorem radicable : ¬ Binary.Radicable Odbas.Kleene.nor :=
+  fun h => absurd (h .T 2) (by decide)
 
 end binary.kleene.nor

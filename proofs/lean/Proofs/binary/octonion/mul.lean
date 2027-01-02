@@ -1,7 +1,9 @@
+import Mathlib.Tactic.NormNum
 import Odbas.Artin
 import Odbas.ExceptZero
 import Odbas.Generic
 import Odbas.Octonions
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (𝕆, ×) -/
@@ -183,5 +185,8 @@ theorem torsion_free :
 theorem diassociative :
     Binary.Diassociative ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
   Hypercomplex.artin Octonion.leftAlternative Octonion.rightAlternative Octonion.moufang
+
+theorem radicable : Binary.Radicable ((· * ·) : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion) :=
+  Radicable.hypercomplex (i := (⟨⟨0, 1, 0, 0⟩, 0⟩ : Octonion)) (by ext <;> simp)
 
 end binary.octonion.mul

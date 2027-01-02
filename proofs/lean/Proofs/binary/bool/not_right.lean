@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.Radicable
 import Odbas.Terms
 
 /-! (𝔹, ⊬) -/
@@ -65,5 +67,10 @@ theorem functionally_complete : ¬ Binary.FunctionallyComplete Odbas.Bool.notRig
 
 theorem left_regular : ¬ Binary.LeftRegular Odbas.Bool.notRight :=
   by decide
+
+theorem radicable : Binary.Radicable Odbas.Bool.notRight :=
+  fun a n => match n with
+  | 0 => ⟨a, rfl⟩
+  | n + 1 => ⟨!a, by show (!(!a)) = a; exact Bool.not_not a⟩
 
 end binary.bool.not_right

@@ -1,6 +1,8 @@
+import Mathlib.Tactic.NormNum
 import Odbas.ExceptZero
 import Odbas.Generic
 import Odbas.Octonions
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (𝕊, ×) -/
@@ -169,5 +171,8 @@ theorem torsion_free :
   Torsion.minus (R := Odbas.Sedenion) (Torsion.minus_ne fun h => by
     have h : (2 : ℝ) • (1 : Odbas.Sedenion) = 0 := by rw [two_smul]; exact h
     exact (smul_ne_zero two_ne_zero one_ne_zero) h)
+
+theorem radicable : Binary.Radicable ((· * ·) : Odbas.Sedenion → Odbas.Sedenion → Odbas.Sedenion) :=
+  Radicable.hypercomplex (i := (⟨⟨⟨0, 1, 0, 0⟩, 0⟩, 0⟩ : Sedenion)) (by ext <;> simp)
 
 end binary.sedenion.mul

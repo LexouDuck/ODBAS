@@ -1,6 +1,7 @@
 import Mathlib.NumberTheory.Padics.PadicNumbers
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℚₚ, +), partly from the first drafts of these proofs -/
@@ -59,5 +60,9 @@ theorem periodic : ¬ Binary.Periodic ((· + ·) : Padic p → Padic p → Padic
 theorem torsion_free :
     ∀ (p : ℕ) [Fact p.Prime], Binary.TorsionFree ((· + ·) : Padic p → Padic p → Padic p) :=
   fun p _ => Torsion.number (G := Padic p)
+
+theorem radicable :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Radicable ((· + ·) : Padic p → Padic p → Padic p) :=
+  fun p _ => Radicable.number
 
 end binary.padic_rat.add

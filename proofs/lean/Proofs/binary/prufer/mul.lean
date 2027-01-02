@@ -1,7 +1,9 @@
 import Mathlib.RingTheory.RootsOfUnity.Complex
+import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.NormNum.Prime
 import Odbas.Groups
 import Odbas.Prufer
+import Odbas.Radicable
 import Odbas.Towers
 
 /-! (ℤ(p^∞), ×) -/
@@ -155,5 +157,9 @@ theorem simple :
   rw [pow_one] at h
   have m := m 1 one_lt_two; rw [pow_one] at m
   exact Towers.not_simple_pow p h (fun e => k 0 zero_lt_one (by rw [e, one_pow])) m
+
+theorem radicable :
+    ∀ (p : ℕ) [Fact p.Prime], Binary.Radicable ((· * ·) : Odbas.Prufer p → Odbas.Prufer p → Odbas.Prufer p) :=
+  fun p _ => Radicable.prufer p
 
 end binary.prufer.mul

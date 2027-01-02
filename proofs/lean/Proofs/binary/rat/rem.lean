@@ -1,9 +1,11 @@
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Data.Rat.Floor
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.NearMisses
+import Odbas.Radicable
 import Odbas.RealRemainders
 import Odbas.Repeats
 
@@ -252,5 +254,17 @@ theorem simple :
 theorem left_regular :
     ¬ Partial.LeftRegular (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
   LeftRegular.not_of well_defined (a := 1) (b := 2) (v := 1) (by norm_num) (by norm_num)
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => 0 ≤ a * c ∧ |c| < |b| ∧ ∃ q : ℤ, a = q * b + c : ℚ → ℚ → ℚ → Prop) :=
+  Radicable.Parts.not_square (a := 1) fun x ⟨h, l, q, e⟩ => by
+    -- 1 = (1 − q) x, and x is more than 1
+    have k : ((1 - q : ℤ) : ℚ) * x = 1 := by push_cast; linarith
+    have l : 1 < |x| := by simpa using l
+    have m : |((1 - q : ℤ) : ℚ)| * |x| = 1 := by rw [← abs_mul, k, abs_one]
+    rcases eq_or_ne (1 - q) 0 with z | z
+    · rw [z] at k; norm_num at k
+    · have : (1 : ℚ) ≤ |((1 - q : ℤ) : ℚ)| := by exact_mod_cast Int.one_le_abs z
+      nlinarith
 
 end binary.rat.rem

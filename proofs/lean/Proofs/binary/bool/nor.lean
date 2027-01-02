@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.Radicable
 import Odbas.Terms
 
 /-! (𝔹, ⊽) -/
@@ -58,5 +60,8 @@ theorem functionally_complete : Binary.FunctionallyComplete Odbas.Bool.nor :=
 
 theorem left_regular : ¬ Binary.LeftRegular Odbas.Bool.nor :=
   by decide
+
+theorem radicable : ¬ Binary.Radicable Odbas.Bool.nor :=
+  fun h => absurd (h true 2) (by decide)
 
 end binary.bool.nor

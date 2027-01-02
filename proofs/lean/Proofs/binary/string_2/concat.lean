@@ -1,3 +1,5 @@
+import Mathlib.Tactic.NormNum
+import Odbas.Radicable
 import Odbas.Repeats
 import Odbas.Strings
 
@@ -128,5 +130,11 @@ theorem centerless : Binary.Centerless ((· ++ ·) : List (Fin 2) → List (Fin 
 
 theorem torsion_free : Binary.TorsionFree ((· ++ ·) : List (Fin 2) → List (Fin 2) → List (Fin 2)) :=
   Repeats.conical (e := []) (fun a => ⟨List.append_nil a, rfl⟩) fun _ _ h => (List.append_eq_nil_iff.mp h).2
+
+theorem radicable : ¬ Binary.Radicable ((· ++ ·) : List (Fin 2) → List (Fin 2) → List (Fin 2)) :=
+  Radicable.not_square (a := [0]) fun x h => by
+    have h := congrArg List.length h
+    have h : (x ++ x).length = 1 := h
+    rw [List.length_append] at h; omega
 
 end binary.string_2.concat

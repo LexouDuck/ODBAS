@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas.OpenInterval
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (]-1;1[, ⊕_E) -/
@@ -48,5 +50,8 @@ theorem periodic : ¬ Binary.Periodic Odbas.OpenInterval.addSpeeds :=
 
 theorem torsion_free : Binary.TorsionFree Odbas.OpenInterval.addSpeeds :=
   Torsion.speeds
+
+theorem radicable : Binary.Radicable Odbas.OpenInterval.addSpeeds :=
+  Radicable.open_speeds
 
 end binary.interval_11_open.add_speeds

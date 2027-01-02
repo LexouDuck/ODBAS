@@ -1,7 +1,9 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Powers
+import Odbas.Radicable
 import Odbas.Repeats
 
 /-! (ℂ, √) -/
@@ -249,5 +251,11 @@ theorem simple :
 theorem left_regular :
     ¬ Partial.LeftRegular (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop) :=
   LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ a ^ (n : ℂ)⁻¹ = c : ℂ → ℂ → ℂ → Prop) :=
+  Radicable.Parts.not_root (a := 2) fun x ⟨n, n0, e, h⟩ => ⟨n, by
+    have k : ((n : ℂ) ^ (n : ℂ)⁻¹) ^ n = n := Complex.cpow_nat_inv_pow _ n0
+    rw [e] at h; rw [h] at k; exact_mod_cast k⟩
 
 end binary.complex.root

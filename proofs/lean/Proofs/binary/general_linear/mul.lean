@@ -1,7 +1,9 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Groups
+import Odbas.Radicable
 import Odbas.Torsion
 import Odbas.Towers
 
@@ -195,5 +197,13 @@ theorem simple :
     ¬ ∀ (n : ℕ) [NeZero n], Binary.Simple ((· * ·) : Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ) :=
   fun h => commutative fun n _ => Classical.byContradiction fun c =>
   Towers.not_simple_center (fun a => (commutes n a).symm) (fun e => never n 0 ((pow_one _).trans e)) c (h n)
+
+theorem radicable :
+    ¬ ∀ (n : ℕ) [NeZero n], Binary.Radicable ((· * ·) : Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ → Matrix.GeneralLinearGroup (Fin n) ℝ) :=
+  fun h => Radicable.not_square (a := Matrix.GeneralLinearGroup.mkOfDetNeZero !![(-1 : ℝ)] (by simp)) (fun x e => by
+    have e := congrArg (fun g : Matrix.GeneralLinearGroup (Fin 1) ℝ => Matrix.det g.val) e
+    simp only [Units.val_mul, Matrix.det_mul] at e
+    have : x.val.det * x.val.det = -1 := e.trans (by simp [Matrix.GeneralLinearGroup.mkOfDetNeZero])
+    nlinarith [mul_self_nonneg x.val.det]) (h 1)
 
 end binary.general_linear.mul

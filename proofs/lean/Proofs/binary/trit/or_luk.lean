@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.Radicable
 import Odbas.Repeats
 
 /-! (𝕋, ⊕_Ł) -/
@@ -53,5 +55,8 @@ theorem right_divisible : ¬ RightDivisible Odbas.Trit.strongOr := by decide
 
 theorem torsion_free : Binary.TorsionFree Odbas.Trit.strongOr :=
   Repeats.conical (e := .«0») (by decide) (by decide)
+
+theorem radicable : ¬ Binary.Radicable Odbas.Trit.strongOr :=
+  fun h => absurd (h .«1» 1) (by decide)
 
 end binary.trit.or_luk

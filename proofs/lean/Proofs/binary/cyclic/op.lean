@@ -1,6 +1,8 @@
 import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic.NormNum
 import Odbas.Finite
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Towers
 
 /-! (Cₙ, ·): addition modulo n -/
@@ -57,5 +59,8 @@ theorem periodic : Binary.Periodic ((· + ·) : ZMod n → ZMod n → ZMod n) :=
 
 theorem simple : ¬ ∀ (n : ℕ) [NeZero n], Binary.Simple ((· + ·) : ZMod n → ZMod n → ZMod n) :=
   fun h => Towers.not_simple_of (e := (0 : ZMod 4)) (a := 2) (b := 1) (N := fun x => x = 0 ∨ x = 2) (by decide) (by decide) (.inr rfl) (by decide) (by decide) (h 4)
+
+theorem radicable : ¬ ∀ (n : ℕ) [NeZero n], Binary.Radicable ((· + ·) : ZMod n → ZMod n → ZMod n) :=
+  fun h => Radicable.not_square (a := (1 : ZMod 2)) (by decide) (h 2)
 
 end binary.cyclic.op

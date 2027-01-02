@@ -3,6 +3,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Division
 import Odbas.ExceptZero
 import Odbas.LeftRegular
+import Odbas.Radicable
 import Odbas.Repeats
 
 /-! (ℚₚ, ÷) -/
@@ -286,5 +287,9 @@ theorem simple :
 theorem left_regular :
     ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ a / b = c : Padic p → Padic p → Padic p → Prop) :=
   fun p _ => LeftRegular.not_of_unital (well_defined p) (right_unital p) (idempotent p)
+
+theorem radicable :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ a / b = c : Padic p → Padic p → Padic p → Prop) :=
+  fun p _ => Radicable.Parts.not_square (a := 0) fun x ⟨b, e⟩ => b (by simpa using e)
 
 end binary.padic_rat.div

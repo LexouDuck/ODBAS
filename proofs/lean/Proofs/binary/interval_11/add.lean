@@ -4,6 +4,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.LeftRegular
 import Odbas.NearMisses
+import Odbas.Radicable
 import Odbas.Repeats
 import Odbas.Torsion
 
@@ -406,5 +407,9 @@ theorem simple :
 theorem left_regular :
     ¬ Partial.LeftRegular (fun a b c => a.1 + b.1 = c.1 : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop) :=
   LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable :
+    Partial.Radicable (fun a b c => a.1 + b.1 = c.1 : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → Prop) :=
+  Radicable.Parts.sum fun a t h p l => ⟨by nlinarith [h.1, h.2], by nlinarith [h.1, h.2]⟩
 
 end binary.interval_11.add

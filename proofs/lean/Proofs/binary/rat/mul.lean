@@ -3,6 +3,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.ExceptZero
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℚ, ×) -/
@@ -97,5 +98,8 @@ theorem weakly_inversible_except : Binary.Except.WeaklyInversible ((· * ·) : �
 
 theorem torsion_free : ¬ Binary.TorsionFree ((· * ·) : ℚ → ℚ → ℚ) :=
   Torsion.minus (R := ℚ) (by norm_num)
+
+theorem radicable : ¬ Binary.Radicable ((· * ·) : ℚ → ℚ → ℚ) :=
+  Radicable.not_minus
 
 end binary.rat.mul

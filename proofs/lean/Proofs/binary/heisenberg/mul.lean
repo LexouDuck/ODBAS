@@ -2,6 +2,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Groups
 import Odbas.Heisenberg
+import Odbas.Radicable
 import Odbas.Torsion
 import Odbas.Towers
 
@@ -170,5 +171,9 @@ theorem nilpotent :
     Binary.Nilpotent ((· * ·) : Odbas.Heisenberg → Odbas.Heisenberg → Odbas.Heisenberg) :=
   ⟨Towers.group, 1, Groups.neutral, 2, fun a b => ⟨⟨0, 0, a.x * b.y - b.x * a.y⟩, fun d => ⟨1, rfl, by ext <;> simp [add_comm]⟩,
     by ext <;> simp [add_comm] <;> ring⟩⟩
+
+theorem radicable :
+    Binary.Radicable ((· * ·) : Odbas.Heisenberg → Odbas.Heisenberg → Odbas.Heisenberg) :=
+  Radicable.heisenberg
 
 end binary.heisenberg.mul

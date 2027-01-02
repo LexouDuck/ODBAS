@@ -1,5 +1,7 @@
+import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.Octonions
+import Odbas.Radicable
 import Odbas.Repeats
 import Odbas.Torsion
 
@@ -401,5 +403,9 @@ theorem simple :
 theorem left_regular :
     ¬ Partial.LeftRegular (fun a b c => a.1 * b.1 = c.1 : {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → Prop) :=
   LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable :
+    Partial.Radicable (fun a b c => a.1 * b.1 = c.1 : {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → {a : Odbas.Sedenion // a ≠ 0} → Prop) :=
+  Radicable.Parts.nonzero (i := (⟨⟨⟨0, 1, 0, 0⟩, 0⟩, 0⟩ : Sedenion)) (by ext <;> simp)
 
 end binary.sedenion_nonzero.mul

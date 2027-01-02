@@ -1,6 +1,7 @@
 import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.NearMisses
+import Odbas.Radicable
 import Odbas.Remainders
 import Odbas.Repeats
 
@@ -249,5 +250,8 @@ theorem simple : ¬ Partial.Simple (fun a b c => b ≠ 0 ∧ a % b = c : Nat →
 theorem left_regular :
     ¬ Partial.LeftRegular (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
   LeftRegular.not_of well_defined (a := 1) (b := 2) (v := 1) (by norm_num) (by norm_num)
+
+theorem radicable : ¬ Partial.Radicable (fun a b c => b ≠ 0 ∧ a % b = c : Nat → Nat → Nat → Prop) :=
+  Radicable.Parts.not_square (a := 1) fun x ⟨_, e⟩ => by norm_num at e
 
 end binary.nat.mod

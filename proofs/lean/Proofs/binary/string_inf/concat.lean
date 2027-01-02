@@ -1,4 +1,6 @@
 import Mathlib.Data.Fintype.EquivFin
+import Mathlib.Tactic.NormNum
+import Odbas.Radicable
 import Odbas.Repeats
 import Odbas.Strings
 
@@ -135,5 +137,12 @@ theorem centerless : Binary.Centerless ((· ++ ·) : List A → List A → List 
 theorem torsion_free :
     ∀ (A : Type) [Infinite A], Binary.TorsionFree ((· ++ ·) : List A → List A → List A) :=
   fun _ _ => Repeats.conical (e := []) (fun a => ⟨List.append_nil a, rfl⟩) fun _ _ h => (List.append_eq_nil_iff.mp h).2
+
+theorem radicable :
+    ∀ (A : Type) [Infinite A], ¬ Binary.Radicable ((· ++ ·) : List A → List A → List A) :=
+  fun A _ => Radicable.not_square (a := [(Infinite.natEmbedding A 0)]) fun x h => by
+    have h := congrArg List.length h
+    have h : (x ++ x).length = 1 := h
+    rw [List.length_append] at h; omega
 
 end binary.string_inf.concat

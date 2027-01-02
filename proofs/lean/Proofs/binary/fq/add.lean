@@ -1,8 +1,10 @@
 import Mathlib.Algebra.CharP.Two
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.FieldTheory.Finite.GaloisField
+import Mathlib.Tactic.NormNum
 import Odbas.Finite
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Towers
 
 /-! (𝔽_q, +) -/
@@ -67,5 +69,10 @@ theorem simple : ¬ ∀ (F : Type) [Field F] [Finite F], Binary.Simple ((· + ·
     · right; exact add_left_cancel (e.trans two.symm)
   · intro a b n e k
     rwa [show a + n + b = n by rw [add_right_comm, show a + b = 0 from e, zero_add]]
+
+private instance : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+
+theorem radicable : ¬ ∀ (F : Type) [Field F] [Finite F], Binary.Radicable ((· + ·) : F → F → F) :=
+  fun h => absurd (h (ZMod 3) 1 2) (by decide)
 
 end binary.fq.add

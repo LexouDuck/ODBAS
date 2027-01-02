@@ -2,6 +2,7 @@ import Mathlib.Algebra.Quaternion
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℍ, +), partly from the first drafts of these proofs -/
@@ -71,5 +72,8 @@ theorem central : ¬ Binary.Central ((· + ·) : Quaternion ℝ → Quaternion �
 
 theorem torsion_free : Binary.TorsionFree ((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
   Torsion.module (G := Quaternion ℝ)
+
+theorem radicable : Binary.Radicable ((· + ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  Radicable.module
 
 end binary.quaternion.add

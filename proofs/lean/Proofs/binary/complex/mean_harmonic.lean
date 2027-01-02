@@ -3,6 +3,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.PartialAverages
+import Odbas.Radicable
 import Odbas.Repeats
 
 /-! (ℂ, mean_H) -/
@@ -265,5 +266,12 @@ theorem simple :
 theorem left_regular :
     ¬ Partial.LeftRegular (fun a b c => a + b ≠ 0 ∧ 2 * a * b / (a + b) = c : ℂ → ℂ → ℂ → Prop) :=
   LeftRegular.not_of well_defined (a := 1) (b := 3) (v := (3 / 2)) (by norm_num) (by norm_num)
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => a + b ≠ 0 ∧ 2 * a * b / (a + b) = c : ℂ → ℂ → ℂ → Prop) :=
+  Radicable.Parts.not_square (a := 0) fun x ⟨b, e⟩ => b (by
+    have : 2 * x * x = 0 := by rwa [div_eq_zero_iff, or_iff_left b] at e
+    have : x = 0 := by simpa using this
+    rw [this, add_zero])
 
 end binary.complex.mean_harmonic

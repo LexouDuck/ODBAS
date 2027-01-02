@@ -1,5 +1,7 @@
+import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.PartialTableFacts
+import Odbas.Radicable
 import Odbas.Repeats
 
 /-! (R, ×) -/
@@ -202,5 +204,13 @@ theorem simple : ¬ Partial.Simple (Odbas.Partial.results Odbas.Table.product) :
 
 theorem left_regular : ¬ Partial.LeftRegular (Odbas.Partial.results Odbas.Table.product) :=
   LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable : ¬ Partial.Radicable (Odbas.Partial.results Odbas.Table.product) :=
+  Radicable.Parts.not_square (a := table [0] [[0]]) fun x h => by
+    simp only [Partial.results, Table.product] at h
+    split_ifs at h with d
+    have c := congrArg Table.columns (Option.some.inj h)
+    rw [show (Table.join x x).columns = x.columns ∪ x.columns from rfl, disjoint_self.mp d] at c
+    exact absurd c (by decide)
 
 end binary.relation.cartesian

@@ -3,6 +3,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Part
+import Odbas.Radicable
 import Odbas.Terms
 
 /-! (ℝ⁺*, +) -/
@@ -118,5 +119,9 @@ theorem left_regular :
   fun h => by
   have h := h ⟨1, by norm_num⟩ ⟨2, by norm_num⟩
   have h := congrArg Subtype.val h; norm_num at h
+
+theorem radicable :
+    Binary.Radicable ((· + ·) : {x : ℝ // 0 < x} → {x : ℝ // 0 < x} → {x : ℝ // 0 < x}) :=
+  Radicable.positive
 
 end binary.real_positive.add

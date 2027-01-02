@@ -1,6 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℝ^{i₁×…×iₙ}, ⊕) -/
@@ -70,5 +71,9 @@ theorem periodic :
 theorem torsion_free :
     ∀ (n : ℕ) (i : Fin n → ℕ) [∀ k, NeZero (i k)], Binary.TorsionFree ((· + ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
   fun n i _ => Torsion.module (G := (∀ k, Fin (i k)) → ℝ)
+
+theorem radicable :
+    ∀ (n : ℕ) (i : Fin n → ℕ) [∀ k, NeZero (i k)], Binary.Radicable ((· + ·) : ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ) → ((∀ k, Fin (i k)) → ℝ)) :=
+  fun n i _ => Radicable.module
 
 end binary.tensor_n.oplus

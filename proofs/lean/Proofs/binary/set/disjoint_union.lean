@@ -1,5 +1,6 @@
 import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
+import Odbas.Radicable
 import Odbas.SetOperations
 import Odbas.Terms
 
@@ -174,5 +175,16 @@ theorem left_regular :
   simp only [ZFSet.mem_union, ZFSet.pair_mem_prod, ZFSet.mem_singleton, ZFSet.notMem_empty, and_false, or_false, true_and] at h
   have k : ({∅} : ZFSet.{0}) ∈ ZFSet.pair ∅ ∅ := by simp [ZFSet.pair]
   rw [h] at k; exact ZFSet.notMem_empty _ k
+
+private theorem pair_ne {a b : ZFSet.{0}} : ZFSet.pair a b ≠ ∅ := fun h => by
+  have : ({a} : ZFSet.{0}) ∈ ZFSet.pair a b := by simp [ZFSet.pair]
+  rw [h] at this; exact ZFSet.notMem_empty _ this
+
+theorem radicable :
+    ¬ Binary.Radicable (fun a b => ZFSet.prod {∅} a ∪ ZFSet.prod {{∅}} b : ZFSet.{0} → ZFSet.{0} → ZFSet.{0}) :=
+  Radicable.not_square (a := {∅}) fun x h => by
+    have k := (ZFSet.ext_iff.mp h ∅).mpr (ZFSet.mem_singleton.mpr rfl)
+    simp only [ZFSet.mem_union, ZFSet.mem_prod] at k
+    rcases k with ⟨a, _, b, _, e⟩ | ⟨a, _, b, _, e⟩ <;> exact pair_ne e.symm
 
 end binary.set.disjoint_union

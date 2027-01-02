@@ -1,5 +1,7 @@
+import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.Powers
+import Odbas.Radicable
 import Odbas.Repeats
 import Proofs.binary.nat.pow
 
@@ -282,5 +284,15 @@ theorem simple :
 theorem left_regular :
     ¬ Partial.LeftRegular (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
   LeftRegular.not_of_unital well_defined right_unital idempotent
+
+private theorem self_ne {x : ℝ} (d : Odbas.Powers.Defined x x) : x ^ x ≠ 0 := fun h => by
+  rcases d with p | ⟨z, _⟩ | ⟨z, n, e⟩
+  · exact (Real.rpow_pos_of_pos p x).ne' h
+  · rw [z, Real.rpow_zero] at h; exact one_ne_zero h
+  · rw [show x ^ x = x ^ (n : ℝ) by rw [← e], Real.rpow_intCast] at h; exact zpow_ne_zero n z h
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => Odbas.Powers.Defined a b ∧ a ^ b = c : ℝ → ℝ → ℝ → Prop) :=
+  Radicable.Parts.not_square (a := 0) fun _ ⟨d, h⟩ => self_ne d h
 
 end binary.real.pow

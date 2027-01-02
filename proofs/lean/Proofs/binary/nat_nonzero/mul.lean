@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas.Part
+import Odbas.Radicable
 import Odbas.Repeats
 import Proofs.binary.nat.add
 
@@ -105,5 +107,11 @@ theorem torsion_free :
     Binary.TorsionFree (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0}) :=
   Repeats.conical (e := ⟨1, one_ne_zero⟩) (fun a => ⟨Subtype.ext (mul_one a.1), Subtype.ext (one_mul a.1)⟩) fun a b h =>
     Subtype.ext (Nat.dvd_one.mp ⟨a.1, by rw [Nat.mul_comm]; exact (congrArg Subtype.val h).symm⟩)
+
+theorem radicable :
+    ¬ Binary.Radicable (fun a b => ⟨a.1 * b.1, mul_ne_zero a.2 b.2⟩ : {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0} → {x : ℕ // x ≠ 0}) :=
+  Radicable.not_square (a := ⟨2, two_ne_zero⟩) fun x h => by
+    have h : ((x.1 : ℕ) : ℚ) * (x.1 : ℕ) = 2 := by exact_mod_cast congrArg Subtype.val h
+    exact Radicable.two_ne _ h
 
 end binary.nat_nonzero.mul

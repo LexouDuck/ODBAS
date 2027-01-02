@@ -3,6 +3,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.ExceptZero
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℍ, ×) -/
@@ -138,5 +139,8 @@ theorem torsion_free : ¬ Binary.TorsionFree ((· * ·) : Quaternion ℝ → Qua
   Torsion.minus (R := Quaternion ℝ) (Torsion.minus_ne fun h => by
     have h : (2 : ℝ) • (1 : Quaternion ℝ) = 0 := by rw [two_smul]; exact h
     exact (smul_ne_zero two_ne_zero one_ne_zero) h)
+
+theorem radicable : Binary.Radicable ((· * ·) : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ) :=
+  Radicable.hypercomplex (i := (⟨0, 1, 0, 0⟩ : Quaternion ℝ)) (by ext <;> simp)
 
 end binary.quaternion.mul

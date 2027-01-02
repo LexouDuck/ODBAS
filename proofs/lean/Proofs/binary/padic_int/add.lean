@@ -1,6 +1,8 @@
 import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℤₚ, +) -/
@@ -60,5 +62,11 @@ theorem periodic : ¬ Binary.Periodic ((· + ·) : PadicInt p → PadicInt p →
 theorem torsion_free :
     ∀ (p : ℕ) [Fact p.Prime], Binary.TorsionFree ((· + ·) : PadicInt p → PadicInt p → PadicInt p) :=
   fun p _ => Torsion.number (G := PadicInt p)
+
+theorem radicable :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Binary.Radicable ((· + ·) : PadicInt p → PadicInt p → PadicInt p) :=
+  fun p _ => Radicable.not_add (p - 1) (a := 1) fun x h => by
+    rw [Nat.sub_add_cancel (Fact.out (p := p.Prime)).one_le, nsmul_eq_mul] at h
+    exact PadicInt.p_nonunit (IsUnit.of_mul_eq_one x h)
 
 end binary.padic_int.add

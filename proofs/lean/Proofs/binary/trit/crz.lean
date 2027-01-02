@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.Radicable
 import Odbas.Terms
 
 /-! (𝕋, crz) -/
@@ -73,5 +75,8 @@ theorem functionally_complete : ¬ Binary.FunctionallyComplete Odbas.Trit.crz :=
 
 theorem left_regular : ¬ Binary.LeftRegular Odbas.Trit.crz :=
   by decide
+
+theorem radicable : ¬ Binary.Radicable Odbas.Trit.crz :=
+  fun h => absurd (h .«2» 1) (by decide)
 
 end binary.trit.crz

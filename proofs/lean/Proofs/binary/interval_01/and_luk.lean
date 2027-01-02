@@ -1,3 +1,5 @@
+import Mathlib.Tactic.NormNum
+import Odbas.Radicable
 import Odbas.Repeats
 import Odbas.UnitInterval
 
@@ -150,5 +152,8 @@ theorem torsion_free : Binary.TorsionFree Odbas.UnitInterval.strongAnd :=
     have h : max (a.1 + b.1 - 1) 0 = 1 := congrArg Subtype.val h
     show b.1 = 1
     rcases max_cases (a.1 + b.1 - 1) 0 with k | k <;> linarith [k.1, a.2.2, b.2.2])
+
+theorem radicable : Binary.Radicable Odbas.UnitInterval.strongAnd :=
+  Radicable.strongAnd
 
 end binary.interval_01.and_luk

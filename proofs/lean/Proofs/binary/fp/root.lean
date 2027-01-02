@@ -4,6 +4,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Partial
+import Odbas.Radicable
 import Odbas.Repeats
 
 /-! (𝔽ₚ, √) -/
@@ -286,5 +287,11 @@ theorem left_regular :
     ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.LeftRegular (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop) :=
   fun h => by
   exact LeftRegular.not_of (well_defined 5) (a := 2) (b := 1) (v := 2) (by decide) (by decide) (h 5)
+
+private instance : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+
+theorem radicable :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Partial.Radicable (fun a b c => b ≠ 0 ∧ c ^ b.val = a ∧ ∀ d, d ^ b.val = a → d = c : ZMod p → ZMod p → ZMod p → Prop) :=
+  fun h => Radicable.Parts.not_square (a := (2 : ZMod 3)) (by decide) (h 3)
 
 end binary.fp.root

@@ -2,6 +2,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.ExceptZero
 import Odbas.LeftDivision
 import Odbas.LeftRegular
+import Odbas.Radicable
 import Odbas.Repeats
 import Proofs.binary.octonion.right_div
 
@@ -316,5 +317,9 @@ theorem left_regular :
       have h := h.2; rw [inv_neg, neg_mul_neg, _root_.mul_one] at h
       have k : (1 + 1) • (1 : Octonion) = 0 := by rw [succ_nsmul, one_nsmul]; exact eq_neg_iff_add_eq_zero.mp h
       exact Hypercomplex.nsmul_ne 1 k)
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => a ≠ 0 ∧ a⁻¹ * b = c : Odbas.Octonion → Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Radicable.Parts.not_square (a := 0) fun x ⟨b, e⟩ => by rw [Hypercomplex.inv_mul b] at e; exact one_ne_zero e
 
 end binary.octonion.left_div

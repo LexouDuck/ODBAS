@@ -1,7 +1,9 @@
 import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.NearMisses
 import Odbas.Powers
+import Odbas.Radicable
 import Odbas.Repeats
 
 /-! (ℝ, √) -/
@@ -253,5 +255,9 @@ theorem simple :
 theorem left_regular :
     ¬ Partial.LeftRegular (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℝ → ℝ → ℝ → Prop) :=
   LeftRegular.not_of_unital well_defined right_unital idempotent
+
+theorem radicable :
+    ¬ Partial.Radicable (fun a b c => ∃ n : ℕ, n ≠ 0 ∧ b = n ∧ c ^ n = a ∧ (0 ≤ c ∨ n % 2 = 1) : ℝ → ℝ → ℝ → Prop) :=
+  Radicable.Parts.not_root (a := 2) fun x ⟨n, _, e, h, _⟩ => ⟨n, by rw [e] at h; exact_mod_cast h⟩
 
 end binary.real.root

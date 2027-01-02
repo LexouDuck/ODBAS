@@ -1,6 +1,7 @@
 import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℂ, +) -/
@@ -61,5 +62,8 @@ theorem moufang : Binary.Moufang ((· + ·) : ℂ → ℂ → ℂ) := by (repeat
 
 theorem torsion_free : Binary.TorsionFree ((· + ·) : ℂ → ℂ → ℂ) :=
   Torsion.number (G := ℂ)
+
+theorem radicable : Binary.Radicable ((· + ·) : ℂ → ℂ → ℂ) :=
+  Radicable.module
 
 end binary.complex.add

@@ -1,6 +1,7 @@
 import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.PartialTableFacts
+import Odbas.Radicable
 import Odbas.Repeats
 
 /-! (R, ⋈_θ) -/
@@ -269,5 +270,15 @@ theorem simple :
 theorem left_regular :
     ¬ ∀ (θ : Odbas.Row → Bool), Partial.LeftRegular (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
   fun h => LeftRegular.not_of (well_defined _) (a := table [0] [[0]]) (b := table [] [[]]) (v := table [0] [[0]]) (by decide) (by decide) (h fun _ => true)
+
+theorem radicable :
+    ∀ (θ : Odbas.Row → Bool), ¬ Partial.Radicable (Odbas.Partial.results (Odbas.Table.thetaJoin θ)) :=
+  fun θ => Radicable.Parts.not_square (a := table [0] [[0]]) fun x h => by
+    simp only [Partial.results, Table.thetaJoin, Table.product] at h
+    split_ifs at h with d
+    · have c := congrArg Table.columns (Option.some.inj h)
+      rw [show (Table.select θ (Table.join x x)).columns = x.columns ∪ x.columns from rfl, disjoint_self.mp d] at c
+      exact absurd c (by decide)
+    · cases h
 
 end binary.relation.theta_join

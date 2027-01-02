@@ -3,6 +3,7 @@ import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
 import Odbas.Matrices
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℝ^{n×n}, ⊕) -/
@@ -72,5 +73,9 @@ theorem periodic :
 theorem torsion_free :
     ∀ (n : ℕ) [NeZero n], Binary.TorsionFree ((· + ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) :=
   fun n _ => Torsion.module (G := Fin n → Fin n → ℝ)
+
+theorem radicable :
+    ∀ (n : ℕ) [NeZero n], Binary.Radicable ((· + ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) :=
+  fun n _ => Radicable.module
 
 end binary.square_matrix.oplus

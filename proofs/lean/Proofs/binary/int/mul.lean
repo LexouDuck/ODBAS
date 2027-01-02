@@ -1,6 +1,7 @@
 import Mathlib.Tactic.NormNum
 import Odbas
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℤ, ×) -/
@@ -69,5 +70,8 @@ theorem central : ¬ Binary.Central Int.mul := fun h => absurd (h 0 1) (by norm_
 
 theorem torsion_free : ¬ Binary.TorsionFree Int.mul :=
   Torsion.minus (R := ℤ) (by norm_num)
+
+theorem radicable : ¬ Binary.Radicable Int.mul :=
+  Radicable.not_minus
 
 end binary.int.mul

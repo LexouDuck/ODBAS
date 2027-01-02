@@ -1,6 +1,7 @@
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.NormNum
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℤ/nℤ, ×) -/
@@ -80,5 +81,8 @@ theorem regular : ¬ ∀ (n : ℕ) [NeZero n], Binary.Regular ((· * ·) : ZMod 
 theorem torsion_free :
     ¬ ∀ (n : ℕ) [NeZero n], Binary.TorsionFree ((· * ·) : ZMod n → ZMod n → ZMod n) :=
   fun h => Torsion.minus (R := ZMod 3) (by decide) (h 3)
+
+theorem radicable : ¬ ∀ (n : ℕ) [NeZero n], Binary.Radicable ((· * ·) : ZMod n → ZMod n → ZMod n) :=
+  fun h => Radicable.not_square (a := (2 : ZMod 3)) (by decide) (h 3)
 
 end binary.zmod.mul

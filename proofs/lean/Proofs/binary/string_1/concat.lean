@@ -1,3 +1,5 @@
+import Mathlib.Tactic.NormNum
+import Odbas.Radicable
 import Odbas.Repeats
 import Odbas.Strings
 
@@ -114,5 +116,11 @@ theorem right_divisible :
 
 theorem torsion_free : Binary.TorsionFree ((· ++ ·) : List (Fin 1) → List (Fin 1) → List (Fin 1)) :=
   Repeats.conical (e := []) (fun a => ⟨List.append_nil a, rfl⟩) fun _ _ h => (List.append_eq_nil_iff.mp h).2
+
+theorem radicable : ¬ Binary.Radicable ((· ++ ·) : List (Fin 1) → List (Fin 1) → List (Fin 1)) :=
+  Radicable.not_square (a := [0]) fun x h => by
+    have h := congrArg List.length h
+    have h : (x ++ x).length = 1 := h
+    rw [List.length_append] at h; omega
 
 end binary.string_1.concat

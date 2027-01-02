@@ -1,4 +1,6 @@
+import Mathlib.Tactic.NormNum
 import Odbas.NearMisses
+import Odbas.Radicable
 import Odbas.UnitInterval
 
 /-! ([0;1], ⊻_P) -/
@@ -152,5 +154,8 @@ theorem torsion_free : ¬ Binary.TorsionFree Odbas.UnitInterval.probXor :=
     change (0 : ℝ) + e.1 - 2 * 0 * e.1 = 0 at n
     have h := congrArg Subtype.val (h ⟨1, by norm_num⟩ 1 (Subtype.ext (by show (1 : ℝ) + 1 - 2 * 1 * 1 = e.1; linarith)))
     change (1 : ℝ) = e.1 at h; linarith
+
+theorem radicable : ¬ Binary.Radicable Odbas.UnitInterval.probXor :=
+  Radicable.not_probXor
 
 end binary.interval_01.xor_prob

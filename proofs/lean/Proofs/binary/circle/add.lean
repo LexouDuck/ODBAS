@@ -1,7 +1,9 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.AddCircle.Defs
 import Odbas.Groups
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (𝕊¹, +) -/
@@ -155,5 +157,9 @@ theorem right_divisible :
 theorem torsion_free :
     ¬ Binary.TorsionFree ((· + ·) : AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi)) :=
   Torsion.circle
+
+theorem radicable :
+    Binary.Radicable ((· + ·) : AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi) → AddCircle (2 * Real.pi)) :=
+  Radicable.circle
 
 end binary.circle.add

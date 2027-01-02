@@ -4,6 +4,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Odbas.NearMisses
 import Odbas.Part
+import Odbas.Radicable
 import Odbas.Repeats
 import Proofs.binary.nat.add
 
@@ -119,5 +120,11 @@ theorem torsion_free :
     ¬ Binary.TorsionFree (fun a b => ⟨a.1 * b.1, abs_le.mp ((abs_mul a.1 b.1).trans_le (mul_le_one₀ (abs_le.mpr a.2) (abs_nonneg _) (abs_le.mpr b.2)))⟩ : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1}) :=
   Repeats.torsion (e := ⟨1, by norm_num⟩) ⟨-1, by norm_num⟩ 1 (fun a => ⟨Subtype.ext (mul_one a.1), Subtype.ext (one_mul a.1)⟩)
     (Subtype.ext (by show (-1 : ℝ) * -1 = 1; rw [neg_mul_neg, one_mul])) fun h => by have h := congrArg Subtype.val h; change (-1 : ℝ) = 1 at h; norm_num at h
+
+theorem radicable :
+    ¬ Binary.Radicable (fun a b => ⟨a.1 * b.1, abs_le.mp ((abs_mul a.1 b.1).trans_le (mul_le_one₀ (abs_le.mpr a.2) (abs_nonneg _) (abs_le.mpr b.2)))⟩ : {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1} → {x : ℝ // -1 ≤ x ∧ x ≤ 1}) :=
+  Radicable.not_square (a := ⟨-1, by norm_num⟩) fun x h => by
+    have h : x.1 * x.1 = -1 := congrArg Subtype.val h
+    nlinarith [mul_self_nonneg x.1]
 
 end binary.interval_11.mul

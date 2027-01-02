@@ -1,6 +1,7 @@
 import Mathlib.Tactic.NormNum
 import Odbas
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Repeats
 
 /-! (ℕ, +) -/
@@ -60,5 +61,8 @@ theorem uniquely_regular : ¬ Binary.UniquelyRegular Nat.add := fun h => absurd 
 
 theorem torsion_free : Binary.TorsionFree Nat.add :=
   Repeats.conical (e := 0) (fun a => ⟨Nat.add_zero a, Nat.zero_add a⟩) fun a b (h : a + b = 0) => by omega
+
+theorem radicable : ¬ Binary.Radicable Nat.add :=
+  Radicable.not_square (a := 1) fun x h => by have h : x + x = 1 := h; omega
 
 end binary.nat.add

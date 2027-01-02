@@ -1,5 +1,7 @@
 import Mathlib.GroupTheory.SpecificGroups.Alternating
+import Mathlib.Tactic.NormNum
 import Odbas.Groups
+import Odbas.Radicable
 import Odbas.Towers
 
 /-! (Aₙ, ·) -/
@@ -191,5 +193,13 @@ private instance : Fact (2 ≤ 5) := ⟨by decide⟩
 theorem solvable :
     ¬ ∀ (n : ℕ) [Fact (2 ≤ n)], Binary.Solvable ((· * ·) : alternatingGroup (Fin n) → alternatingGroup (Fin n) → alternatingGroup (Fin n)) :=
   fun h => Towers.not_solvable Towers.not_solvable_alternating (h 5)
+
+private instance : Fact (2 ≤ 3) := ⟨by decide⟩
+
+theorem radicable :
+    ¬ ∀ (n : ℕ) [Fact (2 ≤ n)], Binary.Radicable ((· * ·) : alternatingGroup (Fin n) → alternatingGroup (Fin n) → alternatingGroup (Fin n)) :=
+  fun h => Radicable.not_mul 2 (G := alternatingGroup (Fin 3)) (a := ⟨Equiv.swap 0 1 * Equiv.swap 0 2, by simp [Equiv.Perm.mem_alternatingGroup, Equiv.Perm.sign_swap]⟩) (fun x e => by
+    have all : ∀ x : Equiv.Perm (Fin 3), Equiv.Perm.sign x = 1 → x ^ 3 ≠ Equiv.swap 0 1 * Equiv.swap 0 2 := by decide
+    exact all x.1 (Equiv.Perm.mem_alternatingGroup.mp x.2) (congrArg Subtype.val e)) (h 3)
 
 end binary.alternating.op

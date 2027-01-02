@@ -2,6 +2,7 @@ import Mathlib.NumberTheory.Padics.PadicNumbers
 import Mathlib.Tactic.NormNum
 import Odbas.ExceptZero
 import Odbas.Generic
+import Odbas.Radicable
 import Odbas.Torsion
 
 /-! (ℚₚ, ×), partly from the first drafts of these proofs -/
@@ -107,5 +108,9 @@ theorem weakly_inversible_except :
 theorem torsion_free :
     ∀ (p : ℕ) [Fact p.Prime], ¬ Binary.TorsionFree ((· * ·) : Padic p → Padic p → Padic p) :=
   fun p _ => Torsion.minus (R := Padic p) (Torsion.minus_ne (by rw [one_add_one_eq_two]; exact two_ne_zero))
+
+theorem radicable :
+    ∀ (p : ℕ) [Fact p.Prime], ¬ Binary.Radicable ((· * ·) : Padic p → Padic p → Padic p) :=
+  fun p _ => Radicable.not_square (a := (p : ℚ_[p])) (Radicable.padic p)
 
 end binary.padic_rat.mul

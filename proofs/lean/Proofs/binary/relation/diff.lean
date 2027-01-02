@@ -1,6 +1,7 @@
 import Mathlib.Tactic.NormNum
 import Odbas.LeftRegular
 import Odbas.PartialTableFacts
+import Odbas.Radicable
 import Odbas.Repeats
 
 /-! (R, ∖) -/
@@ -194,5 +195,10 @@ theorem left_regular : ¬ Partial.LeftRegular (Odbas.Partial.results Odbas.Table
   fun h => by
   have h := h (table [] [[]]) (table [] []) (table [] [[]])
   revert h; decide
+
+theorem radicable : ¬ Partial.Radicable (Odbas.Partial.results Odbas.Table.diff) :=
+  Radicable.Parts.not_square (a := table [0] [[0]]) fun x h => by
+    simp only [Partial.results, Table.diff, Table.onRows, dif_pos, sdiff_self, Option.some.injEq, Table.ext_iff] at h
+    exact absurd h.2 (by decide)
 
 end binary.relation.diff
