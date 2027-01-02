@@ -155,4 +155,7 @@ theorem concave : ¬ PartialUnary.Concave (fun a b => a ≠ 0 ∧ a⁻¹ = b : �
   obtain ⟨v, k, l⟩ := h 1 (1 / 3) (1 / 2) 1 3 ⟨one_ne_zero, inv_one⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
   rw [← k.2] at l; norm_num at l
 
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 1) ⟨one_ne_zero, inv_one⟩ (b := 2) (y := 2⁻¹) ⟨two_ne_zero, rfl⟩ (by norm_num [Real.dist_eq])
+
 end unary.real.inv

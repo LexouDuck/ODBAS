@@ -80,4 +80,7 @@ theorem superadditive : ¬ Unary.Superadditive (fun a => 2 ^ a : ℕ → ℕ) :=
 theorem bounded : ¬ Unary.Bounded (fun a => 2 ^ a : ℕ → ℕ) :=
   Bounds.of_extensive extensive
 
+theorem isometry : ¬ Unary.Isometry (fun a => 2 ^ a : ℕ → ℕ) :=
+  Steepness.not_isometry 0 2 (by norm_num [Nat.dist_eq])
+
 end unary.nat.exp2

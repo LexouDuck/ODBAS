@@ -57,4 +57,7 @@ theorem extensive : Unary.Extensive Nat.succ :=
 theorem bounded : ¬ Unary.Bounded Nat.succ :=
   Bounds.of_extensive extensive
 
+theorem isometry : Unary.Isometry Nat.succ :=
+  Steepness.isometry fun a b => by simp [Nat.dist_eq]
+
 end unary.nat.succ

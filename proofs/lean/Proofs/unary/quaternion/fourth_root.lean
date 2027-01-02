@@ -1,5 +1,7 @@
+import Mathlib.Analysis.Quaternion
 import Odbas.HypercomplexOrbits
 import Odbas.HypercomplexRoots
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -94,5 +96,10 @@ theorem exponential :
 theorem logarithmic :
     ¬ PartialUnary.Logarithmic (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 4 a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
   SumsProducts.partial_logarithmic_one well_defined (Roots.one p) one_ne_zero
+
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 4 a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Steepness.not_isometry_part (Roots.real p zero_le_one) (Roots.real p zero_le_two) (by
+    rw [dist_eq_norm, dist_eq_norm, ← sub_smul, ← sub_smul, norm_smul, norm_smul, norm_one]; norm_num)
 
 end unary.quaternion.fourth_root

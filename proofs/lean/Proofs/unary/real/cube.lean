@@ -93,4 +93,7 @@ theorem exponential : ¬ Unary.Exponential (fun a => a ^ 3 : ℝ → ℝ) :=
 theorem bounded : ¬ Unary.Bounded (fun a => a ^ 3 : ℝ → ℝ) :=
   Bounds.of_surjective surjective
 
+theorem isometry : ¬ Unary.Isometry (fun a => a ^ 3 : ℝ → ℝ) :=
+  Steepness.not_isometry 0 2 (by norm_num [Real.dist_eq])
+
 end unary.real.cube

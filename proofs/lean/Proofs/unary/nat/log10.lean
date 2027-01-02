@@ -111,4 +111,7 @@ theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => 10 ^ b = a : �
 theorem bounded : ¬ PartialUnary.Bounded (fun a b => 10 ^ b = a : ℕ → ℕ → Prop) :=
   Bounds.of_surjective_part surjective
 
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => 10 ^ b = a : ℕ → ℕ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 0) (by decide) (b := 10) (y := 1) (by decide) (by norm_num [Nat.dist_eq])
+
 end unary.nat.log10

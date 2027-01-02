@@ -164,4 +164,7 @@ theorem concave : ¬ PartialUnary.Concave (fun a b => (10 : ℝ) ^ (b : ℝ) = a
   have b : (0 : ℤ) < m := by exact_mod_cast b
   omega
 
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 0) (by norm_num) (b := 10) (y := 1) (by norm_num) (by norm_num [Rat.dist_eq])
+
 end unary.rat.log10

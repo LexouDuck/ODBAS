@@ -216,4 +216,12 @@ theorem concave : PartialUnary.Concave (fun a b => 1 ≤ a ∧ Real.arcosh a = b
   rw [h, k, ← Real.cosh_arcosh c, Real.cosh_le_cosh, abs_of_nonneg (by positivity), abs_of_nonneg (Real.arcosh_nonneg c)] at v
   exact v
 
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := Real.cosh 2) (x := 2) ⟨Real.one_le_cosh 2, Real.arcosh_cosh (by norm_num)⟩ (b := 1) (y := 0) ⟨le_rfl, Real.arcosh_zero⟩ (by
+    have := Real.self_lt_sinh_iff.mpr one_pos
+    have e : Real.cosh 2 = 2 * Real.sinh 1 ^ 2 + 1 := by
+      rw [show (2 : ℝ) = 2 * 1 by norm_num, Real.cosh_two_mul, Real.cosh_sq]; ring
+    have l : 3 < Real.cosh 2 := by rw [e]; nlinarith
+    rw [Real.dist_eq, Real.dist_eq, abs_of_pos (show 0 < Real.cosh 2 - 1 by linarith)]; norm_num; intro; linarith)
+
 end unary.real.arcosh

@@ -1,10 +1,12 @@
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.NearMisses
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -116,5 +118,8 @@ theorem exponential : ¬ PartialUnary.Exponential (fun a b => a ≠ 0 ∧ a⁻¹
 
 theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℂ → ℂ → Prop) :=
   SumsProducts.partial_logarithmic_one well_defined one one_ne_zero
+
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℂ → ℂ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 1) ⟨one_ne_zero, inv_one⟩ (b := 2) (y := 2⁻¹) ⟨two_ne_zero, rfl⟩ (by norm_num [Complex.dist_eq])
 
 end unary.complex.inv

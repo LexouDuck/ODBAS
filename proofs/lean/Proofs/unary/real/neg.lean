@@ -51,4 +51,7 @@ theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint ((- ·) : ℝ → ℝ
 theorem concave : Unary.Concave ((- ·) : ℝ → ℝ) :=
   fun a b t _ => le_of_eq (by ring)
 
+theorem isometry : Unary.Isometry ((- ·) : ℝ → ℝ) :=
+  Steepness.isometry fun a b => dist_neg_neg a b
+
 end unary.real.neg

@@ -201,4 +201,10 @@ theorem concave :
     Real.sinh 1 * Real.cosh 1 / (Real.cosh 1 ^ 2 + Real.sinh 1 ^ 2) by ring, div_le_div_iff₀ c (by positivity)] at l
   nlinarith [pow_pos s 3]
 
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := Real.tanh 2) (x := 2) ⟨⟨Real.neg_one_lt_tanh _, Real.tanh_lt_one _⟩, Real.artanh_tanh _⟩ (b := 0) (y := 0) ⟨by norm_num, Real.artanh_zero⟩ (by
+    have := abs_lt.mpr ⟨Real.neg_one_lt_tanh 2, Real.tanh_lt_one 2⟩
+    rw [Real.dist_eq, Real.dist_eq, sub_zero, sub_zero]; norm_num; intro; linarith)
+
 end unary.real.artanh

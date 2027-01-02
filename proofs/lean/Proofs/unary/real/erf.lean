@@ -109,4 +109,13 @@ theorem exponential : ¬ Unary.Exponential Odbas.Reals.erf :=
 theorem bounded : Unary.Bounded Odbas.Reals.erf :=
   ⟨-3, 3, fun a => ⟨by have := Reals.erf_lt (-a); rw [Reals.erf_neg] at this; linarith, (Reals.erf_lt a).le⟩⟩
 
+theorem isometry : ¬ Unary.Isometry Odbas.Reals.erf :=
+  Steepness.not_isometry (-10) 10 (by
+    have a := Reals.erf_lt 10; have b := Reals.erf_lt (-10)
+    rw [Reals.erf_neg] at b ⊢
+    rw [Real.dist_eq, Real.dist_eq]; norm_num
+    intro h
+    have := abs_le.mpr (show -6 ≤ -Reals.erf 10 - Reals.erf 10 ∧ -Reals.erf 10 - Reals.erf 10 ≤ 6 by constructor <;> linarith)
+    linarith)
+
 end unary.real.erf

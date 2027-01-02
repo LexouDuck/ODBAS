@@ -1,11 +1,14 @@
 import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Odbas.ComplexLogarithms
 import Odbas.ComplexOrbits
 import Odbas.ComplexRoots
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.NearMisses
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -146,5 +149,12 @@ theorem logarithmic :
   SumsProducts.partial_logarithmic minus minus fun h => by
     have := h.2; rw [neg_mul_neg, one_mul, Complex.log_one] at this
     exact mul_ne_zero (by exact_mod_cast Real.pi_ne_zero) Complex.I_ne_zero (add_self_eq_zero.mp this.symm)
+
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) :=
+  Steepness.not_isometry_part (a := Real.exp 2) (x := 2) ⟨by exact_mod_cast (Real.exp_pos 2).ne', by rw [← Complex.ofReal_log (Real.exp_pos 2).le, Real.log_exp]; norm_num⟩ (b := 1) (y := 0) ⟨one_ne_zero, Complex.log_one⟩ (by
+    have := Real.add_one_lt_exp (show (2 : ℝ) ≠ 0 by norm_num)
+    have e : dist ((Real.exp 2 : ℝ) : ℂ) 1 = Real.exp 2 - 1 := by
+      rw [Complex.dist_eq, show ((Real.exp 2 : ℝ) : ℂ) - 1 = ((Real.exp 2 - 1 : ℝ) : ℂ) by push_cast; ring, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by linarith)]
+    rw [e]; norm_num [Complex.dist_eq]; intro; linarith)
 
 end unary.complex.ln

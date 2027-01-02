@@ -213,4 +213,11 @@ theorem concave : ¬ PartialUnary.Concave (fun a b => 1 ≤ |a| ∧ Real.arccos 
   obtain ⟨v, ⟨k, _⟩, _⟩ := h 1 (-1) (1 / 2) _ _ ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩ ⟨by norm_num, by norm_num⟩
   norm_num at k
 
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := -1) (b := 1) (x := Real.pi) (y := 0) ⟨by norm_num, by rw [inv_neg, inv_one, Real.arccos_neg_one]⟩ ⟨by norm_num, by rw [inv_one, Real.arccos_one]⟩ (by
+    intro h
+    have h : |Real.pi - 0| = 2 := h.trans (by norm_num [Real.dist_eq])
+    have := le_abs_self (Real.pi - 0)
+    linarith [Real.pi_gt_three])
+
 end unary.real.arcsec

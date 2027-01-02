@@ -100,4 +100,10 @@ theorem superadditive : PartialUnary.Superadditive (fun a b => a + b = 0 : ℕ �
 theorem bounded : PartialUnary.Bounded (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
   ⟨0, 0, fun a x h => by omega⟩
 
+theorem isometry : PartialUnary.Isometry (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  fun a b x y h k => by
+  obtain ⟨rfl, rfl⟩ : a = 0 ∧ x = 0 := by omega
+  obtain ⟨rfl, rfl⟩ : b = 0 ∧ y = 0 := by omega
+  rfl
+
 end unary.nat.neg

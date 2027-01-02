@@ -97,4 +97,7 @@ theorem bounded : ¬ Unary.Bounded (fun a => a ^ 3 : ℚ → ℚ) :=
     have o : (1 : ℚ) ≤ ((⌈n⌉₊ + 1 : ℕ) : ℚ) := by exact_mod_cast Nat.succ_le_succ (Nat.zero_le _)
     exact l.trans_le (le_self_pow₀ o (by norm_num))⟩
 
+theorem isometry : ¬ Unary.Isometry (fun a => a ^ 3 : ℚ → ℚ) :=
+  Steepness.not_isometry 0 2 (by norm_num [Rat.dist_eq])
+
 end unary.rat.cube

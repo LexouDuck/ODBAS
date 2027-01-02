@@ -193,4 +193,7 @@ theorem concave : PartialUnary.Concave (fun a b => 0 ≤ a ∧ √a = b : ℝ �
   rw [← h, ← k]
   nlinarith [mul_nonneg (mul_nonneg t0 s0) (sq_nonneg (x - y))]
 
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 1) ⟨zero_le_one, Real.sqrt_one⟩ (b := 4) (y := 2) ⟨by norm_num, by rw [show (4 : ℝ) = 2 ^ 2 by norm_num]; exact Real.sqrt_sq two_pos.le⟩ (by norm_num [Real.dist_eq])
+
 end unary.real.sqrt

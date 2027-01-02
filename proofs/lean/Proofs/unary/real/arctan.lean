@@ -83,4 +83,12 @@ theorem exponential : ¬ Unary.Exponential Real.arctan :=
 theorem bounded : Unary.Bounded Real.arctan :=
   ⟨-(Real.pi / 2), Real.pi / 2, fun a => ⟨(Real.neg_pi_div_two_lt_arctan a).le, (Real.arctan_lt_pi_div_two a).le⟩⟩
 
+theorem isometry : ¬ Unary.Isometry Real.arctan :=
+  Steepness.not_isometry (-4) 4 (by
+    have a := Real.arctan_lt_pi_div_two 4; have b := Real.neg_pi_div_two_lt_arctan 4; have p := Real.pi_lt_four
+    intro h
+    have h : |Real.arctan (-4) - Real.arctan 4| = 8 := h.trans (by norm_num [Real.dist_eq])
+    have := abs_le.mpr (show -Real.pi ≤ Real.arctan (-4) - Real.arctan 4 ∧ Real.arctan (-4) - Real.arctan 4 ≤ Real.pi by rw [Real.arctan_neg]; constructor <;> linarith)
+    linarith)
+
 end unary.real.arctan

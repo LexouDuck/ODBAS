@@ -1,11 +1,13 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -154,5 +156,10 @@ theorem logarithmic :
     ¬ PartialUnary.Logarithmic (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
   SumsProducts.partial_logarithmic_one (x := (Real.tanh 1 : ℝ)) well_defined ⟨by rw [← Complex.ofReal_one, ← Complex.ofReal_cosh]; exact_mod_cast (Real.cosh_pos 1).ne', by rw [Complex.ofReal_tanh, Complex.ofReal_one]⟩
     (by exact_mod_cast Hyperbolic.tanh_pos.ne')
+
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
+  Steepness.not_isometry_part (a := Real.pi * Complex.I) (b := 0) (x := 0) (y := 0) ⟨by rw [Complex.cosh_mul_I, Complex.cos_pi]; norm_num, by rw [Complex.tanh, Complex.sinh_mul_I, Complex.sin_pi, zero_mul, zero_div]⟩ ⟨by rw [Complex.cosh_zero]; exact one_ne_zero, Complex.tanh_zero⟩
+  (by rw [dist_self]; exact (dist_pos.mpr (mul_ne_zero (by exact_mod_cast Real.pi_pos.ne') Complex.I_ne_zero)).ne)
 
 end unary.complex.tanh

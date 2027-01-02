@@ -175,4 +175,9 @@ theorem concave : PartialUnary.Concave (fun a b => 0 < a ∧ Real.log a = b : �
   simp only [smul_eq_mul, hx, hy] at this
   exact ⟨_, ⟨convex_Ioi (0 : ℝ) ha hb t0 (sub_nonneg.mpr t1) (add_sub_cancel t 1), rfl⟩, this⟩
 
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := Real.exp 2) (x := 2) ⟨Real.exp_pos 2, Real.log_exp 2⟩ (b := 1) (y := 0) ⟨one_pos, Real.log_one⟩ (by
+    have := Real.add_one_lt_exp (show (2 : ℝ) ≠ 0 by norm_num)
+    rw [Real.dist_eq, Real.dist_eq, abs_of_pos (show 0 < Real.exp 2 - 1 by linarith)]; norm_num; intro; linarith)
+
 end unary.real.ln

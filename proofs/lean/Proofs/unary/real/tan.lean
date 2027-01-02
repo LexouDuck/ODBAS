@@ -182,4 +182,9 @@ theorem concave : ¬ PartialUnary.Concave (fun a b => Real.cos a ≠ 0 ∧ Real.
   obtain ⟨v, ⟨k, _⟩, _⟩ := h 0 Real.pi (1 / 2) _ _ ⟨by rw [Real.cos_zero]; exact one_ne_zero, rfl⟩ ⟨by rw [Real.cos_pi]; norm_num, rfl⟩ ⟨by norm_num, by norm_num⟩
   exact k (by rw [show 1 / 2 * 0 + (1 - 1 / 2) * Real.pi = Real.pi / 2 by ring, Real.cos_pi_div_two])
 
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := Real.pi) (b := 0) (x := 0) (y := 0) ⟨by rw [Real.cos_pi]; norm_num, Real.tan_pi⟩ ⟨by rw [Real.cos_zero]; exact one_ne_zero, Real.tan_zero⟩
+  (by rw [dist_self]; exact (dist_pos.mpr Real.pi_pos.ne').ne)
+
 end unary.real.tan

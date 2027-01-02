@@ -170,4 +170,8 @@ theorem bounded :
     ¬ PartialUnary.Bounded (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
   Bounds.not_bounded_part fun n => ⟨n + 1, _, ⟨n.succ_ne_zero, rfl⟩, extensive (n + 1) _ ⟨n.succ_ne_zero, rfl⟩⟩
 
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  Steepness.not_isometry_part ⟨two_ne_zero, Nat.nth_prime_one_eq_three⟩ ⟨three_ne_zero, Nat.nth_prime_two_eq_five⟩ (by norm_num [Nat.dist_eq])
+
 end unary.nat.nth_prime

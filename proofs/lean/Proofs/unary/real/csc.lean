@@ -210,4 +210,10 @@ theorem concave :
   obtain ⟨v, ⟨k, _⟩, _⟩ := h (Real.pi / 2) (-(Real.pi / 2)) (1 / 2) _ _ ⟨by rw [Real.sin_pi_div_two]; exact one_ne_zero, rfl⟩ ⟨by rw [Real.sin_neg, Real.sin_pi_div_two]; norm_num, rfl⟩ ⟨by norm_num, by norm_num⟩
   exact k (by rw [show 1 / 2 * (Real.pi / 2) + (1 - 1 / 2) * -(Real.pi / 2) = 0 by ring, Real.sin_zero])
 
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => Real.sin a ≠ 0 ∧ (Real.sin a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := Real.pi / 2 + 2 * Real.pi) (b := Real.pi / 2) (x := 1) (y := 1) ⟨by rw [Real.sin_add_two_pi, Real.sin_pi_div_two]; exact one_ne_zero, by rw [Real.sin_add_two_pi, Real.sin_pi_div_two, inv_one]⟩
+  ⟨by rw [Real.sin_pi_div_two]; exact one_ne_zero, by rw [Real.sin_pi_div_two, inv_one]⟩
+  (by rw [dist_self]; exact (dist_pos.mpr fun h => by linarith [Real.pi_pos]).ne)
+
 end unary.real.csc

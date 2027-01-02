@@ -1,7 +1,10 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.Gamma
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -174,5 +177,11 @@ theorem exponential :
 theorem logarithmic :
     ¬ PartialUnary.Logarithmic (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
   SumsProducts.partial_logarithmic_one well_defined v1 one_ne_zero
+
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 1) ⟨by rw [Complex.Gamma_one]; exact one_ne_zero, Complex.Gamma_one⟩ (b := 2) (y := 1) (by
+    have g : Complex.Gamma 2 = 1 := by rw [show (2 : ℂ) = ((1 : ℕ) : ℂ) + 1 by norm_num, Complex.Gamma_nat_eq_factorial]; norm_num
+    exact ⟨by rw [g]; exact one_ne_zero, g⟩) (by rw [dist_self]; norm_num [Complex.dist_eq])
 
 end unary.complex.gamma

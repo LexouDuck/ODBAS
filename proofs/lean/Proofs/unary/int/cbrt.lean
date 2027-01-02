@@ -125,4 +125,7 @@ theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => b ^ 3 = a : �
 theorem bounded : ¬ PartialUnary.Bounded (fun a b => b ^ 3 = a : ℤ → ℤ → Prop) :=
   Bounds.of_surjective_part surjective
 
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => b ^ 3 = a : ℤ → ℤ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 1) (by decide) (b := 8) (y := 2) (by decide) (by norm_num [Int.dist_eq])
+
 end unary.int.cbrt

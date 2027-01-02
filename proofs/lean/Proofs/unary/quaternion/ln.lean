@@ -1,7 +1,11 @@
+import Mathlib.Analysis.Quaternion
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.HypercomplexExp
 import Odbas.HypercomplexFixed
 import Odbas.HypercomplexOrbits
 import Odbas.HypercomplexSums
+import Odbas.Steepness
 
 /-! (ℍ, ln) -/
 
@@ -96,5 +100,13 @@ theorem exponential :
 theorem logarithmic :
     ¬ PartialUnary.Logarithmic (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
   Log.not_logarithmic unit
+
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Steepness.not_isometry_part (Log.real unit 2) (Log.one unit) (by
+    have := Real.add_one_lt_exp (show (2 : ℝ) ≠ 0 by norm_num)
+    have e : Real.exp 2 • (1 : Quaternion ℝ) - 1 = (Real.exp 2 - 1) • 1 := by rw [sub_smul, one_smul]
+    rw [dist_eq_norm, dist_eq_norm, e, sub_zero, norm_smul, norm_smul, norm_one, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos (show 0 < Real.exp 2 - 1 by linarith)]
+    norm_num; intro; linarith)
 
 end unary.quaternion.ln

@@ -1,4 +1,7 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.Functions
+import Odbas.Steepness
 import Odbas.Twice
 
 /-! (ℂ, ¯) -/
@@ -39,5 +42,8 @@ theorem differentiable : ¬ Odbas.Unary.Differentiable (star : ℂ → ℂ) :=
 
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (star : ℂ → ℂ) :=
   Twice.two 0 1 (by simp) (by simp) (zero_ne_one)
+
+theorem isometry : Unary.Isometry (star : ℂ → ℂ) :=
+  Steepness.isometry fun a b => Complex.dist_conj_conj a b
 
 end unary.complex.conj

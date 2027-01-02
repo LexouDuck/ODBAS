@@ -115,4 +115,7 @@ theorem exponential : ¬ Unary.Exponential Odbas.Reals.cbrt :=
 theorem bounded : ¬ Unary.Bounded Odbas.Reals.cbrt :=
   Bounds.of_surjective surjective
 
+theorem isometry : ¬ Unary.Isometry Odbas.Reals.cbrt :=
+  Steepness.not_isometry 1 8 (by rw [Reals.cbrt_eq (show (1 : ℝ) ^ 3 = 1 by norm_num), Reals.cbrt_eq (show (2 : ℝ) ^ 3 = 8 by norm_num)]; norm_num [Real.dist_eq])
+
 end unary.real.cbrt

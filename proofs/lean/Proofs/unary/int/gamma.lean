@@ -198,4 +198,8 @@ theorem bounded :
     have := Nat.self_le_factorial (n.natAbs + 1)
     omega⟩
 
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 1) (by decide) (b := 2) (y := 1) (by decide) (by norm_num [Int.dist_eq])
+
 end unary.int.gamma

@@ -57,4 +57,7 @@ theorem extensive : Unary.Extensive ((· + 1) : Int → Int) :=
 theorem bounded : ¬ Unary.Bounded ((· + 1) : Int → Int) :=
   Bounds.of_surjective surjective
 
+theorem isometry : Unary.Isometry ((· + 1) : Int → Int) :=
+  Steepness.isometry fun a b => by simp [Int.dist_eq]
+
 end unary.int.succ

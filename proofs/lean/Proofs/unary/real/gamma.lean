@@ -224,4 +224,8 @@ theorem concave :
   rw [show (1 / 2 * 1 + (1 - 1 / 2) * 3 : ℝ) = 2 by norm_num, Gamma.two] at k
   linarith
 
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part ⟨by rw [Real.Gamma_one]; exact one_ne_zero, Real.Gamma_one⟩ ⟨by rw [Gamma.two]; exact one_ne_zero, Gamma.two⟩ (by norm_num [Real.dist_eq])
+
 end unary.real.gamma

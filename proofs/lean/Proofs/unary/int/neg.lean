@@ -45,4 +45,7 @@ theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Int.neg :=
 theorem bounded : ¬ Unary.Bounded Int.neg :=
   Bounds.of_surjective fun b => ⟨-b, Int.neg_neg b⟩
 
+theorem isometry : Unary.Isometry Int.neg :=
+  Steepness.isometry fun a b => dist_neg_neg a b
+
 end unary.int.neg

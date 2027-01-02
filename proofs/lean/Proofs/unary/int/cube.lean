@@ -89,4 +89,7 @@ theorem exponential : ¬ Unary.Exponential (fun a => a ^ 3 : ℤ → ℤ) :=
 theorem bounded : ¬ Unary.Bounded (fun a => a ^ 3 : ℤ → ℤ) :=
   Bounds.not_bounded fun n => ⟨n.natAbs + 1, by show n < ((n.natAbs : Int) + 1) ^ 3; have : n ≤ n.natAbs := Int.le_natAbs; have p : (0 : Int) ≤ n.natAbs := Int.natCast_nonneg _; nlinarith [pow_nonneg p 3, pow_nonneg p 2]⟩
 
+theorem isometry : ¬ Unary.Isometry (fun a => a ^ 3 : ℤ → ℤ) :=
+  Steepness.not_isometry 0 2 (by norm_num [Int.dist_eq])
+
 end unary.int.cube

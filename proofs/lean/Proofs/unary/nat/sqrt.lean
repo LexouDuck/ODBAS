@@ -116,4 +116,7 @@ theorem superadditive : ¬ PartialUnary.Superadditive (fun a b => b ^ 2 = a : �
 theorem bounded : ¬ PartialUnary.Bounded (fun a b => b ^ 2 = a : ℕ → ℕ → Prop) :=
   Bounds.of_surjective_part surjective
 
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => b ^ 2 = a : ℕ → ℕ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 1) (by decide) (b := 4) (y := 2) (by decide) (by norm_num [Nat.dist_eq])
+
 end unary.nat.sqrt

@@ -77,4 +77,9 @@ theorem concave : ¬ Unary.Concave Real.exp :=
   have := Real.add_one_le_exp 1
   nlinarith
 
+theorem isometry : ¬ Unary.Isometry Real.exp :=
+  Steepness.not_isometry 2 0 (by
+    have := Real.add_one_lt_exp (show (2 : ℝ) ≠ 0 by norm_num)
+    rw [Real.exp_zero, Real.dist_eq, Real.dist_eq, abs_of_pos (by linarith)]; norm_num; intro; linarith)
+
 end unary.real.exp

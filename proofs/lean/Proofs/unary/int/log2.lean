@@ -135,4 +135,7 @@ theorem superadditive :
 theorem bounded : ¬ PartialUnary.Bounded (fun a b => 0 ≤ b ∧ 2 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
   Bounds.not_bounded_part fun n => ⟨2 ^ (n.natAbs + 1), n.natAbs + 1, ⟨by omega, by congr 1⟩, by omega⟩
 
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => 0 ≤ b ∧ 2 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 0) (by decide) (b := 4) (y := 2) (by decide) (by norm_num [Int.dist_eq])
+
 end unary.int.log2

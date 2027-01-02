@@ -1,7 +1,10 @@
 import Mathlib.Algebra.CharZero.Defs
 import Mathlib.Algebra.Module.NatInt
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.Functions
 import Odbas.NearMisses
+import Odbas.Steepness
 
 /-! (ℂ, −…) -/
 
@@ -40,5 +43,8 @@ theorem anti_identity_except : Unary.Except.AntiIdentity ((- ·) : ℂ → ℂ) 
 
 theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint ((- ·) : ℂ → ℂ) :=
   ⟨0, neg_zero, fun _ h => self_eq_neg.mp (Eq.symm h)⟩
+
+theorem isometry : Unary.Isometry ((- ·) : ℂ → ℂ) :=
+  Steepness.isometry fun a b => dist_neg_neg a b
 
 end unary.complex.neg

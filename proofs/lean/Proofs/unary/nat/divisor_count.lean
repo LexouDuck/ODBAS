@@ -152,4 +152,7 @@ theorem superadditive :
 theorem bounded : ¬ PartialUnary.Bounded (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
   Bounds.not_bounded_part fun n => ⟨2 ^ n, n + 1, ⟨pow_ne_zero n two_ne_zero, by rw [Nat.divisors_prime_pow Nat.prime_two, Finset.card_map, Finset.card_range]⟩, Nat.lt_succ_self n⟩
 
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 1) (by decide) (b := 4) (y := 3) (by decide) (by norm_num [Nat.dist_eq])
+
 end unary.nat.divisor_count

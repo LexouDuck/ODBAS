@@ -132,4 +132,7 @@ theorem bounded : ¬ PartialUnary.Bounded (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs =
     have : (n.natAbs : Int) < 2 ^ n.natAbs := by exact_mod_cast this
     omega⟩
 
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  Steepness.not_isometry_part (a := 0) (x := 1) (by decide) (b := 2) (y := 4) (by decide) (by norm_num [Int.dist_eq])
+
 end unary.int.exp2

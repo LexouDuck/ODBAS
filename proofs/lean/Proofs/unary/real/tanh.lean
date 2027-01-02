@@ -83,4 +83,12 @@ theorem exponential : ¬ Unary.Exponential Real.tanh :=
 theorem bounded : Unary.Bounded Real.tanh :=
   ⟨-1, 1, fun a => ⟨(Real.neg_one_lt_tanh a).le, (Real.tanh_lt_one a).le⟩⟩
 
+theorem isometry : ¬ Unary.Isometry Real.tanh :=
+  Steepness.not_isometry 2 0 (by
+    have a := Real.tanh_lt_one 2
+    have b := Real.neg_one_lt_tanh 2
+    rw [Real.tanh_zero, Real.dist_eq, Real.dist_eq, sub_zero]
+    have := abs_lt.mpr ⟨b, a⟩
+    norm_num; intro; linarith)
+
 end unary.real.tanh

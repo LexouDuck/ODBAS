@@ -124,4 +124,12 @@ theorem bounded : Unary.Bounded Odbas.Reals.arccot :=
   show 0 ≤ Real.pi / 2 - Real.arctan a ∧ Real.pi / 2 - Real.arctan a ≤ Real.pi
   constructor <;> linarith [Real.neg_pi_div_two_lt_arctan a, Real.arctan_lt_pi_div_two a]⟩
 
+theorem isometry : ¬ Unary.Isometry Odbas.Reals.arccot :=
+  Steepness.not_isometry (-4) 4 (by
+    have a := Real.arctan_lt_pi_div_two 4; have b := Real.neg_pi_div_two_lt_arctan 4; have p := Real.pi_lt_four
+    intro h
+    have h : |Real.pi / 2 - Real.arctan (-4) - (Real.pi / 2 - Real.arctan 4)| = 8 := h.trans (by norm_num [Real.dist_eq])
+    have := abs_le.mpr (show -Real.pi ≤ Real.pi / 2 - Real.arctan (-4) - (Real.pi / 2 - Real.arctan 4) ∧ Real.pi / 2 - Real.arctan (-4) - (Real.pi / 2 - Real.arctan 4) ≤ Real.pi by rw [Real.arctan_neg]; constructor <;> linarith)
+    linarith)
+
 end unary.real.arccot

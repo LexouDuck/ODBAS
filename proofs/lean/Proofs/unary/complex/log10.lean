@@ -1,7 +1,10 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Odbas.ComplexLogarithms
 import Odbas.ComplexOrbits
 import Odbas.FixedPoints
 import Odbas.NearMisses
+import Odbas.Steepness
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -126,5 +129,9 @@ theorem logarithmic :
     rw [neg_mul_neg, one_mul] at h
     have := ComplexLogarithms.minus ComplexLogarithms.ten ⟨by norm_num, rfl⟩
     have h := h.2; rw [Complex.log_one, zero_div] at h; exact this (add_self_eq_zero.mp h.symm)
+
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 10 = b : ℂ → ℂ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 0) ⟨one_ne_zero, by rw [Complex.log_one, zero_div]⟩ (b := 10) (y := 1) ⟨by norm_num, div_self (by rw [← Complex.ofReal_ofNat, ← Complex.ofReal_log (by norm_num)]; exact_mod_cast (Real.log_pos (show (1 : ℝ) < 10 by norm_num)).ne')⟩ (by norm_num [Complex.dist_eq])
 
 end unary.complex.log10

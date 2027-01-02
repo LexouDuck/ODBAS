@@ -83,4 +83,7 @@ theorem superadditive : Unary.Superadditive (fun a => a ^ 3 : ℕ → ℕ) :=
 theorem bounded : ¬ Unary.Bounded (fun a => a ^ 3 : ℕ → ℕ) :=
   Bounds.of_extensive extensive
 
+theorem isometry : ¬ Unary.Isometry (fun a => a ^ 3 : ℕ → ℕ) :=
+  Steepness.not_isometry 0 2 (by norm_num [Nat.dist_eq])
+
 end unary.nat.cube

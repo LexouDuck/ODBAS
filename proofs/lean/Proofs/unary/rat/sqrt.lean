@@ -137,4 +137,7 @@ theorem concave : ¬ PartialUnary.Concave (fun a b => 0 ≤ b ∧ b ^ 2 = a : �
   norm_num at k
   exact Radicable.two_ne (2 * v) (by nlinarith)
 
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℚ → ℚ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 1) (by norm_num) (b := 4) (y := 2) (by norm_num) (by norm_num [Rat.dist_eq])
+
 end unary.rat.sqrt

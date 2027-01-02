@@ -106,4 +106,7 @@ theorem concave : ¬ Unary.Concave (fun a => 2 ^ a : ℝ → ℝ) :=
   have h := h 0 2 (1 / 2) ⟨by norm_num, by norm_num⟩
   norm_num at h
 
+theorem isometry : ¬ Unary.Isometry (fun a => 2 ^ a : ℝ → ℝ) :=
+  Steepness.not_isometry 0 2 (by norm_num [Real.dist_eq])
+
 end unary.real.exp2

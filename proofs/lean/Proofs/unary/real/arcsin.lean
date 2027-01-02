@@ -192,4 +192,12 @@ theorem concave :
   rw [show (1 / 2 * 0 + (1 - 1 / 2) * 1 : ℝ) = 1 / 2 by norm_num, e] at k
   linarith [Real.pi_pos]
 
+theorem isometry :
+    ¬ PartialUnary.Isometry (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (b := -1) (x := Real.pi / 2) (y := -(Real.pi / 2)) ⟨by norm_num, Real.arcsin_one⟩ ⟨by norm_num, Real.arcsin_neg_one⟩ (by
+    intro h
+    have h : |Real.pi / 2 - -(Real.pi / 2)| = 2 := h.trans (by norm_num [Real.dist_eq])
+    have := le_abs_self (Real.pi / 2 - -(Real.pi / 2))
+    linarith [Real.pi_gt_three])
+
 end unary.real.arcsin

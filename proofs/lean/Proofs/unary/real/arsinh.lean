@@ -94,4 +94,9 @@ theorem exponential : ¬ Unary.Exponential Real.arsinh :=
 theorem bounded : ¬ Unary.Bounded Real.arsinh :=
   Bounds.of_surjective surjective
 
+theorem isometry : ¬ Unary.Isometry Real.arsinh :=
+  Steepness.not_isometry (Real.sinh 1) 0 (by
+    have := Real.self_lt_sinh_iff.mpr one_pos
+    rw [Real.arsinh_sinh, Real.arsinh_zero, Real.dist_eq, Real.dist_eq, sub_zero, sub_zero, abs_of_pos (show 0 < Real.sinh 1 by linarith)]; norm_num; exact this.ne)
+
 end unary.real.arsinh

@@ -165,4 +165,7 @@ theorem concave : PartialUnary.Concave (fun a b => 0 < a ∧ Real.logb 2 a = b :
   rw [← hx, ← hy, Real.logb, Real.logb, Real.logb, mul_div_assoc', mul_div_assoc', ← add_div, div_le_div_iff_of_pos_right p]
   exact this
 
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => 0 < a ∧ Real.logb 2 a = b : ℝ → ℝ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 0) ⟨one_pos, Real.logb_one⟩ (b := 4) (y := 2) ⟨by norm_num, by rw [show (4 : ℝ) = 2 ^ (2 : ℝ) by norm_num]; exact Real.logb_rpow two_pos (by norm_num)⟩ (by norm_num [Real.dist_eq])
+
 end unary.real.log2

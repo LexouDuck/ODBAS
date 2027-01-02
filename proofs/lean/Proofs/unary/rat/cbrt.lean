@@ -134,4 +134,7 @@ theorem concave : ¬ PartialUnary.Concave (fun a b => b ^ 3 = a : ℚ → ℚ �
   have : (-1 / 2 : ℚ) ^ 3 ≤ v ^ 3 := (show Odd 3 by decide).strictMono_pow.monotone l
   rw [k] at this; norm_num at this
 
+theorem isometry : ¬ PartialUnary.Isometry (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
+  Steepness.not_isometry_part (a := 1) (x := 1) (by norm_num) (b := 8) (y := 2) (by norm_num) (by norm_num [Rat.dist_eq])
+
 end unary.rat.cbrt
