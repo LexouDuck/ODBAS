@@ -158,4 +158,8 @@ theorem exponential :
   SumsProducts.partial_exponential (a := 2) (b := 2) (x := 1) (y := 1) ⟨by norm_num, by simp [Gamma.two]⟩ ⟨by norm_num, by simp [Gamma.two]⟩ fun h => by
     have h := h.2; push_cast at h; rw [show (2 + 2 : ℝ) = 4 by norm_num, Gamma.four] at h; norm_num at h
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined v1 one_ne_zero
+
 end unary.rat.gamma

@@ -181,4 +181,13 @@ theorem exponential :
   SumsProducts.partial_exponential one one fun h => by
     rw [one_add_one_eq_two, mul_zero] at h; have := well_defined _ _ _ _ rfl h two; linarith [Real.pi_pos]
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic two two fun ⟨_, h⟩ => by
+    -- cos(2π/3) is below 0
+    have h := congrArg Real.cos h
+    rw [show Real.pi / 3 + Real.pi / 3 = Real.pi - Real.pi / 3 by ring, Real.cos_pi_sub, Real.cos_pi_div_three,
+      Real.cos_arccos (by norm_num) (by norm_num)] at h
+    norm_num at h
+
 end unary.real.arcsec

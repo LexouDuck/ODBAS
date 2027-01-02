@@ -161,4 +161,8 @@ theorem exponential :
     ¬ PartialUnary.Exponential (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
   SumsProducts.partial_exponential (a := 1) (b := 1) ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩ fun h => by have h := h.1; norm_num at h
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined ⟨by norm_num, Real.arcsin_one⟩ (by positivity)
+
 end unary.real.arcsin

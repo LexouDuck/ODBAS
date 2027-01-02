@@ -173,4 +173,9 @@ theorem exponential :
     ¬ PartialUnary.Exponential (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
   SumsProducts.partial_exponential one one fun h => by have h := h.1; norm_num at h
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic zero zero fun h => by
+    rw [mul_zero] at h; have := well_defined _ _ _ _ rfl h zero; linarith [Real.pi_pos]
+
 end unary.real.arccos

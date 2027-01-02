@@ -135,4 +135,8 @@ theorem exponential :
     have : 0 < Real.logb 10 (1 + 1) := Real.logb_pos (by norm_num) (by norm_num)
     rw [h.2, mul_zero] at this; exact this.false
 
+theorem logarithmic :
+    PartialUnary.Logarithmic (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  fun a b x y ⟨p, h⟩ ⟨q, k⟩ => ⟨mul_pos p q, by rw [Real.logb_mul p.ne' q.ne', h, k]⟩
+
 end unary.real.log10

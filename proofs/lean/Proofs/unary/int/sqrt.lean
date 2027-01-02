@@ -105,4 +105,7 @@ theorem eventually_periodic :
 theorem exponential : ¬ PartialUnary.Exponential (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
   SumsProducts.partial_exponential_zero well_defined (x := 1) (a := 1) (by norm_num) (by norm_num) (by norm_num)
 
+theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => 0 ≤ b ∧ b ^ 2 = a : ℤ → ℤ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined (x := 1) (by norm_num) (by norm_num)
+
 end unary.int.sqrt

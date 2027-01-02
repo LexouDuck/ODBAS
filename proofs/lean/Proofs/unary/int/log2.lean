@@ -111,4 +111,7 @@ theorem exponential :
     ¬ PartialUnary.Exponential (fun a b => 0 ≤ b ∧ 2 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
   SumsProducts.partial_exponential (a := 1) (b := 1) (x := 0) (y := 0) (by norm_num) (by norm_num) (by norm_num)
 
+theorem logarithmic : PartialUnary.Logarithmic (fun a b => 0 ≤ b ∧ 2 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
+  fun a b x y ⟨p, h⟩ ⟨q, k⟩ => ⟨add_nonneg p q, by rw [← h, ← k, Int.natAbs_add_of_nonneg p q, pow_add]⟩
+
 end unary.int.log2

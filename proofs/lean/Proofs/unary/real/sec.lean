@@ -179,4 +179,8 @@ theorem exponential :
     have h := h.2
     rw [show Real.pi / 3 + Real.pi / 3 = Real.pi - Real.pi / 3 by ring, Real.cos_pi_sub, Real.cos_pi_div_three] at h; norm_num at h
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => Real.cos a ≠ 0 ∧ (Real.cos a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined one (inv_ne_zero Real.cos_one_pos.ne')
+
 end unary.real.sec

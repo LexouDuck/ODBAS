@@ -171,4 +171,8 @@ theorem exponential :
   SumsProducts.partial_exponential v2 v2 fun h => by
     have h := h.2; rw [show (2 + 2 : ℂ) = 4 by norm_num, val4] at h; norm_num at h
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined v1 one_ne_zero
+
 end unary.complex.gamma

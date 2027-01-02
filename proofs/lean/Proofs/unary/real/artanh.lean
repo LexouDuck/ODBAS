@@ -159,4 +159,9 @@ theorem exponential :
     ¬ PartialUnary.Exponential (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
   SumsProducts.partial_exponential_zero well_defined zero (reach 1) one_ne_zero
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic (reach 1) (reach 1) fun h => by
+    have l := climbs h (reach 1) (by nlinarith [tanh_pos, (tanh_range 1).2]); norm_num at l
+
 end unary.real.artanh

@@ -147,4 +147,7 @@ theorem exponential : ¬ PartialUnary.Exponential (fun a b => 0 < a ∧ Real.log
     have : 0 < Real.log (1 + 1) := Real.log_pos (by norm_num)
     rw [h.2, mul_zero] at this; exact this.false
 
+theorem logarithmic : PartialUnary.Logarithmic (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  fun a b x y ⟨p, h⟩ ⟨q, k⟩ => ⟨mul_pos p q, by rw [Real.log_mul p.ne' q.ne', h, k]⟩
+
 end unary.real.ln

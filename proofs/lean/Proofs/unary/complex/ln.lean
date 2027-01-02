@@ -141,4 +141,10 @@ theorem exponential :
     ¬ PartialUnary.Exponential (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) :=
   SumsProducts.partial_exponential one one fun h => by rw [mul_zero] at h; have := injective' _ _ _ h one; norm_num at this
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_logarithmic minus minus fun h => by
+    have := h.2; rw [neg_mul_neg, one_mul, Complex.log_one] at this
+    exact mul_ne_zero (by exact_mod_cast Real.pi_ne_zero) Complex.I_ne_zero (add_self_eq_zero.mp this.symm)
+
 end unary.complex.ln

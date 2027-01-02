@@ -1,6 +1,7 @@
 import Mathlib.Tactic.NormNum
 import Odbas.Orbits
 import Odbas.RealExponentials
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℚ, 2^{…}) -/
@@ -119,5 +120,8 @@ theorem exponential : PartialUnary.Exponential (fun a b => (2 : ℝ) ^ (a : ℝ)
   fun a b x y h k => by
     show (2 : ℝ) ^ ((a + b : ℚ) : ℝ) = ((x * y : ℚ) : ℝ)
     rw [Rat.cast_add, Real.rpow_add two_pos, Rat.cast_mul]; exact congrArg₂ (· * ·) h k
+
+theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined (x := 2) (by norm_num) (by norm_num)
 
 end unary.rat.exp2

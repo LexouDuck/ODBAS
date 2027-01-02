@@ -174,4 +174,9 @@ theorem exponential :
   SumsProducts.partial_exponential one one fun h => by
     have h := h.2; rw [show Real.pi / 4 + Real.pi / 4 = Real.pi / 2 by ring] at h; simp at h
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined ⟨(Real.sin_pos_of_pos_of_lt_pi one_pos (by linarith [Real.pi_gt_three])).ne', rfl⟩
+    (div_pos Real.cos_one_pos (Real.sin_pos_of_pos_of_lt_pi one_pos (by linarith [Real.pi_gt_three]))).ne'
+
 end unary.real.cot

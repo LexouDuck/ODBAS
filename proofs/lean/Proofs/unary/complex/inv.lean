@@ -114,4 +114,7 @@ theorem eventually_periodic :
 theorem exponential : ¬ PartialUnary.Exponential (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℂ → ℂ → Prop) :=
   SumsProducts.partial_exponential one one fun h => by have h := h.2; norm_num at h
 
+theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined one one_ne_zero
+
 end unary.complex.inv

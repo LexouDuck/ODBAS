@@ -121,4 +121,9 @@ theorem eventually_periodic :
 theorem exponential : ¬ PartialUnary.Exponential (fun a b => (2 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
   SumsProducts.partial_exponential (a := 1) (b := 1) (x := 0) (y := 0) (by norm_num) (by norm_num) (by norm_num)
 
+theorem logarithmic : PartialUnary.Logarithmic (fun a b => (2 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  fun a b x y h k => by
+    show (2 : ℝ) ^ ((x + y : ℚ) : ℝ) = ((a * b : ℚ) : ℝ)
+    rw [Rat.cast_add, Real.rpow_add (by norm_num), Rat.cast_mul]; exact congrArg₂ (· * ·) h k
+
 end unary.rat.log2

@@ -131,4 +131,8 @@ theorem exponential :
     ¬ PartialUnary.Exponential (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
   fun h => absurd (h 1 1 1 1 one one) (by decide)
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
+  fun h => absurd (h 1 1 1 1 one one) (by decide)
+
 end unary.nat.divisor_count

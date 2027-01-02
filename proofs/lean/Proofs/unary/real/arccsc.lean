@@ -186,4 +186,8 @@ theorem exponential :
   SumsProducts.partial_exponential one one fun h => by
     rw [one_add_one_eq_two] at h; have := well_defined _ _ _ _ rfl h two; nlinarith [Real.pi_gt_three]
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined one (by positivity)
+
 end unary.real.arccsc

@@ -174,4 +174,8 @@ theorem exponential :
     ¬ PartialUnary.Exponential (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
   SumsProducts.partial_exponential (a := 2) (b := 2) (x := 1) (y := 1) (by decide) (by decide) (by decide)
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined (x := 1) (by decide) (by decide)
+
 end unary.int.gamma

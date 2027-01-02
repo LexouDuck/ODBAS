@@ -106,4 +106,7 @@ theorem eventually_periodic : PartialUnary.EventuallyPeriodic (fun a b => b ^ 3 
 theorem exponential : ¬ PartialUnary.Exponential (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
   SumsProducts.partial_exponential_zero well_defined (x := 1) (a := 1) (by norm_num) (by norm_num) (by norm_num)
 
+theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined (x := 1) (by norm_num) (by norm_num)
+
 end unary.rat.cbrt

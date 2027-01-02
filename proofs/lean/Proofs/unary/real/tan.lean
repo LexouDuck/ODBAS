@@ -156,4 +156,8 @@ theorem exponential :
     ¬ PartialUnary.Exponential (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
   SumsProducts.partial_exponential_zero well_defined zero one one_ne_zero
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined ⟨Real.cos_one_pos.ne', rfl⟩ (Real.tan_pos_of_pos_of_lt_pi_div_two one_pos (by linarith [Real.pi_gt_three])).ne'
+
 end unary.real.tan

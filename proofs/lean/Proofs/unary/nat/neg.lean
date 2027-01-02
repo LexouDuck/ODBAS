@@ -86,4 +86,7 @@ theorem eventually_periodic : PartialUnary.EventuallyPeriodic (fun a b => a + b 
 theorem exponential : PartialUnary.Exponential (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
   fun _ _ _ _ h k => by simp at h k ⊢; simp [h, k]
 
+theorem logarithmic : PartialUnary.Logarithmic (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  fun _ _ _ _ h k => by simp at h k ⊢; simp [h, k]
+
 end unary.nat.neg

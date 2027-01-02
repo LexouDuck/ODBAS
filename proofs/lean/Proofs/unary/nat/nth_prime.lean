@@ -141,4 +141,11 @@ theorem exponential :
     have := (h 1 1 2 2 ⟨one_ne_zero, p⟩ ⟨one_ne_zero, p⟩).2
     exact absurd (this ▸ Nat.prime_nth_prime _) (by decide)
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  fun h => by
+    have p : Nat.nth Nat.Prime 0 = 2 := Nat.nth_prime_zero_eq_two
+    have := (h 1 1 2 2 ⟨one_ne_zero, p⟩ ⟨one_ne_zero, p⟩).2.symm.trans p
+    exact absurd this (by decide)
+
 end unary.nat.nth_prime

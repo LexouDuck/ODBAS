@@ -91,4 +91,8 @@ theorem exponential :
     ¬ PartialUnary.Exponential (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
   SumsProducts.partial_exponential_zero well_defined (by simpa using Roots.real p le_rfl) (Roots.one p) one_ne_zero
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 3 a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined (Roots.one p) one_ne_zero
+
 end unary.quaternion.cbrt

@@ -89,4 +89,7 @@ theorem eventually_periodic : PartialUnary.EventuallyPeriodic (fun a b => 10 ^ b
 theorem exponential : ¬ PartialUnary.Exponential (fun a b => 10 ^ b = a : ℕ → ℕ → Prop) :=
   fun h => absurd (h 1 1 0 0 (by norm_num) (by norm_num)) (by norm_num)
 
+theorem logarithmic : PartialUnary.Logarithmic (fun a b => 10 ^ b = a : ℕ → ℕ → Prop) :=
+  fun a b x y h k => by rw [← h, ← k]; exact pow_add _ x y
+
 end unary.nat.log10

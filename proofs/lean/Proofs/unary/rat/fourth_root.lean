@@ -114,4 +114,7 @@ theorem eventually_periodic :
 theorem exponential : ¬ PartialUnary.Exponential (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
   SumsProducts.partial_exponential_zero well_defined (x := 1) (a := 1) (by norm_num) (by norm_num) (by norm_num)
 
+theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℚ → ℚ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined (x := 1) (by norm_num) (by norm_num)
+
 end unary.rat.fourth_root

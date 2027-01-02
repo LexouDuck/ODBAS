@@ -168,4 +168,12 @@ theorem exponential :
     ¬ PartialUnary.Exponential (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
   SumsProducts.partial_exponential one one fun h => by rw [mul_zero] at h; have := injective' _ _ _ h one; norm_num at this
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic (reach zero_le_one) (reach zero_le_one) fun h => by
+    -- cosh(2) = 2 cosh(1)² − 1
+    have e := injective' _ _ _ h (reach (by norm_num))
+    rw [one_add_one_eq_two, show (2 : ℝ) = 2 * 1 by norm_num, Real.cosh_two_mul, Real.sinh_sq] at e
+    nlinarith [Real.one_lt_cosh.mpr (one_ne_zero (α := ℝ))]
+
 end unary.real.arcosh

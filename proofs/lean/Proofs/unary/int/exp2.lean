@@ -1,6 +1,7 @@
 import Odbas.ExactRoots
 import Odbas.Exponentials
 import Odbas.Orbits
+import Odbas.SumsProducts
 import Odbas.Twice
 
 /-! (ℤ, 2^{…}) -/
@@ -103,5 +104,9 @@ theorem eventually_periodic :
 
 theorem exponential : PartialUnary.Exponential (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
   fun a b x y ⟨p, h⟩ ⟨q, k⟩ => ⟨add_nonneg p q, by rw [← h, ← k, Int.natAbs_add_of_nonneg p q, pow_add]⟩
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined (x := 2) (by decide) (by decide)
 
 end unary.int.exp2

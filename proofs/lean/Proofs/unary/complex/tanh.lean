@@ -5,6 +5,7 @@ import Mathlib.Tactic.Ring
 import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.FixedPoints
+import Odbas.Hyperbolic
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -148,5 +149,10 @@ theorem eventually_periodic :
 theorem exponential :
     ¬ PartialUnary.Exponential (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
   SumsProducts.partial_exponential_zero well_defined zero one Complex.I_ne_zero
+
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_logarithmic_one (x := (Real.tanh 1 : ℝ)) well_defined ⟨by rw [← Complex.ofReal_one, ← Complex.ofReal_cosh]; exact_mod_cast (Real.cosh_pos 1).ne', by rw [Complex.ofReal_tanh, Complex.ofReal_one]⟩
+    (by exact_mod_cast Hyperbolic.tanh_pos.ne')
 
 end unary.complex.tanh

@@ -94,4 +94,7 @@ theorem eventually_periodic : PartialUnary.EventuallyPeriodic (fun a b => b ^ 4 
 theorem exponential : ¬ PartialUnary.Exponential (fun a b => b ^ 4 = a : ℕ → ℕ → Prop) :=
   fun h => absurd (h 0 1 0 1 (by norm_num) (by norm_num)) (by norm_num)
 
+theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => b ^ 4 = a : ℕ → ℕ → Prop) :=
+  fun h => absurd (h 1 1 1 1 (by norm_num) (by norm_num)) (by norm_num)
+
 end unary.nat.fourth_root

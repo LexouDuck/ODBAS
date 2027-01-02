@@ -120,4 +120,11 @@ theorem exponential :
     rw [mul_zero] at h
     have := ComplexLogarithms.injective ComplexLogarithms.ten _ _ _ h (ComplexLogarithms.one ComplexLogarithms.ten); norm_num at this
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 10 = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_logarithmic (a := -1) (b := -1) ⟨by norm_num, rfl⟩ ⟨by norm_num, rfl⟩ fun h => by
+    rw [neg_mul_neg, one_mul] at h
+    have := ComplexLogarithms.minus ComplexLogarithms.ten ⟨by norm_num, rfl⟩
+    have h := h.2; rw [Complex.log_one, zero_div] at h; exact this (add_self_eq_zero.mp h.symm)
+
 end unary.complex.log10

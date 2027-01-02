@@ -164,4 +164,7 @@ theorem eventually_periodic :
 theorem exponential : ¬ PartialUnary.Exponential (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
   SumsProducts.partial_exponential_zero well_defined zero one one_ne_zero
 
+theorem logarithmic : ¬ PartialUnary.Logarithmic (fun a b => 0 ≤ a ∧ √a = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined one one_ne_zero
+
 end unary.real.sqrt

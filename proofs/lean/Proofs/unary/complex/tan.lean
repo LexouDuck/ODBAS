@@ -143,4 +143,9 @@ theorem exponential :
     ¬ PartialUnary.Exponential (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
   SumsProducts.partial_exponential_zero well_defined zero one one_ne_zero
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  SumsProducts.partial_logarithmic_one (x := (Real.tan 1 : ℝ)) well_defined ⟨by rw [← Complex.ofReal_one, ← Complex.ofReal_cos]; exact_mod_cast Real.cos_one_pos.ne', by rw [Complex.ofReal_tan, Complex.ofReal_one]⟩
+    (by exact_mod_cast (Real.tan_pos_of_pos_of_lt_pi_div_two one_pos (by linarith [Real.pi_gt_three])).ne')
+
 end unary.complex.tan

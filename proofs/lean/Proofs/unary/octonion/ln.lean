@@ -93,4 +93,8 @@ theorem exponential :
     rw [mul_zero] at h
     exact Log.one_ne unit (add_eq_left.mp (Log.injective unit _ _ _ h (Log.one unit)))
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Log.not_logarithmic unit
+
 end unary.octonion.ln

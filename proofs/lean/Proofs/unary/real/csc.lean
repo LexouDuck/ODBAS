@@ -172,4 +172,9 @@ theorem exponential :
     ¬ PartialUnary.Exponential (fun a b => Real.sin a ≠ 0 ∧ (Real.sin a)⁻¹ = b : ℝ → ℝ → Prop) :=
   SumsProducts.partial_exponential top top fun h => no' (by have := h.1; rwa [add_halves] at this)
 
+theorem logarithmic :
+    ¬ PartialUnary.Logarithmic (fun a b => Real.sin a ≠ 0 ∧ (Real.sin a)⁻¹ = b : ℝ → ℝ → Prop) :=
+  SumsProducts.partial_logarithmic_one well_defined ⟨(Real.sin_pos_of_pos_of_lt_pi one_pos (by linarith [Real.pi_gt_three])).ne', rfl⟩
+    (inv_ne_zero (Real.sin_pos_of_pos_of_lt_pi one_pos (by linarith [Real.pi_gt_three])).ne')
+
 end unary.real.csc
