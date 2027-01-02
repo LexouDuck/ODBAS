@@ -1,5 +1,6 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.FarAway
 import Odbas.Functions
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -70,5 +71,9 @@ theorem extensive : ¬ Unary.Extensive (fun x : ℚ => Int.fract x) :=
 
 theorem bounded : Unary.Bounded (fun x : ℚ => Int.fract x) :=
   ⟨0, 1, fun a => ⟨Int.fract_nonneg a, (Int.fract_lt_one a).le⟩⟩
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun x : ℚ => Int.fract x) :=
+  FarAway.bounded 0 1 fun a => by
+  rw [dist_zero_right]; rw [← Rat.norm_cast_real, Real.norm_eq_abs, ← Rat.cast_abs]; exact_mod_cast abs_le.mpr ⟨by linarith [Int.fract_nonneg a], (Int.fract_lt_one a).le⟩
 
 end unary.rat.frac

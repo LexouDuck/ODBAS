@@ -4,6 +4,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Bounds
 import Odbas.ExactRoots
 import Odbas.Exponentials
+import Odbas.FarAway
 import Odbas.Jumps
 import Odbas.RealOrbits
 import Odbas.Steepness
@@ -145,5 +146,9 @@ theorem lipschitz : PartialUnary.Lipschitz (fun a b => 0 ≤ b ∧ 10 ^ b.natAbs
     lift x to ℕ using x0; lift y to ℕ using y0
     rw [Int.natAbs_natCast, Int.natAbs_natCast]
     exact_mod_cast Jumps.exp_step (b := 10) (by decide) (by exact_mod_cast l)
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => 0 ≤ b ∧ 10 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
+  FarAway.discrete
 
 end unary.int.log10

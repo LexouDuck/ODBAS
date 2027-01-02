@@ -5,6 +5,7 @@ import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
 import Odbas.Bounds
+import Odbas.FarAway
 import Odbas.Jumps
 import Odbas.Orbits
 import Odbas.Twice
@@ -117,5 +118,12 @@ theorem lipschitz : ¬ Unary.Lipschitz Odbas.Nat.factorial :=
       | zero => rfl
       | succ n ih => show (n + 1) * Odbas.Nat.factorial n = _; rw [ih]; rfl
     rwa [e] at h)
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.Nat.factorial :=
+  FarAway.discrete_total
+
+private theorem usual : ∀ n, Odbas.Nat.factorial n = n.factorial
+  | 0 => rfl
+  | n + 1 => by rw [_root_.Nat.factorial_succ, ← usual n]; rfl
 
 end unary.nat.factorial

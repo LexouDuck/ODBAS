@@ -8,6 +8,7 @@ import Odbas.Bounds
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.RealAsymptotes
 import Odbas.RealOrbits
 import Odbas.Slopes
 import Odbas.Steepness
@@ -215,5 +216,9 @@ theorem uniformly_continuous :
 theorem lipschitz :
     ¬ PartialUnary.Lipschitz (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
   fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  FarAway.left_of 1 FarAway.far_top (Filter.mem_of_superset (Ioo_mem_nhdsLT (by norm_num : (-1 : ℝ) < 1)) fun _ h => h) FarAway.artanh_up
 
 end unary.real.artanh

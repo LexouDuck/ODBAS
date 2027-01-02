@@ -5,6 +5,7 @@ import Mathlib.Tactic.Ring
 import Odbas.Analysis
 import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.RealAsymptotes
 import Odbas.Slopes
 import Odbas.Steepness
 import Odbas.SumsProducts
@@ -94,5 +95,9 @@ theorem isometry : ¬ Unary.Isometry Real.tanh :=
 
 theorem lipschitz : Unary.Lipschitz Real.tanh :=
   Slopes.tanh
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.tanh :=
+  FarAway.bounded 0 1 fun a => by
+  rw [Real.dist_eq, sub_zero]; exact (Real.abs_tanh_lt_one a).le
 
 end unary.real.tanh

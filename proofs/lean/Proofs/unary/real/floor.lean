@@ -2,6 +2,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Bounds
+import Odbas.FarAway
 import Odbas.Functions
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -79,5 +80,9 @@ theorem concave : ¬ Unary.Concave (fun x : ℝ => (⌊x⌋ : ℝ)) :=
   fun h => by
   have h := h 0 1 (1 / 2) ⟨by norm_num, by norm_num⟩
   norm_num at h
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun x : ℝ => (⌊x⌋ : ℝ)) :=
+  FarAway.modest_total 0 1 fun a => by
+  rw [Real.dist_eq]; exact abs_le.mpr ⟨by linarith [Int.lt_floor_add_one a], by linarith [Int.floor_le a]⟩
 
 end unary.real.floor

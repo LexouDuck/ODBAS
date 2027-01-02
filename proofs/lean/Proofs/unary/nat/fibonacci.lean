@@ -4,6 +4,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
 import Odbas.Bounds
+import Odbas.FarAway
 import Odbas.Jumps
 import Odbas.NearMisses
 import Odbas.Orbits
@@ -115,5 +116,14 @@ theorem bounded : ¬ Unary.Bounded Nat.fib :=
 
 theorem lipschitz : ¬ Unary.Lipschitz Nat.fib :=
   Jumps.fibonacci
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Nat.fib :=
+  FarAway.discrete_total
+
+/-- Fibonacci numbers grow faster than any line. -/
+private theorem big (n : ℕ) : n * (2 * (n + 5) + 1) ≤ Nat.fib (2 * (n + 5) + 1) := by
+  rw [Nat.fib_two_mul_add_one]
+  have := Nat.le_fib_self (show 5 ≤ n + 5 by omega); have := Nat.le_fib_self (show 5 ≤ n + 5 + 1 by omega)
+  nlinarith
 
 end unary.nat.fibonacci

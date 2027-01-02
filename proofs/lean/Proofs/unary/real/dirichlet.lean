@@ -4,6 +4,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
 import Odbas.Dirichlet
+import Odbas.RealAsymptotes
 
 /-! (ℝ, 𝟏_ℚ) -/
 
@@ -115,5 +116,8 @@ theorem superadditive : ¬ Unary.Superadditive Odbas.dirichlet :=
 
 theorem bounded : Unary.Bounded Odbas.dirichlet :=
   ⟨0, 1, fun a => by unfold dirichlet; split_ifs <;> norm_num⟩
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.dirichlet :=
+  FarAway.bounded 0 1 fun a => by unfold dirichlet; split_ifs <;> simp
 
 end unary.real.dirichlet

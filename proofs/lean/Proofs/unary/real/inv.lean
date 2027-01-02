@@ -5,6 +5,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Bounds
 import Odbas.ComplexOrbits
 import Odbas.Domains
+import Odbas.FarAway
 import Odbas.NearMisses
 import Odbas.Slopes
 import Odbas.Steepness
@@ -165,5 +166,10 @@ theorem uniformly_continuous :
 
 theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℝ → ℝ → Prop) :=
   fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℝ → ℝ → Prop) :=
+  ⟨0, _, Set.mem_insert_of_mem _ rfl, _, Set.mem_insert _ _,
+    FarAway.tends_part (Filter.Eventually.mono (p := (0 < ·)) self_mem_nhdsWithin fun _ h => ne_of_gt h) tendsto_inv_nhdsGT_zero⟩
 
 end unary.real.inv

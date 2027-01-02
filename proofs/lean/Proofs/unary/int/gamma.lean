@@ -8,6 +8,7 @@ import Mathlib.Topology.Instances.Int
 import Odbas.Bounds
 import Odbas.ComplexOrbits
 import Odbas.Domains
+import Odbas.FarAway
 import Odbas.Jumps
 import Odbas.NearMisses
 import Odbas.Steepness
@@ -213,5 +214,9 @@ theorem lipschitz :
     rw [Int.dist_eq, Int.dist_eq, Nat.factorial_succ (n + 2)]; push_cast
     rw [show (n : ℝ) + 3 + 1 - (n + 2 + 1) = 1 by ring, abs_one, mul_one]
     refine lt_of_lt_of_le ?_ (le_abs_self _); nlinarith
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  FarAway.discrete
 
 end unary.int.gamma

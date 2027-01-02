@@ -4,9 +4,11 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.ComplexDeriv
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Odbas.ComplexAsymptotes
 import Odbas.ComplexOrbits
 import Odbas.ComplexSlopes
 import Odbas.Domains
+import Odbas.FarAway
 import Odbas.FixedPoints
 import Odbas.Steepness
 import Odbas.SumsProducts
@@ -162,5 +164,9 @@ theorem uniformly_continuous :
 theorem lipschitz :
     ¬ PartialUnary.Lipschitz (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
   fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  FarAway.pole (Real.pi / 2) FarAway.tan_near FarAway.tan_up
 
 end unary.complex.tan

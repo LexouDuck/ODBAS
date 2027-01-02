@@ -3,9 +3,11 @@ import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.ComplexAsymptotes
 import Odbas.ComplexOrbits
 import Odbas.ComplexRoots
 import Odbas.ComplexSlopes
+import Odbas.FarAway
 import Odbas.NumberPowers
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -76,5 +78,8 @@ theorem exponential : ¬ Unary.Exponential (fun a => a ^ 2 : ℂ → ℂ) :=
 
 theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => a ^ 2 : ℂ → ℂ) :=
   ComplexSlopes.square
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => a ^ 2 : ℂ → ℂ) :=
+  FarAway.continuous (continuous_pow 2)
 
 end unary.complex.square

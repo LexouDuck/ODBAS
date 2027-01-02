@@ -5,6 +5,7 @@ import Odbas.Analysis
 import Odbas.Bounds
 import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.RealAsymptotes
 import Odbas.Slopes
 import Odbas.Steepness
 import Odbas.SumsProducts
@@ -102,5 +103,8 @@ theorem isometry : ¬ Unary.Isometry Real.arsinh :=
 
 theorem lipschitz : Unary.Lipschitz Real.arsinh :=
   Slopes.arsinh
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.arsinh :=
+  FarAway.continuous Real.continuous_arsinh
 
 end unary.real.arsinh

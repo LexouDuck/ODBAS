@@ -5,6 +5,7 @@ import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
 import Odbas.Bounds
+import Odbas.FarAway
 import Odbas.Steepness
 
 /-! (ℤ, S) -/
@@ -59,5 +60,8 @@ theorem bounded : ¬ Unary.Bounded ((· + 1) : Int → Int) :=
 
 theorem isometry : Unary.Isometry ((· + 1) : Int → Int) :=
   Steepness.isometry fun a b => by simp [Int.dist_eq]
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic ((· + 1) : Int → Int) :=
+  FarAway.discrete_total
 
 end unary.int.succ

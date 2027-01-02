@@ -2,6 +2,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Bounds
+import Odbas.FarAway
 import Odbas.Functions
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -76,5 +77,10 @@ theorem bounded : ¬ Unary.Bounded (fun x : ℝ => (Odbas.Functions.nearest x : 
     have := Functions.nearest_cast (K := ℝ) (⌈n⌉₊ + 1 : ℕ)
     show _ = ((Functions.nearest _ : ℤ) : ℝ)
     push_cast at this ⊢; rw [this]; push_cast; rfl⟩
+
+theorem vertically_asymptotic :
+    ¬ Unary.VerticallyAsymptotic (fun x : ℝ => (Odbas.Functions.nearest x : ℝ)) :=
+  FarAway.modest_total 0 1 fun a => by
+  rw [Real.dist_eq]; exact abs_le.mpr (by have := Int.floor_le (a + 1 / 2); have := Int.lt_floor_add_one (a + 1 / 2); have := Int.le_ceil (a - 1 / 2); have := Int.ceil_lt_add_one (a - 1 / 2); unfold Functions.nearest; split_ifs <;> push_cast <;> constructor <;> linarith)
 
 end unary.real.round

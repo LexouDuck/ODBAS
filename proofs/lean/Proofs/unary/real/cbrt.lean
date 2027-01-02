@@ -3,6 +3,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Analysis
 import Odbas.Bounds
 import Odbas.NearMisses
+import Odbas.RealAsymptotes
 import Odbas.Reals
 import Odbas.Slopes
 import Odbas.Steepness
@@ -124,5 +125,8 @@ theorem lipschitz : ¬ Unary.Lipschitz Odbas.Reals.cbrt :=
 
 theorem uniformly_continuous : Unary.UniformlyContinuous Odbas.Reals.cbrt :=
   Slopes.cbrt_uniform
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.Reals.cbrt :=
+  FarAway.continuous Reals.cbrt_continuous
 
 end unary.real.cbrt

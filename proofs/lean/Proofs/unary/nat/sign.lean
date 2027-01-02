@@ -4,6 +4,7 @@ import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
+import Odbas.FarAway
 import Odbas.Jumps
 import Odbas.Twice
 
@@ -81,5 +82,8 @@ theorem lipschitz : Unary.Lipschitz (fun n : Nat => if 0 < n then 1 else 0) :=
         exact_mod_cast this
       rw [one_mul]; refine le_trans ?_ l
       rw [Nat.dist_eq]; split <;> split <;> norm_num
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun n : Nat => if 0 < n then 1 else 0) :=
+  FarAway.discrete_total
 
 end unary.nat.sign

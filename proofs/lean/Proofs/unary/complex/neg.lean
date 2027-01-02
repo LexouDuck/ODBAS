@@ -2,6 +2,8 @@ import Mathlib.Algebra.CharZero.Defs
 import Mathlib.Algebra.Module.NatInt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.ComplexAsymptotes
+import Odbas.FarAway
 import Odbas.Functions
 import Odbas.NearMisses
 import Odbas.Steepness
@@ -46,5 +48,8 @@ theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint ((- ·) : ℂ → ℂ
 
 theorem isometry : Unary.Isometry ((- ·) : ℂ → ℂ) :=
   Steepness.isometry fun a b => dist_neg_neg a b
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic ((- ·) : ℂ → ℂ) :=
+  FarAway.continuous continuous_neg
 
 end unary.complex.neg

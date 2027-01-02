@@ -8,6 +8,7 @@ import Odbas.Bounds
 import Odbas.Domains
 import Odbas.Hyperbolic
 import Odbas.NearMisses
+import Odbas.RealAsymptotes
 import Odbas.RealOrbits
 import Odbas.Slopes
 import Odbas.Steepness
@@ -231,5 +232,12 @@ theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => 1 ≤ a ∧ Real.arcos
 theorem uniformly_continuous :
     PartialUnary.UniformlyContinuous (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
   Slopes.arcosh_uniform
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  FarAway.modest 0 0 fun a x e => by
+  have x0 := Real.arcosh_nonneg e.1
+  have := Real.self_le_sinh_iff.mpr x0; have := (Real.sinh_lt_cosh (Real.arcosh a)).le; rw [Real.cosh_arcosh e.1] at this
+  rw [← e.2, Real.dist_eq, Real.dist_eq, sub_zero, sub_zero, abs_of_nonneg x0, abs_of_nonneg (by linarith [e.1])]; linarith
 
 end unary.real.arcosh

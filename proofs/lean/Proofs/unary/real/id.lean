@@ -1,6 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.FarAway
 
 /-! (ℝ, id) -/
 
@@ -26,5 +27,8 @@ theorem decreasing : ¬ Unary.Decreasing (id : ℝ → ℝ) :=
 
 theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing (id : ℝ → ℝ) :=
   fun h => absurd (h 0 1 (by norm_num)) (by norm_num)
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (id : ℝ → ℝ) :=
+  FarAway.continuous (by fun_prop)
 
 end unary.real.id

@@ -5,6 +5,7 @@ import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
 import Odbas.Bounds
+import Odbas.FarAway
 import Odbas.Jumps
 import Odbas.Twice
 
@@ -72,5 +73,8 @@ theorem lipschitz : Unary.Lipschitz (fun n : Int => (n.natAbs : Int)) :=
     rw [Int.dist_eq, Int.dist_eq, one_mul]
     have := abs_abs_sub_abs_le (a : ℝ) b
     simpa using this
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun n : Int => (n.natAbs : Int)) :=
+  FarAway.discrete_total
 
 end unary.int.abs

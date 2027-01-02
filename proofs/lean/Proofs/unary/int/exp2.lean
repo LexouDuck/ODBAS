@@ -4,6 +4,7 @@ import Mathlib.Tactic.Ring
 import Odbas.Bounds
 import Odbas.ExactRoots
 import Odbas.Exponentials
+import Odbas.FarAway
 import Odbas.Jumps
 import Odbas.Orbits
 import Odbas.Steepness
@@ -144,5 +145,9 @@ theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => 0 ≤ a ∧ 2 ^ a.natA
     rw [Int.dist_eq, Int.dist_eq]; push_cast
     rw [show (n : ℝ) + 1 - n = 1 by ring, abs_one, mul_one]
     refine lt_of_lt_of_le ?_ (le_abs_self _); rw [pow_succ]; linarith
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  FarAway.discrete
 
 end unary.int.exp2

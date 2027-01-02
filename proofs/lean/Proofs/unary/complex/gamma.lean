@@ -1,8 +1,10 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.ComplexAsymptotes
 import Odbas.ComplexOrbits
 import Odbas.ComplexSlopes
 import Odbas.Domains
+import Odbas.FarAway
 import Odbas.FixedPoints
 import Odbas.Gamma
 import Odbas.Steepness
@@ -192,5 +194,9 @@ theorem uniformly_continuous :
 theorem lipschitz :
     ¬ PartialUnary.Lipschitz (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
   fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
+  FarAway.pole 0 FarAway.cgamma_near FarAway.cgamma_up
 
 end unary.complex.gamma

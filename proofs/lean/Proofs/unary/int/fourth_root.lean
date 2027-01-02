@@ -3,6 +3,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Bounds
 import Odbas.ExactRoots
+import Odbas.FarAway
 import Odbas.Jumps
 import Odbas.RealOrbits
 import Odbas.Steepness
@@ -139,5 +140,9 @@ theorem lipschitz : PartialUnary.Lipschitz (fun a b => 0 ≤ b ∧ b ^ 4 = a : �
     obtain ⟨x0, rfl⟩ := h; obtain ⟨y0, rfl⟩ := k
     lift x to ℕ using x0; lift y to ℕ using y0
     exact_mod_cast Jumps.power_step (k := 4) (by decide) (by exact_mod_cast l)
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => 0 ≤ b ∧ b ^ 4 = a : ℤ → ℤ → Prop) :=
+  FarAway.discrete
 
 end unary.int.fourth_root

@@ -5,8 +5,10 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Analysis
+import Odbas.ComplexAsymptotes
 import Odbas.ComplexOrbits
 import Odbas.ComplexSlopes
+import Odbas.FarAway
 import Odbas.FixedPoints
 import Odbas.Twice
 import Odbas.UnaryPart
@@ -113,5 +115,8 @@ theorem exponential : ¬ Unary.Exponential Complex.cosh :=
 
 theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Complex.cosh :=
   ComplexSlopes.cosh
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Complex.cosh :=
+  FarAway.continuous Complex.continuous_cosh
 
 end unary.complex.cosh

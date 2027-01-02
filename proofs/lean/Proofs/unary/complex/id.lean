@@ -1,5 +1,7 @@
 import Mathlib.Basic.Complex.Basic
 import Odbas
+import Odbas.ComplexAsymptotes
+import Odbas.FarAway
 
 /-! (ℂ, id) -/
 
@@ -19,5 +21,8 @@ theorem identity : Unary.Identity (id : ℂ → ℂ) := fun _ => rfl
 theorem constant : ¬ Unary.Constant (id : ℂ → ℂ) := fun h => two (h _ _)
 
 theorem unipotent : ¬ Unary.Unipotent (id : ℂ → ℂ) := fun h => two (h _ _)
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (id : ℂ → ℂ) :=
+  FarAway.continuous continuous_id
 
 end unary.complex.id

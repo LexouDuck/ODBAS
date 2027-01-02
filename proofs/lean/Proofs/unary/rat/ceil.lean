@@ -1,6 +1,7 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Bounds
+import Odbas.FarAway
 import Odbas.Functions
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -72,5 +73,9 @@ theorem concave : ¬ Unary.Concave (fun x : ℚ => (⌈x⌉ : ℚ)) :=
   fun h => by
   have h := h (1 / 2) (3 / 2) (1 / 2) ⟨by norm_num, by norm_num⟩
   norm_num at h
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun x : ℚ => (⌈x⌉ : ℚ)) :=
+  FarAway.modest_total 0 1 fun a => by
+  rw [Rat.dist_eq]; exact_mod_cast abs_le.mpr ⟨by linarith [Int.le_ceil a], by linarith [Int.ceil_lt_add_one a]⟩
 
 end unary.rat.ceil

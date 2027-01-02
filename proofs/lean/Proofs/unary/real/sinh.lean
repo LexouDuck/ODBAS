@@ -5,6 +5,7 @@ import Odbas.Analysis
 import Odbas.Bounds
 import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.RealAsymptotes
 import Odbas.Slopes
 import Odbas.Steepness
 import Odbas.SumsProducts
@@ -94,5 +95,8 @@ theorem isometry : ¬ Unary.Isometry Real.sinh :=
 
 theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Real.sinh :=
   Slopes.sinh
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.sinh :=
+  FarAway.continuous Real.continuous_sinh
 
 end unary.real.sinh

@@ -1,6 +1,8 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.ComplexAsymptotes
 import Odbas.ComplexSlopes
+import Odbas.FarAway
 import Odbas.Functions
 import Odbas.Twice
 
@@ -50,5 +52,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun z : ℂ => (z
 
 theorem lipschitz : Unary.Lipschitz (fun z : ℂ => (z.re : ℂ)) :=
   ComplexSlopes.re
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun z : ℂ => (z.re : ℂ)) :=
+  FarAway.continuous (Complex.continuous_ofReal.comp Complex.continuous_re)
 
 end unary.complex.re

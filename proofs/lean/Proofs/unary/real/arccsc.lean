@@ -8,6 +8,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Domains
+import Odbas.RealAsymptotes
 import Odbas.RealOrbits
 import Odbas.Slopes
 import Odbas.Steepness
@@ -228,5 +229,10 @@ theorem lipschitz :
 theorem uniformly_continuous :
     PartialUnary.UniformlyContinuous (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
   Slopes.arccsc_uniform
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
+  FarAway.bounded_real_v (Real.pi / 2) fun a x e => by
+  rw [← e.2]; exact abs_le.mpr ⟨Real.neg_pi_div_two_le_arcsin _, Real.arcsin_le_pi_div_two _⟩
 
 end unary.real.arccsc

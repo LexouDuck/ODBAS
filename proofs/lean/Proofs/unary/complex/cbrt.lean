@@ -1,8 +1,10 @@
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.ComplexAsymptotes
 import Odbas.ComplexOrbits
 import Odbas.ComplexRoots
+import Odbas.FarAway
 import Odbas.SumsProducts
 import Odbas.Twice
 
@@ -123,5 +125,8 @@ theorem eventually_periodic : ¬ Unary.EventuallyPeriodic (fun a => a ^ (1 / 3 :
 
 theorem exponential : ¬ Unary.Exponential (fun a => a ^ (1 / 3 : ℂ) : ℂ → ℂ) :=
   SumsProducts.not_exponential zero 1 (one.trans_ne one_ne_zero)
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => a ^ (1 / 3 : ℂ) : ℂ → ℂ) :=
+  FarAway.locally_bounded_total (FarAway.croot_bounded (k := 3) (by norm_num))
 
 end unary.complex.cbrt

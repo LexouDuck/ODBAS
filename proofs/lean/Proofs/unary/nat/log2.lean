@@ -4,6 +4,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Bounds
 import Odbas.ExactRoots
 import Odbas.Exponentials
+import Odbas.FarAway
 import Odbas.Jumps
 import Odbas.RealOrbits
 import Odbas.Steepness
@@ -117,5 +118,9 @@ theorem isometry : ¬ PartialUnary.Isometry (fun a b => 2 ^ b = a : ℕ → ℕ 
 
 theorem lipschitz : PartialUnary.Lipschitz (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
   Jumps.contracting fun a b x y h k l => by subst h k; exact Jumps.exp_step (by decide) l
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => 2 ^ b = a : ℕ → ℕ → Prop) :=
+  FarAway.discrete
 
 end unary.nat.log2

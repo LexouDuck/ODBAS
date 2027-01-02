@@ -4,6 +4,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Bounds
 import Odbas.Domains
 import Odbas.ExactRoots
+import Odbas.FarAway
 import Odbas.Jumps
 import Odbas.NearMisses
 import Odbas.Orbits
@@ -178,5 +179,9 @@ theorem isometry :
 theorem lipschitz :
     ¬ PartialUnary.Lipschitz (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
   Jumps.nth_prime
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  FarAway.discrete
 
 end unary.nat.nth_prime

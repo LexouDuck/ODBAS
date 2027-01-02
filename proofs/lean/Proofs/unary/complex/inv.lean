@@ -3,9 +3,11 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.ComplexAsymptotes
 import Odbas.ComplexOrbits
 import Odbas.ComplexSlopes
 import Odbas.Domains
+import Odbas.FarAway
 import Odbas.NearMisses
 import Odbas.Steepness
 import Odbas.SumsProducts
@@ -129,5 +131,9 @@ theorem uniformly_continuous :
 
 theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℂ → ℂ → Prop) :=
   fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℂ → ℂ → Prop) :=
+  FarAway.pole 0 FarAway.not_zero FarAway.inv_up
 
 end unary.complex.inv

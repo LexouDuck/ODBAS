@@ -2,6 +2,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.FarAway
 
 /-! (ℝ, +…) -/
 
@@ -27,5 +28,8 @@ theorem well_defined : Unary.WellDefined (id : ℝ → ℝ) := fun _ _ => congrA
 theorem increasing : Unary.Increasing (id : ℝ → ℝ) := fun _ _ h => h
 
 theorem strictly_increasing : Unary.StrictlyIncreasing (id : ℝ → ℝ) := fun _ _ h => h
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (id : ℝ → ℝ) :=
+  FarAway.continuous (by fun_prop)
 
 end unary.real.pos

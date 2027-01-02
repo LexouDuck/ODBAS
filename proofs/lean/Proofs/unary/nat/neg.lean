@@ -2,6 +2,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Nat
 import Odbas.Analysis
+import Odbas.FarAway
 import Odbas.Orbits
 import Odbas.Steepness
 
@@ -110,5 +111,9 @@ theorem isometry : PartialUnary.Isometry (fun a b => a + b = 0 : ℕ → ℕ →
 theorem lipschitz : PartialUnary.Lipschitz (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
   (isometry : PartialUnary.Isometry _) |> fun h => Steepness.lipschitz_of 1 zero_le_one fun a b x y p q => by
     rw [one_mul, dist_edist, dist_edist, h a b x y p q]
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  FarAway.discrete
 
 end unary.nat.neg

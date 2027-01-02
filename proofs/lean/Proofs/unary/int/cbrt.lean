@@ -3,6 +3,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Bounds
 import Odbas.ExactRoots
+import Odbas.FarAway
 import Odbas.Jumps
 import Odbas.RealOrbits
 import Odbas.Steepness
@@ -141,5 +142,9 @@ theorem lipschitz : PartialUnary.Lipschitz (fun a b => b ^ 3 = a : ℤ → ℤ �
         have b : y = 0 := by nlinarith [sq_nonneg (x + y), sq_nonneg x, sq_nonneg y]
         omega
       nlinarith [mul_nonneg (sub_nonneg.mpr l.le) (sub_nonneg.mpr q)]
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => b ^ 3 = a : ℤ → ℤ → Prop) :=
+  FarAway.discrete
 
 end unary.int.cbrt

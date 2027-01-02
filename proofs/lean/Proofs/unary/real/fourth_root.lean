@@ -9,6 +9,7 @@ import Mathlib.Tactic.Ring
 import Odbas.Bounds
 import Odbas.Domains
 import Odbas.NearMisses
+import Odbas.RealAsymptotes
 import Odbas.RealOrbits
 import Odbas.Slopes
 import Odbas.Steepness
@@ -221,5 +222,9 @@ theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => 0 ≤ a ∧ √(√a) 
 theorem uniformly_continuous :
     PartialUnary.UniformlyContinuous (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
   Slopes.root_uniform four_ne_zero fun _ _ => Slopes.fourth_root_power
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  FarAway.continuous_part fun _ => (Real.continuous_sqrt.comp Real.continuous_sqrt).continuousAt
 
 end unary.real.fourth_root

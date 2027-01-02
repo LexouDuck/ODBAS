@@ -4,6 +4,7 @@ import Mathlib.Tactic.Positivity
 import Odbas.Analysis
 import Odbas.ErrorFunction
 import Odbas.FixedPoints
+import Odbas.RealAsymptotes
 import Odbas.Reals
 import Odbas.Slopes
 import Odbas.Steepness
@@ -125,5 +126,8 @@ theorem lipschitz : Unary.Lipschitz Odbas.Reals.erf :=
 
 theorem analytic : Unary.Analytic Odbas.Reals.erf :=
   fun x => ErrorFunction.analyticAt x
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.Reals.erf :=
+  FarAway.continuous (continuous_iff_continuousAt.mpr fun x => (Reals.erf_hasDerivAt x).continuousAt)
 
 end unary.real.erf

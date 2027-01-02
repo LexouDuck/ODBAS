@@ -6,6 +6,7 @@ import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.Gamma
+import Odbas.RealAsymptotes
 import Odbas.Slopes
 import Odbas.Steepness
 import Odbas.SumsProducts
@@ -236,5 +237,9 @@ theorem uniformly_continuous :
 theorem lipschitz :
     ¬ PartialUnary.Lipschitz (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
   fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => Real.Gamma a ≠ 0 ∧ Real.Gamma a = b : ℝ → ℝ → Prop) :=
+  FarAway.right_of 0 FarAway.far_top (FarAway.after.mono fun _ h => (Real.Gamma_pos_of_pos h).ne') Slopes.gamma_up
 
 end unary.real.gamma

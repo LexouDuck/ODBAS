@@ -1,5 +1,7 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.ComplexAsymptotes
+import Odbas.FarAway
 import Odbas.Functions
 import Odbas.Steepness
 import Odbas.Twice
@@ -45,5 +47,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (star : ℂ → �
 
 theorem isometry : Unary.Isometry (star : ℂ → ℂ) :=
   Steepness.isometry fun a b => Complex.dist_conj_conj a b
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (star : ℂ → ℂ) :=
+  FarAway.continuous continuous_star
 
 end unary.complex.conj

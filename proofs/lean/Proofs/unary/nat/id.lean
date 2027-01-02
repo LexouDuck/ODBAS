@@ -2,6 +2,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas
 import Odbas.Bounds
+import Odbas.FarAway
 
 /-! (ℕ, id) -/
 
@@ -30,5 +31,8 @@ theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing (id : Nat → Nat) :=
 
 theorem bounded : ¬ Unary.Bounded (id : Nat → Nat) :=
   Bounds.of_extensive fun a => Nat.le_refl a
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (id : Nat → Nat) :=
+  FarAway.discrete_total
 
 end unary.nat.id

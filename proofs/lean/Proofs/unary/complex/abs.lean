@@ -1,6 +1,8 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.ComplexAsymptotes
 import Odbas.ComplexSlopes
+import Odbas.FarAway
 import Odbas.Functions
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -59,5 +61,8 @@ theorem exponential : ¬ Unary.Exponential (fun z : ℂ => (‖z‖ : ℂ)) :=
 
 theorem lipschitz : Unary.Lipschitz (fun z : ℂ => (‖z‖ : ℂ)) :=
   ComplexSlopes.abs
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun z : ℂ => (‖z‖ : ℂ)) :=
+  FarAway.continuous (Complex.continuous_ofReal.comp continuous_norm)
 
 end unary.complex.abs

@@ -3,8 +3,10 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.ComplexAsymptotes
 import Odbas.ComplexOrbits
 import Odbas.ComplexSlopes
+import Odbas.FarAway
 import Odbas.FixedPoints
 import Odbas.Functions
 import Odbas.NearMisses
@@ -104,5 +106,8 @@ theorem exponential : Unary.Exponential Complex.exp :=
 
 theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Complex.exp :=
   ComplexSlopes.exp
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Complex.exp :=
+  FarAway.continuous Complex.continuous_exp
 
 end unary.complex.exp

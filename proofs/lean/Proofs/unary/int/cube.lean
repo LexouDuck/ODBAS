@@ -4,6 +4,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Int
 import Odbas.Analysis
 import Odbas.Bounds
+import Odbas.FarAway
 import Odbas.Jumps
 import Odbas.NumberPowers
 import Odbas.Steepness
@@ -101,5 +102,8 @@ theorem lipschitz : ¬ Unary.Lipschitz (fun a => a ^ 3 : ℤ → ℤ) :=
     rw [Int.dist_eq, Int.dist_eq]; push_cast
     norm_num
     rw [e]; nlinarith
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => a ^ 3 : ℤ → ℤ) :=
+  FarAway.discrete_total
 
 end unary.int.cube

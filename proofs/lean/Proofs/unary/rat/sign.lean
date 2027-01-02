@@ -1,5 +1,6 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.FarAway
 import Odbas.Functions
 import Odbas.Pieces
 import Odbas.SumsProducts
@@ -102,5 +103,9 @@ theorem exponential :
 
 theorem bounded : Unary.Bounded (fun x : ℚ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
   ⟨-1, 1, fun a => by show -1 ≤ (if 0 < a then (1 : ℚ) else if a < 0 then -1 else 0) ∧ (if 0 < a then (1 : ℚ) else if a < 0 then -1 else 0) ≤ 1; split_ifs <;> norm_num⟩
+
+theorem vertically_asymptotic :
+    ¬ Unary.VerticallyAsymptotic (fun x : ℚ => if 0 < x then 1 else if x < 0 then -1 else 0) :=
+  FarAway.bounded 0 1 fun a => by split_ifs <;> simp
 
 end unary.rat.sign

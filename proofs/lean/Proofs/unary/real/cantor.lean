@@ -5,6 +5,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Odbas.Analysis
 import Odbas.Cantor
+import Odbas.RealAsymptotes
 import Odbas.RealOrbits
 import Odbas.Slopes
 import Odbas.SumsProducts
@@ -124,5 +125,8 @@ theorem lipschitz : ¬ Unary.Lipschitz Odbas.cantor :=
 
 theorem uniformly_continuous : Unary.UniformlyContinuous Odbas.cantor :=
   Slopes.cantor_uniform
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.cantor :=
+  FarAway.continuous Cantor.continuous
 
 end unary.real.cantor

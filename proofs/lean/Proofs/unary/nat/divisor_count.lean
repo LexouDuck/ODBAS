@@ -5,6 +5,7 @@ import Mathlib.Tactic.Positivity
 import Odbas.Bounds
 import Odbas.Domains
 import Odbas.ExactRoots
+import Odbas.FarAway
 import Odbas.Jumps
 import Odbas.NearMisses
 import Odbas.Orbits
@@ -158,5 +159,11 @@ theorem isometry : ¬ PartialUnary.Isometry (fun a b => a ≠ 0 ∧ a.divisors.c
 
 theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
   Jumps.divisor_count
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
+  FarAway.discrete
+
+private theorem primes (n : ℕ) : ∃ p, 2 * n + 2 ≤ p ∧ p.Prime := Nat.exists_infinite_primes _
 
 end unary.nat.divisor_count

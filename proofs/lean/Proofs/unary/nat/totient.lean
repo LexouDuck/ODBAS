@@ -5,6 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
 import Odbas.Bounds
+import Odbas.FarAway
 import Odbas.Jumps
 import Odbas.Orbits
 import Odbas.Twice
@@ -98,5 +99,10 @@ theorem bounded : ¬ Unary.Bounded Nat.totient :=
 
 theorem lipschitz : ¬ Unary.Lipschitz Nat.totient :=
   Jumps.totient
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Nat.totient :=
+  FarAway.discrete_total
+
+private theorem primes (n : ℕ) : ∃ p, 2 * n + 2 ≤ p ∧ p.Prime := Nat.exists_infinite_primes _
 
 end unary.nat.totient

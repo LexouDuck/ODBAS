@@ -3,6 +3,7 @@ import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas
+import Odbas.FarAway
 
 /-! (ℚ, +…) -/
 
@@ -28,5 +29,8 @@ theorem well_defined : Unary.WellDefined (id : ℚ → ℚ) := fun _ _ => congrA
 theorem increasing : Unary.Increasing (id : ℚ → ℚ) := fun _ _ h => h
 
 theorem strictly_increasing : Unary.StrictlyIncreasing (id : ℚ → ℚ) := fun _ _ h => h
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (id : ℚ → ℚ) :=
+  FarAway.continuous (by fun_prop)
 
 end unary.rat.pos

@@ -2,6 +2,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Bounds
+import Odbas.FarAway
 import Odbas.Functions
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -80,5 +81,12 @@ theorem bounded : ¬ Unary.Bounded (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : �
   Bounds.not_bounded fun n => ⟨((⌈n⌉₊ + 1 : ℕ) : ℝ), by
     have l : n < ((⌈n⌉₊ + 1 : ℕ) : ℝ) := (Nat.le_ceil n).trans_lt (by push_cast; linarith)
     exact l.trans_eq (by simp)⟩
+
+theorem vertically_asymptotic :
+    ¬ Unary.VerticallyAsymptotic (fun x : ℝ => if 0 ≤ x then (⌊x⌋ : ℝ) else (⌈x⌉ : ℝ)) :=
+  FarAway.modest_total 0 1 fun a => by
+  split_ifs
+  · rw [Real.dist_eq]; exact abs_le.mpr ⟨by linarith [Int.lt_floor_add_one a], by linarith [Int.floor_le a]⟩
+  · rw [Real.dist_eq]; exact abs_le.mpr ⟨by linarith [Int.le_ceil a], by linarith [Int.ceil_lt_add_one a]⟩
 
 end unary.real.trunc

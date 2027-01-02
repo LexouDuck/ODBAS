@@ -4,6 +4,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Bounds
 import Odbas.ExactRoots
+import Odbas.FarAway
+import Odbas.RationalAsymptotes
 import Odbas.RationalSlopes
 import Odbas.RealOrbits
 import Odbas.Reals
@@ -159,5 +161,9 @@ theorem smooth : ¬ PartialUnary.Smooth (fun a b => b ^ 3 = a : ℚ → ℚ → 
 
 theorem analytic : ¬ PartialUnary.Analytic (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
   fun ⟨g, e, h⟩ => differentiable ⟨g, e, h.differentiableOn⟩
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => b ^ 3 = a : ℚ → ℚ → Prop) :=
+  FarAway.modest 0 1 fun a x e => FarAway.root_small (k := 3) (by norm_num) e
 
 end unary.rat.cbrt

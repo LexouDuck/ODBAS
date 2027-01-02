@@ -5,6 +5,7 @@ import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
 import Odbas.Bounds
+import Odbas.FarAway
 
 /-! (ℕ, |…|) -/
 
@@ -39,5 +40,8 @@ theorem continuous : Unary.Continuous (fun n : Nat => (n : Int).natAbs) :=
 
 theorem bounded : ¬ Unary.Bounded (fun n : Nat => (n : Int).natAbs) :=
   Bounds.of_surjective surjective
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun n : Nat => (n : Int).natAbs) :=
+  FarAway.discrete_total
 
 end unary.nat.abs

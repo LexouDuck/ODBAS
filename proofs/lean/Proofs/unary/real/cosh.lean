@@ -6,6 +6,7 @@ import Mathlib.Tactic.Ring
 import Odbas.Analysis
 import Odbas.ComplexOrbits
 import Odbas.Hyperbolic
+import Odbas.RealAsymptotes
 import Odbas.Slopes
 
 /-! (ℝ, cosh) -/
@@ -109,5 +110,8 @@ theorem superadditive : ¬ Unary.Superadditive Real.cosh :=
 
 theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Real.cosh :=
   Slopes.cosh
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.cosh :=
+  FarAway.continuous Real.continuous_cosh
 
 end unary.real.cosh

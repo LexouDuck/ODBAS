@@ -5,6 +5,7 @@ import Odbas.Analysis
 import Odbas.Bounds
 import Odbas.Climbing
 import Odbas.Exponentials
+import Odbas.FarAway
 import Odbas.Jumps
 import Odbas.Steepness
 
@@ -86,5 +87,8 @@ theorem isometry : ¬ Unary.Isometry (fun a => 2 ^ a : ℕ → ℕ) :=
 
 theorem lipschitz : ¬ Unary.Lipschitz (fun a => 2 ^ a : ℕ → ℕ) :=
   Jumps.exp2
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => 2 ^ a : ℕ → ℕ) :=
+  FarAway.discrete_total
 
 end unary.nat.exp2

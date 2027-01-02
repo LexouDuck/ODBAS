@@ -4,6 +4,7 @@ import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
+import Odbas.FarAway
 import Odbas.Jumps
 import Odbas.Twice
 
@@ -62,5 +63,8 @@ theorem lipschitz : Unary.Lipschitz Int.sign :=
       refine le_trans ?_ (mul_le_mul_of_nonneg_left l zero_le_two)
       rw [Int.dist_eq]
       rcases Int.sign_trichotomy a with h | h | h <;> rcases Int.sign_trichotomy b with k | k | k <;> rw [h, k] <;> norm_num
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Int.sign :=
+  FarAway.discrete_total
 
 end unary.int.sign

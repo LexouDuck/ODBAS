@@ -8,6 +8,7 @@ import Mathlib.Tactic.Ring
 import Odbas.Bounds
 import Odbas.Domains
 import Odbas.FixedPoints
+import Odbas.RealAsymptotes
 import Odbas.RealOrbits
 import Odbas.Slopes
 import Odbas.Steepness
@@ -195,5 +196,9 @@ theorem uniformly_continuous :
 theorem lipschitz :
     ¬ PartialUnary.Lipschitz (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
   fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  FarAway.left_of (Real.pi / 2) FarAway.far_top FarAway.cos_low Real.tendsto_tan_pi_div_two
 
 end unary.real.tan

@@ -2,8 +2,10 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.ComplexAsymptotes
 import Odbas.ComplexOrbits
 import Odbas.ComplexSlopes
+import Odbas.FarAway
 import Odbas.FixedPoints
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -70,5 +72,8 @@ theorem exponential : ¬ Unary.Exponential Complex.sin :=
 
 theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Complex.sin :=
   ComplexSlopes.sin
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Complex.sin :=
+  FarAway.continuous Complex.continuous_sin
 
 end unary.complex.sin

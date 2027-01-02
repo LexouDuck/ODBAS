@@ -3,6 +3,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Analysis
 import Odbas.Bounds
 import Odbas.Collatz
+import Odbas.FarAway
 import Odbas.Jumps
 import Odbas.NearMisses
 
@@ -86,5 +87,8 @@ theorem bounded : ¬ Unary.Bounded Odbas.collatz :=
 
 theorem lipschitz : ¬ Unary.Lipschitz Odbas.collatz :=
   Jumps.collatz
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.collatz :=
+  FarAway.discrete_total
 
 end unary.nat.collatz

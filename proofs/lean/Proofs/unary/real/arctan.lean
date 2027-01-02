@@ -6,6 +6,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Odbas.Analysis
 import Odbas.FixedPoints
+import Odbas.RealAsymptotes
 import Odbas.Slopes
 import Odbas.Steepness
 import Odbas.SumsProducts
@@ -94,5 +95,8 @@ theorem isometry : ¬ Unary.Isometry Real.arctan :=
 
 theorem lipschitz : Unary.Lipschitz Real.arctan :=
   Slopes.arctan
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.arctan :=
+  FarAway.continuous Real.continuous_arctan
 
 end unary.real.arctan

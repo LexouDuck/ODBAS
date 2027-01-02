@@ -1,8 +1,10 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.ComplexAsymptotes
 import Odbas.ComplexLogarithms
 import Odbas.ComplexOrbits
 import Odbas.ComplexSlopes
+import Odbas.FarAway
 import Odbas.FixedPoints
 import Odbas.NearMisses
 import Odbas.Steepness
@@ -146,5 +148,9 @@ theorem uniformly_continuous :
 theorem lipschitz :
     ¬ PartialUnary.Lipschitz (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
   fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  FarAway.pole 0 FarAway.not_zero (FarAway.log_up (q := 2) (by norm_num) (by norm_num))
 
 end unary.complex.log2

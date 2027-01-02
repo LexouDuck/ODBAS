@@ -5,6 +5,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas
 import Odbas.Analysis
+import Odbas.FarAway
 import Odbas.Steepness
 
 /-! (ℝ, −…) -/
@@ -53,5 +54,8 @@ theorem concave : Unary.Concave ((- ·) : ℝ → ℝ) :=
 
 theorem isometry : Unary.Isometry ((- ·) : ℝ → ℝ) :=
   Steepness.isometry fun a b => dist_neg_neg a b
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic ((- ·) : ℝ → ℝ) :=
+  FarAway.continuous (by fun_prop)
 
 end unary.real.neg

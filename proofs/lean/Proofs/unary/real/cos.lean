@@ -8,6 +8,7 @@ import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Analysis
 import Odbas.ComplexOrbits
 import Odbas.FixedPoints
+import Odbas.RealAsymptotes
 import Odbas.Slopes
 import Odbas.Twice
 
@@ -111,5 +112,8 @@ theorem bounded : Unary.Bounded Real.cos :=
 
 theorem lipschitz : Unary.Lipschitz Real.cos :=
   Slopes.cos
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.cos :=
+  FarAway.continuous Real.continuous_cos
 
 end unary.real.cos

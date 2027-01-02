@@ -2,6 +2,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Odbas.Analysis
+import Odbas.RealAsymptotes
 import Odbas.Slopes
 import Odbas.SumsProducts
 import Odbas.Twice
@@ -115,5 +116,8 @@ theorem lipschitz : ¬ Unary.Lipschitz Odbas.weierstrass :=
 
 theorem uniformly_continuous : Unary.UniformlyContinuous Odbas.weierstrass :=
   Slopes.weierstrass_uniform
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.weierstrass :=
+  FarAway.continuous Weierstrass.continuous
 
 end unary.real.weierstrass

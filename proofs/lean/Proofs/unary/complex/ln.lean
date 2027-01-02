@@ -2,11 +2,13 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Odbas.ComplexAsymptotes
 import Odbas.ComplexLogarithms
 import Odbas.ComplexOrbits
 import Odbas.ComplexRoots
 import Odbas.ComplexSlopes
 import Odbas.Domains
+import Odbas.FarAway
 import Odbas.FixedPoints
 import Odbas.NearMisses
 import Odbas.Steepness
@@ -164,5 +166,9 @@ theorem uniformly_continuous :
 
 theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) :=
   fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) :=
+  FarAway.pole 0 FarAway.not_zero FarAway.ln_up
 
 end unary.complex.ln

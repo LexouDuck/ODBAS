@@ -1,3 +1,5 @@
+import Odbas.ComplexAsymptotes
+import Odbas.FarAway
 import Odbas.Functions
 
 /-! (ℂ, +…) -/
@@ -18,5 +20,8 @@ theorem unipotent : ¬ Odbas.Unary.Unipotent (id : ℂ → ℂ) := fun h => by
   have := congrArg Complex.re (h 0 1); norm_num at this
 
 theorem well_defined : Odbas.Unary.WellDefined (id : ℂ → ℂ) := fun _ _ h => by rw [h]
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (id : ℂ → ℂ) :=
+  FarAway.continuous continuous_id
 
 end unary.complex.pos

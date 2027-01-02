@@ -5,6 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
 import Odbas.Bounds
+import Odbas.FarAway
 import Odbas.NumberPowers
 import Odbas.Reals
 import Odbas.Slopes
@@ -99,5 +100,8 @@ theorem isometry : ¬ Unary.Isometry (fun a => a ^ 3 : ℝ → ℝ) :=
 
 theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => a ^ 3 : ℝ → ℝ) :=
   Slopes.cube
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => a ^ 3 : ℝ → ℝ) :=
+  FarAway.continuous (by fun_prop)
 
 end unary.real.cube

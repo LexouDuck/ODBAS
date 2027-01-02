@@ -2,6 +2,7 @@ import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.NormNum
 import Odbas
+import Odbas.FarAway
 
 /-! (ℚ, id) -/
 
@@ -27,5 +28,8 @@ theorem decreasing : ¬ Unary.Decreasing (id : ℚ → ℚ) :=
 
 theorem strictly_decreasing : ¬ Unary.StrictlyDecreasing (id : ℚ → ℚ) :=
   fun h => absurd (h 0 1 (by norm_num)) (by norm_num)
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (id : ℚ → ℚ) :=
+  FarAway.continuous (by fun_prop)
 
 end unary.rat.id

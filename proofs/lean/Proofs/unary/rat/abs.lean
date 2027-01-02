@@ -1,5 +1,6 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.FarAway
 import Odbas.Functions
 import Odbas.Pieces
 import Odbas.RationalSlopes
@@ -84,5 +85,8 @@ theorem extensive : Unary.Extensive (fun x : ℚ => |x|) :=
 
 theorem lipschitz : Unary.Lipschitz (fun x : ℚ => |x|) :=
   RationalSlopes.abs
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun x : ℚ => |x|) :=
+  FarAway.continuous (by fun_prop)
 
 end unary.rat.abs

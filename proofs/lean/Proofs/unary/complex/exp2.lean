@@ -2,9 +2,11 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.ComplexAsymptotes
 import Odbas.ComplexLogarithms
 import Odbas.ComplexOrbits
 import Odbas.ComplexSlopes
+import Odbas.FarAway
 import Odbas.FixedPoints
 import Odbas.NearMisses
 import Odbas.Twice
@@ -103,5 +105,8 @@ theorem exponential : Unary.Exponential (fun a => 2 ^ a : ℂ → ℂ) :=
 
 theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => 2 ^ a : ℂ → ℂ) :=
   ComplexSlopes.exp2
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => 2 ^ a : ℂ → ℂ) :=
+  FarAway.continuous (continuous_const_cpow 2)
 
 end unary.complex.exp2

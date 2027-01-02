@@ -1,6 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Odbas.FarAway
 import Odbas.Functions
 import Odbas.Pieces
 import Odbas.Slopes
@@ -86,5 +87,8 @@ theorem extensive : Unary.Extensive (fun x : ℝ => |x|) :=
 theorem lipschitz : Unary.Lipschitz (fun x : ℝ => |x|) :=
   Steepness.lipschitz 1 zero_le_one fun a b => by
     rw [Real.dist_eq, Real.dist_eq, one_mul]; exact abs_abs_sub_abs_le _ _
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun x : ℝ => |x|) :=
+  FarAway.continuous (by fun_prop)
 
 end unary.real.abs

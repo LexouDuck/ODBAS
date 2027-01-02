@@ -7,6 +7,7 @@ import Mathlib.Tactic.Ring
 import Odbas.Analysis
 import Odbas.Climbing
 import Odbas.Exponentials
+import Odbas.RealAsymptotes
 import Odbas.RealExponentials
 import Odbas.Slopes
 import Odbas.Steepness
@@ -112,5 +113,8 @@ theorem isometry : ¬ Unary.Isometry (fun a => 2 ^ a : ℝ → ℝ) :=
 
 theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => 2 ^ a : ℝ → ℝ) :=
   Slopes.exp2
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => 2 ^ a : ℝ → ℝ) :=
+  FarAway.continuous (Real.continuous_const_rpow (by norm_num))
 
 end unary.real.exp2

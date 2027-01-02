@@ -2,8 +2,10 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.ComplexAsymptotes
 import Odbas.ComplexOrbits
 import Odbas.ComplexSlopes
+import Odbas.FarAway
 import Odbas.FixedPoints
 import Odbas.Twice
 import Odbas.UnaryPart
@@ -71,5 +73,8 @@ theorem exponential : ¬ Unary.Exponential Complex.cos :=
 
 theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Complex.cos :=
   ComplexSlopes.cos
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Complex.cos :=
+  FarAway.continuous Complex.continuous_cos
 
 end unary.complex.cos

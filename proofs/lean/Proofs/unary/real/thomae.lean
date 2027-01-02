@@ -4,6 +4,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
 import Odbas.Orbits
+import Odbas.RealAsymptotes
 import Odbas.Thomae
 import Odbas.Twice
 
@@ -130,5 +131,8 @@ theorem bounded : Unary.Bounded Odbas.thomae :=
     rw [Thomae.rat]
     have : (1 : ℝ) ≤ q.den := by exact_mod_cast q.den_pos
     exact ⟨by positivity, by rw [div_le_one (by linarith)]; exact this⟩⟩
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.thomae :=
+  FarAway.bounded 0 1 FarAway.thomae_range
 
 end unary.real.thomae

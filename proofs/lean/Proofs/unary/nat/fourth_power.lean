@@ -5,6 +5,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Topology.Instances.Nat
 import Odbas.Analysis
 import Odbas.Bounds
+import Odbas.FarAway
 import Odbas.Jumps
 import Odbas.NumberPowers
 import Odbas.Steepness
@@ -93,5 +94,8 @@ theorem isometry : ¬ Unary.Isometry (fun a => a ^ 4 : ℕ → ℕ) :=
 
 theorem lipschitz : ¬ Unary.Lipschitz (fun a => a ^ 4 : ℕ → ℕ) :=
   Jumps.neighbors id fun n => .inl (by show n ^ 4 + n + 1 ≤ (n + 1) ^ 4; ring_nf; nlinarith [sq_nonneg n, pow_pos (Nat.succ_pos n) 3, Nat.zero_le (n ^ 3), Nat.zero_le (n ^ 2)])
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => a ^ 4 : ℕ → ℕ) :=
+  FarAway.discrete_total
 
 end unary.nat.fourth_power

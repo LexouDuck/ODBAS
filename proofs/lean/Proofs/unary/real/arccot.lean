@@ -6,6 +6,7 @@ import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Analysis
 import Odbas.ComplexOrbits
 import Odbas.FixedPoints
+import Odbas.RealAsymptotes
 import Odbas.Reals
 import Odbas.Slopes
 import Odbas.Steepness
@@ -135,5 +136,8 @@ theorem isometry : ¬ Unary.Isometry Odbas.Reals.arccot :=
 
 theorem lipschitz : Unary.Lipschitz Odbas.Reals.arccot :=
   Slopes.arccot
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.Reals.arccot :=
+  FarAway.continuous (continuous_const.sub Real.continuous_arctan)
 
 end unary.real.arccot

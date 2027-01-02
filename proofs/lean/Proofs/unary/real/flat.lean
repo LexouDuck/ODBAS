@@ -5,6 +5,7 @@ import Odbas.Analysis
 import Odbas.Flat
 import Odbas.NearMisses
 import Odbas.Orbits
+import Odbas.RealAsymptotes
 import Odbas.Slopes
 import Odbas.SumsProducts
 
@@ -125,5 +126,8 @@ theorem bounded : Unary.Bounded Odbas.flat :=
 
 theorem lipschitz : Unary.Lipschitz Odbas.flat :=
   Slopes.flat
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Odbas.flat :=
+  FarAway.continuous (Flat.smooth (n := 0)).continuous
 
 end unary.real.flat

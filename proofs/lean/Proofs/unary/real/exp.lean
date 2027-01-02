@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.RealAsymptotes
 import Odbas.Slopes
 import Odbas.Steepness
 
@@ -85,5 +86,8 @@ theorem isometry : ¬ Unary.Isometry Real.exp :=
 
 theorem uniformly_continuous : ¬ Unary.UniformlyContinuous Real.exp :=
   Slopes.exp
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic Real.exp :=
+  FarAway.continuous Real.continuous_exp
 
 end unary.real.exp

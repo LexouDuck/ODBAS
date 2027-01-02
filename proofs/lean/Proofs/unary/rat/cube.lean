@@ -6,6 +6,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Instances.Rat
 import Odbas.Analysis
 import Odbas.Bounds
+import Odbas.FarAway
 import Odbas.NumberPowers
 import Odbas.RationalSlopes
 import Odbas.Steepness
@@ -103,5 +104,8 @@ theorem isometry : ¬ Unary.Isometry (fun a => a ^ 3 : ℚ → ℚ) :=
 
 theorem uniformly_continuous : ¬ Unary.UniformlyContinuous (fun a => a ^ 3 : ℚ → ℚ) :=
   RationalSlopes.power (k := 3) (by decide)
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (fun a => a ^ 3 : ℚ → ℚ) :=
+  FarAway.continuous (by fun_prop)
 
 end unary.rat.cube

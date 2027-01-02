@@ -2,7 +2,9 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Bounds
+import Odbas.FarAway
 import Odbas.Orbits
+import Odbas.RationalAsymptotes
 import Odbas.RationalSlopes
 import Odbas.RealExponentials
 import Odbas.Steepness
@@ -169,5 +171,9 @@ theorem uniformly_continuous :
     PartialUnary.UniformlyContinuous (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
   RationalSlopes.exp_uniform (q := 2) le_rfl (by norm_num) (by
     have := padicValRat.self (p := 2) (by norm_num); exact_mod_cast this)
+
+theorem vertically_asymptotic :
+    ¬ PartialUnary.VerticallyAsymptotic (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  FarAway.exp2_bounded
 
 end unary.rat.exp2

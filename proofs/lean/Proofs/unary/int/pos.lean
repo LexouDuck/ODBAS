@@ -5,6 +5,7 @@ import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
 import Odbas.Bounds
+import Odbas.FarAway
 
 /-! (ℤ, +…) -/
 
@@ -33,5 +34,8 @@ theorem continuous : Unary.Continuous (id : Int → Int) := continuous_of_discre
 
 theorem bounded : ¬ Unary.Bounded (id : Int → Int) :=
   Bounds.of_surjective surjective
+
+theorem vertically_asymptotic : ¬ Unary.VerticallyAsymptotic (id : Int → Int) :=
+  FarAway.discrete_total
 
 end unary.int.pos

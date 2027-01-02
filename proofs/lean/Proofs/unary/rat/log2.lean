@@ -1,6 +1,8 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Bounds
+import Odbas.FarAway
+import Odbas.RationalAsymptotes
 import Odbas.RationalSlopes
 import Odbas.RealExponentials
 import Odbas.RealOrbits
@@ -168,5 +170,9 @@ theorem uniformly_continuous :
 
 theorem lipschitz : ¬ PartialUnary.Lipschitz (fun a b => (2 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
   fun h => uniformly_continuous (Steepness.uniform_part h)
+
+theorem vertically_asymptotic :
+    PartialUnary.VerticallyAsymptotic (fun a b => (2 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  FarAway.log_falls (q := 2) (by norm_num) (by norm_num)
 
 end unary.rat.log2
