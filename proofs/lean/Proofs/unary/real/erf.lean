@@ -2,6 +2,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Odbas.Analysis
+import Odbas.ErrorFunction
 import Odbas.FixedPoints
 import Odbas.Reals
 import Odbas.Slopes
@@ -121,5 +122,8 @@ theorem isometry : ¬ Unary.Isometry Odbas.Reals.erf :=
 
 theorem lipschitz : Unary.Lipschitz Odbas.Reals.erf :=
   Slopes.erf
+
+theorem analytic : Unary.Analytic Odbas.Reals.erf :=
+  fun x => ErrorFunction.analyticAt x
 
 end unary.real.erf
