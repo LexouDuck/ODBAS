@@ -241,4 +241,8 @@ theorem conversely_well_founded :
     Endorelation.ConverselyWellFounded (fun a b => ¬ ∃ c, b = a * c : Odbas.Octonion → Odbas.Octonion → Prop) :=
   RelationMoves.one_step fun a b c h k => ((Octonion.divides.not.iff a b).mp h).2 ((Octonion.divides.not.iff b c).mp k).1
 
+theorem circular :
+    Endorelation.Circular (fun a b => ¬ ∃ c, b = a * c : Odbas.Octonion → Odbas.Octonion → Prop) :=
+  fun a b c h k => absurd ((Octonion.divides.not.iff b c).mp k).1 ((Octonion.divides.not.iff a b).mp h).2
+
 end endorelation.octonion.not_dvd

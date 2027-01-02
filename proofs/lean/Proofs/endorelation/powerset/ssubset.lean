@@ -228,4 +228,10 @@ theorem conversely_well_founded :
     obtain ⟨m, ⟨n, rfl⟩, l⟩ := h ℕ (fun s => ∃ n, s = Set.Iio n) ⟨_, 0, rfl⟩
     exact l _ ⟨n + 1, rfl⟩ (Set.Iio_ssubset_Iio (Nat.lt_succ_self n))
 
+theorem circular : ¬ ∀ (X : Type), Endorelation.Circular ((· ⊂ ·) : Set X → Set X → Prop) :=
+  fun h => by
+    have a : (∅ : Set Bool) ⊂ {true} := Set.empty_ssubset_singleton
+    have b : ({true} : Set Bool) ⊂ Set.univ := Set.ssubset_univ_iff.mpr fun e => by have := Set.ext_iff.mp e false; simp at this
+    exact (h Bool ∅ {true} Set.univ a b).2 (Set.empty_subset _)
+
 end endorelation.powerset.ssubset

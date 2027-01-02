@@ -61,4 +61,7 @@ theorem dedekind_complete : Endorelation.DedekindComplete (Odbas.rel Odbas.Bool.
 theorem rigid : Endorelation.Rigid (Odbas.rel Odbas.Bool.right) :=
   by decide
 
+theorem circular : ¬ Endorelation.Circular (Odbas.rel Odbas.Bool.right) :=
+  by decide
+
 end endorelation.bool.right

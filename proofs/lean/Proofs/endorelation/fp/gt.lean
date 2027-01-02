@@ -226,4 +226,8 @@ theorem conversely_well_founded :
     ∀ (p : ℕ) [Fact p.Prime], Endorelation.ConverselyWellFounded (fun a b => a.val > b.val : ZMod p → ZMod p → Prop) :=
   fun p _ => RelationMoves.ends (fun _ _ _ h k => lt_trans k h) fun _ => lt_irrefl _
 
+theorem circular :
+    ¬ ∀ (p : ℕ) [Fact p.Prime], Endorelation.Circular (fun a b => a.val > b.val : ZMod p → ZMod p → Prop) :=
+  fun h => absurd (@h 3 ⟨Nat.prime_three⟩ 2 1 0 (by decide) (by decide)) (by decide)
+
 end endorelation.fp.gt

@@ -190,4 +190,7 @@ theorem locally_finite : ¬ Endorelation.LocallyFinite (fun a b => ¬ a ∣ b : 
 theorem rigid : ¬ Endorelation.Rigid (fun a b => ¬ a ∣ b : Nat → Nat → Prop) :=
   (RelationMoves.nat_dvd.compl).not_rigid
 
+theorem circular : ¬ Endorelation.Circular (fun a b => ¬ a ∣ b : Nat → Nat → Prop) :=
+  fun h => absurd (h 2 3 2 (by decide) (by decide)) (by decide)
+
 end endorelation.nat.not_dvd

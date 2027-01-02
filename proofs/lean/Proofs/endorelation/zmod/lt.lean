@@ -219,4 +219,8 @@ theorem conversely_well_founded :
     ∀ (n : ℕ) [NeZero n], Endorelation.ConverselyWellFounded (fun a b => a.val < b.val : ZMod n → ZMod n → Prop) :=
   fun n _ => RelationMoves.ends (fun _ _ _ => lt_trans) fun _ => lt_irrefl _
 
+theorem circular :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Circular (fun a b => a.val < b.val : ZMod n → ZMod n → Prop) :=
+  fun h => absurd (h 3 0 1 2 (by decide) (by decide)) (by decide)
+
 end endorelation.zmod.lt

@@ -219,4 +219,8 @@ theorem confluent :
     ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Confluent (fun a b => ¬ a ∣ b : ZMod n → ZMod n → Prop) :=
   fun h => RelationMoves.stuck (a := (0 : ZMod 3)) (b := 1) (c := 2) (by decide) (by decide) (by decide) (by decide) (by decide) (h 3)
 
+theorem circular :
+    ¬ ∀ (n : ℕ) [NeZero n], Endorelation.Circular (fun a b => ¬ a ∣ b : ZMod n → ZMod n → Prop) :=
+  fun h => h 6 2 3 2 (by decide) (by decide) (by decide)
+
 end endorelation.zmod.not_dvd

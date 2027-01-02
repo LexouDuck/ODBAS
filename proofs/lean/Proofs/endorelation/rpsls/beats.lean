@@ -73,4 +73,7 @@ theorem homogeneous : Endorelation.Homogeneous (Odbas.rel Odbas.Hand5.beats) :=
     | exact ⟨fun x => next (next x), fun x => before (before x), by decide, rfl⟩
     | exact ⟨fun x => before (before x), fun x => next (next x), by decide, rfl⟩
 
+theorem circular : ¬ Endorelation.Circular (Odbas.rel Odbas.Hand5.beats) :=
+  by decide
+
 end endorelation.rpsls.beats

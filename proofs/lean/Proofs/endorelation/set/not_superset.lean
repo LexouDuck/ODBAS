@@ -165,4 +165,13 @@ theorem locally_finite : ¬ Endorelation.LocallyFinite (fun a b : ZFSet.{0} => �
 theorem rigid : ¬ Endorelation.Rigid (fun a b : ZFSet.{0} => ¬ a ⊇ b) :=
   (RelationMoves.sets.conv.compl).not_rigid
 
+theorem circular : ¬ Endorelation.Circular (fun a b : ZFSet.{0} => ¬ a ⊇ b) :=
+  fun h => by
+    have x : ({∅} : ZFSet.{0}) ≠ ∅ := Sets.singleton_ne_empty ∅
+    have p : ¬ ({∅} : ZFSet.{0}) ⊆ {{∅}} := fun k => x (ZFSet.mem_singleton.mp (k (ZFSet.mem_singleton.mpr rfl))).symm
+    have q : ¬ ({{∅}} : ZFSet.{0}) ⊆ {∅} := fun k => x (ZFSet.mem_singleton.mp (k (ZFSet.mem_singleton.mpr rfl)))
+    first
+      | exact h {∅} {{∅}} {∅} p q (fun _ k => k)
+      | exact h {∅} {{∅}} {∅} q p (fun _ k => k)
+
 end endorelation.set.not_superset

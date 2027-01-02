@@ -53,4 +53,7 @@ theorem set_like : Endorelation.SetLike (Odbas.rel Odbas.Bool.nconv) := Endorela
 theorem conversely_well_founded : Endorelation.ConverselyWellFounded (Odbas.rel Odbas.Bool.nconv) :=
   RelationMoves.ends (by decide) (by decide)
 
+theorem circular : Endorelation.Circular (Odbas.rel Odbas.Bool.nconv) :=
+  by decide
+
 end endorelation.bool.nconv

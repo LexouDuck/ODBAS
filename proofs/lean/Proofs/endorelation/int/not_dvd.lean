@@ -177,4 +177,7 @@ theorem rigid : ¬ Endorelation.Rigid (fun a b => ¬ a ∣ b : Int → Int → P
 theorem confluent : ¬ Endorelation.Confluent (fun a b => ¬ a ∣ b : Int → Int → Prop) :=
   RelationMoves.stuck (a := 0) (b := 1) (c := -1) (by decide) (by decide) (by decide) (fun x h => h (one_dvd x)) (fun x h => h (Int.neg_dvd.mpr (one_dvd x)))
 
+theorem circular : ¬ Endorelation.Circular (fun a b => ¬ a ∣ b : Int → Int → Prop) :=
+  fun h => absurd (h 2 3 2 (by decide) (by decide)) (by decide)
+
 end endorelation.int.not_dvd

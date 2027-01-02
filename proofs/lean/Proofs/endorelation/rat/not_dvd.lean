@@ -187,4 +187,10 @@ theorem conversely_well_founded :
     have b0 : b = 0 := by by_contra n; exact k (isUnit_iff_ne_zero.mpr n).dvd
     exact h (by rw [a0, b0]))
 
+theorem circular : Endorelation.Circular (fun a b => ¬ a ∣ b : ℚ → ℚ → Prop) :=
+  fun a b c h k => by
+    have a0 : a = 0 := by by_contra n; exact h (isUnit_iff_ne_zero.mpr n).dvd
+    have b0 : b = 0 := by by_contra n; exact k (isUnit_iff_ne_zero.mpr n).dvd
+    exact absurd (by rw [a0, b0]) h
+
 end endorelation.rat.not_dvd
