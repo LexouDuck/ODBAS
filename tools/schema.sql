@@ -133,11 +133,14 @@ CREATE INDEX alias_by_property ON alias (property_id);
 CREATE TABLE rule (
 	id     INTEGER PRIMARY KEY,
 	kind   TEXT NOT NULL,
+	slug   TEXT NOT NULL,                -- "associative-and-commutative-imp-medial", or the property that it defines
 	origin TEXT NOT NULL CHECK (origin IN ('definition', 'theorem')),
 	text   TEXT NOT NULL,                -- "associative & commutative => medial"
+	uses   INTEGER NOT NULL,             -- how many assertions are derived with it
 	path   TEXT,
 	line   INTEGER,
-	source TEXT
+	source TEXT,
+	UNIQUE (kind, slug)
 );
 CREATE TABLE rule_property (
 	property_id INTEGER NOT NULL REFERENCES property,
@@ -178,6 +181,7 @@ CREATE TABLE derivation (
 	PRIMARY KEY (algebra_id, property_id),
 	FOREIGN KEY (algebra_id, property_id) REFERENCES assertion
 ) WITHOUT ROWID;
+CREATE INDEX derivation_by_rule ON derivation (rule_id);
 CREATE TABLE derivation_premise (
 	algebra_id          INTEGER NOT NULL,
 	property_id         INTEGER NOT NULL,

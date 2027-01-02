@@ -37,6 +37,7 @@ class RuleRow:
 	id: int
 	kind: str
 	origin: str
+	slug: str
 	text: str
 	clauses: list[list[tuple[str, bool]]]  # each: at least one of these literals is true
 	properties: list[tuple[str, str]]      # (property key, role)
@@ -61,12 +62,12 @@ def all_rules(catalogue: Catalogue, proved: dict[str, dict]) -> list[RuleRow]:
 			clauses.append([(prop, value)] + [(part, truth is not value) for part, truth in parts])
 			text = f"{prop} = " + (sign.join(entry[field]).replace("!", "¬") or "always")
 			roles = [(full, "conclusion")] + [(key(kind, part), "premise") for part, _ in parts]
-			rows.append(RuleRow(len(rows) + 1, kind, "definition", text, clauses, roles))
+			rows.append(RuleRow(len(rows) + 1, kind, "definition", prop, text, clauses, roles))
 	for kind, rules in catalogue.rules.items():
 		for rule in rules:
 			clause = [(p, not v) for p, v in rule.premises] + [rule.conclusion]
 			roles = [(key(kind, p), "premise") for p, _ in rule.premises] + [(key(kind, rule.conclusion[0]), "conclusion")]
-			rows.append(RuleRow(len(rows) + 1, kind, "theorem", rule.text, [clause], roles, proved.get(f"rules.{snake(kind)}.{rule.id}")))
+			rows.append(RuleRow(len(rows) + 1, kind, "theorem", rule.id.replace("_", "-"), rule.text, [clause], roles, proved.get(f"rules.{snake(kind)}.{rule.id}")))
 	return rows
 
 
@@ -457,9 +458,12 @@ def build(target: Path) -> None:
 				"definition_id": definition_id[same], "used": int(definition["used"])})
 	for key, language, source, path, partial, near_miss in formal_definitions(catalogue):
 		db.execute("INSERT INTO property_definition VALUES (?, ?, ?, ?, ?, ?)", (property_id[key], language, source, path, int(partial), near_miss))
+	explained = [f for f in assertions if assertions[f][1] == "derived"]
+	why = deduction.why | grades.why
+	uses = Counter(why[fact][0].id for fact in explained)
 	for rule in rules:
 		proof = rule.proof or {}
-		insert("rule", {"id": rule.id, "kind": rule.kind, "origin": rule.origin, "text": rule.text, **common(proof, "path", "line", "source")})
+		insert("rule", {"id": rule.id, "kind": rule.kind, "slug": rule.slug, "origin": rule.origin, "text": rule.text, "uses": uses[rule.id], **common(proof, "path", "line", "source")})
 		for key, role in dict.fromkeys(rule.properties):
 			insert("rule_property", {"property_id": property_id[key], "rule_id": rule.id, "role": role})
 
@@ -468,8 +472,6 @@ def build(target: Path) -> None:
 		status, evidence, detail = assertions[fact]
 		a, p = ids(fact)
 		insert("assertion", {"algebra_id": a, "property_id": p, "status": status, "evidence": evidence, "detail": detail})
-	explained = [f for f in assertions if assertions[f][1] == "derived"]
-	why = deduction.why | grades.why
 	for fact in sorted(explained, key=ids):
 		rule, premises = why[fact]
 		a, p = ids(fact)

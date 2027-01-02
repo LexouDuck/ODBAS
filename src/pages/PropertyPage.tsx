@@ -1,5 +1,6 @@
 import { useQuery } from "../db";
 import { ALIASES, KINDS, LANGUAGE, sourceUrl, STATUS, STATUSES, type Algebra, type Assertion, type Kind, type Language, type Property, type Status } from "../model";
+import { href } from "../router";
 import { SeeAlso } from "../seealso";
 import { algebraHref, article, Aliases, Code, Definition, indices, Loading, Mark, Missing, PropertyLink, Rule, Sym, Wikipedia } from "../ui";
 import { KindTabs } from "./TablePage";
@@ -76,8 +77,8 @@ function PropertyDetails({ p }: { p: Details }) {
 		SELECT value FROM alias WHERE property_id = ?`, [p.id]);
 	const formal = useQuery<{ language: Language; source: string; path: string; partial: number; near_miss: keyof typeof NEAR_MISS }>(`
 		SELECT language, source, path, partial, near_miss FROM property_definition WHERE property_id = ? ORDER BY near_miss, partial, language = 'lean' DESC`, [p.id]);
-	const rules = useQuery<{ id: number; kind: Kind; text: string; origin: string; path: string | null; line: number | null }>(`
-		SELECT DISTINCT r.id, r.kind, r.text, r.origin, r.path, r.line FROM rule_property rp JOIN rule r ON r.id = rp.rule_id
+	const rules = useQuery<{ id: number; kind: Kind; slug: string; text: string; origin: string }>(`
+		SELECT DISTINCT r.id, r.kind, r.slug, r.text, r.origin FROM rule_property rp JOIN rule r ON r.id = rp.rule_id
 		WHERE rp.property_id = ? ORDER BY r.origin, r.id`, [p.id]);
 	const algebras = useQuery<Algebra & Assertion>(`
 		SELECT a.id, a.slug, a.symbol, a.kind, x.status, x.evidence, x.detail FROM assertion x JOIN algebra a ON a.id = x.algebra_id
@@ -100,7 +101,7 @@ function PropertyDetails({ p }: { p: Details }) {
 				<section>
 					<h2>Relations to other properties</h2>
 					<ul className="rules">
-						{rules.map((r) => <li key={r.id}><Rule {...r} here={`${p.kind}/${p.slug}`} />{r.path && <> (<a href={sourceUrl(r.path, r.line)}>proof</a>)</>}</li>)}
+						{rules.map((r) => <li key={r.id}><Rule {...r} here={`${p.kind}/${p.slug}`} /> (<a href={href(`rule/${r.kind}/${r.slug}`)}>{r.origin === "theorem" ? "proof" : "definition"}</a>)</li>)}
 					</ul>
 				</section>
 			)}
