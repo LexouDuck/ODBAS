@@ -3719,6 +3719,66 @@ lean = "(List.sum : List (Padic p) → Padic p)"
 ["nary/padic-rat/prod"]
 lean = "(List.prod : List (Padic p) → Padic p)"
 
+["nary/trit/max"]
+lean = "(Odbas.Reduce.of Odbas.Trit.max)"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/trit/min"]
+lean = "(Odbas.Reduce.of Odbas.Trit.min)"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/nat/max"]
+lean = "(Odbas.Reduce.of Nat.max)"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/nat/min"]
+lean = "(Odbas.Reduce.of Nat.min)"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/int/max"]
+lean = "(Odbas.Reduce.of (max : Int → Int → Int))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/int/min"]
+lean = "(Odbas.Reduce.of (min : Int → Int → Int))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/rat/max"]
+lean = "(Odbas.Reduce.of (max : ℚ → ℚ → ℚ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/rat/min"]
+lean = "(Odbas.Reduce.of (min : ℚ → ℚ → ℚ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real/max"]
+lean = "(Odbas.Reduce.of (max : ℝ → ℝ → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/real/min"]
+lean = "(Odbas.Reduce.of (min : ℝ → ℝ → ℝ))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/interval-01/max"]
+lean = "(Odbas.Reduce.of (max : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1}))"
+partial = true
+note = "Not defined for an empty list."
+
+["nary/interval-01/min"]
+lean = "(Odbas.Reduce.of (min : {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1}))"
+partial = true
+note = "Not defined for an empty list."
+
 ["nary/empty/empty"]
 lean = "(fun _ _ => False : List Empty → Empty → Prop)"
 partial = true

@@ -1216,3 +1216,15 @@ symbol = "∏"
 name = "Product"
 description = "All of them multiplied together. For an empty list, it is 1."
 wikipedia = "Product (mathematics)"
+
+[nary.max]
+symbol = "max"
+name = "Maximum"
+description = "The greatest element of a list. There is none for an empty list."
+wikipedia = "Maximum and minimum"
+
+[nary.min]
+symbol = "min"
+name = "Minimum"
+description = "The least element of a list. There is none for an empty list."
+wikipedia = "Maximum and minimum"
