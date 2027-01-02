@@ -1,6 +1,8 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Matrix.Mul
+import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -145,5 +147,23 @@ theorem rigid :
     (a := (!![1, 0; 0, 0] : Matrix (Fin 2) (Fin 2) ℝ)) (fun e => by
       have e := congrFun (congrFun e 0) 0
       simp at e) (h 2)
+
+theorem regular :
+    ∀ (n : ℕ) [NeZero n], Binary.Regular ((· * ·) : Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ → Matrix (Fin n) (Fin n) ℝ) :=
+  fun n _ a => by
+  -- a goes back from its image to some of what it came from
+  let f := Matrix.toLin' a
+  obtain ⟨g, hg⟩ := f.rangeRestrict.exists_rightInverse_of_surjective (LinearMap.range_rangeRestrict f)
+  obtain ⟨k, hk⟩ := g.exists_extend
+  have key : f ∘ₗ k ∘ₗ f = f := by
+    refine LinearMap.ext fun v => funext fun i => ?_
+    have e : k (f v) = g ⟨f v, v, rfl⟩ := LinearMap.congr_fun hk ⟨f v, v, rfl⟩
+    have := congrArg Subtype.val (LinearMap.congr_fun hg ⟨f v, v, rfl⟩)
+    show f (k (f v)) i = f v i
+    rw [e]; exact congrFun this i
+  refine ⟨LinearMap.toMatrix' k, ?_⟩
+  have := congrArg LinearMap.toMatrix' key
+  rw [LinearMap.toMatrix'_comp, LinearMap.toMatrix'_comp, LinearMap.toMatrix'_toLin'] at this
+  show a * _ * a = a; rw [mul_assoc]; exact this
 
 end binary.square_matrix.otimes
