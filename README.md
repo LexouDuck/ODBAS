@@ -78,15 +78,18 @@ The statement decides whether the property holds or fails; there is nothing else
 
 Theorems about structures from Mathlib write `Binary.Commutative` in full, since Mathlib has a `Commutative` of its own. For a structure with parameters, such as 𝔽ₚ, or an operation with parameters, such as σ_φ, a proof is about all their values: see `proofs/lean/Proofs/binary/fp/add.lean`. Most of these take one line, using the lemmas of `proofs/lean/Odbas/Generic.lean`.
 
-For a new algebra, first say which Lean expression it is in `data/algebras.toml`, then let the scaffolder write what it can prove by itself:
+For a new algebra, first say which expression it is in Lean, Rocq or Agda in `data/algebras.toml`, then let the scaffolder write what it can prove by itself:
 
 ```
 tools/scaffold.py --write binary/nat/max
+tools/scaffold.py --write --language agda binary/nat/mul
 ```
+
+Without `--language`, it writes a file for each language that the algebra has an expression in. Agda tries the proofs one at a time, which can take a minute or two.
 
 The site shows this expression, along with the definitions that it leads to: ours, or those of Lean and Mathlib. `make proofs` finds them.
 
-Rocq and Agda work the same way (`proofs/rocq/binary/nat/add.v`, `proofs/agda/binary/nat/add.agda`). Their property definitions, `Binary.v` and `Binary.agda`, only cover a few properties so far.
+Rocq and Agda work the same way (`proofs/rocq/binary/nat/add.v`, `proofs/agda/binary/nat/add.agda`). Their property definitions, `Binary.v` and `Binary.agda`, cover most of the properties of binary operations, and none of the other kinds so far. `Decide.v` and `Decide.agda` settle any statement about all booleans by trying them.
 
 Proofs on paper go in `/proofs/math/`, for example `/proofs/math/binary/bool/and.md`, one `## property: holds` (or `fails`) section each.
 
