@@ -39,4 +39,12 @@ theorem anticommutative :
 theorem absorbant : Nary.Absorbant (List.prod : List Odbas.Sedenion → Odbas.Sedenion) :=
   PairProduct.absorbant
 
+theorem medial : ¬ Nary.Medial (List.prod : List Odbas.Sedenion → Odbas.Sedenion) :=
+  fun h => by
+    -- 1, i, j, 1 in two rows: i × j, and by columns: j × i
+    have h := h 1 1 fun a b => if a = b then 1 else if a = 0 then (⟨⟨⟨0, 1, 0, 0⟩, 0⟩, 0⟩ : Odbas.Sedenion) else (⟨⟨⟨0, 0, 1, 0⟩, 0⟩, 0⟩ : Odbas.Sedenion)
+    have h : (⟨⟨⟨0, 1, 0, 0⟩, 0⟩, 0⟩ : Odbas.Sedenion) * ⟨⟨⟨0, 0, 1, 0⟩, 0⟩, 0⟩ = ⟨⟨⟨0, 0, 1, 0⟩, 0⟩, 0⟩ * ⟨⟨⟨0, 1, 0, 0⟩, 0⟩, 0⟩ := by simpa [List.ofFn_succ] using h
+    have h := congrArg (·.1.1.imK) h
+    norm_num at h
+
 end nary.sedenion.prod

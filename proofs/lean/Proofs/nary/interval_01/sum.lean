@@ -1,3 +1,6 @@
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.Order.BigOperators.Group.List
+import Mathlib.Tactic.Linarith
 import Odbas.ListSums
 import Odbas.NearMisses
 
@@ -68,5 +71,55 @@ theorem absorbant_where_defined :
   have a : one.1 ≤ (l.map (·.1)).sum := List.single_le_sum
     (by simpa using fun a h _ _ => h) _ (List.mem_map_of_mem h)
   exact Subtype.ext (le_antisymm v.2.2 (a.trans_eq k))⟩
+
+theorem preassociative :
+    PartialNary.Preassociative (fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop) :=
+  fun l m n k _ _ h v => by
+    -- when the sums of m and n are not both the same, both are more than 1, and so is all the rest
+    have pos (l : List {x : ℝ // 0 ≤ x ∧ x ≤ 1}) : 0 ≤ (l.map (·.1)).sum := List.sum_nonneg fun x h => by
+      obtain ⟨y, _, rfl⟩ := List.mem_map.mp h; exact y.2.1
+    have all (m : List {x : ℝ // 0 ≤ x ∧ x ≤ 1}) : ((l ++ m ++ k).map (·.1)).sum = (l.map (·.1)).sum + (m.map (·.1)).sum + (k.map (·.1)).sum := by
+      simp only [List.map_append, List.sum_append]
+    show ((l ++ m ++ k).map (·.1)).sum = v.1 ↔ ((l ++ n ++ k).map (·.1)).sum = v.1
+    rw [all, all]
+    have pl := pos l; have pk := pos k; have pm := pos m; have pn := pos n; have v1 := v.2.2
+    by_cases a : (m.map (·.1)).sum ≤ 1
+    · rw [show (n.map (·.1)).sum = (m.map (·.1)).sum from (h ⟨_, pm, a⟩).mp rfl]
+    · by_cases b : (n.map (·.1)).sum ≤ 1
+      · rw [show (m.map (·.1)).sum = (n.map (·.1)).sum from (h ⟨_, pn, b⟩).mpr rfl]
+      · exact iff_of_false (fun e => by linarith) fun e => by linarith
+
+theorem barycentrically_associative :
+    ¬ PartialNary.BarycentricallyAssociative (fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop) :=
+  fun h => by
+    -- 1/4 and 1/4 are not the same as 1/2 and 1/2
+    have k := (h [] [⟨1 / 4, by norm_num⟩, ⟨1 / 4, by norm_num⟩] [] ⟨1 / 2, by norm_num⟩ (by simp) (by norm_num) ⟨1, by norm_num⟩).mp (by
+      simp only [List.length_cons, List.length_nil, List.replicate, List.append_nil, List.nil_append, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num)
+    norm_num at k
+
+theorem medial :
+    PartialNary.Medial (fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop) :=
+  fun m n a r c hr hc v => by
+    have e : (List.ofFn r |>.map (·.1)).sum = (List.ofFn c |>.map (·.1)).sum := by
+      rw [List.map_ofFn, List.map_ofFn, List.sum_ofFn, List.sum_ofFn]
+      have row (i) : (r i).1 = ∑ j, (a i j).1 := by rw [← hr i, List.map_ofFn, List.sum_ofFn]; rfl
+      have column (j) : (c j).1 = ∑ i, (a i j).1 := by rw [← hc j, List.map_ofFn, List.sum_ofFn]; rfl
+      simp only [Function.comp_apply, row, column]
+      exact Finset.sum_comm
+    show _ = v.1 ↔ _ = v.1
+    rw [e]
+
+theorem totally_symmetric :
+    ¬ PartialNary.TotallySymmetric (fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop) :=
+  fun h => by
+    have k := (h [⟨1 / 4, by norm_num⟩] [⟨1 / 4, by norm_num⟩, ⟨1 / 4, by norm_num⟩] (by simp) (by simp) (by simp) ⟨1 / 4, by norm_num⟩).mp (by simp)
+    norm_num at k
+
+theorem divisible :
+    ¬ PartialNary.Divisible (fun l c => (l.map (·.1)).sum = c.1 : List {x : ℝ // 0 ≤ x ∧ x ≤ 1} → {x : ℝ // 0 ≤ x ∧ x ≤ 1} → Prop) :=
+  fun h => by
+    obtain ⟨x, k, _⟩ := h [⟨1, by norm_num⟩] [] ⟨0, by norm_num⟩
+    have k : 1 + x.1 = 0 := by simpa using k
+    linarith [x.2.1]
 
 end nary.interval_01.sum

@@ -40,4 +40,7 @@ theorem anticommutative :
 theorem absorbant : ¬ PartialNary.Absorbant (fun _ _ => False : List Empty → Empty → Prop) :=
   fun ⟨z, _⟩ => z.elim
 
+theorem divisible : PartialNary.Divisible (fun _ _ => False : List Empty → Empty → Prop) :=
+  fun _ _ b => nomatch b
+
 end nary.empty.empty

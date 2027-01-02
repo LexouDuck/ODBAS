@@ -31,4 +31,11 @@ theorem idempotent : ¬ Nary.Idempotent (fun _ => true : List Bool → Bool) :=
 
 theorem absorbant : Nary.Absorbant (fun _ => true : List Bool → Bool) := ⟨true, fun _ _ => rfl⟩
 
+theorem barycentrically_associative :
+    Nary.BarycentricallyAssociative (fun _ => true : List Bool → Bool) :=
+  fun _ _ _ _ => rfl
+
+theorem totally_symmetric : Nary.TotallySymmetric (fun _ => true : List Bool → Bool) :=
+  fun _ _ _ _ _ => rfl
+
 end nary.bool.const_true

@@ -28,4 +28,51 @@ theorem anticommutative : ¬ Nary.Anticommutative Odbas.Sets.disjoint :=
 
 theorem absorbant : ¬ Nary.Absorbant Odbas.Sets.disjoint := Sets.Disjoint.not_absorbant
 
+theorem divisible : ¬ Nary.Divisible Odbas.Sets.disjoint :=
+  fun h => by
+    -- {∅} is the disjoint union of nothing
+    obtain ⟨x, k, _⟩ := h [] [] {∅}
+    exact Sets.Disjoint.ne_one _ k
+
+theorem preassociative : ¬ Nary.Preassociative Odbas.Sets.disjoint :=
+  fun h => by
+    -- without any element, nothing tells how many sets there were
+    have e : Odbas.Sets.disjoint [∅] = Odbas.Sets.disjoint [∅, ∅] := by
+      have z (a : ZFSet.{0}) : ZFSet.prod a ∅ = ∅ := ZFSet.ext fun x => by simp
+      have u : (∅ ∪ ∅ : ZFSet.{0}) = ∅ := ZFSet.ext fun x => by simp
+      simp [Odbas.Sets.disjoint, Odbas.Sets.marked, z, u]
+    have h := h [] [∅] [∅, ∅] [{∅}] (by simp) (by simp) e
+    have k : ZFSet.pair (Odbas.Sets.element 1) ∅ ∈ Odbas.Sets.disjoint ([] ++ [∅] ++ [{∅}]) :=
+      Sets.Disjoint.mem.mpr ⟨{∅}, rfl, ZFSet.mem_singleton.mpr rfl⟩
+    rw [h] at k
+    obtain ⟨a, i, j⟩ := Sets.Disjoint.mem.mp k
+    cases i; exact ZFSet.notMem_empty _ j
+
+theorem barycentrically_associative : ¬ Nary.BarycentricallyAssociative Odbas.Sets.disjoint :=
+  fun h => by
+    have h := h [] [{∅}] [] (by simp)
+    have k : ZFSet.pair (Odbas.Sets.element 0) ∅ ∈ Odbas.Sets.disjoint ([] ++ [{∅}] ++ []) :=
+      Sets.Disjoint.mem.mpr ⟨{∅}, rfl, ZFSet.mem_singleton.mpr rfl⟩
+    rw [← h] at k
+    obtain ⟨a, i, j⟩ := Sets.Disjoint.mem.mp k
+    cases i; exact Sets.Disjoint.not_empty_mem _ j
+
+theorem medial : ¬ Nary.Medial Odbas.Sets.disjoint :=
+  fun h => by
+    -- ∅ and {∅} are one row, or two columns
+    have h := h 0 1 fun _ j => if j = 0 then ∅ else {∅}
+    have k : ZFSet.pair (Odbas.Sets.element 1) ∅ ∈ Odbas.Sets.disjoint [∅, {∅}] :=
+      Sets.Disjoint.mem.mpr ⟨{∅}, rfl, ZFSet.mem_singleton.mpr rfl⟩
+    have l : ZFSet.pair (Odbas.Sets.element 0) (ZFSet.pair (Odbas.Sets.element 1) ∅) ∈
+        Odbas.Sets.disjoint [Odbas.Sets.disjoint [∅, {∅}]] := Sets.Disjoint.mem.mpr ⟨_, rfl, k⟩
+    have l : ZFSet.pair (Odbas.Sets.element 0) (ZFSet.pair (Odbas.Sets.element 1) ∅) ∈
+        Odbas.Sets.disjoint [Odbas.Sets.disjoint [∅], Odbas.Sets.disjoint [{∅}]] := by
+      have e : Odbas.Sets.disjoint [Odbas.Sets.disjoint [∅, {∅}]] = Odbas.Sets.disjoint [Odbas.Sets.disjoint [∅], Odbas.Sets.disjoint [{∅}]] := by
+        simpa [List.ofFn_succ] using h
+      rwa [e] at l
+    obtain ⟨a, i, j⟩ := Sets.Disjoint.mem.mp l
+    cases i
+    obtain ⟨b, i, j⟩ := Sets.Disjoint.mem.mp j
+    exact nomatch i
+
 end nary.set.disjoint_union
