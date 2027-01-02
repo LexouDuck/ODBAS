@@ -28,16 +28,31 @@ has-meets = "a ∨ b"
 left-total = "F"
 
 ["endorelation/bool/right"]
+has-joins = "T"
 left-total = "T"
 
 ["endorelation/bool/not-right"]
+has-joins = "F"
 left-total = "F"
 
 ["endorelation/bool/left"]
+has-meets = "T"
 right-total = "T"
 
 ["endorelation/bool/not-left"]
+has-meets = "F"
 right-total = "F"
+
+["endorelation/kleene/le-known"]
+has-meets = "a if a = b, and otherwise U"
+
+["endorelation/m3/le"]
+has-joins = "a ∨ b"
+has-meets = "a ∧ b"
+
+["endorelation/n5/le"]
+has-joins = "a ∨ b"
+has-meets = "a ∧ b"
 
 ["unary/unit/pos"]
 potent = "any n"

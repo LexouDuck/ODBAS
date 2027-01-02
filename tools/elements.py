@@ -101,6 +101,7 @@ def ordinary(catalogue: Catalogue, algebra: str, text: str) -> str:
 	# the operation itself, which does not depend on the order
 	if re.fullmatch(r"symmDiff \w \w|\w\.xor \w|(\w) \\ (\w) ∪ \2 \\ \1", text):
 		return f"a {symbol} b"
+	text = re.sub(r"^(\w)\.(gcd|lcm) (\w)$", r"\2(\1, \3)", text).replace("⊔", "∨").replace("⊓", "∧")
 	text = re.sub(r"^\((\w+ [-+] \w+)\)$", r"\1", text)
 	text = re.sub(r"\b2 \* (\w)\b", r"2\1", text)
 	text = re.sub(r"^-(\w) \+ (\w)$", r"\2 - \1", text)
