@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Odbas.ComplexOrbits
 import Odbas.FixedPoints
 import Odbas.Functions
 import Odbas.NearMisses
@@ -91,5 +92,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Complex.exp :=
   have e : Complex.exp z = z := by conv_lhs => rw [← h.2, Complex.exp_log h.1]
   exact FixedPoints.conj (f := fun a b => Complex.exp a = b) e i (by
     have := congrArg (starRingEnd ℂ) e; rwa [← Complex.exp_conj] at this)
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Complex.exp :=
+  Orbits.of_real (fun r => (Complex.ofReal_exp r).symm) Orbits.real_exp
 
 end unary.complex.exp

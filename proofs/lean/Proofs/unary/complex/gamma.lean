@@ -1,3 +1,4 @@
+import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.Gamma
@@ -156,5 +157,12 @@ theorem has_unique_fixed_point :
     ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
   FixedPoints.gamma_second.elim fun x ⟨n, h, e⟩ => Twice.two 1 (x : ℂ) v1
     ⟨by rw [Complex.Gamma_ofReal]; exact_mod_cast h, by rw [Complex.Gamma_ofReal, e]⟩ (by exact_mod_cast n.symm)
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => Complex.Gamma a ≠ 0 ∧ Complex.Gamma a = b : ℂ → ℂ → Prop) :=
+  Orbits.gamma well_defined (Nat.cast : ℕ → ℂ) Nat.cast_injective fun n h => by
+    have e : Complex.Gamma n = ((n - 1).factorial : ℕ) := by
+      have := Complex.Gamma_ofReal n; rw [Orbits.gamma_up h] at this; exact_mod_cast this
+    exact ⟨by rw [e]; exact_mod_cast (Nat.factorial_pos _).ne', e⟩
 
 end unary.complex.gamma

@@ -3,6 +3,7 @@ import Mathlib.Tactic.Positivity
 import Odbas.Domains
 import Odbas.ExactRoots
 import Odbas.NearMisses
+import Odbas.Orbits
 import Odbas.Twice
 
 /-! (ℕ, τ) -/
@@ -119,5 +120,11 @@ theorem continuous :
 theorem has_unique_fixed_point :
     ¬ PartialUnary.HasUniqueFixedPoint (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
   Twice.two 1 2 (one) (two) (by decide)
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => a ≠ 0 ∧ a.divisors.card = b : ℕ → ℕ → Prop) :=
+  Orbits.periodic fun a => Orbits.falls well_defined (fun _ => True) id (fun a x _ h => by
+    have : x ≤ a := h.2 ▸ Nat.card_divisors_le_self a
+    exact this.eq_or_lt.imp_right fun l => ⟨trivial, l⟩) a trivial
 
 end unary.nat.divisor_count

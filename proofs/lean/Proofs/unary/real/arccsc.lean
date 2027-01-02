@@ -8,6 +8,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Domains
+import Odbas.RealOrbits
 import Odbas.Twice
 
 /-! (ℝ, arccsc) -/
@@ -174,5 +175,9 @@ theorem has_unique_fixed_point :
   fixed.elim fun x ⟨h, e⟩ => Twice.two x (-x) ⟨h, e⟩
     ⟨by rwa [abs_neg], by rw [inv_neg, Real.arcsin_neg, e]⟩ fun k => by
       rw [show x = 0 by linarith, abs_zero] at h; norm_num at h
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => 1 ≤ |a| ∧ Real.arcsin a⁻¹ = b : ℝ → ℝ → Prop) :=
+  Orbits.arccsc_ends
 
 end unary.real.arccsc

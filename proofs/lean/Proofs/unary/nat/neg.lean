@@ -1,5 +1,6 @@
 import Mathlib.Topology.Instances.Nat
 import Odbas.Analysis
+import Odbas.Orbits
 
 /-! (ℕ, −…) -/
 
@@ -78,5 +79,8 @@ theorem periodic : ¬ PartialUnary.Periodic (fun a b => a + b = 0 : ℕ → ℕ 
 theorem has_unique_fixed_point :
     PartialUnary.HasUniqueFixedPoint (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
   ⟨0, rfl, fun y h => by omega⟩
+
+theorem eventually_periodic : PartialUnary.EventuallyPeriodic (fun a b => a + b = 0 : ℕ → ℕ → Prop) :=
+  Orbits.periodic fun a => Orbits.falls well_defined (fun _ => True) id (fun a x _ h => .inl (by omega)) a trivial
 
 end unary.nat.neg

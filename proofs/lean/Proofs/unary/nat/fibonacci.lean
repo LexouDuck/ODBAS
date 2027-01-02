@@ -2,6 +2,7 @@ import Mathlib.Data.Nat.Fib.Basic
 import Mathlib.Tactic.IntervalCases
 import Odbas.Analysis
 import Odbas.NearMisses
+import Odbas.Orbits
 import Odbas.Twice
 
 /-! (ℕ, F) -/
@@ -86,5 +87,14 @@ theorem potent : ¬ Unary.Potent Nat.fib := fun h => by
 
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Nat.fib :=
   Twice.two 0 1 (by decide) (by decide) (zero_ne_one)
+
+private theorem up {n : ℕ} (h : 7 ≤ n) : n < Nat.fib n := by
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
+  have a := Nat.le_fib_self (show 5 ≤ m by omega)
+  have b := Nat.le_fib_self (show 5 ≤ m + 1 by omega)
+  rw [Nat.fib_add_two]; omega
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Nat.fib :=
+  Orbits.rising (fun n => 7 ≤ n) id (a := 7) le_rfl fun n h => ⟨h.trans (up h).le, up h⟩
 
 end unary.nat.fibonacci

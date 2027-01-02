@@ -1,5 +1,6 @@
 import Odbas.ExactRoots
 import Odbas.Exponentials
+import Odbas.Orbits
 import Odbas.Twice
 
 /-! (ℤ, 2^{…}) -/
@@ -92,5 +93,12 @@ theorem continuous :
 theorem has_unique_fixed_point :
     ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
   Twice.none has_fixed_point
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => 0 ≤ a ∧ 2 ^ a.natAbs = b : ℤ → ℤ → Prop) :=
+  Orbits.partial_rising well_defined (fun a => 0 ≤ a) id (a := 0) le_rfl fun a h =>
+    ⟨_, ⟨h, rfl⟩, by positivity, by
+      obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le h
+      show (n : ℤ) < 2 ^ n; exact_mod_cast Nat.lt_two_pow_self⟩
 
 end unary.int.exp2

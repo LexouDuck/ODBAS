@@ -4,6 +4,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.ComplexOrbits
 import Odbas.NumberPowers
 import Odbas.Twice
 import Odbas.UnaryPart
@@ -85,5 +86,8 @@ theorem surjective : ¬ Unary.Surjective (fun a => a ^ 4 : ℝ → ℝ) := fun h
 
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 4 : ℝ → ℝ) :=
   Twice.two 0 1 (by norm_num) (by norm_num) (zero_ne_one)
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic (fun a => a ^ 4 : ℝ → ℝ) :=
+  Orbits.powers (K := ℝ) (by norm_num)
 
 end unary.real.fourth_power

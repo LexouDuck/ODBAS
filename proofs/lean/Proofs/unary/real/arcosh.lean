@@ -4,6 +4,7 @@ import Mathlib.Tactic.Ring
 import Odbas.Domains
 import Odbas.Hyperbolic
 import Odbas.NearMisses
+import Odbas.RealOrbits
 import Odbas.Twice
 
 /-! (ℝ, arcosh) -/
@@ -157,5 +158,9 @@ theorem analytic_except :
 theorem has_unique_fixed_point :
     ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
   Twice.none has_fixed_point
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => 1 ≤ a ∧ Real.arcosh a = b : ℝ → ℝ → Prop) :=
+  Orbits.arcosh_ends
 
 end unary.real.arcosh

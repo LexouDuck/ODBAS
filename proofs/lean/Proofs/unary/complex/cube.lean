@@ -3,6 +3,7 @@ import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.ComplexOrbits
 import Odbas.ComplexRoots
 import Odbas.NumberPowers
 import Odbas.Twice
@@ -66,5 +67,8 @@ theorem surjective : Unary.Surjective (fun a => a ^ 3 : ℂ → ℂ) :=
 
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 3 : ℂ → ℂ) :=
   Twice.two 0 1 (by norm_num) (by norm_num) (zero_ne_one)
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic (fun a => a ^ 3 : ℂ → ℂ) :=
+  Orbits.of_real (fun r => (Complex.ofReal_pow r 3).symm) (Orbits.powers (K := ℝ) (by norm_num))
 
 end unary.complex.cube

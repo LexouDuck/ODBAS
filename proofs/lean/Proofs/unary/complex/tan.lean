@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.ComplexDeriv
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.Twice
@@ -131,5 +132,10 @@ theorem has_unique_fixed_point :
     ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
   FixedPoints.tan_second.elim fun x ⟨n, h, e⟩ => Twice.two 0 (x : ℂ) zero
     ⟨by exact_mod_cast h, by rw [← Complex.ofReal_tan, e]⟩ (by exact_mod_cast n.symm)
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => Complex.cos a ≠ 0 ∧ Complex.tan a = b : ℂ → ℂ → Prop) :=
+  Orbits.tan_orbit.elim fun x ⟨h, inj⟩ => Orbits.partial well_defined (fun n => (x n : ℂ))
+    (fun n => ⟨by exact_mod_cast (h n).1, by rw [← Complex.ofReal_tan, (h n).2]⟩) fun _ _ e => inj (Complex.ofReal_injective e)
 
 end unary.complex.tan

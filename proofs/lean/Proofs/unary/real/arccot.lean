@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Analysis
+import Odbas.ComplexOrbits
 import Odbas.FixedPoints
 import Odbas.Reals
 import Odbas.Twice
@@ -97,5 +98,8 @@ theorem analytic : Unary.Analytic Odbas.Reals.arccot := fun _ => smooth'.contDif
 
 theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.Reals.arccot :=
   FixedPoints.once (FixedPoints.arccot_strictAnti.strictAntiOn Set.univ) (fun _ h => ⟨trivial, h⟩) has_fixed_point
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Odbas.Reals.arccot :=
+  Orbits.real_arccot
 
 end unary.real.arccot

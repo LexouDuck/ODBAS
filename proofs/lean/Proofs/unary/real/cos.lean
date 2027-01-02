@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Analysis
+import Odbas.ComplexOrbits
 import Odbas.FixedPoints
 import Odbas.Twice
 
@@ -86,5 +87,8 @@ theorem analytic : Odbas.Unary.Analytic Real.cos := fun _ => Real.analyticAt_cos
 
 theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.cos :=
   FixedPoints.cos_unique
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Real.cos :=
+  Orbits.real_cos
 
 end unary.real.cos

@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.Twice
@@ -135,5 +136,12 @@ theorem has_unique_fixed_point :
     -- tanh(i x) = i tan(x)
     ⟨by rw [Complex.cosh_mul_I]; exact_mod_cast h, by rw [Complex.tanh_mul_I, ← Complex.ofReal_tan, e]⟩
     (mul_ne_zero (by exact_mod_cast n) Complex.I_ne_zero).symm
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => Complex.cosh a ≠ 0 ∧ Complex.tanh a = b : ℂ → ℂ → Prop) :=
+  Orbits.tan_orbit.elim fun x ⟨h, inj⟩ => Orbits.partial well_defined (fun n => (x n * Complex.I : ℂ))
+    -- tanh(i x) = i tan(x)
+    (fun n => ⟨by rw [Complex.cosh_mul_I]; exact_mod_cast (h n).1, by rw [Complex.tanh_mul_I, ← Complex.ofReal_tan, (h n).2]⟩)
+    fun _ _ e => inj (Complex.ofReal_injective (mul_right_cancel₀ Complex.I_ne_zero e))
 
 end unary.complex.tanh

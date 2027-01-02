@@ -5,6 +5,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Odbas.Domains
 import Odbas.NearMisses
+import Odbas.RealOrbits
 import Odbas.Twice
 
 /-! (ℝ, ⁴√…) -/
@@ -160,5 +161,13 @@ theorem analytic_except :
 theorem has_unique_fixed_point :
     ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
   Twice.two 0 1 (zero) (one) (zero_ne_one)
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => 0 ≤ a ∧ √(√a) = b : ℝ → ℝ → Prop) :=
+  by
+  obtain ⟨x, h, inj⟩ := Orbits.root_down (n := 4) (by norm_num)
+  refine Orbits.partial well_defined x (fun k => ?_) inj
+  have p : 0 ≤ x (k + 1) := by linarith [(h (k + 1)).1]
+  exact ⟨by linarith [(h k).1], by rw [(h k).2, show x (k + 1) ^ 4 = (x (k + 1) ^ 2) ^ 2 by ring, Real.sqrt_sq (sq_nonneg _), Real.sqrt_sq p]⟩
 
 end unary.real.fourth_root

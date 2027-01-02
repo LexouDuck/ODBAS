@@ -3,6 +3,7 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Push
 import Mathlib.Topology.Instances.Int
+import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.NearMisses
 
@@ -162,5 +163,10 @@ theorem has_unique_fixed_point :
       have : (n + 3).factorial = (n + 3) * ((n + 2) * (n + 1).factorial) := rfl
       have : (n + 3) * ((n + 2) * 1) ≤ (n + 3) * ((n + 2) * (n + 1).factorial) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ a)
       nlinarith⟩
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => 0 < a ∧ ((a - 1).toNat.factorial : ℤ) = b : ℤ → ℤ → Prop) :=
+  Orbits.gamma well_defined (Nat.cast : ℕ → ℤ) Nat.cast_injective fun n h =>
+    ⟨by omega, by rw [show ((n : ℤ) - 1).toNat = n - 1 by omega]⟩
 
 end unary.int.gamma

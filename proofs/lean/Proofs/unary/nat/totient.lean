@@ -1,6 +1,7 @@
 import Mathlib.Data.Nat.Totient
 import Mathlib.Tactic.IntervalCases
 import Odbas.Analysis
+import Odbas.Orbits
 import Odbas.Twice
 
 /-! (ℕ, φ) -/
@@ -72,5 +73,8 @@ theorem potent : ¬ Unary.Potent Nat.totient := fun h => by
 
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Nat.totient :=
   Twice.two 0 1 (by simp) (by simp) (zero_ne_one)
+
+theorem eventually_periodic : Unary.EventuallyPeriodic Nat.totient :=
+  Orbits.total_falls Nat.totient_le
 
 end unary.nat.totient

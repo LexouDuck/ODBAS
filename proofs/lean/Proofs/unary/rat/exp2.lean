@@ -1,4 +1,5 @@
 import Mathlib.Tactic.NormNum
+import Odbas.Orbits
 import Odbas.RealExponentials
 import Odbas.Twice
 
@@ -107,5 +108,11 @@ theorem continuous : PartialUnary.Continuous (fun a b => (2 : ℝ) ^ (a : ℝ) =
 theorem has_unique_fixed_point :
     ¬ PartialUnary.HasUniqueFixedPoint (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
   Twice.none has_fixed_point
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => (2 : ℝ) ^ (a : ℝ) = b : ℚ → ℚ → Prop) :=
+  Orbits.partial_rising well_defined (fun a => ∃ n : ℕ, a = n) id (a := 0) ⟨0, by simp⟩ fun a ⟨n, h⟩ =>
+    ⟨(2 ^ n : ℕ), by rw [h]; push_cast; exact Real.rpow_natCast 2 n, ⟨_, rfl⟩, by
+      rw [h]; show (n : ℚ) < (2 ^ n : ℕ); exact_mod_cast Nat.lt_two_pow_self⟩
 
 end unary.rat.exp2

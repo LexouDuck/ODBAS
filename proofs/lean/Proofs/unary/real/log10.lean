@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic.NormNum
 import Odbas.Domains
 import Odbas.RealExponentials
+import Odbas.RealOrbits
 import Odbas.Twice
 
 /-! (ℝ, log₁₀) -/
@@ -121,5 +122,10 @@ theorem analytic : PartialUnary.Analytic (fun a b => 0 < a ∧ Real.logb 10 a = 
 theorem has_unique_fixed_point :
     ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
   Twice.none has_fixed_point
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => 0 < a ∧ Real.logb 10 a = b : ℝ → ℝ → Prop) :=
+  Orbits.log_ends well_defined Orbits.log_ten_range.1 Orbits.log_ten_range.2 fun _ _ h =>
+    ⟨h.1, by rw [← h.2, Real.logb, div_mul_cancel₀ _ (by linarith [Orbits.log_ten_range.1])]⟩
 
 end unary.real.log10

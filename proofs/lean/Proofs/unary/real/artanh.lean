@@ -4,6 +4,7 @@ import Mathlib.Tactic.Ring
 import Odbas.Domains
 import Odbas.FixedPoints
 import Odbas.Hyperbolic
+import Odbas.RealOrbits
 import Odbas.Twice
 
 /-! (ℝ, artanh) -/
@@ -148,5 +149,9 @@ theorem analytic :
 theorem has_unique_fixed_point :
     PartialUnary.HasUniqueFixedPoint (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
   ⟨0, by simp, fun y ⟨h, e⟩ => FixedPoints.tanh_eq (by conv_lhs => rw [← e, Real.tanh_artanh h])⟩
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => (-1 < a ∧ a < 1) ∧ Real.artanh a = b : ℝ → ℝ → Prop) :=
+  Orbits.artanh_ends
 
 end unary.real.artanh

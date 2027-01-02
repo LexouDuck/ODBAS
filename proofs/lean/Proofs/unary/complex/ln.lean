@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.NormNum
 import Odbas.ComplexLogarithms
+import Odbas.ComplexOrbits
 import Odbas.ComplexRoots
 import Odbas.Domains
 import Odbas.FixedPoints
@@ -126,5 +127,13 @@ theorem has_unique_fixed_point :
   obtain ⟨z, i, h, k⟩ := FixedPoints.log (c := 1) (by norm_num) (by norm_num)
   simp only [ComplexLogarithms.L, Complex.ofReal_one, div_one] at h k
   exact FixedPoints.conj (f := fun a b => a ≠ 0 ∧ Complex.log a = b) h i k
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => a ≠ 0 ∧ Complex.log a = b : ℂ → ℂ → Prop) :=
+  by
+  obtain ⟨x, h, inj⟩ := Orbits.log_orbit (k := 1) (b := Complex.exp 1) ⟨⟨1, by simp, by norm_num, by norm_num⟩, by
+    rw [Complex.log_exp] <;> simp [Real.pi_pos.le, Real.pi_pos], Complex.exp_ne_zero 1, fun e => by
+    rw [← Complex.ofReal_one, ← Complex.ofReal_exp, Complex.ofReal_inj] at e; linarith [Real.add_one_lt_exp (one_ne_zero (α := ℝ))]⟩
+  exact Orbits.partial well_defined x (fun n => ⟨(h n).2.1, by rw [← (h n).2.2, div_one]⟩) inj
 
 end unary.complex.ln

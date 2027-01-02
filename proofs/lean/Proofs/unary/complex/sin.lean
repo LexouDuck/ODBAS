@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import Odbas.Analysis
+import Odbas.ComplexOrbits
 import Odbas.FixedPoints
 import Odbas.Twice
 import Odbas.UnaryPart
@@ -56,5 +57,8 @@ theorem analytic : Unary.Analytic Complex.sin :=
 
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Complex.sin :=
   FixedPoints.sin_second.elim fun z ⟨n, h⟩ => Twice.two 0 z Complex.sin_zero h n.symm
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Complex.sin :=
+  Orbits.of_real (fun r => (Complex.ofReal_sin r).symm) Orbits.real_sin
 
 end unary.complex.sin

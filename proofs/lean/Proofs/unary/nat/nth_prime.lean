@@ -2,6 +2,7 @@ import Mathlib.NumberTheory.PrimeCounting
 import Odbas.Domains
 import Odbas.ExactRoots
 import Odbas.NearMisses
+import Odbas.Orbits
 import Odbas.Twice
 
 /-! (ℕ, p_{…}) -/
@@ -125,5 +126,11 @@ theorem continuous :
 theorem has_unique_fixed_point :
     ¬ PartialUnary.HasUniqueFixedPoint (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
   Twice.none has_fixed_point
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = b : ℕ → ℕ → Prop) :=
+  Orbits.partial_rising well_defined (fun a => a ≠ 0) id (a := 1) one_ne_zero fun a h =>
+    have h : a ≠ 0 ∧ Nat.nth Nat.Prime (a - 1) = _ := ⟨h, rfl⟩
+    ⟨_, h, (Nat.zero_lt_of_lt (above h)).ne', above h⟩
 
 end unary.nat.nth_prime

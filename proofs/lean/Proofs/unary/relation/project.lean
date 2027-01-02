@@ -1,3 +1,4 @@
+import Odbas.Orbits
 import Odbas.PartialTableFacts
 import Odbas.Twice
 
@@ -71,5 +72,15 @@ theorem has_unique_fixed_point :
     ∀ (X : Finset ℕ), ¬ PartialUnary.HasUniqueFixedPoint (Odbas.PartialUnary.results (Odbas.Table.project X)) :=
   fun X => Twice.two (blank X) (empty_row X) (project_own (blank X)) (project_own (empty_row X)) fun h => by
     exact Finset.singleton_ne_empty _ (congrArg rows h).symm
+
+theorem eventually_periodic :
+    ∀ (X : Finset ℕ), PartialUnary.EventuallyPeriodic (Odbas.PartialUnary.results (Odbas.Table.project X)) :=
+  fun X => Orbits.periodic fun a => Orbits.ends_from (well_defined X) fun b h =>
+    -- once is enough
+    Orbits.ends_same (well_defined X) (by
+      have c : b.columns = X := by
+        have h : project X a = some b := h
+        unfold project at h; split at h; exacts [(Option.some.inj h) ▸ rfl, nomatch h]
+      have := project_own b; rwa [c] at this)
 
 end unary.relation.project

@@ -1,3 +1,4 @@
+import Odbas.HypercomplexOrbits
 import Odbas.HypercomplexRoots
 import Odbas.Twice
 
@@ -80,5 +81,9 @@ theorem potent :
 theorem has_unique_fixed_point :
     ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 4 a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
   Twice.two 0 1 (by simpa using Roots.real p le_rfl) (Roots.one p) zero_ne_one
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => Odbas.Hypercomplex.NotNegative a ∧ Odbas.Hypercomplex.root 4 a = b : Quaternion ℝ → Quaternion ℝ → Prop) :=
+  Orbits.hyper_roots p (by norm_num)
 
 end unary.quaternion.fourth_root

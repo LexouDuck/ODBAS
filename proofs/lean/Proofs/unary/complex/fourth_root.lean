@@ -1,6 +1,7 @@
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.ComplexOrbits
 import Odbas.ComplexRoots
 import Odbas.Twice
 
@@ -112,5 +113,8 @@ theorem continuous : ¬ Unary.Continuous (fun a => a ^ (1 / 4 : ℂ) : ℂ → �
 
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => a ^ (1 / 4 : ℂ) : ℂ → ℂ) :=
   Twice.two 0 1 (zero) (one) (zero_ne_one)
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic (fun a => a ^ (1 / 4 : ℂ) : ℂ → ℂ) :=
+  by have := Orbits.complex_roots (n := 4) (by norm_num); push_cast at this; exact this
 
 end unary.complex.fourth_root

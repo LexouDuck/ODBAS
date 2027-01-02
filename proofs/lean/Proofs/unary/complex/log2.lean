@@ -1,4 +1,5 @@
 import Odbas.ComplexLogarithms
+import Odbas.ComplexOrbits
 import Odbas.FixedPoints
 import Odbas.NearMisses
 import Odbas.Twice
@@ -107,5 +108,9 @@ theorem has_unique_fixed_point :
   obtain ⟨z, i, h, k⟩ := FixedPoints.log c1 c2
   rw [← e] at h k
   exact FixedPoints.conj h i k
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => a ≠ 0 ∧ Complex.log a / Complex.log 2 = b : ℂ → ℂ → Prop) :=
+  Orbits.logs ComplexLogarithms.two
 
 end unary.complex.log2

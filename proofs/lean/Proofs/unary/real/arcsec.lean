@@ -7,6 +7,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Odbas.Domains
+import Odbas.RealOrbits
 import Odbas.Twice
 
 /-! (ℝ, arcsec) -/
@@ -169,5 +170,9 @@ theorem analytic :
 theorem has_unique_fixed_point :
     ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
   Twice.none has_fixed_point
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => 1 ≤ |a| ∧ Real.arccos a⁻¹ = b : ℝ → ℝ → Prop) :=
+  Orbits.arcsec_ends
 
 end unary.real.arcsec

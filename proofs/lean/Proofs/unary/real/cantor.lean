@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Algebra.Ring.Periodic
 import Odbas.Analysis
 import Odbas.Cantor
+import Odbas.RealOrbits
 import Odbas.Twice
 
 /-! (ℝ, c) -/
@@ -100,5 +101,8 @@ theorem differentiable : ¬ Unary.Differentiable Odbas.cantor := fun h => steep 
 
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.cantor :=
   Twice.two 0 1 (zero) (one) (zero_ne_one)
+
+theorem eventually_periodic : Unary.EventuallyPeriodic Odbas.cantor :=
+  Orbits.cantor_ends
 
 end unary.real.cantor

@@ -1,3 +1,4 @@
+import Odbas.Orbits
 import Odbas.PartialTableFacts
 import Odbas.Twice
 
@@ -67,5 +68,13 @@ theorem surjective :
 theorem has_unique_fixed_point :
     ∀ (x y : ℕ), ¬ PartialUnary.HasUniqueFixedPoint (Odbas.PartialUnary.results (Odbas.Table.rename x y)) :=
   fun x y ⟨a, h, _⟩ => rename_changes x y a h
+
+theorem eventually_periodic :
+    ∀ (x y : ℕ), PartialUnary.EventuallyPeriodic (Odbas.PartialUnary.results (Odbas.Table.rename x y)) :=
+  fun x y => Orbits.periodic fun a => Orbits.ends_from (well_defined x y) fun b h => by
+    -- there is no x any more, or still a y
+    refine Orbits.ends_none fun v k => ?_
+    have c := (rename_defined h).2.1
+    exact (rename_defined k).1.2 (by rw [c]; exact Finset.mem_insert_self ..)
 
 end unary.relation.rename

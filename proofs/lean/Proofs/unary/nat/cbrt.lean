@@ -1,5 +1,6 @@
 import Mathlib.Tactic.NormNum
 import Odbas.ExactRoots
+import Odbas.RealOrbits
 import Odbas.Twice
 
 /-! (ℕ, ³√…) -/
@@ -86,5 +87,8 @@ theorem periodic : ¬ PartialUnary.Periodic (fun a b => b ^ 3 = a : ℕ → ℕ 
 theorem has_unique_fixed_point :
     ¬ PartialUnary.HasUniqueFixedPoint (fun a b => b ^ 3 = a : ℕ → ℕ → Prop) :=
   Twice.two 0 1 (by norm_num) (by norm_num) (by norm_num)
+
+theorem eventually_periodic : PartialUnary.EventuallyPeriodic (fun a b => b ^ 3 = a : ℕ → ℕ → Prop) :=
+  Orbits.nat_roots well_defined (by norm_num) fun _ _ h => h
 
 end unary.nat.cbrt

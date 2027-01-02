@@ -8,6 +8,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Domains
+import Odbas.RealOrbits
 import Odbas.Twice
 
 /-! (ℝ, cot) -/
@@ -162,5 +163,9 @@ theorem has_unique_fixed_point :
   fixed.elim fun x ⟨h, e⟩ => Twice.two x (-x) ⟨h, e⟩
     ⟨by rw [Real.sin_neg]; exact neg_ne_zero.mpr h, by rw [Real.sin_neg, Real.cos_neg, div_neg, e]⟩ fun k =>
       h (by rw [show x = 0 by linarith, Real.sin_zero])
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => Real.sin a ≠ 0 ∧ Real.cos a / Real.sin a = b : ℝ → ℝ → Prop) :=
+  Orbits.cot_orbit.elim fun x ⟨h, inj⟩ => Orbits.partial well_defined x h inj
 
 end unary.real.cot

@@ -1,5 +1,6 @@
 import Odbas.ExactRoots
 import Odbas.Exponentials
+import Odbas.RealOrbits
 import Odbas.Twice
 
 /-! (ℤ, log₂) -/
@@ -95,5 +96,13 @@ theorem continuous :
 theorem has_unique_fixed_point :
     ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 0 ≤ b ∧ 2 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
   Twice.none has_fixed_point
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => 0 ≤ b ∧ 2 ^ b.natAbs = a : ℤ → ℤ → Prop) :=
+  Orbits.log_ends_part (Int.cast : ℤ → ℝ) well_defined Orbits.log_two_range.1 Orbits.log_two_range.2
+    fun x y ⟨p, h⟩ => by
+      obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le p
+      have e : (x : ℝ) = 2 ^ n := by exact_mod_cast h.symm
+      rw [e]; exact ⟨by positivity, by simp [Real.log_pow]⟩
 
 end unary.int.log2

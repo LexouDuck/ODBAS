@@ -3,6 +3,7 @@ import Mathlib.Tactic.NormNum
 import Odbas.Analysis
 import Odbas.Flat
 import Odbas.NearMisses
+import Odbas.Orbits
 
 /-! (ℝ, e^{−1/…²}) -/
 
@@ -96,5 +97,9 @@ theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Odbas.flat :=
     · have : flat y = y := h; linarith [nonneg y]
     · exact l
     · exact absurd h (lt_self l).ne⟩
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Odbas.flat :=
+  Orbits.rising (fun x => 0 < x) (fun x => -x) (a := 1) one_pos fun _ h =>
+    ⟨pos h.ne', neg_lt_neg (lt_self h)⟩
 
 end unary.real.flat

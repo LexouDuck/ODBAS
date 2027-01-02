@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Analysis
+import Odbas.ComplexOrbits
 import Odbas.FixedPoints
 import Odbas.Twice
 import Odbas.UnaryPart
@@ -96,5 +97,8 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Complex.cosh :=
     have h : Real.cosh r = r := by exact_mod_cast h
     exact (Hyperbolic.self_lt_cosh r).ne' h) (by
     have := congrArg (starRingEnd ℂ) h; rwa [← Complex.cosh_conj] at this)
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Complex.cosh :=
+  Orbits.of_real (fun r => (Complex.ofReal_cosh r).symm) Orbits.real_cosh
 
 end unary.complex.cosh

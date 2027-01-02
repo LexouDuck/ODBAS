@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Odbas.Analysis
+import Odbas.ComplexOrbits
 import Odbas.FixedPoints
 import Odbas.Twice
 
@@ -75,5 +76,8 @@ theorem analytic : Odbas.Unary.Analytic Real.sin := fun _ => Real.analyticAt_sin
 
 theorem has_unique_fixed_point : Unary.HasUniqueFixedPoint Real.sin :=
   ⟨0, Real.sin_zero, fun _ h => FixedPoints.sin_eq h⟩
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Real.sin :=
+  Orbits.real_sin
 
 end unary.real.sin

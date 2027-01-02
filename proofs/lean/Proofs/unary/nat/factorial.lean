@@ -2,6 +2,7 @@ import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Order.Basic
 import Odbas
 import Odbas.Analysis
+import Odbas.Orbits
 import Odbas.Twice
 
 /-! (ℕ, …!) -/
@@ -73,5 +74,15 @@ theorem potent : ¬ Unary.Potent Odbas.Nat.factorial := fun h => by
 
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.Nat.factorial :=
   Twice.two 1 2 (by decide) (by decide) (by decide)
+
+private theorem up {n : Nat} (h : 3 ≤ n) : n < Odbas.Nat.factorial n := by
+  induction n, h using Nat.le_induction with
+  | base => decide
+  | succ n h ih =>
+    have : Odbas.Nat.factorial (n + 1) = (n + 1) * Odbas.Nat.factorial n := rfl
+    nlinarith
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Odbas.Nat.factorial :=
+  Orbits.rising (fun n => 3 ≤ n) id (a := 3) le_rfl fun n h => ⟨h.trans (up h).le, up h⟩
 
 end unary.nat.factorial

@@ -7,6 +7,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Odbas.Domains
 import Odbas.FixedPoints
+import Odbas.RealOrbits
 import Odbas.Twice
 
 /-! (ℝ, tan) -/
@@ -145,5 +146,9 @@ theorem analytic :
 theorem has_unique_fixed_point :
     ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
   FixedPoints.tan_second.elim fun x ⟨n, h⟩ => Twice.two 0 x zero h n.symm
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => Real.cos a ≠ 0 ∧ Real.tan a = b : ℝ → ℝ → Prop) :=
+  Orbits.tan_orbit.elim fun x ⟨h, inj⟩ => Orbits.partial well_defined x h inj
 
 end unary.real.tan

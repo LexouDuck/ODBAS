@@ -3,6 +3,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
+import Odbas.Orbits
 import Odbas.Thomae
 import Odbas.Twice
 
@@ -94,5 +95,20 @@ theorem continuous : ¬ Unary.Continuous Odbas.thomae := not_continuous
 
 theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint Odbas.thomae :=
   Twice.two 1 (1 / 2) (one) (half) (by norm_num)
+
+theorem eventually_periodic : Unary.EventuallyPeriodic Odbas.thomae :=
+  fun x => by
+    -- 1/q stays as it is, and the irrational numbers go to 0, and then to 1
+    by_cases h : ∃ q : ℚ, (q : ℝ) = x
+    · obtain ⟨q, rfl⟩ := h
+      refine ⟨1, 0, ?_⟩
+      show thomae (thomae q) = thomae q
+      have e : (1 : ℝ) / q.den = ((1 / (q.den : ℚ) : ℚ) : ℝ) := by push_cast; rfl
+      rw [rat, e, rat]
+      have : (1 / (q.den : ℚ)).den = q.den := by rw [one_div]; exact Rat.inv_natCast_den_of_pos q.pos
+      rw [this]; push_cast; rfl
+    · refine ⟨2, 0, ?_⟩
+      show thomae (thomae (thomae x)) = thomae (thomae x)
+      rw [irrational fun ⟨q, e⟩ => h ⟨q, e⟩, zero, one]
 
 end unary.real.thomae

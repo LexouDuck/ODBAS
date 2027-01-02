@@ -1,5 +1,6 @@
 import Mathlib.Tactic.NormNum
 import Odbas.Analysis
+import Odbas.HypercomplexOrbits
 import Odbas.NumberPowers
 import Odbas.Slices
 import Odbas.Twice
@@ -66,5 +67,9 @@ theorem multiplicative : ¬ Unary.Multiplicative (fun a => a ^ 3 : Quaternion �
 theorem has_unique_fixed_point :
     ¬ Unary.HasUniqueFixedPoint (fun a => a ^ 3 : Quaternion ℝ → Quaternion ℝ) :=
   Twice.two 0 1 (by norm_num) (by norm_num) (zero_ne_one)
+
+theorem eventually_periodic :
+    ¬ Unary.EventuallyPeriodic (fun a => a ^ 3 : Quaternion ℝ → Quaternion ℝ) :=
+  Orbits.hyper_powers power (by norm_num)
 
 end unary.quaternion.cube

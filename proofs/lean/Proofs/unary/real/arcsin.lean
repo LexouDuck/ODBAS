@@ -7,6 +7,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Odbas.Domains
 import Odbas.FixedPoints
+import Odbas.RealOrbits
 import Odbas.Twice
 
 /-! (ℝ, arcsin) -/
@@ -150,5 +151,9 @@ theorem analytic :
 theorem has_unique_fixed_point :
     PartialUnary.HasUniqueFixedPoint (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
   ⟨0, by simp, fun y ⟨⟨a, b⟩, h⟩ => FixedPoints.sin_eq (by conv_lhs => rw [← h, Real.sin_arcsin a b])⟩
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arcsin a = b : ℝ → ℝ → Prop) :=
+  Orbits.arcsin_ends
 
 end unary.real.arcsin

@@ -1,3 +1,4 @@
+import Odbas.ComplexOrbits
 import Odbas.ExactRoots
 import Odbas.Gamma
 
@@ -145,5 +146,10 @@ theorem continuous :
     PartialUnary.Continuous (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
   ExactRoots.continuous_of_real (g := Real.Gamma) (fun _ _ h => h.2) fun a x h =>
   (Gamma.regular.at' (a : ℝ) (by rw [h.2]; exact_mod_cast h.1)).continuousAt
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => b ≠ 0 ∧ Real.Gamma a = b : ℚ → ℚ → Prop) :=
+  Orbits.gamma well_defined (Nat.cast : ℕ → ℚ) Nat.cast_injective fun n h =>
+    ⟨by exact_mod_cast (Nat.factorial_pos _).ne', by exact_mod_cast Orbits.gamma_up h⟩
 
 end unary.rat.gamma

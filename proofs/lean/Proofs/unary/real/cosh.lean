@@ -3,6 +3,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Analysis
+import Odbas.ComplexOrbits
 import Odbas.Hyperbolic
 
 /-! (ℝ, cosh) -/
@@ -82,5 +83,8 @@ theorem convex : Unary.Convex Real.cosh := fun a b t ⟨h, g⟩ => by
 
 theorem analytic : Unary.Analytic Real.cosh :=
   fun _ => (Real.contDiff_cosh (n := ⊤)).contDiffAt.analyticAt
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic Real.cosh :=
+  Orbits.real_cosh
 
 end unary.real.cosh

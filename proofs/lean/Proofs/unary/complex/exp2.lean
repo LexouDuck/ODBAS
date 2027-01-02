@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Odbas.Analysis
 import Odbas.ComplexLogarithms
+import Odbas.ComplexOrbits
 import Odbas.FixedPoints
 import Odbas.NearMisses
 import Odbas.Twice
@@ -89,5 +90,9 @@ theorem has_unique_fixed_point : ¬ Unary.HasUniqueFixedPoint (fun a => 2 ^ a : 
     have := (div_eq_iff ln_ne).mp h.2
     rw [formula, mul_comm, ← this, Complex.exp_log h.1]
   exact FixedPoints.conj (f := fun a b => (2 : ℂ) ^ a = b) (exp h) i (exp k)
+
+theorem eventually_periodic : ¬ Unary.EventuallyPeriodic (fun a => 2 ^ a : ℂ → ℂ) :=
+  Orbits.of_real (fun r => by
+    have := Complex.ofReal_cpow zero_le_two r; push_cast at this; exact this.symm) Orbits.real_exp2
 
 end unary.complex.exp2

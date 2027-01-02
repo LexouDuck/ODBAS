@@ -9,6 +9,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.IntermediateValue
 import Odbas.Domains
 import Odbas.FixedPoints
+import Odbas.RealOrbits
 import Odbas.Twice
 
 /-! (ℝ, arccos) -/
@@ -162,5 +163,9 @@ theorem analytic :
 theorem has_unique_fixed_point :
     PartialUnary.HasUniqueFixedPoint (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
   FixedPoints.once Real.strictAntiOn_arccos (fun _ h => ⟨h.1, h.2⟩) fixed
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => (-1 ≤ a ∧ a ≤ 1) ∧ Real.arccos a = b : ℝ → ℝ → Prop) :=
+  Orbits.arccos_ends
 
 end unary.real.arccos

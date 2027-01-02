@@ -1,3 +1,4 @@
+import Odbas.HypercomplexOrbits
 import Odbas.HypercomplexExp
 import Odbas.HypercomplexFixed
 
@@ -80,5 +81,9 @@ theorem surjective :
 theorem has_unique_fixed_point :
     ¬ PartialUnary.HasUniqueFixedPoint (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Odbas.Octonion → Odbas.Octonion → Prop) :=
   Log.not_hasUniqueFixedPoint unit
+
+theorem eventually_periodic :
+    ¬ PartialUnary.EventuallyPeriodic (fun a b => Odbas.Hypercomplex.HasLog a ∧ Odbas.Hypercomplex.log a = b : Odbas.Octonion → Odbas.Octonion → Prop) :=
+  Orbits.hyper_log unit
 
 end unary.octonion.ln

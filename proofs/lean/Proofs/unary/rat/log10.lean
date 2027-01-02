@@ -1,5 +1,6 @@
 import Mathlib.Tactic.NormNum
 import Odbas.RealExponentials
+import Odbas.RealOrbits
 import Odbas.Twice
 
 /-! (ℚ, log₁₀) -/
@@ -115,5 +116,11 @@ theorem continuous : PartialUnary.Continuous (fun a b => (10 : ℝ) ^ (b : ℝ) 
 theorem has_unique_fixed_point :
     ¬ PartialUnary.HasUniqueFixedPoint (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
   Twice.none has_fixed_point
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => (10 : ℝ) ^ (b : ℝ) = a : ℚ → ℚ → Prop) :=
+  Orbits.log_ends_part (Rat.cast : ℚ → ℝ) well_defined Orbits.log_ten_range.1 Orbits.log_ten_range.2
+    fun x y h => by
+      rw [← h]; exact ⟨by positivity, Real.log_rpow (by norm_num) _⟩
 
 end unary.rat.log10

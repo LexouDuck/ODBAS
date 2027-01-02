@@ -4,6 +4,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Odbas.Domains
+import Odbas.RealOrbits
 import Odbas.Twice
 
 /-! (ℝ, ln) -/
@@ -135,5 +136,9 @@ theorem analytic : PartialUnary.Analytic (fun a b => 0 < a ∧ Real.log a = b : 
 theorem has_unique_fixed_point :
     ¬ PartialUnary.HasUniqueFixedPoint (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
   Twice.none has_fixed_point
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => 0 < a ∧ Real.log a = b : ℝ → ℝ → Prop) :=
+  Orbits.log_ends (L := 1) well_defined (by norm_num) (by norm_num) fun _ _ h => ⟨h.1, by rw [h.2, mul_one]⟩
 
 end unary.real.ln

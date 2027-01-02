@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
+import Odbas.ComplexOrbits
 import Odbas.Domains
 import Odbas.NearMisses
 import Odbas.Twice
@@ -123,5 +124,9 @@ theorem analytic : PartialUnary.Analytic (fun a b => a ≠ 0 ∧ a⁻¹ = b : �
 theorem has_unique_fixed_point :
     ¬ PartialUnary.HasUniqueFixedPoint (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℝ → ℝ → Prop) :=
   Twice.two 1 (-1) (one) (minus) (by norm_num)
+
+theorem eventually_periodic :
+    PartialUnary.EventuallyPeriodic (fun a b => a ≠ 0 ∧ a⁻¹ = b : ℝ → ℝ → Prop) :=
+  Orbits.inverse
 
 end unary.real.inv
